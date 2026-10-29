@@ -16,7 +16,124 @@ devices:
   base_metal: Ta
   base_metal_phase: alpha
   substrate: sapphire, 300 or 500 um
+  n_devices: 113
   notes: CPW and lumped-element resonators, 200 nm Ta
+    Sub-devices F3b-001 to F3b-112 are the markers of Fig. 3(b), named by Q-Vault in order of decreasing
+    p_MS then decreasing QTLS,0, because the paper does not name its devices. They mix CPW and LE resonators,
+    which the figure does not distinguish.
+  sub_devices:
+  - {label: F3b-001, attributes: {surface_treatment: boe, p_MS: 0.002207}}
+  - {label: F3b-002, attributes: {surface_treatment: boe, p_MS: 0.002207}}
+  - {label: F3b-003, attributes: {surface_treatment: boe, p_MS: 0.002207}}
+  - {label: F3b-004, attributes: {surface_treatment: native, p_MS: 0.002207}}
+  - {label: F3b-005, attributes: {surface_treatment: native, p_MS: 0.002207}}
+  - {label: F3b-006, attributes: {surface_treatment: boe, p_MS: 0.001224}}
+  - {label: F3b-007, attributes: {surface_treatment: long_boe, p_MS: 0.001224}}
+  - {label: F3b-008, attributes: {surface_treatment: boe, p_MS: 0.001224}}
+  - {label: F3b-009, attributes: {surface_treatment: boe, p_MS: 0.001224}}
+  - {label: F3b-010, attributes: {surface_treatment: boe, p_MS: 0.001224}}
+  - {label: F3b-011, attributes: {surface_treatment: native, p_MS: 0.001224}}
+  - {label: F3b-012, attributes: {surface_treatment: native, p_MS: 0.001224}}
+  - {label: F3b-013, attributes: {surface_treatment: native, p_MS: 0.001224}}
+  - {label: F3b-014, attributes: {surface_treatment: native, p_MS: 0.001224}}
+  - {label: F3b-015, attributes: {surface_treatment: native, p_MS: 0.001224}}
+  - {label: F3b-016, attributes: {surface_treatment: native, p_MS: 0.0008626}}
+  - {label: F3b-017, attributes: {surface_treatment: native, p_MS: 0.0008626}}
+  - {label: F3b-018, attributes: {surface_treatment: boe, p_MS: 0.0008625}}
+  - {label: F3b-019, attributes: {surface_treatment: boe, p_MS: 0.0008625}}
+  - {label: F3b-020, attributes: {surface_treatment: boe, p_MS: 0.0008625}}
+  - {label: F3b-021, attributes: {surface_treatment: boe, p_MS: 0.0008625}}
+  - {label: F3b-022, attributes: {surface_treatment: native, p_MS: 0.0008625}}
+  - {label: F3b-023, attributes: {surface_treatment: native, p_MS: 0.0008625}}
+  - {label: F3b-024, attributes: {surface_treatment: triacid, p_MS: 0.0008625}}
+  - {label: F3b-025, attributes: {surface_treatment: long_boe, p_MS: 0.0006718}}
+  - {label: F3b-026, attributes: {surface_treatment: long_boe, p_MS: 0.0006718}}
+  - {label: F3b-027, attributes: {surface_treatment: triacid, p_MS: 0.0006718}}
+  - {label: F3b-028, attributes: {surface_treatment: boe, p_MS: 0.0006718}}
+  - {label: F3b-029, attributes: {surface_treatment: boe, p_MS: 0.0006718}}
+  - {label: F3b-030, attributes: {surface_treatment: native, p_MS: 0.0006718}}
+  - {label: F3b-031, attributes: {surface_treatment: triacid, p_MS: 0.0006718}}
+  - {label: F3b-032, attributes: {surface_treatment: boe, p_MS: 0.0006718}}
+  - {label: F3b-033, attributes: {surface_treatment: native, p_MS: 0.0006718}}
+  - {label: F3b-034, attributes: {surface_treatment: native, p_MS: 0.0006718}}
+  - {label: F3b-035, attributes: {surface_treatment: native, p_MS: 0.0006718}}
+  - {label: F3b-036, attributes: {surface_treatment: native, p_MS: 0.0006446}}
+  - {label: F3b-037, attributes: {surface_treatment: native, p_MS: 0.0006446}}
+  - {label: F3b-038, attributes: {surface_treatment: native, p_MS: 0.0006446}}
+  - {label: F3b-039, attributes: {surface_treatment: native, p_MS: 0.0006445}}
+  - {label: F3b-040, attributes: {surface_treatment: native, p_MS: 0.0006445}}
+  - {label: F3b-041, attributes: {surface_treatment: native, p_MS: 0.0006445}}
+  - {label: F3b-042, attributes: {surface_treatment: native, p_MS: 0.0006445}}
+  - {label: F3b-043, attributes: {surface_treatment: native, p_MS: 0.0006445}}
+  - {label: F3b-044, attributes: {surface_treatment: native, p_MS: 0.0006445}}
+  - {label: F3b-045, attributes: {surface_treatment: native, p_MS: 0.0006445}}
+  - {label: F3b-046, attributes: {surface_treatment: native, p_MS: 0.0006445}}
+  - {label: F3b-047, attributes: {surface_treatment: native, p_MS: 0.0006445}}
+  - {label: F3b-048, attributes: {surface_treatment: boe, p_MS: 0.0005534}}
+  - {label: F3b-049, attributes: {surface_treatment: boe, p_MS: 0.0005534}}
+  - {label: F3b-050, attributes: {surface_treatment: boe, p_MS: 0.0005534}}
+  - {label: F3b-051, attributes: {surface_treatment: long_boe, p_MS: 0.0005534}}
+  - {label: F3b-052, attributes: {surface_treatment: boe, p_MS: 0.0005534}}
+  - {label: F3b-053, attributes: {surface_treatment: triacid, p_MS: 0.0005534}}
+  - {label: F3b-054, attributes: {surface_treatment: triacid, p_MS: 0.0005534}}
+  - {label: F3b-055, attributes: {surface_treatment: triacid, p_MS: 0.0005534}}
+  - {label: F3b-056, attributes: {surface_treatment: triacid, p_MS: 0.0005534}}
+  - {label: F3b-057, attributes: {surface_treatment: native, p_MS: 0.0005534}}
+  - {label: F3b-058, attributes: {surface_treatment: native, p_MS: 0.0005534}}
+  - {label: F3b-059, attributes: {surface_treatment: native, p_MS: 0.0004842}}
+  - {label: F3b-060, attributes: {surface_treatment: boe, p_MS: 0.0004842}}
+  - {label: F3b-061, attributes: {surface_treatment: long_boe, p_MS: 0.0004841}}
+  - {label: F3b-062, attributes: {surface_treatment: long_boe, p_MS: 0.0004841}}
+  - {label: F3b-063, attributes: {surface_treatment: boe, p_MS: 0.0004841}}
+  - {label: F3b-064, attributes: {surface_treatment: triacid, p_MS: 0.0004841}}
+  - {label: F3b-065, attributes: {surface_treatment: long_boe, p_MS: 0.0004841}}
+  - {label: F3b-066, attributes: {surface_treatment: long_boe, p_MS: 0.0004721}}
+  - {label: F3b-067, attributes: {surface_treatment: triacid, p_MS: 0.0004721}}
+  - {label: F3b-068, attributes: {surface_treatment: triacid, p_MS: 0.0004721}}
+  - {label: F3b-069, attributes: {surface_treatment: boe, p_MS: 0.0004721}}
+  - {label: F3b-070, attributes: {surface_treatment: triacid, p_MS: 0.0004721}}
+  - {label: F3b-071, attributes: {surface_treatment: native, p_MS: 0.0004721}}
+  - {label: F3b-072, attributes: {surface_treatment: native, p_MS: 0.0004721}}
+  - {label: F3b-073, attributes: {surface_treatment: native, p_MS: 0.0004721}}
+  - {label: F3b-074, attributes: {surface_treatment: native, p_MS: 0.0004721}}
+  - {label: F3b-075, attributes: {surface_treatment: long_boe, p_MS: 0.0004128}}
+  - {label: F3b-076, attributes: {surface_treatment: long_boe, p_MS: 0.0004128}}
+  - {label: F3b-077, attributes: {surface_treatment: boe, p_MS: 0.0004128}}
+  - {label: F3b-078, attributes: {surface_treatment: boe, p_MS: 0.0004128}}
+  - {label: F3b-079, attributes: {surface_treatment: triacid, p_MS: 0.0004128}}
+  - {label: F3b-080, attributes: {surface_treatment: triacid, p_MS: 0.0004128}}
+  - {label: F3b-081, attributes: {surface_treatment: native, p_MS: 0.0004128}}
+  - {label: F3b-082, attributes: {surface_treatment: native, p_MS: 0.0004128}}
+  - {label: F3b-083, attributes: {surface_treatment: boe, p_MS: 0.0003675}}
+  - {label: F3b-084, attributes: {surface_treatment: boe, p_MS: 0.0003675}}
+  - {label: F3b-085, attributes: {surface_treatment: triacid, p_MS: 0.0003675}}
+  - {label: F3b-086, attributes: {surface_treatment: boe, p_MS: 0.0003675}}
+  - {label: F3b-087, attributes: {surface_treatment: native, p_MS: 0.0003675}}
+  - {label: F3b-088, attributes: {surface_treatment: native, p_MS: 0.0003675}}
+  - {label: F3b-089, attributes: {surface_treatment: native, p_MS: 0.0003675}}
+  - {label: F3b-090, attributes: {surface_treatment: native, p_MS: 0.0003675}}
+  - {label: F3b-091, attributes: {surface_treatment: native, p_MS: 0.0002362}}
+  - {label: F3b-092, attributes: {surface_treatment: long_boe, p_MS: 0.0002362}}
+  - {label: F3b-093, attributes: {surface_treatment: native, p_MS: 0.0002362}}
+  - {label: F3b-094, attributes: {surface_treatment: native, p_MS: 0.0002362}}
+  - {label: F3b-095, attributes: {surface_treatment: long_boe, p_MS: 0.0002362}}
+  - {label: F3b-096, attributes: {surface_treatment: boe, p_MS: 0.0002361}}
+  - {label: F3b-097, attributes: {surface_treatment: long_boe, p_MS: 0.0001417}}
+  - {label: F3b-098, attributes: {surface_treatment: long_boe, p_MS: 0.0001417}}
+  - {label: F3b-099, attributes: {surface_treatment: native, p_MS: 0.0001417}}
+  - {label: F3b-100, attributes: {surface_treatment: native, p_MS: 0.0001417}}
+  - {label: F3b-101, attributes: {surface_treatment: long_boe, p_MS: 0.0001417}}
+  - {label: F3b-102, attributes: {surface_treatment: long_boe, p_MS: 0.0001314}}
+  - {label: F3b-103, attributes: {surface_treatment: long_boe, p_MS: 0.0001161}}
+  - {label: F3b-104, attributes: {surface_treatment: long_boe, p_MS: 0.0001053}}
+  - {label: F3b-105, attributes: {surface_treatment: boe, p_MS: 0.000101}}
+  - {label: F3b-106, attributes: {surface_treatment: native, p_MS: 0.000101}}
+  - {label: F3b-107, attributes: {surface_treatment: native, p_MS: 0.000101}}
+  - {label: F3b-108, attributes: {surface_treatment: native, p_MS: 0.000101}}
+  - {label: F3b-109, attributes: {surface_treatment: boe, p_MS: 0.000101}}
+  - {label: F3b-110, attributes: {surface_treatment: boe, p_MS: 0.000101}}
+  - {label: F3b-111, attributes: {surface_treatment: long_boe, p_MS: 0.000101}}
+  - {label: F3b-112, attributes: {surface_treatment: long_boe, p_MS: 0.000101}}
 measurements:
 - device: D1
   quantity: Qi_SP
@@ -221,9 +338,151 @@ series:
     Qint vs mean intracavity photon number for one resonator at base temperature (around 17 mK per Sec. II,
     not stated in the caption). The caption does not say which resonator or surface treatment. Horizontal
     error bars were not digitized. Expected digitization error is about 0.05 decade in n and 1% in Qint
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Q_TLS0
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [F3b-001, 6.7000e+5]
+  - [F3b-002, 5.8380e+5]
+  - [F3b-003, 5.1820e+5]
+  - [F3b-004, 3.2020e+5]
+  - [F3b-005, 2.3520e+5]
+  - [F3b-006, 1.4420e+6]
+  - [F3b-007, 1.1710e+6]
+  - [F3b-008, 8.1550e+5]
+  - [F3b-009, 7.5110e+5]
+  - [F3b-010, 6.6720e+5]
+  - [F3b-011, 5.9110e+5]
+  - [F3b-012, 5.6440e+5]
+  - [F3b-013, 5.5050e+5]
+  - [F3b-014, 5.2790e+5]
+  - [F3b-015, 4.2980e+5]
+  - [F3b-016, 8.6650e+5]
+  - [F3b-017, 8.4110e+5]
+  - [F3b-018, 1.1000e+6]
+  - [F3b-019, 9.8170e+5]
+  - [F3b-020, 7.7650e+5]
+  - [F3b-021, 7.0510e+5]
+  - [F3b-022, 5.7430e+5]
+  - [F3b-023, 2.8920e+5]
+  - [F3b-024, 2.2930e+5]
+  - [F3b-025, 2.1020e+6]
+  - [F3b-026, 2.0680e+6]
+  - [F3b-027, 1.8050e+6]
+  - [F3b-028, 1.4920e+6]
+  - [F3b-029, 1.3490e+6]
+  - [F3b-030, 1.2840e+6]
+  - [F3b-031, 1.1510e+6]
+  - [F3b-032, 1.0570e+6]
+  - [F3b-033, 9.9950e+5]
+  - [F3b-034, 6.6780e+5]
+  - [F3b-035, 6.3340e+5]
+  - [F3b-036, 9.8910e+5]
+  - [F3b-037, 8.7440e+5]
+  - [F3b-038, 5.9530e+5]
+  - [F3b-039, 1.3340e+6]
+  - [F3b-040, 1.1290e+6]
+  - [F3b-041, 1.0750e+6]
+  - [F3b-042, 9.7050e+5]
+  - [F3b-043, 9.1930e+5]
+  - [F3b-044, 8.6710e+5]
+  - [F3b-045, 8.4680e+5]
+  - [F3b-046, 7.5970e+5]
+  - [F3b-047, 6.0960e+5]
+  - [F3b-048, 2.1950e+6]
+  - [F3b-049, 2.1430e+6]
+  - [F3b-050, 2.1220e+6]
+  - [F3b-051, 1.8280e+6]
+  - [F3b-052, 1.4170e+6]
+  - [F3b-053, 1.2300e+6]
+  - [F3b-054, 1.1820e+6]
+  - [F3b-055, 1.1120e+6]
+  - [F3b-056, 1.0830e+6]
+  - [F3b-057, 9.2780e+5]
+  - [F3b-058, 8.6900e+5]
+  - [F3b-059, 1.2420e+6]
+  - [F3b-060, 8.6320e+5]
+  - [F3b-061, 2.6630e+6]
+  - [F3b-062, 2.6130e+6]
+  - [F3b-063, 2.4320e+6]
+  - [F3b-064, 2.0890e+6]
+  - [F3b-065, 1.1840e+6]
+  - [F3b-066, 2.2810e+6]
+  - [F3b-067, 2.1240e+6]
+  - [F3b-068, 2.0980e+6]
+  - [F3b-069, 1.7980e+6]
+  - [F3b-070, 1.4410e+6]
+  - [F3b-071, 1.2660e+6]
+  - [F3b-072, 1.2330e+6]
+  - [F3b-073, 8.9910e+5]
+  - [F3b-074, 4.0230e+5]
+  - [F3b-075, 3.2610e+6]
+  - [F3b-076, 3.2270e+6]
+  - [F3b-077, 2.9120e+6]
+  - [F3b-078, 2.3960e+6]
+  - [F3b-079, 1.9120e+6]
+  - [F3b-080, 1.8670e+6]
+  - [F3b-081, 1.4370e+6]
+  - [F3b-082, 1.0640e+6]
+  - [F3b-083, 3.7140e+6]
+  - [F3b-084, 3.3600e+6]
+  - [F3b-085, 2.3120e+6]
+  - [F3b-086, 2.0360e+6]
+  - [F3b-087, 1.7730e+6]
+  - [F3b-088, 1.4220e+6]
+  - [F3b-089, 1.3270e+6]
+  - [F3b-090, 8.9830e+5]
+  - [F3b-091, 5.5080e+6]
+  - [F3b-092, 4.0720e+6]
+  - [F3b-093, 3.4570e+6]
+  - [F3b-094, 3.2530e+6]
+  - [F3b-095, 2.6230e+6]
+  - [F3b-096, 2.9520e+6]
+  - [F3b-097, 6.5980e+6]
+  - [F3b-098, 4.4050e+6]
+  - [F3b-099, 3.8460e+6]
+  - [F3b-100, 3.7230e+6]
+  - [F3b-101, 2.6170e+6]
+  - [F3b-102, 4.8180e+6]
+  - [F3b-103, 6.6690e+6]
+  - [F3b-104, 6.8870e+6]
+  - [F3b-105, 6.9910e+6]
+  - [F3b-106, 6.4890e+6]
+  - [F3b-107, 5.4000e+6]
+  - [F3b-108, 5.3920e+6]
+  - [F3b-109, 5.1480e+6]
+  - [F3b-110, 4.1460e+6]
+  - [F3b-111, 4.1250e+6]
+  - [F3b-112, 3.4480e+6]
+  method: digitized
+  digitization:
+    figure: Fig. 3(b)
+    page: 5
+    pdf_sha256: d12b2e4f0504c54a0fc3f15a9e3323dafe504394b5421b7d6015ed4b764d2545
+    tool: >-
+      scripts/digitize/crowley2023disentangling_fig3b.py on the vector drawing (mutool trace). Marker centres
+      are exact circle centres from the arc geometry, clustered from the face and edge arcs, with nearly
+      coincident circles split when both have a full set of arcs. Surface treatment by majority colour vote
+      against the legend, overridden after a 1200 to 2400 dpi render for F3b-065, F3b-110, F3b-111
+    axis_check: >-
+      Log y from ticks 10^5, 10^6, 10^7 (residual below 0.0001 decade). Log x, reversed, from ticks 10^-3 and
+      10^-4. The minor x ticks map to 2e-3 and 9e-4 to 9e-5 exactly. Legend and inset markers excluded.
+      Overlay of all markers on a 400 dpi render checked by eye
+  data_location: Fig. 3(b)
+  notes: >-
+    QTLS,0 from fits of Qint over power and temperature, base temperature around 17 mK. The x axis is p_MS
+    (axis label "Surface Participation Ratio (p_MS)"), stored as the p_MS attribute of each sub-device.
+    112 markers were found where the text reports 113 devices. F3b-110/F3b-111 (BOE and Long BOE)
+    and F3b-107/F3b-108 (both Native) are pairs drawn almost on top of each other. The first pair is
+    visible in a render. The Native pair, 0.05 pt apart, cannot be told apart by eye and was separated from
+    the arc geometry alone. Error bars were not digitized. Position error is below 0.001 decade because the
+    values come from vector geometry
 pending_figures:
 - {figure: Fig. 2(a), what: Qint vs photon number and temperature for one resonator (power and temperature sweep)}
-- {figure: Fig. 3(b), what: QTLS0 vs surface participation ratio for 113 devices and four surface treatments}
 - {figure: Fig. 4, what: QTLS(n=1) vs surface participation ratio for all devices}
 - {figure: Fig. 22, what: Fitted TLS and quasiparticle parameters (D, beta1, beta2, A_QP, Tc, Qother) vs SPR}
 - {figure: Fig. 31, what: Qint vs temperature and power for 18 resonators described in Table III}

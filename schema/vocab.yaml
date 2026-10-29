@@ -35,6 +35,7 @@ quantities:
   Qi_HP:         {units: ['1'], meaning: Resonator internal Q at high power (TLS saturated)}
   Qi:            {units: ['1'], meaning: Resonator internal Q at the condition set by the series x or conditions (use Qi_SP/LP/HP for headline values)}
   Qc:            {units: ['1'], meaning: Resonator coupling Q}
+  Q_TLS0:        {units: ['1'], meaning: TLS-limited Q at zero power and temperature (inverse linear TLS absorption) from a TLS model fit}
   Gamma1:        {units: [1/ns, 1/us, 1/ms, 1/s], meaning: Energy relaxation rate 1/T1 as reported (say angular or ordinary in notes if stated)}
   Gamma_phi:     {units: [1/ns, 1/us, 1/ms, 1/s], meaning: Pure dephasing rate as reported}
   tan_delta:     {units: ['1'], meaning: Loss tangent, state interface or bulk and model in notes}
@@ -121,5 +122,6 @@ sub_device_attributes:
   mylar_shielding:       {type: boolean, meaning: Mylar shielding in the package}
   enclosure_lid_removed: {type: boolean, meaning: Enclosure lid removed (Place 2021 packaging variant)}
   packaging:             {type: text, meaning: Package or sample holder in the source's words}
-  spr:                   {type: number, meaning: Surface participation ratio as the source computed it}
+  spr:                   {type: number, meaning: Total surface participation ratio as the source computed it}
+  p_MS:                  {type: number, meaning: Metal-substrate interface participation ratio as the source computed it}
   mode_freq_GHz:         {type: number, meaning: Mode or qubit frequency of this sub-device in GHz}

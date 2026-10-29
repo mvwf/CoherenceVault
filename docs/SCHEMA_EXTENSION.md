@@ -273,7 +273,7 @@ What worked, and what was changed during the pilot.
 
 Gaps that need a decision before the extraction pipeline.
 
-1. **Attributes per sub-device.** Every Place row carries process flags (Purcell filter, piranha clean,
+1. **Attributes per sub-device (implemented 2026-10-29, see `schema/schema.md`).** Every Place row carries process flags (Purcell filter, piranha clean,
    wet etch, lid removed) and a geometry, and letters mark thermal cycles of one device. Crowley's
    devices differ by surface treatment, SPR, packaging and etch (Table III). Today these sit in a
    free-text `label_notes`. A structured `sub_devices` list (label, cooldown, attributes from the
@@ -287,3 +287,14 @@ Gaps that need a decision before the extraction pipeline.
    QTLS,0. These wait for the `fits` block (section 5).
 4. **PDF access.** The Zotero library's PDFs live on a Mac, not on the lab server, so the pilot fetched
    open-access copies. Bulk extraction needs the Zotero storage folder synced to the research share.
+
+### Sub-devices (implemented after the pilot)
+
+Gap 1 is now closed. A device lists `sub_devices`, each with a label, an optional `physical` id that ties
+thermal cycles of one chip together, an optional `cooldown`, and typed `attributes` from
+`sub_device_attributes` in the vocabulary (13 terms to start, from the Place and Crowley process
+variables). Place 2021 was converted, so its 29 table rows carry their process flags and geometry, and
+the flags and letters that were free text are now queryable. As a first result, the 19 Ta devices with
+the piranha clean average 199 us against 142 us for the 7 without it, and physical device 11 went from
+T1 = 212 us and T2E = 53 us to 273 us and 144 us when the enclosure lid was removed between cycles.
+**These are comparisons the record could not answer before, and they come from one table.**

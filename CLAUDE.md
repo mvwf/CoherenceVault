@@ -101,7 +101,8 @@ python scripts/import_zotero.py pdf <citekey>   # local PDFs (main text and supp
 Headline values go in `measurements`. Every per-device table and every curve goes in `series`, inline
 or as CSV in `data/series/<citekey>/`, and data-bearing figures that are not digitized yet go in
 `pending_figures`, which `vor_queue.py` turns into `digitize` tasks. Stated conditions go in typed
-`conditions`, not in `notes`. The format is in `schema/schema.md` and the procedure in the `/curate`
+`conditions`, not in `notes`. What tells the sub-devices of a table apart (process flags, geometry,
+thermal cycle, surface treatment) goes in `sub_devices` attributes, not in free text. The format is in `schema/schema.md` and the procedure in the `/curate`
 skill. **A digitized point is never a measurement, and a value computed from a series is never stored.**
 
 ## Physics sanity checks

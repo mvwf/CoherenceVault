@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import csv
 import difflib
+import html
 import datetime as dt
 import os
 import re
@@ -118,12 +119,26 @@ def arxiv_search(title: str, author: str) -> tuple[dict, bool]:
     return (best, False) if best_ratio >= 0.85 else ({}, False)
 
 
+def _mathml_to_tex(m: re.Match) -> str:
+    inner = html.unescape(re.sub(r"<[^>]+>", "", m.group(0)))
+    greek = lambda c: "\\" + unicodedata.name(c).split()[-1].lower() + " " if "GREEK" in unicodedata.name(c, "") else c
+    return "$" + "".join(greek(c) for c in inner).strip() + "$"
+
+
+def clean_markup(v: str) -> str:
+    """Crossref titles can carry MathML and HTML (<i>, <sub>, &lt;). Turn inline math into $...$ LaTeX,
+    drop other tags and entities, and collapse whitespace, so the .bib stays valid LaTeX."""
+    v = re.sub(r"<mml:math\b.*?</mml:math>", _mathml_to_tex, v, flags=re.S)
+    v = html.unescape(re.sub(r"</?(i|b|em|strong|sub|sup|scp|span)\b[^>]*>", "", v))
+    return re.sub(r"(?<!\\)&", r"\\&", " ".join(v.split()))
+
+
 def crossref_bibtex(doi: str) -> tuple[str, dict]:
     text = http_get(f"https://doi.org/{doi}", accept="application/x-bibtex; charset=utf-8")
     m = re.match(r"\s*@(\w+)\s*\{\s*[^,]*,(.*)\}\s*$", text, re.S)
     if not m:
         raise ValueError(f"unexpected BibTeX from doi.org for {doi}: {text[:120]!r}")
-    return m.group(1).lower(), _split_fields(m.group(2))
+    return m.group(1).lower(), {k: clean_markup(v) for k, v in _split_fields(m.group(2)).items()}
 
 
 def main() -> int:
@@ -173,7 +188,8 @@ def main() -> int:
         if f.get("doi"):
             try:
                 typ, cr = crossref_bibtex(f["doi"])
-                if f.get("title") and cr.get("title") and _norm(f["title"]) != _norm(cr["title"]):
+                if f.get("title") and cr.get("title") and _norm(f["title"]) != _norm(cr["title"]) \
+                        and not f.get("qv_title_previous"):  # keep the first (preprint) title
                     setf(e, "qv_title_previous", f["title"], "title changed vs earlier record")
                 for k in STANDARD:
                     if k in cr:

@@ -9,15 +9,18 @@ Tasks, in priority order:
   full_text         tier D (abstract only); re-extract from the full text
   qualitative       no numeric measurements yet
   human_verify      no person has checked the numbers yet
+  confirm_arxiv     sync_bib.py found a likely retitled arXiv version (qv_arxiv_candidate) to confirm
+  new_source        in bib/candidates.bib, accepted but not yet curated (run /curate <citekey>)
 """
 from __future__ import annotations
 
 import csv
 import re
 
-from qvlib import LOG_DIR, load_sources, read_bib
+from qvlib import CANDIDATES_PATH, LOG_DIR, load_sources, read_bib
 
-ORDER = ["sync_bib", "confirm_pub", "check_vor", "newer_arxiv", "full_text", "qualitative", "human_verify"]
+ORDER = ["sync_bib", "confirm_pub", "confirm_arxiv", "check_vor", "newer_arxiv", "full_text", "qualitative",
+         "human_verify", "new_source"]
 
 
 def main() -> None:
@@ -44,6 +47,12 @@ def main() -> None:
             rows.append((k, "qualitative", "no numeric values"))
         if not cur.get("human_verified"):
             rows.append((k, "human_verify", ""))
+    cands = read_bib(CANDIDATES_PATH)[1] if CANDIDATES_PATH.exists() else []
+    for e in bib + cands:
+        if e["fields"].get("qv_arxiv_candidate"):
+            rows.append((e["key"], "confirm_arxiv", f"is arXiv:{e['fields']['qv_arxiv_candidate']} the same work?"))
+    for e in cands:
+        rows.append((e["key"], "new_source", e["fields"].get("qv_bib_status", "")))
     rows.sort(key=lambda r: (ORDER.index(r[1]), r[0]))
     LOG_DIR.mkdir(exist_ok=True)
     out = LOG_DIR / "vor_queue.csv"

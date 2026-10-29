@@ -13,11 +13,13 @@ data will enter through the same schema later. See `docs/QVAULT_DESIGN.md` for t
 
 ```
 bib/qvault.bib            one BibTeX entry per source, with qv_* provenance fields
+bib/candidates.bib        intake queue: accepted papers not yet curated (provisional keys)
 data/sources/<key>.yaml   one record per source: devices and measurements, each with a data location
 data/build/               generated flat views (CSV committed, SQLite gitignored), never hand-edited
 schema/                   schema.md (record format) and vocab.yaml (controlled vocabulary)
-scripts/                  validate.py, build.py, sync_bib.py, vor_queue.py
-logs/                     curation_log.csv, version_log.csv, vor_queue.csv (to-do list)
+scripts/                  validate.py, build.py, sync_bib.py, vor_queue.py, import_zotero.py
+logs/                     curation_log.csv, version_log.csv, vor_queue.csv (to-do list),
+                          zotero_candidates.csv (Zotero triage with include marks)
 docs/                     design document
 .claude/skills/curate/    /curate procedure for Claude Code
 CLAUDE.md                 rules for Claude Code and human curators
@@ -31,6 +33,15 @@ python scripts/validate.py     # schema, vocabulary, bibliography and physics ch
 python scripts/build.py        # writes data/build/qvault_measurements.csv, qvault_sources.csv, qvault.sqlite
 python scripts/vor_queue.py    # writes logs/vor_queue.csv, the curation to-do list
 python scripts/sync_bib.py     # needs internet: verify citations against doi.org and the arXiv API
+```
+
+Adding papers from a Zotero library (see `CLAUDE.md`, "Intake from Zotero"):
+
+```bash
+export QVAULT_ZOTERO_BIB=/path/to/zotero_export.bib
+python scripts/import_zotero.py triage      # then mark include = y / n in logs/zotero_candidates.csv
+python scripts/import_zotero.py import
+python scripts/sync_bib.py --bib bib/candidates.bib
 ```
 
 Example query on the SQLite view:

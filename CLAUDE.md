@@ -56,10 +56,34 @@ preprint is published. Add a suffix letter (`a`, `b`) only if a key collides.
   and record, and the paper's record notes the dataset citekey.
 * Bibliographic metadata comes from doi.org/Crossref via `scripts/sync_bib.py`, not from memory.
 
+## Intake from Zotero (`bib/candidates.bib`)
+
+New papers enter through a queue, not straight into `bib/qvault.bib`. Zotero supplies identifiers and
+local PDFs. It is never the source of bibliographic fields.
+
+```bash
+export QVAULT_ZOTERO_BIB=/path/to/zotero_export.bib
+python scripts/import_zotero.py triage     # writes logs/zotero_candidates.csv, keeps earlier marks
+# a person marks include = y / n (or `new` for a possible_match that is a distinct work)
+python scripts/import_zotero.py import     # adds skeleton entries to bib/candidates.bib
+python scripts/sync_bib.py --bib bib/candidates.bib
+python scripts/import_zotero.py pdf <citekey>   # local PDFs (main text and supplements) for /curate
+```
+
+* Candidate keys are **provisional**. They become permanent only when `/curate` moves the entry into
+  `bib/qvault.bib`. Before that, confirm the earliest public version and rename the key if
+  `validate.py` warns that its year is later than the arXiv version.
+* `qv_arxiv_candidate` is a likely retitled arXiv version found by title search. Confirm it is the same
+  work, then move it to `eprint` (and `archivePrefix = {arXiv}`) and delete the candidate field.
+* `possible_match` in the triage file usually means the preprint of a work already in Q-Vault under
+  another title. In that case add the DOI to the existing entry rather than importing a second one.
+* The Zotero export itself is never committed. It holds the whole library with abstracts and local paths.
+
 ## Workflow for every change
 
 1. Work on a branch, never directly on `main`: `git switch -c curate/<citekey>` (or `curate/batch-<date>`).
-2. Add or edit `data/sources/<citekey>.yaml` and the matching `.bib` entry. The `/curate` skill in
+2. Add or edit `data/sources/<citekey>.yaml` and the matching `.bib` entry (moving it out of
+   `bib/candidates.bib` if it came from there). The `/curate` skill in
    `.claude/skills/curate/SKILL.md` walks through one paper.
 3. Append one row per source to `logs/curation_log.csv`, and to `logs/version_log.csv` for any changed value.
 4. Run, in order:

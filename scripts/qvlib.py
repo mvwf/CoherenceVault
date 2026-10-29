@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES_DIR = ROOT / "data" / "sources"
 BUILD_DIR = ROOT / "data" / "build"
 BIB_PATH = ROOT / "bib" / "qvault.bib"
+CANDIDATES_PATH = ROOT / "bib" / "candidates.bib"   # accepted papers not yet curated
 VOCAB_PATH = ROOT / "schema" / "vocab.yaml"
 LOG_DIR = ROOT / "logs"
 

@@ -12,8 +12,13 @@ batch), in which every number can be traced to a location in a specific version 
 
 * If given a citekey, open `data/sources/<citekey>.yaml` and its `.bib` entry, and work from
   `logs/vor_queue.csv` tasks for that key.
-* Otherwise, resolve the DOI or arXiv ID. Search `bib/qvault.bib` for the DOI and the `eprint` first so
-  that you never create a duplicate. A preprint and its published version are one entry.
+* If the citekey is in `bib/candidates.bib` (task `new_source`), this is a new record. Resolve any
+  `qv_arxiv_candidate` first, confirm the earliest public version, and rename the provisional key if
+  its year is wrong. Then move the entry into `bib/qvault.bib`, adding `qv_extracted_from`,
+  `qv_extracted_read`, `qv_tier`, `qv_vor_checked` and `qv_curated`, and keeping the other `qv_*` fields.
+* Otherwise, resolve the DOI or arXiv ID. Search `bib/qvault.bib` and `bib/candidates.bib` for the DOI
+  and the `eprint` first so that you never create a duplicate. A preprint and its published version are
+  one entry.
 * Choose the citekey with the rule in `CLAUDE.md` (earliest public version year).
 
 ## 2. Get the bibliography right
@@ -25,7 +30,10 @@ batch), in which every number can be traced to a location in a specific version 
 ## 3. Read the best available version
 
 Prefer, in order: the published version (publisher HTML, PMC, or accepted manuscript), then the latest
-arXiv full text, then the abstract. Record exactly which one in `curation.source_read` and
+arXiv full text, then the abstract. Look for a local copy first with
+`python scripts/import_zotero.py pdf <citekey>`, which lists every Zotero PDF of the work, including
+supplements and both preprint and published copies. Check which version a PDF is (journal layout and
+DOI, or the arXiv stamp with its vN) before recording `source_version`. Record exactly which one in `curation.source_read` and
 `curation.source_version`, and set the tier (B full text, C digitized figure, D abstract only).
 
 ## 4. Extract

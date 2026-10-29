@@ -7,10 +7,12 @@ Usage:  python scripts/validate.py          (exit code 1 if any error)
 from __future__ import annotations
 
 import math
+import re
 import sys
 from collections import defaultdict
 
-from qvlib import T2_QUANTITIES, load_sources, load_vocab, read_bib, to_si
+from import_zotero import arxiv_id, earliest_year, real_doi
+from qvlib import CANDIDATES_PATH, T2_QUANTITIES, load_sources, load_vocab, read_bib, to_si
 
 REQ_SOURCE = ["citekey", "curation", "devices", "measurements"]
 REQ_DEVICE = ["id", "type"]
@@ -123,6 +125,34 @@ def main() -> int:
     for k in bibmap:
         if k not in sources:
             W(k, "bib entry has no data/sources record")
+
+    # Intake queue (bib/candidates.bib): accepted papers with no record yet. Keys are provisional.
+    if CANDIDATES_PATH.exists():
+        _, cands = read_bib(CANDIDATES_PATH)
+        ids = {}
+        for e in bib:
+            for i in (real_doi(e["fields"]), arxiv_id(e["fields"])):
+                if i:
+                    ids[i] = e["key"]
+        seen = set()
+        for e in cands:
+            k, f = e["key"], e["fields"]
+            if k in bibmap or k in seen:
+                E(k, "candidate key already used in bib/qvault.bib or twice in bib/candidates.bib")
+            seen.add(k)
+            if k in sources:
+                E(k, "has a data/sources record, so move its entry from bib/candidates.bib to bib/qvault.bib")
+            if f.get("qv_status") not in vocab["source_statuses"]:
+                E(k, f"qv_status '{f.get('qv_status')}' not in vocab")
+            doi, aid = real_doi(f), arxiv_id(f)
+            if not (doi or aid):
+                E(k, "candidate has neither a DOI nor an arXiv ID")
+            for i in (doi, aid):
+                if i and i in ids:
+                    E(k, f"same work as {ids[i]} ({i})")
+            yr, m = earliest_year(f, aid), re.match(r"[a-z]+(\d{4})", k)
+            if yr and m and int(m.group(1)) != yr:
+                W(k, f"provisional key year {m.group(1)} but earliest known version is {yr}, rename before promotion")
 
     for w in warnings:
         print("WARN ", w)

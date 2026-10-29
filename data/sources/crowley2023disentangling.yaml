@@ -1,0 +1,57 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: crowley2023disentangling
+institution: Princeton University
+key_variable: Surface treatment and packaging of Ta resonators
+curation:
+  source_read: arXiv PDF
+  source_version: arXiv:2301.07848
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: sapphire, 300 or 500 um
+  notes: CPW and lumped-element resonators, 200 nm Ta
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 15000000.0
+  unit: '1'
+  statistic: best
+  data_location: Main text
+  notes: Range 5-15e6 for largest devices
+- device: D1
+  quantity: Qi_HP
+  value: 200000000.0
+  unit: '1'
+  statistic: best
+  data_location: Main text
+- device: D1
+  quantity: tan_delta
+  value: 0.00066
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 4.0e-05
+  data_location: Main text
+  notes: Surface, single photon, BOE-treated
+- device: D1
+  quantity: tan_delta
+  value: 0.00117
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 5.0e-05
+  data_location: Main text
+  notes: Surface, single photon, native oxide
+- device: D1
+  quantity: tan_delta
+  value: 1.5e-07
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 2.0e-08
+  data_location: Main text
+  notes: Bulk sapphire (near-surface damaged layer)

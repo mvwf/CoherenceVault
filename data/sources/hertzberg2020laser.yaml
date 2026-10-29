@@ -1,0 +1,32 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: hertzberg2020laser
+institution: IBM Quantum
+key_variable: Laser annealing of junctions
+curation:
+  source_read: arXiv PDF
+  source_version: arXiv:2009.00781v3
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 31
+  notes: 36-qubit test chip, 31 tuned
+measurements:
+- device: D1
+  quantity: freq_RSD
+  value: 2.3
+  unit: percent
+  statistic: reported
+  data_location: Main text
+  notes: As fabricated, sigma 132.3 MHz
+- device: D1
+  quantity: freq_RSD
+  value: 0.25
+  unit: percent
+  statistic: reported
+  data_location: Main text
+  notes: After laser anneal, sigma 14.0 MHz

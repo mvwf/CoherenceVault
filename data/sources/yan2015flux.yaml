@@ -1,0 +1,32 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: yan2015flux
+institution: MIT
+key_variable: Capacitively shunted flux qubit
+curation:
+  source_read: arXiv abstract
+  source_version: arXiv:1508.06299
+  tier: D
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  n_devices: 22
+measurements:
+- device: D1
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: best
+  qualifier: '>'
+  data_location: Abstract
+  notes: At flux-insensitive point
+- device: D1
+  quantity: T2DD
+  value: 85
+  unit: us
+  statistic: best
+  qualifier: '~'
+  data_location: Abstract

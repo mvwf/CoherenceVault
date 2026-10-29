@@ -1,0 +1,35 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: dial2015bulk
+institution: IBM
+key_variable: Sapphire grade (EFG vs HEM) and geometry
+curation:
+  source_read: arXiv full text (ar5iv)
+  source_version: arXiv:1509.03859
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  substrate: EFG and HEM sapphire
+  n_devices: 35
+  notes: 35 devices on 6 wafers
+measurements:
+- device: D1
+  quantity: tan_delta
+  value: 3.0e-07
+  unit: '1'
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Main text
+  notes: Bulk EFG sapphire
+- device: D1
+  quantity: Q
+  value: 3000000.0
+  unit: '1'
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Main text
+  notes: Background Q in EFG fit

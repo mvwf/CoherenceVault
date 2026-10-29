@@ -1,0 +1,53 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: ganjam2023surpassing
+institution: Yale University
+key_variable: Materials and circuit design for on-chip memories (Ta, annealed sapphire)
+curation:
+  source_read: Published full text (PMC)
+  source_version: VoR
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_stripline
+  architecture: 3D coaxial tunnel
+  base_metal: Ta
+  substrate: HEMEX sapphire, annealed 1200 C in O2
+  n_devices: 4
+  notes: Hairpin stripline quantum memories QM1-QM4
+- id: D2
+  type: resonator_stripline
+  architecture: 3D coaxial tunnel
+  base_metal: Ta
+  substrate: annealed sapphire
+  notes: Tripole stripline, D2 mode
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.44
+  unit: ms
+  statistic: best
+  data_location: Main text (QM3)
+  notes: Fock-state T1; range 1.05-1.44 ms
+- device: D1
+  quantity: T1
+  value: 1.05
+  unit: ms
+  statistic: min
+  data_location: Main text (QM1)
+- device: D1
+  quantity: T2R
+  value: 2.68
+  unit: ms
+  statistic: best
+  data_location: Main text (QM3)
+  notes: Single-photon Ramsey; range 2.0-2.68 ms
+- device: D2
+  quantity: Qi_SP
+  value: 30000000.0
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text

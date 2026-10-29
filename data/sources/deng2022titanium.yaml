@@ -1,0 +1,51 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: deng2022titanium
+institution: Alibaba Quantum Laboratory
+key_variable: TiN on sapphire base layer
+curation:
+  source_read: arXiv PDF
+  source_version: arXiv:2205.03528 (latest as of 2026-10-29)
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D and 3D
+  base_metal: TiN
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 3.7
+  freq_GHz_max: 5.65
+  n_devices: 33
+measurements:
+- device: D1
+  quantity: T1
+  value: 291.7
+  unit: us
+  statistic: time_avg
+  uncertainty: 68.6
+  data_location: Table I, D7-1
+  notes: Best device
+- device: D1
+  quantity: Q
+  value: 7770000.0
+  unit: '1'
+  statistic: time_avg
+  data_location: Table I, D7-1
+- device: D1
+  quantity: Q
+  value: 10310000.0
+  unit: '1'
+  statistic: max_single
+  data_location: Table I, D8-2
+- device: D1
+  quantity: tan_delta
+  value: 0.00089
+  unit: '1'
+  statistic: bound
+  qualifier: <
+  data_location: Main text
+  notes: Substrate-metal interface, 1 nm layer

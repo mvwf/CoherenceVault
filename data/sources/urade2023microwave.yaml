@@ -1,0 +1,36 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: urade2023microwave
+institution: AIST
+key_variable: Nb buffer layer for alpha-Ta on Si
+curation:
+  source_read: arXiv HTML
+  source_version: arXiv:2306.15258v2
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta (on 6 nm Nb buffer)
+  base_metal_phase: alpha
+  substrate: Si (001), >15 kOhm cm
+  freq_GHz_min: 10
+  freq_GHz_max: 11
+  notes: Room-temperature sputtering
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 690000.0
+  unit: '1'
+  statistic: median
+  qualifier: '~'
+  data_location: Main text
+- device: D1
+  quantity: Qi_HP
+  value: 20000000.0
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text

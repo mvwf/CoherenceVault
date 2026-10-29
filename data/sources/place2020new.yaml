@@ -1,0 +1,71 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: place2020new
+institution: Princeton University
+key_variable: Base metal Ta vs Nb
+curation:
+  source_read: Published full text (PMC)
+  source_version: VoR
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: c-plane sapphire, 0.53 mm, double-side polished
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 3.1
+  freq_GHz_max: 5.5
+  n_devices: 17
+  notes: Abstract reports 17 devices; 8 shown in Fig. 2; 21 listed in SI table
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  notes: Nb control sputtered at 500 C
+measurements:
+- device: D1
+  quantity: T1
+  value: 0.36
+  unit: ms
+  statistic: best
+  uncertainty: 0.01
+  data_location: Main text, Device 18
+  notes: Single-exponential fit
+- device: D1
+  quantity: T1
+  value: 0.23
+  unit: ms
+  statistic: mean
+  data_location: Fig. 2b
+  notes: Mean of time-averaged T1 across 8 devices
+- device: D1
+  quantity: T2E
+  value: 0.2
+  unit: ms
+  statistic: time_avg
+  uncertainty: 0.03
+  data_location: Main text
+  notes: Best device
+- device: D1
+  quantity: T2CPMG
+  value: 0.38
+  unit: ms
+  statistic: time_avg
+  uncertainty: 0.11
+  data_location: Main text
+  notes: Best device
+- device: D2
+  quantity: T1
+  value: 79
+  unit: us
+  statistic: best
+  uncertainty: 1
+  data_location: Main text

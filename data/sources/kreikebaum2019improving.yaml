@@ -1,0 +1,24 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: kreikebaum2019improving
+institution: LBNL / UC Berkeley
+key_variable: Wafer-scale junction process (development, ashing, dynamic oxidation)
+curation:
+  source_read: arXiv abstract
+  source_version: arXiv:1909.09165
+  tier: D
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: junction_array
+  n_devices: 3000
+  notes: 49 cm2 on 150 mm wafer
+measurements:
+- device: D1
+  quantity: Ic_RSD
+  value: 3.5
+  unit: percent
+  statistic: reported
+  qualifier: <
+  data_location: Abstract

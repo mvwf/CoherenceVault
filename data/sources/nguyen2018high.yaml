@@ -1,0 +1,31 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: nguyen2018high
+institution: University of Maryland
+key_variable: Fluxonium design
+curation:
+  source_read: arXiv abstract
+  source_version: arXiv:1810.11006
+  tier: D
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+measurements:
+- device: D1
+  quantity: T2
+  value: 100
+  unit: us
+  statistic: typical
+  qualifier: '>'
+  data_location: Abstract
+  notes: Reproducibly; protocol not stated in abstract
+- device: D1
+  quantity: T2
+  value: 300
+  unit: us
+  statistic: best
+  qualifier: '>'
+  data_location: Abstract
+  notes: One device

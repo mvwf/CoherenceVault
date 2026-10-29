@@ -1,0 +1,58 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: biznarova2023mitigation
+institution: Chalmers University of Technology
+key_variable: Al film thickness and Si surface preparation
+curation:
+  source_read: arXiv PDF
+  source_version: arXiv:2310.06797v1
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D (Xmon)
+  base_metal: Al
+  substrate: Si (>=10 kOhm cm), HF-stripped, H-terminated
+  junction_stack: Al/AlOx/Al
+  junction_method: patch-integrated cross-type, shadow evaporation
+  freq_GHz_min: 2.8
+  freq_GHz_max: 5.0
+  n_devices: 38
+measurements:
+- device: D1
+  quantity: T1
+  value: 270
+  unit: us
+  statistic: time_avg
+  uncertainty: 83
+  data_location: Main text
+  notes: Best qubit, 160 measurements over 48 h; uncertainty is s.d.
+- device: D1
+  quantity: T1
+  value: 501
+  unit: us
+  statistic: max_single
+  data_location: Main text
+- device: D1
+  quantity: T2E
+  value: 307
+  unit: us
+  statistic: time_avg
+  uncertainty: 114
+  data_location: Main text
+  notes: Best qubit
+- device: D1
+  quantity: Q
+  value: 3500000.0
+  unit: '1'
+  statistic: mean
+  data_location: Main text
+  notes: 300-500 nm films; 2.1e6 for 150 nm films
+- device: D1
+  quantity: Q
+  value: 5100000.0
+  unit: '1'
+  statistic: best
+  data_location: Main text

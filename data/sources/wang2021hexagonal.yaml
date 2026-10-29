@@ -1,0 +1,27 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: wang2021hexagonal
+institution: MIT
+key_variable: hBN parallel-plate capacitor dielectric
+curation:
+  source_read: arXiv abstract
+  source_version: arXiv:2109.00015v2
+  tier: D
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: NbSe2 (capacitor)
+  junction_stack: Al/AlOx/Al
+  notes: NbSe2-hBN-NbSe2 parallel-plate capacitor; hBN loss tangent ~mid 1e-6
+measurements:
+- device: D1
+  quantity: T1
+  value: 25
+  unit: us
+  statistic: best
+  qualifier: '~'
+  data_location: Abstract
+  notes: Abstract says coherence time up to 25 us; proposal Sec. K states T1 up to 25 us

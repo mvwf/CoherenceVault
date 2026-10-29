@@ -1,0 +1,28 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: rigetti2012superconducting
+institution: IBM (verify)
+key_variable: Single-junction transmon in Cu waveguide cavity
+curation:
+  source_read: arXiv abstract
+  source_version: arXiv:1202.5533
+  tier: D
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D (Cu cavity)
+measurements:
+- device: D1
+  quantity: T1
+  value: 70
+  unit: us
+  statistic: reported
+  data_location: Abstract
+- device: D1
+  quantity: T2R
+  value: 95
+  unit: us
+  statistic: reported
+  data_location: Abstract

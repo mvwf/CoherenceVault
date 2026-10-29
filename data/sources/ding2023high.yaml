@@ -1,0 +1,24 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: ding2023high
+institution: MIT
+key_variable: Fluxonium pair with tunable transmon coupler
+curation:
+  source_read: arXiv abstract
+  source_version: arXiv:2304.06087v1
+  tier: D
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  n_devices: 2
+measurements:
+- device: D1
+  quantity: F2Q
+  value: 99.922
+  unit: percent
+  statistic: mean
+  uncertainty: 0.009
+  data_location: Abstract
+  notes: CZ, with reinforcement-learning calibration

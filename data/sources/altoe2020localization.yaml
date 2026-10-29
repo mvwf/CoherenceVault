@@ -1,0 +1,43 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: altoe2020localization
+institution: LBNL (verify)
+key_variable: Nb surface oxide removal
+curation:
+  source_read: arXiv PDF
+  source_version: arXiv:2012.07604
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si (high resistivity)
+  notes: Before oxide removal
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si (high resistivity)
+  notes: After oxide removal
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 940000.0
+  unit: '1'
+  statistic: median
+  data_location: Main text
+- device: D2
+  quantity: Qi_SP
+  value: 5300000.0
+  unit: '1'
+  statistic: median
+  data_location: Main text
+- device: D2
+  quantity: Qi_SP
+  value: 6000000.0
+  unit: '1'
+  statistic: best
+  data_location: Main text

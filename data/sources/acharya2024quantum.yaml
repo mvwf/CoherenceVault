@@ -1,0 +1,37 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: acharya2024quantum
+institution: Google Quantum AI
+key_variable: Surface code below threshold (Willow)
+curation:
+  source_read: arXiv PDF
+  source_version: arXiv:2408.13687
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: processor
+  n_devices: 105
+  notes: 105-qubit processor
+measurements:
+- device: D1
+  quantity: T1
+  value: 68
+  unit: us
+  statistic: mean
+  data_location: Main text
+- device: D1
+  quantity: T2CPMG
+  value: 89
+  unit: us
+  statistic: mean
+  data_location: Main text
+- device: D1
+  quantity: QEC_Lambda
+  value: 2.14
+  unit: '1'
+  statistic: reported
+  uncertainty: 0.02
+  data_location: Abstract

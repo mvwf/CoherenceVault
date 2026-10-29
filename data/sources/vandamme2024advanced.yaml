@@ -1,0 +1,61 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: vandamme2024advanced
+institution: imec
+key_variable: 300 mm CMOS pilot line, all-optical lithography
+curation:
+  source_read: arXiv full text via INSPIRE
+  source_version: arXiv:2403.01312
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: Si (>=3 kOhm cm), 300 mm wafers
+  junction_stack: Al/AlOx/Al
+  junction_method: overlap, 193 nm immersion lithography and RIE
+  n_devices: 400
+  notes: 393 of 400 functional
+measurements:
+- device: D1
+  quantity: T1
+  value: 75
+  unit: us
+  statistic: median
+  data_location: Main text
+  notes: Time-averaged, best qubit per die
+- device: D1
+  quantity: T1
+  value: 113
+  unit: us
+  statistic: best
+  data_location: Main text
+  notes: Time-averaged
+- device: D1
+  quantity: T1
+  value: 161
+  unit: us
+  statistic: max_single
+  data_location: Main text
+- device: D1
+  quantity: T2E
+  value: 245
+  unit: us
+  statistic: single
+  data_location: Main text
+- device: D1
+  quantity: yield
+  value: 98.25
+  unit: percent
+  statistic: reported
+  data_location: Main text
+- device: D1
+  quantity: Rn_RSD
+  value: 8
+  unit: percent
+  statistic: reported
+  data_location: Methods
+  notes: Across wafer; ~4% within die

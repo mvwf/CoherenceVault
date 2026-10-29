@@ -1,0 +1,67 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: bland2025transmons
+institution: Princeton University
+key_variable: Junction deposition vacuum (HV vs UHV) on alpha-Ta transmons
+curation:
+  source_read: arXiv HTML
+  source_version: arXiv:2503.14798v1
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: Si (high resistivity, >20 kOhm cm)
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation, HV and UHV variants
+  n_devices: 45
+  notes: 45 qubits on 9 chips measured over >3 days. T2E averages (1.2 +/- 0.4) x T1 for UHV-junction qubits.
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.68
+  unit: ms
+  statistic: best
+  uncertainty: 0.1
+  data_location: Main text
+  notes: Single qubit with Q = 2.5e7
+- device: D1
+  quantity: T1
+  value: 0.45
+  unit: ms
+  statistic: mean
+  uncertainty: 0.18
+  data_location: Main text
+  notes: Mean of time-averaged T1 across 45 qubits; uncertainty is spread
+- device: D1
+  quantity: T1
+  value: 1.0
+  unit: ms
+  statistic: time_avg
+  uncertainty: 0.01
+  data_location: Main text
+  notes: Best qubit, time-averaged
+- device: D1
+  quantity: Q
+  value: 25000000.0
+  unit: '1'
+  statistic: best
+  data_location: Main text
+- device: D1
+  quantity: Q
+  value: 9740000.0
+  unit: '1'
+  statistic: mean
+  data_location: Main text
+  notes: Mean over 45 qubits of time-averaged Q
+- device: D1
+  quantity: F1Q
+  value: 99.994
+  unit: percent
+  statistic: best
+  data_location: Main text
+  notes: Qubit 2, 40 ns pi/2 pulse, error (6.4 +/- 0.3)e-5

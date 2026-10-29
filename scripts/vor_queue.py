@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Write logs/vor_queue.csv: the curation to-do list, one row per (citekey, task).
+
+Tasks, in priority order:
+  sync_bib          bibliographic fields not yet verified against doi.org
+  confirm_pub       preprint with a publication hint; find the published version
+  check_vor         published, but numbers were read from a preprint and not yet checked
+  newer_arxiv       a newer arXiv version exists than the one numbers were read from
+  full_text         tier D (abstract only); re-extract from the full text
+  qualitative       no numeric measurements yet
+  human_verify      no person has checked the numbers yet
+"""
+from __future__ import annotations
+
+import csv
+import re
+
+from qvlib import LOG_DIR, load_sources, read_bib
+
+ORDER = ["sync_bib", "confirm_pub", "check_vor", "newer_arxiv", "full_text", "qualitative", "human_verify"]
+
+
+def main() -> None:
+    sources = load_sources()
+    _, bib = read_bib()
+    rows = []
+    for e in bib:
+        k, f = e["key"], e["fields"]
+        s = sources.get(k, {})
+        cur = s.get("curation", {})
+        if not str(f.get("qv_bib_status", "")).startswith("crossref_verified"):
+            rows.append((k, "sync_bib", f.get("qv_bib_status", "")))
+        if f.get("qv_status") == "preprint_with_publication_hint":
+            rows.append((k, "confirm_pub", f.get("qv_publication_hint", "")))
+        if f.get("qv_status") == "published" and f.get("qv_vor_checked") != "yes":
+            rows.append((k, "check_vor", f"numbers from {f.get('qv_extracted_from')}"))
+        m_read = re.search(r"v(\d+)$", f.get("qv_extracted_from", ""))
+        m_last = re.search(r"v(\d+)$", f.get("qv_arxiv_latest", ""))
+        if m_last and (not m_read or int(m_last.group(1)) > int(m_read.group(1))) and "VoR" not in f.get("qv_extracted_from", ""):
+            rows.append((k, "newer_arxiv", f"read {f.get('qv_extracted_from')}, latest {f.get('qv_arxiv_latest')}"))
+        if cur.get("tier") == "D":
+            rows.append((k, "full_text", "abstract only"))
+        if not s.get("measurements"):
+            rows.append((k, "qualitative", "no numeric values"))
+        if not cur.get("human_verified"):
+            rows.append((k, "human_verify", ""))
+    rows.sort(key=lambda r: (ORDER.index(r[1]), r[0]))
+    LOG_DIR.mkdir(exist_ok=True)
+    out = LOG_DIR / "vor_queue.csv"
+    with open(out, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["citekey", "task", "detail"])
+        w.writerows(rows)
+    counts = {t: sum(r[1] == t for r in rows) for t in ORDER}
+    print("\n".join(f"{t:<14}{n}" for t, n in counts.items()))
+    print(f"-> {out}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,67 @@
+# Q-Vault controlled vocabulary. scripts/validate.py enforces everything in this file.
+# To add a term, add it here in the same commit as the record that needs it, and say why
+# in the commit message. Keep terms short, lowercase where possible, and never rename one.
+
+tiers:
+  A: Raw data available and refit by Q-Vault (or born-digital MARQUIS/testbed data)
+  B: Value read from the full text, a table, or the supplement
+  C: Value digitized from a figure
+  D: Value read from the abstract only
+
+device_types:
+  - transmon
+  - fluxonium
+  - flux_qubit
+  - gatemon
+  - resonator_cpw
+  - resonator_lumped
+  - resonator_stripline
+  - cavity_3d
+  - junction_array
+  - material_probe
+  - other
+
+# quantity -> allowed units. Times are converted to seconds in data/build.
+quantities:
+  T1:            {units: [ns, us, ms, s], meaning: Energy relaxation time (photon lifetime for cavities)}
+  T2R:           {units: [ns, us, ms, s], meaning: Ramsey (free induction) coherence time, often written T2*}
+  T2E:           {units: [ns, us, ms, s], meaning: Hahn echo coherence time}
+  T2CPMG:        {units: [ns, us, ms, s], meaning: CPMG coherence time, put pulse number in notes}
+  T2DD:          {units: [ns, us, ms, s], meaning: Other dynamical decoupling coherence time}
+  T2:            {units: [ns, us, ms, s], meaning: Coherence time with protocol NOT stated in the source}
+  Q:             {units: ['1'], meaning: Qubit quality factor 2*pi*f*T1}
+  Qi_SP:         {units: ['1'], meaning: Resonator internal Q near single-photon occupancy}
+  Qi_LP:         {units: ['1'], meaning: Resonator internal Q at low power when photon number is not stated}
+  Qi_HP:         {units: ['1'], meaning: Resonator internal Q at high power (TLS saturated)}
+  tan_delta:     {units: ['1'], meaning: Loss tangent, state interface or bulk and model in notes}
+  F1Q:           {units: [percent], meaning: Single-qubit gate fidelity, state method in notes}
+  F2Q:           {units: [percent], meaning: Two-qubit gate fidelity, state gate and method in notes}
+  readout_error: {units: [percent], meaning: Readout assignment error}
+  QEC_Lambda:    {units: ['1'], meaning: Logical error suppression factor per distance step}
+  n_qp:          {units: ['1'], meaning: Average number of quasiparticles}
+  x_qp:          {units: ['1'], meaning: Normalized quasiparticle density}
+  yield:         {units: [percent], meaning: Fraction of functional devices}
+  Rn_RSD:        {units: [percent], meaning: Relative standard deviation of junction normal resistance}
+  Ic_RSD:        {units: [percent], meaning: Relative standard deviation of junction critical current}
+  freq_RSD:      {units: [percent], meaning: Relative standard deviation of qubit frequency}
+
+statistics:
+  best: Best time-averaged or representative value for the best device
+  max_single: Largest single measurement (one fit, one trace)
+  min: Smallest value reported
+  median: Median over devices (or over time if stated in notes)
+  mean: Mean over devices (or over time if stated in notes)
+  time_avg: Average over repeated measurements of one device
+  p90: 90th percentile over devices
+  p10: 10th percentile over devices
+  single: One measurement of one device
+  typical: Source says typical or reproducible without a statistic
+  reported: Source gives a value with no statistic
+  bound: Upper or lower bound, set qualifier
+  fit_parameter: Parameter extracted from a model fit
+
+qualifiers: ['>', '<', '~']
+
+source_statuses: [published, preprint, preprint_with_publication_hint]
+
+measurement_statuses: [current, superseded]

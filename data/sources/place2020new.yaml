@@ -3,7 +3,7 @@ citekey: place2020new
 institution: Princeton University
 key_variable: Base metal Ta vs Nb
 curation:
-  source_read: Published full text (PMC)
+  source_read: Published full text (PMC), then VoR PDF and Supplementary Information PDF for the series
   source_version: VoR
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
@@ -22,6 +22,13 @@ devices:
   freq_GHz_max: 5.5
   n_devices: 17
   notes: Abstract reports 17 devices; 8 shown in Fig. 2; 21 listed in SI table
+  labels: ['1a', '1b', '2a', '2b', '2c', '2d', '3', '4', '5', '6', '7a', '7b', '8', '9', '10', '11a', '11b', '11c', '12', '13a', '13b', '14', '15', '16', '17', '18']
+  label_notes: >-
+    Labels are Supplementary Table 1 rows. A letter marks another thermal cycle of the same device.
+    Process flags per row (P Purcell filter, A Al coated enclosure, M Mylar shielding, C piranha clean,
+    S sapphire etch, W optimized wet etch, L enclosure lid removed, T thin Al layer; geometry double pad
+    unless noted). 1a 1b none. 2a P. 2b 2c 2d 3 PAM. 4 5 6 7a 7b 8 PAMC. 9 10 PAMCS. 11a 12 PAMCSW.
+    11b 11c PAMCSWL. 13a 13b 14 PAMCSW single pad. 15 16 PAMCWL. 17 PAMCSWL. 18 PAMCWLT.
 - id: D2
   type: transmon
   architecture: 2D
@@ -29,7 +36,21 @@ devices:
   substrate: c-plane sapphire
   junction_stack: Al/AlOx/Al
   junction_method: Manhattan
-  notes: Nb control sputtered at 500 C
+  notes: Nb control sputtered at 500 C (Nb2). Nb1 was heated to 350 C then cooled for 20 minutes before
+    deposition (Supplementary Table 1 caption)
+  labels: [Nb1, Nb2]
+  label_notes: Nb1 no process flags. Nb2 Purcell filter, Al coated enclosure, Mylar shielding. Both double pad.
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  substrate: high-resistivity Si
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  n_devices: 1
+  notes: About 200 nm Ta on high-resistivity Si (Supplementary Table 1 caption). Purcell filter, Al coated
+    enclosure, Mylar shielding, double pad
+  labels: [Si1]
 measurements:
 - device: D1
   quantity: T1
@@ -39,6 +60,7 @@ measurements:
   uncertainty: 0.01
   data_location: Main text, Device 18
   notes: Single-exponential fit
+  labels: ['18']
 - device: D1
   quantity: T1
   value: 0.23
@@ -46,6 +68,7 @@ measurements:
   statistic: mean
   data_location: Fig. 2b
   notes: Mean of time-averaged T1 across 8 devices
+  labels: ['11a', '11b', '11c', '12', '13a', '13b', '14', '15', '16', '17', '18']
 - device: D1
   quantity: T2E
   value: 0.2
@@ -54,6 +77,7 @@ measurements:
   uncertainty: 0.03
   data_location: Main text
   notes: Best device
+  labels: ['18']
 - device: D1
   quantity: T2CPMG
   value: 0.38
@@ -62,6 +86,7 @@ measurements:
   uncertainty: 0.11
   data_location: Main text
   notes: Best device
+  labels: ['18']
 - device: D2
   quantity: T1
   value: 79
@@ -69,3 +94,309 @@ measurements:
   statistic: best
   uncertainty: 1
   data_location: Main text
+  labels: [Nb2]
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: 'us'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - ['1a', 98, 2]
+  - ['1b', 127, 4]
+  - ['2a', 150, 2]
+  - ['2b', 157, 19]
+  - ['2c', 147, 15]
+  - ['2d', 171, 26]
+  - ['3', 146, 2]
+  - ['4', 200, 11]
+  - ['5', 146, 9]
+  - ['6', 58, 2]
+  - ['7a', 166, 1]
+  - ['7b', 184, 18]
+  - ['8', 135, 1]
+  - ['9', 127, 1]
+  - ['10', 139, 3]
+  - ['11a', 212, 11]
+  - ['11b', 273, 27]
+  - ['11c', 257, 19]
+  - ['12', 253, 11]
+  - ['13a', 288, 35]
+  - ['13b', 247, 22]
+  - ['14', 154, 9]
+  - ['15', 194, 13]
+  - ['16', 247, 14]
+  - ['17', 205, 8]
+  - ['18', 303, 32]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Average T1. Error is the standard deviation of repeated measurements unless noted. Rows with three or fewer repeated measurements, error from fit propagation: 1a, 1b, 2a, 3, 6, 7a, 8, 9, 10, 13b. Fit not constrained to a normalized offset: 1a, 1b, 2d, 7b, 13b, 14.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: 'us'
+  statistic: max_single
+  columns: [label, value]
+  points:
+  - ['1a', 99]
+  - ['1b', 130]
+  - ['2a', 151]
+  - ['2b', 179]
+  - ['2c', 181]
+  - ['2d', 223]
+  - ['3', 151]
+  - ['4', 219]
+  - ['5', 169]
+  - ['6', 58]
+  - ['7a', 176]
+  - ['7b', 220]
+  - ['8', 135]
+  - ['9', 133]
+  - ['10', 139]
+  - ['11a', 255]
+  - ['11b', 303]
+  - ['11c', 301]
+  - ['12', 290]
+  - ['13a', 351]
+  - ['13b', 277]
+  - ['14', 175]
+  - ['15', 215]
+  - ['16', 283]
+  - ['17', 217]
+  - ['18', 362]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Max T1. Fit not constrained to a normalized offset: 1a, 1b, 2d, 7b, 13b, 14.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - ['1a', 1900000]
+  - ['1b', 2500000]
+  - ['2a', 4200000]
+  - ['2b', 4400000]
+  - ['2c', 4100000]
+  - ['2d', 4800000]
+  - ['3', 3600000]
+  - ['4', 5300000]
+  - ['5', 4400000]
+  - ['6', 1800000]
+  - ['7a', 5400000]
+  - ['7b', 6100000]
+  - ['8', 4500000]
+  - ['9', 3000000]
+  - ['10', 3900000]
+  - ['11a', 5200000]
+  - ['11b', 6700000]
+  - ['11c', 6200000]
+  - ['12', 6000000]
+  - ['13a', 6600000]
+  - ['13b', 5600000]
+  - ['14', 4000000]
+  - ['15', 4600000]
+  - ['16', 5500000]
+  - ['17', 5000000]
+  - ['18', 7100000]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Q = omega_q T1 from average T1, computed by the authors and printed in millions.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: 'us'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - ['2b', 98, 8]
+  - ['4', 40, 4]
+  - ['5', 47, 5]
+  - ['7a', 18, 1]
+  - ['11a', 41, 1]
+  - ['11b', 101, 5]
+  - ['11c', 68, 6]
+  - ['12', 53, 2]
+  - ['13a', 68, 6]
+  - ['17', 58, 1]
+  - ['18', 105, 3]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Average T2R. Rows with three or fewer repeated measurements, error from fit propagation: 7a, 13a, 17, 18.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: 'us'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - ['2b', 153, 12]
+  - ['4', 44, 7]
+  - ['5', 76, 7]
+  - ['7a', 49, 1]
+  - ['11a', 53, 4]
+  - ['11b', 144, 9]
+  - ['11c', 87, 9]
+  - ['12', 71, 2]
+  - ['14', 18, 1]
+  - ['15', 123, 7]
+  - ['16', 62, 2]
+  - ['17', 78, 4]
+  - ['18', 201, 28]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Average T2E. Rows with three or fewer repeated measurements, error from fit propagation: 7a, 14.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: T2CPMG
+  unit: 'us'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - ['11c', 281, 20]
+  - ['16', 122, 4]
+  - ['17', 93, 6]
+  - ['18', 377, 111]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Time-averaged dynamical decoupling coherence at an optimal gate number (pulse number not stated). Rows with three or fewer repeated measurements, error from fit propagation: 16, 17.
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: 'us'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - ['Nb1', 23, 1]
+  - ['Nb2', 79, 1]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Average T1. Rows with three or fewer repeated measurements, error from fit propagation: Nb1, Nb2. Fit not constrained to a normalized offset: Nb1.
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: 'us'
+  statistic: max_single
+  columns: [label, value]
+  points:
+  - ['Nb1', 23]
+  - ['Nb2', 82]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Max T1. Fit not constrained to a normalized offset: Nb1.
+- id: S9
+  device: D2
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - ['Nb1', 400000]
+  - ['Nb2', 2000000]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Q = omega_q T1 from average T1, computed by the authors and printed in millions.
+- id: S10
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: 'us'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - ['Nb1', 42, 1]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Average T2E. Rows with three or fewer repeated measurements, error from fit propagation: Nb1.
+- id: S11
+  device: D3
+  kind: per_device
+  quantity: T1
+  unit: 'us'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - ['Si1', 118, 2]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Average T1. Rows with three or fewer repeated measurements, error from fit propagation: Si1.
+- id: S12
+  device: D3
+  kind: per_device
+  quantity: T1
+  unit: 'us'
+  statistic: max_single
+  columns: [label, value]
+  points:
+  - ['Si1', 124]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Max T1.
+- id: S13
+  device: D3
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - ['Si1', 2300000]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Q = omega_q T1 from average T1, computed by the authors and printed in millions.
+- id: S14
+  device: D3
+  kind: per_device
+  quantity: T2R
+  unit: 'us'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - ['Si1', 44, 2]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: >-
+    Average T2R. Rows with three or fewer repeated measurements, error from fit propagation: Si1.
+pending_figures:
+- {figure: Fig. 2a, what: T1 and T2CPMG of Device 18 over time}
+- {figure: Fig. 2b, what: T1 time-series box plots for Devices 11 to 18 (median and quartiles)}
+- {figure: Fig. 2d, what: T2CPMG of Device 11 vs number of CPMG gates}
+- {figure: Supplementary Fig. 11, what: Noise spectral density from dynamical decoupling}

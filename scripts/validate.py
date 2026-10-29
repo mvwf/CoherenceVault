@@ -20,6 +20,14 @@ from qvlib import (CANDIDATES_PATH, SERIES_DIR, T2_QUANTITIES, load_sources, loa
 REQ_SOURCE = ["citekey", "curation", "devices", "measurements"]
 REQ_DEVICE = ["id", "type"]
 REQ_MEAS = ["device", "quantity", "value", "unit", "statistic", "data_location"]
+# PyYAML reads YAML 1.1, where 6.57e6 and 8e-4 are strings. A float needs a point and a signed exponent.
+YAML11_HINT = re.compile(r"^[+-]?\d+(\.\d*)?[eE][+-]?\d+$")
+
+
+def num_error(v) -> str:
+    return " (write it as 6.57e+6 or 8.0e-4, because YAML 1.1 reads 6.57e6 as text)" if isinstance(v, str) and YAML11_HINT.match(v) else ""
+
+
 REQ_SERIES = ["id", "device", "kind", "quantity", "unit", "columns", "method", "data_location"]
 PEAK_STATS = ("best", "max_single", "single")
 # Per-label T2 <= 2 T1 also holds for time averages, because it holds for every pair that is averaged.
@@ -132,9 +140,9 @@ def check_series(stem: str, s: dict, devs: dict, vocab: dict, E, W) -> None:
         for j, p in enumerate(pts):
             v = p.get("value")
             if not isinstance(v, (int, float)) or isinstance(v, bool) or v <= 0:
-                E(stem, f"{tag} point {j}: value must be a positive number")
+                E(stem, f"{tag} point {j}: value must be a positive number{num_error(v)}")
             if "x" in cols and (not isinstance(p.get("x"), (int, float)) or isinstance(p.get("x"), bool)):
-                E(stem, f"{tag} point {j}: x must be a number")
+                E(stem, f"{tag} point {j}: x must be a number{num_error(p.get('x'))}")
             e = p.get("err")
             if e is not None and (not isinstance(e, (int, float)) or e < 0):
                 E(stem, f"{tag} point {j}: err must be a non-negative number or empty")
@@ -174,7 +182,7 @@ def check_series(stem: str, s: dict, devs: dict, vocab: dict, E, W) -> None:
 def check_summaries(stem: str, s: dict, W) -> None:
     """Warn when a stated median or mean disagrees with the per_device series of the same device."""
     series = [x for x in s.get("series") or [] if x.get("kind") == "per_device"
-              and x.get("status", "current") == "current"]
+              and x.get("status", "current") == "current" and x.get("statistic", "single") in ("single", "time_avg")]
     for m in s.get("measurements") or []:
         st = m.get("statistic")
         if st not in ("median", "mean") or m.get("status", "current") != "current" or m.get("qualifier"):
@@ -182,8 +190,10 @@ def check_summaries(stem: str, s: dict, W) -> None:
         for x in series:
             if x.get("device") != m.get("device") or x.get("quantity") != m.get("quantity"):
                 continue
+            only = set(map(str, m.get("labels") or []))
             try:
-                vals = [to_si(p["value"], x["unit"]) for p in series_points(stem, x)]
+                vals = [to_si(p["value"], x["unit"]) for p in series_points(stem, x)
+                        if not only or str(p.get("label")) in only]
             except (OSError, KeyError, TypeError):
                 continue
             if not vals or not all(isinstance(v, (int, float)) for v in vals):
@@ -282,9 +292,13 @@ def main() -> int:
             if m.get("status", "current") not in vocab["measurement_statuses"]:
                 E(stem, f"{tag}: status '{m.get('status')}' not in vocab")
             check_conditions(m.get("conditions"), tag, vocab, lambda msg: E(stem, msg))
+            dl = set((devs.get(m.get("device")) or {}).get("labels") or [])
+            for lb in m.get("labels") or []:
+                if str(lb) not in dl:
+                    E(stem, f"{tag}: label '{lb}' not in device {m.get('device')} labels")
             v = m.get("value")
             if not isinstance(v, (int, float)) or v <= 0:
-                E(stem, f"{tag}: value must be a positive number")
+                E(stem, f"{tag}: value must be a positive number{num_error(v)}")
                 continue
             if m.get("status", "current") != "current":
                 continue

@@ -74,6 +74,7 @@ def _parse_arxiv_entry(entry: ET.Element) -> dict:
         if v:
             out[key] = " ".join(v.split())
     out["title"] = " ".join(entry.findtext("a:title", default="", namespaces=ATOM).split())
+    out["summary"] = " ".join(entry.findtext("a:summary", default="", namespaces=ATOM).split())
     out["authors"] = [a.findtext("a:name", default="", namespaces=ATOM) for a in entry.findall("a:author", ATOM)]
     return out
 

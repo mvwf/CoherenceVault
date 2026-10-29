@@ -1,0 +1,36 @@
+name: Suggest a paper
+description: Point Q-Vault at a paper (or dataset) that reports superconducting qubit or resonator coherence or loss data.
+title: "Suggest: "
+labels: [paper-suggestion]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Paste a DOI, an arXiv ID or a link. A bot looks the paper up, checks it is not already in Q-Vault, and
+        opens a pull request that adds it to the intake queue. A curator then extracts its numbers.
+  - type: input
+    id: identifier
+    attributes:
+      label: DOI, arXiv ID or link
+      placeholder: 10.1103/PhysRevX.13.041005  or  2301.07848  or  https://arxiv.org/abs/2301.07848
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: What data does it report?
+      description: For example T1 of 20 transmons in a table, Qi vs photon number, loss tangents, T1 vs time.
+  - type: input
+    id: dataset
+    attributes:
+      label: Raw data or dataset link
+      description: Zenodo, figshare, Dryad or a repository, if the authors shared data.
+  - type: dropdown
+    id: author
+    attributes:
+      label: Are you an author?
+      options: ["No", "Yes", "Yes, and I can share the raw data"]
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?

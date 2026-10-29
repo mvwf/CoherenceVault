@@ -1,0 +1,45 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: tuokkola2024methods
+institution: Aalto University / VTT (from search results, verify)
+key_variable: Design, fabrication and setup for high coherence
+curation:
+  source_read: arXiv abstract
+  source_version: arXiv:2407.18778v1
+  tier: D
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 2.9
+  freq_GHz_max: 2.9
+  n_devices: 1
+measurements:
+- device: D1
+  quantity: T1
+  value: 425
+  unit: us
+  statistic: median
+  data_location: Abstract
+- device: D1
+  quantity: T1
+  value: 666
+  unit: us
+  statistic: best
+  uncertainty: 33
+  data_location: Abstract
+- device: D1
+  quantity: T2E
+  value: 541
+  unit: us
+  statistic: median
+  data_location: Abstract
+- device: D1
+  quantity: T2E
+  value: 1057
+  unit: us
+  statistic: best
+  uncertainty: 138
+  data_location: Abstract

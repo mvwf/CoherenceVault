@@ -1,0 +1,57 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: kono2023mechanically
+institution: EPFL
+key_variable: Mechanical shocks from pulse tube and correlated errors
+curation:
+  source_read: arXiv PDF
+  source_version: arXiv:2305.02591v1
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: float-zone Si (100), >10 kOhm cm
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 4.794
+  freq_GHz_max: 6.231
+  n_devices: 4
+measurements:
+- device: D1
+  quantity: T1
+  value: 0.45
+  unit: ms
+  statistic: best
+  uncertainty: 0.04
+  data_location: Fig. 1e, Q0
+- device: D1
+  quantity: T1
+  value: 0.21
+  unit: ms
+  statistic: time_avg
+  uncertainty: 0.06
+  data_location: Table I, Q0
+- device: D1
+  quantity: T2R
+  value: 0.18
+  unit: ms
+  statistic: best
+  uncertainty: 0.02
+  data_location: Main text, Q0
+- device: D1
+  quantity: T2E
+  value: 0.37
+  unit: ms
+  statistic: best
+  uncertainty: 0.08
+  data_location: Main text, Q0
+- device: D1
+  quantity: T2E
+  value: 0.29
+  unit: ms
+  statistic: time_avg
+  uncertainty: 0.09
+  data_location: Table I, Q0

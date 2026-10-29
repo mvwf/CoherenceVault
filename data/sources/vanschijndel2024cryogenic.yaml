@@ -1,0 +1,35 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: vanschijndel2024cryogenic
+institution: UC Santa Barbara
+key_variable: Cryogenic (<20 K) Ta growth
+curation:
+  source_read: arXiv abstract
+  source_version: arXiv:2405.12417
+  tier: D
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: Si (111)
+- id: D2
+  type: resonator_cpw
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: sapphire (0001)
+measurements:
+- device: D1
+  quantity: Qi_LP
+  value: 1900000.0
+  unit: '1'
+  statistic: reported
+  data_location: Abstract
+- device: D2
+  quantity: Qi_LP
+  value: 700000.0
+  unit: '1'
+  statistic: reported
+  data_location: Abstract

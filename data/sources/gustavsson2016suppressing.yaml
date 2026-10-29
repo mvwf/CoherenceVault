@@ -1,0 +1,41 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: gustavsson2016suppressing
+institution: MIT
+key_variable: Quasiparticle pumping
+curation:
+  source_read: arXiv PDF
+  source_version: arXiv:1612.08462
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  freq_GHz_min: 5.4
+  freq_GHz_max: 5.4
+  n_devices: 1
+  notes: Device A
+measurements:
+- device: D1
+  quantity: T1
+  value: 8
+  unit: us
+  statistic: single
+  data_location: Fig. 1
+  notes: 1/e decay before pumping
+- device: D1
+  quantity: T1
+  value: 26
+  unit: us
+  statistic: single
+  data_location: Fig. 1
+  notes: After 40 pump pulses
+- device: D1
+  quantity: n_qp
+  value: 2.2
+  unit: '1'
+  statistic: mean
+  qualifier: '~'
+  data_location: Main text
+  notes: Before pumping; ~0.5 after

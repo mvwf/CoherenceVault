@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Build the flat views of Q-Vault from data/sources + bib/qvault.bib.
+
+Outputs (never edit these by hand):
+  data/build/qvault_measurements.csv   one row per measurement, joined with device and citation
+  data/build/qvault_sources.csv        one row per source
+  data/build/qvault_series_points.csv  one row per series point, joined with device and citation
+  data/build/qvault_series_summary.csv derived count, min, median, mean, max of each per_device series
+  data/build/qvault.sqlite             tables: sources, devices, measurements, series_points,
+                                       series_summary (gitignored)
+"""
+from __future__ import annotations
+
+import csv
+import sqlite3
+import statistics
+
+from qvlib import BUILD_DIR, load_sources, load_vocab, read_bib, series_points, to_si
+
+SRC_COLS = ["citekey", "first_author", "year", "title", "journal", "volume", "pages", "doi", "arxiv",
+            "qv_status", "qv_extracted_from", "qv_vor_checked", "tier", "human_verified", "institution",
+            "key_variable", "proposal_ref", "n_devices_records", "n_measurements", "n_series"]
+DEV_COLS = ["citekey", "device_id", "type", "architecture", "base_metal", "base_metal_phase", "substrate",
+            "junction_stack", "junction_method", "freq_GHz_min", "freq_GHz_max", "n_devices", "device_notes"]
+COND_COLS = list(load_vocab()["conditions"])
+MEAS_COLS = ["citekey", "device_id", "quantity", "value", "unit", "value_si", "statistic", "qualifier",
+             "uncertainty", "uncertainty_si", "data_location", "source_version", "status", "tier", "notes"] + COND_COLS
+POINT_COLS = ["citekey", "series_id", "device_id", "kind", "quantity", "label", "x_variable", "x", "x_unit", "x_si",
+              "value", "unit", "value_si", "err", "err_si", "qualifier", "statistic", "method", "tier",
+              "data_location", "source_version", "status"] + COND_COLS
+# n_qualified counts bound or approximate points (> < ~), which enter the statistics at their stated value.
+SUMMARY_COLS = ["citekey", "series_id", "device_id", "quantity", "statistic", "unit_si", "n", "n_qualified", "min_si", "median_si",
+                "mean_si", "max_si", "method", "tier", "status", "derived"]
+
+
+def first_author(author: str) -> str:
+    a = author.split(" and ")[0].strip("{} ")
+    return a.split(",")[0]
+
+
+def main() -> None:
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    sources = load_sources()
+    _, bib = read_bib()
+    bibmap = {e["key"]: e["fields"] for e in bib}
+    src_rows, dev_rows, meas_rows, point_rows, summary_rows = [], [], [], [], []
+    for key, s in sources.items():
+        b = bibmap.get(key, {})
+        cur = s.get("curation", {})
+        src_rows.append({
+            "citekey": key, "first_author": first_author(b.get("author", "")), "year": b.get("year"),
+            "title": b.get("title"), "journal": b.get("journal"), "volume": b.get("volume"), "pages": b.get("pages"),
+            "doi": b.get("doi"), "arxiv": b.get("eprint"), "qv_status": b.get("qv_status"),
+            "qv_extracted_from": b.get("qv_extracted_from"), "qv_vor_checked": b.get("qv_vor_checked"),
+            "tier": cur.get("tier"), "human_verified": cur.get("human_verified"), "institution": s.get("institution"),
+            "key_variable": s.get("key_variable"), "proposal_ref": b.get("qv_proposal_ref"),
+            "n_devices_records": len(s.get("devices") or []), "n_measurements": len(s.get("measurements") or []),
+            "n_series": len(s.get("series") or []),
+        })
+        devs = {}
+        for d in s.get("devices") or []:
+            row = {"citekey": key, "device_id": d.get("id"), "device_notes": d.get("notes")}
+            row.update({c: d.get(c) for c in DEV_COLS if c not in row})
+            dev_rows.append(row)
+            devs[d.get("id")] = row
+        for m in s.get("measurements") or []:
+            unc = m.get("uncertainty")
+            meas_rows.append({
+                "citekey": key, "device_id": m.get("device"), "quantity": m.get("quantity"), "value": m.get("value"),
+                "unit": m.get("unit"), "value_si": to_si(m["value"], m["unit"]), "statistic": m.get("statistic"),
+                "qualifier": m.get("qualifier"), "uncertainty": unc,
+                "uncertainty_si": to_si(unc, m["unit"]) if unc is not None else None,
+                "data_location": m.get("data_location"),
+                "source_version": m.get("source_version", cur.get("source_version")),
+                "status": m.get("status", "current"), "tier": cur.get("tier"), "notes": m.get("notes"),
+                **{c: (m.get("conditions") or {}).get(c) for c in COND_COLS},
+            })
+        for x in s.get("series") or []:
+            pts = series_points(key, x)
+            xv = x.get("x") or {}
+            # Digitized points are Tier C whatever the record tier, because they were read off a figure.
+            tier = "C" if x.get("method") == "digitized" else cur.get("tier")
+            base = {"citekey": key, "series_id": x.get("id"), "device_id": x.get("device"), "kind": x.get("kind"),
+                    "quantity": x.get("quantity"), "x_variable": xv.get("variable"), "x_unit": xv.get("unit"),
+                    "unit": x.get("unit"), "statistic": x.get("statistic", "single"), "method": x.get("method"),
+                    "tier": tier, "data_location": x.get("data_location"),
+                    "source_version": x.get("source_version", cur.get("source_version")),
+                    "status": x.get("status", "current"),
+                    **{c: (x.get("conditions") or {}).get(c) for c in COND_COLS}}
+            for p in pts:
+                lb = p.get("label", x.get("label"))
+                if isinstance(lb, float) and lb.is_integer():
+                    lb = int(lb)
+                err = p.get("err")
+                point_rows.append({**base, "label": lb, "x": p.get("x"),
+                                   "x_si": to_si(p["x"], xv.get("unit")) if p.get("x") is not None else None,
+                                   "value": p["value"], "value_si": to_si(p["value"], x["unit"]),
+                                   "err": err, "err_si": to_si(err, x["unit"]) if err is not None else None,
+                                   "qualifier": p.get("qualifier") or None})
+            if x.get("kind") == "per_device":
+                vals = [to_si(p["value"], x["unit"]) for p in pts]
+                summary_rows.append({
+                    "citekey": key, "series_id": x.get("id"), "device_id": x.get("device"),
+                    "quantity": x.get("quantity"), "statistic": x.get("statistic", "single"),
+                    "unit_si": "s" if x["unit"] in ("ns", "us", "ms", "s") else ("1/s" if x["unit"].startswith("1/") else x["unit"]),
+                    "n": len(vals), "n_qualified": sum(1 for p in pts if p.get("qualifier")), "min_si": min(vals), "median_si": statistics.median(vals),
+                    "mean_si": statistics.fmean(vals), "max_si": max(vals), "method": x.get("method"),
+                    "tier": tier, "status": x.get("status", "current"), "derived": "yes",
+                })
+
+    # Flat literature view: measurement + device + citation in one row
+    flat_cols = MEAS_COLS + [c for c in DEV_COLS if c not in ("citekey", "device_id")] + \
+        ["first_author", "year", "journal", "doi", "arxiv", "qv_status"]
+    devkey = {(r["citekey"], r["device_id"]): r for r in dev_rows}
+    srckey = {r["citekey"]: r for r in src_rows}
+    with open(BUILD_DIR / "qvault_measurements.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=flat_cols)
+        w.writeheader()
+        for m in meas_rows:
+            row = dict(m)
+            row.update({c: devkey.get((m["citekey"], m["device_id"]), {}).get(c) for c in DEV_COLS if c not in ("citekey", "device_id")})
+            row.update({c: srckey[m["citekey"]].get(c) for c in ["first_author", "year", "journal", "doi", "arxiv", "qv_status"]})
+            w.writerow(row)
+    with open(BUILD_DIR / "qvault_sources.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=SRC_COLS)
+        w.writeheader()
+        w.writerows(src_rows)
+    point_flat = POINT_COLS + [c for c in DEV_COLS if c not in ("citekey", "device_id")] + \
+        ["first_author", "year", "journal", "doi", "arxiv"]
+    with open(BUILD_DIR / "qvault_series_points.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=point_flat)
+        w.writeheader()
+        for p in point_rows:
+            row = dict(p)
+            row.update({c: devkey.get((p["citekey"], p["device_id"]), {}).get(c) for c in DEV_COLS if c not in ("citekey", "device_id")})
+            row.update({c: srckey[p["citekey"]].get(c) for c in ["first_author", "year", "journal", "doi", "arxiv"]})
+            w.writerow(row)
+    with open(BUILD_DIR / "qvault_series_summary.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=SUMMARY_COLS)
+        w.writeheader()
+        w.writerows(summary_rows)
+
+    db = BUILD_DIR / "qvault.sqlite"
+    db.unlink(missing_ok=True)
+    con = sqlite3.connect(db)
+    for name, cols, rows in (("sources", SRC_COLS, src_rows), ("devices", DEV_COLS, dev_rows), ("measurements", MEAS_COLS, meas_rows),
+                             ("series_points", POINT_COLS, point_rows), ("series_summary", SUMMARY_COLS, summary_rows)):
+        con.execute(f"CREATE TABLE {name} ({', '.join(cols)})")
+        con.executemany(f"INSERT INTO {name} VALUES ({', '.join('?' for _ in cols)})",
+                        [[None if r.get(c) is None else (r[c] if isinstance(r[c], (int, float)) else str(r[c])) for c in cols] for r in rows])
+    con.commit()
+    con.close()
+    print(f"built {len(src_rows)} sources, {len(dev_rows)} devices, {len(meas_rows)} measurements, "
+          f"{len(point_rows)} series points -> {BUILD_DIR}")
+
+
+if __name__ == "__main__":
+    main()

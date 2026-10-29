@@ -1,0 +1,62 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: milul2023superconducting
+institution: null
+key_variable: High-purity Nb cavity with BCP etch
+curation:
+  source_read: arXiv PDF
+  source_version: arXiv:2302.06442 (latest as of 2026-10-29)
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  base_metal: Nb (RRR >=300)
+  freq_GHz_min: 4.3
+  freq_GHz_max: 4.3
+  n_devices: 1
+  notes: BCP-etched, no vacuum anneal
+- id: D2
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 3.1
+  freq_GHz_max: 3.1
+  n_devices: 1
+measurements:
+- device: D1
+  quantity: T1
+  value: 25.6
+  unit: ms
+  statistic: single
+  uncertainty: 0.2
+  data_location: Main text
+  notes: Single-photon
+- device: D1
+  quantity: T2R
+  value: 34
+  unit: ms
+  statistic: single
+  uncertainty: 1
+  data_location: Main text
+- device: D2
+  quantity: T1
+  value: 110
+  unit: us
+  statistic: single
+  data_location: Table I
+- device: D2
+  quantity: T2R
+  value: 16
+  unit: us
+  statistic: single
+  data_location: Table I
+- device: D2
+  quantity: T2E
+  value: 80
+  unit: us
+  statistic: single
+  data_location: Table I

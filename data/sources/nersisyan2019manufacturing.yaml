@@ -1,0 +1,65 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: nersisyan2019manufacturing
+institution: Rigetti
+key_variable: Substrate HMDS, etch profile and junction contact
+curation:
+  source_read: arXiv full text (ar5iv)
+  source_version: arXiv:1901.08042
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  n_devices: 8
+  notes: Control process
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si (HMDS)
+  junction_stack: Al/AlOx/Al
+  n_devices: 24
+  notes: HMDS-treated
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  n_devices: 24
+  notes: End-to-end optimized process
+measurements:
+- device: D1
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: mean
+  uncertainty: 9
+  data_location: Main text
+- device: D2
+  quantity: T1
+  value: 70
+  unit: us
+  statistic: mean
+  uncertainty: 22
+  data_location: Main text
+- device: D3
+  quantity: T1
+  value: 76
+  unit: us
+  statistic: mean
+  uncertainty: 13
+  data_location: Main text
+- device: D3
+  quantity: T1
+  value: 114
+  unit: us
+  statistic: best
+  uncertainty: 19
+  data_location: Main text

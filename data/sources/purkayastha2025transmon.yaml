@@ -1,0 +1,47 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: purkayastha2025transmon
+institution: University of Pittsburgh
+key_variable: Sn-InAs nanowire junction
+curation:
+  source_read: arXiv HTML
+  source_version: arXiv:2508.04007v1
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: gatemon
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: Si (>5 kOhm cm)
+  junction_stack: Sn/InAs nanowire/Sn
+  junction_method: shadow-defined
+  freq_GHz_min: 3.5
+  freq_GHz_max: 6.6
+  n_devices: 2
+measurements:
+- device: D1
+  quantity: T1
+  value: 26.9
+  unit: us
+  statistic: best
+  uncertainty: 0.7
+  data_location: Main text
+  notes: Qubit A at 3.494 GHz
+- device: D1
+  quantity: T2E
+  value: 1.8
+  unit: us
+  statistic: best
+  uncertainty: 0.1
+  data_location: Main text
+  notes: Qubit A at 6.616 GHz
+- device: D1
+  quantity: T2R
+  value: 1.4
+  unit: us
+  statistic: single
+  uncertainty: 0.1
+  data_location: Main text
+  notes: Qubit A at 6.616 GHz

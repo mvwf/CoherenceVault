@@ -1,0 +1,31 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: gingras2025improving
+institution: null
+key_variable: Fluorine-based wet etches before and after junction fabrication
+curation:
+  source_read: arXiv abstract
+  source_version: arXiv:2507.08089v1
+  tier: D
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  notes: Best-performing process
+measurements:
+- device: D1
+  quantity: T1
+  value: 334
+  unit: us
+  statistic: median
+  data_location: Abstract
+- device: D1
+  quantity: Q
+  value: 6600000.0
+  unit: '1'
+  statistic: median
+  data_location: Abstract

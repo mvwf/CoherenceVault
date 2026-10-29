@@ -1,0 +1,69 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: reagor2015quantum
+institution: Yale University
+key_variable: Coaxial lambda/4 Al cavity memory
+curation:
+  source_read: Published full text (Yale)
+  source_version: VoR
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  base_metal: Al (4N)
+  freq_GHz_min: 4.25
+  freq_GHz_max: 4.25
+  n_devices: 1
+  notes: Coaxial lambda/4 memory
+- id: D2
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 7.9
+  freq_GHz_max: 7.9
+  n_devices: 1
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.22
+  unit: ms
+  statistic: single
+  uncertainty: 0.06
+  data_location: Table I
+- device: D1
+  quantity: T2R
+  value: 0.72
+  unit: ms
+  statistic: single
+  uncertainty: 0.03
+  data_location: Table I
+- device: D1
+  quantity: Qi_SP
+  value: 70000000.0
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text
+  notes: Bare cavity
+- device: D1
+  quantity: Qi_HP
+  value: 200000000.0
+  unit: '1'
+  statistic: reported
+  data_location: Main text
+  notes: Bare cavity
+- device: D2
+  quantity: T1
+  value: 15
+  unit: us
+  statistic: single
+  data_location: Table I
+- device: D2
+  quantity: T2
+  value: 10
+  unit: us
+  statistic: single
+  data_location: Table I

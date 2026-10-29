@@ -1,0 +1,32 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: kim2021enhanced
+institution: NICT
+key_variable: All-nitride epitaxial junction on Si
+curation:
+  source_read: arXiv abstract
+  source_version: arXiv:2103.07711v1
+  tier: D
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  base_metal: NbN
+  substrate: Si with TiN buffer
+  junction_stack: NbN/AlN/NbN
+  junction_method: epitaxial
+  notes: Qubit design not stated in abstract
+measurements:
+- device: D1
+  quantity: T1
+  value: 16.3
+  unit: us
+  statistic: reported
+  data_location: Abstract
+- device: D1
+  quantity: T2E
+  value: 21.5
+  unit: us
+  statistic: reported
+  data_location: Abstract

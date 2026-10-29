@@ -1,0 +1,52 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: somoroff2021millisecond
+institution: University of Maryland
+key_variable: Fluxonium design
+curation:
+  source_read: arXiv PDF
+  source_version: arXiv:2103.08578v1
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  base_metal: Al
+  substrate: sapphire, 430 um
+  junction_stack: Al/AlOx/Al plus ~100-junction array
+  freq_GHz_min: 0.163
+  freq_GHz_max: 0.163
+  n_devices: 1
+  notes: EC/h 1.08 GHz, EL/h 0.64 GHz, EJ/h 5.57 GHz. Effective qubit temperature 25 mK.
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.2
+  unit: ms
+  statistic: time_avg
+  uncertainty: 0.03
+  data_location: Main text
+  notes: 12 h average
+- device: D1
+  quantity: T2R
+  value: 1.48
+  unit: ms
+  statistic: best
+  uncertainty: 0.13
+  data_location: Main text
+- device: D1
+  quantity: T2R
+  value: 1.16
+  unit: ms
+  statistic: time_avg
+  uncertainty: 0.05
+  data_location: Main text
+  notes: 12 h average
+- device: D1
+  quantity: F1Q
+  value: 99.991
+  unit: percent
+  statistic: mean
+  data_location: Main text
+  notes: Randomized benchmarking

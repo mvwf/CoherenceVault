@@ -1,0 +1,113 @@
+# Handoff to Claude Code (lab server)
+
+Prepared 2026-10-29 at the end of a claude.ai session with Mattias Fitzpatrick. This file says what
+exists, what is trustworthy, what is not yet, and what to do first. Read it together with `CLAUDE.md`.
+
+## What exists
+
+* **49 literature sources** in `data/sources/*.yaml`, with 60 device entries and 147 measurements,
+  covering transmons, fluxonium, flux qubits, a gatemon, CPW and stripline resonators, and 3D cavities
+  from 2011 to 2025. 28 of them are references in the MARQUIS project description (`qv_proposal_ref`).
+* **`bib/qvault.bib`** with one entry per source and the `qv_*` provenance fields described in `CLAUDE.md`.
+* **Scripts** for validation, building flat CSV and SQLite views, syncing citations against doi.org and
+  arXiv, and generating the curation to-do list.
+* **`docs/QVAULT_DESIGN.md`**, the design (goals, entities, two data streams, incentives, querying,
+  versioning, redundancy, roadmap).
+* **`.claude/skills/curate/SKILL.md`**, the `/curate <doi|arXiv|citekey>` procedure.
+* **CI** in `.github/workflows/validate.yml`.
+
+`python scripts/validate.py` currently passes with 0 errors and 5 expected warnings (4 qualitative
+sources and one entry without a DOI).
+
+## How trustworthy the seed is
+
+Every number was read by Claude from a fetched page (publisher full text, PMC, arXiv HTML or PDF, or
+only the abstract) during the claude.ai session, and transcribed with its location. **No number has been
+checked by a person yet** (`human_verified: false` everywhere).
+
+| Tier | Sources | Meaning |
+| --- | --- | --- |
+| B | 29 | Read from full text |
+| D | 20 | Abstract only, so re-extract from full text |
+
+The bibliography was **not** checked against Crossref, because the cloud session could not reach
+doi.org, Crossref, OpenAlex or the arXiv API. Entries that are also references in the proposal carry
+that reference's full author list and journal data. The others carry only the fields seen on fetched
+pages, plus a `qv_publication_hint` where a journal was suspected but not confirmed. **Running
+`sync_bib.py` is the first job.**
+
+### Specific items that need a person or a closer read
+
+| Citekey | Issue |
+| --- | --- |
+| `burnett2019decoherence` | Mean T1 = 49 us and T2* = 95 us come from the abstract, which does not say which of the two qubits. They are attached to D1 provisionally. |
+| `mamin2021merged` | T2E ~50 us is for device K7. Whether K7 is annealed was not confirmed, so it is attached to D2 provisionally. |
+| `lozano2022manufacturing` | The proposal cites the 2024 *Mater. Quantum Technol.* paper. arXiv:2211.16437 has a different title. Confirm they are the same work, or split into two records. |
+| `altoe2020localization` | The title changed between arXiv and PRX Quantum. Confirm the DOI and keep the old title in `qv_title_previous`. |
+| `carroll2021dynamics` | The first author was not confirmed on the fetched page. The record has no numbers yet. |
+| `wang2021transmon`, `milul2023superconducting`, `gingras2025improving`, `marcaud2025low` | Institution not confirmed. |
+| `gingras2025improving`, `mahuli2025improving`, `olszewski2025low` | A possible published DOI was seen in a search listing (in `qv_publication_hint`). Verify before trusting it. |
+| `wang2021hexagonal` | The abstract says "coherence time" of 25 us. Stored as T1 with `~`, because the proposal text states T1. Confirm from the full text. |
+| `klimov2018fluctuations`, `carroll2021dynamics`, `lozano2022manufacturing`, `marcaud2025low` | Qualitative so far, with no numbers. Extract the T1 fluctuation statistics and Qi values from the full text. |
+
+## First session on the lab server
+
+```bash
+# 1. Get the repo (the GitHub repo already exists and may contain an initial README)
+git clone https://github.com/mvwf/MARQUIS_Q_VAULT.git ~/MARQUIS_Q_VAULT
+cd ~/MARQUIS_Q_VAULT
+git switch -c seed/initial-49
+# copy every file from this handoff folder into the clone (keep hidden folders .github and .claude)
+rsync -a --exclude '.DS_Store' "/path/to/handoff/MARQUIS_Q_VAULT/" ./
+
+# 2. Environment
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# 3. Check, then commit the seed as received
+python scripts/validate.py && python scripts/build.py && python scripts/vor_queue.py
+git add -A && git commit -m "seed: 49 literature sources, schema, scripts, CLAUDE.md"
+git push -u origin seed/initial-49   # then open a pull request and merge it
+
+# 4. Verify citations (needs internet)
+export QVAULT_MAILTO=mattias.w.fitzpatrick@dartmouth.edu
+git switch -c curate/sync-bib-1
+python scripts/sync_bib.py --dry-run     # review the proposed changes
+python scripts/sync_bib.py
+python scripts/validate.py && python scripts/build.py && python scripts/vor_queue.py
+git add -A && git commit -m "curate(bib): sync with doi.org and arXiv API" && git push -u origin HEAD
+```
+
+Then work down `logs/vor_queue.csv` in priority order with `/curate <citekey>`: `confirm_pub`,
+`check_vor`, `full_text`, `qualitative`. Keep each pull request small enough to review against the papers.
+
+## Next papers to add (identified but not yet extracted)
+
+These came up during the session or are cited in the proposal. Each should go through `/curate`.
+
+* Proposal refs with coherence or loss data: Bilmes 2021 bandaged junctions (ref 27), Wu 2017 overlap
+  junctions (ref 37), Lisenfeld 2019 (ref 30), Bilmes 2021 TLS sensors (ref 32), McRae 2021 reproducible
+  coherence (ref 51), Verjauw 2021 Nb oxide regrowth (ref 50), Van Damme 2023 Ar milling (ref 85),
+  Bahrami 2025 vortex loss (ref 70), Choi 2025 ZrOx junctions (ref 78), Connolly 2024 quasiparticles
+  (ref 106), Serniak 2018 (ref 111), Kurilovich 2025 (ref 108), Wang 2025 BCTDS (ref 101), Zhao 2020 and
+  Goswami 2022 merged-element and FinMET (refs 80, 97).
+* Landmarks not in the proposal: Martinis 2005 dielectric loss, Pop 2014 fluxonium, Kim 2023 IBM utility
+  (Eagle device statistics), Sun 2023 fluxonium loss, the McRae 2020 resonator review, and recent Ta-on-Si
+  and Ta fluxonium work.
+* A systematic sweep. Use arXiv listings (quant-ph, cond-mat.supr-con) with keywords T1, T2, coherence,
+  internal quality factor, two-level system, and loss tangent, plus forward citations of the seed papers.
+
+## Open decisions for Mattias and the MARQUIS EC
+
+1. Licenses. A suggestion is CC-BY 4.0 for data and MIT for code. No `LICENSE` file has been added yet.
+2. Repository visibility before the Year 3 public release (private now).
+3. The embargo default for MARQUIS-internal data (12 months was proposed).
+4. Where large raw data lives (git-lfs, DVC, or Dartmouth research storage).
+5. Release archiving: Zenodo GitHub integration, Dartmouth eCommons, or both.
+
+## Redundancy
+
+Every clone is a full backup. Keep the GitHub remote as canonical, the lab-server clone as the working
+copy, and tagged releases archived with a DOI. If a copy in Google Drive is wanted, copy a `git bundle`
+there (`git bundle create qvault.bundle --all`) rather than keeping a live repository inside a Drive
+sync folder, which can corrupt `.git`.

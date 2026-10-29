@@ -1,0 +1,143 @@
+# Q-Vault record schema
+
+A Q-Vault record is one YAML file per source in `data/sources/<citekey>.yaml`. The bibliographic
+facts about the source live only in `bib/qvault.bib` under the same citekey. Keeping them apart
+means the citation can be corrected (for example when a preprint is published) without touching
+any extracted numbers, and the numbers can be corrected without touching the citation.
+
+## Source file
+
+```yaml
+citekey: place2020new            # must equal the file name and a key in bib/qvault.bib
+institution: Princeton University
+key_variable: Base metal Ta vs Nb # what the paper varied, in a few words
+curation:
+  source_read: Published full text (PMC)   # what was actually read
+  source_version: VoR                      # VoR, or arXiv:XXXX.XXXXXvN
+  tier: B                                  # A, B, C or D, see schema/vocab.yaml
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false                    # set true only after a person checks every number
+devices:
+  - id: D1                                 # unique within this file
+    type: transmon                         # schema/vocab.yaml device_types
+    architecture: 2D
+    base_metal: Ta
+    base_metal_phase: alpha
+    substrate: c-plane sapphire
+    junction_stack: Al/AlOx/Al
+    junction_method: Manhattan
+    freq_GHz_min: 3.1
+    freq_GHz_max: 5.5
+    n_devices: 17
+    notes: free text
+measurements:
+  - device: D1
+    quantity: T1                           # schema/vocab.yaml quantities
+    value: 0.36
+    unit: ms
+    statistic: best                        # schema/vocab.yaml statistics
+    qualifier: '>'                         # optional, one of > < ~
+    uncertainty: 0.01                      # optional, same unit as value
+    data_location: Main text, Device 18    # where in the source the number is
+    source_version: VoR                    # optional, defaults to curation.source_version
+    status: current                        # optional, current (default) or superseded
+    notes: free text
+```
+
+## Conditions
+
+Any measurement or series may carry a `conditions` mapping with the conditions the source states.
+Every key is optional, and the allowed keys are listed under `conditions` in `schema/vocab.yaml`.
+
+```yaml
+conditions:
+  temperature_mK: 10         # mixing chamber unless notes say otherwise
+  photon_number: 1           # mean intracavity photon number
+  freq_GHz: 4.52
+  power_dBm: -140            # at the device, as the source states it
+  n_pulses: 128              # integer, for T2CPMG and T2DD
+  flux_Phi0: sweet_spot      # a number in units of Phi_0, or sweet_spot
+```
+
+## Series
+
+A series holds many values of one quantity on one device entry, either one per sub-device
+(`per_device`) or swept against an independent variable (`sweep`). Store every table and every
+digitized curve as a series. Keep the headline values the paper states (best, median) as measurements
+too, because the validator compares them.
+
+```yaml
+devices:
+  - id: D1
+    type: transmon
+    labels: [Q1, Q2, Q3]            # the paper's names for the sub-devices, needed by per_device series
+series:
+  - id: S1                          # unique within this file
+    device: D1
+    kind: per_device                # per_device or sweep, schema/vocab.yaml series_kinds
+    quantity: T1
+    unit: us
+    statistic: time_avg             # optional, default single
+    columns: [label, value, err]    # from schema/vocab.yaml series_columns, value always required
+    points:
+      - [Q1, 212, 9]
+      - [Q2, 187, 12]
+      - [Q3, 240, null]             # null leaves an optional column empty
+    method: table                   # table, text or digitized
+    data_location: Table S2
+    conditions: {temperature_mK: 10}
+    source_version: VoR             # optional, defaults to curation.source_version
+    status: current                 # optional, current (default) or superseded
+    notes: free text
+  - id: S2
+    device: D1
+    kind: sweep
+    label: Q2                       # optional, which sub-device was swept
+    quantity: T1
+    unit: us
+    x: {variable: freq, unit: GHz}  # schema/vocab.yaml x_variables
+    columns: [x, value]
+    points_file: S2.csv             # data/series/<citekey>/S2.csv with header "x,value"
+    method: digitized
+    digitization: {figure: Fig. 4b, tool: WebPlotDigitizer 4.7, page: 6}
+    data_location: Fig. 4b
+pending_figures:                    # data-bearing figures not digitized yet, each becomes a digitize task
+  - {figure: Fig. 5, what: Qi vs photon number for 8 resonators}
+```
+
+Points are written either inline (up to 200) or in a CSV file under `data/series/<citekey>/` whose
+header equals `columns`. A `qualifier` column takes `>`, `<`, `~` or an empty value. Digitized points
+are Tier C in the build whatever the record tier, and `method: table` or `text` points take the
+record tier.
+
+## Rules the validator enforces
+
+* Required source keys are `citekey`, `curation`, `devices` and `measurements`.
+* Required device keys are `id` and `type`.
+* Required measurement keys are `device`, `quantity`, `value`, `unit`, `statistic` and `data_location`.
+* Every quantity, unit, statistic, qualifier and tier must come from `schema/vocab.yaml`.
+* A `bound` statistic must carry a qualifier.
+* Physics check. For each device, the largest T2-type value (`T2R`, `T2E`, `T2CPMG`, `T2DD`, `T2`) with statistic `best`, `max_single` or `single` must not exceed twice the largest T1 with the same statistics, when both exist. A violation is an error.
+* Consistency check. When a device has a single frequency and both T1 and Q with the same statistic, Q must match 2 pi f T1 within 25%. A mismatch is a warning.
+* The tier in the YAML must match `qv_tier` in the `.bib` entry.
+* Conditions use only keys from the vocabulary, with numbers (an integer for `n_pulses`, or
+  `sweet_spot` for `flux_Phi0`).
+* Required series keys are `id`, `device`, `kind`, `quantity`, `unit`, `columns`, `method` and
+  `data_location`, plus exactly one of `points` or `points_file`. A sweep needs `x` and an `x` column.
+  A per_device series needs a `label` column and no `x`.
+* Every point has one entry per column, a positive `value`, and a numeric `x`. Every label is listed in
+  the device's `labels`, and a per_device series uses each label once.
+* `method: digitized` needs `digitization.figure` and `digitization.tool`.
+* Physics check per label. In per_device T1 and T2-type series of the same device and statistic
+  (`single`, `best`, `max_single`, `time_avg`), T2 must not exceed 2 T1 for any shared label. A
+  violation is an error.
+* Consistency check. A stated `median` or `mean` that differs by more than 5% from the per_device
+  series of the same device and quantity is a warning.
+* Every `pending_figures` entry needs `figure` and `what`.
+
+## Never overwrite a number
+
+If a later version of a paper reports a different value, keep the old measurement and set its
+`status: superseded`. Then add a new measurement with the new `source_version`, and log the change
+in `logs/version_log.csv`. The history of a number is part of its provenance.

@@ -1,0 +1,24 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: olszewski2025low
+institution: Cornell University (verify)
+key_variable: Nb from a dual-use spintronics chamber, acid-free post-processing
+curation:
+  source_read: Abstract (alphaXiv)
+  source_version: arXiv:2503.13285
+  tier: D
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  base_metal: Nb
+  substrate: Si
+measurements:
+- device: D1
+  quantity: Qi_LP
+  value: 1000000.0
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Abstract

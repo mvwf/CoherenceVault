@@ -1,0 +1,42 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: weides2011coherence
+institution: NIST Boulder
+key_variable: Epitaxial tunnel barrier
+curation:
+  source_read: arXiv full text (ar5iv)
+  source_version: arXiv:1111.5083
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Re/Ti (bottom), Al (top)
+  substrate: c-plane sapphire
+  junction_stack: Re/Ti-Al2O3-Al
+  junction_method: epitaxial Al2O3 grown at 900 C
+  freq_GHz_min: 7.3
+  freq_GHz_max: 7.3
+  n_devices: 1
+measurements:
+- device: D1
+  quantity: T1
+  value: 0.73
+  unit: us
+  statistic: single
+  data_location: Main text
+  notes: Sweet spot
+- device: D1
+  quantity: T2E
+  value: 1.36
+  unit: us
+  statistic: single
+  data_location: Main text
+- device: D1
+  quantity: T2R
+  value: 0.92
+  unit: us
+  statistic: single
+  data_location: Main text

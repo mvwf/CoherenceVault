@@ -1,0 +1,49 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: gao2024establishing
+institution: USTC
+key_variable: 105-qubit processor (Zuchongzhi 3.0)
+curation:
+  source_read: Published full text (APS)
+  source_version: VoR
+  tier: B
+  curated_by: Claude (seed batch, claude.ai session)
+  curated_date: '2026-10-29'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: processor
+  n_devices: 105
+measurements:
+- device: D1
+  quantity: T1
+  value: 72
+  unit: us
+  statistic: mean
+  data_location: Main text
+- device: D1
+  quantity: T2CPMG
+  value: 58
+  unit: us
+  statistic: mean
+  data_location: Main text
+- device: D1
+  quantity: F1Q
+  value: 99.9
+  unit: percent
+  statistic: mean
+  data_location: Main text
+  notes: Simultaneous Pauli error 0.10%
+- device: D1
+  quantity: F2Q
+  value: 99.62
+  unit: percent
+  statistic: mean
+  data_location: Main text
+  notes: Pauli error 0.38%, iSWAP-like
+- device: D1
+  quantity: readout_error
+  value: 0.87
+  unit: percent
+  statistic: mean
+  data_location: Fig. 2c

@@ -3,8 +3,8 @@ citekey: crowley2023disentangling
 institution: Princeton University
 key_variable: Surface treatment and packaging of Ta resonators
 curation:
-  source_read: arXiv PDF
-  source_version: arXiv:2301.07848
+  source_read: arXiv PDF (seed), then the published PRX PDF (CC BY 4.0) for the pilot
+  source_version: VoR
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -24,7 +24,7 @@ measurements:
   unit: '1'
   statistic: best
   data_location: Main text
-  notes: Range 5-15e6 for largest devices
+  notes: Range 5-15e6 for largest devices. Confirmed in the VoR abstract (QTLS(n=1) of the largest devices)
 - device: D1
   quantity: Qi_HP
   value: 200000000.0
@@ -39,6 +39,8 @@ measurements:
   uncertainty: 4.0e-05
   data_location: Main text
   notes: Surface, single photon, BOE-treated
+  source_version: arXiv:2301.07848v1
+  status: superseded
 - device: D1
   quantity: tan_delta
   value: 0.00117
@@ -47,6 +49,8 @@ measurements:
   uncertainty: 5.0e-05
   data_location: Main text
   notes: Surface, single photon, native oxide
+  source_version: arXiv:2301.07848v1
+  status: superseded
 - device: D1
   quantity: tan_delta
   value: 1.5e-07
@@ -55,3 +59,171 @@ measurements:
   uncertainty: 2.0e-08
   data_location: Main text
   notes: Bulk sapphire (near-surface damaged layer)
+  source_version: arXiv:2301.07848v1
+  status: superseded
+- device: D1
+  quantity: tan_delta
+  value: 15.9e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.7e-4
+  data_location: Table I (middle column)
+  notes: Surface, native treatment, from QTLS,0 of full power and temperature sweeps, 113 devices. Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 8.1e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.6e-4
+  data_location: Table I (middle column)
+  notes: Surface, BOE treatment, from QTLS,0 of full power and temperature sweeps, 113 devices. Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 8.0e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 1.0e-4
+  data_location: Table I (middle column)
+  notes: Surface, long BOE treatment, from QTLS,0 of full power and temperature sweeps, 113 devices. Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 16.0e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 3.0e-4
+  data_location: Table I (middle column)
+  notes: Surface, triacid treatment, from QTLS,0 of full power and temperature sweeps, 113 devices. Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 1.3e-7
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.2e-7
+  data_location: Table I (middle column)
+  notes: Bulk sapphire, from QTLS,0 of full power and temperature sweeps, 113 devices. Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 13.3e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.5e-4
+  data_location: Table I (right column)
+  conditions: {photon_number: 1}
+  notes: Surface, native treatment, apparent loss tangent from QTLS(n=1) at base temperature. Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 7.7e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.4e-4
+  data_location: Table I (right column)
+  conditions: {photon_number: 1}
+  notes: Surface, BOE treatment, apparent loss tangent from QTLS(n=1) at base temperature. Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 7.0e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 2.0e-4
+  data_location: Table I (right column)
+  conditions: {photon_number: 1}
+  notes: Surface, long BOE treatment, apparent loss tangent from QTLS(n=1) at base temperature. Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 13.0e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 1.0e-4
+  data_location: Table I (right column)
+  conditions: {photon_number: 1}
+  notes: Surface, triacid treatment, apparent loss tangent from QTLS(n=1) at base temperature. Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 1.0e-7
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.2e-7
+  data_location: Table I (right column)
+  conditions: {photon_number: 1}
+  notes: Bulk sapphire, apparent loss tangent from QTLS(n=1) at base temperature. Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 9.1e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.8e-4
+  data_location: Table II (right column)
+  notes: Surface, native treatment, from QTLS,0 fitted to base temperature power sweeps only (the paper says this underestimates surface loss). Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 9.1e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.4e-4
+  data_location: Table II (right column)
+  notes: Surface, BOE treatment, from QTLS,0 fitted to base temperature power sweeps only (the paper says this underestimates surface loss). Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 4.2e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.3e-4
+  data_location: Table II (right column)
+  notes: Surface, long BOE treatment, from QTLS,0 fitted to base temperature power sweeps only (the paper says this underestimates surface loss). Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 6.0e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 2.0e-4
+  data_location: Table II (right column)
+  notes: Surface, triacid treatment, from QTLS,0 fitted to base temperature power sweeps only (the paper says this underestimates surface loss). Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 1.5e-7
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.1e-7
+  data_location: Table II (right column)
+  notes: Bulk sapphire, from QTLS,0 fitted to base temperature power sweeps only (the paper says this underestimates surface loss). Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+series:
+- id: S1
+  device: D1
+  kind: sweep
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [0.00401, 6.57e+6]
+  - [0.0407, 6.89e+6]
+  - [0.43, 8.15e+6]
+  - [4.58, 1.07e+7]
+  - [48.4, 1.41e+7]
+  - [512, 1.85e+7]
+  - [5290, 2.54e+7]
+  - [54500, 3.5e+7]
+  - [553000, 4.34e+7]
+  - [6490000, 4.76e+7]
+  method: digitized
+  digitization:
+    figure: Fig. 1(d)
+    page: 2
+    pdf_sha256: d12b2e4f0504c54a0fc3f15a9e3323dafe504394b5421b7d6015ed4b764d2545
+    tool: >-
+      Q-Vault pixel digitizer on a 600 dpi pdftoppm render. Marker centres from a least-squares circle fit to
+      disc edge pixels bordering white background (the fit line occludes some discs), radius 16.3-17.2 px
+    axis_check: >-
+      Log x from ticks 10^-1, 10^2, 10^5 (residual 0.002 decade). Log y from 9 ticks 0.6-5 x 10^7 (residual
+      0.0004 decade). Adjacent points are 1.02 +- 0.02 decades apart, consistent with 10 dB power steps
+  data_location: Fig. 1(d)
+  notes: >-
+    Qint vs mean intracavity photon number for one resonator at base temperature (around 17 mK per Sec. II,
+    not stated in the caption). The caption does not say which resonator or surface treatment. Horizontal
+    error bars were not digitized. Expected digitization error is about 0.05 decade in n and 1% in Qint
+pending_figures:
+- {figure: Fig. 2(a), what: Qint vs photon number and temperature for one resonator (power and temperature sweep)}
+- {figure: Fig. 3(b), what: QTLS0 vs surface participation ratio for 113 devices and four surface treatments}
+- {figure: Fig. 4, what: QTLS(n=1) vs surface participation ratio for all devices}
+- {figure: Fig. 22, what: Fitted TLS and quasiparticle parameters (D, beta1, beta2, A_QP, Tc, Qother) vs SPR}
+- {figure: Fig. 31, what: Qint vs temperature and power for 18 resonators described in Table III}

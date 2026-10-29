@@ -3,7 +3,7 @@ citekey: somoroff2021millisecond
 institution: University of Maryland
 key_variable: Fluxonium design
 curation:
-  source_read: arXiv PDF
+  source_read: arXiv PDF (v1 is the latest version, the PRL VoR is not open access)
   source_version: arXiv:2103.08578v1
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
@@ -28,6 +28,7 @@ measurements:
   uncertainty: 0.03
   data_location: Main text
   notes: 12 h average
+  conditions: {flux_Phi0: sweet_spot}
 - device: D1
   quantity: T2R
   value: 1.48
@@ -35,6 +36,7 @@ measurements:
   statistic: best
   uncertainty: 0.13
   data_location: Main text
+  conditions: {flux_Phi0: sweet_spot}
 - device: D1
   quantity: T2R
   value: 1.16
@@ -43,6 +45,7 @@ measurements:
   uncertainty: 0.05
   data_location: Main text
   notes: 12 h average
+  conditions: {flux_Phi0: sweet_spot}
 - device: D1
   quantity: F1Q
   value: 99.991
@@ -50,3 +53,187 @@ measurements:
   statistic: mean
   data_location: Main text
   notes: Randomized benchmarking
+- device: D1
+  quantity: x_qp
+  value: 6.0e-10
+  unit: '1'
+  statistic: bound
+  qualifier: <
+  data_location: Main text (discussion of Fig. 4a)
+  notes: From T1 > 1 ms at the half-integer flux bias, using the theory in Supplementary Note 5
+- device: D1
+  quantity: x_qp
+  value: 5.0e-9
+  unit: '1'
+  statistic: bound
+  qualifier: <
+  data_location: Main text (discussion of Fig. 4b)
+  notes: From T1 of the 0-2 transition > 1.5 ms. Includes photon-assisted tunneling as an apparent density
+- device: D1
+  quantity: tan_delta
+  value: 1.5e-6
+  unit: '1'
+  statistic: min
+  data_location: Main text and Fig. 4(b) caption
+  notes: Loss tangent of the total capacitance across the weak junction, dielectric loss model fitted to T1 of the 0-2 transition
+- device: D1
+  quantity: tan_delta
+  value: 4.5e-6
+  unit: '1'
+  statistic: max
+  data_location: Main text and Fig. 4(b) caption
+  notes: Upper end of the same range
+series:
+- id: S1
+  device: D1
+  kind: sweep
+  quantity: T1
+  unit: ms
+  statistic: single
+  x: {variable: repetition, unit: '1'}
+  columns: [x, value]
+  points:
+  - [1, 1.240]
+  - [2, 1.275]
+  - [3, 1.205]
+  - [4, 1.135]
+  - [5, 1.070]
+  - [6, 1.218]
+  - [7, 1.157]
+  - [8, 1.236]
+  - [9, 1.122]
+  - [10, 1.144]
+  - [11, 1.105]
+  - [12, 1.148]
+  - [13, 1.030]
+  - [14, 1.043]
+  - [15, 1.231]
+  - [16, 1.148]
+  - [17, 1.214]
+  - [18, 1.210]
+  - [19, 1.319]
+  - [20, 1.135]
+  - [21, 1.087]
+  - [22, 1.358]
+  - [23, 1.148]
+  - [24, 1.293]
+  - [25, 1.148]
+  - [26, 1.021]
+  - [27, 1.091]
+  - [28, 1.236]
+  - [29, 1.122]
+  - [30, 1.030]
+  - [31, 1.100]
+  - [32, 1.183]
+  - [33, 1.043]
+  - [34, 1.144]
+  - [35, 1.105]
+  - [36, 1.048]
+  - [37, 1.170]
+  - [38, 1.153]
+  - [39, 1.205]
+  - [40, 1.140]
+  - [41, 1.100]
+  - [42, 1.083]
+  - [43, 1.196]
+  - [44, 1.188]
+  - [45, 1.201]
+  - [46, 1.096]
+  - [47, 1.188]
+  - [48, 1.135]
+  method: digitized
+  digitization:
+    figure: Fig. 2(a)
+    page: 2
+    pdf_sha256: 076059ec66f229a11d3fc02a991f0605c795125df8ecbe70a4c0d245934a0d04
+    tool: >-
+      Q-Vault template digitizer on the embedded figure raster (1449 x 1398 px, extracted with pdfimages).
+      x fixed by the loop index. y from a hollow-outline template match (square for T1, diamond for T2*)
+      with the error-bar column excluded
+    axis_check: >-
+      y from ticks 0.5-2.0 ms (residual 0.002 ms). x from ticks 0-50 (residual 0.02). 48 markers per series
+      as the caption states. Largest digitized T2* 1.485 ms vs the stated 1.48 +- 0.13 ms. Overlay of every
+      detected centre checked by eye
+  data_location: Fig. 2(a)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: >-
+    Interleaved T1 loop over about 12 hours, one fit per loop. Error bars were not digitized.
+    Expected digitization error about 0.01 ms
+- id: S2
+  device: D1
+  kind: sweep
+  quantity: T2R
+  unit: ms
+  statistic: single
+  x: {variable: repetition, unit: '1'}
+  columns: [x, value]
+  points:
+  - [1, 1.196]
+  - [2, 0.986]
+  - [3, 1.336]
+  - [4, 1.236]
+  - [5, 1.126]
+  - [6, 1.065]
+  - [7, 1.087]
+  - [8, 1.240]
+  - [9, 1.135]
+  - [10, 1.354]
+  - [11, 1.035]
+  - [12, 0.860]
+  - [13, 1.100]
+  - [14, 0.982]
+  - [15, 1.406]
+  - [16, 1.293]
+  - [17, 1.275]
+  - [18, 1.153]
+  - [19, 1.109]
+  - [20, 1.223]
+  - [21, 1.301]
+  - [22, 1.266]
+  - [23, 1.266]
+  - [24, 1.406]
+  - [25, 1.083]
+  - [26, 1.376]
+  - [27, 1.297]
+  - [28, 1.485]
+  - [29, 1.393]
+  - [30, 1.070]
+  - [31, 1.087]
+  - [32, 1.052]
+  - [33, 1.109]
+  - [34, 1.166]
+  - [35, 1.061]
+  - [36, 0.899]
+  - [37, 0.890]
+  - [38, 0.899]
+  - [39, 0.916]
+  - [40, 1.297]
+  - [41, 1.214]
+  - [42, 1.105]
+  - [43, 1.192]
+  - [44, 1.275]
+  - [45, 1.157]
+  - [46, 0.986]
+  - [47, 0.825]
+  - [48, 1.074]
+  method: digitized
+  digitization:
+    figure: Fig. 2(a)
+    page: 2
+    pdf_sha256: 076059ec66f229a11d3fc02a991f0605c795125df8ecbe70a4c0d245934a0d04
+    tool: >-
+      Q-Vault template digitizer on the embedded figure raster (1449 x 1398 px, extracted with pdfimages).
+      x fixed by the loop index. y from a hollow-outline template match (square for T1, diamond for T2*)
+      with the error-bar column excluded
+    axis_check: >-
+      y from ticks 0.5-2.0 ms (residual 0.002 ms). x from ticks 0-50 (residual 0.02). 48 markers per series
+      as the caption states. Largest digitized T2* 1.485 ms vs the stated 1.48 +- 0.13 ms. Overlay of every
+      detected centre checked by eye
+  data_location: Fig. 2(a)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: >-
+    Interleaved T2* loop over about 12 hours, one fit per loop. Error bars were not digitized.
+    Expected digitization error about 0.01 ms
+pending_figures:
+- {figure: Fig. 4(a), what: T1 of the 0-1 transition vs external flux near half flux, two scans 24 h apart}
+- {figure: Fig. 4(b), what: T1 of the 0-2 transition vs external flux with dielectric and quasiparticle limits}

@@ -53,6 +53,7 @@ statistics:
   best: Best time-averaged or representative value for the best device
   max_single: Largest single measurement (one fit, one trace)
   min: Smallest value reported
+  max: Largest value reported (pairs with min to store a stated range)
   median: Median over devices (or over time if stated in notes)
   mean: Mean over devices (or over time if stated in notes)
   time_avg: Average over repeated measurements of one device
@@ -102,3 +103,4 @@ x_variables:
   flux:          {units: [Phi0], meaning: Applied flux in units of Phi_0}
   n_pulses:      {units: ['1'], meaning: Number of refocusing pulses}
   delay:         {units: [ns, us, ms], meaning: Delay or wait time}
+  repetition:    {units: ['1'], meaning: Index of a repeated measurement (loop number) when the source does not state the interval}

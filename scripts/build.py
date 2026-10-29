@@ -24,7 +24,7 @@ DEV_COLS = ["citekey", "device_id", "type", "architecture", "base_metal", "base_
             "junction_stack", "junction_method", "freq_GHz_min", "freq_GHz_max", "n_devices", "device_notes"]
 COND_COLS = list(load_vocab()["conditions"])
 MEAS_COLS = ["citekey", "device_id", "quantity", "value", "unit", "value_si", "statistic", "qualifier",
-             "uncertainty", "uncertainty_si", "data_location", "source_version", "status", "tier", "notes"] + COND_COLS
+             "uncertainty", "uncertainty_si", "data_location", "source_version", "status", "tier", "notes", "labels"] + COND_COLS
 POINT_COLS = ["citekey", "series_id", "device_id", "kind", "quantity", "label", "x_variable", "x", "x_unit", "x_si",
               "value", "unit", "value_si", "err", "err_si", "qualifier", "statistic", "method", "tier",
               "data_location", "source_version", "status"] + COND_COLS
@@ -73,6 +73,7 @@ def main() -> None:
                 "data_location": m.get("data_location"),
                 "source_version": m.get("source_version", cur.get("source_version")),
                 "status": m.get("status", "current"), "tier": cur.get("tier"), "notes": m.get("notes"),
+                "labels": " ".join(map(str, m["labels"])) if m.get("labels") else None,
                 **{c: (m.get("conditions") or {}).get(c) for c in COND_COLS},
             })
         for x in s.get("series") or []:

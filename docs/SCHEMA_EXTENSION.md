@@ -241,3 +241,49 @@ even when it is not digitized at once.**
    pilot them on 3 seed papers with rich tables (for example a resonator paper with Qi against photon
    number, a per-qubit T1 table, and a fluxonium paper with a T1 against frequency sweep) before
    writing `fits` and `design`.
+
+## 11. Pilot findings (2026-10-29)
+
+The series schema was tried on three seed papers chosen to cover the three shapes of data. Place 2021
+gave a per-device table (Supplementary Table 1, 29 rows, 14 series). Crowley 2023 gave a digitized sweep
+of Qi against photon number (Fig. 1d, 10 points) and two loss-tangent tables. Somoroff 2021 gave a
+digitized time series of T1 and T2* (Fig. 2a, 2 x 48 points). The three records hold 223 series points
+and 11 pending figures, and they validate with no errors. **The schema held, and the gaps it exposed are
+all about describing sub-devices, not about storing numbers.**
+
+What worked, and what was changed during the pilot.
+
+* The 5% check of a stated mean against its table fired on Place, correctly, because the paper's
+  "average T1 of 0.23 ms" covers only Devices 11 to 18. Therefore measurements gained an optional
+  `labels` list that names the sub-devices a value covers, and the check now uses only those. It also
+  now compares only against `single` and `time_avg` series, never against a `max_single` column.
+* The pilot found a real version change. Crowley arXiv v1 (105 devices) and the PRX version (113
+  devices) report different loss tangents, for example BOE tan delta(n=1) of 6.6e-4 and 7.7e-4. The seed
+  values were correct for v1, so they were marked `superseded` and the published Table I was added.
+  **Re-reading the published version is worth doing even when the preprint was read carefully.**
+* PyYAML follows YAML 1.1 and reads `6.57e6` as text. The validator caught every case and now says how
+  to write the number (`6.57e+6`).
+* Two vocabulary terms were added. `repetition` is an x variable for a loop index when the interval is
+  not stated (Somoroff gives only "about 12 hours" for 48 loops). `max` pairs with `min` to store a
+  stated range.
+* Digitizing by pixel analysis is reproducible and checkable. Each digitized figure has a script in
+  `scripts/digitize/`, and each was checked against a number the text states (Somoroff's largest T2* of
+  1.48 ms came out as 1.485 ms) or against the known spacing of the sweep (Crowley's points are 1.02
+  decades apart, as 10 dB power steps should be).
+
+Gaps that need a decision before the extraction pipeline.
+
+1. **Attributes per sub-device.** Every Place row carries process flags (Purcell filter, piranha clean,
+   wet etch, lid removed) and a geometry, and letters mark thermal cycles of one device. Crowley's
+   devices differ by surface treatment, SPR, packaging and etch (Table III). Today these sit in a
+   free-text `label_notes`. A structured `sub_devices` list (label, cooldown, attributes from the
+   vocabulary, numeric design values such as SPR) would let a query ask "T1 with and without piranha
+   clean". It would also make per-device scatter plots (Qint against SPR) storable, because SPR becomes
+   an attribute instead of an x variable. This is the most important gap.
+2. **Which transition.** Somoroff measures T1 of the 0-2 transition. The vocabulary has no way to say
+   which transition or mode a T1 belongs to, so those values were left in pending figures. A
+   `transition` field (default 0-1) is proposed.
+3. **Fit parameters.** Crowley reports QTLS,0, D, beta and Qother per device and a fitted RTA device
+   QTLS,0. These wait for the `fits` block (section 5).
+4. **PDF access.** The Zotero library's PDFs live on a Mac, not on the lab server, so the pilot fetched
+   open-access copies. Bulk extraction needs the Zotero storage folder synced to the research share.

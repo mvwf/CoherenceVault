@@ -42,6 +42,7 @@ measurements:
     data_location: Main text, Device 18    # where in the source the number is
     source_version: VoR                    # optional, defaults to curation.source_version
     status: current                        # optional, current (default) or superseded
+    labels: ['18']                         # optional, which sub-devices (device labels) the value covers
     notes: free text
 ```
 
@@ -135,6 +136,10 @@ record tier.
 * Consistency check. A stated `median` or `mean` that differs by more than 5% from the per_device
   series of the same device and quantity is a warning.
 * Every `pending_figures` entry needs `figure` and `what`.
+* A measurement's optional `labels` must be device labels. The median and mean check then uses only
+  those points of the series.
+* Numbers in exponent form need a decimal point and a signed exponent (`6.57e+6`, `8.0e-4`), because
+  PyYAML follows YAML 1.1 and reads `6.57e6` as text. The validator says so when it sees one.
 
 ## Never overwrite a number
 

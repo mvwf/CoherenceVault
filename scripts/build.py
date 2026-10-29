@@ -6,8 +6,9 @@ Outputs (never edit these by hand):
   data/build/qvault_sources.csv        one row per source
   data/build/qvault_series_points.csv  one row per series point, joined with device and citation
   data/build/qvault_series_summary.csv derived count, min, median, mean, max of each per_device series
+  data/build/qvault_sub_devices.csv    one row per sub-device with its attributes
   data/build/qvault.sqlite             tables: sources, devices, measurements, series_points,
-                                       series_summary (gitignored)
+                                       series_summary, sub_devices (gitignored)
 """
 from __future__ import annotations
 
@@ -15,7 +16,7 @@ import csv
 import sqlite3
 import statistics
 
-from qvlib import BUILD_DIR, load_sources, load_vocab, read_bib, series_points, to_si
+from qvlib import BUILD_DIR, load_sources, load_vocab, read_bib, series_points, sub_device_map, to_si
 
 SRC_COLS = ["citekey", "first_author", "year", "title", "journal", "volume", "pages", "doi", "arxiv",
             "qv_status", "qv_extracted_from", "qv_vor_checked", "tier", "human_verified", "institution",
@@ -23,11 +24,14 @@ SRC_COLS = ["citekey", "first_author", "year", "title", "journal", "volume", "pa
 DEV_COLS = ["citekey", "device_id", "type", "architecture", "base_metal", "base_metal_phase", "substrate",
             "junction_stack", "junction_method", "freq_GHz_min", "freq_GHz_max", "n_devices", "device_notes"]
 COND_COLS = list(load_vocab()["conditions"])
+# Booleans are written as 1 and 0. Empty means the source does not state the attribute.
+SUB_COLS = ["physical", "cooldown"] + list(load_vocab()["sub_device_attributes"])
+SUBDEV_COLS = ["citekey", "device_id", "label"] + SUB_COLS + ["notes"]
 MEAS_COLS = ["citekey", "device_id", "quantity", "value", "unit", "value_si", "statistic", "qualifier",
              "uncertainty", "uncertainty_si", "data_location", "source_version", "status", "tier", "notes", "labels"] + COND_COLS
 POINT_COLS = ["citekey", "series_id", "device_id", "kind", "quantity", "label", "x_variable", "x", "x_unit", "x_si",
               "value", "unit", "value_si", "err", "err_si", "qualifier", "statistic", "method", "tier",
-              "data_location", "source_version", "status"] + COND_COLS
+              "data_location", "source_version", "status"] + COND_COLS + SUB_COLS
 # n_qualified counts bound or approximate points (> < ~), which enter the statistics at their stated value.
 SUMMARY_COLS = ["citekey", "series_id", "device_id", "quantity", "statistic", "unit_si", "n", "n_qualified", "min_si", "median_si",
                 "mean_si", "max_si", "method", "tier", "status", "derived"]
@@ -43,7 +47,7 @@ def main() -> None:
     sources = load_sources()
     _, bib = read_bib()
     bibmap = {e["key"]: e["fields"] for e in bib}
-    src_rows, dev_rows, meas_rows, point_rows, summary_rows = [], [], [], [], []
+    src_rows, dev_rows, meas_rows, point_rows, summary_rows, sub_rows = [], [], [], [], [], []
     for key, s in sources.items():
         b = bibmap.get(key, {})
         cur = s.get("curation", {})
@@ -63,6 +67,11 @@ def main() -> None:
             row.update({c: d.get(c) for c in DEV_COLS if c not in row})
             dev_rows.append(row)
             devs[d.get("id")] = row
+            for sd in d.get("sub_devices") or []:
+                lb = str(sd.get("label"))
+                sub_rows.append({"citekey": key, "device_id": d.get("id"), "label": lb, "notes": sd.get("notes"),
+                                 **sub_device_map({"sub_devices": [sd]})[lb]})
+        subs = {d.get("id"): sub_device_map(d) for d in s.get("devices") or []}
         for m in s.get("measurements") or []:
             unc = m.get("uncertainty")
             meas_rows.append({
@@ -93,7 +102,7 @@ def main() -> None:
                 if isinstance(lb, float) and lb.is_integer():
                     lb = int(lb)
                 err = p.get("err")
-                point_rows.append({**base, "label": lb, "x": p.get("x"),
+                point_rows.append({**base, **subs.get(x.get("device"), {}).get(str(lb), {}), "label": lb, "x": p.get("x"),
                                    "x_si": to_si(p["x"], xv.get("unit")) if p.get("x") is not None else None,
                                    "value": p["value"], "value_si": to_si(p["value"], x["unit"]),
                                    "err": err, "err_si": to_si(err, x["unit"]) if err is not None else None,
@@ -136,6 +145,10 @@ def main() -> None:
             row.update({c: devkey.get((p["citekey"], p["device_id"]), {}).get(c) for c in DEV_COLS if c not in ("citekey", "device_id")})
             row.update({c: srckey[p["citekey"]].get(c) for c in ["first_author", "year", "journal", "doi", "arxiv"]})
             w.writerow(row)
+    with open(BUILD_DIR / "qvault_sub_devices.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=SUBDEV_COLS)
+        w.writeheader()
+        w.writerows(sub_rows)
     with open(BUILD_DIR / "qvault_series_summary.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SUMMARY_COLS)
         w.writeheader()
@@ -145,7 +158,8 @@ def main() -> None:
     db.unlink(missing_ok=True)
     con = sqlite3.connect(db)
     for name, cols, rows in (("sources", SRC_COLS, src_rows), ("devices", DEV_COLS, dev_rows), ("measurements", MEAS_COLS, meas_rows),
-                             ("series_points", POINT_COLS, point_rows), ("series_summary", SUMMARY_COLS, summary_rows)):
+                             ("series_points", POINT_COLS, point_rows), ("series_summary", SUMMARY_COLS, summary_rows),
+                             ("sub_devices", SUBDEV_COLS, sub_rows)):
         con.execute(f"CREATE TABLE {name} ({', '.join(cols)})")
         con.executemany(f"INSERT INTO {name} VALUES ({', '.join('?' for _ in cols)})",
                         [[None if r.get(c) is None else (r[c] if isinstance(r[c], (int, float)) else str(r[c])) for c in cols] for r in rows])

@@ -21,14 +21,88 @@ devices:
   freq_GHz_min: 3.1
   freq_GHz_max: 5.5
   n_devices: 17
-  notes: Abstract reports 17 devices; 8 shown in Fig. 2; 21 listed in SI table
-  labels: ['1a', '1b', '2a', '2b', '2c', '2d', '3', '4', '5', '6', '7a', '7b', '8', '9', '10', '11a', '11b', '11c', '12', '13a', '13b', '14', '15', '16', '17', '18']
-  label_notes: >-
-    Labels are Supplementary Table 1 rows. A letter marks another thermal cycle of the same device.
-    Process flags per row (P Purcell filter, A Al coated enclosure, M Mylar shielding, C piranha clean,
-    S sapphire etch, W optimized wet etch, L enclosure lid removed, T thin Al layer; geometry double pad
-    unless noted). 1a 1b none. 2a P. 2b 2c 2d 3 PAM. 4 5 6 7a 7b 8 PAMC. 9 10 PAMCS. 11a 12 PAMCSW.
-    11b 11c PAMCSWL. 13a 13b 14 PAMCSW single pad. 15 16 PAMCWL. 17 PAMCSWL. 18 PAMCWLT.
+  notes: Abstract reports 17 devices; 8 shown in Fig. 2; 21 listed in SI table. Sub-devices are the rows of
+    Supplementary Table 1. A letter marks another thermal cycle of the same physical device. base_metal_etch
+    is set only where the table marks the optimized wet etch.
+  sub_devices:
+  - label: '1a'
+    physical: '1'
+    attributes: {geometry: double_pad, purcell_filter: false, al_coated_enclosure: false, mylar_shielding: false, piranha_clean: false, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '1b'
+    physical: '1'
+    attributes: {geometry: double_pad, purcell_filter: false, al_coated_enclosure: false, mylar_shielding: false, piranha_clean: false, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '2a'
+    physical: '2'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: false, mylar_shielding: false, piranha_clean: false, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '2b'
+    physical: '2'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: false, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '2c'
+    physical: '2'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: false, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '2d'
+    physical: '2'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: false, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '3'
+    physical: '3'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: false, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '4'
+    physical: '4'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '5'
+    physical: '5'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '6'
+    physical: '6'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '7a'
+    physical: '7'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '7b'
+    physical: '7'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '8'
+    physical: '8'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '9'
+    physical: '9'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: true, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '10'
+    physical: '10'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: true, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '11a'
+    physical: '11'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: true, base_metal_etch: wet_optimized, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '11b'
+    physical: '11'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: true, base_metal_etch: wet_optimized, enclosure_lid_removed: true, thin_al_layer: false}
+  - label: '11c'
+    physical: '11'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: true, base_metal_etch: wet_optimized, enclosure_lid_removed: true, thin_al_layer: false}
+  - label: '12'
+    physical: '12'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: true, base_metal_etch: wet_optimized, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '13a'
+    physical: '13'
+    attributes: {geometry: single_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: true, base_metal_etch: wet_optimized, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '13b'
+    physical: '13'
+    attributes: {geometry: single_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: true, base_metal_etch: wet_optimized, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '14'
+    physical: '14'
+    attributes: {geometry: single_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: true, base_metal_etch: wet_optimized, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: '15'
+    physical: '15'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: false, base_metal_etch: wet_optimized, enclosure_lid_removed: true, thin_al_layer: false}
+  - label: '16'
+    physical: '16'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: false, base_metal_etch: wet_optimized, enclosure_lid_removed: true, thin_al_layer: false}
+  - label: '17'
+    physical: '17'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: true, base_metal_etch: wet_optimized, enclosure_lid_removed: true, thin_al_layer: false}
+  - label: '18'
+    physical: '18'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: true, substrate_etch: false, base_metal_etch: wet_optimized, enclosure_lid_removed: true, thin_al_layer: true}
 - id: D2
   type: transmon
   architecture: 2D
@@ -38,8 +112,13 @@ devices:
   junction_method: Manhattan
   notes: Nb control sputtered at 500 C (Nb2). Nb1 was heated to 350 C then cooled for 20 minutes before
     deposition (Supplementary Table 1 caption)
-  labels: [Nb1, Nb2]
-  label_notes: Nb1 no process flags. Nb2 Purcell filter, Al coated enclosure, Mylar shielding. Both double pad.
+  sub_devices:
+  - label: 'Nb1'
+    physical: 'Nb1'
+    attributes: {geometry: double_pad, purcell_filter: false, al_coated_enclosure: false, mylar_shielding: false, piranha_clean: false, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+  - label: 'Nb2'
+    physical: 'Nb2'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: false, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
 - id: D3
   type: transmon
   architecture: 2D
@@ -50,7 +129,10 @@ devices:
   n_devices: 1
   notes: About 200 nm Ta on high-resistivity Si (Supplementary Table 1 caption). Purcell filter, Al coated
     enclosure, Mylar shielding, double pad
-  labels: [Si1]
+  sub_devices:
+  - label: 'Si1'
+    physical: 'Si1'
+    attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: false, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
 measurements:
 - device: D1
   quantity: T1

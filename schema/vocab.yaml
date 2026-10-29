@@ -104,3 +104,22 @@ x_variables:
   n_pulses:      {units: ['1'], meaning: Number of refocusing pulses}
   delay:         {units: [ns, us, ms], meaning: Delay or wait time}
   repetition:    {units: ['1'], meaning: Index of a repeated measurement (loop number) when the source does not state the interval}
+
+# Attributes of a sub-device (one row of a per-device table), set in a device's `sub_devices` list.
+# Types are boolean, number, text, or enum (with `values`). Leave an attribute out when the source does
+# not state it. Set a boolean to false only when the source says so (for example a blank in a table of
+# flags). build.py joins these onto every series point of that sub-device.
+sub_device_attributes:
+  geometry:              {type: text, meaning: Pad or layout geometry in the source's words (double_pad or single_pad for example)}
+  base_metal_etch:       {type: enum, values: [wet, wet_optimized, dry_chlorine, dry_fluorine, reactive_ion], meaning: How the base metal was patterned}
+  surface_treatment:     {type: enum, values: [native, boe, long_boe, triacid], meaning: Post-fabrication chemical surface treatment}
+  piranha_clean:         {type: boolean, meaning: Piranha cleaning steps in fabrication}
+  substrate_etch:        {type: boolean, meaning: Substrate etched before deposition (sapphire etch in Place 2021)}
+  thin_al_layer:         {type: boolean, meaning: Thinner Al junction layer than the standard process}
+  purcell_filter:        {type: boolean, meaning: Readout through a Purcell filter}
+  al_coated_enclosure:   {type: boolean, meaning: Sample enclosure coated with aluminum}
+  mylar_shielding:       {type: boolean, meaning: Mylar shielding in the package}
+  enclosure_lid_removed: {type: boolean, meaning: Enclosure lid removed (Place 2021 packaging variant)}
+  packaging:             {type: text, meaning: Package or sample holder in the source's words}
+  spr:                   {type: number, meaning: Surface participation ratio as the source computed it}
+  mode_freq_GHz:         {type: number, meaning: Mode or qubit frequency of this sub-device in GHz}

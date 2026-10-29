@@ -45,6 +45,16 @@ def to_si(value: float, unit: str) -> float:
     return value * SI_FACTORS.get(unit, 1.0)
 
 
+def sub_device_map(device: dict) -> dict[str, dict]:
+    """label -> {physical, cooldown, <attributes>} for a device's sub_devices, as flat columns."""
+    out = {}
+    for sd in device.get("sub_devices") or []:
+        row = {"physical": None if sd.get("physical") is None else str(sd["physical"]), "cooldown": sd.get("cooldown")}
+        row.update({k: int(v) if isinstance(v, bool) else v for k, v in (sd.get("attributes") or {}).items()})
+        out[str(sd.get("label"))] = row
+    return out
+
+
 def series_points(citekey: str, s: dict) -> list[dict]:
     """Points of a series as dicts keyed by its `columns`, read inline or from `points_file`."""
     cols = s.get("columns") or []

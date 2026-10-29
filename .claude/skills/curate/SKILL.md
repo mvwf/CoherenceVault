@@ -59,7 +59,10 @@ flux) in a `conditions` mapping rather than in `notes`. The keys are in `schema/
 After the headline values, go through every table and figure in the paper and the supplement.
 
 * **Every table of per-device values** (T1, T2, Qi per qubit or resonator) becomes a `per_device`
-  series, with `method: table`. List the paper's sub-device names in the device's `labels`.
+  series, with `method: table`. List the paper's sub-devices under the device's `sub_devices`, with
+  `physical` when rows are thermal cycles of one chip, and every process, packaging or geometry
+  difference the table or text gives as `attributes` from `schema/vocab.yaml`. If a difference has no
+  attribute yet, add one to the vocabulary in the same pull request and say why.
 * **Every sweep printed as numbers** becomes a `sweep` series with `method: table` or `text`.
 * **Figures with data that is not in a table.** Digitize Qi against photon number and T1 or T2
   distributions now, as `sweep` or `per_device` series with `method: digitized` and a `digitization`

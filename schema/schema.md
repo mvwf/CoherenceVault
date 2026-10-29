@@ -72,7 +72,15 @@ too, because the validator compares them.
 devices:
   - id: D1
     type: transmon
-    labels: [Q1, Q2, Q3]            # the paper's names for the sub-devices, needed by per_device series
+    sub_devices:                    # the paper's sub-devices, needed by per_device series
+      - label: Q1                   # the paper's name for it, unique in this device
+        physical: chip3-Q1          # optional, the same physical device across thermal cycles
+        cooldown: 1                 # optional, only when the source numbers the cooldowns
+        attributes: {geometry: double_pad, piranha_clean: true, spr: 6.4e-4}   # schema/vocab.yaml sub_device_attributes
+      - label: Q2
+        physical: chip3-Q2
+        attributes: {geometry: double_pad, piranha_clean: false}
+      - label: Q3
 series:
   - id: S1                          # unique within this file
     device: D1
@@ -112,6 +120,14 @@ header equals `columns`. A `qualifier` column takes `>`, `<`, `~` or an empty va
 are Tier C in the build whatever the record tier, and `method: table` or `text` points take the
 record tier.
 
+A device may give a plain `labels: [Q1, Q2]` list instead of `sub_devices` when the source says nothing
+that tells the sub-devices apart. It cannot give both. Attributes come only from
+`sub_device_attributes` in `schema/vocab.yaml`, each with a type (boolean, number, text, or enum). Leave
+an attribute out when the source does not state it, and set a boolean to `false` only when the source
+says so, for example a blank cell in a table of process flags. `build.py` writes every sub-device to
+`qvault_sub_devices.csv` and joins its attributes onto each of its series points, so a query can
+compare, for example, T1 with and without a piranha clean.
+
 ## Rules the validator enforces
 
 * Required source keys are `citekey`, `curation`, `devices` and `measurements`.
@@ -136,6 +152,8 @@ record tier.
 * Consistency check. A stated `median` or `mean` that differs by more than 5% from the per_device
   series of the same device and quantity is a warning.
 * Every `pending_figures` entry needs `figure` and `what`.
+* Every sub-device has a unique `label`, only the keys `label`, `physical`, `cooldown`, `attributes` and
+  `notes`, a positive integer `cooldown`, and attributes of the right vocabulary type.
 * A measurement's optional `labels` must be device labels. The median and mean check then uses only
   those points of the series.
 * Numbers in exponent form need a decimal point and a signed exponent (`6.57e+6`, `8.0e-4`), because

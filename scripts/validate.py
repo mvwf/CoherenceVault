@@ -59,6 +59,51 @@ def check_conditions(cond, tag: str, vocab: dict, E) -> None:
             E(f"{tag}: condition {k}={v!r} is not a valid {t}")
 
 
+def check_sub_devices(stem: str, d: dict, vocab: dict, E) -> list[str]:
+    """Check a device's sub_devices list and return its labels."""
+    sds, tag = d.get("sub_devices"), f"device {d.get('id')}"
+    if not isinstance(sds, list) or not sds:
+        E(stem, f"{tag}: sub_devices must be a non-empty list")
+        return []
+    spec, labels = vocab["sub_device_attributes"], []
+    for j, sd in enumerate(sds):
+        if not isinstance(sd, dict) or sd.get("label") in (None, ""):
+            E(stem, f"{tag} sub_device {j}: needs a label")
+            continue
+        lb = str(sd["label"])
+        if lb in labels:
+            E(stem, f"{tag}: sub_device label '{lb}' repeated")
+        labels.append(lb)
+        extra = set(sd) - {"label", "physical", "cooldown", "attributes", "notes"}
+        if extra:
+            E(stem, f"{tag} sub_device {lb}: unknown keys {sorted(extra)}")
+        cd = sd.get("cooldown")
+        if cd is not None and (not isinstance(cd, int) or isinstance(cd, bool) or cd < 1):
+            E(stem, f"{tag} sub_device {lb}: cooldown must be a positive integer")
+        attrs = sd.get("attributes") or {}
+        if not isinstance(attrs, dict):
+            E(stem, f"{tag} sub_device {lb}: attributes must be a mapping")
+            continue
+        for k, v in attrs.items():
+            a = spec.get(k)
+            if a is None:
+                E(stem, f"{tag} sub_device {lb}: attribute '{k}' not in vocab")
+                continue
+            t = a["type"]
+            if t == "boolean":
+                ok = isinstance(v, bool)
+            elif t == "number":
+                ok = isinstance(v, (int, float)) and not isinstance(v, bool)
+            elif t == "text":
+                ok = isinstance(v, str) and v.strip() != ""
+            else:
+                ok = v in a.get("values", [])
+            if not ok:
+                E(stem, f"{tag} sub_device {lb}: {k}={v!r} is not a valid {t}"
+                        + (f" {a['values']}" if t == "enum" else "") + num_error(v))
+    return labels
+
+
 def check_series(stem: str, s: dict, devs: dict, vocab: dict, E, W) -> None:
     """Schema, provenance and physics checks for the series of one source."""
     seen = set()
@@ -261,7 +306,11 @@ def main() -> int:
             if d.get("type") not in vocab["device_types"]:
                 E(stem, f"device {d.get('id')}: type '{d.get('type')}' not in vocab")
             lbs = d.get("labels")
-            if lbs is not None and (not isinstance(lbs, list) or len(set(map(str, lbs))) != len(lbs)):
+            if d.get("sub_devices") is not None:
+                if lbs is not None:
+                    E(stem, f"device {d.get('id')}: give sub_devices or labels, not both")
+                d["labels"] = check_sub_devices(stem, d, vocab, E)
+            elif lbs is not None and (not isinstance(lbs, list) or len(set(map(str, lbs))) != len(lbs)):
                 E(stem, f"device {d.get('id')}: labels must be a list of distinct names")
             elif lbs is not None:
                 d["labels"] = [str(x) for x in lbs]

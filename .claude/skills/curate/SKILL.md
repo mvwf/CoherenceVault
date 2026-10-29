@@ -51,6 +51,27 @@ range and count. Then, for each reported number, add a measurement with:
 Prefer medians and spreads over hero values when both are given, and store both. Store values only as
 written in the source. Do not compute Q from T1 yourself.
 
+Record the conditions the source states (temperature, photon number, frequency, power, pulse count,
+flux) in a `conditions` mapping rather than in `notes`. The keys are in `schema/vocab.yaml`.
+
+## 4b. Tables and figures as series
+
+After the headline values, go through every table and figure in the paper and the supplement.
+
+* **Every table of per-device values** (T1, T2, Qi per qubit or resonator) becomes a `per_device`
+  series, with `method: table`. List the paper's sub-device names in the device's `labels`.
+* **Every sweep printed as numbers** becomes a `sweep` series with `method: table` or `text`.
+* **Figures with data that is not in a table.** Digitize Qi against photon number and T1 or T2
+  distributions now, as `sweep` or `per_device` series with `method: digitized` and a `digitization`
+  block (figure, tool, page). Propose the points from the figure, and say in the pull request that they
+  are digitized so the reviewer checks them against the figure. List every other data-bearing figure
+  under `pending_figures` with its location and what it shows.
+* Store rates (Gamma1, Gamma_phi) as rates when the paper reports rates. Do not convert them to times.
+* More than 200 points go in `data/series/<citekey>/<series id>.csv` with `points_file`.
+
+Never store a value derived from a series (for example a median you computed) as a measurement.
+`build.py` writes those to `qvault_series_summary.csv`.
+
 ## 5. If the record already exists
 
 Compare against what is stored. A number that changed between versions is never overwritten. Mark the
@@ -69,4 +90,5 @@ gh pr create --fill
 ```
 
 In the pull request description, list each number with its data location so the reviewer can check it
-against the paper quickly. Leave `human_verified: false`. The reviewer sets it.
+against the paper quickly. For each series, give its location, its point count, and whether it was
+digitized. Leave `human_verified: false`. The reviewer sets it.

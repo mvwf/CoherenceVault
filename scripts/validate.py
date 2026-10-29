@@ -6,18 +6,199 @@ Usage:  python scripts/validate.py          (exit code 1 if any error)
 """
 from __future__ import annotations
 
+import csv
 import math
 import re
+import statistics
 import sys
 from collections import defaultdict
 
 from import_zotero import arxiv_id, earliest_year, real_doi
-from qvlib import CANDIDATES_PATH, T2_QUANTITIES, load_sources, load_vocab, read_bib, to_si
+from qvlib import (CANDIDATES_PATH, SERIES_DIR, T2_QUANTITIES, load_sources, load_vocab, read_bib,
+                   series_points, to_si)
 
 REQ_SOURCE = ["citekey", "curation", "devices", "measurements"]
 REQ_DEVICE = ["id", "type"]
 REQ_MEAS = ["device", "quantity", "value", "unit", "statistic", "data_location"]
+REQ_SERIES = ["id", "device", "kind", "quantity", "unit", "columns", "method", "data_location"]
 PEAK_STATS = ("best", "max_single", "single")
+# Per-label T2 <= 2 T1 also holds for time averages, because it holds for every pair that is averaged.
+LABEL_STATS = PEAK_STATS + ("time_avg",)
+INLINE_LIMIT = 200          # larger series belong in data/series/<citekey>/<id>.csv
+SUMMARY_TOL = 0.05          # stated median or mean vs the per_device series it came from
+
+
+def check_conditions(cond, tag: str, vocab: dict, E) -> None:
+    if cond is None:
+        return
+    if not isinstance(cond, dict):
+        E(f"{tag}: conditions must be a mapping")
+        return
+    for k, v in cond.items():
+        spec = vocab["conditions"].get(k)
+        if spec is None:
+            E(f"{tag}: condition '{k}' not in vocab")
+            continue
+        t = spec["type"]
+        num = isinstance(v, (int, float)) and not isinstance(v, bool)
+        if t == "integer":
+            ok = isinstance(v, int) and not isinstance(v, bool) and v > 0
+        elif t == "number_or_sweet_spot":
+            ok = num or v == "sweet_spot"
+        else:
+            ok = num
+        if not ok:
+            E(f"{tag}: condition {k}={v!r} is not a valid {t}")
+
+
+def check_series(stem: str, s: dict, devs: dict, vocab: dict, E, W) -> None:
+    """Schema, provenance and physics checks for the series of one source."""
+    seen = set()
+    by_label = defaultdict(dict)    # (device, statistic) -> {quantity: {label: value_si}}
+    for i, x in enumerate(s.get("series") or []):
+        sid = x.get("id", f"#{i}")
+        tag = f"series {sid}"
+        for r in REQ_SERIES:
+            if r not in x:
+                E(stem, f"{tag}: missing '{r}'")
+        if sid in seen:
+            E(stem, f"duplicate series id {sid}")
+        seen.add(sid)
+        dev = devs.get(x.get("device"))
+        if dev is None:
+            E(stem, f"{tag}: unknown device '{x.get('device')}'")
+        kind, q, u, cols = x.get("kind"), x.get("quantity"), x.get("unit"), x.get("columns") or []
+        if kind not in vocab["series_kinds"]:
+            E(stem, f"{tag}: kind '{kind}' not in vocab")
+        if q not in vocab["quantities"]:
+            E(stem, f"{tag}: quantity '{q}' not in vocab")
+        elif u not in vocab["quantities"][q]["units"]:
+            E(stem, f"{tag}: unit '{u}' not allowed for {q}")
+        st = x.get("statistic", "single")
+        if st not in vocab["statistics"]:
+            E(stem, f"{tag}: statistic '{st}' not in vocab")
+        if x.get("method") not in vocab["series_methods"]:
+            E(stem, f"{tag}: method '{x.get('method')}' not in vocab")
+        if x.get("method") == "digitized":
+            dg = x.get("digitization") or {}
+            for r in ("figure", "tool"):
+                if r not in dg:
+                    E(stem, f"{tag}: digitized series needs digitization.{r}")
+        if x.get("status", "current") not in vocab["measurement_statuses"]:
+            E(stem, f"{tag}: status '{x.get('status')}' not in vocab")
+        check_conditions(x.get("conditions"), f"{tag}", vocab, lambda m: E(stem, m))
+
+        bad = [c for c in cols if c not in vocab["series_columns"]]
+        if bad or len(set(cols)) != len(cols) or "value" not in cols:
+            E(stem, f"{tag}: columns {cols} must be distinct, include value, and come from {vocab['series_columns']}")
+            continue
+        if kind == "sweep":
+            xv = x.get("x") or {}
+            if "x" not in cols:
+                E(stem, f"{tag}: a sweep needs an x column")
+            if xv.get("variable") not in vocab["x_variables"]:
+                E(stem, f"{tag}: x.variable '{xv.get('variable')}' not in vocab")
+            elif xv.get("unit") not in vocab["x_variables"][xv["variable"]]["units"]:
+                E(stem, f"{tag}: x.unit '{xv.get('unit')}' not allowed for {xv['variable']}")
+        elif kind == "per_device":
+            if "label" not in cols or "x" in cols or "x" in x:
+                E(stem, f"{tag}: a per_device series needs a label column and no x")
+
+        if ("points" in x) == ("points_file" in x):
+            E(stem, f"{tag}: give exactly one of points or points_file")
+            continue
+        if "points_file" in x:
+            f = SERIES_DIR / stem / x["points_file"]
+            if "/" in x["points_file"] or not f.exists():
+                E(stem, f"{tag}: points_file must be a file name in data/series/{stem}/")
+                continue
+            with open(f, newline="") as fh:
+                head = next(csv.reader(fh), [])
+            if head != cols:
+                E(stem, f"{tag}: {x['points_file']} header {head} does not match columns {cols}")
+                continue
+        else:
+            raw = x.get("points") or []
+            if len(raw) > INLINE_LIMIT:
+                W(stem, f"{tag}: {len(raw)} inline points, move to data/series/{stem}/{sid}.csv")
+            if any(not isinstance(p, list) or len(p) != len(cols) for p in raw):
+                E(stem, f"{tag}: every point must be a list of {len(cols)} entries {cols}")
+                continue
+        pts = series_points(stem, x)
+        if not pts:
+            E(stem, f"{tag}: no points")
+        labels = set((dev or {}).get("labels") or [])
+        used = []
+        for j, p in enumerate(pts):
+            v = p.get("value")
+            if not isinstance(v, (int, float)) or isinstance(v, bool) or v <= 0:
+                E(stem, f"{tag} point {j}: value must be a positive number")
+            if "x" in cols and (not isinstance(p.get("x"), (int, float)) or isinstance(p.get("x"), bool)):
+                E(stem, f"{tag} point {j}: x must be a number")
+            e = p.get("err")
+            if e is not None and (not isinstance(e, (int, float)) or e < 0):
+                E(stem, f"{tag} point {j}: err must be a non-negative number or empty")
+            ql = p.get("qualifier")
+            if ql not in (None, "") and ql not in vocab["qualifiers"]:
+                E(stem, f"{tag} point {j}: qualifier '{ql}' not in vocab")
+            if "label" in cols:
+                lb = p.get("label")
+                if isinstance(lb, float) and lb.is_integer():
+                    lb = str(int(lb))   # a numeric label read back from CSV
+                used.append(str(lb))
+                if str(lb) not in labels:
+                    E(stem, f"{tag} point {j}: label '{lb}' not in device {x.get('device')} labels")
+        if kind == "per_device" and len(used) != len(set(used)):
+            E(stem, f"{tag}: repeated labels in a per_device series")
+        if kind == "sweep" and x.get("label") is not None and str(x["label"]) not in labels:
+            E(stem, f"{tag}: label '{x['label']}' not in device {x.get('device')} labels")
+
+        # Collect per-label peak values for the T2 <= 2 T1 check.
+        if (kind == "per_device" and x.get("status", "current") == "current" and st in LABEL_STATS
+                and (q == "T1" or q in T2_QUANTITIES) and u in vocab["quantities"].get(q, {}).get("units", [])):
+            d = by_label[(x.get("device"), st)].setdefault(q, {})
+            for p, lb in zip(pts, used):
+                ql, v = p.get("qualifier"), p.get("value")
+                if not isinstance(v, (int, float)) or (q == "T1" and ql == ">") or (q in T2_QUANTITIES and ql == "<"):
+                    continue
+                d[lb] = max(d.get(lb, 0.0), to_si(v, u))
+
+    for (dev, st), qs in by_label.items():
+        t1 = qs.get("T1", {})
+        for q in T2_QUANTITIES:
+            for lb, t2 in qs.get(q, {}).items():
+                if lb in t1 and t2 > 2 * t1[lb] * 1.0001:
+                    E(stem, f"device {dev} label {lb} ({st}): {q} {t2:.3g} s exceeds 2*T1 {2*t1[lb]:.3g} s")
+
+
+def check_summaries(stem: str, s: dict, W) -> None:
+    """Warn when a stated median or mean disagrees with the per_device series of the same device."""
+    series = [x for x in s.get("series") or [] if x.get("kind") == "per_device"
+              and x.get("status", "current") == "current"]
+    for m in s.get("measurements") or []:
+        st = m.get("statistic")
+        if st not in ("median", "mean") or m.get("status", "current") != "current" or m.get("qualifier"):
+            continue
+        for x in series:
+            if x.get("device") != m.get("device") or x.get("quantity") != m.get("quantity"):
+                continue
+            try:
+                vals = [to_si(p["value"], x["unit"]) for p in series_points(stem, x)]
+            except (OSError, KeyError, TypeError):
+                continue
+            if not vals or not all(isinstance(v, (int, float)) for v in vals):
+                continue
+            calc = statistics.median(vals) if st == "median" else statistics.fmean(vals)
+            stated = to_si(m["value"], m["unit"])
+            if stated and abs(calc - stated) / stated > SUMMARY_TOL:
+                W(stem, f"device {m['device']}: stated {st} {m['quantity']} {stated:.3g} vs {calc:.3g} "
+                        f"from series {x.get('id')} ({len(vals)} points)")
+
+
+def check_pending(stem: str, s: dict, E) -> None:
+    for i, f in enumerate(s.get("pending_figures") or []):
+        if not isinstance(f, dict) or not f.get("figure") or not f.get("what"):
+            E(stem, f"pending_figures {i}: needs figure and what")
 
 
 def main() -> int:
@@ -69,8 +250,13 @@ def main() -> int:
             devs[d.get("id")] = d
             if d.get("type") not in vocab["device_types"]:
                 E(stem, f"device {d.get('id')}: type '{d.get('type')}' not in vocab")
+            lbs = d.get("labels")
+            if lbs is not None and (not isinstance(lbs, list) or len(set(map(str, lbs))) != len(lbs)):
+                E(stem, f"device {d.get('id')}: labels must be a list of distinct names")
+            elif lbs is not None:
+                d["labels"] = [str(x) for x in lbs]
 
-        if not s.get("measurements"):
+        if not s.get("measurements") and not s.get("series"):
             W(stem, "no measurements (qualitative source)")
         peak = defaultdict(lambda: defaultdict(float))
         by_stat = defaultdict(dict)
@@ -95,6 +281,7 @@ def main() -> int:
                 E(stem, f"{tag}: statistic 'bound' needs qualifier < or >")
             if m.get("status", "current") not in vocab["measurement_statuses"]:
                 E(stem, f"{tag}: status '{m.get('status')}' not in vocab")
+            check_conditions(m.get("conditions"), tag, vocab, lambda msg: E(stem, msg))
             v = m.get("value")
             if not isinstance(v, (int, float)) or v <= 0:
                 E(stem, f"{tag}: value must be a positive number")
@@ -121,6 +308,10 @@ def main() -> int:
                 qcalc = 2 * math.pi * f0 * 1e9 * vals["T1"]
                 if abs(qcalc - vals["Q"]) / vals["Q"] > 0.25:
                     W(stem, f"device {dev} ({st}): Q {vals['Q']:.3g} vs 2*pi*f*T1 {qcalc:.3g}")
+
+        check_series(stem, s, devs, vocab, E, W)
+        check_summaries(stem, s, W)
+        check_pending(stem, s, E)
 
     for k in bibmap:
         if k not in sources:
@@ -159,6 +350,7 @@ def main() -> int:
     for e in errors:
         print("ERROR", e)
     print(f"\n{len(sources)} sources, {sum(len(s.get('measurements') or []) for s in sources.values())} measurements, "
+          f"{sum(len(s.get('series') or []) for s in sources.values())} series, "
           f"{len(errors)} errors, {len(warnings)} warnings")
     return 1 if errors or (strict and warnings) else 0
 

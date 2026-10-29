@@ -6,6 +6,7 @@ one `field = {value},` per line with balanced braces.
 """
 from __future__ import annotations
 
+import csv
 import re
 from pathlib import Path
 
@@ -20,6 +21,12 @@ VOCAB_PATH = ROOT / "schema" / "vocab.yaml"
 LOG_DIR = ROOT / "logs"
 
 TIME_UNITS = {"ns": 1e-9, "us": 1e-6, "ms": 1e-3, "s": 1.0}
+# Factors to SI for every other unit in schema/vocab.yaml. Units not listed here (1, percent, dBm,
+# Phi0) are stored as they are.
+SI_FACTORS = {**TIME_UNITS, "min": 60.0, "h": 3600.0, "d": 86400.0,
+              "1/ns": 1e9, "1/us": 1e6, "1/ms": 1e3, "1/s": 1.0,
+              "mK": 1e-3, "K": 1.0, "MHz": 1e6, "GHz": 1e9}
+SERIES_DIR = ROOT / "data" / "series"   # large series as CSV, data/series/<citekey>/<series id>.csv
 T2_QUANTITIES = ("T2R", "T2E", "T2CPMG", "T2DD", "T2")
 
 
@@ -35,7 +42,27 @@ def load_sources() -> dict[str, dict]:
 
 
 def to_si(value: float, unit: str) -> float:
-    return value * TIME_UNITS.get(unit, 1.0)
+    return value * SI_FACTORS.get(unit, 1.0)
+
+
+def series_points(citekey: str, s: dict) -> list[dict]:
+    """Points of a series as dicts keyed by its `columns`, read inline or from `points_file`."""
+    cols = s.get("columns") or []
+    if s.get("points_file"):
+        with open(SERIES_DIR / citekey / s["points_file"], newline="") as fh:
+            rows = list(csv.reader(fh))[1:]
+        return [dict(zip(cols, (_num(v) for v in r))) for r in rows if r]
+    return [dict(zip(cols, p)) for p in s.get("points") or []]
+
+
+def _num(v: str):
+    """CSV cells are text. Numbers become floats, empty cells None, labels and qualifiers stay text."""
+    if v == "":
+        return None
+    try:
+        return float(v)
+    except ValueError:
+        return v
 
 
 # ---------------------------------------------------------------- BibTeX

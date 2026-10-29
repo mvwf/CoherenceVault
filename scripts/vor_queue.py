@@ -8,6 +8,7 @@ Tasks, in priority order:
   newer_arxiv       a newer arXiv version exists than the one numbers were read from
   full_text         tier D (abstract only); re-extract from the full text
   qualitative       no numeric measurements yet
+  digitize          a figure listed under pending_figures still needs digitizing into a series
   human_verify      no person has checked the numbers yet
   confirm_arxiv     sync_bib.py found a likely retitled arXiv version (qv_arxiv_candidate) to confirm
   new_source        in bib/candidates.bib, accepted but not yet curated (run /curate <citekey>)
@@ -20,7 +21,7 @@ import re
 from qvlib import CANDIDATES_PATH, LOG_DIR, load_sources, read_bib
 
 ORDER = ["sync_bib", "confirm_pub", "confirm_arxiv", "check_vor", "newer_arxiv", "full_text", "qualitative",
-         "human_verify", "new_source"]
+         "digitize", "human_verify", "new_source"]
 
 
 def main() -> None:
@@ -43,8 +44,10 @@ def main() -> None:
             rows.append((k, "newer_arxiv", f"read {f.get('qv_extracted_from')}, latest {f.get('qv_arxiv_latest')}"))
         if cur.get("tier") == "D":
             rows.append((k, "full_text", "abstract only"))
-        if not s.get("measurements"):
+        if not s.get("measurements") and not s.get("series"):
             rows.append((k, "qualitative", "no numeric values"))
+        for fig in s.get("pending_figures") or []:
+            rows.append((k, "digitize", f"{fig.get('figure')}: {fig.get('what')}"))
         if not cur.get("human_verified"):
             rows.append((k, "human_verify", ""))
     cands = read_bib(CANDIDATES_PATH)[1] if CANDIDATES_PATH.exists() else []

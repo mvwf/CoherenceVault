@@ -96,16 +96,25 @@ python scripts/import_zotero.py pdf <citekey>   # local PDFs (main text and supp
    request against the source before merging. That review is the "curator verifies" step of the
    design. CI (`.github/workflows/validate.yml`) runs the same checks.
 
+## Tables, figures and conditions
+
+Headline values go in `measurements`. Every per-device table and every curve goes in `series`, inline
+or as CSV in `data/series/<citekey>/`, and data-bearing figures that are not digitized yet go in
+`pending_figures`, which `vor_queue.py` turns into `digitize` tasks. Stated conditions go in typed
+`conditions`, not in `notes`. The format is in `schema/schema.md` and the procedure in the `/curate`
+skill. **A digitized point is never a measurement, and a value computed from a series is never stored.**
+
 ## Physics sanity checks
 
 `validate.py` enforces T2 <= 2 T1 for peak values on the same device, and warns when Q differs from
-2 pi f T1 by more than 25%. If a source genuinely violates a check (for example T1 and T2 measured on
+2 pi f T1 by more than 25%. It applies the same T2 check label by label to per_device series, and warns
+when a stated median or mean differs from its per_device series by more than 5%. If a source genuinely violates a check (for example T1 and T2 measured on
 different cooldowns), do not delete the value. Explain it in `notes` and raise it in the pull request.
 
 ## Units and vocabulary
 
-Store values in the unit the source used (`ns`, `us`, `ms`, `s`, `1`, `percent`). `build.py` converts
-times to seconds. Use only terms in `schema/vocab.yaml`. If a new term is needed, add it in the same
+Store values in the unit the source used (`ns`, `us`, `ms`, `s`, `1/us`, `1`, `percent`). `build.py`
+converts times to seconds and rates to 1/s. A rate the source reports stays a rate. Use only terms in `schema/vocab.yaml`. If a new term is needed, add it in the same
 pull request and say why. Use `T2` only when the source does not state the protocol.
 
 ## Writing style for prose (docs, READMEs, pull request descriptions)

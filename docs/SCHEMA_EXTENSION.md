@@ -1,8 +1,12 @@
 # Schema extension for per-device data, curves and fits
 
-Draft of 2026-10-29, for review before the Stream A extraction pipeline is built. Nothing here is
-implemented yet. `schema/vocab.yaml`, `validate.py` and `build.py` are unchanged, and every existing
-record stays valid because each new block is optional.
+Draft of 2026-10-29, for review before the Stream A extraction pipeline is built. Every existing record
+stays valid because each new block is optional.
+
+**Status.** `conditions`, `series` and `pending_figures` are implemented in `schema/vocab.yaml`,
+`validate.py`, `build.py` and `vor_queue.py`, and documented in `schema/schema.md`, which is the
+reference for the record format. `fits` and `design` (sections 5 and 6) are still proposals. The
+decisions in section 10 were taken on 2026-10-29 as proposed.
 
 ## 1. Why now
 
@@ -47,7 +51,7 @@ conditions:
   freq_GHz: 4.52
   power_dBm: -140            # at the device, as the source states it
   n_pulses: 128              # for T2CPMG and T2DD
-  flux: sweet_spot           # sweet_spot, or a value in units of Phi_0
+  flux_Phi0: sweet_spot      # sweet_spot, or a value in units of Phi_0
 ```
 
 The allowed keys and their units go in a new `conditions` section of `schema/vocab.yaml`, so the
@@ -70,7 +74,7 @@ series:
     kind: sweep                      # sweep or per_device
     quantity: Qi                     # see section 7 for why this is not Qi_SP or Qi_HP
     unit: '1'
-    x: {variable: photon_number, unit: '1', scale: log}
+    x: {variable: photon_number, unit: '1'}
     label: R3                        # optional, which sub-device of D2 was swept
     columns: [x, value, err]         # err is optional, in the unit of value
     points:                          # illustrative values, not data
@@ -101,8 +105,8 @@ over a week, goes in `data/series/<citekey>/<series id>.csv` with the same colum
 * `method: digitized` means the points were read off a figure. They count as Tier C, and a
   `digitization` block is required, so that a reviewer can repeat the digitization on the same page of
   the same PDF.
-* The record's `curation.tier` becomes the best tier any of its values holds, and `build.py` writes
-  the tier per value so that a query can exclude digitized points.
+* The record's `curation.tier` keeps describing what was read. `build.py` writes the tier per point,
+  so that a query can exclude digitized points.
 
 **A digitized point is never stored as a measurement, and a value from a table is never marked as
 digitized.**
@@ -181,9 +185,10 @@ they are for headline values.
 | `Tc` | K | Superconducting critical temperature of the film |
 
 New controlled lists are `series_kinds` (`sweep`, `per_device`), `series_methods` (`table`, `text`,
-`digitized`), `x_variables` (`photon_number`, `power_dBm`, `temperature_mK`, `freq_GHz`, `time_h`,
-`flux_Phi0`, `n_pulses`, `delay_us`) each with allowed units, `conditions`, and `fit_models` with
-required parameters.
+`digitized`), `series_columns`, `x_variables` (`photon_number`, `power`, `temperature`, `freq`,
+`time`, `flux`, `n_pulses`, `delay`) each with allowed units, and `conditions`. Of the quantities above,
+`Qi`, `Qc`, `Gamma1` and `Gamma_phi` are implemented. The fit and design quantities and `fit_models`
+come with sections 5 and 6.
 
 ## 8. Validator and build
 
@@ -199,13 +204,16 @@ required parameters.
 * When a record has both a stated median and the `per_device` series it came from, a disagreement over
   5% is a warning, because rounding and excluded devices are common.
 
-`build.py` adds three tables to `qvault.sqlite` and the CSV views.
+`build.py` adds these tables to `qvault.sqlite` and the CSV views. The first two are implemented.
 
 | Table | One row per | Main columns |
 | --- | --- | --- |
-| `series_points` | point | citekey, series_id, device_id, label, quantity, x_variable, x_value, x_si, value, value_si, err, method, tier, status, plus condition columns |
+| `series_points` | point | citekey, series_id, device_id, label, quantity, x_variable, x, x_si, value, value_si, err, method, tier, status, plus condition columns |
+| `series_summary` | per_device series | n, n_qualified, min, median, mean and max in SI, marked derived |
 | `fits` | fit | citekey, fit_id, device_id, model, fitted_by, series ids |
 | `fit_params` | parameter | citekey, fit_id, param, value, err, unit |
+
+The `measurements` table also gains one column per condition.
 
 Derived summaries, such as the median or spread of a `per_device` series, are computed in the build
 and labelled as derived, never written back into the YAML.
@@ -218,7 +226,7 @@ or record it under `pending_figures` with its location, so that it shows up in `
 as a `digitize` task. **Recording that a figure exists is cheap, and it means no figure is forgotten
 even when it is not digitized at once.**
 
-## 10. Decisions needed
+## 10. Decisions (taken 2026-10-29 as proposed)
 
 1. **Scope of digitizing.** Digitize every data-bearing figure now, or record `pending_figures` and
    digitize only the high-value ones (Qi against photon number, T1 distributions) at first. The second

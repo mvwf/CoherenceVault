@@ -15,6 +15,7 @@ data will enter through the same schema later. See `docs/QVAULT_DESIGN.md` for t
 bib/qvault.bib            one BibTeX entry per source, with qv_* provenance fields
 bib/candidates.bib        intake queue: accepted papers not yet curated (provisional keys)
 data/sources/<key>.yaml   one record per source: devices and measurements, each with a data location
+data/series/<key>/        large series as CSV, referenced from the record by points_file
 data/build/               generated flat views (CSV committed, SQLite gitignored), never hand-edited
 schema/                   schema.md (record format) and vocab.yaml (controlled vocabulary)
 scripts/                  validate.py, build.py, sync_bib.py, vor_queue.py, import_zotero.py
@@ -30,7 +31,7 @@ CLAUDE.md                 rules for Claude Code and human curators
 ```bash
 pip install -r requirements.txt
 python scripts/validate.py     # schema, vocabulary, bibliography and physics checks
-python scripts/build.py        # writes data/build/qvault_measurements.csv, qvault_sources.csv, qvault.sqlite
+python scripts/build.py        # writes data/build/*.csv (measurements, sources, series) and qvault.sqlite
 python scripts/vor_queue.py    # writes logs/vor_queue.csv, the curation to-do list
 python scripts/sync_bib.py     # needs internet: verify citations against doi.org and the arXiv API
 ```

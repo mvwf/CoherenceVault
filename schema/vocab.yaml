@@ -33,6 +33,10 @@ quantities:
   Qi_SP:         {units: ['1'], meaning: Resonator internal Q near single-photon occupancy}
   Qi_LP:         {units: ['1'], meaning: Resonator internal Q at low power when photon number is not stated}
   Qi_HP:         {units: ['1'], meaning: Resonator internal Q at high power (TLS saturated)}
+  Qi:            {units: ['1'], meaning: Resonator internal Q at the condition set by the series x or conditions (use Qi_SP/LP/HP for headline values)}
+  Qc:            {units: ['1'], meaning: Resonator coupling Q}
+  Gamma1:        {units: [1/ns, 1/us, 1/ms, 1/s], meaning: Energy relaxation rate 1/T1 as reported (say angular or ordinary in notes if stated)}
+  Gamma_phi:     {units: [1/ns, 1/us, 1/ms, 1/s], meaning: Pure dephasing rate as reported}
   tan_delta:     {units: ['1'], meaning: Loss tangent, state interface or bulk and model in notes}
   F1Q:           {units: [percent], meaning: Single-qubit gate fidelity, state method in notes}
   F2Q:           {units: [percent], meaning: Two-qubit gate fidelity, state gate and method in notes}
@@ -65,3 +69,36 @@ qualifiers: ['>', '<', '~']
 source_statuses: [published, preprint, preprint_with_publication_hint]
 
 measurement_statuses: [current, superseded]
+
+# Typed measurement conditions. Allowed on any measurement or series as `conditions: {key: value}`.
+# The unit is part of the key so that values never need a separate unit field.
+conditions:
+  temperature_mK: {type: number, meaning: Mixing chamber temperature in mK unless notes say otherwise}
+  photon_number:  {type: number, meaning: Mean intracavity photon number n-bar}
+  freq_GHz:       {type: number, meaning: Frequency of the qubit or resonator mode measured}
+  power_dBm:      {type: number, meaning: Power at the device as the source states it}
+  n_pulses:       {type: integer, meaning: Number of refocusing pulses for T2CPMG and T2DD}
+  flux_Phi0:      {type: number_or_sweet_spot, meaning: Applied flux in units of Phi_0 or the word sweet_spot}
+
+# Series (see schema/schema.md). A sweep has an x variable. A per_device series has one labelled
+# point per sub-device, and every label must be listed in the device entry's `labels`.
+series_kinds: [sweep, per_device]
+
+series_methods:
+  table: Points read from a table as printed (counts as the record tier)
+  text: Points read from the main text as printed (counts as the record tier)
+  digitized: Points read off a figure (Tier C, needs a digitization block)
+
+# Columns a series may declare. value is always required, x for a sweep, label for per_device.
+series_columns: [label, x, value, err, qualifier]
+
+# Independent variables of a sweep, with allowed units. build.py converts x to SI where it can.
+x_variables:
+  photon_number: {units: ['1'], meaning: Mean intracavity photon number n-bar}
+  power:         {units: [dBm], meaning: Power at the device}
+  temperature:   {units: [mK, K], meaning: Mixing chamber temperature unless notes say otherwise}
+  freq:          {units: [MHz, GHz], meaning: Qubit or resonator frequency}
+  time:          {units: [s, min, h, d], meaning: Elapsed time in a repeated measurement}
+  flux:          {units: [Phi0], meaning: Applied flux in units of Phi_0}
+  n_pulses:      {units: ['1'], meaning: Number of refocusing pulses}
+  delay:         {units: [ns, us, ms], meaning: Delay or wait time}

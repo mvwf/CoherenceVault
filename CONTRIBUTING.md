@@ -50,6 +50,13 @@ overwritten, so the history stays visible.
 
 ## 3. Add the numbers for a paper
 
+**On the website** (no setup). Open **Add data**, start from a paper in the intake queue or from an
+existing record, and press **Check**, which runs the repository's own `validate.py` in your browser.
+Then press **Send for review**. A bot applies the record on a branch, rebuilds the tables, and opens a
+pull request, or replies with what to fix. Editing the submission issue updates the pull request.
+
+**On the command line**, as follows.
+
 Work on a branch and follow `CLAUDE.md`. With Claude Code, `/curate <citekey|doi|arXiv>` walks through
 one paper. By hand, copy an existing record in `data/sources/` and keep to `schema/schema.md`. Every
 value needs a `data_location` (table, figure, section) and the exact version it was read from. Tables
@@ -65,6 +72,7 @@ against the paper quickly.
 
 ## 4. Query the data
 
+The website's **Explore** and **SQL** pages need no setup and run the same saved queries as Datasette.
 The flat files in `data/build/` (CSV) open in any spreadsheet. For a browsable view with filters,
 saved queries, SQL and a JSON API, run Datasette locally.
 

@@ -1,0 +1,65 @@
+name: site
+
+# Builds the Q-Vault website (web/) with its data file, tests it, and keeps a downloadable copy.
+# Every run uploads the finished site as the artifact "qvault-website", a zip that works when unpacked
+# and opened, with no server. Tagged releases also get the zip attached.
+# Publishing to GitHub Pages is off until the repository variable QVAULT_PAGES is set to "true",
+# because the repository is private and visibility is a decision for the PI.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    paths: ["web/**", "scripts/**", "data/**", "bib/**", "logs/**", ".github/workflows/site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Build the data and the site bundle
+        run: python scripts/build.py && python scripts/vor_queue.py
+      - name: Check the website code
+        run: for f in web/*.js; do node --check "$f"; done
+      - name: Smoke-test every page in a headless browser
+        run: |
+          cd web/tests && npm install --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
+          node smoke.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qvault-website
+          path: |
+            web
+            !web/tests
+          retention-days: 90
+      - name: Attach the site to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd web && zip -qr ../qvault-website.zip . -x 'tests/*')
+          gh release upload "$GITHUB_REF_NAME" qvault-website.zip --clobber || gh release create "$GITHUB_REF_NAME" qvault-website.zip --generate-notes
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && vars.QVAULT_PAGES == 'true'
+        with:
+          path: web
+
+  pages:
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.QVAULT_PAGES == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

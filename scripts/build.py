@@ -16,6 +16,7 @@ import csv
 import sqlite3
 import statistics
 
+import export_web
 from qvlib import BUILD_DIR, load_sources, load_vocab, read_bib, series_points, sub_device_map, to_si
 
 SRC_COLS = ["citekey", "first_author", "year", "title", "journal", "volume", "pages", "doi", "arxiv",
@@ -182,6 +183,7 @@ def main() -> None:
     con.close()
     print(f"built {len(src_rows)} sources, {len(dev_rows)} devices, {len(meas_rows)} measurements, "
           f"{len(point_rows)} series points -> {BUILD_DIR}")
+    export_web.export()                               # web/data/bundle.js for the website
 
 
 if __name__ == "__main__":

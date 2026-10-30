@@ -1,0 +1,47 @@
+name: sync-bib
+
+# One-click citation check, started from the Actions tab or the website's Tools page. Runs
+# scripts/sync_bib.py against doi.org and arXiv on both bibliographies, then validate.py, build.py and
+# vor_queue.py, and opens a pull request when anything changed. It never merges.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: One citekey to check (leave empty for all)
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      QVAULT_MAILTO: ${{ vars.QVAULT_MAILTO }}
+      ONLY: ${{ inputs.only }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Check citations
+        run: |
+          python scripts/sync_bib.py ${ONLY:+--only "$ONLY"}
+          if [ -z "$ONLY" ] && [ -f bib/candidates.bib ]; then python scripts/sync_bib.py --bib bib/candidates.bib; fi
+      - name: Validate and rebuild
+        run: python scripts/validate.py && python scripts/build.py && python scripts/vor_queue.py
+      - name: Open a pull request if anything changed
+        run: |
+          if git diff --quiet -- bib data/build logs; then echo "No changes."; exit 0; fi
+          branch="curate/sync-bib-$(date -u +%Y%m%d-%H%M)"
+          git switch -c "$branch"
+          git add bib data/build logs
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "curate(bib): sync with doi.org and arXiv"
+          git push -u origin "$branch"
+          gh pr create --title "curate(bib): sync with doi.org and arXiv" --body "Started from the Actions tab. Every changed field is listed in logs/version_log.csv. This pull request was opened by a bot and never merges."

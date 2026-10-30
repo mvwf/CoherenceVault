@@ -1,0 +1,48 @@
+name: submit-record
+
+# A "Submit a record" issue (usually sent from the website editor) becomes a pull request on branch
+# record/<citekey>, with validate.py passed and the tables rebuilt. If validate.py fails, the bot replies
+# with the errors and pushes nothing. Editing the issue runs it again. Nothing here merges.
+# Issue text is read through the GitHub API inside Python and never substituted into a shell command.
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number to process again
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: submit-record-${{ github.event.issue.number || inputs.issue }}
+  cancel-in-progress: true
+
+jobs:
+  record:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'record-submission'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number || inputs.issue }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Make sure the labels exist
+        run: |
+          gh label create record-submission --color 0E8A16 --description "Record sent for review from the website" --force
+          gh label create record-needs-fix --color FBCA04 --description "validate.py found problems in a submitted record" --force
+      - name: Apply the record and open the pull request
+        run: python scripts/submit_record.py from-issue "$ISSUE"

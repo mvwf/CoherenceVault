@@ -143,3 +143,17 @@ def format_entry(e: dict) -> str:
 
 def write_bib(header: str, entries: list[dict], path: Path = BIB_PATH) -> None:
     path.write_text(header.rstrip() + "\n\n" + "\n\n".join(format_entry(e) for e in entries) + "\n")
+
+
+def pr_link(branch: str, title: str, body: str = "") -> str:
+    """A link that opens GitHub's new-pull-request page for `branch`, with title and description filled in.
+
+    The bots use it when the repository does not let GitHub Actions open pull requests, so a person opens
+    it with one click. The description is left out if the link would be too long for a browser.
+    """
+    import os
+    import urllib.parse
+    repo = os.environ.get("GITHUB_REPOSITORY", "mvwf/MARQUIS_Q_VAULT")
+    base = f"https://github.com/{repo}/compare/main...{urllib.parse.quote(branch)}?"
+    url = base + urllib.parse.urlencode({"expand": "1", "title": title, "body": body})
+    return url if len(url) <= 7500 else base + urllib.parse.urlencode({"expand": "1", "title": title})

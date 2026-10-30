@@ -1,42 +1,104 @@
 # MARQUIS Q-Vault
 
-Q-Vault is the open, curated database of superconducting-circuit coherence data for the NSF MARQUIS
-Quantum Leap Challenge Institute (RC2c, hosted at Dartmouth). It links how a device was made to how it
-performed and how that performance was measured, so that T1, T2 and loss numbers from different labs,
-materials and years can be compared fairly.
+Q-Vault is an open, curated collection of coherence data for superconducting qubits and resonators. It gathers T1, T2, quality factors and loss tangents from the literature, and records for each number how the device was made and how the number was measured. That context is what lets results from different labs, materials and years be compared fairly.
 
-This repository is the Year-1 scaffold built from the published literature. MARQUIS testbed and group
-data will enter through the same schema later. See `docs/QVAULT_DESIGN.md` for the full design and
-`HANDOFF.md` for the current state.
+**Every number in Q-Vault points back to the exact page, table or figure it came from, so anyone can check it.**
 
-## Layout
+Q-Vault is part of the NSF MARQUIS Quantum Leap Challenge Institute (RC2c, hosted at Dartmouth). This repository is the Year-1 version, built from published papers. Data from MARQUIS testbeds and groups will enter the same way later.
 
+## What is in it today
+
+| | |
+|---|---|
+| Papers | 49, from 2011 to 2026 |
+| Devices | 56 device families (transmons, fluxonium, flux qubits, gatemons, CPW and stripline resonators, 3D cavities), split into 141 individual chips or cooldowns where the paper reports them separately |
+| Numbers | 166 headline values (best, median or mean T1, T2, Q, loss tangent and others) |
+| Data points | 335 per-device or per-condition points, for example Qi vs photon number or T1 over 48 repeated measurements |
+
+None of these numbers has been checked by a person yet. Claude read them, and each one carries its source location, so a curator can verify them one by one (see [Can I trust a number?](#can-i-trust-a-number)).
+
+## Look at the data without writing code
+
+- **Spreadsheets.** The folder [`data/build/`](data/build/) holds the whole database as CSV files, which GitHub shows as searchable tables. [`qvault_measurements.csv`](data/build/qvault_measurements.csv) has one row per number, together with its device and paper.
+- **One paper at a time.** Each paper has a readable text record in [`data/sources/`](data/sources/). For example, [`place2020new.yaml`](data/sources/place2020new.yaml) holds the tantalum transmons of Place et al. (2021), listing every device, every number and where each one appears in the paper.
+- **Point-and-click queries.** Lab members can run the database as a small website with ready-made questions, such as "best T1 by base metal" or "loss tangent by surface treatment". See [Run the query website](#run-the-query-website).
+
+## How a paper becomes data
+
+```mermaid
+flowchart LR
+    A["Someone suggests a paper<br/>(GitHub form, Google Form<br/>or the weekly arXiv digest)"] --> B["A bot looks it up and<br/>adds it to the intake queue"]
+    B --> C["A curator reads the paper<br/>and records every number<br/>with its location"]
+    C --> D["Automatic checks<br/>(units, vocabulary,<br/>T2 ≤ 2T1 and others)"]
+    D --> E["A person reviews<br/>and merges the change"]
+    E --> F["The database tables<br/>are rebuilt"]
 ```
-bib/qvault.bib            one BibTeX entry per source, with qv_* provenance fields
-bib/candidates.bib        intake queue: accepted papers not yet curated (provisional keys)
-data/sources/<key>.yaml   one record per source: devices and measurements, each with a data location
-data/series/<key>/        large series as CSV, referenced from the record by points_file
-data/build/               generated flat views (CSV committed, SQLite gitignored), never hand-edited
-schema/                   schema.md (record format) and vocab.yaml (controlled vocabulary)
-scripts/                  validate.py, build.py, sync_bib.py, vor_queue.py, import_zotero.py
-logs/                     curation_log.csv, version_log.csv, vor_queue.csv (to-do list),
-                          zotero_candidates.csv (Zotero triage with include marks)
-docs/                     design document
-.claude/skills/curate/    /curate procedure for Claude Code
-CLAUDE.md                 rules for Claude Code and human curators
-```
 
-## Quick start
+Each step leaves a trace. The intake queue ([`bib/candidates.bib`](bib/)) lists papers waiting to be read. [`logs/vor_queue.csv`](logs/vor_queue.csv) lists what still needs doing for each paper, and [`logs/curation_log.csv`](logs/curation_log.csv) records who did what and when. Nothing reaches the database without a pull request that a person approves.
+
+## Can I trust a number?
+
+Each number carries four labels that answer this.
+
+- **Tier** says how it was read. A means raw data from the authors, B the full text of the paper, C a value digitized from a figure, and D the abstract only.
+- **Source version** says which version of the paper it came from. That is either the published journal version (`VoR`) or a specific arXiv version such as `arXiv:2003.00024v2`. Numbers sometimes change between versions, and Q-Vault keeps both.
+- **Data location** says where in that version it appears, for example "Table I" or "Fig. 3(b)".
+- **Human verified** says whether a person has checked it against the source. Today this is false everywhere.
+
+Numbers are never overwritten. When a later version of a paper changes a value, the old value is marked superseded and the change is logged in [`logs/version_log.csv`](logs/version_log.csv).
+
+**Use Tier D and unverified values as leads, not as inputs to quantitative fits.**
+
+## How to help
+
+[`CONTRIBUTING.md`](CONTRIBUTING.md) describes four ways to contribute, from one minute to an afternoon. The quickest is to [suggest a paper](https://github.com/mvwf/MARQUIS_Q_VAULT/issues/new?template=suggest-paper.yml). Every Monday a bot also posts a digest of new arXiv papers that might contain coherence data, and each one can be suggested with one click.
+
+## Where things are
+
+| Folder | What it holds |
+|---|---|
+| [`data/`](data/) | The database. One record per paper, plus the generated tables. |
+| [`bib/`](bib/) | The bibliography of curated papers and the queue of suggested ones. |
+| [`logs/`](logs/) | The to-do list, the curation history and the record of changed values. |
+| [`schema/`](schema/) | The rules for what a record may contain, and the allowed words (for example base metals and statistic types). |
+| [`scripts/`](scripts/) | The programs that check, build and grow the database. |
+| [`docs/`](docs/) | The design, the schema extensions and setup guides. |
+| [`ui/`](ui/) | Settings and saved questions for the query website. |
+| [`.github/`](.github/) | The suggestion forms and the bots that run on GitHub. |
+| [`CLAUDE.md`](CLAUDE.md) | The curation rules, followed by people and by Claude Code alike. |
+
+## For developers
+
+### Run the checks and rebuild
 
 ```bash
 pip install -r requirements.txt
 python scripts/validate.py     # schema, vocabulary, bibliography and physics checks
-python scripts/build.py        # writes data/build/*.csv (measurements, sources, series) and qvault.sqlite
-python scripts/vor_queue.py    # writes logs/vor_queue.csv, the curation to-do list
-python scripts/sync_bib.py     # needs internet: verify citations against doi.org and the arXiv API
+python scripts/build.py        # writes data/build/*.csv and the SQLite database
+python scripts/vor_queue.py    # writes logs/vor_queue.csv, the to-do list
+python scripts/sync_bib.py     # needs internet: checks citations against doi.org and arXiv
 ```
 
-Adding papers from a Zotero library (see `CLAUDE.md`, "Intake from Zotero"):
+Work on a branch, run the three offline checks, commit the regenerated `data/build/*.csv` and open a pull request. The rules are in [`CLAUDE.md`](CLAUDE.md).
+
+### Run the query website
+
+```bash
+pip install -r requirements-ui.txt
+python scripts/build.py
+scripts/serve.sh               # then open http://127.0.0.1:8001
+```
+
+The saved questions are defined in [`ui/metadata.yml`](ui/metadata.yml). The same database answers plain SQL, for example:
+
+```sql
+SELECT citekey, base_metal, substrate, value, unit, statistic
+FROM measurements_flat
+WHERE quantity = 'T1' AND type = 'transmon' AND status = 'current'
+ORDER BY value_si DESC;
+```
+
+### Add papers from a Zotero library
 
 ```bash
 export QVAULT_ZOTERO_BIB=/path/to/zotero_export.bib
@@ -45,31 +107,4 @@ python scripts/import_zotero.py import
 python scripts/sync_bib.py --bib bib/candidates.bib
 ```
 
-Example query on the SQLite view:
-
-```sql
-SELECT m.citekey, d.base_metal, d.substrate, m.value, m.unit, m.statistic
-FROM measurements m JOIN devices d ON m.citekey = d.citekey AND m.device_id = d.device_id
-WHERE m.quantity = 'T1' AND d.type = 'transmon' AND m.status = 'current'
-ORDER BY m.value_si DESC;
-```
-
-## Browse, suggest, contribute
-
-`scripts/serve.sh` serves the database with Datasette at http://127.0.0.1:8001 (install
-`requirements-ui.txt` first). To suggest a paper, open the
-[suggestion form](https://github.com/mvwf/MARQUIS_Q_VAULT/issues/new?template=suggest-paper.yml). A
-weekly arXiv watch posts new candidates as an issue. See `CONTRIBUTING.md`.
-
-## Provenance in one paragraph
-
-Each number records the exact version it was read from (`VoR` or `arXiv:XXXX.XXXXXvN`), where in that
-source it appears, a statistic type (best, median, mean, time average and others), and a tier (A raw
-data, B full text, C digitized figure, D abstract only). Numbers are never overwritten. When a later
-version differs, the old value is marked superseded and the change is logged. **Treat Tier D and
-`human_verified: false` values as leads, not as data for quantitative fits.**
-
-## Contributing
-
-Work on a branch, run the three checks above, and open a pull request. A person reviews each pull
-request against the source before it is merged. See `CLAUDE.md`.
+More detail is in [`CLAUDE.md`](CLAUDE.md) under "Intake from Zotero".

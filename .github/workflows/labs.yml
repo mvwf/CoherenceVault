@@ -1,0 +1,27 @@
+name: labs
+
+on:
+  push:
+    paths: ["labs/**", "data/**", "scripts/build.py", ".github/workflows/labs.yml"]
+  pull_request:
+    paths: ["labs/**", "data/**", "scripts/build.py", ".github/workflows/labs.yml"]
+
+jobs:
+  labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt -r labs/requirements.txt
+      - name: Notebooks match their sources
+        run: python labs/tools/build_notebooks.py --check
+      - name: Build the SQLite database used in Lab 1
+        run: python scripts/build.py
+      - name: Run every solution notebook
+        run: |
+          cd labs/solutions
+          for nb in *.ipynb; do
+            MPLBACKEND=Agg jupyter nbconvert --to notebook --execute "$nb" --output "/tmp/$nb"
+          done

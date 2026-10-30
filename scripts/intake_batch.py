@@ -26,7 +26,7 @@ import sys
 import time
 
 from import_zotero import CANDIDATES_HEADER
-from qvlib import CANDIDATES_PATH, ROOT, parse_bib, write_bib
+from qvlib import CANDIDATES_PATH, ROOT, parse_bib, pr_link, write_bib
 from suggest import from_issue_form, reply, suggest
 
 BRANCH = "intake/queue"
@@ -155,8 +155,8 @@ def sync(recheck: int | None, dry_run: bool) -> int:
                 open_pr = r.stdout.strip().rsplit("/", 1)[-1]
             else:
                 print(f"could not open the pull request: {r.stderr.strip()}")
-                pr_note = (f"\nThe bot updated branch `{BRANCH}` but could not open the pull request. A curator "
-                           "will open it.\n")
+                pr_note = (f"\nThe bot updated branch `{BRANCH}`. A curator opens the intake pull request from "
+                           f"[this link]({pr_link(BRANCH, title, body)}).\n")
     else:
         if open_pr:
             sh("gh", "pr", "close", open_pr, "--comment", "No suggested papers are left in this batch.")

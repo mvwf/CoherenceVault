@@ -34,7 +34,7 @@ from pathlib import Path
 
 import yaml
 
-from qvlib import BIB_PATH, CANDIDATES_PATH, LOG_DIR, ROOT, SOURCES_DIR, parse_bib, read_bib, write_bib
+from qvlib import BIB_PATH, CANDIDATES_PATH, LOG_DIR, ROOT, SOURCES_DIR, parse_bib, pr_link, read_bib, write_bib
 
 KEY_RE = re.compile(r"^[a-z]+\d{4}[a-z]+[a-z]?$")
 LABEL, NEEDS_FIX = "record-submission", "record-needs-fix"
@@ -229,7 +229,17 @@ def from_issue(n: int) -> int:
         sh("gh", "pr", "edit", open_pr, "--title", title, "--body-file", "-", input=body)
         url = sh("gh", "pr", "view", open_pr, "--json", "url", "--jq", ".url").strip()
     else:
-        url = sh("gh", "pr", "create", "--head", branch, "--base", "main", "--title", title, "--body-file", "-", input=body).strip()
+        r = subprocess.run(["gh", "pr", "create", "--head", branch, "--base", "main", "--title", title, "--body-file", "-"],
+                           cwd=ROOT, text=True, capture_output=True, input=body)
+        if r.returncode:
+            # The repository does not let GitHub Actions open pull requests, so a person opens it from a link.
+            print(f"could not open the pull request: {r.stderr.strip()}")
+            sh("gh", "issue", "edit", str(n), "--remove-label", NEEDS_FIX, check=False)
+            comment(n, f"`validate.py` passed and the tables are rebuilt on branch `{branch}`.\n\n"
+                       f"**[Open the pull request]({pr_link(branch, title, body)})**, with its title and description filled in. "
+                       "A curator then checks the numbers against the paper and merges it. Editing this issue updates the branch.")
+            return 0
+        url = r.stdout.strip()
     sh("gh", "issue", "edit", str(n), "--remove-label", NEEDS_FIX, check=False)
     comment(n, f"`validate.py` passed and the tables are rebuilt. Pull request for review: {url}\n\n"
                "A curator checks the numbers against the paper and merges it. Editing this issue updates the pull request.")

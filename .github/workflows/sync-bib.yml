@@ -44,4 +44,11 @@ jobs:
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "curate(bib): sync with doi.org and arXiv"
           git push -u origin "$branch"
-          gh pr create --title "curate(bib): sync with doi.org and arXiv" --body "Started from the Actions tab. Every changed field is listed in logs/version_log.csv. This pull request was opened by a bot and never merges."
+          title="curate(bib): sync with doi.org and arXiv"
+          body="Started from the Actions tab. Every changed field is listed in logs/version_log.csv. This pull request was opened by a bot and never merges."
+          if ! gh pr create --title "$title" --body "$body"; then
+            # The repository does not let GitHub Actions open pull requests, so the run summary links to it.
+            link=$(python -c 'import sys; sys.path.insert(0, "scripts"); from qvlib import pr_link; print(pr_link(*sys.argv[1:]))' "$branch" "$title" "$body")
+            echo "Branch $branch is pushed. [Open the pull request]($link)" >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice title=Open the pull request::$link"
+          fi

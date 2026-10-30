@@ -11,18 +11,23 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <a class="brand" href="#/">Q-Vault</a>
+    <a class="brand" href="#/" aria-label="Q-Vault home">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M6 20c3 0 3-8 6-8s3 8 6 8 3-5 6-5 2 2 2 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>Q-Vault</span>
+    </a>
     <nav aria-label="Main">
       <a href="#/explore" data-route="explore">Explore</a>
+      <a href="#/figures" data-route="figures">Figures</a>
+      <a href="#/simulate" data-route="simulate">Simulate</a>
       <a href="#/sql" data-route="sql">SQL</a>
-      <a href="#/suggest" data-route="suggest">Suggest</a>
       <a href="#/edit" data-route="edit">Add data</a>
+      <a href="#/suggest" data-route="suggest">Suggest</a>
       <a href="#/tasks" data-route="tasks">To-do</a>
       <a href="#/download" data-route="download">Download</a>
       <a href="#/tools" data-route="tools">Tools</a>
       <a href="#/help" data-route="help">Help</a>
     </nav>
-    <button class="theme" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme">◐</button>
+    <button class="theme" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </header>
   <main id="main" tabindex="-1"><p class="muted">Loading Q-Vault...</p></main>
   <footer class="foot">
@@ -37,7 +42,9 @@
   <script src="vendor/sql-wasm-binary.js"></script>
   <script src="data/bundle.js"></script>
   <script src="core.js"></script>
+  <script src="charts.js"></script>
   <script src="views.js"></script>
+  <script src="simulate.js"></script>
   <script src="editor.js"></script>
   <script>
     (function () {

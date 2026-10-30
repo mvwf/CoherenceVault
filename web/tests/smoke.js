@@ -7,7 +7,9 @@ const { chromium } = require("playwright");
 const base = "file://" + path.resolve(__dirname, "..", "index.html");
 const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/paper/place2020new", "#/sql",
   "#/suggest?id=2301.07848", "#/report?source=place2020new", "#/edit", "#/edit/place2020new", "#/tasks",
-  "#/tasks?tab=intake", "#/tasks?tab=curation", "#/tasks?tab=versions", "#/download", "#/tools", "#/help"];
+  "#/tasks?tab=intake", "#/tasks?tab=curation", "#/tasks?tab=versions", "#/download", "#/tools", "#/help",
+  "#/figures", "#/figures?quantity=T1", "#/simulate", "#/simulate?kind=ramsey&value=150", "#/simulate?kind=echo&value=200",
+  "#/simulate?kind=s21&value=1000000&freq=5"];
 
 (async () => {
   const browser = await chromium.launch();
@@ -24,6 +26,15 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   await page.goto(base + "#/sql");
   await page.waitForFunction(() => /\d+ rows/.test(document.querySelector("main").innerText), null, { timeout: 30000 });
   console.log("ok SQL returns rows");
+
+  // Each synthetic trace is fitted, and the fit must land near the value it started from.
+  for (const [kind, value] of [["t1", 300], ["ramsey", 150], ["echo", 200], ["s21", 1e6]]) {
+    await page.goto(base + `#/simulate?kind=${kind}&value=${value}&freq=5&seed=7`);
+    await page.waitForTimeout(400);
+    const diff = await page.evaluate(() => [...document.querySelectorAll(".stat")].find(s => s.innerText.startsWith("Difference"))?.querySelector("b").innerText);
+    if (!diff || Math.abs(parseFloat(diff)) > 10) errors.push(`simulate ${kind}: fit is off by ${diff}`);
+    else console.log(`ok simulate ${kind} fit within ${diff}`);
+  }
 
   await page.goto(base + "#/edit/place2020new");
   await page.click("text=Check (runs validate.py)");

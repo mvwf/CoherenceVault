@@ -12,7 +12,7 @@ function sourceLabel(key) {
 
 // A sortable table. cols are [key, label, render?]. Rows beyond `limit` sit behind a "show all" button.
 function table(rows, cols, { limit = 200, onRow } = {}) {
-  let sortKey = null, dir = 1, showAll = false;
+  let sortKey = null, dir = 1, shownN = limit;
   const wrap = h("div.table-wrap");
   const draw = () => {
     let rs = rows.slice();
@@ -23,7 +23,7 @@ function table(rows, cols, { limit = 200, onRow } = {}) {
         return dir * (both ? nx - ny : String(x).localeCompare(String(y)));
       });
     }
-    const shown = showAll ? rs : rs.slice(0, limit);
+    const shown = rs.slice(0, shownN);
     const thead = h("tr", {}, cols.map(([k, label]) =>
       h("th", { scope: "col" }, h("button.sort", {
         onclick: () => { dir = sortKey === k ? -dir : 1; sortKey = k; draw(); },
@@ -33,74 +33,12 @@ function table(rows, cols, { limit = 200, onRow } = {}) {
       cols.map(([k, , fn]) => h("td", {}, fn ? fn(r) : r[k]))));
     wrap.replaceChildren(h("table", {}, h("thead", {}, thead), h("tbody", {}, body)));
     if (rs.length > shown.length)
-      wrap.append(h("button.link", { onclick: () => { showAll = true; draw(); } }, `Show all ${rs.length} rows`));
+      wrap.append(h("div.more", {}, h("span.muted", {}, `Showing ${shown.length} of ${rs.length}`),
+        h("button.secondary", { onclick: () => { shownN += limit; draw(); } }, `Show ${Math.min(limit, rs.length - shown.length)} more`),
+        h("button.link", { onclick: () => { shownN = rs.length; draw(); } }, "Show all")));
   };
   draw();
   return wrap;
-}
-
-// ------------------------------------------------------------------ scatter plot (SVG, log axes, hover)
-
-const SERIES_COLORS = ["var(--series-1)", "var(--series-2)", "var(--series-3)"];
-
-function scatter(points, { xlabel, ylabel, logx = false, logy = true, height = 320 } = {}) {
-  points = points.filter(p => Number.isFinite(p.x) && Number.isFinite(p.y) && (!logx || p.x > 0) && (!logy || p.y > 0));
-  const box = h("figure.chart");
-  if (!points.length) { box.append(h("p.muted", {}, "No points to plot for this selection.")); return box; }
-  // Colour the three largest groups, everything else is "Other" in grey, so colours stay distinguishable.
-  const counts = {};
-  points.forEach(p => { counts[p.group] = (counts[p.group] || 0) + 1; });
-  const top = Object.keys(counts).filter(g => g && g !== "undefined").sort((a, b) => counts[b] - counts[a]).slice(0, 3);
-  const colorOf = g => (top.includes(g) ? SERIES_COLORS[top.indexOf(g)] : "var(--series-other)");
-  const W = 720, H = height, m = { l: 64, r: 16, t: 12, b: 44 };
-  const tx = logx ? Math.log10 : v => v, ty = logy ? Math.log10 : v => v;
-  const xs = points.map(p => tx(p.x)), ys = points.map(p => ty(p.y));
-  let [x0, x1] = [Math.min(...xs), Math.max(...xs)], [y0, y1] = [Math.min(...ys), Math.max(...ys)];
-  const padx = (x1 - x0 || 1) * 0.05, pady = (y1 - y0 || 1) * 0.08;
-  x0 -= padx; x1 += padx; y0 -= pady; y1 += pady;
-  const X = v => m.l + (tx(v) - x0) / (x1 - x0) * (W - m.l - m.r);
-  const Y = v => H - m.b - (ty(v) - y0) / (y1 - y0) * (H - m.t - m.b);
-  const ticks = (lo, hi, log) => {
-    if (log) { const out = []; for (let e = Math.ceil(lo); e <= Math.floor(hi); e++) out.push(10 ** e); return out.length ? out : [10 ** ((lo + hi) / 2)]; }
-    const step = 10 ** Math.floor(Math.log10((hi - lo) / 4 || 1)), k = [1, 2, 5].find(f => (hi - lo) / (f * step) <= 6) || 10;
-    const out = []; for (let v = Math.ceil(lo / (k * step)) * k * step; v <= hi; v += k * step) out.push(+v.toPrecision(10)); return out;
-  };
-  const NS = "http://www.w3.org/2000/svg";
-  const s = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; };
-  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${ylabel} against ${xlabel}` });
-  for (const v of ticks(y0, y1, logy)) {
-    svg.append(s("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: "grid" }));
-    svg.append(s("text", { x: m.l - 6, y: Y(v) + 4, class: "tick", "text-anchor": "end" }, fmt(v, 2)));
-  }
-  for (const v of ticks(x0, x1, logx))
-    svg.append(s("text", { x: X(v), y: H - m.b + 16, class: "tick", "text-anchor": "middle" }, fmt(v, 2)));
-  svg.append(s("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: "axis" }));
-  svg.append(s("text", { x: (W + m.l) / 2, y: H - 6, class: "label", "text-anchor": "middle" }, xlabel));
-  svg.append(s("text", { x: 14, y: (H - m.b) / 2, class: "label", "text-anchor": "middle", transform: `rotate(-90 14 ${(H - m.b) / 2})` }, ylabel));
-  const tip = h("div.tooltip", { hidden: true });
-  // Draw "Other" first so the coloured groups sit on top.
-  const ordered = points.slice().sort((a, b) => (top.includes(a.group) ? 1 : 0) - (top.includes(b.group) ? 1 : 0));
-  for (const p of ordered) {
-    const c = s("circle", { cx: X(p.x), cy: Y(p.y), r: 5, fill: colorOf(p.group), class: p.hollow ? "dot hollow" : "dot", stroke: colorOf(p.group), tabindex: 0 });
-    const show = () => {
-      tip.hidden = false;
-      tip.innerHTML = p.tip;
-      const r = box.getBoundingClientRect(), cr = c.getBoundingClientRect();
-      tip.style.left = `${Math.min(cr.left - r.left + 12, r.width - 260)}px`;
-      tip.style.top = `${cr.top - r.top - 8}px`;
-    };
-    c.addEventListener("mouseenter", show);
-    c.addEventListener("focus", show);
-    c.addEventListener("mouseleave", () => { tip.hidden = true; });
-    c.addEventListener("blur", () => { tip.hidden = true; });
-    if (p.onclick) { c.addEventListener("click", p.onclick); c.addEventListener("keydown", e => { if (e.key === "Enter") p.onclick(); }); }
-    svg.append(c);
-  }
-  const legend = h("div.legend", {}, top.map(g => h("span", {}, h("i", { style: `background:${colorOf(g)}` }), g)),
-    Object.keys(counts).length > top.length ? h("span", {}, h("i", { style: "background:var(--series-other)" }), "Other") : null,
-    points.some(p => p.hollow) ? h("span", {}, h("i.hollow"), "Tier D (abstract only)") : null);
-  box.append(svg, tip, legend);
-  return box;
 }
 
 // ------------------------------------------------------------------ Home
@@ -110,34 +48,71 @@ route("home", main => {
   const verified = QV.sources.filter(s => s.human_verified === "True").length;
   main.append(
     h("section.hero", {},
-      h("h1", {}, "MARQUIS Q-Vault"),
-      h("p.lede", {}, "An open, curated collection of coherence data for superconducting qubits and resonators. Every number points back to the exact page, table or figure it came from."),
-      h("div.stats", {},
-        h("div", {}, h("b", {}, n), h("span", {}, "papers")),
-        h("div", {}, h("b", {}, nm), h("span", {}, "headline values")),
-        h("div", {}, h("b", {}, np), h("span", {}, "table and curve points")),
-        h("div", {}, h("b", {}, QV.tasks.length), h("span", {}, "open curation tasks"))),
-      h("form.search", { onsubmit: e => { e.preventDefault(); go("explore", { text: e.target.q.value }); } },
-        h("label.visually-hidden", { for: "home-q" }, "Search"),
-        h("input", { id: "home-q", name: "q", type: "search", placeholder: "Search papers, metals, substrates, for example tantalum or sapphire" }),
-        h("button", { type: "submit" }, "Search"))),
+      h("div.hero-text", {},
+        h("p.eyebrow", {}, "MARQUIS Quantum Leap Challenge Institute"),
+        h("h1", {}, "Coherence data for superconducting qubits, with the source of every number"),
+        h("p.lede", {}, "Q-Vault collects T1, T2, quality factors and loss tangents from the literature. Each value records how the device was made, how it was measured, and the exact table or figure it came from."),
+        h("form.search", { onsubmit: e => { e.preventDefault(); go("explore", { text: e.target.q.value }); } },
+          h("label.visually-hidden", { for: "home-q" }, "Search"),
+          h("input", { id: "home-q", name: "q", type: "search", placeholder: "Search, for example tantalum or sapphire" }),
+          h("button", { type: "submit" }, "Search")),
+        h("div.stats", {},
+          statTile(n, "papers"), statTile(nm, "headline values"), statTile(np, "table and curve points"), statTile(QV.tasks.length, "open curation tasks"))),
+      h("div.hero-chart.panel", {}, h("div.panel-head", {}, h("h2", {}, "Best qubit T1 in each paper"), h("a", { href: "#/explore?quantity=T1" }, "Explore all T1")), bestT1Chart(),
+        h("p.small.muted", {}, "Coloured by base metal. Click a point to open the paper."))),
     h("section.cards", {},
-      card("Explore the data", "Filter every value by quantity, device, material and tier, plot it, and download what you see.", "#/explore"),
-      card("Ask in SQL", "Run the saved queries or your own SQL against the whole database, right in the browser.", "#/sql"),
-      card("Suggest a paper", "Paste a DOI or arXiv ID. The site checks whether Q-Vault has it already and files the suggestion.", "#/suggest"),
-      card("Add or correct numbers", "Write a record in the editor, check it with the same validator the command line uses, and send it for review.", "#/edit"),
-      card("Curation to-do list", "Papers waiting to be read, numbers to confirm against the published version, figures to digitize.", "#/tasks"),
-      card("Download", "Tables as CSV, the SQLite database, the bibliography and every record.", "#/download")),
-    h("section.notice", {},
-      h("h2", {}, "Can I trust a number?"),
-      h("p", {}, "Each value carries its ", h("b", {}, "tier"), " (A raw data, B full text, C digitized figure, D abstract only), the ",
-        h("b", {}, "version"), " of the paper it was read from, its ", h("b", {}, "location"), " in that version, and whether a ",
-        h("b", {}, "person has verified"), ` it. Today ${verified} of ${n} papers are verified by a person.`),
-      h("p", {}, h("strong", {}, "Use tier D and unverified values as leads, not as inputs to quantitative fits."))));
+      card("explore", "Explore the data", "Filter every value by quantity, device, material and tier, plot it, and download what you see.", "#/explore"),
+      card("figure", "See the figures", "Every table and curve Q-Vault holds, replotted, with a link to where it appears in the paper.", "#/figures"),
+      card("wave", "Simulate an experiment", "Turn a stored T1, T2 or Q into a synthetic decay, Ramsey trace or resonator sweep, and fit it.", "#/simulate"),
+      card("sql", "Ask in SQL", "Run the saved queries or your own SQL against the whole database, right in the browser.", "#/sql"),
+      card("plus", "Add or correct numbers", "Write a record in the editor, check it with the same validator the command line uses, and send it for review.", "#/edit"),
+      card("bulb", "Suggest a paper", "Paste a DOI or arXiv ID. The site checks whether Q-Vault has it already and files the suggestion.", "#/suggest"),
+      card("list", "Curation to-do list", "Papers waiting to be read, numbers to confirm against the published version, figures to digitize.", "#/tasks"),
+      card("download", "Download", "Tables as CSV, the SQLite database, the bibliography and every record.", "#/download")),
+    h("section.trust", {},
+      h("div", {}, h("h2", {}, "Can I trust a number?"),
+        h("p", {}, "Each value carries four labels. Together they say how far to rely on it."),
+        h("p", {}, h("strong", {}, "Use tier D and unverified values as leads, not as inputs to quantitative fits."))),
+      h("dl.trust-grid", {},
+        h("div", {}, h("dt", {}, "Tier"), h("dd", {}, "A raw data, B full text, C digitized figure, D abstract only")),
+        h("div", {}, h("dt", {}, "Version"), h("dd", {}, "The published version or the exact arXiv version it was read from")),
+        h("div", {}, h("dt", {}, "Location"), h("dd", {}, "The table, figure or section in that version")),
+        h("div", {}, h("dt", {}, "Verified"), h("dd", {}, `Whether a person has checked it. Today ${verified} of ${n} papers are.`)))));
 });
 
-function card(title, text, href) {
-  return h("a.card", { href }, h("h3", {}, title), h("p", {}, text));
+function statTile(v, label) { return h("div", {}, h("b", {}, v), h("span", {}, label)); }
+
+// The home page chart: for each paper, its largest current T1, coloured by base metal.
+function bestT1Chart() {
+  const best = {};
+  QV.meas.filter(r => r.quantity === "T1" && r.year && !/resonator|cavity/.test(r.type || "")).forEach(r => {
+    if (!best[r.citekey] || Number(r.value_si) > Number(best[r.citekey].value_si)) best[r.citekey] = r;
+  });
+  return scatter(Object.values(best).map(r => ({
+    x: Number(r.year), y: Number(r.value_si) * 1e6, group: r.base_metal || "", hollow: r.tier === "D",
+    tip: `<b>${esc(sourceLabel(r.citekey))}</b><br>T1 = ${esc(r.qualifier)}${esc(fmt(r.value))} ${esc(r.unit)} (${esc(r.statistic)})<br>${esc(r.type)}, ${esc(r.base_metal)} on ${esc(r.substrate)}`,
+    onclick: () => go(`paper/${r.citekey}`),
+  })), { xlabel: "year", ylabel: "T1 (us)", height: 300 });
+}
+
+const ICONS = {
+  explore: "M3 3v18h18M7 15l4-4 3 3 6-6",
+  figure: "M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4",
+  wave: "M2 12c2.5 0 2.5-7 5-7s2.5 14 5 14 2.5-10 5-10 2.5 3 5 3",
+  sql: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  plus: "M12 5v14M5 12h14",
+  bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z",
+  list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
+  download: "M12 4v12m0 0-5-5m5 5 5-5M4 20h16",
+};
+function icon(name) {
+  const s = svgEl("svg", { viewBox: "0 0 24 24", class: "icon", "aria-hidden": "true" });
+  s.append(svgEl("path", { d: ICONS[name] }));
+  return s;
+}
+
+function card(ic, title, text, href) {
+  return h("a.card", { href }, h("span.card-icon", {}, icon(ic)), h("h3", {}, title), h("p", {}, text));
 }
 
 // ------------------------------------------------------------------ Explore
@@ -212,7 +187,7 @@ route("explore", (main, _args, params) => {
         ["tier", "Tier", r => tierBadge(r.tier)],
         ["data_location", "Where in the paper"],
         ["source_version", "Version"],
-      ].concat(state.all ? [["status", "Status"]] : []), { onRow: r => go(`paper/${r.citekey}`) }));
+      ].concat(state.all ? [["status", "Status"]] : []), { limit: 50, onRow: r => go(`paper/${r.citekey}`) }));
   };
   draw();
 });
@@ -263,34 +238,101 @@ route("paper", (main, [key]) => {
       ["device_id", "Device"], ["quantity", "Quantity"],
       ["value_si", "Value", r => `${r.qualifier || ""}${fmt(r.value)}${r.uncertainty ? " ± " + fmt(r.uncertainty) : ""} ${r.unit === "1" ? "" : r.unit}`],
       ["statistic", "Statistic"], ["data_location", "Where"], ["source_version", "Version"], ["status", "Status"],
-      ["notes", "Notes", r => h("small", {}, r.notes)]]) : h("p.muted", {}, "No numbers extracted yet."));
+      ["notes", "Notes", r => h("small", {}, r.notes)],
+      ["", "", r => { const l = simLink(r); return l ? h("a.chip", { href: l, title: "Make a synthetic trace from this value and fit it" }, "Simulate") : ""; }]]) : h("p.muted", {}, "No numbers extracted yet."));
 
   const series = rec.series || [];
   if (series.length) {
-    main.append(h("h2", {}, "Tables and curves"));
-    for (const sr of series) {
-      const pts = QV.points.filter(p => p.citekey === key && p.series_id === sr.id);
-      const xnum = pts.length && pts.every(p => p.x !== "" && Number.isFinite(Number(p.x)));
-      const block = h("details.series", { open: series.length <= 3 },
-        h("summary", {}, `${sr.id}: ${sr.quantity}${sr.x_variable ? " vs " + sr.x_variable : ""} `, h("small.muted", {}, `${sr.kind}, ${pts.length} points, ${sr.method}, ${sr.data_location}`)));
-      if (xnum) {
-        const xs = pts.map(p => Number(p.x));
-        const logx = Math.min(...xs) > 0 && Math.max(...xs) / Math.min(...xs) > 100;
-        block.append(scatter(pts.map(p => ({ x: Number(p.x), y: Number(p.value), group: sr.quantity, hollow: false,
-          tip: `${esc(sr.x_variable)} = ${esc(fmt(p.x))} ${esc(p.x_unit === "1" ? "" : p.x_unit)}<br>${esc(sr.quantity)} = ${esc(fmt(p.value))} ${esc(p.unit === "1" ? "" : p.unit)}` })),
-          { xlabel: `${sr.x_variable}${pts[0].x_unit && pts[0].x_unit !== "1" ? " (" + pts[0].x_unit + ")" : ""}`, ylabel: `${sr.quantity}${pts[0].unit !== "1" ? " (" + pts[0].unit + ")" : ""}`, logx, logy: Math.max(...pts.map(p => +p.value)) / Math.min(...pts.map(p => +p.value)) > 30, height: 260 }));
-      }
-      block.append(table(pts, [["label", "Label"], ["x", sr.x_variable || "x"], ["value", `${sr.quantity} (${sr.unit})`], ["err", "Error"],
-        ["surface_treatment", "Surface"], ["p_MS", "p_MS"]].filter(([k]) => pts.some(p => p[k] !== "")), { limit: 30 }));
-      block.append(h("button.link", { onclick: () => download(`${key}_${sr.id}.csv`, toCSV(pts)) }, "Download this series (CSV)"));
-      main.append(block);
-    }
+    main.append(h("div.section-head", {}, h("h2", {}, "Figures and tables"),
+      h("p.muted", {}, "Replotted from the numbers Q-Vault holds, not copied from the paper. Each card says where the numbers are, so you can compare with the original.")));
+    main.append(h("div.fig-grid", {}, series.map(sr => figureCard(key, sr))));
   }
   if ((rec.pending_figures || []).length)
-    main.append(h("h2", {}, "Figures still to digitize"), h("ul", {}, rec.pending_figures.map(p => h("li", {}, `${p.figure}: ${p.what}`))));
+    main.append(h("h2", {}, "Figures still to digitize"),
+      h("ul.pending", {}, rec.pending_figures.map(p => h("li", {}, h("b", {}, p.figure), ` ${p.what} `, h("a", { href: paperURL(s, cur.source_version), target: "_blank", rel: "noopener" }, "see it in the paper")))));
   main.append(
     h("details", {}, h("summary", {}, "The record as stored (YAML)"), h("pre.code", {}, QV.recordText(key))),
     h("details", {}, h("summary", {}, "BibTeX"), h("pre.code", {}, bib?.text || "")));
+});
+
+// The exact version a number was read from: an arXiv version, or the published version through its DOI.
+function paperURL(s, version) {
+  const v = String(version || "");
+  if (/^arXiv:/i.test(v)) return `https://arxiv.org/abs/${v.replace(/^arXiv:/i, "")}`;
+  if (s.doi) return `https://doi.org/${s.doi}`;
+  return s.arxiv ? `https://arxiv.org/abs/${s.arxiv}` : "#";
+}
+
+const unitText = u => (u && u !== "1" ? ` (${u})` : "");
+
+// One series of a paper as a card: the replotted points, where they are in the paper, the table, and links.
+function figureCard(key, sr, { showPaper = false } = {}) {
+  const s = QV.sourceMap[key];
+  const pts = QV.points.filter(p => p.citekey === key && p.series_id === sr.id && p.status === "current");
+  const all = QV.points.filter(p => p.citekey === key && p.series_id === sr.id);
+  const unit = pts[0]?.unit || sr.unit || "";
+  const xvar = sr.x_variable || pts[0]?.x_variable || "";
+  const xnum = pts.length && pts.every(p => p.x !== "" && Number.isFinite(Number(p.x)));
+  const ys = pts.map(p => Number(p.value)).filter(v => v > 0);
+  const logy = ys.length > 1 && Math.max(...ys) / Math.min(...ys) > 30;
+  let chart;
+  if (pts.length <= 3) {
+    // One to three values say more as numbers than as a plot.
+    chart = h("ul.fig-values", {}, pts.map(p => h("li", {}, h("span.muted", {}, p.label || p.device_id || ""),
+      h("b", {}, `${fmt(p.value)}${p.err ? " ± " + fmt(p.err) : ""}${unit && unit !== "1" ? " " + unit : ""}`),
+      xnum ? h("small.muted", {}, `at ${xvar.replace(/_/g, " ")} = ${fmt(p.x)}${unitText(p.x_unit)}`) : null)));
+  } else if (xnum) {
+    const xs = pts.map(p => Number(p.x));
+    const logx = Math.min(...xs) > 0 && Math.max(...xs) / Math.min(...xs) > 100;
+    chart = plot({
+      xlabel: `${xvar.replace(/_/g, " ") || "x"}${unitText(pts[0].x_unit)}`, ylabel: `${sr.quantity}${unitText(unit)}`, logx, logy, height: 250, aspect: 560,
+      layers: [{ type: "dots", color: "var(--series-1)", r: 3.5, points: pts.map(p => ({ x: Number(p.x), y: Number(p.value), err: Number(p.err) || 0,
+        tip: `${esc(p.label || p.device_id)}<br>${esc(xvar)} = ${esc(fmt(p.x))}${esc(unitText(p.x_unit))}<br>${esc(sr.quantity)} = ${esc(fmt(p.value))}${p.err ? " ± " + esc(fmt(p.err)) : ""}${esc(unitText(p.unit))}` })) }],
+    });
+  } else {
+    // A table of devices has no x axis, so the devices are sorted by value. The spread is what the figure shows.
+    const sorted = pts.slice().sort((a, b) => Number(a.value) - Number(b.value));
+    chart = plot({
+      xlabel: "devices, sorted by value", ylabel: `${sr.quantity}${unitText(unit)}`, logy, height: 250, aspect: 560,
+      xticks: sorted.length <= 12 ? sorted.map((p, i) => [i + 1, p.label || p.device_id]) : null,
+      layers: [{ type: "dots", color: "var(--series-1)", r: 4, points: sorted.map((p, i) => ({ x: i + 1, y: Number(p.value), err: Number(p.err) || 0,
+        tip: `${esc(p.label || p.device_id)}<br>${esc(sr.quantity)} = ${esc(fmt(p.value))}${p.err ? " ± " + esc(fmt(p.err)) : ""}${esc(unitText(p.unit))}` })) }],
+    });
+  }
+  const median = ys.length ? ys.slice().sort((a, b) => a - b)[Math.floor(ys.length / 2)] : null;
+  const simRow = median && pts[0] ? { ...pts[0], quantity: sr.quantity, value: median, value_si: Number(pts[0].value_si) / Number(pts[0].value) * median, qualifier: "", statistic: "median", data_location: sr.data_location } : null;
+  const sim = simRow && simLink(simRow, { from: `median of ${sr.id} ${sr.quantity} = ${fmt(median)}${unitText(unit).replace(/[()]/g, "")}` });
+  const version = pts[0]?.source_version || "";
+  return h("article.fig-card", {},
+    h("header", {},
+      showPaper ? h("a.fig-paper", { href: `#/paper/${encodeURIComponent(key)}` }, sourceLabel(key), h("span.muted", {}, ` · ${plainBib(QV.bib.find(e => e.key === key)?.fields.title || s?.title || "")}`)) : null,
+      h("h3", {}, `${sr.quantity}${xvar ? " vs " + xvar.replace(/_/g, " ") : " per device"}`),
+      h("p.fig-meta", {}, h("span.chip.where", { title: "Where these numbers are in the paper" }, sr.data_location || "location not recorded"),
+        tierBadge(pts[0]?.tier), h("span.muted", {}, ` ${pts.length} point${pts.length === 1 ? "" : "s"}, ${sr.method}${version ? ", " + version : ""}`))),
+    chart,
+    h("footer", {},
+      h("a", { href: paperURL(s || {}, version), target: "_blank", rel: "noopener" }, `Open ${sr.data_location || "the paper"} ↗`),
+      sim ? h("a", { href: sim }, "Simulate") : null,
+      h("button.link", { onclick: () => download(`${key}_${sr.id}.csv`, toCSV(all)) }, "CSV"),
+      showPaper ? null : h("details", {}, h("summary", {}, "Numbers"),
+        table(all, [["label", "Label"], ["device_id", "Device"], ["x", xvar || "x"], ["value", `${sr.quantity}${unitText(unit)}`], ["err", "Error"],
+          ["surface_treatment", "Surface"], ["p_MS", "p_MS"], ["status", "Status"]].filter(([k]) => all.some(p => p[k] !== "" && (k !== "status" || p[k] !== "current"))), { limit: 30 }))));
+}
+
+// ------------------------------------------------------------------ Figures: every series of every paper
+
+route("figures", (main, _args, params) => {
+  const q = params.get("quantity") || "";
+  const all = QV.sources.flatMap(s => ((QV.record(s.citekey) || {}).series || []).map(sr => ({ key: s.citekey, sr, year: Number(s.year) || 0 })));
+  const counts = {};
+  all.forEach(({ sr }) => { counts[sr.quantity] = (counts[sr.quantity] || 0) + 1; });
+  const shown = all.filter(f => !q || f.sr.quantity === q).sort((a, b) => b.year - a.year);
+  main.append(h("h1", {}, "Figures"),
+    h("p.lede", {}, "Every table and curve in Q-Vault, replotted from the stored numbers. The original figures stay with their publishers, so each card links to the exact place in the paper the numbers came from."),
+    h("div.chips", { role: "group", "aria-label": "Quantity" },
+      h("a.chip", { href: "#/figures", "aria-current": q ? "false" : "true" }, `All (${all.length})`),
+      Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(k => h("a.chip", { href: `#/figures?quantity=${encodeURIComponent(k)}`, "aria-current": k === q ? "true" : "false" }, `${k} (${counts[k]})`))),
+    h("div.fig-grid", {}, shown.map(f => figureCard(f.key, f.sr, { showPaper: true }))));
 });
 
 function shortAuthors(a) {
@@ -481,6 +523,8 @@ route("tools", main => {
 route("help", main => {
   const rows = [
     ["Browse the tables", "open data/build/*.csv", "#/explore", "Explore"],
+    ["Plot a paper's tables and curves", "matplotlib on data/build/qvault_series_points.csv", "#/figures", "Figures"],
+    ["Make and fit synthetic T1, T2 or S21 data", "labs/qvlabs.py simulate_t1, simulate_ramsey, simulate_s21_notch", "#/simulate", "Simulate"],
     ["Run a saved or custom query", "scripts/serve.sh (Datasette) or sqlite3", "#/sql", "SQL"],
     ["See where a number came from", "open data/sources/<citekey>.yaml", "#/explore", "a paper's page"],
     ["Suggest a paper", "python scripts/suggest.py <doi|arXiv>", "#/suggest", "Suggest"],

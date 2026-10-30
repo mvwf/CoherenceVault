@@ -63,6 +63,7 @@ Numbers are never overwritten. When a later version of a paper changes a value, 
 | [`schema/`](schema/) | The rules for what a record may contain, and the allowed words (for example base metals and statistic types). |
 | [`scripts/`](scripts/) | The programs that check, build and grow the database. |
 | [`docs/`](docs/) | The design, the schema extensions and setup guides. |
+| [`labs/`](labs/) | Student notebooks that pull data from Q-Vault and teach fitting of T1 and resonator Q. |
 | [`ui/`](ui/) | Settings and saved questions for the query website. |
 | [`.github/`](.github/) | The suggestion forms and the bots that run on GitHub. |
 | [`CLAUDE.md`](CLAUDE.md) | The curation rules, followed by people and by Claude Code alike. |

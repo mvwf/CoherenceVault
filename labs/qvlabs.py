@@ -74,7 +74,11 @@ def connect() -> sqlite3.Connection:
     path = _build_dir() / "qvault.sqlite"
     if not path.exists():
         raise FileNotFoundError(f"{path} is not built yet. From the repository root run: python scripts/build.py")
-    return sqlite3.connect(path)
+    con = sqlite3.connect(path)
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE name = 'measurements_flat'").fetchone():
+        con.close()
+        raise FileNotFoundError(f"{path} is empty or stale. From the repository root run: python scripts/build.py")
+    return con
 
 
 # ---------------------------------------------------------------- synthetic instruments

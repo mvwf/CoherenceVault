@@ -5,7 +5,10 @@ Usage:
   python scripts/suggest.py 10.1103/PhysRevX.13.041005 --by "A. Person" --note "per-device Qi table"
   python scripts/suggest.py arXiv:2102.10016 --dry-run
   python scripts/suggest.py --issue-body-env ISSUE_BODY --by @handle --issue 12 --json
-      (used by .github/workflows/suggest-paper.yml, reads the issue form text from an environment variable)
+      (reads the issue form text from an environment variable)
+
+On GitHub, scripts/intake_batch.py calls suggest() for each new suggestion issue and collects the
+papers in one pull request.
 
 The paper is looked up on doi.org (Crossref or DataCite) and the arXiv API, checked against
 bib/qvault.bib and bib/candidates.bib so that nothing is added twice, scored for relevance with the
@@ -62,6 +65,18 @@ def parse_issue_body(body: str) -> dict:
         elif label is not None:
             out[label] = (out[label] + "\n" + line).strip()
     return {k: ("" if v == "_No response_" else v) for k, v in out.items()}
+
+
+def from_issue_form(body: str) -> tuple[str, str, str]:
+    """(identifier text, note, suggester or '') from the body of a suggestion issue. The suggester is set
+    only by issues opened from the Google Form (scripts/google_form), which carry a 'Suggested by' field."""
+    form = parse_issue_body(body)
+    parts = [form.get("what data does it report?", ""), form.get("anything else?", "")]
+    if form.get("raw data or dataset link"):
+        parts.append(f"Dataset: {form['raw data or dataset link']}")
+    if form.get("are you an author?", "No") not in ("", "No"):
+        parts.append(f"Author: {form['are you an author?']}")
+    return form.get("doi, arxiv id or link", ""), " ".join(x for x in parts if x), form.get("suggested by", "")
 
 
 def resolve(kind: str, ident: str) -> dict:
@@ -157,7 +172,8 @@ def reply(res: dict) -> str:
     if res["status"] == "unresolved":
         return (f"Thanks! The paper could not be looked up: {res['message']}. Please edit the issue with a DOI "
                 "(for example `10.1103/PhysRevX.13.041005`) or an arXiv ID (for example `2301.07848`).")
-    lines = [f"Thanks! **{res['title']}** was added to the intake queue as `{res['key']}` in the linked pull request."]
+    lines = [f"Thanks! **{res['title']}** was added to the intake batch as `{res['key']}`. A curator accepts the "
+             "batch by merging its pull request, or drops this paper by adding the label `reject` to this issue."]
     if res.get("possible_match"):
         lines.append(f"A curator will check it is not the same work as `{res['possible_match']}` (same first author "
                      "within a year).")
@@ -181,16 +197,8 @@ def main() -> int:
     a = ap.parse_args()
     text, note, by = a.identifier or "", a.note, a.by
     if a.issue_body_env:
-        form = parse_issue_body(os.environ.get(a.issue_body_env, ""))
-        text = form.get("doi, arxiv id or link", "")
-        parts = [form.get("what data does it report?", ""), form.get("anything else?", "")]
-        if form.get("raw data or dataset link"):
-            parts.append(f"Dataset: {form['raw data or dataset link']}")
-        if form.get("are you an author?", "No") not in ("", "No"):
-            parts.append(f"Author: {form['are you an author?']}")
-        note = " ".join(x for x in parts if x)
-        if form.get("suggested by"):                    # issues opened from the Google Form (scripts/google_form)
-            by = form["suggested by"]
+        text, note, form_by = from_issue_form(os.environ.get(a.issue_body_env, ""))
+        by = form_by or by
     res = suggest(text, by, note, a.issue, a.dry_run)
     print(json.dumps(res) if a.json else res["message"])
     if a.reply_out:

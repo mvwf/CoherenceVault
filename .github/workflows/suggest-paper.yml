@@ -1,65 +1,46 @@
 name: suggest-paper
 
-# A "Suggest a paper" issue becomes a pull request that adds the paper to bib/candidates.bib.
-# The issue text is untrusted, so it reaches Python only through an environment variable and is never
-# substituted into a shell command.
+# Every "Suggest a paper" issue joins one pull request, the intake batch, on branch intake/queue.
+# scripts/intake_batch.py rebuilds that branch from main on each run, so a cancelled or failed run is
+# made good by the next one, and the daily run catches anything missed. A curator accepts the batch by
+# merging the pull request, and drops one paper by labelling its issue "reject". Nothing here merges.
+# Issue text is read through the GitHub API inside Python and never substituted into a shell command.
 on:
   issues:
-    types: [opened, edited]
+    types: [opened, edited, labeled, reopened, closed]
+  schedule:
+    - cron: "17 6 * * *"   # daily
+  workflow_dispatch:
 
 permissions:
   contents: write
   pull-requests: write
   issues: write
 
+# One run at a time, because every run rewrites the same branch.
 concurrency:
-  group: suggest-${{ github.event.issue.number }}
+  group: intake-batch
+  cancel-in-progress: false
 
 jobs:
-  intake:
-    if: >-
-      github.event.issue.state == 'open' &&
-      (contains(github.event.issue.labels.*.name, 'paper-suggestion') ||
-       contains(github.event.issue.body, '### DOI, arXiv ID or link'))
+  batch:
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'paper-suggestion')
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
-      ISSUE_BODY: ${{ github.event.issue.body }}
-      ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
-      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      # An issue whose text was edited, or that was reopened, is looked up again.
+      RECHECK: >-
+        ${{ ((github.event.action == 'edited' && github.event.changes.body) || github.event.action == 'reopened')
+            && github.event.issue.number || '' }}
       QVAULT_MAILTO: ${{ vars.QVAULT_MAILTO }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - name: Look up the paper and add it to the intake queue
-        run: |
-          python scripts/suggest.py --issue-body-env ISSUE_BODY --by "@${ISSUE_AUTHOR}" --issue "${ISSUE_NUMBER}" \
-            --json --reply-out reply.md > result.json || true
-          cat result.json
-          python scripts/validate.py
-          python scripts/vor_queue.py
-      - name: Open or update the pull request, then reply on the issue
-        run: |
-          status=$(python -c "import json; print(json.load(open('result.json'))['status'])")
-          if [ "$status" = "added" ]; then
-            key=$(python -c "import json; print(json.load(open('result.json'))['key'])")
-            branch="intake/issue-${ISSUE_NUMBER}"
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git switch -c "$branch"
-            git add bib/candidates.bib logs/vor_queue.csv
-            git commit -m "intake(${key}): suggested in #${ISSUE_NUMBER}"
-            git push -f origin "$branch"
-            if ! gh pr view "$branch" > /dev/null 2>&1; then
-              printf 'Adds `%s` to the intake queue, as suggested in #%s.\n\nCloses #%s once merged.\n' \
-                "$key" "$ISSUE_NUMBER" "$ISSUE_NUMBER" > pr.md
-              # If Actions may not open pull requests (repository setting), still reply, so a curator can open it.
-              gh pr create --head "$branch" --title "intake(${key}): suggested in #${ISSUE_NUMBER}" --body-file pr.md ||
-                printf '\nThe bot pushed branch `%s` but could not open the pull request. A curator will open it.\n' \
-                  "$branch" >> reply.md
-            fi
-          fi
-          gh issue comment "$ISSUE_NUMBER" --body-file reply.md
+      - name: Rebuild the intake batch
+        run: python scripts/intake_batch.py sync ${RECHECK:+--recheck "$RECHECK"}

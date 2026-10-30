@@ -112,7 +112,11 @@ def _split_fields(body: str) -> dict[str, str]:
 
 def read_bib(path: Path = BIB_PATH) -> tuple[str, list[dict]]:
     """Return (header_comment, entries). Each entry: {'type','key','fields'}."""
-    text = path.read_text()
+    return parse_bib(path.read_text())
+
+
+def parse_bib(text: str) -> tuple[str, list[dict]]:
+    """read_bib for BibTeX text, for example a file read from another git branch."""
     first = text.find("@")
     header = text[:first] if first > 0 else ""
     entries = []

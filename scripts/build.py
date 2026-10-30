@@ -163,6 +163,21 @@ def main() -> None:
         con.execute(f"CREATE TABLE {name} ({', '.join(cols)})")
         con.executemany(f"INSERT INTO {name} VALUES ({', '.join('?' for _ in cols)})",
                         [[None if r.get(c) is None else (r[c] if isinstance(r[c], (int, float)) else str(r[c])) for c in cols] for r in rows])
+    # Joined views for browsing (Datasette) and ad hoc SQL, so a reader does not have to write the joins.
+    con.executescript("""
+    CREATE VIEW measurements_flat AS
+      SELECT m.*, d.type, d.architecture, d.base_metal, d.base_metal_phase, d.substrate, d.junction_stack,
+             d.junction_method, d.freq_GHz_min, d.freq_GHz_max, d.n_devices,
+             s.first_author, s.year, s.title, s.journal, s.doi, s.arxiv, s.institution
+      FROM measurements m
+      LEFT JOIN devices d ON d.citekey = m.citekey AND d.device_id = m.device_id
+      LEFT JOIN sources s ON s.citekey = m.citekey;
+    CREATE VIEW series_points_flat AS
+      SELECT p.*, d.type, d.base_metal, d.substrate, s.first_author, s.year, s.journal, s.doi
+      FROM series_points p
+      LEFT JOIN devices d ON d.citekey = p.citekey AND d.device_id = p.device_id
+      LEFT JOIN sources s ON s.citekey = p.citekey;
+    """)
     con.commit()
     con.close()
     print(f"built {len(src_rows)} sources, {len(dev_rows)} devices, {len(meas_rows)} measurements, "

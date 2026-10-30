@@ -1,0 +1,26 @@
+name: Report a data problem
+description: A value in Q-Vault is wrong, outdated, or attached to the wrong device or version.
+title: "Data: "
+labels: [data-correction]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Citekey, DOI or arXiv ID
+      placeholder: place2020new
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: Which value, and what is wrong?
+      description: Quantity, device and the stored value, and what the paper says instead.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where in the paper
+      description: Table, figure, section or supplement, and which version (published or arXiv vN).
+    validations:
+      required: true

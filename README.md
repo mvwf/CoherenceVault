@@ -54,6 +54,13 @@ WHERE m.quantity = 'T1' AND d.type = 'transmon' AND m.status = 'current'
 ORDER BY m.value_si DESC;
 ```
 
+## Browse, suggest, contribute
+
+`scripts/serve.sh` serves the database with Datasette at http://127.0.0.1:8001 (install
+`requirements-ui.txt` first). To suggest a paper, open the
+[suggestion form](https://github.com/mvwf/MARQUIS_Q_VAULT/issues/new?template=suggest-paper.yml). A
+weekly arXiv watch posts new candidates as an issue. See `CONTRIBUTING.md`.
+
 ## Provenance in one paragraph
 
 Each number records the exact version it was read from (`VoR` or `arXiv:XXXX.XXXXXvN`), where in that

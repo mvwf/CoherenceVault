@@ -1,0 +1,68 @@
+# Datasette configuration for browsing Q-Vault. Start it with scripts/serve.sh.
+title: MARQUIS Q-Vault
+description_html: >-
+  Superconducting-circuit coherence data from the literature. Every number links to its source, the
+  exact version read and its location in that source. Tier D and human_verified = false values are
+  leads, not data for quantitative fits.
+source: github.com/mvwf/MARQUIS_Q_VAULT
+source_url: https://github.com/mvwf/MARQUIS_Q_VAULT
+databases:
+  qvault:
+    tables:
+      measurements_flat:
+        description: One row per headline value (best, median, mean...) with its device and citation.
+        facets: [quantity, type, base_metal, substrate, statistic, tier, status]
+        sort_desc: value_si
+      series_points_flat:
+        description: One row per point of a per-device table or a digitized curve, with sub-device attributes.
+        facets: [quantity, kind, method, surface_treatment, citekey]
+      sub_devices:
+        description: Sub-devices (rows of a per-device table) with typed process and design attributes.
+      sources:
+        description: One row per paper, with bibliographic and provenance fields.
+        facets: [qv_status, tier, qv_vor_checked, human_verified]
+    queries:
+      best_t1_by_metal:
+        title: Longest T1 per base metal (transmons, current values)
+        sql: |-
+          SELECT base_metal, MAX(value_si) * 1e6 AS max_T1_us, COUNT(DISTINCT citekey) AS papers
+          FROM measurements_flat
+          WHERE quantity = 'T1' AND type = 'transmon' AND status = 'current'
+          GROUP BY base_metal ORDER BY max_T1_us DESC
+      t1_vs_year:
+        title: Headline T1 by year, all device types
+        sql: |-
+          SELECT year, citekey, type, base_metal, substrate, statistic, value, unit, data_location, tier
+          FROM measurements_flat
+          WHERE quantity = 'T1' AND status = 'current' AND statistic IN ('best', 'median', 'mean', 'time_avg')
+          ORDER BY year, value_si DESC
+      qi_vs_photon_number:
+        title: Qi against photon number (every digitized or tabulated sweep)
+        sql: |-
+          SELECT citekey, series_id, label, x AS photon_number, value AS Qi, method, tier
+          FROM series_points_flat
+          WHERE quantity = 'Qi' AND x_variable = 'photon_number'
+          ORDER BY citekey, series_id, x
+      process_flag_comparison:
+        title: Per-device T1 split by a process flag, within one device population (edit the flag name)
+        sql: |-
+          SELECT citekey, device_id, base_metal, substrate, piranha_clean, COUNT(*) AS n,
+                 ROUND(AVG(value_si) * 1e6) AS mean_T1_us, ROUND(MIN(value_si) * 1e6) AS min_us,
+                 ROUND(MAX(value_si) * 1e6) AS max_us
+          FROM series_points_flat
+          WHERE quantity = 'T1' AND statistic = 'time_avg' AND piranha_clean IS NOT NULL
+          GROUP BY citekey, device_id, piranha_clean
+          ORDER BY citekey, device_id, piranha_clean
+      tls_loss_by_surface:
+        title: QTLS,0 by surface treatment and participation (Crowley 2023 Fig. 3b)
+        sql: |-
+          SELECT surface_treatment, ROUND(p_MS, 6) AS p_MS, COUNT(*) AS n, CAST(AVG(value) AS INTEGER) AS mean_QTLS0
+          FROM series_points_flat
+          WHERE quantity = 'Q_TLS0'
+          GROUP BY surface_treatment, ROUND(p_MS, 6)
+          ORDER BY p_MS DESC, surface_treatment
+      to_do:
+        title: Curation to-do list by task
+        sql: |-
+          SELECT citekey, tier, qv_vor_checked, human_verified, qv_extracted_from
+          FROM sources ORDER BY tier DESC, citekey

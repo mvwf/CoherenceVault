@@ -42,11 +42,13 @@ from qvlib import BIB_PATH, CANDIDATES_PATH, LOG_DIR, _split_fields, read_bib, w
 TODAY = dt.date.today().isoformat()
 TRIAGE_CSV = LOG_DIR / "zotero_candidates.csv"
 CANDIDATES_HEADER = """% Q-Vault intake queue. Papers accepted for Q-Vault whose numbers have not been extracted yet.
-% Written by scripts/import_zotero.py, verified by scripts/sync_bib.py --bib bib/candidates.bib.
+% Written by scripts/import_zotero.py and scripts/suggest.py, verified by scripts/sync_bib.py --bib bib/candidates.bib.
 % Keys here are PROVISIONAL. /curate confirms the earliest public version, fixes the key if needed,
 % and moves the entry into bib/qvault.bib together with data/sources/<citekey>.yaml.
 %   qv_zotero_key   key of the entry in the Zotero library it was imported from
 %   qv_imported     date of import
+%   qv_suggested, qv_suggested_by, qv_suggestion_issue, qv_suggestion_note, qv_relevance_score
+%                   set by scripts/suggest.py for papers suggested by a person or the arXiv watcher
 """
 
 # ---------------------------------------------------------------- scoring (orders the list only)

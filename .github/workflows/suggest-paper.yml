@@ -1,0 +1,62 @@
+name: suggest-paper
+
+# A "Suggest a paper" issue becomes a pull request that adds the paper to bib/candidates.bib.
+# The issue text is untrusted, so it reaches Python only through an environment variable and is never
+# substituted into a shell command.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: suggest-${{ github.event.issue.number }}
+
+jobs:
+  intake:
+    if: >-
+      github.event.issue.state == 'open' &&
+      (contains(github.event.issue.labels.*.name, 'paper-suggestion') ||
+       contains(github.event.issue.body, '### DOI, arXiv ID or link'))
+    runs-on: ubuntu-latest
+    env:
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      QVAULT_MAILTO: ${{ vars.QVAULT_MAILTO }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Look up the paper and add it to the intake queue
+        run: |
+          python scripts/suggest.py --issue-body-env ISSUE_BODY --by "@${ISSUE_AUTHOR}" --issue "${ISSUE_NUMBER}" \
+            --json --reply-out reply.md > result.json || true
+          cat result.json
+          python scripts/validate.py
+          python scripts/vor_queue.py
+      - name: Open or update the pull request, then reply on the issue
+        run: |
+          status=$(python -c "import json; print(json.load(open('result.json'))['status'])")
+          if [ "$status" = "added" ]; then
+            key=$(python -c "import json; print(json.load(open('result.json'))['key'])")
+            branch="intake/issue-${ISSUE_NUMBER}"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git switch -c "$branch"
+            git add bib/candidates.bib logs/vor_queue.csv
+            git commit -m "intake(${key}): suggested in #${ISSUE_NUMBER}"
+            git push -f origin "$branch"
+            if ! gh pr view "$branch" > /dev/null 2>&1; then
+              printf 'Adds `%s` to the intake queue, as suggested in #%s.\n\nCloses #%s once merged.\n' \
+                "$key" "$ISSUE_NUMBER" "$ISSUE_NUMBER" > pr.md
+              gh pr create --head "$branch" --title "intake(${key}): suggested in #${ISSUE_NUMBER}" --body-file pr.md
+            fi
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body-file reply.md

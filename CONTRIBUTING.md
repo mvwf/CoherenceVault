@@ -11,6 +11,9 @@ and paste a DOI, an arXiv ID or a link. A bot looks the paper up on doi.org and 
 already in Q-Vault, and opens a pull request that adds it to the intake queue (`bib/candidates.bib`).
 It replies on the issue with what it did. If the paper is already present, it says under which citekey.
 
+Without access to the GitHub repository, use the Q-Vault Google Form instead. It opens the same kind of
+issue for you, so the paper takes the same path. Setup notes are in `docs/GOOGLE_FORM_INTAKE.md`.
+
 Every Monday a second bot posts an **arXiv watch** issue listing new quant-ph and cond-mat.supr-con
 submissions about superconducting circuits. Each listed paper has a **suggest** link that opens the
 same form with the arXiv ID filled in. Therefore triaging the week's papers is a matter of clicking.

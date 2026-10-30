@@ -1,0 +1,63 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: yang2026real
+institution: Princeton University
+key_variable: Temporal fluctuations of T1 and T2E in Ta-on-Si transmons
+curation:
+  source_read: arXiv PDF v1 (the only version, no published version yet), main text and appendices
+  source_version: arXiv:2610.34485v1
+  tier: C
+  curated_by: Claude (Claude Code)
+  curated_date: '2026-10-30'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  substrate: Si (high purity)
+  junction_stack: Al/AlOx/Al
+  n_devices: 5
+  notes: >-
+    Fixed-frequency Ta-on-Si transmons. Appendix A says fabrication and packaging are identical to
+    Bland et al. (ref. 14, Q-Vault bland2025transmons) and junctions were evaporated in a Plassys UHV
+    e-beam system. Measured in a BlueFors XLD400 with a Quantum Machines OPX. Qubit frequencies are not
+    stated. Table I lists nine interleaved datasets on qubits 1 to 5, 10 to 91 hours each. The text gives
+    no mean or median T1 or T2E, so the only numbers are digitized.
+  labels: ['1', '2', '3', '4', '5']
+measurements: []
+series:
+- id: S1
+  device: D1
+  kind: sweep
+  quantity: T1
+  unit: us
+  statistic: single
+  label: '1'
+  x: {variable: time, unit: h}
+  columns: [x, value]
+  points_file: S1.csv
+  method: digitized
+  digitization:
+    figure: Fig. 1(a)
+    page: 2
+    pdf_sha256: 2596b37bf9dd71268877ee19d9bebde7ddc96510f91bf8c0263a5631ebdd9aaf
+    tool: >-
+      scripts/digitize/yang2026real_fig1a.py on the embedded figure raster (2101 x 581 px, extracted with
+      pdfimages). Filled-marker colour mask, connected components, touching markers split by area
+      (69 px for an isolated marker) and k-means on the blob pixels
+    axis_check: >-
+      y from ticks 400-1000 us (residual 0.00 us). x from ticks 0-70 h (residual 0.03 h). Overlay of every
+      detected centre checked by eye. The histogram in Fig. 1(c) of the same values counts 658 points, so
+      583 of 658 markers (89%) were recovered. The missing ones are hidden behind other markers in the
+      densest clusters
+  data_location: Fig. 1(a)
+  notes: >-
+    Dataset 3 (Table I), qubit 1, 74 h. One T1 fit per point (500 shots per delay). The shaded region
+    from about 26 to 33 h is the excursion the caption describes. About 11% of points are missing, mostly
+    from dense clusters, so treat the distribution as approximate. Error bars were not digitized. Expected
+    digitization error about 2 us in T1 and 0.06 h in time.
+pending_figures:
+- {figure: Fig. 2(d), what: interleaved T1 and T2E over 54 h (dataset 1, qubit 1), dense}
+- {figure: Fig. 4(a), what: T1 over 54 h from interleaved T1 and AC Stark sequences (dataset 7, qubit 5)}
+- {figure: Fig. S3, what: T1 and T2E over time for all nine datasets (qubits 1 to 5), dense}
+- {figure: Fig. S4, what: histograms of T1 and T2E for each dataset}

@@ -1,0 +1,790 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: joshi2026beta
+institution: Princeton University
+key_variable: Beta-phase Ta films on sapphire for transmons and resonators, film thickness for resonators
+curation:
+  source_read: arXiv PDF v2, main text and Supporting Information (tables checked against page renders)
+  source_version: arXiv:2603.13174v2
+  tier: B
+  curated_by: Claude (Claude Code)
+  curated_date: '2026-10-30'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: beta
+  substrate: c-plane sapphire, 500 um (HEMEX)
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan, double-angle evaporation in a Plassys UHV e-beam system
+  freq_GHz_min: 2.613
+  freq_GHz_max: 5.804
+  n_devices: 11
+  notes: 11 qubits on 2 chips from films F15 (260 nm) and F16 (262 nm), room-temperature DC sputtered beta-Ta, BOE
+    treated, on-chip Purcell filter, QCage package with Mylar wrap, base temperature 10 to 15 mK. Film Tc (0.7 +/-
+    0.1) K and rho_n (180 +/- 1) uOhm cm (Fig. 1c). Qubits 1 to 5 are offset-charge sensitive (EJ/EC 16 to 28),
+    qubits 6 to 11 are not (EJ/EC 74 to 122). Labels Q1 to Q11 are the paper's qubit numbers. Which chip each qubit
+    is on is not stated. Table S3 also gives time-averaged pure dephasing times, which Q-Vault has no quantity for.
+  sub_devices:
+  - {label: Q1, attributes: {mode_freq_GHz: 2.613, ej_ec: 16}}
+  - {label: Q2, attributes: {mode_freq_GHz: 2.736, ej_ec: 19}}
+  - {label: Q3, attributes: {mode_freq_GHz: 2.799, ej_ec: 20}}
+  - {label: Q4, attributes: {mode_freq_GHz: 2.897, ej_ec: 22}}
+  - {label: Q5, attributes: {mode_freq_GHz: 3.193, ej_ec: 28}}
+  - {label: Q6, attributes: {mode_freq_GHz: 4.696, ej_ec: 74}}
+  - {label: Q7, attributes: {mode_freq_GHz: 4.822, ej_ec: 77}}
+  - {label: Q8, attributes: {mode_freq_GHz: 4.91, ej_ec: 82}}
+  - {label: Q9, attributes: {mode_freq_GHz: 5.145, ej_ec: 99}}
+  - {label: Q10, attributes: {mode_freq_GHz: 5.356, ej_ec: 98}}
+  - {label: Q11, attributes: {mode_freq_GHz: 5.804, ej_ec: 122}}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: beta
+  substrate: c-plane sapphire, 500 um (HEMEX)
+  n_devices: 80
+  notes: CPW hanger resonators on films F1 to F14 (21 nm to 2 um thick), BOE treated. Labels are the paper's names
+    with hyphens for its en dashes, film-type-gap. Table S4 also gives the kinetic inductance fraction alpha and
+    the sheet kinetic inductance, which Q-Vault has no quantity for. The fitted penetration depth is (1.78 +/- 0.02)
+    um.
+  sub_devices:
+  - {label: F1-CPW-6, attributes: {geometry: 'CPW, gap 6 um', p_MS: 0.000863, mode_freq_GHz: 4.151, film_thickness_nm: 21}}
+  - {label: F1-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000672, mode_freq_GHz: 4.465, film_thickness_nm: 21}}
+  - {label: F1-CPW-10, attributes: {geometry: 'CPW, gap 10 um', p_MS: 0.000553, mode_freq_GHz: 4.777, film_thickness_nm: 21}}
+  - {label: F1-CPW-12, attributes: {geometry: 'CPW, gap 12 um', p_MS: 0.000472, mode_freq_GHz: 4.953, film_thickness_nm: 21}}
+  - {label: F1-CPW-14, attributes: {geometry: 'CPW, gap 14 um', p_MS: 0.000413, mode_freq_GHz: 5.183, film_thickness_nm: 21}}
+  - {label: F1-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000368, mode_freq_GHz: 5.348, film_thickness_nm: 21}}
+  - {label: F2-CPW-2, attributes: {geometry: 'CPW, gap 2 um', p_MS: 0.002207, mode_freq_GHz: 4.241, film_thickness_nm: 52}}
+  - {label: F2-CPW-4, attributes: {geometry: 'CPW, gap 4 um', p_MS: 0.001224, mode_freq_GHz: 4.537, film_thickness_nm: 52}}
+  - {label: F2-CPW-6, attributes: {geometry: 'CPW, gap 6 um', p_MS: 0.000863, mode_freq_GHz: 4.774, film_thickness_nm: 52}}
+  - {label: F2-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000672, mode_freq_GHz: 5.126, film_thickness_nm: 52}}
+  - {label: F2-CPW-10, attributes: {geometry: 'CPW, gap 10 um', p_MS: 0.000553, mode_freq_GHz: 5.288, film_thickness_nm: 52}}
+  - {label: F2-CPW-12, attributes: {geometry: 'CPW, gap 12 um', p_MS: 0.000472, mode_freq_GHz: 5.547, film_thickness_nm: 52}}
+  - {label: F2-CPW-14, attributes: {geometry: 'CPW, gap 14 um', p_MS: 0.000413, mode_freq_GHz: 5.718, film_thickness_nm: 52}}
+  - {label: F2-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000367, mode_freq_GHz: 6.077, film_thickness_nm: 52}}
+  - {label: F3-CPW-2, attributes: {geometry: 'CPW, gap 2 um', p_MS: 0.002207, mode_freq_GHz: 4.391, film_thickness_nm: 131}}
+  - {label: F3-CPW-4, attributes: {geometry: 'CPW, gap 4 um', p_MS: 0.001224, mode_freq_GHz: 5.714, film_thickness_nm: 131}}
+  - {label: F3-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000672, mode_freq_GHz: 6.826, film_thickness_nm: 131}}
+  - {label: F3-CPW-10, attributes: {geometry: 'CPW, gap 10 um', p_MS: 0.000553, mode_freq_GHz: 7.005, film_thickness_nm: 131}}
+  - {label: F3-CPW-12, attributes: {geometry: 'CPW, gap 12 um', p_MS: 0.000472, mode_freq_GHz: 7.206, film_thickness_nm: 131}}
+  - {label: F3-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000367, mode_freq_GHz: 7.716, film_thickness_nm: 131}}
+  - {label: F4-CPW-4, attributes: {geometry: 'CPW, gap 4 um', p_MS: 0.001224, mode_freq_GHz: 3.88, film_thickness_nm: 132}}
+  - {label: F4-CPW-6, attributes: {geometry: 'CPW, gap 6 um', p_MS: 0.000863, mode_freq_GHz: 4.29, film_thickness_nm: 132}}
+  - {label: F4-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000672, mode_freq_GHz: 4.742, film_thickness_nm: 132}}
+  - {label: F4-CPW-10, attributes: {geometry: 'CPW, gap 10 um', p_MS: 0.000553, mode_freq_GHz: 5.21, film_thickness_nm: 132}}
+  - {label: F4-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000367, mode_freq_GHz: 5.656, film_thickness_nm: 132}}
+  - {label: F5-CPW-4, attributes: {geometry: 'CPW, gap 4 um', p_MS: 0.001224, mode_freq_GHz: 3.146, film_thickness_nm: 238}}
+  - {label: F5-CPW-6, attributes: {geometry: 'CPW, gap 6 um', p_MS: 0.000863, mode_freq_GHz: 3.51, film_thickness_nm: 238}}
+  - {label: F5-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000672, mode_freq_GHz: 3.913, film_thickness_nm: 238}}
+  - {label: F5-CPW-10, attributes: {geometry: 'CPW, gap 10 um', p_MS: 0.000553, mode_freq_GHz: 3.386, film_thickness_nm: 238}}
+  - {label: F5-CPW-14, attributes: {geometry: 'CPW, gap 14 um', p_MS: 0.000413, mode_freq_GHz: 3.833, film_thickness_nm: 238}}
+  - {label: F5-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000367, mode_freq_GHz: 4.161, film_thickness_nm: 238}}
+  - {label: F6-CPW-2, attributes: {geometry: 'CPW, gap 2 um', p_MS: 0.002207, mode_freq_GHz: 6.012, film_thickness_nm: 263}}
+  - {label: F6-CPW-6, attributes: {geometry: 'CPW, gap 6 um', p_MS: 0.000863, mode_freq_GHz: 6.812, film_thickness_nm: 263}}
+  - {label: F6-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000672, mode_freq_GHz: 7.147, film_thickness_nm: 263}}
+  - {label: F6-CPW-10, attributes: {geometry: 'CPW, gap 10 um', p_MS: 0.000553, mode_freq_GHz: 7.406, film_thickness_nm: 263}}
+  - {label: F6-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000367, mode_freq_GHz: 7.708, film_thickness_nm: 263}}
+  - {label: F7-CPW-2, attributes: {geometry: 'CPW, gap 2 um', p_MS: 0.002207, mode_freq_GHz: 4.594, film_thickness_nm: 263}}
+  - {label: F7-CPW-4, attributes: {geometry: 'CPW, gap 4 um', p_MS: 0.001224, mode_freq_GHz: 4.998, film_thickness_nm: 263}}
+  - {label: F7-CPW-6, attributes: {geometry: 'CPW, gap 6 um', p_MS: 0.000863, mode_freq_GHz: 5.591, film_thickness_nm: 263}}
+  - {label: F7-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000672, mode_freq_GHz: 5.969, film_thickness_nm: 263}}
+  - {label: F7-CPW-10, attributes: {geometry: 'CPW, gap 10 um', p_MS: 0.000553, mode_freq_GHz: 6.553, film_thickness_nm: 263}}
+  - {label: F7-CPW-12, attributes: {geometry: 'CPW, gap 12 um', p_MS: 0.000472, mode_freq_GHz: 6.917, film_thickness_nm: 263}}
+  - {label: F7-CPW-14, attributes: {geometry: 'CPW, gap 14 um', p_MS: 0.000413, mode_freq_GHz: 6.921, film_thickness_nm: 263}}
+  - {label: F7-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000367, mode_freq_GHz: 7.339, film_thickness_nm: 263}}
+  - {label: F8-CPW-2, attributes: {geometry: 'CPW, gap 2 um', p_MS: 0.002207, mode_freq_GHz: 4.552, film_thickness_nm: 265}}
+  - {label: F8-CPW-4, attributes: {geometry: 'CPW, gap 4 um', p_MS: 0.001224, mode_freq_GHz: 5.026, film_thickness_nm: 265}}
+  - {label: F8-CPW-6, attributes: {geometry: 'CPW, gap 6 um', p_MS: 0.000863, mode_freq_GHz: 5.476, film_thickness_nm: 265}}
+  - {label: F8-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000672, mode_freq_GHz: 5.953, film_thickness_nm: 265}}
+  - {label: F8-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000367, mode_freq_GHz: 6.832, film_thickness_nm: 265}}
+  - {label: F9-CPW-4, attributes: {geometry: 'CPW, gap 4 um', p_MS: 0.001224, mode_freq_GHz: 3.585, film_thickness_nm: 475}}
+  - {label: F9-CPW-6, attributes: {geometry: 'CPW, gap 6 um', p_MS: 0.000863, mode_freq_GHz: 4.313, film_thickness_nm: 475}}
+  - {label: F9-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000672, mode_freq_GHz: 4.889, film_thickness_nm: 475}}
+  - {label: F9-CPW-10, attributes: {geometry: 'CPW, gap 10 um', p_MS: 0.000553, mode_freq_GHz: 3.87, film_thickness_nm: 475}}
+  - {label: F9-CPW-12, attributes: {geometry: 'CPW, gap 12 um', p_MS: 0.000472, mode_freq_GHz: 4.26, film_thickness_nm: 475}}
+  - {label: F9-CPW-14, attributes: {geometry: 'CPW, gap 14 um', p_MS: 0.000413, mode_freq_GHz: 4.601, film_thickness_nm: 475}}
+  - {label: F9-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000367, mode_freq_GHz: 4.949, film_thickness_nm: 475}}
+  - {label: F12-CPW-2, attributes: {geometry: 'CPW, gap 2 um', p_MS: 0.002207, mode_freq_GHz: 7.126, film_thickness_nm: 480}}
+  - {label: F12-CPW-4, attributes: {geometry: 'CPW, gap 4 um', p_MS: 0.001224, mode_freq_GHz: 3.792, film_thickness_nm: 480}}
+  - {label: F12-CPW-6, attributes: {geometry: 'CPW, gap 6 um', p_MS: 0.000863, mode_freq_GHz: 6.829, film_thickness_nm: 480}}
+  - {label: F12-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000672, mode_freq_GHz: 6.386, film_thickness_nm: 480}}
+  - {label: F12-CPW-10, attributes: {geometry: 'CPW, gap 10 um', p_MS: 0.000553, mode_freq_GHz: 5.993, film_thickness_nm: 480}}
+  - {label: F12-CPW-12, attributes: {geometry: 'CPW, gap 12 um', p_MS: 0.000472, mode_freq_GHz: 5.67, film_thickness_nm: 480}}
+  - {label: F12-CPW-14, attributes: {geometry: 'CPW, gap 14 um', p_MS: 0.000413, mode_freq_GHz: 5.355, film_thickness_nm: 480}}
+  - {label: F12-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000367, mode_freq_GHz: 5.087, film_thickness_nm: 480}}
+  - {label: F13-CPW-2, attributes: {geometry: 'CPW, gap 2 um', p_MS: 0.002207, mode_freq_GHz: 4.913, film_thickness_nm: 1090}}
+  - {label: F13-CPW-4, attributes: {geometry: 'CPW, gap 4 um', p_MS: 0.001224, mode_freq_GHz: 5.669, film_thickness_nm: 1090}}
+  - {label: F13-CPW-6, attributes: {geometry: 'CPW, gap 6 um', p_MS: 0.000863, mode_freq_GHz: 6.045, film_thickness_nm: 1090}}
+  - {label: F13-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000672, mode_freq_GHz: 6.401, film_thickness_nm: 1090}}
+  - {label: F13-CPW-10, attributes: {geometry: 'CPW, gap 10 um', p_MS: 0.000553, mode_freq_GHz: 6.614, film_thickness_nm: 1090}}
+  - {label: F13-CPW-12, attributes: {geometry: 'CPW, gap 12 um', p_MS: 0.000472, mode_freq_GHz: 6.936, film_thickness_nm: 1090}}
+  - {label: F13-CPW-14, attributes: {geometry: 'CPW, gap 14 um', p_MS: 0.000413, mode_freq_GHz: 7.181, film_thickness_nm: 1090}}
+  - {label: F13-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000367, mode_freq_GHz: 7.55, film_thickness_nm: 1090}}
+  - {label: F14-CPW-2, attributes: {geometry: 'CPW, gap 2 um', p_MS: 0.002207, mode_freq_GHz: 4.451, film_thickness_nm: 2000}}
+  - {label: F14-CPW-4, attributes: {geometry: 'CPW, gap 4 um', p_MS: 0.001224, mode_freq_GHz: 5.477, film_thickness_nm: 2000}}
+  - {label: F14-CPW-6, attributes: {geometry: 'CPW, gap 6 um', p_MS: 0.000863, mode_freq_GHz: 6.165, film_thickness_nm: 2000}}
+  - {label: F14-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000672, mode_freq_GHz: 6.671, film_thickness_nm: 2000}}
+  - {label: F14-CPW-10, attributes: {geometry: 'CPW, gap 10 um', p_MS: 0.000553, mode_freq_GHz: 5.113, film_thickness_nm: 2000}}
+  - {label: F14-CPW-12, attributes: {geometry: 'CPW, gap 12 um', p_MS: 0.000472, mode_freq_GHz: 5.474, film_thickness_nm: 2000}}
+  - {label: F14-CPW-14, attributes: {geometry: 'CPW, gap 14 um', p_MS: 0.000413, mode_freq_GHz: 5.799, film_thickness_nm: 2000}}
+  - {label: F14-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000367, mode_freq_GHz: 6.132, film_thickness_nm: 2000}}
+- id: D3
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: beta
+  substrate: c-plane sapphire, 500 um (HEMEX)
+  n_devices: 16
+  notes: Lumped-element hanger resonators on films F6, F8, F10 and F11, BOE treated. The number in the label is
+    the nominal capacitor pad spacing in um.
+  sub_devices:
+  - {label: F6-LE-15, attributes: {geometry: 'LE, pad spacing 15 um', p_MS: 0.000236, mode_freq_GHz: 5.185, film_thickness_nm: 263}}
+  - {label: F6-LE-35, attributes: {geometry: 'LE, pad spacing 35 um', p_MS: 0.000142, mode_freq_GHz: 4.68, film_thickness_nm: 263}}
+  - {label: F6-LE-65, attributes: {geometry: 'LE, pad spacing 65 um', p_MS: 0.000101, mode_freq_GHz: 3.997, film_thickness_nm: 263}}
+  - {label: F6-LE-100, attributes: {geometry: 'LE, pad spacing 100 um', p_MS: 8.1e-05, mode_freq_GHz: 3.779, film_thickness_nm: 263}}
+  - {label: F8-LE-15, attributes: {geometry: 'LE, pad spacing 15 um', p_MS: 0.000236, mode_freq_GHz: 4.164, film_thickness_nm: 265}}
+  - {label: F8-LE-35, attributes: {geometry: 'LE, pad spacing 35 um', p_MS: 0.000142, mode_freq_GHz: 3.847, film_thickness_nm: 265}}
+  - {label: F8-LE-65, attributes: {geometry: 'LE, pad spacing 65 um', p_MS: 0.000101, mode_freq_GHz: 3.785, film_thickness_nm: 265}}
+  - {label: F8-LE-100, attributes: {geometry: 'LE, pad spacing 100 um', p_MS: 8.1e-05, mode_freq_GHz: 3.532, film_thickness_nm: 265}}
+  - {label: F10-LE-5, attributes: {geometry: 'LE, pad spacing 5 um', p_MS: 0.000484, mode_freq_GHz: 4.477, film_thickness_nm: 480}}
+  - {label: F10-LE-15, attributes: {geometry: 'LE, pad spacing 15 um', p_MS: 0.000236, mode_freq_GHz: 4.669, film_thickness_nm: 480}}
+  - {label: F10-LE-35, attributes: {geometry: 'LE, pad spacing 35 um', p_MS: 0.000142, mode_freq_GHz: 5.012, film_thickness_nm: 480}}
+  - {label: F10-LE-65, attributes: {geometry: 'LE, pad spacing 65 um', p_MS: 0.000101, mode_freq_GHz: 5.286, film_thickness_nm: 480}}
+  - {label: F11-LE-5, attributes: {geometry: 'LE, pad spacing 5 um', p_MS: 0.000484, mode_freq_GHz: 4.057, film_thickness_nm: 480}}
+  - {label: F11-LE-15, attributes: {geometry: 'LE, pad spacing 15 um', p_MS: 0.000236, mode_freq_GHz: 4.329, film_thickness_nm: 480}}
+  - {label: F11-LE-35, attributes: {geometry: 'LE, pad spacing 35 um', p_MS: 0.000142, mode_freq_GHz: 4.642, film_thickness_nm: 480}}
+  - {label: F11-LE-65, attributes: {geometry: 'LE, pad spacing 65 um', p_MS: 0.000101, mode_freq_GHz: 4.982, film_thickness_nm: 480}}
+- id: D4
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: beta
+  substrate: Si (intrinsic float zone, >20 kOhm cm), HF dipped
+  n_devices: 7
+  notes: Section S10. One 200 nm film (F17) on Si heated to 600 C before room-temperature deposition. The text says
+    7 CPW resonators with gaps 2 to 16 um were measured, and Table S5 lists 7 and says the s = 14 um resonator was
+    left out because it was strongly overcoupled.
+  sub_devices:
+  - {label: F17-CPW-2, attributes: {geometry: 'CPW, gap 2 um', p_MS: 0.00188, mode_freq_GHz: 4.35, film_thickness_nm: 200}}
+  - {label: F17-CPW-4, attributes: {geometry: 'CPW, gap 4 um', p_MS: 0.00109, mode_freq_GHz: 4.74, film_thickness_nm: 200}}
+  - {label: F17-CPW-6, attributes: {geometry: 'CPW, gap 6 um', p_MS: 0.000789, mode_freq_GHz: 5.21, film_thickness_nm: 200}}
+  - {label: F17-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000623, mode_freq_GHz: 5.64, film_thickness_nm: 200}}
+  - {label: F17-CPW-10, attributes: {geometry: 'CPW, gap 10 um', p_MS: 0.000519, mode_freq_GHz: 6.14, film_thickness_nm: 200}}
+  - {label: F17-CPW-12, attributes: {geometry: 'CPW, gap 12 um', p_MS: 0.000447, mode_freq_GHz: 6.44, film_thickness_nm: 200}}
+  - {label: F17-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000352, mode_freq_GHz: 6.91, film_thickness_nm: 200}}
+measurements:
+- device: D1
+  quantity: T1
+  value: 958
+  unit: us
+  statistic: max_single
+  uncertainty: 19
+  data_location: Fig. 1e and main text
+  labels: [Q2]
+  notes: Largest single T1 of the best qubit (fq = 2.74 GHz), uncertainty is the fit standard error
+- device: D1
+  quantity: T2E
+  value: 601
+  unit: us
+  statistic: max_single
+  uncertainty: 19
+  data_location: Fig. 1f and main text
+  labels: [Q2]
+  notes: Largest single Hahn echo T2 of qubit 2
+- device: D1
+  quantity: T2R
+  value: 408
+  unit: us
+  statistic: max_single
+  uncertainty: 15
+  data_location: Main text and Supplement Fig. S3a
+  labels: [Q2]
+  notes: Largest single Ramsey T2 of qubit 2, beat frequencies 17 kHz and 95 kHz
+- device: D1
+  quantity: T1
+  value: 585
+  unit: us
+  statistic: best
+  uncertainty: 75
+  data_location: Main text
+  labels: [Q2]
+  notes: Time-averaged T1 of the best qubit over 85 hours, uncertainty is the standard deviation
+- device: D1
+  quantity: Q
+  value: 10100000.0
+  unit: '1'
+  statistic: best
+  uncertainty: 1300000.0
+  data_location: Abstract and main text
+  labels: [Q2]
+  notes: Time-averaged Q = 2 pi fq T1 of the best qubit
+- device: D1
+  quantity: Q
+  value: 5600000.0
+  unit: '1'
+  statistic: mean
+  uncertainty: 2300000.0
+  data_location: Abstract and main text
+  notes: Mean of the time-averaged Q over 11 qubits
+- device: D1
+  quantity: T1
+  value: 264
+  unit: us
+  statistic: mean
+  uncertainty: 165
+  data_location: Main text
+  notes: Mean of the time-averaged T1 over 11 qubits
+- device: D1
+  quantity: T2E
+  value: 214
+  unit: us
+  statistic: mean
+  uncertainty: 80
+  data_location: Main text
+  notes: Mean of the time-averaged T2E over 11 qubits
+- device: D1
+  quantity: Q
+  value: 1500000.0
+  unit: '1'
+  statistic: min
+  uncertainty: 200000.0
+  data_location: Main text
+  labels: [Q11]
+  notes: Lowest time-averaged Q, the highest-frequency qubit (5.80 GHz)
+- device: D2
+  quantity: tan_delta
+  value: 0.0016
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.0001
+  data_location: Main text, Fig. 3b and Supplement Section S9
+  notes: Effective surface loss tangent from Q_TLS0^-1 = p_MS tan_delta over 71 CPW and LE resonators (devices D2
+    and D3), about twice the alpha-Ta value of Crowley 2023
+- device: D2
+  quantity: Qi_LP
+  value: 1600000.0
+  unit: '1'
+  statistic: single
+  uncertainty: 100000.0
+  data_location: Main text and Supplement Fig. S6a
+  labels: [F1-CPW-8]
+  conditions:
+    temperature_mK: 10
+  notes: 21 nm film with sheet kinetic inductance (259 +/- 33) pH/sq, nominal VNA input power -90 dBm
+- device: D2
+  quantity: Qi_LP
+  value: 1100000.0
+  unit: '1'
+  statistic: single
+  uncertainty: 300000.0
+  data_location: Supplement Fig. S6b
+  labels: [F2-CPW-14]
+  conditions:
+    temperature_mK: 15
+  notes: Nominal VNA input power -90 dBm
+- device: D3
+  quantity: Qi_LP
+  value: 4800000.0
+  unit: '1'
+  statistic: single
+  uncertainty: 100000.0
+  data_location: Supplement Fig. S6c
+  labels: [F8-LE-35]
+  conditions:
+    temperature_mK: 11
+  notes: Nominal VNA input power -80 dBm
+- device: D4
+  quantity: Qi_HP
+  value: 800000.0
+  unit: '1'
+  statistic: min
+  data_location: Supplement Section S10
+  notes: Range of Qint at high power and millikelvin temperature over the 7 resonators, limited by power- and temperature-independent
+    loss. The main text gives the same as Qint < 3 million.
+- device: D4
+  quantity: Qi_HP
+  value: 2800000.0
+  unit: '1'
+  statistic: max
+  data_location: Supplement Section S10
+  notes: Upper end of the same range
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 397, 42]
+  - [Q2, 585, 75]
+  - [Q3, 400, 68]
+  - [Q4, 423, 64]
+  - [Q5, 329, 29]
+  - [Q6, 236, 42]
+  - [Q7, 148, 11]
+  - [Q8, 97, 13]
+  - [Q9, 111, 11]
+  - [Q10, 137, 11]
+  - [Q11, 40, 6]
+  method: table
+  data_location: Supplement Table S3
+  notes: Mean of the time series over 2 to 5 days, err is the standard deviation of the time series. Repeat counts
+    per qubit are in the N columns of Table S3.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 6500000, 700000]
+  - [Q2, 10100000, 1300000]
+  - [Q3, 7000000, 1200000]
+  - [Q4, 7700000, 1200000]
+  - [Q5, 6600000, 600000]
+  - [Q6, 7000000, 1200000]
+  - [Q7, 4500000, 400000]
+  - [Q8, 3000000, 400000]
+  - [Q9, 3600000, 400000]
+  - [Q10, 4600000, 400000]
+  - [Q11, 1500000, 200000]
+  method: table
+  data_location: Supplement Table S3
+  notes: Time-averaged Q = omega_q T1 as the paper computes it, printed in units of 10^6, err is the standard deviation.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 53, 46]
+  - [Q2, 136, 67]
+  - [Q3, 86, 67]
+  - [Q4, 80, 57]
+  - [Q5, 83, 21]
+  - [Q6, 19, 5]
+  - [Q7, 205, 30]
+  - [Q8, 111, 22]
+  - [Q9, 107, 35]
+  - [Q10, 11, 3]
+  - [Q11, 34, 9]
+  method: table
+  data_location: Supplement Table S3
+  notes: Mean of the time series over 2 to 5 days, err is the standard deviation of the time series. Repeat counts
+    per qubit are in the N columns of Table S3.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 216, 38]
+  - [Q2, 328, 54]
+  - [Q3, 304, 52]
+  - [Q4, 123, 35]
+  - [Q5, 159, 15]
+  - [Q6, 338, 69]
+  - [Q7, 256, 23]
+  - [Q8, 175, 25]
+  - [Q9, 185, 26]
+  - [Q10, 191, 45]
+  - [Q11, 78, 6]
+  method: table
+  data_location: Supplement Table S3
+  notes: Mean of the time series over 2 to 5 days, err is the standard deviation of the time series. Repeat counts
+    per qubit are in the N columns of Table S3.
+- id: R1
+  device: D2
+  kind: per_device
+  quantity: Q_TLS0
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err]
+  points:
+  - [F2-CPW-2, 720000, 140000]
+  - [F2-CPW-4, 300000, 60000]
+  - [F2-CPW-6, 850000, 280000]
+  - [F2-CPW-12, 1020000, 180000]
+  - [F2-CPW-14, 1150000, 310000]
+  - [F2-CPW-16, 1050000, 200000]
+  - [F3-CPW-2, 380000, 60000]
+  - [F3-CPW-4, 560000, 160000]
+  - [F3-CPW-8, 410000, 50000]
+  - [F3-CPW-12, 880000, 310000]
+  - [F3-CPW-16, 2690000, 480000]
+  - [F4-CPW-4, 640000, 140000]
+  - [F4-CPW-6, 770000, 220000]
+  - [F4-CPW-8, 1290000, 280000]
+  - [F4-CPW-10, 1530000, 290000]
+  - [F5-CPW-6, 1330000, 240000]
+  - [F5-CPW-8, 760000, 60000]
+  - [F5-CPW-10, 630000, 190000]
+  - [F5-CPW-14, 810000, 210000]
+  - [F5-CPW-16, 520000, 240000]
+  - [F6-CPW-2, 950000, 160000]
+  - [F6-CPW-6, 460000, 120000]
+  - [F7-CPW-2, 270000, 40000]
+  - [F7-CPW-4, 530000, 70000]
+  - [F7-CPW-6, 1080000, 100000]
+  - [F7-CPW-8, 990000, 160000]
+  - [F7-CPW-10, 1340000, 220000]
+  - [F7-CPW-12, 1000000, 660000]
+  - [F7-CPW-14, 1530000, 860000]
+  - [F7-CPW-16, 3890000, 2090000]
+  - [F8-CPW-2, 280000, 50000]
+  - [F8-CPW-4, 770000, 150000]
+  - [F8-CPW-6, 880000, 160000]
+  - [F8-CPW-8, 1350000, 370000]
+  - [F8-CPW-16, 400000, 190000]
+  - [F9-CPW-4, 660000, 230000]
+  - [F9-CPW-6, 820000, 130000]
+  - [F9-CPW-8, 1170000, 540000]
+  - [F9-CPW-10, 1070000, 460000]
+  - [F9-CPW-12, 1480000, 280000]
+  - [F9-CPW-14, 1340000, 450000]
+  - [F9-CPW-16, 980000, 300000]
+  - [F12-CPW-2, 450000, 90000]
+  - [F12-CPW-4, 560000, 120000]
+  - [F12-CPW-6, 710000, 90000]
+  - [F12-CPW-8, 340000, 210000]
+  - [F12-CPW-10, 1350000, 180000]
+  - [F12-CPW-12, 2240000, 270000]
+  - [F12-CPW-14, 1820000, 280000]
+  - [F12-CPW-16, 1700000, 110000]
+  - [F13-CPW-4, 480000, 80000]
+  - [F13-CPW-6, 540000, 250000]
+  - [F13-CPW-10, 800000, 220000]
+  - [F13-CPW-12, 1760000, 300000]
+  - [F13-CPW-14, 1290000, 240000]
+  - [F13-CPW-16, 1910000, 660000]
+  method: table
+  data_location: Supplement Table S4
+  notes: Unsaturated TLS quality factor from a fit of Qint(n, T) to Eqs. S6 to S8, printed in units of 10^6. err
+    is the fit standard error. The table leaves it out where no power-temperature sweep was done or the fit error
+    was large.
+- id: R2
+  device: D2
+  kind: per_device
+  quantity: Q_other
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err, qualifier]
+  points:
+  - [F2-CPW-2, 5580000, 2360000, '']
+  - [F2-CPW-4, 1930000, 300000, '']
+  - [F2-CPW-6, 3000000, 340000, '']
+  - [F2-CPW-12, 4220000, 620000, '']
+  - [F2-CPW-14, 3680000, 700000, '']
+  - [F2-CPW-16, 2850000, 190000, '']
+  - [F3-CPW-2, 100000000000, null, '>']
+  - [F3-CPW-4, 7500000, 2460000, '']
+  - [F3-CPW-8, 3320000, 440000, '']
+  - [F3-CPW-12, 4300000, 1040000, '']
+  - [F3-CPW-16, 3270000, 110000, '']
+  - [F4-CPW-4, 15000000, null, '>']
+  - [F4-CPW-6, 11000000, null, '>']
+  - [F4-CPW-8, 3030000, 310000, '']
+  - [F4-CPW-10, 2370000, 140000, '']
+  - [F5-CPW-6, 2290000, 140000, '']
+  - [F5-CPW-8, 1000000000000, null, '>']
+  - [F5-CPW-10, 3770000, 1650000, '']
+  - [F5-CPW-14, 12000000, 5000000, '']
+  - [F5-CPW-16, 100000000000, null, '>']
+  - [F6-CPW-2, 2610000, 230000, '']
+  - [F6-CPW-6, 3070000, 2300000, '']
+  - [F7-CPW-2, 9020000, 3590000, '']
+  - [F7-CPW-4, 30000000, null, '>']
+  - [F7-CPW-6, 15200000, 2600000, '']
+  - [F7-CPW-8, 4790000, 560000, '']
+  - [F7-CPW-10, 1530000, 20000, '']
+  - [F7-CPW-12, 8510000, 850000, '']
+  - [F7-CPW-14, 4910000, 540000, '']
+  - [F7-CPW-16, 3860000, 180000, '']
+  - [F8-CPW-2, 100000000000, null, '>']
+  - [F8-CPW-4, 12800000, 6700000, '']
+  - [F8-CPW-6, 17400000, 11200000, '']
+  - [F8-CPW-8, 6200000, 1410000, '']
+  - [F8-CPW-16, 1180000, 70000, '']
+  - [F9-CPW-4, 200000000, null, '>']
+  - [F9-CPW-6, 300000000, null, '>']
+  - [F9-CPW-8, 1000000000, null, '>']
+  - [F9-CPW-10, 3200000, 170000, '']
+  - [F9-CPW-12, 90000000, null, '>']
+  - [F9-CPW-14, 31000000, 12000000, '']
+  - [F9-CPW-16, 26000000, 5000000, '']
+  - [F12-CPW-2, 4990000, 3290000, '']
+  - [F12-CPW-4, 30000000, null, '>']
+  - [F12-CPW-6, 5020000, 1760000, '']
+  - [F12-CPW-8, 1770000, 180000, '']
+  - [F12-CPW-10, 2510000, 110000, '']
+  - [F12-CPW-12, 8040000, 790000, '']
+  - [F12-CPW-14, 24100000, 13900000, '']
+  - [F12-CPW-16, 25300000, 3200000, '']
+  - [F13-CPW-4, 1920000, 110000, '']
+  - [F13-CPW-6, 2450000, 440000, '']
+  - [F13-CPW-10, 3610000, 450000, '']
+  - [F13-CPW-12, 5520000, 220000, '']
+  - [F13-CPW-14, 6320000, 1400000, '']
+  - [F13-CPW-16, 12300000, 2200000, '']
+  method: table
+  data_location: Supplement Table S4
+  notes: Power- and temperature-independent Q from the same fit, the high-power asymptote of Qint, printed in units
+    of 10^6. Cells marked '>' are lower bounds as printed. Six of them are powers of ten (> 10^3, > 10^5, > 10^6
+    times 10^6) and were read from the rendered page because the text layer drops the superscript.
+- id: R3
+  device: D2
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [F1-CPW-6, 720000]
+  - [F1-CPW-8, 130000]
+  - [F1-CPW-10, 40000]
+  - [F1-CPW-12, 220000]
+  - [F1-CPW-14, 130000]
+  - [F1-CPW-16, 270000]
+  - [F2-CPW-2, 2750000]
+  - [F2-CPW-4, 1850000]
+  - [F2-CPW-6, 8800000]
+  - [F2-CPW-8, 180000]
+  - [F2-CPW-10, 70000]
+  - [F2-CPW-12, 17700000]
+  - [F2-CPW-14, 1730000]
+  - [F2-CPW-16, 4760000]
+  - [F3-CPW-2, 1860000]
+  - [F3-CPW-4, 950000]
+  - [F3-CPW-8, 750000]
+  - [F3-CPW-10, 490000]
+  - [F3-CPW-12, 7760000]
+  - [F3-CPW-16, 3800000]
+  - [F4-CPW-4, 500000]
+  - [F4-CPW-6, 1230000]
+  - [F4-CPW-8, 570000]
+  - [F4-CPW-10, 1370000]
+  - [F4-CPW-16, 110000]
+  - [F5-CPW-4, 790000]
+  - [F5-CPW-6, 220000]
+  - [F5-CPW-8, 5750000]
+  - [F5-CPW-10, 4140000]
+  - [F5-CPW-14, 27600000]
+  - [F5-CPW-16, 33500000]
+  - [F6-CPW-2, 3220000]
+  - [F6-CPW-6, 1000000]
+  - [F6-CPW-8, 770000]
+  - [F6-CPW-10, 350000]
+  - [F6-CPW-16, 690000]
+  - [F7-CPW-2, 5160000]
+  - [F7-CPW-4, 750000]
+  - [F7-CPW-6, 430000]
+  - [F7-CPW-8, 600000]
+  - [F7-CPW-10, 240000]
+  - [F7-CPW-12, 260000]
+  - [F7-CPW-14, 70000]
+  - [F7-CPW-16, 100000]
+  - [F8-CPW-2, 2380000]
+  - [F8-CPW-4, 1410000]
+  - [F8-CPW-6, 730000]
+  - [F8-CPW-8, 1100000]
+  - [F8-CPW-16, 390000]
+  - [F9-CPW-4, 2340000]
+  - [F9-CPW-6, 1790000]
+  - [F9-CPW-8, 7580000]
+  - [F9-CPW-10, 310000]
+  - [F9-CPW-12, 4090000]
+  - [F9-CPW-14, 7200000]
+  - [F9-CPW-16, 5780000]
+  - [F12-CPW-2, 1420000]
+  - [F12-CPW-4, 2270000]
+  - [F12-CPW-6, 1610000]
+  - [F12-CPW-8, 2840000]
+  - [F12-CPW-10, 3200000]
+  - [F12-CPW-12, 2930000]
+  - [F12-CPW-14, 2450000]
+  - [F12-CPW-16, 4640000]
+  - [F13-CPW-2, 4880000]
+  - [F13-CPW-4, 3090000]
+  - [F13-CPW-6, 2830000]
+  - [F13-CPW-8, 4280000]
+  - [F13-CPW-10, 2660000]
+  - [F13-CPW-12, 2450000]
+  - [F13-CPW-14, 1170000]
+  - [F13-CPW-16, 2860000]
+  - [F14-CPW-2, 7950000]
+  - [F14-CPW-4, 2050000]
+  - [F14-CPW-6, 4310000]
+  - [F14-CPW-8, 4030000]
+  - [F14-CPW-10, 2010000]
+  - [F14-CPW-12, 4070000]
+  - [F14-CPW-14, 5020000]
+  - [F14-CPW-16, 2780000]
+  method: table
+  data_location: Supplement Table S4
+  notes: '|Qc| from the S21 circle fit (Section S6), Table S4 prints it in units of 10^6.'
+- id: L1
+  device: D3
+  kind: per_device
+  quantity: Q_TLS0
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err]
+  points:
+  - [F6-LE-15, 7340000, 1410000]
+  - [F6-LE-35, 5890000, 600000]
+  - [F6-LE-65, 9920000, 6940000]
+  - [F6-LE-100, 7410000, 780000]
+  - [F8-LE-15, 2960000, 660000]
+  - [F8-LE-35, 4580000, 2350000]
+  - [F8-LE-65, 3080000, 1790000]
+  - [F10-LE-5, 3430000, 570000]
+  - [F10-LE-15, 6300000, 1420000]
+  - [F10-LE-35, 4760000, 480000]
+  - [F10-LE-65, 5390000, 390000]
+  - [F11-LE-5, 4890000, 1280000]
+  - [F11-LE-15, 4670000, 1500000]
+  - [F11-LE-35, 3230000, 500000]
+  - [F11-LE-65, 4080000, 2060000]
+  method: table
+  data_location: Supplement Table S4
+  notes: Unsaturated TLS quality factor from a fit of Qint(n, T) to Eqs. S6 to S8, printed in units of 10^6. err
+    is the fit standard error. The table leaves it out where no power-temperature sweep was done or the fit error
+    was large.
+- id: L2
+  device: D3
+  kind: per_device
+  quantity: Q_other
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err, qualifier]
+  points:
+  - [F6-LE-15, 16800000, 2600000, '']
+  - [F6-LE-35, 21000000, 2500000, '']
+  - [F6-LE-65, 18900000, 8100000, '']
+  - [F6-LE-100, 17000000, 1400000, '']
+  - [F8-LE-15, 12700000, 2000000, '']
+  - [F8-LE-35, 14700000, 4900000, '']
+  - [F8-LE-65, 30000000, null, '>']
+  - [F10-LE-5, 3200000, 160000, '']
+  - [F10-LE-15, 3630000, 130000, '']
+  - [F10-LE-35, 3980000, 170000, '']
+  - [F10-LE-65, 4910000, 260000, '']
+  - [F11-LE-5, 30000000, null, '>']
+  - [F11-LE-15, 75000000, null, '>']
+  - [F11-LE-35, 19300000, 3100000, '']
+  - [F11-LE-65, 1000000000000, null, '>']
+  method: table
+  data_location: Supplement Table S4
+  notes: Power- and temperature-independent Q from the same fit, the high-power asymptote of Qint, printed in units
+    of 10^6. Cells marked '>' are lower bounds as printed. Six of them are powers of ten (> 10^3, > 10^5, > 10^6
+    times 10^6) and were read from the rendered page because the text layer drops the superscript.
+- id: L3
+  device: D3
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [F6-LE-15, 3420000]
+  - [F6-LE-35, 5690000]
+  - [F6-LE-65, 5450000]
+  - [F6-LE-100, 4540000]
+  - [F8-LE-15, 5790000]
+  - [F8-LE-35, 5910000]
+  - [F8-LE-65, 4840000]
+  - [F8-LE-100, 3510000]
+  - [F10-LE-5, 2730000]
+  - [F10-LE-15, 3290000]
+  - [F10-LE-35, 1890000]
+  - [F10-LE-65, 1290000]
+  - [F11-LE-5, 14210000]
+  - [F11-LE-15, 5740000]
+  - [F11-LE-35, 7360000]
+  - [F11-LE-65, 4790000]
+  method: table
+  data_location: Supplement Table S4
+  notes: '|Qc| from the S21 circle fit (Section S6), Table S4 prints it in units of 10^6.'
+- id: Si1
+  device: D4
+  kind: per_device
+  quantity: Q_TLS0
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err]
+  points:
+  - [F17-CPW-2, 370000, 240000]
+  - [F17-CPW-4, 770000, 590000]
+  - [F17-CPW-6, 890000, 700000]
+  - [F17-CPW-8, 630000, 220000]
+  - [F17-CPW-16, 210000, 50000]
+  method: table
+  data_location: Supplement Table S5
+  notes: Unsaturated TLS quality factor from a fit of Qint(n, T) to Eqs. S6 to S8, printed in units of 10^6. err
+    is the fit standard error. The table leaves it out where no power-temperature sweep was done or the fit error
+    was large.
+- id: Si2
+  device: D4
+  kind: per_device
+  quantity: Q_other
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err]
+  points:
+  - [F17-CPW-2, 1330000, 230000]
+  - [F17-CPW-4, 2760000, 1980000]
+  - [F17-CPW-6, 2670000, 700000]
+  - [F17-CPW-10, 1400000, 60000]
+  - [F17-CPW-12, 840000, 30000]
+  - [F17-CPW-16, 2490000, 40000]
+  method: table
+  data_location: Supplement Table S5
+  notes: Power- and temperature-independent Q from the same fit, the high-power asymptote of Qint, printed in units
+    of 10^6. Cells marked '>' are lower bounds as printed. Six of them are powers of ten (> 10^3, > 10^5, > 10^6
+    times 10^6) and were read from the rendered page because the text layer drops the superscript.
+- id: Si3
+  device: D4
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [F17-CPW-2, 4780000]
+  - [F17-CPW-4, 990000]
+  - [F17-CPW-6, 520000]
+  - [F17-CPW-8, 380000]
+  - [F17-CPW-10, 230000]
+  - [F17-CPW-12, 190000]
+  - [F17-CPW-16, 86000]
+  method: table
+  data_location: Supplement Table S5
+  notes: '|Qc| from the S21 circle fit (Section S6), Table S5 prints it in units of 10^6.'
+pending_figures:
+- figure: Fig. 3a
+  what: Qint vs photon number at several temperatures for one CPW resonator (s = 6 um, t = 263 nm, so F6-CPW-6 or
+    F7-CPW-6), with fits
+- figure: Fig. 4a
+  what: Violin distributions of every T1 and T2E measurement for the 11 qubits
+- figure: Fig. 4b-c
+  what: T1 and T2E time series over a few days for Q2 and Q6
+- figure: Fig. S3b
+  what: T2R time series of Q2 over 3.5 days
+- figure: Fig. S4c, S4f
+  what: T1, T2R and T2E time series of Q4 and Q7
+- figure: Fig. S6d-e
+  what: Qint vs power and temperature for F2-CPW-14 and F8-LE-35, with fits
+- figure: Fig. S7
+  what: Highest low-power (Pin < -80 dBm, T < 15 mK) Qint of every resonator vs alpha, sheet kinetic inductance
+    and sigma2
+- figure: Fig. S11d-f
+  what: Qint vs power and temperature for F17-CPW-2, -8 and -16 on Si

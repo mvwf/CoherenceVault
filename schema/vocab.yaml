@@ -36,6 +36,7 @@ quantities:
   Qi:            {units: ['1'], meaning: Resonator internal Q at the condition set by the series x or conditions (use Qi_SP/LP/HP for headline values)}
   Qc:            {units: ['1'], meaning: Resonator coupling Q}
   Q_TLS0:        {units: ['1'], meaning: TLS-limited Q at zero power and temperature (inverse linear TLS absorption) from a TLS model fit}
+  Q_other:       {units: ['1'], meaning: Power- and temperature-independent Q from a loss-model fit (the high-power asymptote of Qi)}
   Gamma1:        {units: [1/ns, 1/us, 1/ms, 1/s], meaning: Energy relaxation rate 1/T1 as reported (say angular or ordinary in notes if stated)}
   Gamma_phi:     {units: [1/ns, 1/us, 1/ms, 1/s], meaning: Pure dephasing rate as reported}
   tan_delta:     {units: ['1'], meaning: Loss tangent, state interface or bulk and model in notes}
@@ -125,3 +126,5 @@ sub_device_attributes:
   spr:                   {type: number, meaning: Total surface participation ratio as the source computed it}
   p_MS:                  {type: number, meaning: Metal-substrate interface participation ratio as the source computed it}
   mode_freq_GHz:         {type: number, meaning: Mode or qubit frequency of this sub-device in GHz}
+  film_thickness_nm:     {type: number, meaning: Base metal film thickness in nm as the source measured it}
+  ej_ec:                 {type: number, meaning: Ratio EJ/EC of a transmon as the source states it}

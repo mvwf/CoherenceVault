@@ -114,6 +114,8 @@ def check_series(stem: str, s: dict, devs: dict, vocab: dict, E, W) -> None:
         for r in REQ_SERIES:
             if r not in x:
                 E(stem, f"{tag}: missing '{r}'")
+        if "data_location" in x and not str(x.get("data_location") or "").strip():
+            E(stem, f"{tag}: data_location is empty, say where in the paper the numbers are")
         if sid in seen:
             E(stem, f"duplicate series id {sid}")
         seen.add(sid)
@@ -324,6 +326,8 @@ def main() -> int:
             for r in REQ_MEAS:
                 if r not in m:
                     E(stem, f"{tag}: missing '{r}'")
+            if "data_location" in m and not str(m.get("data_location") or "").strip():
+                E(stem, f"{tag}: data_location is empty, say where in the paper the number is")
             q, u, st = m.get("quantity"), m.get("unit"), m.get("statistic")
             if m.get("device") not in devs:
                 E(stem, f"{tag}: unknown device '{m.get('device')}'")

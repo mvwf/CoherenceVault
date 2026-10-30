@@ -132,7 +132,7 @@ compare, for example, T1 with and without a piranha clean.
 
 * Required source keys are `citekey`, `curation`, `devices` and `measurements`.
 * Required device keys are `id` and `type`.
-* Required measurement keys are `device`, `quantity`, `value`, `unit`, `statistic` and `data_location`.
+* Required measurement keys are `device`, `quantity`, `value`, `unit`, `statistic` and `data_location`. `data_location` must not be empty, in measurements and in series.
 * Every quantity, unit, statistic, qualifier and tier must come from `schema/vocab.yaml`.
 * A `bound` statistic must carry a qualifier.
 * Physics check. For each device, the largest T2-type value (`T2R`, `T2E`, `T2CPMG`, `T2DD`, `T2`) with statistic `best`, `max_single` or `single` must not exceed twice the largest T1 with the same statistics, when both exist. A violation is an error.

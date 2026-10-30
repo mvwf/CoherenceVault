@@ -56,7 +56,10 @@ jobs:
             if ! gh pr view "$branch" > /dev/null 2>&1; then
               printf 'Adds `%s` to the intake queue, as suggested in #%s.\n\nCloses #%s once merged.\n' \
                 "$key" "$ISSUE_NUMBER" "$ISSUE_NUMBER" > pr.md
-              gh pr create --head "$branch" --title "intake(${key}): suggested in #${ISSUE_NUMBER}" --body-file pr.md
+              # If Actions may not open pull requests (repository setting), still reply, so a curator can open it.
+              gh pr create --head "$branch" --title "intake(${key}): suggested in #${ISSUE_NUMBER}" --body-file pr.md ||
+                printf '\nThe bot pushed branch `%s` but could not open the pull request. A curator will open it.\n' \
+                  "$branch" >> reply.md
             fi
           fi
           gh issue comment "$ISSUE_NUMBER" --body-file reply.md

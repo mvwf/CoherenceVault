@@ -18,6 +18,7 @@ permissions:
 jobs:
   digest:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       DAYS: ${{ inputs.days || '7' }}
       QVAULT_MAILTO: ${{ vars.QVAULT_MAILTO }}

@@ -19,6 +19,7 @@ None of these numbers has been checked by a person yet. Claude read them, and ea
 
 ## Look at the data without writing code
 
+- **The Q-Vault website.** Everything the command line does, in a browser. Explore and plot the data, run SQL, suggest a paper, write or correct a record and send it for review, and see the to-do list. Open [`web/index.html`](web/) after `python scripts/build.py`, or download the ready-built site from the latest run of the [site workflow](https://github.com/mvwf/MARQUIS_Q_VAULT/actions/workflows/site.yml). See [`web/README.md`](web/README.md).
 - **Spreadsheets.** The folder [`data/build/`](data/build/) holds the whole database as CSV files, which GitHub shows as searchable tables. [`qvault_measurements.csv`](data/build/qvault_measurements.csv) has one row per number, together with its device and paper.
 - **One paper at a time.** Each paper has a readable text record in [`data/sources/`](data/sources/). For example, [`place2020new.yaml`](data/sources/place2020new.yaml) holds the tantalum transmons of Place et al. (2021), listing every device, every number and where each one appears in the paper.
 - **Point-and-click queries.** Lab members can run the database as a small website with ready-made questions, such as "best T1 by base metal" or "loss tangent by surface treatment". See [Run the query website](#run-the-query-website).
@@ -63,6 +64,7 @@ Numbers are never overwritten. When a later version of a paper changes a value, 
 | [`schema/`](schema/) | The rules for what a record may contain, and the allowed words (for example base metals and statistic types). |
 | [`scripts/`](scripts/) | The programs that check, build and grow the database. |
 | [`docs/`](docs/) | The design, the schema extensions and setup guides. |
+| [`web/`](web/) | The Q-Vault website, which does everything the scripts do in a browser. |
 | [`labs/`](labs/) | Student notebooks that pull data from Q-Vault and teach fitting of T1 and resonator Q. |
 | [`ui/`](ui/) | Settings and saved questions for the query website. |
 | [`.github/`](.github/) | The suggestion forms and the bots that run on GitHub. |

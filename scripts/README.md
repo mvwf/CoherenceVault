@@ -29,6 +29,8 @@ These are the programs that check, build and grow the database. Most people neve
 | Script | What it does |
 |---|---|
 | [`digitize/`](digitize/) | One script per digitized figure, so that each set of points can be reproduced from the PDF |
-| [`serve.sh`](serve.sh) | Starts the query website at http://127.0.0.1:8001 |
+| [`serve.sh`](serve.sh) | Starts the Datasette query site at http://127.0.0.1:8001 |
+| [`export_web.py`](export_web.py) | Writes `web/data/bundle.js`, the data of the Q-Vault website. `build.py` and `vor_queue.py` call it |
+| [`submit_record.py`](submit_record.py) | Applies a record written on the website (or by hand) and moves its bibliography entry. The record bot runs it on every "Submit a record" issue |
 
 Every script prints its options with `--help`.

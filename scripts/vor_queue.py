@@ -18,6 +18,7 @@ from __future__ import annotations
 import csv
 import re
 
+import export_web
 from qvlib import CANDIDATES_PATH, LOG_DIR, load_sources, read_bib
 
 ORDER = ["sync_bib", "confirm_pub", "confirm_arxiv", "check_vor", "newer_arxiv", "full_text", "qualitative",
@@ -66,6 +67,7 @@ def main() -> None:
     counts = {t: sum(r[1] == t for r in rows) for t in ORDER}
     print("\n".join(f"{t:<14}{n}" for t, n in counts.items()))
     print(f"-> {out}")
+    export_web.export()                               # the website's to-do page reads this file
 
 
 if __name__ == "__main__":

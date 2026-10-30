@@ -1,0 +1,61 @@
+# web
+
+This folder is the Q-Vault website. It lets people do everything the command line does, from browsing and querying the data to suggesting papers, writing records and sending them for review, without installing anything.
+
+**The website reads the same files and runs the same validator as the command line, so the two never disagree.**
+
+## What it does
+
+| Page | What people do there | Command-line equivalent |
+|---|---|---|
+| Explore | Filter every value by quantity, device, material and tier, plot it, download the rows, share the view as a link | open `data/build/*.csv` |
+| Paper pages | See every device, value, table and curve of one paper, with tier, version and location | open `data/sources/<citekey>.yaml` |
+| SQL | Run the saved Datasette queries or any SQL, download the result | `scripts/serve.sh` or `sqlite3` |
+| Suggest | Paste a DOI or arXiv ID, see at once whether Q-Vault has it, file the suggestion | `scripts/suggest.py` |
+| Report | Report a wrong number, pre-filled from the paper page | the issue form |
+| Add data | Write or edit a record, check it with `validate.py`, send it for review | edit the YAML, `validate.py`, `build.py`, `vor_queue.py`, pull request |
+| To-do | The curation to-do list, the intake queue, the curation and version logs | `logs/*.csv` |
+| Download | Every table, the SQLite database, the bibliography, all records | `git clone` |
+| Tools | One click starts the arXiv watch, the intake batch and the citation check on GitHub | `watch_arxiv.py`, `intake_batch.py`, `sync_bib.py` |
+
+Only `scripts/import_zotero.py` stays on the command line, because it reads a private Zotero library.
+
+## How it stays in step with the command line
+
+`scripts/build.py` and `scripts/vor_queue.py` write `web/data/bundle.js`, which holds the text of the files the scripts read: the built tables, the records, both bibliographies, the vocabulary, the logs and the saved queries. The pages parse those files directly. Therefore a number on the website is the number in the repository, at the commit printed in the footer.
+
+The editor's **Check** button loads Python in the browser ([Pyodide](https://pyodide.org)) and runs `scripts/submit_record.py` and then `scripts/validate.py` on a copy of the repository with the edited record in place. These are the same two files the record bot runs on GitHub. **Send for review** opens a pre-filled "Submit a record" issue. The bot in [`.github/workflows/submit-record.yml`](../.github/workflows/submit-record.yml) applies it on branch `record/<citekey>`, runs `validate.py`, `build.py` and `vor_queue.py`, and opens a pull request. It never merges. If `validate.py` fails, it replies with the errors on the issue instead.
+
+Nothing on the website needs a password or a token. Every write goes through GitHub in the person's own account, as an issue that a bot turns into a pull request for review.
+
+## Redundancy
+
+The site is a folder of static files with no server and no database behind it. As a result, the same folder works in four places, and losing any one of them loses nothing.
+
+1. **From a clone.** Run `python scripts/build.py`, then open `web/index.html` in a browser. It works from disk, with no server, because the data and the SQLite engine are loaded as plain scripts.
+2. **From a zip.** Every push to `main` builds the site with its data and keeps it for 90 days as the artifact `qvault-website` of the [site workflow](../.github/workflows/site.yml). Each tagged release gets the zip attached permanently.
+3. **From any web host.** Copy the folder to GitHub Pages, Dartmouth web space or a lab server. The site workflow publishes to GitHub Pages once the repository variable `QVAULT_PAGES` is set to `true`.
+4. **The Datasette site** (`scripts/serve.sh`) still runs beside it, with the same saved queries.
+
+Only the Check button needs the internet, to fetch Python once per visit. If it cannot, the record is still checked by the bot on GitHub.
+
+## Changing the site
+
+The site is plain HTML, CSS and JavaScript with no build step.
+
+| File | What it holds |
+|---|---|
+| `index.html` | The page shell and navigation |
+| `core.js` | Loading the bundle, CSV and BibTeX parsing, SQL in the browser, Python in the browser, routing |
+| `views.js` | Every page except the editor |
+| `editor.js` | The record editor |
+| `style.css` | Layout and the light and dark colour tokens |
+| `config.js` | Site settings, for now the link of the suggestion Google Form |
+| `vendor/` | [sql.js](https://github.com/sql-js/sql.js) 1.10.3 and [js-yaml](https://github.com/nodeca/js-yaml) 4.1.0, both MIT, kept here so the site works offline |
+| `tests/smoke.js` | Opens every page in headless Chromium and runs the Check button once. CI runs it |
+
+To try a change, run `python scripts/build.py` and reload `web/index.html`. To run the test,
+
+```bash
+cd web/tests && npm install --no-save playwright@1.48.2 && npx playwright install chromium && node smoke.js
+```

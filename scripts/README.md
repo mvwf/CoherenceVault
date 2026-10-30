@@ -17,7 +17,8 @@ These are the programs that check, build and grow the database. Most people neve
 
 | Script | What it does |
 |---|---|
-| [`suggest.py`](suggest.py) | Adds one paper to the intake queue from a DOI, arXiv ID or link, after checking that it is not already there. The suggestion bot runs it |
+| [`suggest.py`](suggest.py) | Adds one paper to the intake queue from a DOI, arXiv ID or link, after checking that it is not already there |
+| [`intake_batch.py`](intake_batch.py) | Collects every open suggestion issue into one "Intake batch" pull request, rebuilt from `main` on each run. The suggestion bot runs it |
 | [`watch_arxiv.py`](watch_arxiv.py) | Lists last week's arXiv papers that may hold coherence data. The weekly bot posts the list as an issue |
 | [`sync_bib.py`](sync_bib.py) | Checks citations against doi.org and arXiv, and flags preprints that were published or revised |
 | [`import_zotero.py`](import_zotero.py) | Scores a Zotero export for relevance and imports the papers a person marked |

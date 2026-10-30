@@ -8,8 +8,9 @@ pull request before it is merged, whoever added it.**
 
 Open [Suggest a paper](https://github.com/mvwf/MARQUIS_Q_VAULT/issues/new?template=suggest-paper.yml)
 and paste a DOI, an arXiv ID or a link. A bot looks the paper up on doi.org and arXiv, checks it is not
-already in Q-Vault, and opens a pull request that adds it to the intake queue (`bib/candidates.bib`).
-It replies on the issue with what it did. If the paper is already present, it says under which citekey.
+already in Q-Vault, and adds it to the **intake batch**, one pull request that collects every pending
+suggestion. It replies on the issue with what it did. If the paper is already present, it says under which
+citekey.
 
 Without access to the GitHub repository, use the Q-Vault Google Form instead. It opens the same kind of
 issue for you, so the paper takes the same path. Setup notes are in `docs/GOOGLE_FORM_INTAKE.md`.
@@ -18,7 +19,23 @@ Every Monday a second bot posts an **arXiv watch** issue listing new quant-ph an
 submissions about superconducting circuits. Each listed paper has a **suggest** link that opens the
 same form with the arXiv ID filled in. Therefore triaging the week's papers is a matter of clicking.
 
-From the command line the same step is
+### Accepting suggestions (curators)
+
+All pending suggestions wait in one open pull request titled "Intake batch". Its description is a table
+with each paper's title, year, relevance score, who suggested it and its issue, plus a flag when the paper
+may duplicate one already in Q-Vault or looks out of scope.
+
+- **To accept the batch,** merge the pull request. The papers join `bib/candidates.bib`, their issues
+  close, and each paper appears in `logs/vor_queue.csv` as a `new_source` task waiting for `/curate`.
+- **To drop one paper,** add the label `reject` to its issue. The bot removes the paper from the batch and
+  closes the issue. Closing the issue without the label also drops the paper, without a reply.
+- **To change a suggestion,** edit the identifier in the issue. The bot looks the paper up again.
+
+The bot rebuilds the batch from `main` on every suggestion and once a day, so it never conflicts with
+`main` and never needs fixing by hand. It never merges. The next suggestion after a merge starts a new
+batch.
+
+From the command line, a single suggestion is added with
 
 ```bash
 python scripts/suggest.py 10.1103/PhysRevX.13.041005 --by "Your Name" --note "per-device Qi table"

@@ -1,6 +1,6 @@
 # Suggesting papers through a Google Form
 
-The Google Form lets anyone suggest a paper without a GitHub account, while the repository stays private. Each submission becomes a GitHub issue in the same layout as the issue form. As a result, the existing `suggest-paper` workflow handles it with no second pipeline. It looks the paper up, opens an intake pull request and replies on the issue.
+The Google Form lets anyone suggest a paper without a GitHub account, while the repository stays private. Each submission becomes a GitHub issue in the same layout as the issue form. As a result, the existing `suggest-paper` workflow handles it with no second pipeline. It looks the paper up, adds it to the intake batch pull request and replies on the issue.
 
 **A form submission takes the same path as a GitHub suggestion, so there is one intake pipeline to maintain.**
 
@@ -14,7 +14,7 @@ Google Form ──submit──▶ Apps Script trigger (onSubmit)
                           ▼
          .github/workflows/suggest-paper.yml (unchanged trigger)
                           ▼
-   scripts/suggest.py ─▶ PR intake/issue-N adding the paper to bib/candidates.bib
+   scripts/intake_batch.py ─▶ intake batch PR (branch intake/queue) adding the paper to bib/candidates.bib
 ```
 
 The form pushes each submission as it arrives, so nothing has to poll. A scheduled job that read the response sheet would also work. However, it would need Google credentials stored in GitHub and a record of which rows were already handled. The push design instead needs one GitHub token, stored in Google.
@@ -62,7 +62,7 @@ A brake of 25 issues per day limits spam. Submissions past that limit wait in th
 3. **Secret.** In Project Settings → Script properties, add `GITHUB_TOKEN` with the token as its value.
 4. **Build.** Run `setup()` and accept the permission prompts (Forms, Sheets, external requests). The log prints three links: the form to share, the form editor and the response sheet.
 5. **Labels.** The `paper-suggestion` and `via-form` labels must exist. The first manual run of `watch-arxiv` creates `paper-suggestion`. Create `via-form` once with `gh label create via-form -R mvwf/MARQUIS_Q_VAULT`.
-6. **Test.** Submit the form once with a known DOI. Check the issue, the intake pull request and the `issues` tab of the sheet.
+6. **Test.** Submit the form once with a known DOI. Check the issue, the intake batch pull request and the `issues` tab of the sheet.
 
 The form is owned by whoever runs `setup()`. Therefore run it from an account that will outlive any one student, such as the PI's account or a lab account.
 

@@ -16,11 +16,13 @@ import argparse
 import datetime as dt
 import sys
 import time
+import urllib.error
 import urllib.parse
+import urllib.request
 import xml.etree.ElementTree as ET
 
 from import_zotero import PLATFORM, load_qv, match, norm_title, score
-from sync_bib import http_get
+from sync_bib import SSL_CTX, UA
 
 REPO = "mvwf/MARQUIS_Q_VAULT"
 FORM = f"https://github.com/{REPO}/issues/new?template=suggest-paper.yml&labels=paper-suggestion"
@@ -28,6 +30,27 @@ OAI = "https://oaipmh.arxiv.org/oai"
 NS = {"o": "http://www.openarchives.org/OAI/2.0/", "ax": "http://arxiv.org/OAI/arXiv/"}
 # OAI-PMH sets are whole archives. Keep records listed in one of these categories.
 SETS = {"physics:quant-ph": {"quant-ph"}, "physics:cond-mat": {"cond-mat.supr-con"}}
+
+
+def oai_get(url: str, tries: int = 5) -> str:
+    """One OAI-PMH request. The server can take over a minute to start a harvest and answers 503 with
+    Retry-After when it wants clients to slow down, so both are retried instead of failing the run."""
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=180, context=SSL_CTX) as r:
+                return r.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as err:
+            if err.code not in (429, 503) or attempt == tries - 1:
+                raise
+            wait = int(err.headers.get("Retry-After") or 30)
+        except TimeoutError:
+            if attempt == tries - 1:
+                raise
+            wait = 30
+        print(f"OAI-PMH busy, retrying in {wait} s", file=sys.stderr)
+        time.sleep(min(wait, 300))
+    raise RuntimeError("unreachable")
 
 
 def _record(r: ET.Element) -> dict | None:
@@ -59,7 +82,7 @@ def fetch(days: int) -> list[dict]:
     for oai_set, cats in SETS.items():
         params = {"verb": "ListRecords", "metadataPrefix": "arXiv", "set": oai_set, "from": since.isoformat()}
         while True:
-            root = ET.fromstring(http_get(f"{OAI}?{urllib.parse.urlencode(params)}"))
+            root = ET.fromstring(oai_get(f"{OAI}?{urllib.parse.urlencode(params)}"))
             for r in root.findall(".//o:record", NS):
                 rec = _record(r)
                 if (rec and rec["id"] not in seen and rec["id"][:4] in months

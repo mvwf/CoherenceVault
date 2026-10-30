@@ -179,7 +179,7 @@ def main() -> int:
     ap.add_argument("--json", action="store_true", help="print the result as JSON")
     ap.add_argument("--reply-out", help="write a Markdown reply for the suggestion issue to this file")
     a = ap.parse_args()
-    text, note = a.identifier or "", a.note
+    text, note, by = a.identifier or "", a.note, a.by
     if a.issue_body_env:
         form = parse_issue_body(os.environ.get(a.issue_body_env, ""))
         text = form.get("doi, arxiv id or link", "")
@@ -189,7 +189,9 @@ def main() -> int:
         if form.get("are you an author?", "No") not in ("", "No"):
             parts.append(f"Author: {form['are you an author?']}")
         note = " ".join(x for x in parts if x)
-    res = suggest(text, a.by, note, a.issue, a.dry_run)
+        if form.get("suggested by"):                    # issues opened from the Google Form (scripts/google_form)
+            by = form["suggested by"]
+    res = suggest(text, by, note, a.issue, a.dry_run)
     print(json.dumps(res) if a.json else res["message"])
     if a.reply_out:
         with open(a.reply_out, "w") as fh:

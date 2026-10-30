@@ -50,7 +50,7 @@ overwritten, so the history stays visible.
 
 ## 3. Add the numbers for a paper
 
-**On the website** (no setup). Open **Add data**, start from a paper in the intake queue or from an
+**On the [website](https://mvwf.github.io/MARQUIS_Q_VAULT/)** (no setup). Open [**Add data**](https://mvwf.github.io/MARQUIS_Q_VAULT/#/edit), start from a paper in the intake queue or from an
 existing record, and press **Check**, which runs the repository's own `validate.py` in your browser.
 Then press **Send for review**. A bot applies the record on a branch, rebuilds the tables, and opens a
 pull request, or replies with what to fix. Editing the submission issue updates the pull request.
@@ -72,7 +72,7 @@ against the paper quickly.
 
 ## 4. Query the data
 
-The website's **Explore** and **SQL** pages need no setup and run the same saved queries as Datasette.
+The [website](https://mvwf.github.io/MARQUIS_Q_VAULT/)'s [**Explore**](https://mvwf.github.io/MARQUIS_Q_VAULT/#/explore) and [**SQL**](https://mvwf.github.io/MARQUIS_Q_VAULT/#/sql) pages need no setup and run the same saved queries as Datasette.
 The flat files in `data/build/` (CSV) open in any spreadsheet. For a browsable view with filters,
 saved queries, SQL and a JSON API, run Datasette locally.
 

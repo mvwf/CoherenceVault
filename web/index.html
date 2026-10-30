@@ -27,6 +27,7 @@
   <main id="main" tabindex="-1"><p class="muted">Loading Q-Vault...</p></main>
   <footer class="foot">
     <span id="built"></span>
+    <a id="repo-link" href="https://github.com/mvwf/MARQUIS_Q_VAULT">Source and records on GitHub</a>
     <span>MARQUIS Quantum Leap Challenge Institute, RC2c</span>
   </footer>
 
@@ -55,6 +56,7 @@
       }
       document.getElementById("built").textContent =
         `Data from ${QV.repo} commit ${QV.bundle.commit || "?"}, built ${QV.bundle.built}`;
+      if (QV.repo) document.getElementById("repo-link").href = `https://github.com/${QV.repo}`;
       window.addEventListener("hashchange", render);
       render();
     })();

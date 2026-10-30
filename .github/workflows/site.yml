@@ -3,8 +3,8 @@ name: site
 # Builds the Q-Vault website (web/) with its data file, tests it, and keeps a downloadable copy.
 # Every run uploads the finished site as the artifact "qvault-website", a zip that works when unpacked
 # and opened, with no server. Tagged releases also get the zip attached.
-# Publishing to GitHub Pages is off until the repository variable QVAULT_PAGES is set to "true",
-# because the repository is private and visibility is a decision for the PI.
+# While the repository variable QVAULT_PAGES is "true", pushes to main also publish the site to
+# GitHub Pages at https://mvwf.github.io/MARQUIS_Q_VAULT/. The Pages site is public.
 on:
   push:
     branches: [main]

@@ -10,6 +10,8 @@ This folder is the Q-Vault website, live at **https://mvwf.github.io/MARQUIS_Q_V
 |---|---|---|
 | Explore | Filter every value by quantity, device, material and tier, plot it, download the rows, share the view as a link | open `data/build/*.csv` |
 | Paper pages | See every device, value, table and curve of one paper, with tier, version and location | open `data/sources/<citekey>.yaml` |
+| Figures | Every table and curve replotted from the stored numbers, each linked to the exact table or figure (and paper version) it came from | plot `data/build/qvault_series_points.csv` |
+| Simulate | Turn a stored T1, T2 or Q into a SYNTHETIC T1 decay, Ramsey or echo trace, or resonator S21, fit it, and download the trace | `labs/qvlabs.py` simulators |
 | SQL | Run the saved Datasette queries or any SQL, download the result | `scripts/serve.sh` or `sqlite3` |
 | Suggest | Paste a DOI or arXiv ID, see at once whether Q-Vault has it, file the suggestion | `scripts/suggest.py` |
 | Report | Report a wrong number, pre-filled from the paper page | the issue form |
@@ -19,6 +21,14 @@ This folder is the Q-Vault website, live at **https://mvwf.github.io/MARQUIS_Q_V
 | Tools | One click starts the arXiv watch, the intake batch and the citation check on GitHub | `watch_arxiv.py`, `intake_batch.py`, `sync_bib.py` |
 
 Only `scripts/import_zotero.py` stays on the command line, because it reads a private Zotero library.
+
+## Figures and synthetic data
+
+The Figures page and each paper's page redraw Q-Vault's own numbers. They never show the publishers' images, which are copyrighted and could not be republished on a public site. Each card names the table or figure the numbers came from and links to the exact version of the paper that was read, either the arXiv version or the published one through its DOI.
+
+The Simulate page makes traces from a stored value with the models of the student labs. Every trace is marked SYNTHETIC on the page and in the first line of its CSV, and nothing it makes is stored in Q-Vault. The smoke test checks that each fit recovers its starting value. Over 200 seeds the fit errors are honest, with a pull spread between 0.9 and 1.15 for all four experiments.
+
+**A figure on this site is a replot of stored numbers, and a simulated trace is never data.**
 
 ## How it stays in step with the command line
 
@@ -47,7 +57,9 @@ The site is plain HTML, CSS and JavaScript with no build step.
 |---|---|
 | `index.html` | The page shell and navigation |
 | `core.js` | Loading the bundle, CSV and BibTeX parsing, SQL in the browser, Python in the browser, routing |
-| `views.js` | Every page except the editor |
+| `charts.js` | The SVG plotter behind every chart |
+| `views.js` | Every page except the editor and Simulate |
+| `simulate.js` | The Simulate page: seeded synthetic traces, the same models as `labs/qvlabs.py`, and least-squares fits |
 | `editor.js` | The record editor |
 | `style.css` | Layout and the light and dark colour tokens |
 | `config.js` | Site settings, for now the link of the suggestion Google Form |

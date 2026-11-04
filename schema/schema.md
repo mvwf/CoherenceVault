@@ -128,10 +128,62 @@ says so, for example a blank cell in a table of process flags. `build.py` writes
 `qvault_sub_devices.csv` and joins its attributes onto each of its series points, so a query can
 compare, for example, T1 with and without a piranha clean.
 
+## Qubit design and fabrication
+
+A device may carry a `qubit` mapping (qubit device types only) and a `fabrication` mapping (any device).
+Both describe the whole device entry in the paper's own terms, and both need a `data_location`, because a
+process step is a fact read from the paper just like a number. A difference between sub-devices (one etch
+for some devices, another for the rest) stays in the sub-device `attributes`, and the block leaves that
+field out and explains it in `details`. Leave out anything the paper does not state. The fields and their
+allowed values are `qubit_fields` and `fabrication_sections` in `schema/vocab.yaml`.
+
+```yaml
+devices:
+  - id: D1
+    type: transmon
+    qubit:
+      tunability: fixed_frequency        # fixed_frequency, flux_tunable, gate_tunable, mixed
+      junction_config: single_junction   # single_junction, symmetric_squid, asymmetric_squid, ...
+      capacitor_geometry: double_pad
+      readout: planar_resonator
+      purcell_filter: true
+      data_location: Supplementary Note 1
+    fabrication:
+      data_location: Methods (Tantalum deposition and lithography)
+      source_version: VoR                # optional, defaults to curation.source_version
+      facility: Princeton MNFC
+      substrate: {material: sapphire, orientation: c-plane, thickness_um: 530, preparation: [piranha, oxygen_plasma]}
+      base_film: {material: Ta, phase: alpha, deposition: sputter, deposition_temp_C: 500, thickness_nm: 200}
+      patterning: {lithography: laser_direct_write, etch: wet}
+      junction: {stack: Al/AlOx/Al, method: manhattan, lithography: ebeam, deposition: ebeam_evaporation,
+                 ion_clean: true, oxidation: 15 min at 200 mbar}
+      post_treatment: {steps: [solvent_clean, piranha]}
+      packaging: {enclosure_material: al_coated_cu, magnetic_shield: true, ir_shielding: true, wirebonded: true}
+      notes: free text
+```
+
+Every section also takes `details`, free text in the paper's words for recipes, tools and settings.
+`deposition_temp_C` takes a number or `room_temperature`. A `list` field takes several values in order.
+`build.py` writes each field as a column (`qubit_tunability`, `fab_base_film_deposition`, ...) of
+`qvault_devices.csv`, `measurements_flat` and `series_points_flat`. `vor_queue.py` lists a `fabrication`
+task for every record that has a device without a fabrication block or a qubit without a qubit block.
+
+## Josephson junctions
+
+Junctions measured on their own (test structures, witness junctions) are devices of type
+`josephson_junction`, and arrays are `junction_array`. Their numbers use the junction quantities in
+`schema/vocab.yaml` (`Rn`, `RA`, `Ic`, `Jc`, `gap_voltage`, `Rn_RSD`, `Ic_RSD`, `RA_RSD`, `JJ_area_sd`,
+`Rn_change`), and their process goes in the same `fabrication` block, mostly its `junction` section. A
+per-junction table is a `per_device` series whose sub-devices carry `junction_area_um2`. Aging is
+`Rn_change` in percent, negative for a decrease, with `conditions: {days_after_fab: 146}`. It is the one
+kind of value that may be negative, because its vocabulary entry says `signed: true`.
+
 ## Rules the validator enforces
 
 * Required source keys are `citekey`, `curation`, `devices` and `measurements`.
 * Required device keys are `id` and `type`.
+* `qubit` and `fabrication` blocks use only vocabulary fields and values, and each needs a `data_location`. A `qubit` block is allowed only on qubit device types.
+* Values must be positive, except for quantities marked `signed: true`.
 * Required measurement keys are `device`, `quantity`, `value`, `unit`, `statistic` and `data_location`. `data_location` must not be empty, in measurements and in series.
 * Every quantity, unit, statistic, qualifier and tier must come from `schema/vocab.yaml`.
 * A `bound` statistic must carry a qualifier.

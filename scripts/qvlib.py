@@ -25,7 +25,10 @@ TIME_UNITS = {"ns": 1e-9, "us": 1e-6, "ms": 1e-3, "s": 1.0}
 # Phi0) are stored as they are.
 SI_FACTORS = {**TIME_UNITS, "min": 60.0, "h": 3600.0, "d": 86400.0,
               "1/ns": 1e9, "1/us": 1e6, "1/ms": 1e3, "1/s": 1.0,
-              "mK": 1e-3, "K": 1.0, "MHz": 1e6, "GHz": 1e9}
+              "mK": 1e-3, "K": 1.0, "MHz": 1e6, "GHz": 1e9,
+              # junctions: Ohm, A, V, m2, Ohm m2, A/m2, and TLS per Hz
+              "Ohm": 1.0, "kOhm": 1e3, "MOhm": 1e6, "nA": 1e-9, "uA": 1e-6, "mA": 1e-3, "uV": 1e-6, "mV": 1e-3,
+              "nm2": 1e-18, "um2": 1e-12, "Ohm um2": 1e-12, "uA/um2": 1e6, "A/cm2": 1e4, "1/GHz": 1e-9}
 SERIES_DIR = ROOT / "data" / "series"   # large series as CSV, data/series/<citekey>/<series id>.csv
 T2_QUANTITIES = ("T2R", "T2E", "T2CPMG", "T2DD", "T2")
 
@@ -52,6 +55,28 @@ def sub_device_map(device: dict) -> dict[str, dict]:
         row = {"physical": None if sd.get("physical") is None else str(sd["physical"]), "cooldown": sd.get("cooldown")}
         row.update({k: int(v) if isinstance(v, bool) else v for k, v in (sd.get("attributes") or {}).items()})
         out[str(sd.get("label"))] = row
+    return out
+
+
+def design_columns(vocab: dict) -> list[str]:
+    """Flat column names of the qubit and fabrication blocks: qubit_<field> and fab_<section>_<field>."""
+    cols = [f"qubit_{k}" for k in vocab["qubit_fields"]] + ["qubit_data_location", "qubit_source_version"]
+    cols += [f"fab_{k}" for k in vocab["fabrication_fields"]]
+    for sec, fields in vocab["fabrication_sections"].items():
+        cols += [f"fab_{sec}_{k}" for k in fields]
+    return cols
+
+
+def design_map(device: dict) -> dict:
+    """A device's qubit and fabrication blocks as flat columns. Lists join with '; ', booleans are 1 and 0."""
+    def cell(v):
+        return "; ".join(map(str, v)) if isinstance(v, list) else int(v) if isinstance(v, bool) else v
+    out = {f"qubit_{k}": cell(v) for k, v in (device.get("qubit") or {}).items()}
+    for k, v in (device.get("fabrication") or {}).items():
+        if isinstance(v, dict):
+            out.update({f"fab_{k}_{f}": cell(x) for f, x in v.items()})
+        else:
+            out[f"fab_{k}"] = cell(v)
     return out
 
 

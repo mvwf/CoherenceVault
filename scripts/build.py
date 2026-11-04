@@ -7,6 +7,7 @@ Outputs (never edit these by hand):
   data/build/qvault_series_points.csv  one row per series point, joined with device and citation
   data/build/qvault_series_summary.csv derived count, min, median, mean, max of each per_device series
   data/build/qvault_sub_devices.csv    one row per sub-device with its attributes
+  data/build/qvault_devices.csv        one row per device entry with its qubit design and fabrication
   data/build/qvault.sqlite             tables: sources, devices, measurements, series_points,
                                        series_summary, sub_devices (gitignored)
 """
@@ -17,14 +18,21 @@ import sqlite3
 import statistics
 
 import export_web
-from qvlib import BUILD_DIR, load_sources, load_vocab, read_bib, series_points, sub_device_map, to_si
+from qvlib import (BUILD_DIR, design_columns, design_map, load_sources, load_vocab, read_bib, series_points,
+                   sub_device_map, to_si)
 
 SRC_COLS = ["citekey", "first_author", "year", "title", "journal", "volume", "pages", "doi", "arxiv",
             "qv_status", "qv_extracted_from", "qv_vor_checked", "tier", "human_verified", "institution",
             "key_variable", "proposal_ref", "n_devices_records", "n_measurements", "n_series"]
+# qubit_* and fab_* columns come from the device's qubit and fabrication blocks, empty where not recorded.
 DEV_COLS = ["citekey", "device_id", "type", "architecture", "base_metal", "base_metal_phase", "substrate",
-            "junction_stack", "junction_method", "freq_GHz_min", "freq_GHz_max", "n_devices", "device_notes"]
+            "junction_stack", "junction_method", "freq_GHz_min", "freq_GHz_max", "n_devices", "device_notes"] + \
+    design_columns(load_vocab())
 COND_COLS = list(load_vocab()["conditions"])
+# The SI unit that to_si converts each stored unit to. Units not listed are already SI or dimensionless.
+SI_UNIT = {**{u: "s" for u in ("ns", "us", "ms", "s")}, **{u: "1/s" for u in ("1/ns", "1/us", "1/ms", "1/s")},
+           **{u: "Ohm" for u in ("Ohm", "kOhm", "MOhm")}, **{u: "A" for u in ("nA", "uA", "mA")}, **{u: "V" for u in ("uV", "mV")},
+           "nm2": "m2", "um2": "m2", "Ohm um2": "Ohm m2", "uA/um2": "A/m2", "A/cm2": "A/m2", "1/GHz": "1/Hz"}
 # Booleans are written as 1 and 0. Empty means the source does not state the attribute.
 SUB_COLS = ["physical", "cooldown"] + list(load_vocab()["sub_device_attributes"])
 SUBDEV_COLS = ["citekey", "device_id", "label"] + SUB_COLS + ["notes"]
@@ -65,6 +73,7 @@ def main() -> None:
         devs = {}
         for d in s.get("devices") or []:
             row = {"citekey": key, "device_id": d.get("id"), "device_notes": d.get("notes")}
+            row.update(design_map(d))
             row.update({c: d.get(c) for c in DEV_COLS if c not in row})
             dev_rows.append(row)
             devs[d.get("id")] = row
@@ -113,7 +122,7 @@ def main() -> None:
                 summary_rows.append({
                     "citekey": key, "series_id": x.get("id"), "device_id": x.get("device"),
                     "quantity": x.get("quantity"), "statistic": x.get("statistic", "single"),
-                    "unit_si": "s" if x["unit"] in ("ns", "us", "ms", "s") else ("1/s" if x["unit"].startswith("1/") else x["unit"]),
+                    "unit_si": SI_UNIT.get(x["unit"], x["unit"]),
                     "n": len(vals), "n_qualified": sum(1 for p in pts if p.get("qualifier")), "min_si": min(vals), "median_si": statistics.median(vals),
                     "mean_si": statistics.fmean(vals), "max_si": max(vals), "method": x.get("method"),
                     "tier": tier, "status": x.get("status", "current"), "derived": "yes",
@@ -146,6 +155,10 @@ def main() -> None:
             row.update({c: devkey.get((p["citekey"], p["device_id"]), {}).get(c) for c in DEV_COLS if c not in ("citekey", "device_id")})
             row.update({c: srckey[p["citekey"]].get(c) for c in ["first_author", "year", "journal", "doi", "arxiv"]})
             w.writerow(row)
+    with open(BUILD_DIR / "qvault_devices.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=DEV_COLS)
+        w.writeheader()
+        w.writerows(dev_rows)
     with open(BUILD_DIR / "qvault_sub_devices.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SUBDEV_COLS)
         w.writeheader()
@@ -165,16 +178,16 @@ def main() -> None:
         con.executemany(f"INSERT INTO {name} VALUES ({', '.join('?' for _ in cols)})",
                         [[None if r.get(c) is None else (r[c] if isinstance(r[c], (int, float)) else str(r[c])) for c in cols] for r in rows])
     # Joined views for browsing (Datasette) and ad hoc SQL, so a reader does not have to write the joins.
-    con.executescript("""
+    dcols = ", ".join(f"d.{c}" for c in DEV_COLS if c not in ("citekey", "device_id", "device_notes"))
+    con.executescript(f"""
     CREATE VIEW measurements_flat AS
-      SELECT m.*, d.type, d.architecture, d.base_metal, d.base_metal_phase, d.substrate, d.junction_stack,
-             d.junction_method, d.freq_GHz_min, d.freq_GHz_max, d.n_devices,
+      SELECT m.*, {dcols},
              s.first_author, s.year, s.title, s.journal, s.doi, s.arxiv, s.institution
       FROM measurements m
       LEFT JOIN devices d ON d.citekey = m.citekey AND d.device_id = m.device_id
       LEFT JOIN sources s ON s.citekey = m.citekey;
     CREATE VIEW series_points_flat AS
-      SELECT p.*, d.type, d.base_metal, d.substrate, s.first_author, s.year, s.journal, s.doi
+      SELECT p.*, {dcols}, s.first_author, s.year, s.journal, s.doi
       FROM series_points p
       LEFT JOIN devices d ON d.citekey = p.citekey AND d.device_id = p.device_id
       LEFT JOIN sources s ON s.citekey = p.citekey;

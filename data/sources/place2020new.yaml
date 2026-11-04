@@ -24,6 +24,59 @@ devices:
   notes: Abstract reports 17 devices; 8 shown in Fig. 2; 21 listed in SI table. Sub-devices are the rows of
     Supplementary Table 1. A letter marks another thermal cycle of the same physical device. base_metal_etch
     is set only where the table marks the optimized wet etch.
+  qubit:
+    readout: planar_resonator
+    details: Readout resonator capacitively coupled to a stepped-impedance Purcell filter (Device 2a and later). Double-pad
+      devices 1 to 6 have a 60 um pad gap, devices 7 to 12 and 15 to 18 a 70 um gap. Some devices use a single-pad
+      geometry, see the sub-device attribute geometry.
+    data_location: Supplementary Note 1 and Methods (Measurement setup)
+  fabrication:
+    data_location: Methods (Tantalum deposition and lithography, Tantalum etch, Sapphire preparation, Device packaging)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: Crystec GmbH, double-side polished
+      thickness_um: 530
+      preparation: [piranha, oxygen_plasma]
+      details: Piranha dip and oxygen plasma (Technics PE-IIA) by the deposition company just before sputtering. Devices
+        9 to 14 and 17 also got a 150 C sulfuric acid etch (sub-device attribute substrate_etch).
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      deposition_temp_C: 500
+      thickness_nm: 200
+      seed_layer: none
+      vendor_or_tool: Star Cryoelectronics
+    patterning:
+      lithography: laser_direct_write
+      details: Piranha, 140 C bake, AZ 1518, Heidelberg DWL 66+ (2 mm head), AZ 300MIF, hard bake, O2 descum. Devices 1 to 6
+        were reactive-ion etched (8:3:2 CHF3:SF6:Ar), devices 7 to 10 used early wet etches, and devices 11 to 18 the
+        optimized wet etch, 1:1:1 HF:HNO3:H2O for 21 s under about 2 um of AZ 1518 (sub-device attribute base_metal_etch).
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB 550S
+      ion_clean: true
+      oxidation: 15 min at 200 mbar
+      details: MMA 8.5 MAA and 950 PMMA with a 40 nm Al anti-charge layer, Elionix ELS-F125, overlap about 0.03 um2. Ion
+        mill 400 V for 30 s along each trench, 15 nm Al at 0.4 nm/s at about 1e-7 mbar, oxidation, 54 nm Al (15 and
+        19 nm for device 18a). Liftoff in Remover PG at 80 C.
+    post_treatment:
+      steps: [solvent_clean, piranha]
+      details: After the Ta etch, TAMI solvent clean (toluene, acetone, methanol, IPA) then piranha, before e-beam resist
+        (device 4 and later, sub-device attribute piranha_clean).
+    packaging:
+      enclosure: PCB clamped against Al-coated oxygen-free copper, optional Al-coated OFC lid
+      enclosure_material: al_coated_cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Wrapped in aluminized Mylar, hung in an Al cylinder lined with Eccosorb CR or Stycast inside a mu-metal can,
+        base temperature about 9 to 20 mK. Al coating and Mylar from device 2b on.
+    notes: The final process. Earlier devices differ, see Supplementary Table 1 and the sub-device attributes.
   sub_devices:
   - label: '1a'
     physical: '1'
@@ -112,6 +165,22 @@ devices:
   junction_method: Manhattan
   notes: Nb control sputtered at 500 C (Nb2). Nb1 was heated to 350 C then cooled for 20 minutes before
     deposition (Supplementary Table 1 caption)
+  qubit:
+    capacitor_geometry: double_pad
+    data_location: Supplementary Table 1
+  fabrication:
+    data_location: Methods (Fabrication and packaging procedure iterations) and Supplementary Table 1 caption
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      preparation: [piranha, oxygen_plasma]
+    base_film:
+      material: Nb
+      deposition: sputter
+      details: Nb1 was heated to 350 C and cooled for 20 min before deposition. Nb2 was deposited at about 500 C.
+    patterning:
+      etch: reactive_ion
+      details: The group's standard niobium process with reactive-ion etching and no acid cleaning.
   sub_devices:
   - label: 'Nb1'
     physical: 'Nb1'
@@ -129,6 +198,22 @@ devices:
   n_devices: 1
   notes: About 200 nm Ta on high-resistivity Si (Supplementary Table 1 caption). Purcell filter, Al coated
     enclosure, Mylar shielding, double pad
+  qubit:
+    capacitor_geometry: double_pad
+    data_location: Supplementary Note 2
+  fabrication:
+    data_location: Supplementary Note 2 and Supplementary Table 1 caption
+    substrate:
+      material: si
+      grade: high resistivity
+    base_film:
+      material: Ta
+      thickness_nm: 200
+      details: About 200 nm.
+    patterning:
+      etch: reactive_ion
+      details: As for the sapphire devices but with a shorter plasma etch to avoid overetching the Si, which still roughened
+        the Si to 17 nm RMS. No Al anti-charge layer before e-beam lithography, and a different e-beam dose.
   sub_devices:
   - label: 'Si1'
     physical: 'Si1'

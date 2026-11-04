@@ -8,6 +8,7 @@ Tasks, in priority order:
   newer_arxiv       a newer arXiv version exists than the one numbers were read from
   full_text         tier D (abstract only); re-extract from the full text
   qualitative       no numeric measurements yet
+  fabrication       a device has no fabrication block, or a qubit has no qubit block
   digitize          a figure listed under pending_figures still needs digitizing into a series
   human_verify      no person has checked the numbers yet
   confirm_arxiv     sync_bib.py found a likely retitled arXiv version (qv_arxiv_candidate) to confirm
@@ -19,10 +20,11 @@ import csv
 import re
 
 import export_web
-from qvlib import CANDIDATES_PATH, LOG_DIR, load_sources, read_bib
+from qvlib import CANDIDATES_PATH, LOG_DIR, load_sources, load_vocab, read_bib
 
 ORDER = ["sync_bib", "confirm_pub", "confirm_arxiv", "check_vor", "newer_arxiv", "full_text", "qualitative",
-         "digitize", "human_verify", "new_source"]
+         "fabrication", "digitize", "human_verify", "new_source"]
+QUBIT_TYPES = load_vocab()["qubit_device_types"]
 
 
 def main() -> None:
@@ -47,6 +49,10 @@ def main() -> None:
             rows.append((k, "full_text", "abstract only"))
         if not s.get("measurements") and not s.get("series"):
             rows.append((k, "qualitative", "no numeric values"))
+        missing = [d.get("id") for d in s.get("devices") or [] if "fabrication" not in d
+                   or (d.get("type") in QUBIT_TYPES and "qubit" not in d)]
+        if missing:
+            rows.append((k, "fabrication", f"record qubit design and fabrication for {', '.join(map(str, missing))}"))
         for fig in s.get("pending_figures") or []:
             rows.append((k, "digitize", f"{fig.get('figure')}: {fig.get('what')}"))
         if not cur.get("human_verified"):

@@ -9,7 +9,8 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   "#/suggest?id=2301.07848", "#/report?source=place2020new", "#/edit", "#/edit/place2020new", "#/tasks",
   "#/tasks?tab=intake", "#/tasks?tab=curation", "#/tasks?tab=versions", "#/download", "#/tools", "#/help",
   "#/figures", "#/figures?quantity=T1", "#/simulate", "#/simulate?kind=ramsey&value=150", "#/simulate?kind=echo&value=200",
-  "#/simulate?kind=s21&value=1000000&freq=5"];
+  "#/simulate?kind=s21&value=1000000&freq=5", "#/fabrication", "#/fabrication?f=fab_junction_method&v=overlap",
+  "#/paper/vandamme2024advanced"];
 
 (async () => {
   const browser = await chromium.launch();

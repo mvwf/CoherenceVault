@@ -54,6 +54,18 @@ written in the source. Do not compute Q from T1 yourself.
 Record the conditions the source states (temperature, photon number, frequency, power, pulse count,
 flux) in a `conditions` mapping rather than in `notes`. The keys are in `schema/vocab.yaml`.
 
+## 4a. Qubit design and fabrication
+
+Read the methods, the supplement and the device description, and fill a `qubit` block for every qubit
+device and a `fabrication` block for every device (see `schema/schema.md`). Record substrate and its
+preparation, base film deposition (method, temperature, thickness, tool or vendor), patterning, the
+junction process (method, lithography, deposition, ion clean, oxidation), treatments after patterning and
+packaging. Use the vocabulary values for what a query should filter on and `details` for recipes in the
+paper's words. Give the `data_location` of each block. Leave out what the paper does not say, and when it
+says the process follows an earlier paper, write that in `details` rather than copying the earlier recipe.
+If the paper reports junctions measured on their own (test structures, arrays), add a `josephson_junction`
+or `junction_array` device for them with their `Rn`, `RA`, `Jc`, spreads and aging.
+
 ## 4b. Tables and figures as series
 
 After the headline values, go through every table and figure in the paper and the supplement.

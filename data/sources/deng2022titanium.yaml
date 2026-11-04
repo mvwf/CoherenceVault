@@ -20,6 +20,53 @@ devices:
   freq_GHz_min: 3.7
   freq_GHz_max: 5.65
   n_devices: 33
+  qubit:
+    details: The device entry mixes three shunt-capacitor designs, interdigital 2D (gap and finger widths equal, 1 to 20 um),
+      dumbbell 2D and dumbbell 3D transmons (Fig. 1a-c), chosen to span surface participation PSM over two orders of
+      magnitude. 2D qubits are read out through on-chip readout cavities with qubit drive lines, and 3D qubits sit in
+      rectangular Al cavities. Capacitor geometry and readout therefore differ within the entry and are left out.
+      Tunability and junction configuration not stated.
+    data_location: Design and Fabrication section, Fig. 1, Appendix (Measurement)
+    source_version: arXiv:2205.03528v1
+  fabrication:
+    data_location: Design and Fabrication section, Appendix (Fabrication, Measurement)
+    source_version: arXiv:2205.03528v1
+    facility: Alibaba Quantum Laboratory (fabrication site not named)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: Suzhou RDMICRO Co. Ltd., single-side polished
+      details: 2 inch wafers. Cleaning before deposition not stated.
+    base_film:
+      material: TiN
+      deposition: rf_sputter
+      thickness_nm: 100
+      vendor_or_tool: ULVAC CS-200 high-throughput sputter system, 4 inch RF gun, 99.999% Ti target
+      details: Reactive sputtering at 600 W in Ar:N2 4:1 at 0.5 Pa. Substrate temperature and base pressure not stated. TEM
+        shows an approximately 1 nm disordered layer at the TiN-sapphire interface (Fig. 2a).
+    patterning:
+      lithography: laser_direct_write
+      etch: wet
+      details: 100 nm PECVD SiNx hard mask (LEUVEN Haasrode C200A, 200 C, N2/SiH4/NH3, 500 mTorr, 100 W). S1813 resist,
+        Heidelberg DWL 2000, MIF319 develop. Pattern transferred to SiNx by ICP (Oxford PlasmaPro100, SF6/CHF3, 20 C, 800 W
+        ICP, 20 W bias). TiN wet etched in SC1 (6:1:1 DI:NH4OH 29%:H2O2 30%) at 60 C with stirring, hot then running DI
+        rinse, SiNx stripped in 5% dilute HF.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: CSWN MEB-600 e-beam evaporator
+      ion_clean: true
+      oxidation: O2 at 160 Pa for 6 min, after 10 min of cooling
+      details: JEOL JBX 8100FS, 950 nm PMMA on 200 nm MMA, 2 nA, doses 1750 (junction) and 1550 (connection pads) uC/cm2.
+        Gentle ion mill for 30 s to remove resist residue and clean the TiN-Al contact. 40 nm Al at 6 A/s, oxidation, stage
+        rotated orthogonally, 80 nm Al at 6.8 A/s. Liftoff by 2 h acetone soak, two acetone and one IPA sonication rounds.
+    packaging:
+      magnetic_shield: true
+      details: Copper, aluminum and mu-metal shields from the inside out with light-tight feedthroughs. 2D samples in a package
+        with the bottom stage hollowed under the die. 3D transmons in rectangular Al cavities. In-house IR filters on the
+        input lines.
 measurements:
 - device: D1
   quantity: T1

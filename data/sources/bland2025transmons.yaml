@@ -20,6 +20,68 @@ devices:
   junction_method: double-angle evaporation, HV and UHV variants
   n_devices: 45
   notes: 45 qubits on 9 chips measured over >3 days. T2E averages (1.2 +/- 0.4) x T1 for UHV-junction qubits.
+  qubit:
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    purcell_filter: true
+    details: Two Ta capacitor pads in a ground-plane cutout with an Al/AlOx junction between them (Fig. 1d image). Each chip
+      (7 mm x 7 mm) holds six transmons, each capacitively coupled to its own readout resonator, inductively coupled to a
+      central feedline that also acts as a Purcell filter. Qubits near 2 to 4 GHz, resonators 6.5 to 7.5 GHz. Designed in
+      AWR Microwave Office. Tunability not stated.
+    data_location: Fig. 1d, Extended Data Fig. 4 caption, Methods
+  fabrication:
+    data_location: Main text (Ta growth paragraph and UHV junction paragraph), Methods, Extended Data Fig. 4 caption
+    facility: Princeton Micro/Nano Fabrication Laboratory (acknowledged)
+    substrate:
+      material: si
+      orientation: (100)
+      grade: Float zone, Siegert Wafer GmbH (intrinsic, double-side polished) and Topsil (undoped, single-side polished)
+      resistivity_kohm_cm: 20
+      thickness_um: 525
+      preparation: [piranha, hf_dip, in_situ_bake]
+      details: 4 inch wafers, 525 +/- 25 um, <100> +/- 0.5 deg. Siegert >20 kOhm cm, Topsil 20 to 99 kOhm cm. Piranha 2:1
+        H2SO4:H2O2 for 20 min, DI rinses, 10:1 DI:49% HF for 2 min, DI rinses, IPA, N2 dry, into the sputter load lock within
+        15 min (Methods calls this the BOE step). In the chamber the wafer is heated to 600 to 650 C for 20 min to degas and
+        remove hydrocarbons before deposition.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      vendor_or_tool: AJA Orion 8 UHV DC magnetron sputtering system
+      details: Deposited at 600 to 650 C, 0.3 nm/s, 300 W DC, 3 mTorr Ar, giving alpha-Ta with <110> out-of-plane orientation
+        and no interfacial oxide by STEM/EDS. Background pressure around 2e-9 Torr, rising to 5e-9 Torr after loading, then
+        a Ta getter sputter with the shutter closed (room temperature, 300 W, 3 mTorr, 500 to 1000 s). Cooled to 25 C over
+        several hours before unloading. Film thickness not stated.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Diced under AZ1518 to 25 mm or 10 mm squares, resist stripped in Remover PG. HMDS vapor at 148 C, AZ1518 at
+        4000 rpm, Heidelberg DWL66+ laser writer, AZ300MIF develop. Cl2/Ar ICP-RIE in a PlasmaTherm Takachi SLR (5.4 mTorr,
+        500 W ICP, 50 W RF bias, 5 sccm each, 250 nm/min).
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550S and Plassys UHV
+      ion_clean: true
+      details: Junctions were deposited either in a high-vacuum (HV) chamber or in a UHV Plassys chamber (base pressure 3e-10
+        Torr in the main text, 3e-10 mbar after a Ti getter in Methods, high-purity stainless steel O2 and vent lines). The
+        split is per qubit (Table 1 junction column, Fig. 3), so uhv is left out of this block. The record has no sub-devices
+        to carry it. HMDS vapor, MMA (8.5) MAA EL13 and PMMA 950K bilayer with Discharge anti-charging layer, Raith EBPG
+        5150+, MIBK/IPA 1:3 develop. Ar ion milling removes residual and Ta oxide before Al deposition. Methods recipe, 20 nm
+        Al at 40 deg in the UHV chamber, 15 min at 50 mbar pure O2 in a separate oxidation chamber, 70 nm Al at a similar
+        angle, then 20 min at 10 mbar pure O2. The HV-chamber recipe is not given separately. Liftoff in Remover PG 3 h at
+        120 C with acetone and IPA sonication.
+    post_treatment:
+      steps: [solvent_clean, piranha, boe]
+      details: After the etch, Remover PG 1 h at 80 C with acetone and IPA sonication, piranha 2:1 for 20 min, then 10:1 BOE for
+        20 min to thin the Ta native oxide, DI and IPA rinse. These come before the junction step.
+    packaging:
+      enclosure: Quantum Machines QCage.24 chip carrier with PCB
+      wirebonded: true
+      details: On-chip wirebonds connect ground planes to avoid package modes. Bluefors XLD400 or LD400 at 13 mK base
+        temperature.
 measurements:
 - device: D1
   quantity: T1

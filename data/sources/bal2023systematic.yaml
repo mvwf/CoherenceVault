@@ -16,6 +16,61 @@ devices:
   base_metal: Nb (Ta-capped)
   substrate: sapphire and Si
   notes: Encapsulated Nb gives 2-5x T1 over native-oxide Nb
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    details: A pair of rectangular shunt capacitor paddles joined by a single junction, paddle size varied at fixed gap
+      (geometries A, B and C, Fig. 1a). All qubits are fixed frequency to limit flux noise. Each qubit couples to a
+      quarter-wave readout resonator (6.8 to 7.2 GHz) inductively coupled to a 50 Ohm feedline. Four qubits per 7.5 x 7.5
+      mm2 sapphire chip.
+    data_location: Supplementary Methods (Qubit Fabrication) and Fig. 1a
+    source_version: VoR
+  fabrication:
+    data_location: Supplementary Methods (Qubit Fabrication, Qubit Measurement Setup and Method), main text Table 1
+    source_version: VoR
+    facility: Pritzker Nanofabrication Facility (sapphire devices), Rigetti Computing foundry, Fremont (Si devices)
+    substrate:
+      details: The device entry holds Ta-capped Nb qubits on two substrates. Sapphire devices (PNF, the headline T1 values)
+        are on 550 um c-plane double-side polished HEMEX sapphire (HEM Sapphire), sonicated in NMP at 80 C, then IPA,
+        acetone, IPA and DI soaks, then 5:1:1 DI:NH4OH:H2O2 at 65 C for 5 min, and dehydrated in the sputter tool at 200 C
+        for 30 min. Si devices (Rigetti) are on high-resistivity Si(100), RCA clean then buffered oxide etch before
+        loading. Material and preparation are therefore left out of this block.
+    base_film:
+      material: Nb
+      deposition_temp_C: room_temperature
+      capping_layer: Ta, sputtered in situ on the Nb without breaking vacuum (3 in Ta target, 99.95%, 600 W RF, Ar raised
+        to 5 mTorr). Thickness stated three ways, capped layers between 10 and 15 nm (Supplementary Methods), capping
+        layers between 5 and 10 nm as targeted (main text), Ta cap roughly 10 nm (Fig. 2 caption).
+      details: Sapphire devices were DC magnetron sputtered in an AJA ATC 2200 (base pressure below 1e-7 Torr) from a 3 in Nb
+        target (99.95%), 30 sccm Ar at 3.5 mTorr, 600 W, 20 rpm rotation, about 19 nm/min. Si devices were deposited by
+        HiPIMS from a 6 in Nb target (99.9995%), base pressure below 1e-8 Torr, at room temperature. Deposition method and
+        base pressure differ between the two and are left out of the structured fields. The paper also made uncapped, Al-,
+        TiN (ALD)- and Au-capped Nb sets, which are not in this device entry.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Heidelberg MLA 150 maskless aligner, ICP-RIE in Cl2:BCl3:Ar 30:10:10 sccm, overetch into the substrate of 20
+        nm (sapphire) or 70 nm (Si). Resist stripped by O2 ashing then NMP at 80 C for several hours.
+    junction:
+      stack: Al/AlOx/Al
+      lithography: ebeam
+      ion_clean: true
+      details: Sapphire devices use Dolan-bridge double-angle shadow evaporation with solvent liftoff, exposed at 100 kV. Si
+        devices use a double-angle bridge-less liftoff process, so method is left out. A later lithography and liftoff
+        step makes the galvanic connection to the circuit, with Ar ion milling right before the Al deposition. The paper
+        places the connection step after the Si sentence, so bandage is left out. Oxidation recipe not stated.
+    post_treatment:
+      steps: [other]
+      details: Mild UV ozone treatment for 10 min after liftoff of the junction leads, to remove resist residue.
+    packaging:
+      magnetic_shield: true
+      details: Sapphire devices in a gold-plated copper box on a gold-coated copper cold finger on the mixing plate, Eccosorb
+        filters on input and output lines, enclosures inside magnetic shielding. Si devices on a PCB at 10 mK inside
+        superconducting and cryoperm cans with a blackbody absorber.
+    notes: Both abstract T1 values in this record (median above 300 us, maximum up to 600 us) come from Ta-capped Nb on
+      sapphire, geometry B (main text, Fig. 4).
 measurements:
 - device: D1
   quantity: T1

@@ -21,6 +21,59 @@ devices:
   freq_GHz_max: 4.74
   n_devices: 20
   notes: Four Ta chips x 5 qubits shown; 8 chips total across Ta, Al and Nb films
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    details: Single-junction fixed-frequency transmons, five per 7 mm chip, each dispersively coupled to a readout resonator
+      on a common feedline with only two electrodes and no individual control lines. Drive and readout both enter through
+      the feedline. Shunt capacitor with an enlarged pad area to lower surface loss (design similar to Princeton and IBM).
+      Designed Purcell limit over 2 ms, qubit-resonator coupling 2pi x 50 MHz. The chip also holds four quarter-wave
+      resonators and three transmons for resistance tests.
+    data_location: Methods (Sample design and fabrication), Fig. 4 caption
+    source_version: VoR
+  fabrication:
+    data_location: Methods (Sample design and fabrication), Discussion, Table 1 footnote c, Table 2, Supplementary Methods
+      (Measurement setup)
+    source_version: VoR
+    substrate:
+      material: sapphire
+      preparation: [anneal, in_situ_bake]
+      details: Chemically cleaned and annealed up to 1100 C before deposition, then degassed in the load-lock chamber at 200 C
+        for 2 hours. Cleaning chemistry not stated.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      details: About 120 nm thick, DC magnetron sputtered with optimized pressure, rate, target distance and substrate
+        temperature (values not stated). RRR 4.5 and Tc 4.2 K, pure alpha phase by XRD (Fig. 6). Nb (DC sputter) and Al
+        (e-beam evaporation) control chips use the same process.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: UV lithography on a Heidelberg DWL66+ with single-layer S1813. The Ta transmons were etched in a Samco 200NL RIE
+        with CF4 (15 mTorr, 100 W, 180 s for 150 nm, Table 2). An Oxford PlasmaPro 100 Cobra ICP recipe (SF6:CHF3 4:1) was
+        also developed but not used for these qubits.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: AdNaNoTek JEB-4 four-chamber e-beam evaporator
+      ion_clean: true
+      details: PMMA A4/LOR10B bilayer. An RF ion source cleans the base-metal oxide and over-etches for 30 s before the Al
+        deposition, for a superconducting connection. Liftoff in NMP after dicing. Oxidation recipe not stated. Chips Ta-2 to
+        Ta-4 were dipped in piranha before coating the EBL resist and Ta-1 was not (Table 1 footnote c), so the piranha step
+        is left out of the structured fields.
+    packaging:
+      enclosure: Copper sample box on a copper cold finger at the 10 mK mixing chamber plate
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Eccosorb absorber against infrared radiation and Cryoperm shielding against flux noise. IR filters and 8 GHz
+        low-pass filters on the lines.
+    notes: Fabrication facility not named. Affiliation is the Beijing Academy of Quantum Information Sciences.
 measurements:
 - device: D1
   quantity: T1

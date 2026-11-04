@@ -13,5 +13,13 @@ devices:
 - id: D1
   type: transmon
   n_devices: 10
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    details: ibmq_almaden, a 20 qubit processor based on single junction transmons with fixed couplings, qubit frequencies
+      around 5 GHz. The paper notes the limited tunability of single junction transmons and uses AC Stark shifts to sweep
+      the qubit frequency. No capacitor, readout or fabrication details are given.
+    data_location: Introduction, Results (Device and spectroscopy technique), Fig. 1a
+    source_version: VoR
 measurements: []
 notes: Qualitative source. No numeric values in the version read. Re-extract from full text.

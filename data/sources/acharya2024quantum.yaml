@@ -15,6 +15,27 @@ devices:
   architecture: processor
   n_devices: 105
   notes: 105-qubit processor
+  qubit:
+    tunability: flux_tunable
+    details: Square grid of transmon qubits (ref. 24, Koch et al.) with a coupler between neighbours. CZ gates use flux
+      control of both qubits and their shared coupler, and flux bias lines are named as the largest dephasing source.
+      Compared with Sycamore, the capacitor topology was adjusted and the characteristic capacitor feature size increased
+      from about 30 um to about 150 um, and the qubit-readout resonator coupling was increased.
+    data_location: Main text (A surface code memory below threshold), Supplementary Information Sections I.A and II.C
+    source_version: VoR
+  fabrication:
+    data_location: Main text (A surface code memory below threshold, and the high-energy impact discussion),
+      Supplementary Information Section I.A (Device information)
+    source_version: VoR
+    facility: A dedicated fabrication facility with dedicated tooling (not named), which replaced a shared research
+      cleanroom
+    junction:
+      details: Gap-engineered Josephson junctions as in ref. 39 (McEwen et al., Phys. Rev. Lett. 133, 240601 (2024)). No
+        junction recipe is given.
+    notes: The paper gives no process recipe. It attributes the coherence gain to improved fabrication techniques,
+      participation ratio engineering and circuit parameter optimization, a larger capacitor feature size (about 30 um
+      to about 150 um) and incremental cleanliness improvements from moving to the dedicated facility. The authors state
+      in the peer review file that they cannot share all device improvements.
 measurements:
 - device: D1
   quantity: T1

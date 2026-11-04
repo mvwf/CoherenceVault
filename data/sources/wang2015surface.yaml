@@ -18,6 +18,54 @@ devices:
   junction_stack: Al/AlOx/Al
   freq_GHz_min: 6
   freq_GHz_max: 6
+  qubit:
+    junction_config: single_junction
+    readout: 3d_cavity
+    details: Four electrode geometries (Designs A, B, C, D, Fig. 1), Design C with variations of g = w from 1.5 to 30 um.
+      Electrodes are pads (traces wider than 1 um, forming the external shunting capacitor and setting the qubit-cavity
+      coupling) and leads (1 um or narrower, connecting the junction). Qubits sit in rectangular waveguide cavities and
+      couple to the TE101 mode for control and readout. Qubit frequency about 6 GHz, cavity about 9 GHz. Junction size
+      0.04 um2.
+    data_location: Main text (Fig. 1 and caption, p. 2-3), Supplementary Section I
+    source_version: arXiv:1509.01854v2
+  fabrication:
+    data_location: Supplementary Section II (Fabrication methods) and main text p. 2
+    source_version: arXiv:1509.01854v2
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: EFG
+      thickness_um: 430
+      preparation: [solvent_clean]
+      details: Wafer cleaned in acetone and methanol before resist spin.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      vendor_or_tool: Plassys MEB550S or UMS 300
+      details: The whole qubit is one double-angle evaporation, 20 nm then 60 nm Al, so the electrodes and the junction
+        are one layer (identical shadow-mask evaporation and lift-off for all devices).
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: Bilayer of 550 nm MMA EL13 and 70 nm PMMA A3, baked at 175 C. 13 nm Al anti-charging layer, 100 kV VISTEC
+        EBPG 5000+, anti-charging layer removed in TMAH, developed 55 s in 1:3 MIBK:IPA and rinsed 10 s in IPA. Liftoff in
+        60 C NMP for several hours, rinsed in acetone and methanol.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550S or UMS 300
+      oxidation: Ar/O2 85%/15% at 15 Torr for 12 minutes between the layers, then a capping oxide in the same mixture at 3
+        Torr for 10 minutes
+      details: 40 W Ar/O2 3:1 plasma clean for 30 s, then without breaking vacuum 20 nm and 60 nm Al by double-angle
+        evaporation (Dolan bridge, ref. 4). The plasma clean is Ar/O2, so ion_clean is left out.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Photoresist protection layer spun before dicing (ADT ProVecturs 7100 dicer, as spelled in the source), then removed by rinsing in
+        acetone and methanol.
+    packaging:
+      enclosure: rectangular waveguide cavity (3D cQED)
 measurements:
 - device: D1
   quantity: tan_delta

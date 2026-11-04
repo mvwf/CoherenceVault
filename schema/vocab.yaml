@@ -18,6 +18,7 @@ device_types:
   - resonator_stripline
   - cavity_3d
   - junction_array
+  - josephson_junction
   - material_probe
   - other
 
@@ -50,6 +51,16 @@ quantities:
   Rn_RSD:        {units: [percent], meaning: Relative standard deviation of junction normal resistance}
   Ic_RSD:        {units: [percent], meaning: Relative standard deviation of junction critical current}
   freq_RSD:      {units: [percent], meaning: Relative standard deviation of qubit frequency}
+  # Josephson junctions, measured on their own (test structures, arrays) or inside a qubit
+  Rn:            {units: [Ohm, kOhm, MOhm], meaning: Normal-state resistance of a junction (room temperature unless conditions say otherwise)}
+  RA:            {units: [Ohm um2], meaning: Resistance-area product of the barrier}
+  Ic:            {units: [nA, uA, mA], meaning: Junction critical current}
+  Jc:            {units: [uA/um2, A/cm2], meaning: Junction critical current density}
+  gap_voltage:   {units: [uV, mV], meaning: Sum gap voltage of an SIS junction}
+  RA_RSD:        {units: [percent], meaning: Relative standard deviation of the resistance-area product (barrier uniformity)}
+  JJ_area_sd:    {units: [nm2, um2], meaning: Standard deviation of the junction area}
+  Rn_change:     {units: [percent], signed: true, meaning: Relative change of Rn over time (aging), negative for a decrease. Put the age in conditions.days_after_fab}
+  TLS_density:   {units: [1/GHz], meaning: Number of TLS per GHz resolved in spectroscopy of one device}
 
 statistics:
   best: Best time-averaged or representative value for the best device
@@ -82,6 +93,7 @@ conditions:
   power_dBm:      {type: number, meaning: Power at the device as the source states it}
   n_pulses:       {type: integer, meaning: Number of refocusing pulses for T2CPMG and T2DD}
   flux_Phi0:      {type: number_or_sweet_spot, meaning: Applied flux in units of Phi_0 or the word sweet_spot}
+  days_after_fab: {type: number, meaning: Days between fabrication and the measurement (junction aging)}
 
 # Series (see schema/schema.md). A sweep has an x variable. A per_device series has one labelled
 # point per sub-device, and every label must be listed in the device entry's `labels`.
@@ -126,5 +138,76 @@ sub_device_attributes:
   spr:                   {type: number, meaning: Total surface participation ratio as the source computed it}
   p_MS:                  {type: number, meaning: Metal-substrate interface participation ratio as the source computed it}
   mode_freq_GHz:         {type: number, meaning: Mode or qubit frequency of this sub-device in GHz}
+  junction_area_um2:     {type: number, meaning: Junction area in um2, designed or estimated as the source states (say which in notes)}
   film_thickness_nm:     {type: number, meaning: Base metal film thickness in nm as the source measured it}
   ej_ec:                 {type: number, meaning: Ratio EJ/EC of a transmon as the source states it}
+
+# Qubit design. An optional `qubit` mapping on a device whose type is in qubit_device_types, with a
+# required data_location (schema/schema.md). Leave a field out when the source does not state it.
+qubit_device_types: [transmon, fluxonium, flux_qubit, gatemon]
+qubit_fields:
+  tunability:         {type: enum, values: [fixed_frequency, flux_tunable, gate_tunable, mixed], meaning: How the qubit frequency is set. mixed when the device entry holds both kinds}
+  junction_config:    {type: enum, values: [single_junction, symmetric_squid, asymmetric_squid, multi_junction, nanowire_junction, other], meaning: Junctions that form the nonlinear element (not the superinductance)}
+  capacitor_geometry: {type: enum, values: [double_pad, single_pad, xmon, concentric, interdigitated, merged_element, parallel_plate, 3d_antenna, other], meaning: Shunt capacitor or antenna layout}
+  superinductance:    {type: enum, values: [junction_array, granular_al, kinetic_nanowire, geometric, other], meaning: Large inductance of a fluxonium or similar circuit}
+  readout:            {type: enum, values: [planar_resonator, 3d_cavity, other], meaning: What the qubit is read out through}
+  purcell_filter:     {type: boolean, meaning: Readout through a Purcell filter}
+  regime:             {type: text, meaning: Operating regime in the source's words, for example offset-charge sensitive, EJ/EC 16 to 28}
+  details:            {type: text, meaning: Other design facts in the source's words}
+
+# Fabrication. An optional `fabrication` mapping on any device, made of the sections below plus
+# data_location (required), source_version, facility and notes. It describes the process of the whole
+# device entry. A difference between sub-devices goes in their attributes instead.
+# Types: text, number, boolean, enum (one of values), list (several of values), number_or_room_temperature.
+fabrication_sections:
+  substrate:
+    material:            {type: enum, values: [si, sapphire, quartz, gaas, sic, other]}
+    orientation:         {type: text, meaning: For example c-plane or (100)}
+    grade:               {type: text, meaning: Growth method, vendor or grade, for example float zone, HEMEX, EFG}
+    resistivity_kohm_cm: {type: number, meaning: Stated resistivity, the lower bound when the source gives one}
+    thickness_um:        {type: number}
+    wafer_diameter_mm:   {type: number}
+    preparation:         {type: list, values: [solvent_clean, piranha, rca, hf_dip, vapor_hf, boe, sulfuric_acid_etch, oxygen_plasma, anneal, in_situ_bake, ar_ion_clean, other], meaning: Cleaning and treatment before the base film is deposited}
+    anneal_C:            {type: number, meaning: Anneal or in-situ bake temperature before deposition}
+    details:             {type: text}
+  base_film:
+    material:            {type: text, meaning: For example Ta, Nb, Al, TiN}
+    phase:               {type: text}
+    deposition:          {type: enum, values: [sputter, dc_sputter, rf_sputter, hipims, ebeam_evaporation, thermal_evaporation, mbe, ald, cvd, other], meaning: sputter when the source does not say which kind}
+    deposition_temp_C:   {type: number_or_room_temperature, meaning: Substrate temperature during deposition, or room_temperature when the source gives no number}
+    thickness_nm:        {type: number}
+    base_pressure_torr:  {type: number, meaning: Chamber base pressure in Torr (1 mbar = 0.750 Torr is a unit conversion, say so in details)}
+    seed_layer:          {type: text}
+    capping_layer:       {type: text}
+    vendor_or_tool:      {type: text, meaning: Who or what deposited the film}
+    details:             {type: text}
+  patterning:
+    lithography:         {type: enum, values: [contact_optical, stepper_optical, laser_direct_write, duv_immersion, ebeam, other]}
+    etch:                {type: enum, values: [dry_chlorine, dry_fluorine, reactive_ion, wet, liftoff, ion_mill, other], meaning: How the base film was patterned}
+    details:             {type: text}
+  junction:
+    stack:               {type: text, meaning: For example Al/AlOx/Al}
+    method:              {type: enum, values: [manhattan, dolan, bridge_free, double_angle, overlap, cross_type, merged_element, trilayer, nanowire, other], meaning: double_angle when the source gives angled evaporation without naming the bridge geometry}
+    lithography:         {type: enum, values: [contact_optical, stepper_optical, laser_direct_write, duv_immersion, ebeam, other]}
+    deposition:          {type: enum, values: [ebeam_evaporation, thermal_evaporation, sputter, mbe, other]}
+    tool:                {type: text}
+    uhv:                 {type: boolean, meaning: Deposited in an ultrahigh-vacuum system as the source says}
+    ion_clean:           {type: boolean, meaning: Ar ion mill or clean before the junction or contact layer}
+    bandage:             {type: boolean, meaning: Separate bandage or patch layer connects the junction to the base film}
+    oxidation:           {type: text, meaning: Oxidation recipe in the source's words}
+    details:             {type: text}
+  post_treatment:
+    steps:               {type: list, values: [solvent_clean, piranha, boe, hf_dip, vapor_hf, triacid, oxygen_plasma, oxygen_ash, residue_remover, anneal, encapsulation, other], meaning: Treatments after patterning, in order}
+    details:             {type: text}
+  packaging:
+    enclosure:           {type: text, meaning: Sample holder or cavity in the source's words}
+    enclosure_material:  {type: enum, values: [al, cu, al_coated_cu, other]}
+    magnetic_shield:     {type: boolean}
+    ir_shielding:        {type: boolean, meaning: Eccosorb, Mylar or other infrared shielding near the sample}
+    wirebonded:          {type: boolean}
+    details:             {type: text}
+fabrication_fields:
+  data_location:  {type: text, meaning: Where in the source the process is described (required)}
+  source_version: {type: text, meaning: Version read when it differs from curation.source_version}
+  facility:       {type: text, meaning: Cleanroom or foundry that made the device}
+  notes:          {type: text}

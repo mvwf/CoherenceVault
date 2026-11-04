@@ -19,6 +19,85 @@ devices:
   junction_method: overlap, 193 nm immersion lithography and RIE
   n_devices: 400
   notes: 393 of 400 functional
+  qubit:
+    details: Sub-die D1 holds five transmon qubits and sub-die D2 ten. One magnetic-flux-tunable qubit on a D2 sub-die is
+      used for TLS spectroscopy.
+    data_location: Main text, Sections II and IV
+    source_version: arXiv:2403.01312v2
+  fabrication:
+    data_location: Main text Section II and Fig. 1e, Supplementary Fig. 1 caption
+    source_version: arXiv:2403.01312v2
+    facility: imec 300 mm CMOS pilot line
+    substrate:
+      material: si
+      resistivity_kohm_cm: 3
+      wafer_diameter_mm: 300
+      preparation: [hf_dip]
+      details: Hydrofluoric-acid cleaned. Resistivity stated as Rs >= 3 kOhm cm.
+    base_film:
+      material: Al
+      deposition: sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 70
+    patterning:
+      lithography: duv_immersion
+      etch: dry_chlorine
+      details: 193 nm optical immersion lithography, subtractive Cl-based dry etch, then a diluted sulfuric acid-peroxide
+        wet clean and DI rinse. The junction bottom electrode is patterned in this layer.
+    junction:
+      stack: Al/AlOx/Al
+      method: overlap
+      lithography: duv_immersion
+      deposition: sputter
+      ion_clean: true
+      oxidation: Regulated dynamic oxidation
+      details: Argon milling removes the native Al and Si oxide, then the barrier is grown and capped in situ with 50 nm of
+        room-temperature sputtered Al. The top electrode is patterned by immersion lithography and dry etch.
+    post_treatment:
+      steps: [solvent_clean, oxygen_ash, residue_remover]
+      details: Protective resist for dicing, removed with acetone, IPA and a 2 min oxygen ash, then an EKC post-etch residue
+        removal.
+    packaging:
+      enclosure: Aluminum measurement package
+      enclosure_material: al
+      wirebonded: true
+- id: D2
+  type: josephson_junction
+  architecture: 2D
+  base_metal: Al
+  substrate: Si (>=3 kOhm cm), 300 mm wafers
+  junction_stack: Al/AlOx/Al
+  junction_method: overlap, 193 nm immersion lithography and RIE
+  n_devices: 7872
+  notes: JJ test structures on the same wafer as the qubits, 8 per area per die for 12 areas on 82 dies (Fig. 4a
+    caption). 1752 more were measured on die (0,2). Room-temperature normal resistance. Areas are estimated from
+    the designed critical dimension (Supplementary Section II).
+  fabrication:
+    data_location: Main text Section II and Fig. 1e
+    source_version: arXiv:2403.01312v2
+    facility: imec 300 mm CMOS pilot line
+    substrate:
+      material: si
+      resistivity_kohm_cm: 3
+      wafer_diameter_mm: 300
+      preparation: [hf_dip]
+    base_film:
+      material: Al
+      deposition: sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 70
+    patterning:
+      lithography: duv_immersion
+      etch: dry_chlorine
+    junction:
+      stack: Al/AlOx/Al
+      method: overlap
+      lithography: duv_immersion
+      deposition: sputter
+      ion_clean: true
+      oxidation: Regulated dynamic oxidation
+      details: Same process as the qubit junctions. Argon milling removes the native Al and Si oxide, the barrier is
+        grown and capped in situ with 50 nm of room-temperature sputtered Al.
 measurements:
 - device: D1
   quantity: T1
@@ -59,3 +138,78 @@ measurements:
   statistic: reported
   data_location: Methods
   notes: Across wafer; ~4% within die
+- device: D2
+  quantity: RA_RSD
+  value: 4.47
+  unit: percent
+  statistic: fit_parameter
+  uncertainty: 0.37
+  data_location: Main text Section V and Supplementary Table II
+  source_version: arXiv:2403.01312v2
+  notes: Barrier non-uniformity on a single die, model A (constant area variance) fitted to RSD of Rn against JJ area
+- device: D2
+  quantity: RA_RSD
+  value: 7.94
+  unit: percent
+  statistic: fit_parameter
+  uncertainty: 0.18
+  data_location: Supplementary Table II
+  source_version: arXiv:2403.01312v2
+  notes: Across the wafer, model A
+- device: D2
+  quantity: JJ_area_sd
+  value: 0.00334
+  unit: um2
+  statistic: fit_parameter
+  uncertainty: 0.0002
+  data_location: Main text Section V and Supplementary Table II
+  source_version: arXiv:2403.01312v2
+  notes: Single die, model A. Barrier non-uniformity dominates the Rn spread for JJ areas above 0.075 um2.
+- device: D2
+  quantity: JJ_area_sd
+  value: 0.00608
+  unit: um2
+  statistic: fit_parameter
+  uncertainty: 0.000099
+  data_location: Supplementary Table II
+  source_version: arXiv:2403.01312v2
+  notes: Across the wafer, model A. Model B (constant critical-dimension variance) gives sigma_CD 16.5 +/- 0.51 nm
+    across the wafer and 9.07 +/- 0.62 nm on one die, with poorly constrained RSD_RA.
+- device: D2
+  quantity: Rn_change
+  value: -3.7
+  unit: percent
+  statistic: reported
+  data_location: Main text Section V and Fig. 4b
+  source_version: arXiv:2403.01312v2
+  conditions: {days_after_fab: 146}
+  notes: 216 test structures measured 5 and 146 days after fabrication. The text says aging is limited to a decrease
+    of 3.7% over 146 days, against tens of percent reported for shadow-evaporated junctions.
+- device: D1
+  quantity: freq_RSD
+  value: 5
+  unit: percent
+  statistic: min
+  data_location: Main text Section V and Fig. 4a
+  source_version: arXiv:2403.01312v2
+  notes: Qubits on sub-dies D2 across the wafer, excluding the flux-tunable qubit, for the different junction areas
+- device: D1
+  quantity: freq_RSD
+  value: 7
+  unit: percent
+  statistic: max
+  data_location: Main text Section V and Fig. 4a
+  source_version: arXiv:2403.01312v2
+  notes: Upper end of the same range, with no trend in junction area
+- device: D1
+  quantity: TLS_density
+  value: 34
+  unit: 1/GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text Section IV and Supplementary Fig. 4
+  source_version: arXiv:2403.01312v2
+  notes: Estimated density of TLS seen by the flux-tunable qubit in swap spectroscopy
+pending_figures:
+- {figure: Fig. 4a, what: RSD of JJ normal resistance (across wafer and one die) and of qubit frequency against estimated JJ area}
+- {figure: Fig. 4b, what: JJ normal resistance against estimated area 5 and 146 days after fabrication, with the relative change per area}

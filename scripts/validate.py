@@ -104,6 +104,62 @@ def check_sub_devices(stem: str, d: dict, vocab: dict, E) -> list[str]:
     return labels
 
 
+def typed_ok(a: dict, v) -> bool:
+    """Is v a valid value for the vocabulary field spec a (text, number, boolean, enum or list)?"""
+    t = a["type"]
+    if t == "boolean":
+        return isinstance(v, bool)
+    if t in ("number", "number_or_room_temperature"):
+        return (isinstance(v, (int, float)) and not isinstance(v, bool)) or (t != "number" and v == "room_temperature")
+    if t == "text":
+        return isinstance(v, str) and v.strip() != ""
+    if t == "list":
+        return isinstance(v, list) and bool(v) and all(x in a.get("values", []) for x in v)
+    return v in a.get("values", [])
+
+
+def check_fields(spec: dict, block, tag: str, E, skip=()) -> None:
+    if not isinstance(block, dict) or not block:
+        E(f"{tag}: must be a non-empty mapping")
+        return
+    for k, v in block.items():
+        if k in skip:
+            continue
+        a = spec.get(k)
+        if a is None:
+            E(f"{tag}: '{k}' not in vocab")
+        elif not typed_ok(a, v):
+            E(f"{tag}: {k}={v!r} is not a valid {a['type']}"
+              + (f" {a['values']}" if a.get("values") else "") + num_error(v))
+
+
+def check_located(block: dict, tag: str, E) -> None:
+    if not str(block.get("data_location") or "").strip():
+        E(f"{tag}: needs a data_location, say where in the paper this is described")
+
+
+def check_qubit(stem: str, d: dict, vocab: dict, E) -> None:
+    q, tag = d.get("qubit"), f"device {d.get('id')} qubit"
+    if d.get("type") not in vocab["qubit_device_types"]:
+        E(stem, f"{tag}: only devices of type {vocab['qubit_device_types']} take a qubit block")
+    spec = {**vocab["qubit_fields"], "data_location": {"type": "text"}, "source_version": {"type": "text"}}
+    check_fields(spec, q, tag, lambda m: E(stem, m))
+    if isinstance(q, dict):
+        check_located(q, tag, lambda m: E(stem, m))
+
+
+def check_fabrication(stem: str, d: dict, vocab: dict, E) -> None:
+    f, tag = d.get("fabrication"), f"device {d.get('id')} fabrication"
+    secs = vocab["fabrication_sections"]
+    check_fields(vocab["fabrication_fields"], f, tag, lambda m: E(stem, m), skip=secs)
+    if not isinstance(f, dict):
+        return
+    check_located(f, tag, lambda m: E(stem, m))
+    for name in secs:
+        if name in f:
+            check_fields(secs[name], f[name], f"{tag} {name}", lambda m: E(stem, m))
+
+
 def check_series(stem: str, s: dict, devs: dict, vocab: dict, E, W) -> None:
     """Schema, provenance and physics checks for the series of one source."""
     seen = set()
@@ -180,13 +236,14 @@ def check_series(stem: str, s: dict, devs: dict, vocab: dict, E, W) -> None:
                 E(stem, f"{tag}: every point must be a list of {len(cols)} entries {cols}")
                 continue
         pts = series_points(stem, x)
+        signed = (vocab["quantities"].get(x.get("quantity")) or {}).get("signed")
         if not pts:
             E(stem, f"{tag}: no points")
         labels = set((dev or {}).get("labels") or [])
         used = []
         for j, p in enumerate(pts):
             v = p.get("value")
-            if not isinstance(v, (int, float)) or isinstance(v, bool) or v <= 0:
+            if not isinstance(v, (int, float)) or isinstance(v, bool) or (v <= 0 and not signed):
                 E(stem, f"{tag} point {j}: value must be a positive number{num_error(v)}")
             if "x" in cols and (not isinstance(p.get("x"), (int, float)) or isinstance(p.get("x"), bool)):
                 E(stem, f"{tag} point {j}: x must be a number{num_error(p.get('x'))}")
@@ -307,6 +364,10 @@ def main() -> int:
             devs[d.get("id")] = d
             if d.get("type") not in vocab["device_types"]:
                 E(stem, f"device {d.get('id')}: type '{d.get('type')}' not in vocab")
+            if "qubit" in d:
+                check_qubit(stem, d, vocab, E)
+            if "fabrication" in d:
+                check_fabrication(stem, d, vocab, E)
             lbs = d.get("labels")
             if d.get("sub_devices") is not None:
                 if lbs is not None:
@@ -350,7 +411,8 @@ def main() -> int:
                 if str(lb) not in dl:
                     E(stem, f"{tag}: label '{lb}' not in device {m.get('device')} labels")
             v = m.get("value")
-            if not isinstance(v, (int, float)) or v <= 0:
+            signed = (vocab["quantities"].get(m.get("quantity")) or {}).get("signed")
+            if not isinstance(v, (int, float)) or isinstance(v, bool) or (v <= 0 and not signed):
                 E(stem, f"{tag}: value must be a positive number{num_error(v)}")
                 continue
             if m.get("status", "current") != "current":

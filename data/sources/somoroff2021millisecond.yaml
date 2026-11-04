@@ -19,6 +19,47 @@ devices:
   freq_GHz_max: 0.163
   n_devices: 1
   notes: EC/h 1.08 GHz, EL/h 0.64 GHz, EJ/h 5.57 GHz. Effective qubit temperature 25 mK.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    details: About a hundred junctions form the superinductance. Antenna pads couple to a 3D copper cavity at 7.54 GHz with
+      Q = 377. A second cavity port drives the qubit. Design as in refs. 23 and 24 with the substrate changed from Si to
+      sapphire. Operated at half flux quantum.
+    data_location: Main text and Fig. 1
+  fabrication:
+    data_location: Supplementary Note 8 (fabrication procedure)
+    substrate:
+      material: sapphire
+      thickness_um: 430
+      preparation: [solvent_clean]
+      details: Diced to 9 x 4 mm. Sonicated 3 min in acetone and 3 min in IPA, N2 dry.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      vendor_or_tool: Plassys
+      details: The whole circuit is one double-angle evaporation, 20 nm then 40 nm Al, so the base film and junctions are
+        one layer. Load lock pumped 20 h to 1.3e-7 mbar.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: MMA EL-13 and PMMA A3 bilayer, 11 nm Al anti-charging layer removed in 0.1 M KOH, Elionix 100 kV at 1 nA,
+        develop 2 min in 3:1 IPA:DI at 6 C. Liftoff in acetone 3 h at 60 C with brief acetone and IPA sonication.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys
+      ion_clean: true
+      oxidation: 10 min at 100 mbar, then 20 min at 10 mbar after the second layer (capping)
+      details: 20 s Ar etch at each angle (+/-23.83 deg), Ti getter at 0.1 nm/s for 2 min, 20 nm Al at 1 nm/s, oxidation,
+        40 nm Al at 1 nm/s. The array junctions are made in the same step.
+    packaging:
+      enclosure: 3D copper cavity
+      enclosure_material: cu
 measurements:
 - device: D1
   quantity: T1

@@ -26,6 +26,61 @@ devices:
     0.1) K and rho_n (180 +/- 1) uOhm cm (Fig. 1c). Qubits 1 to 5 are offset-charge sensitive (EJ/EC 16 to 28),
     qubits 6 to 11 are not (EJ/EC 74 to 122). Labels Q1 to Q11 are the paper's qubit numbers. Which chip each qubit
     is on is not stated. Table S3 also gives time-averaged pure dephasing times, which Q-Vault has no quantity for.
+  qubit:
+    purcell_filter: true
+    readout: planar_resonator
+    regime: Qubits 1 to 5 offset-charge sensitive (EJ/EC 16 to 28), qubits 6 to 11 in the transmon regime (EJ/EC 74 to 122)
+    details: Dispersive readout through a resonator (Table S2) with an on-chip Purcell filter. Purcell-limited T1 above
+      5 ms in simulation.
+    data_location: Main text and Supporting Information Section S4, Table S2
+  fabrication:
+    data_location: Supporting Information Sections S1 and S2
+    facility: Princeton Micro/Nano Fabrication Center (in part)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: HEMEX (Crystal Systems)
+      thickness_um: 500
+      preparation: [piranha, in_situ_bake]
+      anneal_C: 300
+      details: 1 in x 1 in pieces. Piranha 2:1 H2SO4:H2O2 for 20 min, three DI rinses, IPA rinse, N2 dry, then into the
+        load lock. Heated in situ at 300 C for 1 h and cooled to room temperature for about 8 h before deposition.
+    base_film:
+      material: Ta
+      phase: beta
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      vendor_or_tool: AJA Orion 8 two-chamber DC magnetron sputtering system, 99.99% Ta target
+      details: 300 W DC, 3 mTorr Ar, 25 sccm Ar, 1.15 in throw distance, about 2 A/s. A 15 min getter sputter at the
+        same settings comes first. Chamber base pressure 5e-9 to 5e-8 Torr. Thickness measured by AFM (Table S1).
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Diced to 10 mm chips under AZ 1518, stripped and piranha cleaned. HMDS prime, AZ 1518 at 4000 rpm, Heidelberg
+        DWL66+ (405 nm), AZ 300 MIF develop. Ar/Cl2 ICP etch in a PlasmaTherm Takachi SLR, 5 sccm each, 500 W ICP, 50 W
+        bias, 5.4 mTorr, about 200 nm/min, after a 1 h chamber conditioning.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550SL3 UHV
+      uhv: true
+      details: MMA(8.5)MAA EL13 and 950K PMMA bilayer with DisCharge anti-charging layer, Elionix ELS-F125 at 125 kV and
+        1 nA, overlap areas 0.04 to 0.18 um2, cold 1:3 DI:IPA develop at -10 C. Evaporation and oxidation follow Bland et
+        al. (ref. 4) without modification. Liftoff in acetone for 12 h. Target room-temperature resistance 5 to 10 kOhm.
+    post_treatment:
+      steps: [solvent_clean, piranha, boe]
+      details: Resist stripped in Remover PG (1 h at 80 C) with acetone and IPA sonication, piranha clean, then 10:1 BOE
+        (Transene) for 20 min to thin the native oxide, DI and IPA rinse.
+    packaging:
+      enclosure: Quantum Machines QCage.24 chip carrier with PCB (Q401, Q402-5, Q403 Al, Q404 Al)
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Wrapped in aluminized Mylar, QCage Q428 magnetic shield plus an outer shield on the mixing chamber stage,
+        Bluefors XLD400 or LD400 at 10 to 15 mK. Qubit chips carry on-chip wire bonds.
+    notes: Qubits are on films F15 (260 nm) and F16 (262 nm). BOE comes before the junction step.
   sub_devices:
   - {label: Q1, attributes: {mode_freq_GHz: 2.613, ej_ec: 16}}
   - {label: Q2, attributes: {mode_freq_GHz: 2.736, ej_ec: 19}}
@@ -49,6 +104,44 @@ devices:
     with hyphens for its en dashes, film-type-gap. Table S4 also gives the kinetic inductance fraction alpha and
     the sheet kinetic inductance, which Q-Vault has no quantity for. The fitted penetration depth is (1.78 +/- 0.02)
     um.
+  fabrication:
+    data_location: Supporting Information Sections S1 and S2
+    facility: Princeton Micro/Nano Fabrication Center (in part)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: HEMEX (Crystal Systems)
+      thickness_um: 500
+      preparation: [piranha, in_situ_bake]
+      anneal_C: 300
+      details: 1 in x 1 in pieces. Piranha 2:1 H2SO4:H2O2 for 20 min, three DI rinses, IPA rinse, N2 dry, then into the
+        load lock. Heated in situ at 300 C for 1 h and cooled to room temperature for about 8 h before deposition.
+    base_film:
+      material: Ta
+      phase: beta
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      vendor_or_tool: AJA Orion 8 two-chamber DC magnetron sputtering system, 99.99% Ta target
+      details: 300 W DC, 3 mTorr Ar, 25 sccm Ar, 1.15 in throw distance, about 2 A/s. A 15 min getter sputter at the
+        same settings comes first. Chamber base pressure 5e-9 to 5e-8 Torr. Thickness measured by AFM (Table S1).
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Diced to 10 mm chips under AZ 1518, stripped and piranha cleaned. HMDS prime, AZ 1518 at 4000 rpm, Heidelberg
+        DWL66+ (405 nm), AZ 300 MIF develop. Ar/Cl2 ICP etch in a PlasmaTherm Takachi SLR, 5 sccm each, 500 W ICP, 50 W
+        bias, 5.4 mTorr, about 200 nm/min, after a 1 h chamber conditioning.
+    post_treatment:
+      steps: [solvent_clean, piranha, boe]
+      details: Resist stripped in Remover PG (1 h at 80 C) with acetone and IPA sonication, piranha clean, then 10:1 BOE
+        (Transene) for 20 min to thin the native oxide, DI and IPA rinse.
+    packaging:
+      enclosure: Quantum Machines QCage.24 chip carrier with PCB (Q401, Q402-5, Q403 Al, Q404 Al)
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Wrapped in aluminized Mylar, QCage Q428 magnetic shield plus an outer shield on the mixing chamber stage,
+        Bluefors XLD400 or LD400 at 10 to 15 mK. Qubit chips carry on-chip wire bonds.
+    notes: Films F1 to F14, 21 nm to 2 um (Table S1). No junction layer.
   sub_devices:
   - {label: F1-CPW-6, attributes: {geometry: 'CPW, gap 6 um', p_MS: 0.000863, mode_freq_GHz: 4.151, film_thickness_nm: 21}}
   - {label: F1-CPW-8, attributes: {geometry: 'CPW, gap 8 um', p_MS: 0.000672, mode_freq_GHz: 4.465, film_thickness_nm: 21}}
@@ -139,6 +232,44 @@ devices:
   n_devices: 16
   notes: Lumped-element hanger resonators on films F6, F8, F10 and F11, BOE treated. The number in the label is
     the nominal capacitor pad spacing in um.
+  fabrication:
+    data_location: Supporting Information Sections S1 and S2
+    facility: Princeton Micro/Nano Fabrication Center (in part)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: HEMEX (Crystal Systems)
+      thickness_um: 500
+      preparation: [piranha, in_situ_bake]
+      anneal_C: 300
+      details: 1 in x 1 in pieces. Piranha 2:1 H2SO4:H2O2 for 20 min, three DI rinses, IPA rinse, N2 dry, then into the
+        load lock. Heated in situ at 300 C for 1 h and cooled to room temperature for about 8 h before deposition.
+    base_film:
+      material: Ta
+      phase: beta
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      vendor_or_tool: AJA Orion 8 two-chamber DC magnetron sputtering system, 99.99% Ta target
+      details: 300 W DC, 3 mTorr Ar, 25 sccm Ar, 1.15 in throw distance, about 2 A/s. A 15 min getter sputter at the
+        same settings comes first. Chamber base pressure 5e-9 to 5e-8 Torr. Thickness measured by AFM (Table S1).
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Diced to 10 mm chips under AZ 1518, stripped and piranha cleaned. HMDS prime, AZ 1518 at 4000 rpm, Heidelberg
+        DWL66+ (405 nm), AZ 300 MIF develop. Ar/Cl2 ICP etch in a PlasmaTherm Takachi SLR, 5 sccm each, 500 W ICP, 50 W
+        bias, 5.4 mTorr, about 200 nm/min, after a 1 h chamber conditioning.
+    post_treatment:
+      steps: [solvent_clean, piranha, boe]
+      details: Resist stripped in Remover PG (1 h at 80 C) with acetone and IPA sonication, piranha clean, then 10:1 BOE
+        (Transene) for 20 min to thin the native oxide, DI and IPA rinse.
+    packaging:
+      enclosure: Quantum Machines QCage.24 chip carrier with PCB (Q401, Q402-5, Q403 Al, Q404 Al)
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Wrapped in aluminized Mylar, QCage Q428 magnetic shield plus an outer shield on the mixing chamber stage,
+        Bluefors XLD400 or LD400 at 10 to 15 mK. Qubit chips carry on-chip wire bonds.
+    notes: Films F6, F8, F10 and F11 (Table S4). No junction layer.
   sub_devices:
   - {label: F6-LE-15, attributes: {geometry: 'LE, pad spacing 15 um', p_MS: 0.000236, mode_freq_GHz: 5.185, film_thickness_nm: 263}}
   - {label: F6-LE-35, attributes: {geometry: 'LE, pad spacing 35 um', p_MS: 0.000142, mode_freq_GHz: 4.68, film_thickness_nm: 263}}
@@ -166,6 +297,44 @@ devices:
   notes: Section S10. One 200 nm film (F17) on Si heated to 600 C before room-temperature deposition. The text says
     7 CPW resonators with gaps 2 to 16 um were measured, and Table S5 lists 7 and says the s = 14 um resonator was
     left out because it was strongly overcoupled.
+  fabrication:
+    data_location: Supporting Information Section S10, with Sections S1 and S2 for the shared steps
+    facility: Princeton Micro/Nano Fabrication Center (in part)
+    substrate:
+      material: si
+      grade: intrinsic float zone (Siegert Wafer GmbH)
+      resistivity_kohm_cm: 20
+      preparation: [piranha, hf_dip, in_situ_bake]
+      anneal_C: 600
+      details: Native oxide removed after piranha by 5% HF for 3 min, three DI rinses, N2 dry. Heated in situ at 600 C
+        for 1 h, then cooled before room-temperature deposition. Resistivity is nominal >20 kOhm cm.
+    base_film:
+      material: Ta
+      phase: beta
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      vendor_or_tool: AJA Orion 8 two-chamber DC magnetron sputtering system, 99.99% Ta target
+      details: 300 W DC, 3 mTorr Ar, 25 sccm Ar, 1.15 in throw distance, about 2 A/s. A 15 min getter sputter at the
+        same settings comes first. Chamber base pressure 5e-9 to 5e-8 Torr. Thickness measured by AFM (Table S1).
+      thickness_nm: 200
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Diced to 10 mm chips under AZ 1518, stripped and piranha cleaned. HMDS prime, AZ 1518 at 4000 rpm, Heidelberg
+        DWL66+ (405 nm), AZ 300 MIF develop. Ar/Cl2 ICP etch in a PlasmaTherm Takachi SLR, 5 sccm each, 500 W ICP, 50 W
+        bias, 5.4 mTorr, about 200 nm/min, after a 1 h chamber conditioning.
+    post_treatment:
+      steps: [solvent_clean, piranha, boe]
+      details: Resist stripped in Remover PG (1 h at 80 C) with acetone and IPA sonication, piranha clean, then 10:1 BOE
+        (Transene) for 20 min to thin the native oxide, DI and IPA rinse.
+    packaging:
+      enclosure: Quantum Machines QCage.24 chip carrier with PCB (Q401, Q402-5, Q403 Al, Q404 Al)
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Wrapped in aluminized Mylar, QCage Q428 magnetic shield plus an outer shield on the mixing chamber stage,
+        Bluefors XLD400 or LD400 at 10 to 15 mK. Qubit chips carry on-chip wire bonds.
+    notes: Film F17. The text says the deposition is the S1 procedure except the HF dip and the 600 C bake.
   sub_devices:
   - {label: F17-CPW-2, attributes: {geometry: 'CPW, gap 2 um', p_MS: 0.00188, mode_freq_GHz: 4.35, film_thickness_nm: 200}}
   - {label: F17-CPW-4, attributes: {geometry: 'CPW, gap 4 um', p_MS: 0.00109, mode_freq_GHz: 4.74, film_thickness_nm: 200}}

@@ -18,6 +18,9 @@ databases:
         facets: [quantity, kind, method, surface_treatment, citekey]
       sub_devices:
         description: Sub-devices (rows of a per-device table) with typed process and design attributes.
+      devices:
+        description: One row per device entry, with its qubit design (qubit_*) and fabrication (fab_*) as recorded from the paper.
+        facets: [type, fab_substrate_material, fab_base_film_deposition, fab_junction_method, qubit_tunability]
       sources:
         description: One row per paper, with bibliographic and provenance fields.
         facets: [qv_status, tier, qv_vor_checked, human_verified]
@@ -61,6 +64,24 @@ databases:
           WHERE quantity = 'Q_TLS0'
           GROUP BY surface_treatment, ROUND(p_MS, 6)
           ORDER BY p_MS DESC, surface_treatment
+      t1_by_fabrication:
+        title: Best T1 of each qubit entry next to how it was made
+        sql: |-
+          SELECT citekey, device_id, type, fab_substrate_material AS substrate, fab_base_film_material AS film,
+                 fab_base_film_deposition AS deposition, fab_base_film_deposition_temp_C AS deposition_C,
+                 fab_patterning_etch AS etch, fab_junction_method AS junction, fab_post_treatment_steps AS after,
+                 MAX(value_si) * 1e6 AS best_T1_us
+          FROM measurements_flat
+          WHERE quantity = 'T1' AND status = 'current' AND fab_data_location IS NOT NULL
+          GROUP BY citekey, device_id ORDER BY best_T1_us DESC
+      qubit_types:
+        title: Qubit types and design choices, one row per qubit entry
+        sql: |-
+          SELECT type, qubit_tunability, qubit_junction_config, qubit_capacitor_geometry, qubit_superinductance,
+                 qubit_readout, base_metal, substrate, citekey, device_id
+          FROM devices
+          WHERE type IN ('transmon', 'fluxonium', 'flux_qubit', 'gatemon')
+          ORDER BY type, citekey
       to_do:
         title: Curation to-do list by task
         sql: |-

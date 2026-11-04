@@ -98,7 +98,7 @@ python scripts/import_zotero.py pdf <citekey>   # local PDFs (main text and supp
 
 ## Tables, figures and conditions
 
-Headline values go in `measurements`. Every per-device table and every curve goes in `series`, inline
+How each device was designed and made goes in its `qubit` and `fabrication` blocks, each with a `data_location`. Junctions measured on their own are `josephson_junction` devices. Headline values go in `measurements`. Every per-device table and every curve goes in `series`, inline
 or as CSV in `data/series/<citekey>/`, and data-bearing figures that are not digitized yet go in
 `pending_figures`, which `vor_queue.py` turns into `digitize` tasks. Stated conditions go in typed
 `conditions`, not in `notes`. What tells the sub-devices of a table apart (process flags, geometry,

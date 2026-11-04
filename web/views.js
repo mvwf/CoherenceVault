@@ -63,6 +63,7 @@ route("home", main => {
     h("section.cards", {},
       card("explore", "Explore the data", "Filter every value by quantity, device, material and tier, plot it, and download what you see.", "#/explore"),
       card("figure", "See the figures", "Every table and curve Q-Vault holds, replotted, with a link to where it appears in the paper.", "#/figures"),
+      card("chip", "Qubits and fabrication", "Which qubits people measure, what they are made of, and every recorded process step from substrate to package.", "#/fabrication"),
       card("wave", "Simulate an experiment", "Turn a stored T1, T2 or Q into a synthetic decay, Ramsey trace or resonator sweep, and fit it.", "#/simulate"),
       card("sql", "Ask in SQL", "Run the saved queries or your own SQL against the whole database, right in the browser.", "#/sql"),
       card("plus", "Add or correct numbers", "Write a record in the editor, check it with the same validator the command line uses, and send it for review.", "#/edit"),
@@ -104,6 +105,7 @@ const ICONS = {
   bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z",
   list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
   download: "M12 4v12m0 0-5-5m5 5 5-5M4 20h16",
+  chip: "M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4",
 };
 function icon(name) {
   const s = svgEl("svg", { viewBox: "0 0 24 24", class: "icon", "aria-hidden": "true" });
@@ -233,6 +235,7 @@ route("paper", (main, [key]) => {
     table((rec.devices || []).map(d => ({ ...d, freq: d.freq_GHz_min != null ? `${d.freq_GHz_min}${d.freq_GHz_max !== d.freq_GHz_min ? "–" + d.freq_GHz_max : ""}` : "" })), [
       ["id", "ID"], ["type", "Type"], ["base_metal", "Base metal"], ["substrate", "Substrate"], ["junction_stack", "Junction"],
       ["freq", "Frequency (GHz)"], ["n_devices", "Devices"], ["notes", "Notes", d => h("small", {}, d.notes || "")]]),
+    ...designSection(key, rec, s),
     h("h2", {}, "Headline values"),
     meas.length ? table(meas, [
       ["device_id", "Device"], ["quantity", "Quantity"],
@@ -524,6 +527,7 @@ route("help", main => {
   const rows = [
     ["Browse the tables", "open data/build/*.csv", "#/explore", "Explore"],
     ["Plot a paper's tables and curves", "matplotlib on data/build/qvault_series_points.csv", "#/figures", "Figures"],
+    ["Compare qubit designs and fabrication", "open data/build/qvault_devices.csv", "#/fabrication", "Fabrication"],
     ["Make and fit synthetic T1, T2 or S21 data", "labs/qvlabs.py simulate_t1, simulate_ramsey, simulate_s21_notch", "#/simulate", "Simulate"],
     ["Run a saved or custom query", "scripts/serve.sh (Datasette) or sqlite3", "#/sql", "SQL"],
     ["See where a number came from", "open data/sources/<citekey>.yaml", "#/explore", "a paper's page"],

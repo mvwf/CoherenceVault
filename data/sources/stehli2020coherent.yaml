@@ -14,6 +14,75 @@ devices:
   type: transmon
   architecture: 2D
   junction_method: subtractive overlap
+  qubit:
+    readout: planar_resonator
+    details: Four transmons on one chip, two conventional (q1, q2) and two concentric (q3, q4, ref. 33), in a coplanar
+      microwave environment. Each is capacitively coupled to a dedicated lambda/4 readout resonator measured in reflection,
+      and the resonators couple inductively to a transmission line terminated to ground. Capacitor geometry differs between
+      qubits, so it is left out.
+    data_location: Main text (paragraph after Fig. 2), Table I, Fig. 1b caption, Supplementary material (Microwave setup)
+    source_version: arXiv:2006.16862v2
+  fabrication:
+    data_location: Main text (process description) and Fig. 1a, Supplementary material (Qubit fabrication), Acknowledgments
+    source_version: arXiv:2006.16862v2
+    facility: KIT Nanostructure Service Laboratory (NSL)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+    base_film:
+      material: Al
+      thickness_nm: 50
+      details: Evaporated at 1 nm/s on the wafer. This layer holds the main structures and the junction bottom electrode.
+    patterning:
+      etch: dry_chlorine
+      details: Main structures patterned optically with S1805 resist and an Ar/Cl plasma with an additional 1 sccm O2 to
+        improve edge roughness, with the junction protected by photoresist during this last step.
+    junction:
+      stack: Al/AlOx/Al
+      method: overlap
+      lithography: ebeam
+      tool: Plassys MEB550S
+      ion_clean: true
+      oxidation: Dynamic oxidation for 30 min with a continuous 12 sccm O2 flow into the load lock at about 0.195 mbar
+      details: Subtractive overlap process. Bottom electrode patterned by e-beam lithography in about 180 nm PMMA and reactive
+        ion etching in Ar/Cl plasma (ICP 100 W, 15 sccm Ar, 2 sccm Cl2, 100 W acceleration), resist removed by ultrasonic
+        cleaning, acetone and N-ethyl-pyrrolidone. In situ in the Plassys, 30 s Ar/O plasma to remove resist residue, 180 s
+        Ar sputtering to remove native oxide, oxidation, 80 nm Al top layer at 1 nm/s, then e-beam lithography and Ar/Cl
+        etch of the top electrode. In the qubit sample the top electrode is deposited only in a small window above the
+        junction using an optical S1805 lift-off. The process leaves a stray junction, and no bandage is described. Junction
+        electrodes about 180 nm wide, with a process bias of about 10% toward narrower edges.
+- id: D2
+  type: josephson_junction
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: subtractive overlap
+  n_devices: 36
+  notes: Test junctions fabricated in the same batch as the qubits, with the junction edge width varied from 150 nm to 300
+    nm in 50 nm steps (Fig. 2 caption). Room-temperature normal resistance by 2-point measurement, stored under ambient
+    conditions between measurements.
+  fabrication:
+    data_location: Main text (process description) and Fig. 1a, Supplementary material (Normal state JJ resistance and aging),
+      Acknowledgments
+    source_version: arXiv:2006.16862v2
+    facility: KIT Nanostructure Service Laboratory (NSL)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+    base_film:
+      material: Al
+      thickness_nm: 50
+      details: Evaporated at 1 nm/s. Holds the junction bottom electrode.
+    junction:
+      stack: Al/AlOx/Al
+      method: overlap
+      lithography: ebeam
+      tool: Plassys MEB550S
+      ion_clean: true
+      oxidation: Dynamic oxidation for 30 min with a continuous 12 sccm O2 flow into the load lock at about 0.195 mbar
+      details: Same subtractive process as the qubit junctions. Both electrodes patterned by e-beam lithography in PMMA and
+        Ar/Cl reactive ion etching, with 30 s Ar/O plasma, 180 s Ar sputter clean, oxidation and 80 nm Al top layer in situ.
 measurements:
 - device: D1
   quantity: T1
@@ -31,3 +100,33 @@ measurements:
   qualifier: '>'
   data_location: Abstract
   notes: Best device
+- device: D2
+  quantity: RA
+  value: 0.47
+  unit: Ohm um2
+  statistic: mean
+  uncertainty: 0.10
+  data_location: Main text (paragraph before Fig. 2) and Fig. 2 caption
+  source_version: arXiv:2006.16862v2
+  notes: Room temperature, across 36 test contacts of varied size measured right after fabrication. The text gives Rn A =
+    (0.47 +/- 0.10) Ohm um2 and the Fig. 2 caption speaks of the mean. The supplementary material gives (0.474 +/- 0.099)
+    with the unit printed as kOhm mm2, and (0.482 +/- 0.108) after about 6 months.
+- device: D2
+  quantity: Rn_change
+  value: 1.6
+  unit: percent
+  statistic: mean
+  qualifier: '~'
+  data_location: Abstract, main text, Fig. 2 caption and Supplementary material (Normal state JJ resistance and aging)
+  source_version: arXiv:2006.16862v2
+  notes: Increase of the mean Rn A after about 6 months in ambient conditions (the source gives months, not days, so
+    days_after_fab is not set).
+- device: D2
+  quantity: Rn
+  value: 4
+  unit: kOhm
+  statistic: bound
+  qualifier: '>'
+  data_location: Supplementary material (Normal state JJ resistance and aging)
+  source_version: arXiv:2006.16862v2
+  notes: The supplement says the contacts have large resistance (> 4 kOhm), so 2-point error is negligible.

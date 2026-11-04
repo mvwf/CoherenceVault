@@ -19,6 +19,52 @@ devices:
   freq_GHz_max: 4.437
   n_devices: 1
   notes: Qubit A
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    regime: EJ/Ec 66.67
+    details: Single-junction Xmon-type transmon with no SQUID, capacitively coupled to a lambda/4 readout resonator on a
+      common transmission line. No individual drive lines and no qubit-to-qubit couplings. Resonator linewidth and coupling
+      kept small to minimise Purcell emission.
+    data_location: Results (first paragraph), Table 1 and Fig. 6b caption
+    source_version: VoR
+  fabrication:
+    data_location: Methods (Experimental details, Sample handling) and Fig. 6 caption
+    source_version: VoR
+    substrate:
+      material: si
+      grade: high-resistivity intrinsic
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+    patterning:
+      lithography: laser_direct_write
+      etch: wet
+      details: Everything except the Josephson junction defined by direct-write laser lithography and etched with wet
+        chemistry.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      bandage: true
+      details: Bi-layer resist, two-angle evaporation that creates no extra junctions or floating islands (ref. 51). An
+        additional lithography step makes superconducting contact between the junction and the circuit, with an argon ion
+        mill before the Al deposition to remove native oxide, avoiding milling underneath the junction.
+    post_treatment:
+      details: Wafer diced into chips and cleaned thoroughly with wet and dry chemistry. Covered in protective resist until
+        the morning of the first cooldown.
+    packaging:
+      enclosure: Superconducting sample enclosure inside absorber-lined radiation shields, box-in-a-box setup
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Enclosure inside an absorber-lined radiation shield and a Cryoperm layer, inside a further absorber-lined
+        radiation shield and a superconducting layer enclosing the mixing chamber. Everything inside the Cryoperm is
+        non-magnetic. Setup 1 lacked one absorber coating that setup 2 had.
 - id: D2
   type: transmon
   architecture: 2D (Xmon)
@@ -28,6 +74,52 @@ devices:
   freq_GHz_max: 3.759
   n_devices: 1
   notes: Qubit B
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    regime: EJ/Ec 36.54
+    details: Single-junction Xmon-type transmon with no SQUID, capacitively coupled to a lambda/4 readout resonator on a
+      common transmission line. Differs from qubit A in its Josephson and charging energies and in the trenched capacitor.
+    data_location: Results (first two paragraphs), Table 1 and Fig. 6b caption
+    source_version: VoR
+  fabrication:
+    data_location: Methods (Experimental details, Sample handling) and Fig. 6 caption
+    source_version: VoR
+    substrate:
+      material: si
+      grade: high-resistivity intrinsic
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+    patterning:
+      lithography: laser_direct_write
+      etch: wet
+      details: Everything except the Josephson junction defined by direct-write laser lithography and etched with wet
+        chemistry. Qubit B then had a trenching step that removed about 1 um of silicon from the qubit and the resonator with
+        a fluorine-based reactive-ion etch (ref. 52).
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      bandage: true
+      details: Bi-layer resist, two-angle evaporation that creates no extra junctions or floating islands (ref. 51). An
+        additional lithography step makes superconducting contact between the junction and the circuit, with an argon ion
+        mill before the Al deposition to remove native oxide, avoiding milling underneath the junction.
+    post_treatment:
+      details: Wafer diced into chips and cleaned thoroughly with wet and dry chemistry. Covered in protective resist until
+        the morning of the first cooldown.
+    packaging:
+      enclosure: Superconducting sample enclosure inside absorber-lined radiation shields, box-in-a-box setup
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Enclosure inside an absorber-lined radiation shield and a Cryoperm layer, inside a further absorber-lined
+        radiation shield and a superconducting layer enclosing the mixing chamber. Everything inside the Cryoperm is
+        non-magnetic. Setup 1 lacked one absorber coating that setup 2 had.
 measurements:
 - device: D1
   quantity: T1

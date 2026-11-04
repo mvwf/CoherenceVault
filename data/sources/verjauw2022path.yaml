@@ -20,6 +20,130 @@ devices:
   freq_GHz_min: 2.3
   freq_GHz_max: 7.1
   n_devices: 15
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    details: Three designs, a two-pad transmon (TM, ref. 14) and two Xmon styles (XM1, XM2, ref. 49) with reduced gaps to
+      ground, so capacitor geometry differs between devices and is left out. Qubits targeted at 3 to 4 GHz with readout
+      resonators at 5 to 6 GHz and anharmonicities of 200 to 250 MHz. Excitation and readout pulses share the feedline, with
+      no charge or flux line. Junction areas per device in Supplementary Table 1.
+    data_location: Methods (Qubit measurement setup), Results, Supplementary Fig. 5 and Supplementary Table 1
+    source_version: VoR
+  fabrication:
+    data_location: Methods (Overlap Josephson junction fabrication process, Qubit measurement setup), Results (Overlap junction
+      fabrication), Supplementary Fig. 1 and Supplementary Table 1
+    source_version: VoR
+    substrate:
+      material: si
+      grade: intrinsic
+      preparation: [hf_dip]
+      details: 3 x 3 cm coupons diced from a 300 mm wafer at 3000 Ohm cm (3k) or a 100 mm wafer at > 20,000 Ohm cm (20k),
+        which differs between devices (Supplementary Table 1). Close-coupled HF wet etch of the native Si oxide, with air
+        exposure of the cleaned surface under 2 min.
+    base_film:
+      material: Al
+      deposition: rf_sputter
+      thickness_nm: 70
+      vendor_or_tool: Pfeiffer Spider 630
+      details: Magnetron rf sputtering at 0.5 nm/s. Capacitor pads, readout resonators, ground plane and the junction bottom
+        electrode are in this one layer.
+    patterning:
+      lithography: ebeam
+      details: 300 mm industry-grade e-beam tool with PMMA AR-P 630-670 positive resist. The bottom electrode etch differs
+        between devices (Supplementary Table 1), either a room-temperature wet etch in OPD5262 (2% TMAH) or an ICP dry etch with
+        SiCl4/He (Oxford PlasmaLab System100) that also recesses the Si slightly. A post-etch residue remover EKC265 reduces
+        resist and the Si-rich sidewall crust formed in the dry etch.
+    junction:
+      stack: Al/AlOx/Al
+      method: overlap
+      lithography: ebeam
+      deposition: sputter
+      tool: Pfeiffer Spider 630 (load lock Ar mill)
+      ion_clean: true
+      oxidation: Controlled dynamic oxidation at constant pressure
+      details: After resist strip, coupon-wide Ar milling in the sputter tool load lock (rf 100 W, about 1 nm/min Al etch rate)
+        timed to the duration that gives a short between TE and BE without oxidation. Barrier grown, then 50 nm Al top
+        electrode deposited without vacuum break and dry etched with ma-N 2400 negative resist. Targeted overlap areas 0.03 to
+        0.07 um2. The top electrode also forms a large (about 10 x 20 um) stray junction used as the galvanic contact to the
+        capacitor pad. Based on refs. 33 and 38.
+    packaging:
+      enclosure: Oxygen-free copper sample holder with a non-magnetic gold-plated copper PCB
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Surrounded by a copper radiation shield and two Cryoperm shields, at the mixing chamber (10 mK).
+- id: D2
+  type: josephson_junction
+  architecture: 2D
+  base_metal: Al
+  substrate: intrinsic Si, 3 kOhm cm (3k)
+  junction_stack: Al/AlOx/Al
+  junction_method: overlap, in situ Ar milling, dry subtractive etch
+  notes: Room-temperature test junction structures on die III of a dry-etched 3k coupon, arrays of 30 or 60 individual
+    junctions with areas from 0.03 to 0.125 um2 (SEM). At least 30 nominally identical junctions per RSD point. The
+    supplement fits RSD = sqrt(a/A^gamma + b) and finds b close to 0, so the spread is dominated by area variation.
+  fabrication:
+    data_location: Methods (Overlap Josephson junction fabrication process), Supplementary Figs. 1 and 2
+    source_version: VoR
+    substrate:
+      material: si
+      grade: intrinsic
+      resistivity_kohm_cm: 3
+      wafer_diameter_mm: 300
+      preparation: [hf_dip]
+    base_film:
+      material: Al
+      deposition: rf_sputter
+      thickness_nm: 70
+      vendor_or_tool: Pfeiffer Spider 630
+    patterning:
+      lithography: ebeam
+      etch: dry_chlorine
+      details: ICP dry etch with SiCl4/He (Oxford PlasmaLab System100), post-etch residue remover EKC265.
+    junction:
+      stack: Al/AlOx/Al
+      method: overlap
+      lithography: ebeam
+      deposition: sputter
+      ion_clean: true
+      oxidation: Controlled dynamic oxidation at constant pressure
+      details: Same process as the qubit junctions. Ar mill in the sputter tool load lock, dynamic oxidation, 50 nm Al top
+        electrode without vacuum break, dry-etched top electrode.
+- id: D3
+  type: josephson_junction
+  architecture: 2D
+  base_metal: Al
+  substrate: intrinsic Si, > 20 kOhm cm (20k)
+  junction_stack: Al/AlOx/Al
+  junction_method: overlap, in situ Ar milling, wet-etched bottom electrode
+  notes: Room-temperature test junction structures on a wet-etched 20k coupon (die I, Supplementary Fig. 2c). Test
+    junctions below y = 1 mm did not survive the bottom electrode wet etch.
+  fabrication:
+    data_location: Methods (Overlap Josephson junction fabrication process), Supplementary Figs. 1 and 2
+    source_version: VoR
+    substrate:
+      material: si
+      grade: intrinsic
+      resistivity_kohm_cm: 20
+      wafer_diameter_mm: 100
+      preparation: [hf_dip]
+    base_film:
+      material: Al
+      deposition: rf_sputter
+      thickness_nm: 70
+      vendor_or_tool: Pfeiffer Spider 630
+    patterning:
+      lithography: ebeam
+      etch: wet
+      details: Bottom electrode wet etched at room temperature in OPD5262 (2% TMAH).
+    junction:
+      stack: Al/AlOx/Al
+      method: overlap
+      lithography: ebeam
+      deposition: sputter
+      ion_clean: true
+      oxidation: Controlled dynamic oxidation at constant pressure
+      details: Same process as the qubit junctions. The top electrode is dry etched.
 measurements:
 - device: D1
   quantity: T1
@@ -56,3 +180,44 @@ measurements:
   statistic: single
   uncertainty: 0.003
   data_location: Main text
+- device: D2
+  quantity: Rn_RSD
+  value: 2
+  unit: percent
+  statistic: min
+  data_location: Main text (Overlap junction fabrication and room-temperature characterization) and Supplementary Fig. 2a
+  source_version: VoR
+  notes: Chip-level RSD of room-temperature junction resistance, range over junction areas.
+- device: D2
+  quantity: Rn_RSD
+  value: 5
+  unit: percent
+  statistic: max
+  data_location: Main text (Overlap junction fabrication and room-temperature characterization) and Supplementary Fig. 2a
+  source_version: VoR
+  notes: Chip-level RSD of room-temperature junction resistance, range over junction areas.
+- device: D2
+  quantity: yield
+  value: 99.8
+  unit: percent
+  statistic: reported
+  data_location: Main text (Overlap junction fabrication and room-temperature characterization)
+  source_version: VoR
+  notes: Junction yield for 3k dry etch samples with the optimized process.
+- device: D3
+  quantity: Rn_RSD
+  value: 4
+  unit: percent
+  statistic: min
+  data_location: Supplementary Fig. 2 caption
+  source_version: VoR
+  notes: Wet-etched devices, range stated as 4%-27% and attributed to poor process control. Not plotted in Supplementary
+    Fig. 2a.
+- device: D3
+  quantity: Rn_RSD
+  value: 27
+  unit: percent
+  statistic: max
+  data_location: Supplementary Fig. 2 caption
+  source_version: VoR
+  notes: Wet-etched devices, range stated as 4%-27%.

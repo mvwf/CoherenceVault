@@ -20,6 +20,59 @@ devices:
   freq_GHz_min: 2.8
   freq_GHz_max: 5.0
   n_devices: 38
+  qubit:
+    junction_config: single_junction
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    purcell_filter: false
+    details: Xmon transmon, a Josephson junction shunted by a large cross-type capacitor (w = g = 24 um), capacitively coupled
+      to the open end of a lambda/4 CPW resonator (w = g = 12 um) that is inductively coupled to the transmission line and
+      used for readout and control. No Purcell filter. Structures surrounded by 2 um square flux-trapping holes at 10 um
+      pitch.
+    data_location: Main text (Qubit coherence) and Methods (Device design and fabrication)
+    source_version: VoR
+  fabrication:
+    data_location: Methods (Device design and fabrication, Measurement setup), Acknowledgements
+    source_version: VoR
+    facility: Myfab Chalmers
+    substrate:
+      material: si
+      grade: high-resistivity intrinsic
+      resistivity_kohm_cm: 10
+      preparation: [hf_dip, in_situ_bake]
+      anneal_C: 300
+      details: Native oxide stripped in 2% aqueous HF and rinsed in DI water to leave an H-terminated surface. Loaded
+        immediately into the Plassys load-lock, heated to 300 C for 10 min and cooled to room temperature.
+    base_film:
+      material: Al
+      vendor_or_tool: Plassys MEB 550s evaporator
+      details: Al evaporated at 1 nm/s with the evaporation chamber at about 3e-8 mbar, no crucible liner (Al melted in the
+        water-cooled copper pocket), then the top surface oxidized in situ in the load-lock in a static oxidation step.
+        Film thickness differs between qubits, 150 nm (previous standard), 300 nm and 500 nm, and the device entry holds all
+        three.
+    patterning:
+      etch: wet
+      details: One optical lithography step defines all circuitry except the junctions, with a PMMA A2 plus S1805 resist stack
+        (PMMA protects the Al from the TMAH in MF319 developer). PMMA ashed in oxygen plasma, then wet etch in aluminum
+        etchant type A (phosphoric, nitric and acetic acids).
+    junction:
+      stack: Al/AlOx/Al
+      method: cross_type
+      lithography: ebeam
+      bandage: true
+      tool: Plassys MEB 550s evaporator
+      details: Patch-integrated cross-type technique adapted from ref. 50. MMA EL12 plus PMMA A6 resist, shadow evaporation
+        with planetary turn, 50 nm bottom electrode, 110 nm top electrode, and up to 300 nm Al patch layer. Liftoff in heated
+        Remover 1165, then acetone and IPA (ref. 51), which also removes the optical resist.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Liftoff in heated Remover 1165 followed by acetone and IPA.
+    packaging:
+      enclosure: Light-tight copper sample box on a copper tail at the mixing chamber
+      enclosure_material: cu
+      magnetic_shield: true
+      details: The copper tail is enclosed by a copper can coated inside with Stycast mixed with carbon and silicon carbide,
+        inside a Cryoperm magnetic shield. Bluefors LD250, about 10 mK.
 measurements:
 - device: D1
   quantity: T1

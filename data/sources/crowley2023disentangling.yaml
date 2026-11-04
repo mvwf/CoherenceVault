@@ -21,6 +21,52 @@ devices:
     Sub-devices F3b-001 to F3b-112 are the markers of Fig. 3(b), named by Q-Vault in order of decreasing
     p_MS then decreasing QTLS,0, because the paper does not name its devices. They mix CPW and LE resonators,
     which the figure does not distinguish.
+  fabrication:
+    data_location: Sec. II (Resonator fabrication and measurements), Appendix A 1 (Sample fabrication), A 2 (Surface
+      processing), A 3 (Measurement apparatus), Appendix J 1 to J 5 (etch type, packaging, annealing sapphire, surface
+      morphology, rapid thermal annealing), Acknowledgments
+    facility: Princeton Micro/Nano Fabrication Laboratory (acknowledged)
+    substrate:
+      material: sapphire
+      wafer_diameter_mm: 76.2
+      preparation: [piranha, in_situ_bake]
+      anneal_C: 850
+      details: 300 or 500 um thick (not resolved per device, so thickness_um is left out), 3 inch diameter (76.2 mm is the unit conversion). 2:1 H2SO4:H2O2 piranha for 20 min,
+        DI water and 2-propanol rinse, N2 dry, then heated in situ at 850 C before sputtering. Some wafers (BOE devices only,
+        Appendix J 3) were also treated in 146 C sulfuric acid for 20 min and annealed in an air furnace at 1100 C for 1 h
+        before deposition. Orientation not stated.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      deposition_temp_C: 750
+      thickness_nm: 200
+      vendor_or_tool: AJA Orion 8 (group-deposited films); some films deposited by Star Cryoelectronics
+      details: Epitaxial, <111> oriented single crystal, some films with a minority <110> component. 250 W (the appendix calls
+        it rf power in a dc magnetron system), 30 sccm Ar, ramp 1 C per minute to a steady 750 C, about 8 nm per minute.
+        Films come from the group or from Star Cryoelectronics (Appendix J 4), not resolved per device.
+    patterning:
+      lithography: laser_direct_write
+      details: Dehydration bake 110 C, AZ1518 (about 3 um), Heidelberg DL66+ laser writer, AZ300MIF develop, 110 C hard bake.
+        Each device is etched with one of three recipes, which this record does not resolve per device, so etch is left out.
+        Wet etch 1:1:1 HF:HNO3:H2O (Transene Tantalum Etchant 111) for 21 s; chlorine ICP-RIE (PlasmaTherm Takachi, 5.4
+        mTorr, 5 sccm Cl2, 5 sccm Ar, 500 W rf, 50 W bias, about 100 nm per minute); or fluorine dry etch in the same tool
+        (50 mTorr, 40 sccm CHF3, 15 sccm SF6, 10 sccm Ar, 100 W rf, 100 W bias).
+    post_treatment:
+      steps: [solvent_clean, piranha]
+      details: Remover PG at 80 C for 1 h and 2-propanol, AZ1518 protective coat for dicing into 10 or 7 mm chips, then Remover
+        PG at 80 C for 1 h, 2 min sonication each in toluene, acetone (some chips also methanol) and 2-propanol, then 2:1
+        H2SO4:H2O2 piranha for 20 min ("native" surface). The final surface treatment differs between sub-devices
+        (sub-device attribute surface_treatment) and is left out of steps. BOE is 10:1 BOE (Transene) at room temperature
+        without agitation for 20 min (BOE) or 120 min (long BOE). Triacid is 1:1:1 H2SO4, HNO3 and HClO4 refluxed for 2 h
+        then cooled 1 h. One device got a rapid thermal anneal before BOE (Appendix J 5).
+    packaging:
+      magnetic_shield: true
+      wirebonded: true
+      details: Bonded to a PCB with a Questar Q7800 wire bonder. Two package types, not resolved per device. One is a Cu-plated
+        PCB with a Cu puck and penny coated with 1 um of aluminum, the other a QDevil QCage.24 with an Au-plated PCB, with
+        bare copper or aluminum-flashed inner surfaces (Appendix J 2). Magnetic shield is a custom mu-metal can or a QDevil
+        QCan, with an Eccosorb filter inside the shield on each line. BlueFors XLD, base about 17 mK.
   sub_devices:
   - {label: F3b-001, attributes: {surface_treatment: boe, p_MS: 0.002207}}
   - {label: F3b-002, attributes: {surface_treatment: boe, p_MS: 0.002207}}

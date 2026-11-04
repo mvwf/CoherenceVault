@@ -19,6 +19,50 @@ devices:
   freq_GHz_min: 10
   freq_GHz_max: 11
   notes: Room-temperature sputtering
+  fabrication:
+    data_location: Sec. II A (Fabrication), Sec. III A (Measurement setup), Acknowledgments, Supplementary material Sec. I
+      (Fabrication process, Table S1) and Sec. II A (Setup, Fig. S1)
+    facility: Superconducting quantum circuit fabrication facility (Qufab), AIST
+    substrate:
+      material: si
+      orientation: (001)
+      grade: double-side polished, Miyoshi
+      resistivity_kohm_cm: 15
+      thickness_um: 300
+      wafer_diameter_mm: 76.2
+      preparation: [boe, ar_ion_clean]
+      details: Resistivity stated as > 15 kOhm cm. 3 inch wafers (76.2 mm is the unit conversion). 10:1 buffered HF (Stella
+        Chemifa) to remove the native oxide, then an in-situ argon ion clean in the sputter tool before deposition. The paper
+        attributes an amorphous Si layer at the film-substrate interface to this cleaning.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 200
+      base_pressure_torr: 1.1e-9
+      seed_layer: Nb, 6 nm
+      vendor_or_tool: Canon-Anelva C-7100 DC magnetron sputtering apparatus
+      details: Deposited on unheated substrates, Nb buffer then Ta without breaking vacuum. Table S1, Ta - 5N target, Kr 15
+        sccm, 0.05 Pa, 1000 W, 0.153 nm/s, base pressure 1.5e-7 Pa (1.1e-9 Torr is the unit conversion). Nb - 4N target, Ar 60
+        sccm, 0.1 Pa, 500 W, 0.035 nm/s, base pressure 2.2e-7 Pa.
+    patterning:
+      etch: dry_fluorine
+      details: UV photolithography, then reactive ion etching with CF4 (Samco RIE-10NR, CF4 50 sccm, 5.0 Pa, RF 100 W, about
+        70 nm/min for Ta and Nb). Center conductor 10 um, gap 6 um.
+    post_treatment:
+      steps: [oxygen_ash, solvent_clean]
+      details: Remaining resist removed by O2 plasma ashing and N-methylpyrrolidone, wafers coated with resist and diced into
+        5 x 5 mm2 chips, each chip cleaned in acetone and IPA baths with sonication before measurement. A separate alpha-Ta
+        chip, alpha-Ta (DHF), was also dipped in 50:1 diluted HF for 5 min (Sec. III B), and the beta-Ta and Nb comparison
+        chips are not device entries in this record.
+    packaging:
+      enclosure: Light-tight sample package of gold-plated oxygen-free copper with a PCB
+      enclosure_material: other
+      magnetic_shield: true
+      wirebonded: true
+      details: Gold-plated oxygen-free copper. Aluminum bond wires to the PCB and across the feed line to tie the ground planes.
+        Bluefors LD-250 dilution refrigerator, 10 to 15 mK.
 measurements:
 - device: D1
   quantity: Qi_SP

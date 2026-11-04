@@ -15,5 +15,41 @@ devices:
   base_metal: Ta (Nb seed)
   base_metal_phase: alpha
   substrate: Si
+  fabrication:
+    data_location: Methods (Fabrication, Device design and measurements), Introduction, Supplementary Fig. S2
+    source_version: VoR
+    substrate:
+      material: si
+      orientation: (001)
+      grade: high resistivity
+      resistivity_kohm_cm: 20
+      wafer_diameter_mm: 101.6
+      preparation: [boe]
+      details: 4 inch wafers (101.6 mm is the unit conversion), resistivity stated as > 20 kOhm cm. BOE 10:1 before deposition
+        to remove the native oxide.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 100
+      base_pressure_torr: 1.5e-9
+      seed_layer: Nb, 5 nm
+      vendor_or_tool: Angstrom Engineering magnetron DC sputtering system
+      details: The total film thickness is 100 nm including the 5 nm Nb buffer layer. Ta target 99.998% and Nb target 99.99%,
+        about 8 nm/min. Base pressure under 2e-7 Pa (1.5e-9 Torr is the unit conversion). The paper's high-temperature
+        comparison films (350 C at the substrate surface, no seed) are not a device entry in this record.
+    patterning:
+      lithography: laser_direct_write
+      etch: other
+      details: Oxygen plasma 10 min at 150 W, 140 C dehydration, vapor HMDS, 140 C bake, SPR955 resist baked at 100 C, direct
+        write optical lithography (Heidelberg MLA150), MF319 develop. Two-step etch, Ar milling then chlorine-based ICP-RIE
+        (etch other because the sequence combines ion_mill and dry_chlorine).
+    post_treatment:
+      steps: [oxygen_plasma, residue_remover, solvent_clean, oxygen_plasma, boe]
+      details: After etching, oxygen plasma then EKC chemical treatment. After dicing, measured chips were cleaned again with
+        acetone, IPA, oxygen plasma and a final BOE 10:1 before packaging.
+    notes: No package or sample holder is described. Chips are 10 mm x 10 mm with 12 side-coupled quarter-wave CPW resonators
+      and two design splits, w = 3 um and 30 um. Facility not named (authors at the AWS Center for Quantum Computing).
 measurements: []
 notes: Qualitative source. No numeric values in the version read. Re-extract from full text.

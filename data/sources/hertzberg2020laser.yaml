@@ -15,6 +15,67 @@ devices:
   architecture: 2D
   n_devices: 31
   notes: 36-qubit test chip, 31 tuned
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    details: Thirty-six identical fixed-frequency transmons on a 20 x 10 mm Si chip, each with a 500 x 320 um planar
+      capacitor and an Al/AlOx/Al junction of about 0.1 x 0.1 um designed for Ic about 30 nA. Each qubit has its own
+      half-wavelength CPW readout resonator, frequency-multiplexed in groups of 12 per feedline, and is not coupled
+      to other qubits. Design similar to ref. 27, anharmonicity about -330 MHz.
+    data_location: Fig. 1a caption, Methods (Chip fabrication)
+    source_version: VoR
+  fabrication:
+    data_location: Methods (Chip fabrication, Tuning using selective laser anneal), Fig. 1a and Fig. 2 captions
+    source_version: VoR
+    substrate:
+      material: si
+    base_film:
+      material: Nb
+      thickness_nm: 200
+      details: All microwave elements are Nb films about 200 nm thick.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: All junctions use identical e-beam lithographic patterns and are deposited simultaneously by double-angle
+        deposition and oxidation (ref. 50). Linear dimension about 100 nm, designed Ic about 30 nA.
+    post_treatment:
+      steps: [anneal]
+      details: Selective laser anneal of each qubit junction after fabrication (LASIQ) to raise Rn toward a target. 532 nm
+        frequency-doubled DPSS laser at about 1.7 to 2 W, shaped into four spots of about 4 um diameter that heat the
+        substrate around the junction without illuminating it directly, shutter exposures of 0.3 to 10 s. Rn is measured
+        by four-point probing of the capacitor pads at 25 C after each anneal until it is within 0.3% of target. 31 of 36
+        qubits were tuned. Rn can only be increased.
+    notes: 3 of 36 qubits were damaged during packaging, and 2 of the remaining 33 were left untuned as controls.
+- id: D2
+  type: josephson_junction
+  architecture: 2D
+  junction_stack: Al/AlOx/Al
+  n_devices: 31
+  notes: The junctions of the 31 tuned D1 qubits, Rn measured at room temperature (four-point probe on the capacitor
+    pads at 25 C, Methods) before and after laser anneal tuning. Separate calibration sets of 126 junctions (Rn shifts
+    up to 15% for 2 to 80 s at 1.6 to 2 W) and more than 300 junctions (tuned to targets 0.4 to 14.5% above initial
+    Rn, all within 0.3%) are described in Methods but give no further stored values.
+  fabrication:
+    data_location: Methods (Chip fabrication, Tuning using selective laser anneal)
+    source_version: VoR
+    substrate:
+      material: si
+    base_film:
+      material: Nb
+      thickness_nm: 200
+      details: All microwave elements are Nb films about 200 nm thick.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: Same junctions as the D1 qubits, identical e-beam patterns, deposited simultaneously by double-angle
+        deposition and oxidation (ref. 50).
+    post_treatment:
+      steps: [anneal]
+      details: Selective laser anneal (LASIQ), 532 nm at about 1.7 to 2 W in a four-spot pattern, iterated until Rn is
+        within 0.3% of target.
 measurements:
 - device: D1
   quantity: freq_RSD
@@ -30,3 +91,36 @@ measurements:
   statistic: reported
   data_location: Main text
   notes: After laser anneal, sigma 14.0 MHz
+- device: D2
+  quantity: Rn_RSD
+  value: 4.6
+  unit: percent
+  statistic: reported
+  data_location: Results (Frequency precision from transmon fabrication)
+  source_version: VoR
+  notes: As fabricated, sigma_R 365 Ohm relative to the median Rn, measured at room temperature after warming the qubits
+- device: D2
+  quantity: Rn_RSD
+  value: 0.61
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Results (Tuning using selective laser anneal)
+  source_version: VoR
+  notes: After laser anneal, sigma_R 51 Ohm about the two group medians (paper says about 0.61%)
+- device: D2
+  quantity: Rn
+  value: 7.984
+  unit: kOhm
+  statistic: median
+  data_location: Results (Tuning using selective laser anneal)
+  source_version: VoR
+  notes: After laser anneal, group of 16 junctions
+- device: D2
+  quantity: Rn
+  value: 8.798
+  unit: kOhm
+  statistic: median
+  data_location: Results (Tuning using selective laser anneal)
+  source_version: VoR
+  notes: After laser anneal, group of 15 junctions

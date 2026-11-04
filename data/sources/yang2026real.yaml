@@ -23,6 +23,27 @@ devices:
     e-beam system. Measured in a BlueFors XLD400 with a Quantum Machines OPX. Qubit frequencies are not
     stated. Table I lists nine interleaved datasets on qubits 1 to 5, 10 to 91 hours each. The text gives
     no mean or median T1 or T2E, so the only numbers are digitized.
+  qubit:
+    tunability: fixed_frequency
+    details: Fixed-frequency Ta-on-Si transmons read out dispersively through a readout resonator with active reset.
+      The paper does not describe the qubit layout, capacitor or readout circuit beyond this.
+    data_location: Introduction, Appendix A
+  fabrication:
+    data_location: Appendix A 1 (Device Fabrication and Measurement Apparatus), Introduction
+    substrate:
+      material: si
+      details: Ta-on-Si. The introduction describes Ta-on-Si transmons on a high-purity silicon substrate in refs. 14 to 16.
+    base_film:
+      material: Ta
+    junction:
+      stack: Al/AlOx/Al
+      deposition: ebeam_evaporation
+      tool: Plassys UHV electron-beam evaporation system
+      uhv: true
+    notes: Appendix A says the device fabrication and packaging procedures are identical to those in Bland et al. (ref. 14,
+      Q-Vault bland2025transmons). That recipe is not copied here. The only process facts this paper adds are the Plassys
+      UHV e-beam Al/AlOx evaporation for the junctions. Measured in a BlueFors XLD400 (wiring in Fig. S1). The
+      acknowledgments cite the Princeton Micro/Nano Fabrication Laboratory.
   labels: ['1', '2', '3', '4', '5']
 measurements: []
 series:

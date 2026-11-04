@@ -16,6 +16,66 @@ devices:
   base_metal: Al
   substrate: Si
   notes: Best-performing process
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: single_pad
+    readout: planar_resonator
+    details: Six uncoupled, single-ended transmons per chip with a large island-to-ground gap (130 um on all sides except
+      30 um where the JJ sits). Each has a dedicated readout resonator coupled to a common feedline in a hanger geometry.
+      Target Jc about 1 uA/um2 with JJ lengths of 100 to 150 nm and a fixed 200 nm overlap, giving qubit frequencies of
+      3 to 3.5 GHz.
+    data_location: Sections II and III, Fig. 3a caption
+  fabrication:
+    data_location: Section II (Qubit fabrication), Fig. 2, Section III, Appendices A and B
+    substrate:
+      material: si
+      orientation: (100)
+      grade: Undoped float-zone, prime grade, double-side polished
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 50
+      preparation: [piranha, hf_dip]
+      details: Resistivity stated as > 10 kOhm cm. 50:50 H2SO4:H2O2 piranha for 15 min, then a 2 min dip in 1:49 HF:H2O
+        to remove the native oxide.
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 250
+      details: Deposited at ultra-high vacuum in an MBE system.
+    patterning:
+      lithography: other
+      etch: wet
+      details: Optical lithography (tool not stated) with Merck AZ1512, wet etch in Transene Aluminum Etchant Type A,
+        stripped in room-temperature acetone. Ti/Pt (20 nm/100 nm) e-beam alignment marks by liftoff in Remover 1165.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550SL3
+      ion_clean: true
+      bandage: false
+      oxidation: Static oxidation in a separate chamber with pure semiconductor-grade oxygen to a dose for the target Jc,
+        then a controlled capping oxidation after the counter-electrode
+      details: This device entry is Process E of Table I, pad etch plus pre-JJ Ar ion mill and no straps. MMA(8.5)MAA EL-11
+        (450 nm, vacuum baked 170 C for 150 min), tensile-stressed Ge (100 nm) and ZEP520A trilayer, Raith EBPG 5200 at
+        100 nA and 1 nA, ZED-N50 develop, CF4 RIE of the Ge, isotropic O2 plasma undercut of the MMA, step-height
+        profilometry to set the deposition angles, high-power O2 plasma descum. Pad etch (Transene Silox Vapox III,
+        HF, ammonium fluoride and acetic acid with Al corrosion inhibitors) for 10 s before loading. In vacuo Ar ion mill
+        at 175 V grid voltage and 50 mA for 75 s at about 1e-4 Torr. 30 nm Al on an unheated holder, oxidation (10 mTorr to
+        100 Torr depending on target Jc, all devices targeted Jc about 1 uA/um2), 160 nm Al at the opposite angle,
+        capping oxidation. Liftoff in acetone at 50 C without sonication. Other process splits (Table I) used 1% HF
+        instead, no treatment, no ion mill, or Al straps.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Photolithography-defined Al air-bridges come last. Wafers are diced under a protective resist coating,
+        removed with acetone and IPA before packaging.
+    packaging:
+      enclosure: Two-port microwave package machined from 6061 Al, signals routed via Au-patterned alumina interposers
+      enclosure_material: al
+      wirebonded: true
+      details: Thermally anchored to the mixing chamber stage of a dilution refrigerator at 10 to 15 mK. Four
+        functionally equivalent refrigerators were used.
 measurements:
 - device: D1
   quantity: T1

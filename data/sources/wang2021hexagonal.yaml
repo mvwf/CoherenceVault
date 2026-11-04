@@ -16,6 +16,40 @@ devices:
   base_metal: NbSe2 (capacitor)
   junction_stack: Al/AlOx/Al
   notes: NbSe2-hBN-NbSe2 parallel-plate capacitor; hBN loss tangent ~mid 1e-6
+  qubit:
+    tunability: mixed
+    capacitor_geometry: parallel_plate
+    readout: planar_resonator
+    details: PPC-shunted transmons with a NbSe2-hBN-NbSe2 parallel-plate capacitor (target 90 fF, hBN 10 to 30 nm thick,
+      plate overlap 27 to 80 um2), three per chip next to one conventional Al Xmon, each with its own readout resonator
+      on a common feedline. Table 1 has fixed-frequency (NT) and flux-tunable (T) devices. The flux-tunable qubit uses a
+      SQUID of Al/AlOx/Al junctions (Fig. 3B). The junction layout of the fixed-frequency qubits is not stated, so
+      junction_config is left out.
+    data_location: Main text (PPC-shunted transmon section), Fig. 3 caption, Table 1
+  fabrication:
+    data_location: Supplementary Information Section 1 (Device Fabrication), main text, Fig. 3 caption
+    substrate:
+      material: si
+      grade: highly resistive
+    base_film:
+      material: Al
+      thickness_nm: 250
+      details: Details of the aluminium process are in ref. 1 of the Supplementary Information.
+    patterning:
+      lithography: other
+      details: The PPC-shunted transmon chips use standard photolithography (tool not stated). The resonator chips were
+        patterned by maskless direct-write lithography (Heidelberg MLA150). Etch not stated.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      ion_clean: true
+      details: Double-angled shadow evaporation of aluminium, details in ref. 1 of the Supplementary Information. The
+        junctions are pre-fabricated before the vdW transfer. ion_clean refers to the in-situ ion mill before the Al
+        bridging layer that connects the NbSe2 plates to the pre-fabricated Al circuit and junction electrode.
+    notes: The parallel-plate capacitor is a NbSe2-hBN-NbSe2 stack made by mechanical exfoliation and dry polymer-based
+      assembly in an argon-filled dry box, transferred onto the pre-patterned Al chip, then bridged to the Al meander
+      inductor, ground plane and junction electrode by in-situ ion mill and Al deposition. hBN thickness from AFM (Table 1).
+      The fabrication involves a series of thermal cycling and nanofabrication steps (main text). No packaging stated.
 measurements:
 - device: D1
   quantity: T1

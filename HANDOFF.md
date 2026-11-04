@@ -3,6 +3,25 @@
 Prepared 2026-10-29 at the end of a claude.ai session with Mattias Fitzpatrick. This file says what
 exists, what is trustworthy, what is not yet, and what to do first. Read it together with `CLAUDE.md`.
 
+## Work in progress (updated 2026-11-04)
+
+**Fabrication backfill.** The `qubit` and `fabrication` device blocks and the `josephson_junction` device type
+were added on 2026-11-04 (PR #31), with four pilot records. The other records are being filled in batches
+on the branch `backfill/fabrication`, following `docs/FABRICATION_BACKFILL.md`. To see where it stands:
+
+```bash
+python scripts/vor_queue.py && grep ',fabrication,' logs/vor_queue.csv   # records still to do
+cat logs/fabrication_backfill.csv                                      # what each worker read, skipped and flagged
+```
+
+To continue, give each worker (a curator or a Claude agent) that procedure, a batch of citekeys from the
+first list, a scratch folder and an arXiv lock file. Then validate, build and commit each batch with its
+log rows. Rows with status `partial` or `skipped`, and every `flags` entry, need a person to look at them.
+
+**Next after the backfill.** Run a literature search for Josephson junction papers (oxidation, aging,
+variability, critical-current noise, junction TLS) into `bib/candidates.bib`, and curate them as
+`josephson_junction` devices.
+
 ## What exists
 
 * **49 literature sources** in `data/sources/*.yaml`, with 60 device entries and 147 measurements,

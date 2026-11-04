@@ -12,6 +12,58 @@ curation:
 devices:
 - id: D1
   type: fluxonium
+  qubit:
+    tunability: flux_tunable
+    superinductance: junction_array
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    details: Nine devices (A to I, Table I). A simple dipolar antenna attached to the small junction provides most of the
+      capacitance. The inductance is a linear chain of N = 100 to 400 Josephson junctions of about 1 um2 each. Device C
+      has a split junction (dc SQUID) measured at the double sweet spot, all other devices a single small junction, so
+      junction_config is left out. Qubits couple capacitively to a 3D copper box mode near 7.5 GHz (kappa/2pi about 15 MHz
+      for A to H, about 4 MHz for I). Devices G to I have smaller antennas (g/2pi about 40 MHz versus 70 MHz). Operated at
+      half-integer flux, flux bias from a superconducting coil.
+    data_location: Sec. III (Experiment), Fig. 1, Table I, Appendix 1 (Circuit QED), Fig. 5
+    source_version: VoR
+  fabrication:
+    data_location: Sec. III (Experiment), Appendix 7 (Step-by-step fabrication procedure) and Appendix 8 (Low-temperature
+      measurement setup)
+    source_version: VoR
+    substrate:
+      material: si
+      preparation: [solvent_clean]
+      details: High-resistivity silicon covered by a native oxide. Cleaved into 9 x 4 mm chips, sonicated 3 min in acetone
+        and then in IPA, N2 dry. Device I was also cleaned in buffer oxide etch before these steps, described as a dip
+        before spinning resist.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      vendor_or_tool: Plassys evaporator
+      details: The whole circuit is made in one step by Dolan-bridge double-angle evaporation, about 20 nm then about 40 nm
+        Al, so the base film and junctions are one layer. Load lock pumped 20 h and checked to reach 1.3e-7 mbar.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: MMA EL 13 (5000 rpm, 180 C 1 min) and 950 PMMA A3 (4000 rpm, 180 C 30 min). 100 kV ELS Elionix at 1 nA,
+        except device C written with a 20 kV converted SEM. Develop 2 min in 3:1 IPA:DI at 6 C. Liftoff in acetone at 60 C
+        for 3 h, 5 s sonication, 10 s IPA sonication, N2 dry.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys evaporator
+      ion_clean: true
+      oxidation: 10 min at 100 mbar, then 20 min at 10 mbar after the second Al layer
+      details: 20 s argon descum at each angle (23.83 deg), titanium at 0.1 nm/s for 2 min, about 20 nm Al at 1 nm/s at
+        23.83 deg, oxidation, about 40 nm Al at 1 nm/s at -23.83 deg, second oxidation. Chain junctions are about 1 um2 and
+        are made in the same step.
+    packaging:
+      enclosure: Copper box resonator (3D copper cavity), chip held with pressed indium
+      enclosure_material: cu
+      magnetic_shield: true
+      details: Cavity on a cold finger inside a single cylindrical cryogenic Cryoperm shield. Gold-plated radiation shield
+        below the 20 mK stage.
 measurements:
 - device: D1
   quantity: T2

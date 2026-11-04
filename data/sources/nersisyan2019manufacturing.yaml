@@ -18,6 +18,53 @@ devices:
   junction_stack: Al/AlOx/Al
   n_devices: 8
   notes: Control process
+  qubit:
+    readout: planar_resonator
+    details: Qubit test design with eight transmon qubits per 5.3 x 5.3 mm2 device, each capacitively coupled to a
+      coplanar waveguide resonator. Two sets of four resonators are inductively coupled to two parallel transmission
+      lines. Qubit frequencies 3.8 to 4.2 GHz with a nominal 50 MHz detuning between neighbours. Control group Qd1 in Table I.
+    data_location: Supplementary Section I (Device design and measurement setup), Fig. S1b, Table I caption
+    source_version: arXiv:1901.08042v1
+  fabrication:
+    data_location: Main text Sec. II and Fig. 1, Table I (Qd1, control substrate, tapered etch, medium overlay), Supplementary Sections I and II
+    source_version: arXiv:1901.08042v1
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      preparation: [other, boe]
+      details: High-resistivity Si (rho >= 10 kOhm cm). Cleaned following Kern (J. Electrochem. Soc. 137, 1887 (1990)),
+        then BOE 5:1 for two minutes to remove the native oxide.
+    base_film:
+      material: Nb
+      deposition: other
+      thickness_nm: 200
+      details: Physical vapor deposition (PVD) at 350 W, 99.999% purity Nb. The kind of PVD is not stated.
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Optical lithography with 7.3 um positive AZ9260 resist (used for the tapered and isotropic etches). SF6 RIE
+        timed to stop on Si for the tapered profile, over-etch into Si below 200 nm by cross-sectional SEM. The general
+        RIE recipe range is 3 to 5.5 min, 10 to 200 mTorr, 100 to 150 W.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      ion_clean: true
+      bandage: false
+      oxidation: Controlled oxidation between the two Al layers, no recipe given
+      details: MMA and PMMA bilayer, +/-40 deg double-angle evaporation of 30 nm and 50 nm Al. Contact to the Nb is made by an
+        Al overlay defined in the same deposition, with in situ ion milling (160 V, 10 mA) before deposition. The overlay
+        also forms the junction leads. Medium overlay (8000 um2) for Qd1 (Table I, MO).
+    post_treatment:
+      steps: [oxygen_ash, boe]
+      details: After the base-layer etch the resist is stripped, then oxygen plasma ashing (2 min, 150 W, 12 mTorr) and a
+        second BOE immersion, before the junction step.
+    packaging:
+      enclosure: Sample holder holding three 5.3 x 5.3 mm2 samples, anchored to the dilution refrigerator bottom plate
+      magnetic_shield: true
+      ir_shielding: true
+      details: One superconducting and two Cryoperm cans, and an internal copper can coated with a blackbody absorber.
+    notes: The acknowledgements credit process development at the Fab-1 facility at Rigetti Computing.
 - id: D2
   type: transmon
   architecture: 2D
@@ -26,6 +73,53 @@ devices:
   junction_stack: Al/AlOx/Al
   n_devices: 24
   notes: HMDS-treated
+  qubit:
+    readout: planar_resonator
+    details: Qubit test design with eight transmon qubits per 5.3 x 5.3 mm2 device, each capacitively coupled to a
+      coplanar waveguide resonator. Two sets of four resonators are inductively coupled to two parallel transmission
+      lines. Qubit frequencies 3.8 to 4.2 GHz with a nominal 50 MHz detuning between neighbours. HMDS group Qd2 to Qd4 in Table I.
+    data_location: Supplementary Section I (Device design and measurement setup), Fig. S1b, Table I caption
+    source_version: arXiv:1901.08042v1
+  fabrication:
+    data_location: Main text Sec. II and Fig. 1, Table I (Qd2 to Qd4, HMDS, tapered etch, medium overlay), Supplementary Sections I and II
+    source_version: arXiv:1901.08042v1
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      preparation: [other, boe, other]
+      details: High-resistivity Si (rho >= 10 kOhm cm). Cleaned following Kern (J. Electrochem. Soc. 137, 1887 (1990)),
+        then BOE 5:1 for two minutes to remove the native oxide. Then HMDS passivation for ten minutes on a 120 C hot plate (the last other).
+    base_film:
+      material: Nb
+      deposition: other
+      thickness_nm: 200
+      details: Physical vapor deposition (PVD) at 350 W, 99.999% purity Nb. The kind of PVD is not stated.
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Optical lithography with 7.3 um positive AZ9260 resist (used for the tapered and isotropic etches). SF6 RIE
+        timed to stop on Si for the tapered profile, over-etch into Si below 200 nm by cross-sectional SEM. The general
+        RIE recipe range is 3 to 5.5 min, 10 to 200 mTorr, 100 to 150 W.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      ion_clean: true
+      bandage: false
+      oxidation: Controlled oxidation between the two Al layers, no recipe given
+      details: MMA and PMMA bilayer, +/-40 deg double-angle evaporation of 30 nm and 50 nm Al. Contact to the Nb is made by an
+        Al overlay defined in the same deposition, with in situ ion milling (160 V, 10 mA) before deposition. The overlay
+        also forms the junction leads. Medium overlay (8000 um2) for Qd2 to Qd4 (Table I, MO).
+    post_treatment:
+      steps: [oxygen_ash, boe]
+      details: After the base-layer etch the resist is stripped, then oxygen plasma ashing (2 min, 150 W, 12 mTorr) and a
+        second BOE immersion, before the junction step.
+    packaging:
+      enclosure: Sample holder holding three 5.3 x 5.3 mm2 samples, anchored to the dilution refrigerator bottom plate
+      magnetic_shield: true
+      ir_shielding: true
+      details: One superconducting and two Cryoperm cans, and an internal copper can coated with a blackbody absorber.
+    notes: The acknowledgements credit process development at the Fab-1 facility at Rigetti Computing.
 - id: D3
   type: transmon
   architecture: 2D
@@ -34,6 +128,54 @@ devices:
   junction_stack: Al/AlOx/Al
   n_devices: 24
   notes: End-to-end optimized process
+  qubit:
+    readout: planar_resonator
+    details: Qubit test design with eight transmon qubits per 5.3 x 5.3 mm2 device, each capacitively coupled to a
+      coplanar waveguide resonator. Two sets of four resonators are inductively coupled to two parallel transmission
+      lines. Qubit frequencies 3.8 to 4.2 GHz with a nominal 50 MHz detuning between neighbours. This entry is matched to the HMDS bandage
+      devices ion milled at 200 V (Table I Qd12 to Qd15), whose T1 = 76 +/- 13 us equals the end-to-end value.
+    data_location: Supplementary Section I (Device design and measurement setup), Fig. S1b, Table I caption
+    source_version: arXiv:1901.08042v1
+  fabrication:
+    data_location: Main text Sec. II and Fig. 1, Table I (Qd12 to Qd15, HMDS, tapered etch, bandage with 200 V ion mill), Supplementary Sections I and II
+    source_version: arXiv:1901.08042v1
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      preparation: [other, boe, other]
+      details: High-resistivity Si (rho >= 10 kOhm cm). Cleaned following Kern (J. Electrochem. Soc. 137, 1887 (1990)),
+        then BOE 5:1 for two minutes to remove the native oxide. Then HMDS passivation for ten minutes on a 120 C hot plate (the last other).
+    base_film:
+      material: Nb
+      deposition: other
+      thickness_nm: 200
+      details: Physical vapor deposition (PVD) at 350 W, 99.999% purity Nb. The kind of PVD is not stated.
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Optical lithography with 7.3 um positive AZ9260 resist (used for the tapered and isotropic etches). SF6 RIE
+        timed to stop on Si for the tapered profile, over-etch into Si below 200 nm by cross-sectional SEM. The general
+        RIE recipe range is 3 to 5.5 min, 10 to 200 mTorr, 100 to 150 W.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      ion_clean: true
+      bandage: true
+      oxidation: Controlled oxidation between the two Al layers, no recipe given
+      details: MMA and PMMA bilayer, +/-40 deg double-angle evaporation of 30 nm and 50 nm Al. A second e-beam lithography
+        step opens a small area at the Al-Nb border, in situ ion milling for four minutes at 200 V and 30 mA removes the
+        Nb oxide, then 250 nm Al is lifted off as the bandage, similar to Dunsworth et al. (ref. 22).
+    post_treatment:
+      steps: [oxygen_ash, boe]
+      details: After the base-layer etch the resist is stripped, then oxygen plasma ashing (2 min, 150 W, 12 mTorr) and a
+        second BOE immersion, before the junction step.
+    packaging:
+      enclosure: Sample holder holding three 5.3 x 5.3 mm2 samples, anchored to the dilution refrigerator bottom plate
+      magnetic_shield: true
+      ir_shielding: true
+      details: One superconducting and two Cryoperm cans, and an internal copper can coated with a blackbody absorber.
+    notes: The acknowledgements credit process development at the Fab-1 facility at Rigetti Computing.
 measurements:
 - device: D1
   quantity: T1

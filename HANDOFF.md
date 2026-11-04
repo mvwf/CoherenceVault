@@ -5,18 +5,27 @@ exists, what is trustworthy, what is not yet, and what to do first. Read it toge
 
 ## Work in progress (updated 2026-11-04)
 
-**Fabrication backfill.** The `qubit` and `fabrication` device blocks and the `josephson_junction` device type
-were added on 2026-11-04 (PR #31), with four pilot records. The other records are being filled in batches
-on the branch `backfill/fabrication`, following `docs/FABRICATION_BACKFILL.md`. To see where it stands:
+**Fabrication backfill.** Finished on 2026-11-04 (PR #32, branch `backfill/fabrication`). All 47 records
+were read again for their methods: 44 are complete and 3 are partial because the paper describes no process
+(carroll2021dynamics, gustavsson2016suppressing, ding2023high). These 3 stay on the `fabrication` task list.
+The workers also added junction devices and values for hertzberg2020laser, kim2021enhanced, kreikebaum2019improving,
+mamin2021merged, stehli2020coherent and verjauw2022path. Every row of `logs/fabrication_backfill.csv` with a
+`flags` entry needs a person to look at it. The flags fall into four groups:
 
-```bash
-python scripts/vor_queue.py && grep ',fabrication,' logs/vor_queue.csv   # records still to do
-cat logs/fabrication_backfill.csv                                      # what each worker read, skipped and flagged
-```
+* Existing numbers that disagree with the version the worker read (read2022precision, altoe2020localization,
+  nguyen2018high, nersisyan2019manufacturing, chang2013improved, bal2023systematic). Each needs the superseded
+  procedure of `CLAUDE.md` rule 3, not an edit.
+* Records still at Tier D although the full text has now been read, with more numbers to extract (barends2013coherent,
+  klimov2018fluctuations, rigetti2012superconducting, gingras2025improving, wang2021hexagonal, olszewski2025low,
+  tuokkola2024methods, lozano2022manufacturing, marcaud2025low, carroll2021dynamics).
+* Metadata fixes. Missing institutions or ones marked "(verify)", `curation.source_version` without a vN, and
+  device types to revisit (kim2021enhanced D1 is a flux qubit, kreikebaum2019improving D1 is single junctions).
+* Proposed vocabulary. au_plated_cu, flip-chip packaging, hmds and uv_ozone steps, a generic optical lithography
+  value, bulk-cavity terms (bulk material, BCP, electropolish, vacuum anneal, RRR), kOhm um2 for RA, and a field for
+  cryogenic growth temperature.
 
-To continue, give each worker (a curator or a Claude agent) that procedure, a batch of citekeys from the
-first list, a scratch folder and an arXiv lock file. Then validate, build and commit each batch with its
-log rows. Rows with status `partial` or `skipped`, and every `flags` entry, need a person to look at them.
+To continue an unfinished backfill in future (for example after new records arrive), follow
+`docs/FABRICATION_BACKFILL.md` with the records listed by `grep ',fabrication,' logs/vor_queue.csv`.
 
 **Next after the backfill.** Run a literature search for Josephson junction papers (oxidation, aging,
 variability, critical-current noise, junction TLS) into `bib/candidates.bib`, and curate them as

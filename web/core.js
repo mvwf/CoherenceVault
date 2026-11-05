@@ -155,6 +155,7 @@ function loadBundle() {
   QV.sourceMap = Object.fromEntries(QV.sources.map(s => [s.citekey, s]));
   QV.subDevices = QV.csv("data/build/qvault_sub_devices.csv");
   QV.devices = QV.csv("data/build/qvault_devices.csv");
+  QV.setupParts = QV.csv("data/build/qvault_setup_parts.csv");
   QV.tasks = QV.csv("logs/vor_queue.csv");
   QV.curationLog = QV.csv("logs/curation_log.csv");
   QV.versionLog = QV.csv("logs/version_log.csv");
@@ -210,6 +211,7 @@ async function getSQL() {
     series_points_flat: "data/build/qvault_series_points.csv",
     sources: "data/build/qvault_sources.csv",
     sub_devices: "data/build/qvault_sub_devices.csv",
+    setup_parts: "data/build/qvault_setup_parts.csv",
     devices: "data/build/qvault_devices.csv",
     series_summary: "data/build/qvault_series_summary.csv",
     vor_queue: "logs/vor_queue.csv",

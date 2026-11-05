@@ -47,6 +47,10 @@ function designSection(key, rec, s) {
       return h("article.fab-card.empty", {}, head, h("p.muted", {}, "How this device was made is not recorded yet. ",
         h("a", { href: `#/edit/${encodeURIComponent(key)}` }, "Add it in the editor"), "."));
     const parts = [head];
+    const isQubit = QUBIT_TYPES().includes(d.type), jMethod = d.fabrication?.junction?.method;
+    if (isQubit || jMethod)
+      parts.push(h("div.sketches", {}, isQubit ? h("figure", {}, deviceSketch(d), h("figcaption.small.muted", {}, "Design sketch, not to scale")) : null,
+        jMethod ? h("figure", {}, junctionSketch(jMethod), h("figcaption.small.muted", {}, "Junction style, top view")) : null));
     if (d.qubit) parts.push(h("section", {}, h("h4", {}, "Qubit design"), fabList(d.qubit, QV.vocab.qubit_fields), whereLine(s, d.qubit, cur)));
     const f = d.fabrication;
     if (f) {
@@ -165,6 +169,10 @@ route("fabrication", (main, _args, params) => {
     h("p.muted", {}, `Recorded for ${withQubit.length} of ${qubits.length} qubit entries so far.`),
     h("div.facet-grid", {}, QUBIT_FACETS.map(([k, label]) => facetPanel(label, `qubit_${k}`, withQubit))),
 
+    h("h2", {}, "Design gallery"),
+    h("p.muted", {}, "A sketch of every qubit with a design record, drawn from its fields (not to scale). Dashed shapes are parts the paper does not state. Click one to open the paper."),
+    designGallery(withQubit),
+
     h("h2", {}, "Josephson junctions"),
     h("p.muted", {}, "Junction numbers from every paper, whether the junctions were measured on their own (test structures, arrays) or inside a qubit. How each junction was made is in the device's fabrication record."),
     junctionTable(),
@@ -198,4 +206,16 @@ function junctionTable() {
     ["value_si", "Value", r => `${r.qualifier || ""}${fmt(r.value)}${r.uncertainty ? " ± " + fmt(r.uncertainty) : ""} ${r.unit === "1" ? "" : r.unit}`],
     ["statistic", "Statistic"], ["age", "Age"], ["method", "Junction method"], ["data_location", "Where"],
     ["notes", "Notes", r => h("small", {}, r.notes)]], { limit: 25, onRow: r => go(`paper/${r.citekey}`) });
+}
+
+// Sketches of every qubit with a design record. The flat device rows are joined back to their records for the drawing.
+function designGallery(rows) {
+  if (!rows.length) return h("p.muted", {}, "No design records yet.");
+  return h("div.design-gallery", {}, rows.map(r => {
+    const d = (QV.record(r.citekey)?.devices || []).find(x => x.id === r.device_id);
+    if (!d) return null;
+    return h("a.panel.design-thumb", { href: `#/paper/${encodeURIComponent(r.citekey)}`, title: d.qubit?.details || "" },
+      deviceSketch(d), h("p.small", {}, h("b", {}, r.citekey), ` · ${r.device_id} · ${words(r.type)}`),
+      h("p.small.muted", {}, [r.qubit_capacitor_geometry, r.qubit_junction_config, r.qubit_tunability].filter(Boolean).map(words).join(" · ")));
+  }));
 }

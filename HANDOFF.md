@@ -28,6 +28,12 @@ mamin2021merged, stehli2020coherent and verjauw2022path. Every row of `logs/fabr
 To continue an unfinished backfill in future (for example after new records arrive), follow
 `docs/FABRICATION_BACKFILL.md` with the records listed by `grep ',fabrication,' logs/vor_queue.csv`.
 
+**Measurement setups and design sketches.** Added on 2026-11-04 (branch `feature/setup-and-design-diagrams`).
+Records can now carry a `setups` list with the cryostat wiring part by part, and the website draws it (paper
+pages and `#/setups`), together with a design sketch of every qubit and a junction-style sketch. Pilots:
+joshi2026beta, place2020new and bal2023systematic. The remaining records are the `setup` task in
+`logs/vor_queue.csv`. A backfill of them can follow `docs/FABRICATION_BACKFILL.md` with its own log.
+
 **Next after the backfill.** Run a literature search for Josephson junction papers (oxidation, aging,
 variability, critical-current noise, junction TLS) into `bib/candidates.bib`, and curate them as
 `josephson_junction` devices.

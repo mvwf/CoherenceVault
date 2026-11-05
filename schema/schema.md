@@ -178,6 +178,44 @@ per-junction table is a `per_device` series whose sub-devices carry `junction_ar
 `Rn_change` in percent, negative for a decrease, with `conditions: {days_after_fab: 146}`. It is the one
 kind of value that may be negative, because its vocabulary entry says `signed: true`.
 
+## Measurement setups
+
+The cryostat wiring goes in an optional top-level `setups` list, one entry per wiring the paper draws or
+describes. The website draws a cryostat diagram from it, so every paper's wiring looks the same.
+
+```yaml
+setups:
+- id: W1
+  devices: [D1]                      # device ids measured in this setup (required)
+  fridge: Bluefors XLD400 or LD400
+  base_temperature_mK: 10            # only a single stated number; a range goes in details
+  shielding: [magnetic_shield, ir_shield]
+  data_location: Supplement Section S3, Figure S2   # required
+  source_version: VoR                # when it differs from curation.source_version
+  details: anything else in the paper's words
+  lines:
+  - role: input                      # input (drive and readout on one line), drive, readout_input, output, flux, pump, other
+    label: IN                        # the line's name in the figure
+    stated_attenuation_dB: 66        # the paper's own total, often the only number given
+    parts:                           # in signal order: room temperature to sample, or sample up for output
+    - {stage: 4K, part: attenuator, dB: 10, model: XMA 2082-6418-10-CRYO}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: sample, part: ir_filter}
+```
+
+Stages are `room_temperature`, `50K`, `4K`, `still`, `cold_plate`, `mxc`, `sample` and `not_stated`, and
+parts are listed under `setup_parts` in `schema/vocab.yaml`. A part has `count` for identical parts in a
+row, `optional: true` when it is used in only some measurements, and `gain_dB` for a stated amplifier gain.
+Isolation of an isolator goes in `details`, so that `dB` on a line is always attenuation or coupling.
+When a figure draws parts between plate lines, say in `details` how you assigned them to stages. Sums such
+as the total of the listed attenuators are drawn by the website and never stored. `build.py` writes one row
+per part to `qvault_setup_parts.csv` (table `setup_parts`), and `vor_queue.py` lists a `setup` task for
+every record with a measured device that is in no setup.
+
+The `qubit` block also takes stated design dimensions (`pad_length_um`, `pad_width_um`, `pad_gap_um`,
+`n_array_junctions`), which label the website's design sketch. Dimensions that differ between sub-devices
+go in their attributes instead.
+
 ## Rules the validator enforces
 
 * Required source keys are `citekey`, `curation`, `devices` and `measurements`.

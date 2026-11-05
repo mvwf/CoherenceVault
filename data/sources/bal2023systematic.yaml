@@ -71,6 +71,47 @@ devices:
         superconducting and cryoperm cans with a blackbody absorber.
     notes: Both abstract T1 values in this record (median above 300 us, maximum up to 600 us) come from Ta-capped Nb on
       sapphire, geometry B (main text, Fig. 4).
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [magnetic_shield, ir_shield]
+  details: Fridge for the sapphire devices, which carry both T1 values of this record. All qubit enclosures and
+    Eccosorb filters sit inside magnetic shielding and are wired to cryogenic switches on the mixing stage, so all
+    qubits share one input and one output line. The 52 dB of attenuation is distributed across stages that are not
+    listed. The HEMT is on the 3K stage, drawn here as 4K. K&L low-pass filters remove noise above 10 GHz, their lines
+    and stages are not stated.
+  data_location: Supplementary Methods (Qubit Measurement Setup and Method)
+  source_version: VoR
+  lines:
+  - role: input
+    stated_attenuation_dB: 52
+    parts:
+    - {stage: mxc, part: switch, details: Cryogenic switch on the mixing stage selects the qubit}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: output
+    parts:
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: switch}
+    - {stage: not_stated, part: isolator, count: 3, details: 60 dB isolation in total}
+    - {stage: 4K, part: hemt, details: On the 3K stage}
+- id: W2
+  devices: [D1]
+  base_temperature_mK: 10
+  shielding: [superconducting_shield, cryoperm, ir_shield]
+  details: A different fridge with a similar configuration, used for the devices on Si. Chips sit on a PCB on the
+    mixing chamber plate, inside superconducting and Cryoperm cans with a blackbody absorber. The attenuators are
+    anchored at different temperatures that are not listed. The output is amplified by a HEMT at 4K and room-temperature
+    amplifiers. The output is filtered by isolators whose number and stage are not stated, so they are not drawn.
+  data_location: Supplementary Methods (Qubit Measurement Setup and Method)
+  source_version: VoR
+  lines:
+  - role: input
+    stated_attenuation_dB: 76
+    parts:
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 7.65}
+  - role: output
+    parts:
+    - {stage: 4K, part: hemt}
 measurements:
 - device: D1
   quantity: T1

@@ -343,6 +343,74 @@ devices:
   - {label: F17-CPW-10, attributes: {geometry: 'CPW, gap 10 um', p_MS: 0.000519, mode_freq_GHz: 6.14, film_thickness_nm: 200}}
   - {label: F17-CPW-12, attributes: {geometry: 'CPW, gap 12 um', p_MS: 0.000447, mode_freq_GHz: 6.44, film_thickness_nm: 200}}
   - {label: F17-CPW-16, attributes: {geometry: 'CPW, gap 16 um', p_MS: 0.000352, mode_freq_GHz: 6.91, film_thickness_nm: 200}}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors XLD400 or LD400
+  shielding: [magnetic_shield, ir_shield]
+  details: Base temperatures 10 to 15 mK (main text). The eccosorb filters and chip carrier sit inside a magnetic
+    shield (QCage Q428), and an outer magnetic shield encloses everything on the mixing chamber stage. The chip carrier
+    is wrapped in aluminized Mylar against infrared. A TWPA pump line identical to the input line except for the HERD
+    filter is used together with the TWPA, its parts are not repeated here.
+  data_location: Supplement Sections S2 and S3, Figure S2
+  lines:
+  - role: input
+    label: IN
+    parts:
+    - {stage: 50K, part: attenuator, dB: 0, model: XMA 2082-6418-dB-CRYO series}
+    - {stage: 4K, part: attenuator, dB: 10, model: XMA 2082-6418-dB-CRYO series}
+    - {stage: still, part: attenuator, dB: 20, model: XMA 2082-6418-dB-CRYO series}
+    - {stage: cold_plate, part: attenuator, dB: 0, model: XMA 2082-6418-dB-CRYO series}
+    - {stage: mxc, part: attenuator, dB: 10, model: Quantum Microwave QMC-CRYOATT}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA 4880-5523-10-CRYO}
+    - {stage: mxc, part: attenuator, dB: 10, model: Quantum Microwave QMC-CRYOATT}
+    - {stage: mxc, part: attenuator, dB: 6, model: Quantum Microwave QMC-CRYOATT}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L 6L250-12000/T26000}
+    - {stage: mxc, part: lowpass_filter, model: Quantum Microwave HERD-1MF, details: High-energy radiation-drain filter}
+    - {stage: sample, part: ir_filter, model: Quantum Microwave QMC-CRYOIRF-002}
+    stated_attenuation_dB: 66
+    details: The caption gives the total input attenuation as 66 dB across all stages.
+  - role: output
+    label: OUT
+    parts:
+    - {stage: sample, part: ir_filter, model: Quantum Microwave QMC-CRYOIRF-002}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L 6L250-12000/T26000}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 6.35, model: Mini-Circuits VHF-6010+}
+    - {stage: mxc, part: isolator, count: 2, model: Low Noise Factory LNF-ISC4_8A, details: 22 dB isolation each}
+    - {stage: mxc, part: twpa, optional: true, model: MIT Lincoln Laboratory, details: "Used for some qubit measurements,
+        in its own magnetic shield"}
+    - {stage: mxc, part: isolator, count: 2, optional: true, model: Low Noise Factory LNF-ISC4_8A, details: Follow the
+        TWPA when it is installed}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNC4_8F}
+- id: W2
+  devices: [D2, D3, D4]
+  fridge: Bluefors XLD400 or LD400
+  shielding: [magnetic_shield, ir_shield]
+  details: 'Supplement Section S3: resonators are measured with a chain identical to Figure S2 except for the HERD
+    filter, probed by a VNA. Whether the TWPA was used for resonators is not stated, so it is left out.'
+  data_location: Supplement Section S3, Figure S2
+  lines:
+  - role: input
+    label: IN
+    parts:
+    - {stage: 50K, part: attenuator, dB: 0, model: XMA 2082-6418-dB-CRYO series}
+    - {stage: 4K, part: attenuator, dB: 10, model: XMA 2082-6418-dB-CRYO series}
+    - {stage: still, part: attenuator, dB: 20, model: XMA 2082-6418-dB-CRYO series}
+    - {stage: cold_plate, part: attenuator, dB: 0, model: XMA 2082-6418-dB-CRYO series}
+    - {stage: mxc, part: attenuator, dB: 10, model: Quantum Microwave QMC-CRYOATT}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA 4880-5523-10-CRYO}
+    - {stage: mxc, part: attenuator, dB: 10, model: Quantum Microwave QMC-CRYOATT}
+    - {stage: mxc, part: attenuator, dB: 6, model: Quantum Microwave QMC-CRYOATT}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L 6L250-12000/T26000}
+    - {stage: sample, part: ir_filter, model: Quantum Microwave QMC-CRYOIRF-002}
+  - role: output
+    label: OUT
+    parts:
+    - {stage: sample, part: ir_filter, model: Quantum Microwave QMC-CRYOIRF-002}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L 6L250-12000/T26000}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 6.35, model: Mini-Circuits VHF-6010+}
+    - {stage: mxc, part: isolator, count: 2, model: Low Noise Factory LNF-ISC4_8A, details: 22 dB isolation each}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNC4_8F}
 measurements:
 - device: D1
   quantity: T1

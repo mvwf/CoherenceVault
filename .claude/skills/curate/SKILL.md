@@ -66,7 +66,15 @@ says the process follows an earlier paper, write that in `details` rather than c
 If the paper reports junctions measured on their own (test structures, arrays), add a `josephson_junction`
 or `junction_array` device for them with their `Rn`, `RA`, `Jc`, spreads and aging.
 
-## 4b. Tables and figures as series
+## 4b. Measurement setup
+
+If the paper draws or describes its cryostat wiring (usually a supplementary figure), add a `setups` entry
+(see "Measurement setups" in `schema/schema.md`). List every part of each line in signal order with its
+stage, attenuation or cutoff and model as printed. When only a total is given, use
+`stated_attenuation_dB` and stage `not_stated` for parts whose stage is not given. Never spread a total
+over stages yourself.
+
+## 4c. Tables and figures as series
 
 After the headline values, go through every table and figure in the paper and the supplement.
 

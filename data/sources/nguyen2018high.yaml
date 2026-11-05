@@ -5,7 +5,7 @@ key_variable: Fluxonium design
 curation:
   source_read: arXiv abstract
   source_version: arXiv:1810.11006v1
-  tier: D
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -64,6 +64,16 @@ devices:
       magnetic_shield: true
       details: Cavity on a cold finger inside a single cylindrical cryogenic Cryoperm shield. Gold-plated radiation shield
         below the 20 mK stage.
+  sub_devices:
+  - {label: A, attributes: {mode_freq_GHz: 0.78}, notes: 'Chain of N = 100 junctions'}
+  - {label: B, attributes: {mode_freq_GHz: 0.32}, notes: 'Chain of N = 136 junctions'}
+  - {label: C, attributes: {mode_freq_GHz: 0.48}, notes: 'Chain of N = 102 junctions, split junction measured at the double sweet spot'}
+  - {label: D, attributes: {mode_freq_GHz: 0.56}, notes: 'Chain of N = 196 junctions'}
+  - {label: E, attributes: {mode_freq_GHz: 0.83}, notes: 'Chain of N = 100 junctions'}
+  - {label: F, attributes: {mode_freq_GHz: 0.17}, notes: 'Chain of N = 348 junctions'}
+  - {label: G, attributes: {mode_freq_GHz: 0.55}, notes: 'Chain of N = 400 junctions'}
+  - {label: H, attributes: {mode_freq_GHz: 0.32}, notes: 'Chain of N = 100 junctions'}
+  - {label: I, attributes: {mode_freq_GHz: 0.395}, notes: 'Chain of N = 144 junctions, BOE dip before resist'}
 measurements:
 - device: D1
   quantity: T2
@@ -73,6 +83,19 @@ measurements:
   qualifier: '>'
   data_location: Abstract
   notes: Reproducibly; protocol not stated in abstract
+  source_version: arXiv:1810.11006v1
+  status: superseded
+- device: D1
+  quantity: T2E
+  value: 100
+  unit: us
+  statistic: typical
+  qualifier: '>'
+  data_location: Abstract, Sec. I
+  source_version: VoR
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Reproducibly, in eight of the nine devices (Sec. I). Sec. III says the coherence time is measured with a single
+    pi-pulse echo, so the quantity is T2E. Replaces the abstract-only T2 entry.
 - device: D1
   quantity: T2
   value: 300
@@ -94,3 +117,182 @@ measurements:
     the second longest, T2 > 300 us, is device C. Protocol not named in the abstract, the main text measures with
     echo pulses.'
   source_version: VoR
+  status: superseded
+- device: D1
+  quantity: T2E
+  value: 400
+  unit: us
+  statistic: best
+  qualifier: '>'
+  data_location: Abstract, Sec. III
+  source_version: VoR
+  conditions: {flux_Phi0: sweet_spot}
+  labels: [I]
+  notes: Device I. Same value as the T2 entry above, re-labelled T2E because Sec. III measures coherence with a single
+    pi-pulse echo. Table I lists 510 us for device I as its longest reliably measured T2.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [A, 110]
+  - [B, 250]
+  - [C, 260]
+  - [D, 70]
+  - [E, 108]
+  - [F, 270]
+  - [G, 110]
+  - [H, 230]
+  - [I, 500]
+  method: table
+  data_location: Table I
+  source_version: VoR
+  conditions: {flux_Phi0: sweet_spot}
+  notes: T1 that accompanies the longest reliably measured T2 of each device at the half-flux sweet spot (Sec. III). Qubit frequencies at the sweet spot are the sub-device mode_freq_GHz.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [A, 160]
+  - [B, 150]
+  - [C, 350]
+  - [D, 90]
+  - [E, 140]
+  - [F, 165]
+  - [G, 140]
+  - [H, 235]
+  - [I, 510]
+  method: table
+  data_location: Table I
+  source_version: VoR
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Longest reliably measured echo coherence time of each device at the half-flux sweet spot. The text quotes device I as T2 > 400 us and device C as T2 > 300 us.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: bound
+  columns: [label, value, qualifier]
+  points:
+  - [A, 1.7e-6, <]
+  - [B, 1.5e-6, <]
+  - [C, 1.23e-6, <]
+  - [D, 3.12e-6, <]
+  - [E, 1.52e-6, <]
+  - [F, 1.94e-6, <]
+  - [G, 2.0e-6, <]
+  - [H, 1.68e-6, <]
+  - [I, 0.63e-6, <]
+  method: table
+  data_location: Table I
+  source_version: VoR
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Effective dielectric loss tangent of the capacitance across the weak junction (tan dC), the paper's bound assuming T1 is limited by it (Sec. IV D). Printed in units of 1e-6.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: bound
+  columns: [label, value, qualifier]
+  points:
+  - [A, 1.1e-4, <]
+  - [B, 1.3e-4, <]
+  - [C, 0.9e-4, <]
+  - [D, 4.0e-4, <]
+  - [E, 1.0e-4, <]
+  - [F, 4.5e-4, <]
+  - [G, 3.8e-4, <]
+  - [H, 0.9e-4, <]
+  - [I, 0.5e-4, <]
+  method: table
+  data_location: Table I
+  source_version: VoR
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Loss tangent of the tunnel oxide of the chain junctions (tan dAlOx), the paper's bound assuming T1 is limited by it (Sec. IV D). Printed in units of 1e-4.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: x_qp
+  unit: '1'
+  statistic: bound
+  columns: [label, value, qualifier]
+  points:
+  - [A, 3.84e-8, <]
+  - [B, 0.52e-8, <]
+  - [C, 1.77e-8, <]
+  - [D, 7.0e-8, <]
+  - [E, 7.8e-8, <]
+  - [F, 0.63e-8, <]
+  - [G, 8.65e-8, <]
+  - [H, 0.72e-8, <]
+  - [I, 0.53e-8, <]
+  method: table
+  data_location: Table I
+  source_version: VoR
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Normalized quasiparticle density in the chain, the paper's bound assuming T1 is limited by quasiparticle tunneling across chain junctions (Sec. IV B). Printed in units of 1e-8.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: bound
+  columns: [label, value, qualifier]
+  points:
+  - [A, 15.4e-8, <]
+  - [B, 2.03e-8, <]
+  - [C, 5.75e-8, <]
+  - [D, 28.25e-8, <]
+  - [E, 30.22e-8, <]
+  - [F, 2.1e-8, <]
+  - [G, 34.9e-8, <]
+  - [H, 2.85e-8, <]
+  - [I, 2.11e-8, <]
+  method: table
+  data_location: Table I
+  source_version: VoR
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Empirical inductive loss tangent of the chain inductance (tan dL), the paper's bound (Sec. IV E). Printed in units of 1e-8.
+pending_figures:
+- {figure: Fig. 3, what: 'Normalized T1 vs qubit frequency for devices A, B, G and H over flux, and repeated sweet-spot values for A to I'}
+- {figure: Fig. 4(a), what: T2 echo and qubit frequency vs flux for device A}
+- {figure: Fig. 4(c), what: 'Interleaved T1 and T2 vs time over about 12 h for devices A, C and I'}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors LD-250
+  base_temperature_mK: 20
+  shielding: [cryoperm, ir_shield]
+  data_location: Appendix 8 (Low-temperature measurement setup), Fig. 5
+  source_version: VoR
+  details: Two-port transmission through the 3D copper cavity. Base temperature 20 mK is stated in Sec. III and IV. Plates
+    drawn at 50 K, 3 K, 800 mK, 100 mK and 20 mK, assigned to 50K, 4K, still, cold_plate and mxc, and stages follow the
+    text where it names them. Gold-plated radiation shield below the 20 mK stage and a single Cryoperm can around the
+    cavity, flux from a superconducting coil inside the shield. The effect of the Eccosorb filters is called
+    inconclusive.
+  lines:
+  - role: input
+    label: Input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: 4K, part: ir_filter, model: Eccosorb CR110}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: XMA}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator, count: 3, model: Quinnstar, details: 4 to 8 GHz band}
+    - {stage: still, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: 4K, part: ir_filter, model: Eccosorb CR110}
+    - {stage: 4K, part: hemt}

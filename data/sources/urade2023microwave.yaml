@@ -18,7 +18,14 @@ devices:
   substrate: Si (001), >15 kOhm cm
   freq_GHz_min: 10
   freq_GHz_max: 11
-  notes: Room-temperature sputtering
+  notes: Room-temperature sputtering. Four quarter-wave CPW resonators R1 to R4 on one 5 x 5 mm chip (R1 longest).
+    Sub-device frequencies are the alpha-Ta row of Table S2. The DHF-treated alpha-Ta chip, the beta-Ta chip and the Nb
+    chip of the paper are not device entries here. Film Tc 4.30 K (Sec. III C).
+  sub_devices:
+  - {label: R1, attributes: {mode_freq_GHz: 9.9959}}
+  - {label: R2, attributes: {mode_freq_GHz: 10.2935}}
+  - {label: R3, attributes: {mode_freq_GHz: 10.6114}}
+  - {label: R4, attributes: {mode_freq_GHz: 10.9484}}
   fabrication:
     data_location: Sec. II A (Fabrication), Sec. III A (Measurement setup), Acknowledgments, Supplementary material Sec. I
       (Fabrication process, Table S1) and Sec. II A (Setup, Fig. S1)
@@ -70,11 +77,65 @@ measurements:
   unit: '1'
   statistic: median
   qualifier: '~'
-  data_location: Main text
+  data_location: Sec. III B, Fig. 3(b)
+  source_version: arXiv:2306.15258v2
+  conditions: {photon_number: 1}
+  notes: The text says alpha-Ta Qint is limited to 0.69e6 at the single-photon level, read off the box plot of repeated
+    measurements of all four resonators. That it is the median is the earlier reading of the box plot, the text does
+    not say so. Mixing chamber at 10 to 15 mK.
 - device: D1
   quantity: Qi_HP
   value: 20000000.0
   unit: '1'
   statistic: reported
   qualifier: '~'
-  data_location: Main text
+  data_location: Abstract, Sec. V (Conclusion)
+  source_version: arXiv:2306.15258v2
+  notes: Qint approaches 2e7 in the large-photon-number limit (abstract), up to 2e7 (conclusion). Mixing chamber at 10
+    to 15 mK.
+- device: D1
+  quantity: tan_delta
+  value: 1.7e-3
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Sec. III B
+  source_version: arXiv:2306.15258v2
+  conditions: {photon_number: 1}
+  notes: Upper bound on the loss tangent of the amorphous Si interface layer at the single-photon level, from the 0.69e6
+    single-photon Qint with a film-substrate participation ratio of 0.86e-3 (eps_r 11.5), other losses neglected.
+pending_figures:
+- {figure: Fig. 3(a), what: 'Qint vs photon number of R4 for alpha-Ta, alpha-Ta (DHF), beta-Ta and Nb'}
+- {figure: Fig. 3(b), what: 'Box plots of single-photon Qint of all resonators per material, with high-power medians'}
+- {figure: Fig. 4, what: 'Qint vs temperature at about 2e4 photons for alpha-Ta (DHF) and Nb R4'}
+- {figure: Fig. S2, what: 'Qint vs photon number and vs temperature for R1 to R3, all materials'}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors LD-250
+  shielding: [magnetic_shield, light_tight]
+  data_location: Supplementary material Sec. II A, Fig. S1(b); main text Sec. III A
+  source_version: arXiv:2306.15258v2
+  details: Setup of the alpha-Ta (and Nb) chips, mixing chamber at 10 to 15 mK except in temperature sweeps. The beta-Ta
+    chip used another refrigerator with 52 dB on the upper input section, otherwise the same. Fig. S1(b) labels the
+    input section from room temperature to the 4 K plate only by its total, 64 dB at 10 GHz, with no parts, so it is
+    not listed as parts. Room-temperature attenuators (not drawn) set the power, Keysight M9805A VNA. Low-pass filters
+    cut off below 12 GHz and band-pass filters pass 8 to 12 GHz, per the legend.
+  lines:
+  - role: input
+    label: port 1
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    label: port 2
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: bandpass_filter, details: 8 to 12 GHz}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: 50K, part: attenuator, dB: 1}
+    - {stage: room_temperature, part: amplifier, details: Low-noise amplifier (LNA)}

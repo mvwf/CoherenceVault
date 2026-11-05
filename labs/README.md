@@ -2,13 +2,14 @@
 
 These are hands-on notebooks that teach students to pull coherence data from Q-Vault and to fit T1 and resonator quality factors. Each lab mixes worked examples with exercises, and every exercise is built on real numbers from the database.
 
-**Start with Lab 1, then do Labs 2 and 3 in either order.**
+**Start with Lab 1, then do Labs 2, 3 and 4 in any order.**
 
 | Lab | What students do | Data | Time |
 |---|---|---|---|
 | [1. Pulling data](01_pull_data.ipynb) | Load and filter the database, read the trust labels, check Q = 2πfT1 on a published table | Headline values, Place et al. Supplementary Table 1 | 45 min |
 | [2. Fitting T1](02_fit_T1.ipynb) | Fit decays, choose delays, test error bars with pulls, fit Ramsey T2, compare T1 drift with a stated average, convert T1 to Q | Synthetic decays seeded with Somoroff et al. T1, their 48 repeated T1 and T2R values | 90 min |
 | [3. Fitting resonator Q](03_fit_resonator_Q.ipynb) | Calibrate cable delay, fit S21 circles, see how coupling limits Qi, fit TLS power dependence, extract a surface loss tangent | Synthetic S21 seeded with Crowley et al. Qi, their Qi vs photon number and 112-resonator Q_TLS0 vs p_MS | 2 h |
+| [4. Qubit energy levels](04_qubit_levels.ipynb) | Build transmons and fluxonium in [scqubits](https://scqubits.readthedocs.io) from stored EJ, EC and EL, compare the model with measured f01, see why EJ/EC is large and what it costs in anharmonicity | Paik et al. Table I, Nguyen et al. Table I, every Q-Vault transmon with α, EC and EJ/EC | 75 min |
 
 ## Set up
 

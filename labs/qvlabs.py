@@ -59,6 +59,15 @@ def load_series(citekey: str | None = None, series_id: str | None = None,
     return df.reset_index(drop=True)
 
 
+def load_parameters() -> pd.DataFrame:
+    """One row per qubit or resonator with its stored circuit parameters and coherence side by side.
+
+    Columns carry their unit in the name (f01_GHz, anharmonicity_MHz, EJ_GHz, EC_MHz, EL_GHz, EJ_EC_x, ...). Only
+    values a paper printed are here, and the `sources` column says where each row's numbers are.
+    """
+    return pd.read_csv(_build_dir() / "qvault_parameters.csv")
+
+
 def load_sources() -> pd.DataFrame:
     """One row per paper, with its tier, version and whether a person has verified it."""
     return pd.read_csv(_build_dir() / "qvault_sources.csv")

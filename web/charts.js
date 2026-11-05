@@ -98,7 +98,7 @@ function plot({ layers, xlabel = "", ylabel = "", logx = false, logy = false, he
           tip.hidden = false;
           tip.innerHTML = p.tip;
           const r = box.getBoundingClientRect(), cr = c.getBoundingClientRect();
-          tip.style.left = `${Math.max(0, Math.min(cr.left - r.left + 12, r.width - 270))}px`;
+          tip.style.left = `${Math.max(0, Math.min(cr.left - r.left + 12, r.width - Math.min(380, tip.offsetWidth || 270)))}px`;
           tip.style.top = `${cr.top - r.top - 8}px`;
         };
         c.addEventListener("mouseenter", show);

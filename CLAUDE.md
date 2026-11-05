@@ -26,12 +26,9 @@ then `docs/QVAULT_DESIGN.md` for the full design. The schema is in `schema/schem
    (Creative Commons, for example Nature Communications, npj, PRX, PRX Quantum). Never use a paywalled
    published version, a copy of one found elsewhere, or anything behind institutional access. Set
    `qv_vor_checked = {yes}` only when an openly licensed published version was read and every number in the
-   record was confirmed against it. Write notes and details in your own words, never quoting the paper.
-7. **Prefer the published version.** When a DOI exists, read the published version (publisher page,
-   PMC, or the authors' accepted manuscript) and set `qv_vor_checked = {yes}` in the `.bib` entry once
-   every number in the record has been confirmed against it. The lab paper library holds the PDFs
-   (`python scripts/library.py path <citekey>`). **Never commit a PDF, never publish one on the website,
-   and never download through institutional access from a script.** See `docs/PAPER_LIBRARY.md`.
+   record was confirmed against it. The lab paper library holds the open copies
+   (`python scripts/library.py path <citekey>`). **Never commit a PDF or publish one on the website.**
+   Write notes and details in your own words, never quoting the paper. See `docs/PAPER_LIBRARY.md`.
 
 ## Citekeys
 
@@ -74,7 +71,7 @@ python scripts/import_zotero.py triage     # writes logs/zotero_candidates.csv, 
 # a person marks include = y / n (or `new` for a possible_match that is a distinct work)
 python scripts/import_zotero.py import     # adds skeleton entries to bib/candidates.bib
 python scripts/sync_bib.py --bib bib/candidates.bib
-python scripts/import_zotero.py pdf <citekey>   # local PDFs (main text and supplements) for /curate
+python scripts/import_zotero.py pdf <citekey>   # lists local PDFs; read only open ones (rule 7)
 ```
 
 * Candidate keys are **provisional**. They become permanent only when `/curate` moves the entry into

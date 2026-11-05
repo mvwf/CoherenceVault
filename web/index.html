@@ -15,7 +15,7 @@
       <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M6 20c3 0 3-8 6-8s3 8 6 8 3-5 6-5 2 2 2 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span>Q-Vault</span>
     </a>
-    <nav aria-label="Main">
+    <nav aria-label="Main" id="main-nav">
       <a href="#/explore" data-route="explore">Explore</a>
       <a href="#/figures" data-route="figures">Figures</a>
       <a href="#/fabrication" data-route="fabrication">Fabrication</a>
@@ -29,6 +29,7 @@
       <a href="#/tools" data-route="tools">Tools</a>
       <a href="#/help" data-route="help">Help</a>
     </nav>
+    <button class="menu-toggle secondary" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <button class="theme" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </header>
   <main id="main" tabindex="-1"><p class="muted">Loading Q-Vault...</p></main>
@@ -54,6 +55,10 @@
     (function () {
       const root = document.documentElement;
       try { const t = localStorage.getItem("qvault-theme"); if (t) root.dataset.theme = t; } catch (e) { /* no storage */ }
+      // Phone menu: the Menu button folds the links open, and choosing a page folds them again.
+      const top = document.querySelector("header.top"), menuBtn = document.querySelector(".menu-toggle");
+      menuBtn.addEventListener("click", () => { const open = top.classList.toggle("menu-open"); menuBtn.setAttribute("aria-expanded", open); });
+      document.getElementById("main-nav").addEventListener("click", e => { if (e.target.closest("a")) { top.classList.remove("menu-open"); menuBtn.setAttribute("aria-expanded", "false"); } });
       document.querySelector(".theme").addEventListener("click", () => {
         const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
         root.dataset.theme = dark ? "light" : "dark";

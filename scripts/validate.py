@@ -432,7 +432,7 @@ def main() -> int:
         peak = defaultdict(lambda: defaultdict(float))
         by_stat = defaultdict(dict)
         for i, m in enumerate(s.get("measurements") or []):
-            tag = f"measurement {i}"
+            tag = f"measurement {i + 1}"
             for r in REQ_MEAS:
                 if r not in m:
                     E(stem, f"{tag}: missing '{r}'")

@@ -49,6 +49,7 @@ route("edit", (main, [key], params) => {
   const preview = h("div.preview");
   const bibBox = h("div");
   const checkOut = h("div.check-out", { "aria-live": "polite" });
+  const whatChanged = h("input", { type: "text", placeholder: "for example: added D1 T1 from Table S5", "aria-label": "What did you change?" });
   const bibTa = h("textarea.code", { rows: 8, spellcheck: "false", "aria-label": "BibTeX entry", placeholder: "@article{familyYEARword,\n  author = {...},\n  title = {...},\n  journal = {...},\n  year = {...},\n  doi = {...}\n}" });
   let parsed = null;
 
@@ -74,7 +75,7 @@ route("edit", (main, [key], params) => {
     preview.replaceChildren(
       h("p", {}, h("b", {}, k || "no citekey"), ` · ${devs.length} devices · ${meas.length} headline values · ${ser.length} series · tier ${parsed?.curation?.tier ?? "?"}`),
       quick.length ? h("ul.quick", {}, quick.map(q => h("li", {}, q))) : h("p.muted", {}, "No obvious problems. Use Check for the full validator."),
-      meas.length ? table(meas.map(m => ({ ...m, v: `${m.qualifier || ""}${m.value} ${m.unit ?? ""}` })), [["device", "Device"], ["quantity", "Quantity"], ["v", "Value"], ["statistic", "Statistic"], ["data_location", "Where"]], { limit: 12 }) : "");
+      meas.length ? table(meas.map(m => ({ ...m, v: `${m.qualifier || ""}${m.value} ${m.unit === "1" || m.unit === 1 ? "" : m.unit ?? ""}` })), [["device", "Device"], ["quantity", "Quantity"], ["v", "Value"], ["statistic", "Statistic"], ["data_location", "Where"]], { limit: 12 }) : "");
     const st = bibStatus(k);
     bibBox.replaceChildren(
       st === "qvault" ? h("p.muted", {}, `Bibliography: ${k} is in bib/qvault.bib. Its qv_tier and qv_extracted_from will follow the record.`)
@@ -91,12 +92,17 @@ route("edit", (main, [key], params) => {
       const k = currentKey();
       const mine = lines.filter(l => l.includes(`[${k}]`) || (!l.startsWith("WARN") && !l.startsWith("ERROR")) || !k);
       const errs = lines.filter(l => l.startsWith("ERROR")), warns = lines.filter(l => l.startsWith("WARN") && l.includes(`[${k}]`));
+      // A changed stored value passes the validator but breaks the never-overwrite rule, so it is amber, not green.
+      const changed = res.summary?.changes?.length;
       checkOut.replaceChildren(
-        h(`div.notice.${res.code ? "error" : "ok"}`, {},
-          h("p", {}, h("b", {}, res.code ? `${errs.length} error${errs.length === 1 ? "" : "s"}. ` : "validate.py passed. "),
-            res.code ? "Fix these before sending. GitHub runs the same check." : `${warns.length} warning${warns.length === 1 ? "" : "s"} for this record. You can send it for review.`),
-          res.summary?.changes?.length ? h("div", {}, h("p", {}, h("b", {}, "Values removed or changed. "), "Q-Vault never overwrites a number. Mark the old value superseded and add the new one, or explain the change in the review."), h("ul", {}, res.summary.changes.map(c => h("li", {}, c)))) : null,
+        h(`div.notice.${res.code ? "error" : changed ? "warn" : "ok"}`, {},
+          h("p", {}, h("b", {}, res.code ? `${errs.length} error${errs.length === 1 ? "" : "s"}. ` : changed ? "validate.py passed, but stored values changed. " : "validate.py passed. "),
+            res.code ? "Fix these before sending. GitHub runs the same check."
+              : changed ? "Q-Vault never overwrites a number. Keep the old value with status: superseded and add the new one after it, or explain the change below."
+                : `${warns.length} warning${warns.length === 1 ? "" : "s"} for this record. You can send it for review.`),
+          changed ? h("ul", {}, res.summary.changes.map(c => h("li", {}, c))) : "",
           h("pre.code", {}, (errs.length ? errs : mine).concat(warns.filter(w => !mine.includes(w))).join("\n") || res.out)));
+      checkOut.scrollIntoView({ block: "nearest", behavior: "smooth" });
     } catch (err) {
       checkOut.replaceChildren(h("div.notice.error", {}, `The check could not run in this browser (${err.message || err}). Send the record anyway: GitHub runs the same check and replies on the submission.`));
     }
@@ -108,13 +114,15 @@ route("edit", (main, [key], params) => {
     const fields = {
       record: "```yaml\n" + ta.value.trimEnd() + "\n```",
       bibtex: bibStatus(k) === "none" && bibTa.value.trim() ? "```bibtex\n" + bibTa.value.trim() + "\n```" : "",
-      changes: existing ? "" : "New record",
+      changes: whatChanged.value.trim() || (existing ? "" : "New record"),
     };
     let url = issueURL("submit-record.yml", fields, `Record: ${k}`);
     if (url.length > MAX_URL) {
       const ok = await copyText(ta.value);
       url = issueURL("submit-record.yml", { ...fields, record: "" }, `Record: ${k}`);
-      toast(ok ? "The record is long, so it is on your clipboard. Paste it into the Record field." : "The record is long. Use Download, then paste the file into the Record field.");
+      checkOut.replaceChildren(h("div.notice.warn", {}, h("p", {}, h("b", {}, "One more step on GitHub. "),
+        ok ? "The record is too long for a link, so it is on your clipboard. In the GitHub form that opened, paste it into the Record field and press Submit."
+          : "The record is too long for a link. Use Download YAML, then paste the file into the Record field of the GitHub form that opened.")));
     }
     window.open(url, "_blank", "noopener");
   };
@@ -128,18 +136,24 @@ route("edit", (main, [key], params) => {
     h("h1", {}, existing ? `Edit ${key}` : cand ? `New record for ${cand.key}` : "New record"),
     h("p.muted", {}, "Write the record as YAML, check it with the repository's own validator, and send it for review. A bot turns it into a pull request with the tables rebuilt, and a curator checks each number against the paper before merging. ",
       h("a", { href: ghURL("blob/main/schema/schema.md"), target: "_blank", rel: "noopener" }, "Record format"), " · ",
-      h("a", { href: ghURL("blob/main/CLAUDE.md"), target: "_blank", rel: "noopener" }, "Curation rules")),
-    !existing && !cand ? h("label.inline", {}, "Start from a paper in the intake queue ", h("select", { onchange: e => e.target.value && go("edit", { new: e.target.value }) },
-      h("option", { value: "" }, "choose"), QV.candidates.map(c => h("option", { value: c.key }, `${c.key}: ${plainBib(c.fields.title).slice(0, 60)}`)))) : "",
-    h("div.rules", {}, h("b", {}, "Rules that the reviewer will hold you to. "), "Every number is read from a source you opened, with its data_location. Never overwrite a number, mark it superseded instead. The tier is honest. Only a person sets human_verified to true."),
+      h("a", { href: "#/help?topic=rules" }, "The rules"), " · ",
+      h("a", { href: ghURL("blob/main/CONTRIBUTING.md"), target: "_blank", rel: "noopener" }, "Contributing guide")),
+    !existing && !cand ? h("div.start-from", {},
+      h("label.inline", {}, "Add to a paper already in Q-Vault ", h("select", { onchange: e => e.target.value && go(`edit/${encodeURIComponent(e.target.value)}`) },
+        h("option", { value: "" }, "choose a paper"), QV.sources.slice().sort((a, b) => a.citekey.localeCompare(b.citekey)).map(s => h("option", { value: s.citekey }, `${s.citekey}: ${plainBib(s.title || "").slice(0, 60)}`)))),
+      h("label.inline", {}, "or start a paper from the intake queue ", h("select", { onchange: e => e.target.value && go("edit", { new: e.target.value }) },
+        h("option", { value: "" }, "choose"), QV.candidates.map(c => h("option", { value: c.key }, `${c.key}: ${plainBib(c.fields.title).slice(0, 60)}`))))) : "",
+    h("div.rules", {}, h("b", {}, "Rules that the reviewer will hold you to. "), "Use open sources only: the arXiv version, or a published version under a Creative Commons license. Every number is read from a source you opened, with its data_location and version. Never overwrite a number, mark it superseded instead. Write notes in your own words. The tier is honest. Only a person sets human_verified to true."),
     h("div.editor-layout", {},
       h("div", {}, ta,
+        h("label.what-changed", {}, "What did you change?", whatChanged),
         h("div.actions", {},
           h("button", { onclick: check }, "Check (runs validate.py)"),
           h("button", { onclick: send }, "Send for review"),
           h("button.secondary", { onclick: () => download(`${currentKey() || "record"}.yaml`, ta.value, "text/yaml") }, "Download YAML"),
-          h("button.link", { onclick: () => { if (confirm("Discard your changes and go back to the stored version?")) { draftDrop(draftKey); ta.value = original; update(); checkOut.replaceChildren(); } } }, "Discard changes"))),
-      h("div", {}, h("h2", {}, "Preview"), preview, bibBox, checkOut,
+          h("button.link", { onclick: () => { if (confirm("Discard your changes and go back to the stored version?")) { draftDrop(draftKey); ta.value = original; update(); checkOut.replaceChildren(); } } }, "Discard changes")),
+        checkOut),
+      h("div", {}, h("h2", {}, "Preview"), preview, bibBox,
         h("details", {}, h("summary", {}, "Command-line equivalent"),
           h("pre.code", {}, `python scripts/submit_record.py apply ${currentKey() || "<citekey>"}.yaml\npython scripts/validate.py && python scripts/build.py && python scripts/vor_queue.py\ngit switch -c curate/${currentKey() || "<citekey>"} && git add -A && git commit && gh pr create`)))));
   if (draftGet(draftKey) && draftGet(draftKey) !== original) toast("Restored your unsent draft");

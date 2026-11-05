@@ -120,18 +120,36 @@ function plot({ layers, xlabel = "", ylabel = "", logx = false, logy = false, he
 }
 
 // A scatter of grouped points. The three largest groups get colours, everything else is grey "Other",
-// so the colours stay distinguishable. Colour follows the group name, never its rank in a filtered view.
-function scatter(points, { xlabel, ylabel, logx = false, logy = true, height = 320, hollowLabel = "Tier D (abstract only)" } = {}) {
+// so the colours stay distinguishable. With `colors` (group -> colour), those groups keep their colour on every
+// chart and the rest are "Other". `xticks` ([[x, label], ...]) turns x into categories.
+function scatter(points, { xlabel, ylabel, logx = false, logy = true, height = 320, hollowLabel = "Tier D (abstract only)", colors = null, xticks = null } = {}) {
   const counts = {};
   points.forEach(p => { counts[p.group] = (counts[p.group] || 0) + 1; });
-  const top = Object.keys(counts).filter(g => g && g !== "undefined" && g !== "not stated").sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)).slice(0, 3);
+  const named = Object.keys(counts).filter(g => g && g !== "undefined" && g !== "not stated");
+  const top = colors ? named.filter(g => colors[g]).sort((a, b) => Object.keys(colors).indexOf(a) - Object.keys(colors).indexOf(b))
+    : named.sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)).slice(0, 3);
+  const colorOf = (g, i) => (colors ? colors[g] : SERIES_COLORS[i]);
   const layers = [];
   const others = points.filter(p => !top.includes(p.group));
   if (others.length) layers.push({ type: "dots", points: others, color: "var(--series-other)", label: top.length ? "Other" : (others[0].group || "") });
-  top.forEach((g, i) => layers.push({ type: "dots", points: points.filter(p => p.group === g), color: SERIES_COLORS[i], label: g }));
-  const fig = plot({ layers, xlabel, ylabel, logx, logy, height, legend: false });
+  top.forEach((g, i) => layers.push({ type: "dots", points: points.filter(p => p.group === g), color: colorOf(g, i), label: g }));
+  const fig = plot({ layers, xlabel, ylabel, logx, logy, height, legend: false, xticks });
   if (layers.length > 1 || points.some(p => p.hollow))
     fig.append(h("div.legend", {}, layers.slice().reverse().map(l => h("span", {}, h("i", { style: `background:${l.color}` }), l.label)),
       points.some(p => p.hollow) ? h("span", {}, h("i.hollow"), hollowLabel) : null));
   return fig;
+}
+
+// Save the first chart inside `node` as an SVG file, with the page's colours written in.
+function downloadSVG(node, name) {
+  const svg = node.querySelector("svg");
+  if (!svg) return;
+  const copy = svg.cloneNode(true);
+  const css = getComputedStyle(document.documentElement);
+  copy.setAttribute("xmlns", SVGNS);
+  copy.querySelectorAll("*").forEach(e => ["fill", "stroke", "style"].forEach(a => {
+    const v = e.getAttribute(a);
+    if (v && v.includes("var(")) e.setAttribute(a, v.replace(/var\((--[\w-]+)\)/g, (_, n) => css.getPropertyValue(n).trim()));
+  }));
+  download(name, new XMLSerializer().serializeToString(copy), "image/svg+xml");
 }

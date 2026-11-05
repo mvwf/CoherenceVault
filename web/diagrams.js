@@ -25,6 +25,15 @@ function partTitle(p) {
   return [words(p.part) + (p.count > 1 ? ` ×${p.count}` : ""), p.dB != null ? `${fmt(p.dB)} dB` : "", p.cutoff_GHz != null ? `cutoff ${fmt(p.cutoff_GHz)} GHz` : "",
     p.gain_dB != null ? `gain ${fmt(p.gain_dB)} dB` : "", p.model || "", p.optional ? "only in some measurements" : "", p.details || ""].filter(Boolean).join(" · ");
 }
+// A line's name: its label from the figure, with its role added only when the label does not already say it.
+const lineName = ln => {
+  const role = ROLE_LABEL[ln.role] || ln.role;
+  if (!ln.label) return role;
+  return ln.label.toLowerCase().includes(String(role).split(" ")[0].toLowerCase()) ? ln.label : `${ln.label} (${role.toLowerCase()})`;
+};
+// The total of an input line as text: the paper's stated total, the sum of the listed attenuators, or "not recorded".
+const lineTotalText = ln => ln.stated_attenuation_dB != null ? `${fmt(ln.stated_attenuation_dB)} dB stated`
+  : lineAttenuation(ln) ? `Σ ${fmt(lineAttenuation(ln))} dB` : "not recorded";
 // Sum of the stated attenuators of a line. Drawn on the diagram, never stored.
 const lineAttenuation = ln => (ln.parts || []).filter(p => p.part === "attenuator" && !p.optional && p.dB != null)
   .reduce((a, p) => a + p.dB * (p.count || 1), 0);
@@ -110,7 +119,7 @@ function setupCard(key, w, s, cur) {
         h("dl.fab-dl", {}, facts.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)])),
         w.details ? h("p.small.fab-details", {}, w.details) : null,
         h("details.parts", {}, h("summary", {}, "Every part, in signal order"),
-          (w.lines || []).map(ln => h("div", {}, h("h5", {}, `${ln.label || ""} ${ROLE_LABEL[ln.role] || ln.role}${ln.count > 1 ? ` ×${ln.count}` : ""}`),
+          (w.lines || []).map(ln => h("div", {}, h("h5", {}, `${lineName(ln)}${ln.count > 1 ? ` ×${ln.count}` : ""}`),
             h("ol.small", {}, (ln.parts || []).map(p => h("li", {}, `${STAGE_LABEL[p.stage] || p.stage}: ${partTitle(p)}`))),
             ln.details ? h("p.small.muted", {}, ln.details) : null))),
         whereLine(s, w, cur),
@@ -258,10 +267,12 @@ route("setups", main => {
     const solo = (w.devices || []).filter(d => setups.filter(x => x.key === key && (x.w.devices || []).includes(d)).length === 1);
     const t1 = solo.map(d => best[`${key}/${d}`]).filter(Boolean).sort((a, b) => b.value_si - a.value_si)[0];
     return { citekey: key, setup: w.id, devices: (w.devices || []).join(" "), fridge: w.fridge || "",
-      att: inputs.map(l => `${l.label || ROLE_LABEL[l.role]}: ${l.stated_attenuation_dB != null ? fmt(l.stated_attenuation_dB) + " dB stated" : "Σ " + fmt(lineAttenuation(l)) + " dB"}`).join(", "),
+      att: inputs.map(l => `${lineName(l)}: ${lineTotalText(l)}`).join("; "),
+      att_n: Math.max(-1, ...inputs.map(l => l.stated_attenuation_dB ?? (lineAttenuation(l) || -1))),
       isolators: outs.flatMap(l => l.parts || []).filter(p => ["isolator", "circulator"].includes(p.part) && !p.optional).reduce((a, p) => a + (p.count || 1), 0),
       amps: amps.join(" → ") || "", shielding: (w.shielding || []).map(words).join(", "),
-      t1: t1 ? `${t1.qualifier || ""}${fmt(t1.value)} ${t1.unit}` : solo.length < (w.devices || []).length ? "device in several setups" : "" };
+      t1: t1 ? `${t1.qualifier || ""}${fmtTime(t1.value_si)}` : solo.length < (w.devices || []).length ? "device in several setups" : "",
+      t1_si: t1 ? Number(t1.value_si) : null };
   });
   main.append(
     h("h1", {}, "Measurement setups"),
@@ -275,12 +286,13 @@ route("setups", main => {
     h("h2", {}, "Side by side"),
     rows.length ? table(rows, [
       ["citekey", "Paper", r => h("span", {}, paperLink(r.citekey), h("br"), h("small.muted", {}, sourceLabel(r.citekey)))],
-      ["setup", "Setup"], ["devices", "Devices"], ["fridge", "Fridge"], ["att", "Input attenuation"],
-      ["isolators", "Isolators on output"], ["amps", "Amplifiers"], ["shielding", "Shielding"], ["t1", "Best T1 in it"]],
+      ["setup", "Setup"], ["devices", "Devices"], ["fridge", "Fridge"], ["att", "Input attenuation", null, r => (r.att_n >= 0 ? r.att_n : null)],
+      ["isolators", "Isolators on output"], ["amps", "Amplifiers"], ["shielding", "Shielding"], ["t1", "Best T1 in it", null, r => r.t1_si]],
       { onRow: r => go(`paper/${r.citekey}`) }) : h("p.muted", {}, "No setups recorded yet."),
     h("p.small.muted", {}, "Σ sums the listed attenuators of a line, it is not stored. In SQL every part is a row of ",
       h("code", {}, "setup_parts"), "."),
     h("h2", {}, "Diagrams"),
-    h("div.setup-gallery", {}, setups.map(({ key, w }) => h("a.panel.setup-thumb", { href: `#/paper/${encodeURIComponent(key)}` },
-      h("p", {}, h("b", {}, key), ` · ${w.id}`), cryostatDiagram(w)))));
+    h("details", {}, h("summary", {}, `Show all ${setups.length} wiring diagrams`),
+      h("div.setup-gallery", {}, setups.map(({ key, w }) => h("a.panel.setup-thumb", { href: `#/paper/${encodeURIComponent(key)}` },
+        h("p", {}, h("b", {}, key), ` · ${w.id}`), cryostatDiagram(w))))));
 });

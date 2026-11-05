@@ -142,6 +142,7 @@ label.check { flex-direction: row; align-items: center; gap: 6px; white-space: n
 }
 a.chip:hover { border-color: var(--accent); color: var(--accent); }
 .chip[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.chip[aria-current="true"]:hover { color: var(--accent-text); filter: brightness(1.08); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 20px; }
 .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--panel); border-radius: 11px; }
 .segmented button { flex: 1; background: transparent; border: 0; color: var(--muted); padding: 7px 10px; justify-content: center; white-space: nowrap; }
@@ -340,7 +341,7 @@ ul.bars li > a:hover, ul.bars li > a:focus-visible { background: var(--panel); }
 .setup-body { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 20px; align-items: start; }
 @media (max-width: 760px) { .setup-body { grid-template-columns: 1fr; } }
 .cryostat-wrap { overflow-x: auto; }
-svg.cryostat { width: 100%; max-width: 460px; height: auto; display: block; }
+svg.cryostat { width: 100%; max-width: 640px; min-width: 300px; height: auto; display: block; }
 .cry-plate { stroke: var(--border-strong); stroke-width: 2; }
 .cry-plate.unknown { stroke-dasharray: 5 4; }
 .cry-stage { fill: var(--muted); font-size: 11px; }
@@ -388,3 +389,39 @@ svg.jj-sketch { width: 150px; height: auto; display: block; }
 .jj-l2.gate { fill: var(--panel); stroke-dasharray: 3 2; }
 .jj-ov { fill: var(--accent); stroke: var(--accent); }
 .jj-bridge { fill: none; stroke: var(--muted); stroke-dasharray: 2 2; }
+
+/* Usability round 1: notes, glossary, contents boxes, phone tables and menu. */
+.notice.warn, .note { background: var(--warn); border: 1px solid var(--warn-border); border-radius: 10px; }
+.note { padding: 8px 12px; }
+.term { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+dl.glossary, dl.rules { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 6px 18px; margin: 8px 0 18px; }
+dl.glossary dt, dl.rules dt { font-weight: 600; }
+dl.glossary dd, dl.rules dd { margin: 0; }
+@media (max-width: 600px) { dl.glossary, dl.rules { grid-template-columns: 1fr; } dl.glossary dd, dl.rules dd { margin: 0 0 8px; } }
+nav.toc { background: var(--panel); border-radius: 10px; padding: 10px 14px; margin: 10px 0 18px; line-height: 2; }
+.what-changed { display: grid; gap: 4px; margin: 10px 0 0; font-size: 14px; }
+.start-from { display: grid; gap: 8px; margin: 10px 0; }
+.start-from select { max-width: 100%; }
+.check-out { margin-top: 10px; }
+td .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Phone: each table row becomes a card of "label: value" lines, so no column is hidden off-screen. */
+@media (max-width: 640px) {
+  .table-wrap table.rowcards, .table-wrap table.rowcards tbody, .table-wrap table.rowcards tr, .table-wrap table.rowcards td { display: block; width: 100%; }
+  .table-wrap table.rowcards thead { position: absolute; left: -9999px; }
+  .table-wrap table.rowcards tr { border: 1px solid var(--border); border-radius: 10px; margin: 0 0 10px; padding: 6px 10px; background: var(--surface); }
+  .table-wrap table.rowcards td { border: 0; padding: 3px 0; display: grid; grid-template-columns: 40% 1fr; gap: 8px; }
+  .table-wrap table.rowcards td::before { content: attr(data-label); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .table-wrap table.rowcards td:empty { display: none; }
+}
+
+/* Phone menu: the links fold behind a Menu button. */
+.menu-toggle { display: none; }
+@media (max-width: 760px) {
+  .menu-toggle { display: inline-flex; }
+  header nav[aria-label="Main"] { display: none; }
+  header.menu-open nav[aria-label="Main"] { display: flex; flex-wrap: wrap; width: 100%; gap: 4px; order: 3; }
+  .top { flex-wrap: wrap; justify-content: space-between; }
+  .menu-toggle { margin-left: auto; }
+}
+ul.bars li.selected > a { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }

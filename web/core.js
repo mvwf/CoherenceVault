@@ -26,6 +26,26 @@ function h(tag, attrs, ...kids) {
   return node;
 }
 
+// Grouping of the free-text base_metal and substrate fields, for the overview only (nothing is stored).
+const metalGroup = v => (String(v || "").match(/^[A-Z][a-z]?(?:[A-Z][a-z]?)*(?:\/[A-Z][a-z]?)?/) || ["not stated"])[0];
+function substrateGroup(v) {
+  const t = String(v || "");
+  const sa = /sapph/i.test(t), si = /\bSi\b|silicon/i.test(t);
+  return sa && si ? "sapphire and Si" : sa ? "sapphire" : si ? "silicon" : t ? "other" : "not stated";
+}
+// Substrate material of a row: the structured fabrication field when recorded, else grouped from the free text.
+const SUBSTRATE_WORDS = { si: "silicon", sapphire: "sapphire", quartz: "quartz", gaas: "GaAs", sic: "SiC", other: "other" };
+const substrateMaterial = r => SUBSTRATE_WORDS[r.fab_substrate_material] || substrateGroup(r.substrate);
+// One colour per metal on every chart, so Ta is the same colour on the home page and in Explore.
+const METAL_COLORS = { Ta: "var(--series-1)", Nb: "var(--series-2)", Al: "var(--series-3)" };
+
+// A time in seconds in the unit a physicist would use for it: µs below 1 ms, ms below 1 s, else s.
+function fmtTime(si) {
+  const x = Number(si);
+  if (si === "" || si == null || !Number.isFinite(x)) return "";
+  return x < 1e-3 ? `${fmt(x * 1e6)} µs` : x < 1 ? `${fmt(x * 1e3)} ms` : `${fmt(x)} s`;
+}
+
 function fmt(v, digits = 3) {
   if (v === "" || v == null) return "";
   const x = Number(v);
@@ -110,7 +130,8 @@ function parseBib(text) {
   return out;
 }
 
-const plainBib = s => String(s || "").replace(/[{}]/g, "").replace(/\\&/g, "&").replace(/\\_/g, "_");
+const plainBib = s => String(s || "").replace(/[{}]/g, "").replace(/\\&/g, "&").replace(/\\_/g, "_")
+  .replace(/\$\\sim\s*/g, "~").replace(/\\,/g, " ").replace(/\$/g, "");
 
 // The same rules as scripts/suggest.py parse_identifier and import_zotero.py real_doi / arxiv_id.
 function parseIdentifier(text) {

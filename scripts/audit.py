@@ -32,6 +32,11 @@ Checks
   different values.
 * superseded_log. A superseded value whose record has no row in logs/version_log.csv.
 * version_form. A source_version that is neither VoR nor arXiv:NNNN.NNNNNvN.
+* transmon_f01, anharmonicity_ec, ej_ec_ratio. A transmon's f01 against sqrt(8 EJ EC) - EC, its anharmonicity
+  against -EC, and a stated EJ/EC against EJ and EC, per sub-device on the parameter sheet.
+* chi_model. A stored chi (or two_chi) against the transmon dispersive shift 2 g^2 alpha / (Delta (Delta + alpha)).
+  A factor of two usually means the source's convention was filed under the wrong one of chi and two_chi.
+* purcell. A measured T1 may not exceed the Purcell limit the source states.
 * tier_method. A record whose tier is D (abstract only) while it stores tables read from the full text.
 """
 from __future__ import annotations
@@ -47,7 +52,7 @@ from pathlib import Path
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from qvlib import BUILD_DIR, LOG_DIR, load_sources, series_points, sub_device_map, to_si, T2_QUANTITIES  # noqa: E402
+from qvlib import BUILD_DIR, LOG_DIR, load_sources, parameter_rows, series_points, sub_device_map, to_si, T2_QUANTITIES  # noqa: E402
 
 OUT = BUILD_DIR / "qvault_audit.csv"
 REVIEWED = LOG_DIR / "audit_reviewed.csv"   # findings a curator looked at: citekey,check,device,match,resolution,reviewed_by,date
@@ -427,6 +432,46 @@ def check_versions(key, rec, logged: set[str], F) -> None:
                       f"superseded {group[:-1]} {x.get('quantity')} has no row for this record in logs/version_log.csv")
 
 
+def check_circuit(key, rec, F) -> None:
+    """Hamiltonian consistency of the parameter sheet rows (stored values only, compared in the finding)."""
+    for r in parameter_rows(key, rec):
+        lab, did = r["label"] or "(device)", r["device_id"]
+        g = {k: r.get(k) for k in r if r.get(k) not in (None, "")}
+        tag = f"label {lab}"
+        transmon = r["type"] in ("transmon", "xmon", "merged_element_transmon", "gatemon")
+        f01, ej, ec, al = g.get("f01_GHz"), g.get("EJ_GHz"), g.get("EC_MHz"), g.get("anharmonicity_MHz")
+        if transmon and f01 and ej and ec:
+            pred = math.sqrt(8 * ej * ec / 1e3) - ec / 1e3
+            if abs(f01 / pred - 1) > 0.10:
+                F.add(key, did, "transmon_f01", "warn",
+                      f"{tag}: f01 {f01} GHz vs sqrt(8 EJ EC) - EC = {pred:.3f} GHz from EJ {ej} GHz and EC {ec} MHz "
+                      "(check the EC convention and whether f01 is at the sweet spot)", r["sources"])
+        if transmon and al and ec and (ej is None or ej / (ec / 1e3) > 20):
+            if not 0.7 <= -al / ec <= 1.5:
+                F.add(key, did, "anharmonicity_ec", "warn",
+                      f"{tag}: anharmonicity {al} MHz vs -EC {-ec} MHz (a transmon has alpha close to -EC, check sign and convention)",
+                      r["sources"])
+        if g.get("EJ_EC_x") and ej and ec:
+            if abs(g["EJ_EC_x"] / (ej / (ec / 1e3)) - 1) > 0.05:
+                F.add(key, did, "ej_ec_ratio", "warn", f"{tag}: stated EJ/EC {g['EJ_EC_x']} vs {ej / (ec / 1e3):.1f} from EJ and EC", r["sources"])
+        fr, gq = g.get("f_readout_GHz"), g.get("g_qr_MHz")
+        chi_full = g.get("two_chi_MHz") if g.get("two_chi_MHz") is not None else (2 * g["chi_MHz"] if g.get("chi_MHz") is not None else None)
+        if transmon and f01 and fr and gq and al and chi_full is not None:
+            d = (f01 - fr) * 1e3                                   # MHz
+            if abs(d) > 5 * gq and abs(d + al) > 5 * gq:          # dispersive regime only
+                pred = 2 * gq ** 2 * al / (d * (d + al))           # full g-e shift 2 chi in MHz
+                ratio = abs(chi_full) / abs(pred)
+                if not 0.5 <= ratio <= 2.0:
+                    which = "two_chi" if g.get("two_chi_MHz") is not None else "chi"
+                    hint = " (a factor near 2 suggests chi and two_chi are swapped)" if 1.6 < ratio < 2.5 or 0.4 < ratio < 0.62 else ""
+                    F.add(key, did, "chi_model", "warn",
+                          f"{tag}: stored {which} gives a g-e shift of {abs(chi_full):.3g} MHz, the transmon dispersive formula gives "
+                          f"{abs(pred):.3g} MHz from g {gq} MHz, detuning {d:.0f} MHz and alpha {al} MHz{hint}", r["sources"])
+        tp, t1 = g.get("T1_purcell_us"), g.get("T1_us")
+        if tp and t1 and t1 > tp * 1.05:
+            F.add(key, did, "purcell", "warn", f"{tag}: T1 {t1} us exceeds the stated Purcell limit {tp} us", r["sources"])
+
+
 def check_tier(key, rec, F) -> None:
     tier = (rec.get("curation") or {}).get("tier")
     tab = [s["id"] for s in rec.get("series") or [] if cur(s) and s.get("method") == "table"]
@@ -457,6 +502,7 @@ def audit(only: list[str] | None = None) -> Findings:
         check_duplicates(key, rec, F)
         check_versions(key, rec, logged, F)
         check_tier(key, rec, F)
+        check_circuit(key, rec, F)
     return F
 
 

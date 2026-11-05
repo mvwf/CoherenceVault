@@ -207,6 +207,39 @@ def check_setups(stem: str, s: dict, devs: dict, vocab: dict, E) -> None:
                     E(stem, f"{lt} part {k}: needs stage and part")
 
 
+def check_resources(stem: str, s: dict, devs: dict, vocab: dict, E) -> None:
+    """The record's `resources` list: links to layout files, code and raw data, never the files themselves."""
+    res = s.get("resources")
+    if not isinstance(res, list) or not res:
+        E(stem, "resources: must be a non-empty list")
+        return
+    spec = {**vocab["resource_fields"],
+            "kind": {"type": "enum", "values": list(vocab["resource_kinds"])},
+            "availability": {"type": "enum", "values": list(vocab["resource_availability"])}}
+    ids = set()
+    for i, r in enumerate(res):
+        tag = f"resource {r.get('id', i) if isinstance(r, dict) else i}"
+        check_fields(spec, r, tag, lambda m: E(stem, m))
+        if not isinstance(r, dict):
+            continue
+        for k in ("id", "kind", "availability", "data_location"):
+            if not r.get(k):
+                E(stem, f"{tag}: needs {k}")
+        if r.get("id") in ids:
+            E(stem, f"{tag}: duplicate id")
+        ids.add(r.get("id"))
+        url = r.get("url")
+        if r.get("availability") == "open" and not url:
+            E(stem, f"{tag}: an open resource needs its url")
+        if url is not None and not str(url).startswith("https://"):
+            E(stem, f"{tag}: url must start with https://")
+        if url and str(url).lower().split("?")[0].endswith(".pdf"):
+            E(stem, f"{tag}: link to the repository page, not to a PDF (rule 7)")
+        for d in r.get("devices") or []:
+            if d not in devs:
+                E(stem, f"{tag}: unknown device '{d}'")
+
+
 def check_series(stem: str, s: dict, devs: dict, vocab: dict, E, W) -> None:
     """Schema, provenance and physics checks for the series of one source."""
     seen = set()
@@ -438,6 +471,8 @@ def main() -> int:
 
         if "setups" in s:
             check_setups(stem, s, devs, vocab, E)
+        if "resources" in s:
+            check_resources(stem, s, devs, vocab, E)
         if not s.get("measurements") and not s.get("series"):
             W(stem, "no measurements (qualitative source)")
         peak = defaultdict(lambda: defaultdict(float))

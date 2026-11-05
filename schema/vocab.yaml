@@ -25,9 +25,9 @@ device_types:
 # quantity -> allowed units. Times are converted to seconds in data/build.
 quantities:
   T1:            {units: [ns, us, ms, s], meaning: Energy relaxation time (photon lifetime for cavities)}
-  T2R:           {units: [ns, us, ms, s], meaning: Ramsey (free induction) coherence time, often written T2*}
+  T2R:           {units: [ns, us, ms, s], meaning: "Ramsey (free induction) coherence time, often written T2*"}
   T2E:           {units: [ns, us, ms, s], meaning: Hahn echo coherence time}
-  T2CPMG:        {units: [ns, us, ms, s], meaning: CPMG coherence time, put pulse number in notes}
+  T2CPMG:        {units: [ns, us, ms, s], meaning: "CPMG coherence time, put pulse number in notes"}
   T2DD:          {units: [ns, us, ms, s], meaning: Other dynamical decoupling coherence time}
   T2:            {units: [ns, us, ms, s], meaning: Coherence time with protocol NOT stated in the source}
   Q:             {units: ['1'], meaning: Qubit quality factor 2*pi*f*T1}
@@ -40,9 +40,9 @@ quantities:
   Q_other:       {units: ['1'], meaning: Power- and temperature-independent Q from a loss-model fit (the high-power asymptote of Qi)}
   Gamma1:        {units: [1/ns, 1/us, 1/ms, 1/s], meaning: Energy relaxation rate 1/T1 as reported (say angular or ordinary in notes if stated)}
   Gamma_phi:     {units: [1/ns, 1/us, 1/ms, 1/s], meaning: Pure dephasing rate as reported}
-  tan_delta:     {units: ['1'], meaning: Loss tangent, state interface or bulk and model in notes}
-  F1Q:           {units: [percent], meaning: Single-qubit gate fidelity, state method in notes}
-  F2Q:           {units: [percent], meaning: Two-qubit gate fidelity, state gate and method in notes}
+  tan_delta:     {units: ['1'], meaning: "Loss tangent, state interface or bulk and model in notes"}
+  F1Q:           {units: [percent], meaning: "Single-qubit gate fidelity, state method in notes"}
+  F2Q:           {units: [percent], meaning: "Two-qubit gate fidelity, state gate and method in notes"}
   readout_error: {units: [percent], meaning: Readout assignment error}
   QEC_Lambda:    {units: ['1'], meaning: Logical error suppression factor per distance step}
   n_qp:          {units: ['1'], meaning: Average number of quasiparticles}
@@ -59,8 +59,30 @@ quantities:
   gap_voltage:   {units: [uV, mV], meaning: Sum gap voltage of an SIS junction}
   RA_RSD:        {units: [percent], meaning: Relative standard deviation of the resistance-area product (barrier uniformity)}
   JJ_area_sd:    {units: [nm2, um2], meaning: Standard deviation of the junction area}
-  Rn_change:     {units: [percent], signed: true, meaning: Relative change of Rn over time (aging), negative for a decrease. Put the age in conditions.days_after_fab}
+  Rn_change:     {units: [percent], signed: true, meaning: "Relative change of Rn over time (aging), negative for a decrease. Put the age in conditions.days_after_fab"}
   TLS_density:   {units: [1/GHz], meaning: Number of TLS per GHz resolved in spectroscopy of one device}
+  # Circuit (Hamiltonian) parameters. Frequencies and couplings are ordinary frequencies (the f in omega = 2 pi f),
+  # so "kappa/2pi = 1.2 MHz" and "kappa = 2pi x 1.2 MHz" are both stored as kappa 1.2 MHz. Energies are E/h.
+  # A rate the source gives in 1/us (angular) is not converted: say so in notes and leave it out if no unit fits.
+  f01:           {units: [MHz, GHz], meaning: "Qubit 0-1 transition frequency at the operating point (put the flux point in conditions.flux_Phi0)"}
+  anharmonicity: {units: [MHz, GHz], signed: true, meaning: "Anharmonicity alpha/2pi = f12 - f01, negative for a transmon, as the source signs it"}
+  EJ:            {units: [MHz, GHz], meaning: "Josephson energy EJ/h"}
+  EC:            {units: [MHz, GHz], meaning: "Charging energy EC/h = e^2/(2 C h) unless notes give another convention"}
+  EL:            {units: [MHz, GHz], meaning: "Inductive energy EL/h of a fluxonium or similar superinductance"}
+  EJ_EC:         {units: ['1'], meaning: "Ratio EJ/EC as the source states it"}
+  C_sigma:       {units: [fF], meaning: "Total capacitance shunting the junction (C_Sigma), as designed or simulated, say which in notes"}
+  L_J:           {units: [nH], meaning: "Josephson inductance of the junction or SQUID"}
+  f_readout:     {units: [MHz, GHz], meaning: "Readout resonator or cavity frequency (the dressed frequency unless notes say bare)"}
+  f_res:         {units: [MHz, GHz], meaning: "Mode frequency of a resonator or cavity device (not a readout resonator)"}
+  kappa:         {units: [Hz, kHz, MHz], meaning: "Linewidth kappa/2pi of the readout resonator or cavity, total unless notes say external"}
+  chi:           {units: [kHz, MHz], signed: true, meaning: "Dispersive shift chi/2pi in H = chi a^dag a sigma_z, half the resonator shift between qubit g and e. A chi the source defines as the full g-e shift (H = chi a^dag a |e><e|) is two_chi"}
+  two_chi:       {units: [kHz, MHz], signed: true, meaning: "Full dispersive shift 2chi/2pi, the resonator frequency difference between qubit g and e. Use when the source states 2chi"}
+  g_qr:          {units: [MHz, GHz], meaning: "Qubit to readout resonator coupling g/2pi"}
+  g_qq:          {units: [kHz, MHz], meaning: "Coupling g/2pi or J/2pi between two qubits or a qubit and a coupler, say which pair in labels or notes"}
+  zz:            {units: [Hz, kHz, MHz], signed: true, meaning: "Residual ZZ interaction zeta/2pi between two qubits, as the source signs it"}
+  T1_purcell:    {units: [us, ms, s], meaning: "Purcell limit on T1 through the readout, as the source states it"}
+  T_eff:         {units: [mK], meaning: "Effective qubit temperature from the residual excited-state population"}
+  P_excited:     {units: [percent], meaning: "Residual excited-state (thermal) population of the qubit"}
 
 statistics:
   best: Best time-averaged or representative value for the best device
@@ -138,7 +160,7 @@ sub_device_attributes:
   spr:                   {type: number, meaning: Total surface participation ratio as the source computed it}
   p_MS:                  {type: number, meaning: Metal-substrate interface participation ratio as the source computed it}
   mode_freq_GHz:         {type: number, meaning: Mode or qubit frequency of this sub-device in GHz}
-  junction_area_um2:     {type: number, meaning: Junction area in um2, designed or estimated as the source states (say which in notes)}
+  junction_area_um2:     {type: number, meaning: "Junction area in um2, designed or estimated as the source states (say which in notes)"}
   film_thickness_nm:     {type: number, meaning: Base metal film thickness in nm as the source measured it}
   ej_ec:                 {type: number, meaning: Ratio EJ/EC of a transmon as the source states it}
 
@@ -152,10 +174,10 @@ qubit_fields:
   superinductance:    {type: enum, values: [junction_array, granular_al, kinetic_nanowire, geometric, other], meaning: Large inductance of a fluxonium or similar circuit}
   readout:            {type: enum, values: [planar_resonator, 3d_cavity, other], meaning: What the qubit is read out through}
   purcell_filter:     {type: boolean, meaning: Readout through a Purcell filter}
-  regime:             {type: text, meaning: Operating regime in the source's words, for example offset-charge sensitive, EJ/EC 16 to 28}
-  pad_length_um:      {type: number, meaning: Length of each capacitor pad or arm along the junction axis, as designed}
-  pad_width_um:       {type: number, meaning: Width of each capacitor pad or arm across the junction axis, as designed}
-  pad_gap_um:         {type: number, meaning: Gap between the two pads, or between pad and ground for a single pad}
+  regime:             {type: text, meaning: "Operating regime in the source's words, for example offset-charge sensitive, EJ/EC 16 to 28"}
+  pad_length_um:      {type: number, meaning: "Length of each capacitor pad or arm along the junction axis, as designed"}
+  pad_width_um:       {type: number, meaning: "Width of each capacitor pad or arm across the junction axis, as designed"}
+  pad_gap_um:         {type: number, meaning: "Gap between the two pads, or between pad and ground for a single pad"}
   n_array_junctions:  {type: number, meaning: Number of junctions in the superinductance array}
   details:            {type: text, meaning: Other design facts in the source's words}
 
@@ -167,20 +189,20 @@ fabrication_sections:
   substrate:
     material:            {type: enum, values: [si, sapphire, quartz, gaas, sic, other]}
     orientation:         {type: text, meaning: For example c-plane or (100)}
-    grade:               {type: text, meaning: Growth method, vendor or grade, for example float zone, HEMEX, EFG}
-    resistivity_kohm_cm: {type: number, meaning: Stated resistivity, the lower bound when the source gives one}
+    grade:               {type: text, meaning: "Growth method, vendor or grade, for example float zone, HEMEX, EFG"}
+    resistivity_kohm_cm: {type: number, meaning: "Stated resistivity, the lower bound when the source gives one"}
     thickness_um:        {type: number}
     wafer_diameter_mm:   {type: number}
     preparation:         {type: list, values: [solvent_clean, piranha, rca, hf_dip, vapor_hf, boe, sulfuric_acid_etch, oxygen_plasma, anneal, in_situ_bake, ar_ion_clean, other], meaning: Cleaning and treatment before the base film is deposited}
     anneal_C:            {type: number, meaning: Anneal or in-situ bake temperature before deposition}
     details:             {type: text}
   base_film:
-    material:            {type: text, meaning: For example Ta, Nb, Al, TiN}
+    material:            {type: text, meaning: "For example Ta, Nb, Al, TiN"}
     phase:               {type: text}
     deposition:          {type: enum, values: [sputter, dc_sputter, rf_sputter, hipims, ebeam_evaporation, thermal_evaporation, mbe, ald, cvd, other], meaning: sputter when the source does not say which kind}
-    deposition_temp_C:   {type: number_or_room_temperature, meaning: Substrate temperature during deposition, or room_temperature when the source gives no number}
+    deposition_temp_C:   {type: number_or_room_temperature, meaning: "Substrate temperature during deposition, or room_temperature when the source gives no number"}
     thickness_nm:        {type: number}
-    base_pressure_torr:  {type: number, meaning: Chamber base pressure in Torr (1 mbar = 0.750 Torr is a unit conversion, say so in details)}
+    base_pressure_torr:  {type: number, meaning: "Chamber base pressure in Torr (1 mbar = 0.750 Torr is a unit conversion, say so in details)"}
     seed_layer:          {type: text}
     capping_layer:       {type: text}
     vendor_or_tool:      {type: text, meaning: Who or what deposited the film}
@@ -201,13 +223,13 @@ fabrication_sections:
     oxidation:           {type: text, meaning: Oxidation recipe in the source's words}
     details:             {type: text}
   post_treatment:
-    steps:               {type: list, values: [solvent_clean, piranha, boe, hf_dip, vapor_hf, triacid, oxygen_plasma, oxygen_ash, residue_remover, anneal, encapsulation, other], meaning: Treatments after patterning, in order}
+    steps:               {type: list, values: [solvent_clean, piranha, boe, hf_dip, vapor_hf, triacid, oxygen_plasma, oxygen_ash, residue_remover, anneal, encapsulation, other], meaning: "Treatments after patterning, in order"}
     details:             {type: text}
   packaging:
     enclosure:           {type: text, meaning: Sample holder or cavity in the source's words}
     enclosure_material:  {type: enum, values: [al, cu, al_coated_cu, other]}
     magnetic_shield:     {type: boolean}
-    ir_shielding:        {type: boolean, meaning: Eccosorb, Mylar or other infrared shielding near the sample}
+    ir_shielding:        {type: boolean, meaning: "Eccosorb, Mylar or other infrared shielding near the sample"}
     wirebonded:          {type: boolean}
     details:             {type: text}
 fabrication_fields:
@@ -230,20 +252,20 @@ setup_stages:
   sample: Inside the sample shield, next to the device
   not_stated: The source names the part but not the stage it sits on
 setup_fields:
-  id:                  {type: text, meaning: Setup id, W1, W2, ... (required)}
+  id:                  {type: text, meaning: "Setup id, W1, W2, ... (required)"}
   devices:             {type: text_list, meaning: Device ids measured in this setup (required)}
   fridge:              {type: text, meaning: Cryostat make and model as the source gives it}
   base_temperature_mK: {type: number, meaning: Stated base or mixing-chamber temperature}
-  shielding:           {type: list, values: [mu_metal, cryoperm, magnetic_shield, superconducting_shield, ir_shield, light_tight, other], meaning: Shields around the sample, magnetic_shield when the material is not given}
+  shielding:           {type: list, values: [mu_metal, cryoperm, magnetic_shield, superconducting_shield, ir_shield, light_tight, other], meaning: "Shields around the sample, magnetic_shield when the material is not given"}
   data_location:       {type: text, meaning: Where in the source the wiring is drawn or described (required)}
   source_version:      {type: text, meaning: Version read when it differs from curation.source_version}
   details:             {type: text}
   notes:               {type: text}
 setup_line_fields:
   role:     {type: enum, values: [input, drive, readout_input, output, flux, pump, other], meaning: input when one line carries both drive and readout}
-  label:    {type: text, meaning: The line's name in the figure, for example IN or XY}
+  label:    {type: text, meaning: "The line's name in the figure, for example IN or XY"}
   count:    {type: number, meaning: Number of identical lines of this kind}
-  stated_attenuation_dB: {type: number, meaning: Total attenuation of the line as the source states it, often the only number given}
+  stated_attenuation_dB: {type: number, meaning: "Total attenuation of the line as the source states it, often the only number given"}
   details:  {type: text}
 setup_parts:
   attenuator:          Fixed cryogenic attenuator (give dB)
@@ -263,12 +285,36 @@ setup_parts:
   amplifier:           Other amplifier (give details)
   other:               Anything else, say what in details
 setup_part_fields:
-  stage:      {type: enum, meaning: Where the part sits, one of setup_stages (required)}
-  part:       {type: enum, meaning: What the part is, one of setup_parts (required)}
+  stage:      {type: enum, meaning: "Where the part sits, one of setup_stages (required)"}
+  part:       {type: enum, meaning: "What the part is, one of setup_parts (required)"}
   dB:         {type: number, meaning: Stated attenuation or coupling in dB (positive)}
   cutoff_GHz: {type: number, meaning: Stated cutoff of a filter}
   gain_dB:    {type: number, meaning: Stated gain of an amplifier}
-  count:      {type: number, meaning: Identical parts in a row, for example 2 isolators}
+  count:      {type: number, meaning: "Identical parts in a row, for example 2 isolators"}
   model:      {type: text, meaning: Maker and model as the source gives it}
-  optional:   {type: boolean, meaning: Present only for some measurements, say which in details}
+  optional:   {type: boolean, meaning: "Present only for some measurements, say which in details"}
   details:    {type: text}
+
+# Design files, code and raw data a source makes available (top-level `resources` list of a record). Only links
+# are stored, never the files. availability is open when a link works without a request.
+resource_kinds:
+  layout: Chip or circuit layout files (GDS, DXF, OASIS)
+  design_code: Code that generates the layout (Qiskit Metal, KQCircuits, gdsfactory, scripts)
+  simulation: Electromagnetic or circuit simulation files and settings (HFSS, Sonnet, pyEPR, scqubits)
+  raw_data: Measured data behind the figures and tables
+  analysis_code: Code that fits or analyses the data
+  fab_recipe: Detailed fabrication recipe or process traveler
+  other: Anything else, say what in description
+resource_availability:
+  open: A public link works without asking (repository, Zenodo, GitHub, supplementary files)
+  on_request: The source says the files are available from the authors on request
+  restricted: The source names the files but says they are not shared
+resource_fields:
+  id:           {type: text, meaning: "R1, R2 ... unique within the record (required)"}
+  kind:         {type: enum, meaning: "One of resource_kinds (required)"}
+  availability: {type: enum, meaning: "One of resource_availability (required)"}
+  url:          {type: text, meaning: "https link, required when availability is open"}
+  license:      {type: text, meaning: "License as the repository states it, for example CC-BY-4.0 or MIT, or not_stated"}
+  devices:      {type: text_list, meaning: "Device ids the files describe, when not all"}
+  description:  {type: text, meaning: "What is there, in your own words"}
+  data_location: {type: text, meaning: "Where the source says so, for example Data availability statement (required)"}

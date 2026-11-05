@@ -156,6 +156,9 @@ function loadBundle() {
   QV.subDevices = QV.csv("data/build/qvault_sub_devices.csv");
   QV.devices = QV.csv("data/build/qvault_devices.csv");
   QV.setupParts = QV.csv("data/build/qvault_setup_parts.csv");
+  QV.params = QV.csv("data/build/qvault_parameters.csv");
+  QV.resources = QV.csv("data/build/qvault_resources.csv");
+  QV.audit = QV.csv("data/build/qvault_audit.csv");
   QV.tasks = QV.csv("logs/vor_queue.csv");
   QV.curationLog = QV.csv("logs/curation_log.csv");
   QV.versionLog = QV.csv("logs/version_log.csv");
@@ -214,6 +217,9 @@ async function getSQL() {
     setup_parts: "data/build/qvault_setup_parts.csv",
     devices: "data/build/qvault_devices.csv",
     series_summary: "data/build/qvault_series_summary.csv",
+    parameters: "data/build/qvault_parameters.csv",
+    resources: "data/build/qvault_resources.csv",
+    audit: "data/build/qvault_audit.csv",
     vor_queue: "logs/vor_queue.csv",
     curation_log: "logs/curation_log.csv",
     version_log: "logs/version_log.csv",

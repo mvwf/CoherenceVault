@@ -25,7 +25,7 @@ TIME_UNITS = {"ns": 1e-9, "us": 1e-6, "ms": 1e-3, "s": 1.0}
 # Phi0) are stored as they are.
 SI_FACTORS = {**TIME_UNITS, "min": 60.0, "h": 3600.0, "d": 86400.0,
               "1/ns": 1e9, "1/us": 1e6, "1/ms": 1e3, "1/s": 1.0,
-              "mK": 1e-3, "K": 1.0, "MHz": 1e6, "GHz": 1e9,
+              "mK": 1e-3, "K": 1.0, "Hz": 1.0, "kHz": 1e3, "MHz": 1e6, "GHz": 1e9, "fF": 1e-15, "nH": 1e-9,
               # junctions: Ohm, A, V, m2, Ohm m2, A/m2, and TLS per Hz
               "Ohm": 1.0, "kOhm": 1e3, "MOhm": 1e6, "nA": 1e-9, "uA": 1e-6, "mA": 1e-3, "uV": 1e-6, "mV": 1e-3,
               "nm2": 1e-18, "um2": 1e-12, "Ohm um2": 1e-12, "uA/um2": 1e6, "A/cm2": 1e4, "1/GHz": 1e-9}
@@ -182,3 +182,79 @@ def pr_link(branch: str, title: str, body: str = "") -> str:
     base = f"https://github.com/{repo}/compare/main...{urllib.parse.quote(branch)}?"
     url = base + urllib.parse.urlencode({"expand": "1", "title": title, "body": body})
     return url if len(url) <= 7500 else base + urllib.parse.urlencode({"expand": "1", "title": title})
+
+
+# ---------------------------------------------------------------- parameter sheet
+
+# The parameter sheet: stored values only, pivoted to one row per sub-device (or per device when it has one).
+# Each column is (quantity, display unit). A cell takes a per-device table value first, then a measurement
+# that names exactly that label (or a device without labels), preferring the statistics in PARAM_STATS order.
+PARAM_QUANTITIES = [("f01", "GHz"), ("anharmonicity", "MHz"), ("EJ", "GHz"), ("EC", "MHz"), ("EL", "GHz"),
+                    ("EJ_EC", "1"), ("C_sigma", "fF"), ("f_readout", "GHz"), ("kappa", "MHz"), ("chi", "MHz"),
+                    ("two_chi", "MHz"), ("g_qr", "MHz"), ("T1_purcell", "us"), ("f_res", "GHz"), ("T1", "us"),
+                    ("T2R", "us"), ("T2E", "us"), ("Q", "1"), ("Qi_SP", "1"), ("Qc", "1"), ("P_excited", "percent"), ("T_eff", "mK")]
+PARAM_STATS = ["time_avg", "single", "reported", "fit_parameter", "typical", "median", "mean", "best", "max_single"]
+PARAM_COLS = ["citekey", "device_id", "label", "type", "base_metal", "substrate"] + \
+             [f"{q}_{'x' if u == '1' else u}" for q, u in PARAM_QUANTITIES] + ["n_values", "sources"]
+
+
+def parameter_rows(key: str, s: dict) -> list[dict]:
+    """The record's stored values pivoted to one row per sub-device, for the parameter sheet."""
+    want = dict(PARAM_QUANTITIES)
+    rank = {st: i for i, st in enumerate(PARAM_STATS)}
+    cells = {}    # (device, label) -> {quantity: (rank, value_si, where)}
+
+    def put(dev, lab, q, v, unit, st, where):
+        if q not in want or st not in rank or not isinstance(v, (int, float)):
+            return
+        c = cells.setdefault((dev, lab), {})
+        if q not in c or rank[st] < c[q][0]:
+            c[q] = (rank[st], to_si(v, unit), where)
+
+    for x in s.get("series") or []:
+        if x.get("status", "current") != "current" or x.get("kind") != "per_device":
+            continue
+        for p in series_points(key, x):
+            if not p.get("qualifier"):
+                lb = p.get("label")
+                lb = str(int(lb)) if isinstance(lb, float) and lb.is_integer() else str(lb)
+                put(x["device"], lb, x["quantity"], p.get("value"), x["unit"], x.get("statistic", "single"),
+                    f"{x['id']} {x.get('data_location', '')}")
+    devs = {d["id"]: d for d in s.get("devices") or []}
+    for m in s.get("measurements") or []:
+        if m.get("status", "current") != "current" or m.get("qualifier"):
+            continue
+        d = devs.get(m.get("device")) or {}
+        labs = [str(x) for x in m.get("labels") or []]
+        has_labels = bool(d.get("labels") or d.get("sub_devices"))
+        if len(labs) == 1:
+            lab = labs[0]
+        elif not labs and not has_labels and d.get("n_devices", 1) == 1:
+            lab = ""
+        else:
+            continue
+        put(m["device"], lab, m["quantity"], m["value"], m["unit"], m["statistic"], m.get("data_location", ""))
+    qubit_types = set(load_vocab()["qubit_device_types"])
+    for d in devs.values():                     # stated sub-device attributes, ranked after every measurement
+        for lab, a in sub_device_map(d).items():
+            for attr, q in (("mode_freq_GHz", "f01" if d.get("type") in qubit_types else "f_res"), ("ej_ec", "EJ_EC")):
+                if isinstance(a.get(attr), (int, float)):
+                    c = cells.setdefault((d["id"], lab), {})
+                    if q not in c:
+                        c[q] = (len(rank), to_si(a[attr], "GHz" if attr == "mode_freq_GHz" else "1"),
+                                f"sub-device attribute {attr}")
+    rows = []
+    for (dev, lab), c in cells.items():
+        if not any(q in c for q in ("f01", "anharmonicity", "EJ", "EC", "EL", "f_readout", "kappa", "chi",
+                                    "two_chi", "g_qr", "T1_purcell", "f_res", "C_sigma", "EJ_EC")):
+            continue    # the sheet is for devices with circuit parameters, coherence alone is in the other tables
+        d = devs.get(dev) or {}
+        row = {"citekey": key, "device_id": dev, "label": lab, "type": d.get("type"), "base_metal": d.get("base_metal"),
+               "substrate": d.get("substrate"), "n_values": len(c),
+               "sources": "; ".join(sorted({w for _, _, w in c.values()}))}
+        for q, u in PARAM_QUANTITIES:
+            if q in c:
+                v = c[q][1] / SI_FACTORS.get(u, 1.0)
+                row[f"{q}_{'x' if u == '1' else u}"] = float(f"{v:.6g}")
+        rows.append(row)
+    return sorted(rows, key=lambda r: (r["device_id"], r["label"]))

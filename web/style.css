@@ -388,3 +388,9 @@ svg.jj-sketch { width: 150px; height: auto; display: block; }
 .jj-l2.gate { fill: var(--panel); stroke-dasharray: 3 2; }
 .jj-ov { fill: var(--accent); stroke: var(--accent); }
 .jj-bridge { fill: none; stroke: var(--muted); stroke-dasharray: 2 2; }
+
+/* consistency audit findings (params.js) */
+.badge.sev-error { background: var(--err); border-color: var(--err-border); }
+.badge.sev-warn { background: var(--warn); border-color: var(--warn-border); }
+.badge.sev-reviewed { border-color: var(--ok-border); color: var(--ok-border); }
+.badge.sev-info { color: var(--muted); border-style: dashed; }

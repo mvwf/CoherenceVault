@@ -239,6 +239,7 @@ route("paper", (main, [key]) => {
       ["freq", "Frequency (GHz)"], ["n_devices", "Devices"], ["notes", "Notes", d => h("small", {}, d.notes || "")]]),
     ...designSection(key, rec, s),
     ...setupSection(key, rec, s),
+    ...paramSections(key),
     h("h2", {}, "Headline values"),
     meas.length ? table(meas, [
       ["device_id", "Device"], ["quantity", "Quantity"],

@@ -256,6 +256,49 @@ go in their attributes instead.
 * Numbers in exponent form need a decimal point and a signed exponent (`6.57e+6`, `8.0e-4`), because
   PyYAML follows YAML 1.1 and reads `6.57e6` as text. The validator says so when it sees one.
 
+## Circuit parameters
+
+The Hamiltonian and readout parameters of a qubit are ordinary quantities, stored as measurements (one value)
+or per_device series (a table with one row per qubit), exactly like T1. The quantities are `f01`,
+`anharmonicity`, `EJ`, `EC`, `EL`, `EJ_EC`, `C_sigma`, `L_J`, `f_readout`, `f_res`, `kappa`, `chi`, `two_chi`,
+`g_qr`, `g_qq`, `zz`, `T1_purcell`, `T_eff` and `P_excited` (meanings and units in `schema/vocab.yaml`).
+
+* Frequencies and couplings are ordinary frequencies. "kappa/2pi = 1.2 MHz" and "kappa = 2pi x 1.2 MHz" are
+  both `kappa` 1.2 MHz. Energies are E/h in MHz or GHz.
+* `chi` is half the resonator shift between the qubit in g and in e (H = chi a^dag a sigma_z). When the paper
+  states the full shift, or defines its chi as the full shift (H = chi a^dag a |e><e|), store `two_chi`. The
+  audit compares both with the transmon dispersive formula, which catches a factor-of-two slip.
+* `anharmonicity`, `chi`, `two_chi` and `zz` are signed and keep the paper's sign.
+* A parameter table such as "Table I, device parameters" becomes one per_device series per column, sharing
+  the device's labels, so that each qubit's f01, alpha, f_readout, kappa, chi and T1 line up.
+* A value the paper computes (a Purcell limit, a simulated EC) is stored as the paper states it, with
+  `statistic: reported` and a note saying it is simulated or designed. A value you would have to compute is not.
+
+`build.py` pivots every stored parameter and coherence value into `data/build/qvault_parameters.csv` (SQL table
+`parameters`), one row per qubit or resonator. Only stored values appear there, together with the sub-device
+`mode_freq_GHz` and `ej_ec` attributes, and its `sources` column says where each row's numbers are.
+
+## Design files, code and data
+
+An optional top-level `resources` list links what a paper makes available: layout files, design code,
+simulations, raw data, analysis code and fabrication recipes. Only the link is stored, never the files.
+
+```yaml
+resources:
+- id: R1
+  kind: layout                      # schema/vocab.yaml resource_kinds
+  availability: open                # open, on_request or restricted
+  url: https://zenodo.org/records/1234567
+  license: CC-BY-4.0                # as the repository states it, or not_stated
+  devices: [D1]                     # optional, when the files do not cover every device
+  description: GDS of the qubit chip and the resonator test chip
+  data_location: Data availability statement
+```
+
+An open resource needs an https `url`, and a link points to a repository or landing page, not to a PDF.
+"Available from the authors on request" is `availability: on_request` with no url. `build.py` writes
+`data/build/qvault_resources.csv`.
+
 ## The audit
 
 `scripts/audit.py` (run by `build.py`) asks whether the stored numbers agree with each other and with the

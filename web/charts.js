@@ -120,18 +120,62 @@ function plot({ layers, xlabel = "", ylabel = "", logx = false, logy = false, he
 }
 
 // A scatter of grouped points. The three largest groups get colours, everything else is grey "Other",
-// so the colours stay distinguishable. Colour follows the group name, never its rank in a filtered view.
-function scatter(points, { xlabel, ylabel, logx = false, logy = true, height = 320, hollowLabel = "Tier D (abstract only)" } = {}) {
+// so the colours stay distinguishable. With `colors` (group -> colour), those groups keep their colour on every
+// chart and the rest are "Other". `xticks` ([[x, label], ...]) turns x into categories.
+function scatter(points, { xlabel, ylabel, logx = false, logy = true, height = 320, hollowLabel = "Tier D (abstract only)", colors = null, xticks = null } = {}) {
   const counts = {};
   points.forEach(p => { counts[p.group] = (counts[p.group] || 0) + 1; });
-  const top = Object.keys(counts).filter(g => g && g !== "undefined" && g !== "not stated").sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)).slice(0, 3);
+  const named = Object.keys(counts).filter(g => g && g !== "undefined" && g !== "not stated");
+  const top = colors ? named.filter(g => colors[g]).sort((a, b) => Object.keys(colors).indexOf(a) - Object.keys(colors).indexOf(b))
+    : named.sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)).slice(0, 3);
+  const colorOf = (g, i) => (colors ? colors[g] : SERIES_COLORS[i]);
   const layers = [];
   const others = points.filter(p => !top.includes(p.group));
   if (others.length) layers.push({ type: "dots", points: others, color: "var(--series-other)", label: top.length ? "Other" : (others[0].group || "") });
-  top.forEach((g, i) => layers.push({ type: "dots", points: points.filter(p => p.group === g), color: SERIES_COLORS[i], label: g }));
-  const fig = plot({ layers, xlabel, ylabel, logx, logy, height, legend: false });
+  top.forEach((g, i) => layers.push({ type: "dots", points: points.filter(p => p.group === g), color: colorOf(g, i), label: g }));
+  const fig = plot({ layers, xlabel, ylabel, logx, logy, height, legend: false, xticks });
   if (layers.length > 1 || points.some(p => p.hollow))
     fig.append(h("div.legend", {}, layers.slice().reverse().map(l => h("span", {}, h("i", { style: `background:${l.color}` }), l.label)),
       points.some(p => p.hollow) ? h("span", {}, h("i.hollow"), hollowLabel) : null));
   return fig;
+}
+
+// Save the first chart inside `node` as a standalone SVG file: styles written into each element (so it looks the same
+// outside the site), a title above, the legend and a source line below.
+function downloadSVG(node, name, { title = "", footer = "" } = {}) {
+  const svg = node.querySelector("svg");
+  if (!svg) return;
+  const copy = svg.cloneNode(true);
+  const PROPS = ["fill", "stroke", "stroke-width", "stroke-dasharray", "opacity", "font-size", "font-family", "font-weight", "text-anchor"];
+  const src = [svg, ...svg.querySelectorAll("*")], dst = [copy, ...copy.querySelectorAll("*")];
+  src.forEach((el, i) => {
+    const cs = getComputedStyle(el);
+    dst[i].setAttribute("style", PROPS.map(pr => `${pr}:${cs.getPropertyValue(pr)}`).join(";"));
+    dst[i].removeAttribute("class");
+  });
+  const vb = (svg.getAttribute("viewBox") || `0 0 ${svg.clientWidth} ${svg.clientHeight}`).split(/\s+/).map(Number);
+  const [w, hgt] = [vb[2], vb[3]];
+  const legend = [...node.querySelectorAll(".legend span")].map(s => ({ label: s.textContent, color: getComputedStyle(s.querySelector("i") || s).backgroundColor }));
+  const out = document.createElementNS(SVGNS, "svg");
+  out.setAttribute("xmlns", SVGNS);
+  out.setAttribute("viewBox", `0 0 ${w} ${hgt + 86}`);
+  out.setAttribute("width", w);
+  out.setAttribute("height", hgt + 86);
+  const ink = getComputedStyle(document.body).color, bg = getComputedStyle(document.body).backgroundColor;
+  out.append(svgEl("rect", { x: 0, y: 0, width: w, height: hgt + 86, fill: bg }));
+  out.append(svgEl("text", { x: 8, y: 20, "font-size": 15, "font-weight": 700, fill: ink, "font-family": "sans-serif" }, title));
+  const g = svgEl("g", { transform: "translate(0,28)" });
+  g.append(...copy.childNodes);
+  out.append(g);
+  let x = 8;
+  legend.forEach(l => {
+    out.append(svgEl("circle", { cx: x + 5, cy: hgt + 42, r: 5, fill: l.color }));
+    out.append(svgEl("text", { x: x + 14, y: hgt + 46, "font-size": 12, fill: ink, "font-family": "sans-serif" }, l.label));
+    x += 24 + l.label.length * 7;
+  });
+  // The source line wraps onto a second line, so a long link is not cut off at the edge.
+  const per = Math.floor((w - 16) / 5.4);
+  [footer.slice(0, per), footer.slice(per, 2 * per)].filter(Boolean).forEach((line, i) =>
+    out.append(svgEl("text", { x: 8, y: hgt + 64 + i * 13, "font-size": 10, fill: ink, opacity: 0.7, "font-family": "sans-serif" }, line)));
+  download(name, new XMLSerializer().serializeToString(out), "image/svg+xml");
 }

@@ -19,15 +19,16 @@ import sqlite3
 import statistics
 
 import export_web
-from qvlib import (BUILD_DIR, design_columns, design_map, load_sources, load_vocab, read_bib, series_points,
-                   sub_device_map, to_si)
+from qvlib import (BUILD_DIR, design_columns, design_map, load_sources, load_vocab, metal_group, read_bib,
+                   series_points, sub_device_map, substrate_group, to_si)
 
 SRC_COLS = ["citekey", "first_author", "year", "title", "journal", "volume", "pages", "doi", "arxiv",
             "qv_status", "qv_extracted_from", "qv_vor_checked", "tier", "human_verified", "institution",
             "key_variable", "proposal_ref", "n_devices_records", "n_measurements", "n_series"]
 # qubit_* and fab_* columns come from the device's qubit and fabrication blocks, empty where not recorded.
 DEV_COLS = ["citekey", "device_id", "type", "architecture", "base_metal", "base_metal_phase", "substrate",
-            "junction_stack", "junction_method", "freq_GHz_min", "freq_GHz_max", "n_devices", "device_notes"] + \
+            "junction_stack", "junction_method", "freq_GHz_min", "freq_GHz_max", "n_devices", "device_notes",
+            "metal_group", "substrate_group"] + \
     design_columns(load_vocab())
 COND_COLS = list(load_vocab()["conditions"])
 # The SI unit that to_si converts each stored unit to. Units not listed are already SI or dimensionless.
@@ -52,8 +53,9 @@ SUMMARY_COLS = ["citekey", "series_id", "device_id", "quantity", "statistic", "u
 
 
 def first_author(author: str) -> str:
+    """Family name of the first author, from "Family, Given" or "Given Family"."""
     a = author.split(" and ")[0].strip("{} ")
-    return a.split(",")[0]
+    return a.split(",")[0] if "," in a else a.split()[-1] if a else a
 
 
 def main() -> None:
@@ -77,7 +79,8 @@ def main() -> None:
         })
         devs = {}
         for d in s.get("devices") or []:
-            row = {"citekey": key, "device_id": d.get("id"), "device_notes": d.get("notes")}
+            row = {"citekey": key, "device_id": d.get("id"), "device_notes": d.get("notes"),
+                   "metal_group": metal_group(d.get("base_metal")), "substrate_group": substrate_group(d)}
             row.update(design_map(d))
             row.update({c: d.get(c) for c in DEV_COLS if c not in row})
             dev_rows.append(row)

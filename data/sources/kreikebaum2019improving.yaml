@@ -5,7 +5,7 @@ key_variable: Wafer-scale junction process (development, ashing, dynamic oxidati
 curation:
   source_read: arXiv abstract
   source_version: arXiv:1909.09165
-  tier: D
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -46,6 +46,18 @@ devices:
       details: Liftoff 2 h in acetone at 67 C, fresh acetone with low-power sonication 2 min, IPA, N2 dry. Ash 3 min at 80 W
         and 500 mbar, then probing and SEM.
     notes: The final high-uniformity recipe of wafers 35, 37 and 38. Earlier wafers differ in the Table I variables.
+  sub_devices:
+  - {label: W28, notes: 'dynamic oxidation, 4x ashing, 3.0 nm/s, single JJ design size A'}
+  - {label: W29, notes: 'static oxidation, 4x ashing, 3.0 nm/s, single JJ design size A, no fresh NAA and no agitation in MMA development'}
+  - {label: W30, notes: 'dynamic oxidation, 16x ashing, 3.0 nm/s, single JJ design size A, no fresh NAA and no agitation in MMA development'}
+  - {label: W31, notes: 'dynamic oxidation, 16x ashing, 3.0 nm/s, single JJ design size A'}
+  - {label: W32, notes: 'dynamic oxidation, no ashing, 3.0 nm/s, single JJ design size A'}
+  - {label: W33, notes: 'dynamic oxidation, 4x ashing, 0.3 nm/s, single JJ design size A'}
+  - {label: W34, notes: 'dynamic at double pressure and time oxidation, 4x ashing, 0.3 nm/s, single JJ design size 1.06A'}
+  - {label: W35, notes: 'dynamic at double pressure and time oxidation, 16x ashing, 0.3 nm/s, single JJ design size 1.06A'}
+  - {label: W36, notes: 'dynamic at double pressure and time oxidation, 16x ashing, 0.3 nm/s, single JJ design size 1.06A, ultrasonicated CSAR development'}
+  - {label: W37, notes: 'dynamic at double pressure and time oxidation, 16x ashing, 0.3 nm/s, single JJ design size 1.4A'}
+  - {label: W38, notes: 'dynamic at double pressure and time oxidation, 16x ashing, 0.3 nm/s, single JJ design size 1.4A'}
 - id: D2
   type: josephson_junction
   architecture: 2D
@@ -99,6 +111,136 @@ devices:
       details: Additional on-chip wirebonds suppress slotline modes. Sample 1 in a BluFors XLD400 with mixing chamber,
         cryoperm, Sn and inner radiation shields. Sample 2 in an Oxford DR200 with cryoperm and inner radiation shield and a
         previous-generation In-sealed box. Main text says two designs of Cu boxes were used.
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: intrinsic (100) Si, > 8000 Ohm-cm
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan, bandaged
+  n_devices: 8
+  notes: Sample 1, one 8-qubit chip from the device wafer made with the high-uniformity junction recipe, measured at 8 mK.
+    Table S1 also gives each qubit's room-temperature probing frequency estimate (average 5.803 GHz) and its offset at
+    8 mK (average -2.62 +/- 0.50 percent).
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    purcell_filter: true
+    regime: EJ/EC 70
+    details: Eight fixed-frequency transmons coupled to nearest neighbours in a ring, mean target frequency 5.6 GHz with
+      detunings set for the cross-resonance gate. Multiplexed lambda/4 readout resonators (external linewidth about 1 MHz)
+      on a common lambda/2 resonator that acts as a Purcell filter, one control line per qubit.
+    data_location: Main text Section III A, Supplementary material S2 and Fig. S1
+  fabrication:
+    data_location: Supplementary material S1 and S2, main text Section III A
+    source_version: arXiv:1909.09165v2
+    substrate:
+      material: si
+      orientation: (100)
+      grade: intrinsic
+      resistivity_kohm_cm: 8
+      wafer_diameter_mm: 150
+      details: Resistivity stated as > 8000 Ohm-cm. 64 chips on one 150 mm device wafer.
+    base_film:
+      material: Nb
+      deposition: sputter
+    patterning:
+      etch: dry_chlorine
+      details: Cl-based inductively coupled reactive ion etching of the sputtered Nb, then Microposit Remover 1165 at 80 C
+        for 1 hour.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550s
+      ion_clean: true
+      bandage: true
+      oxidation: 20 min at 20 mbar dynamic oxidation (95%/5% Ar/O)
+      details: High-uniformity recipe of Supplementary S1. A last lithography opens the junction-capacitor overlap, which is
+        ion-milled at 400 V for 6 min (2 s on, 20 s off) and covered with 200 nm of Al as the interconnect.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Remover 1165 at 80 C for 12 hours before probing and bonding.
+    packaging:
+      enclosure: Copper cryopackage, light-tight indium-sealed sample box
+      enclosure_material: cu
+      wirebonded: true
+      details: Extra on-chip wirebonds suppress slotline modes. Sample 1, measured in a BluFors XLD400.
+  sub_devices:
+  - {label: QB1}
+  - {label: QB2}
+  - {label: QB3}
+  - {label: QB4}
+  - {label: QB5}
+  - {label: QB6}
+  - {label: QB7}
+  - {label: QB8}
+- id: D4
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: intrinsic (100) Si, > 8000 Ohm-cm
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan, bandaged
+  n_devices: 8
+  notes: Sample 2, a second 8-qubit chip from the same device wafer, measured at 14 mK with control pulses sent through the
+    readout bus and the control lines terminated in 50 Ohm on the package. Table S1 gives a probing estimate average of
+    5.651 GHz and an offset at 14 mK of 0.38 +/- 0.40 percent.
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    purcell_filter: true
+    regime: EJ/EC 70
+    details: Eight fixed-frequency transmons coupled to nearest neighbours in a ring, mean target frequency 5.6 GHz with
+      detunings set for the cross-resonance gate. Multiplexed lambda/4 readout resonators (external linewidth about 1 MHz)
+      on a common lambda/2 resonator that acts as a Purcell filter, one control line per qubit.
+    data_location: Main text Section III A, Supplementary material S2 and Fig. S1
+  fabrication:
+    data_location: Supplementary material S1 and S2, main text Section III A
+    source_version: arXiv:1909.09165v2
+    substrate:
+      material: si
+      orientation: (100)
+      grade: intrinsic
+      resistivity_kohm_cm: 8
+      wafer_diameter_mm: 150
+      details: Resistivity stated as > 8000 Ohm-cm. 64 chips on one 150 mm device wafer.
+    base_film:
+      material: Nb
+      deposition: sputter
+    patterning:
+      etch: dry_chlorine
+      details: Cl-based inductively coupled reactive ion etching of the sputtered Nb, then Microposit Remover 1165 at 80 C
+        for 1 hour.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550s
+      ion_clean: true
+      bandage: true
+      oxidation: 20 min at 20 mbar dynamic oxidation (95%/5% Ar/O)
+      details: High-uniformity recipe of Supplementary S1. A last lithography opens the junction-capacitor overlap, which is
+        ion-milled at 400 V for 6 min (2 s on, 20 s off) and covered with 200 nm of Al as the interconnect.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Remover 1165 at 80 C for 12 hours before probing and bonding.
+    packaging:
+      enclosure: Copper cryopackage, previous-generation indium-sealed sample box
+      enclosure_material: cu
+      wirebonded: true
+      details: Extra on-chip wirebonds suppress slotline modes. Sample 2, measured in an Oxford DR200.
+  sub_devices:
+  - {label: QB1}
+  - {label: QB2}
+  - {label: QB3}
+  - {label: QB4}
+  - {label: QB5}
+  - {label: QB6}
+  - {label: QB7}
+  - {label: QB8}
 measurements:
 - device: D1
   quantity: Ic_RSD
@@ -107,6 +249,9 @@ measurements:
   statistic: reported
   qualifier: <
   data_location: Abstract
+  source_version: arXiv:1909.09165v2
+  notes: 3000 junctions (single junctions and asymmetric SQUIDs) across 49 cm2. Section II B gives 3.5 percent for single
+    junctions after the 16x ashing step.
 - device: D1
   quantity: Ic_RSD
   value: 3.1
@@ -123,6 +268,8 @@ measurements:
   data_location: Abstract, Conclusions and Fig. 3
   source_version: arXiv:1909.09165v2
   notes: Best process, within a 1x1 cm moving window averaged over the wafer, with a few 1x1 cm areas below 1.0%.
+    The text does not name the wafer. It is a 1x1 cm window value, so it compares with series S4 (Table I), not with
+    the whole-wafer series S1 to S3 that the validator compares it with.
 - device: D2
   quantity: Ic_RSD
   value: 6.9
@@ -132,3 +279,424 @@ measurements:
   source_version: arXiv:1909.09165v2
   notes: Device wafer, 64 junctions of each size binned across the wafer, averaged over sizes. A 3.8x improvement over an
     8-qubit ring wafer made with a process similar to wafer 29.
+- device: D3
+  quantity: T1
+  value: 104
+  unit: us
+  statistic: mean
+  data_location: Table II, Supplementary Table S1
+  source_version: arXiv:1909.09165v2
+  conditions: {temperature_mK: 8}
+  notes: Average over the 8 qubits of the chip, each a 50 h time average.
+- device: D3
+  quantity: T2R
+  value: 60
+  unit: us
+  statistic: mean
+  data_location: Table II, Supplementary Table S1
+  source_version: arXiv:1909.09165v2
+  conditions: {temperature_mK: 8}
+  notes: Average over the 8 qubits of the chip, each a 50 h time average.
+- device: D3
+  quantity: T2E
+  value: 107
+  unit: us
+  statistic: mean
+  data_location: Table II, Supplementary Table S1
+  source_version: arXiv:1909.09165v2
+  conditions: {temperature_mK: 8}
+  notes: Average over the 8 qubits of the chip, each a 50 h time average. As printed in both tables. The
+    eight per-qubit values of Table S1 (series S11) average to less than this, so the source is inconsistent here.
+- device: D4
+  quantity: T1
+  value: 45
+  unit: us
+  statistic: mean
+  data_location: Table II, Supplementary Table S1
+  source_version: arXiv:1909.09165v2
+  conditions: {temperature_mK: 14}
+  notes: Average over the 8 qubits of the chip, each a 50 h time average.
+- device: D4
+  quantity: T2R
+  value: 31
+  unit: us
+  statistic: mean
+  data_location: Table II, Supplementary Table S1
+  source_version: arXiv:1909.09165v2
+  conditions: {temperature_mK: 14}
+  notes: Average over the 8 qubits of the chip, each a 50 h time average.
+- device: D4
+  quantity: T2E
+  value: 49
+  unit: us
+  statistic: mean
+  data_location: Table II, Supplementary Table S1
+  source_version: arXiv:1909.09165v2
+  conditions: {temperature_mK: 14}
+  notes: Average over the 8 qubits of the chip, each a 50 h time average.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Ic_RSD
+  unit: percent
+  statistic: single
+  columns: [label, value]
+  points:
+  - [W28, 6.5]
+  - [W29, 9.1]
+  - [W30, 3.5]
+  - [W31, 5.2]
+  - [W32, 10.8]
+  - [W33, 3.6]
+  - [W34, 4.4]
+  - [W35, 3.1]
+  - [W36, 3.7]
+  - [W37, 3.8]
+  - [W38, 3.1]
+  method: table
+  data_location: Table I
+  source_version: arXiv:1909.09165v2
+  notes: Whole-wafer sigma/mean of Ic for single junctions, inferred from room-temperature resistance, about 1000 per wafer.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Ic_RSD
+  unit: percent
+  statistic: single
+  columns: [label, value]
+  points:
+  - [W28, 7.2]
+  - [W29, 9.6]
+  - [W30, 9.2]
+  - [W31, 6.7]
+  - [W32, 7.8]
+  - [W33, 7.5]
+  - [W34, 4.9]
+  - [W35, 3.4]
+  - [W36, 5.0]
+  - [W37, 4.1]
+  - [W38, 4.9]
+  method: table
+  data_location: Table I
+  source_version: arXiv:1909.09165v2
+  notes: Whole-wafer sigma/mean of Ic of the larger junction of 6:1 asymmetric SQUIDs.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: Ic_RSD
+  unit: percent
+  statistic: single
+  columns: [label, value]
+  points:
+  - [W28, 7.5]
+  - [W29, 8.4]
+  - [W30, 8.0]
+  - [W31, 6.9]
+  - [W32, 8.2]
+  - [W33, 7.4]
+  - [W34, 4.9]
+  - [W35, 3.5]
+  - [W36, 5.1]
+  - [W37, 4.3]
+  - [W38, 4.7]
+  method: table
+  data_location: Table I
+  source_version: arXiv:1909.09165v2
+  notes: Whole-wafer sigma/mean of Ic for 8:1 asymmetric SQUIDs.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: Ic_RSD
+  unit: percent
+  statistic: mean
+  columns: [label, value]
+  points:
+  - [W28, 1.8]
+  - [W29, 2.8]
+  - [W30, 2.3]
+  - [W31, 3.5]
+  - [W32, 6.7]
+  - [W33, 1.7]
+  - [W34, 2.5]
+  - [W35, 1.8]
+  - [W36, 2.0]
+  - [W37, 1.9]
+  - [W38, 2.1]
+  method: table
+  data_location: Table I
+  source_version: arXiv:1909.09165v2
+  notes: Single junctions, sigma/mean within a 1x1 cm moving window averaged over the wafer.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: Ic_RSD
+  unit: percent
+  statistic: mean
+  columns: [label, value]
+  points:
+  - [W28, 2.2]
+  - [W29, 5.6]
+  - [W30, 5.2]
+  - [W31, 5.3]
+  - [W32, 5.3]
+  - [W33, 5.1]
+  - [W34, 2.8]
+  - [W35, 2.3]
+  - [W36, 2.5]
+  - [W37, 1.9]
+  - [W38, 2.0]
+  method: table
+  data_location: Table I
+  source_version: arXiv:1909.09165v2
+  notes: 6:1 SQUIDs, sigma/mean within a 1x1 cm moving window averaged over the wafer.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: Ic_RSD
+  unit: percent
+  statistic: mean
+  columns: [label, value]
+  points:
+  - [W28, 2.3]
+  - [W29, 5.1]
+  - [W30, 5.0]
+  - [W31, 4.9]
+  - [W32, 5.1]
+  - [W33, 5.1]
+  - [W34, 2.8]
+  - [W35, 2.3]
+  - [W36, 2.4]
+  - [W37, 2.1]
+  - [W38, 1.9]
+  method: table
+  data_location: Table I
+  source_version: arXiv:1909.09165v2
+  notes: 8:1 SQUIDs, sigma/mean within a 1x1 cm moving window averaged over the wafer.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: Ic
+  unit: nA
+  statistic: mean
+  columns: [label, value]
+  points:
+  - [W28, 65.6]
+  - [W29, 94.7]
+  - [W30, 63.1]
+  - [W31, 64.2]
+  - [W32, 30.8]
+  - [W33, 55.3]
+  - [W34, 34.1]
+  - [W35, 26.1]
+  - [W36, 26.3]
+  - [W37, 32.6]
+  - [W38, 33.2]
+  method: table
+  data_location: Table I
+  source_version: arXiv:1909.09165v2
+  notes: Mean single-junction Ic per wafer inferred from room-temperature resistance (Ambegaokar-Baratoff). Design sizes differ between wafers (sub-device notes).
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: Ic
+  unit: nA
+  statistic: mean
+  columns: [label, value]
+  points:
+  - [W28, 39.0]
+  - [W29, 47.0]
+  - [W30, 35.0]
+  - [W31, 37.6]
+  - [W32, 20.5]
+  - [W33, 29.0]
+  - [W34, 27.7]
+  - [W35, 26.3]
+  - [W36, 27.0]
+  - [W37, 34.5]
+  - [W38, 34.7]
+  method: table
+  data_location: Table I
+  source_version: arXiv:1909.09165v2
+  notes: Mean Ic of the larger junction of 6:1 SQUIDs per wafer, inferred from room-temperature resistance.
+- id: S9
+  device: D3
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [QB1, 114.0, 20.0]
+  - [QB2, 127.0, 15.0]
+  - [QB3, 115.0, 24.0]
+  - [QB4, 133.0, 13.0]
+  - [QB5, 115.0, 17.0]
+  - [QB6, 75.0, 13.0]
+  - [QB7, 104.0, 12.0]
+  - [QB8, 49.0, 12.0]
+  method: table
+  data_location: Supplementary Table S1
+  source_version: arXiv:1909.09165v2
+  conditions: {temperature_mK: 8}
+  notes: Average over 50 h of repeated measurements, err is one standard deviation of the temporal fluctuations.
+- id: S10
+  device: D3
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [QB1, 30.0, 8.0]
+  - [QB2, 100.0, 9.0]
+  - [QB3, 98.0, 16.0]
+  - [QB4, 61.0, 21.0]
+  - [QB5, 49.0, 14.0]
+  - [QB6, 15.0, 4.0]
+  - [QB7, 81.0, 8.0]
+  - [QB8, 47.0, 9.0]
+  method: table
+  data_location: Supplementary Table S1
+  source_version: arXiv:1909.09165v2
+  conditions: {temperature_mK: 8}
+  notes: Average over 50 h of repeated measurements, err is one standard deviation of the temporal fluctuations.
+- id: S11
+  device: D3
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [QB1, 77.0, 18.0]
+  - [QB2, 128.0, 10.0]
+  - [QB3, 114.0, 14.0]
+  - [QB4, 132.0, 8.0]
+  - [QB5, 100.0, 31.0]
+  - [QB6, 82.0, 10.0]
+  - [QB7, 106.0, 11.0]
+  - [QB8, 60.0, 11.0]
+  method: table
+  data_location: Supplementary Table S1
+  source_version: arXiv:1909.09165v2
+  conditions: {temperature_mK: 8}
+  notes: Average over 50 h of repeated measurements, err is one standard deviation of the temporal fluctuations.
+- id: S12
+  device: D4
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [QB1, 53.0, 12.0]
+  - [QB2, 50.0, 6.0]
+  - [QB3, 37.0, 5.0]
+  - [QB4, 56.0, 10.0]
+  - [QB5, 55.0, 9.0]
+  - [QB6, 35.0, 5.0]
+  - [QB7, 26.0, 2.0]
+  - [QB8, 52.0, 7.0]
+  method: table
+  data_location: Supplementary Table S1
+  source_version: arXiv:1909.09165v2
+  conditions: {temperature_mK: 14}
+  notes: Average over 50 h of repeated measurements, err is one standard deviation of the temporal fluctuations.
+- id: S13
+  device: D4
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [QB1, 21.0, 4.0]
+  - [QB2, 60.0, 15.0]
+  - [QB3, 29.0, 6.0]
+  - [QB4, 33.0, 5.0]
+  - [QB5, 23.0, 6.0]
+  - [QB6, 27.0, 5.0]
+  - [QB7, 31.0, 3.0]
+  - [QB8, 26.0, 4.0]
+  method: table
+  data_location: Supplementary Table S1
+  source_version: arXiv:1909.09165v2
+  conditions: {temperature_mK: 14}
+  notes: Average over 50 h of repeated measurements, err is one standard deviation of the temporal fluctuations.
+- id: S14
+  device: D4
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [QB1, 42.0, 5.0]
+  - [QB2, 71.0, 9.0]
+  - [QB3, 55.0, 6.0]
+  - [QB4, 47.0, 5.0]
+  - [QB5, 49.0, 5.0]
+  - [QB6, 51.0, 7.0]
+  - [QB7, 38.0, 2.0]
+  - [QB8, 37.0, 3.0]
+  method: table
+  data_location: Supplementary Table S1
+  source_version: arXiv:1909.09165v2
+  conditions: {temperature_mK: 14}
+  notes: Average over 50 h of repeated measurements, err is one standard deviation of the temporal fluctuations.
+pending_figures:
+- {figure: Fig. 3, what: 'Wafer 35 maps of Ic and of sigma/mean in a 1x1 cm window for single junctions, 6:1 and 8:1 SQUIDs'}
+- {figure: Fig. 2, what: 'Wafer maps of inferred Ic deviation for 6:1 SQUIDs on wafers 18, 28 and 35'}
+setups:
+- id: W1
+  devices: [D3]
+  fridge: BluFors XLD400
+  base_temperature_mK: 8
+  shielding: [cryoperm, superconducting_shield, light_tight, other]
+  data_location: Supplementary material S2
+  source_version: arXiv:1909.09165v2
+  details: Sample 1 cooled to 8 mK. Mixing chamber shield, Cryoperm shield, Sn shield and an inner radiation shield
+    (other), light-tight indium-sealed box. Lines low-pass filtered with LC and lossy Eccosorb filters, stages not
+    stated. About 60 dB of isolation between sample and HEMT, number of isolators not stated.
+  lines:
+  - role: drive
+    label: control
+    count: 8
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: not_stated, part: lowpass_filter, details: LC filter}
+    - {stage: not_stated, part: ir_filter, model: Eccosorb}
+  - role: readout_input
+    label: readout bus
+    stated_attenuation_dB: 80
+    parts:
+    - {stage: not_stated, part: lowpass_filter, details: LC filter}
+    - {stage: not_stated, part: ir_filter, model: Eccosorb}
+  - role: output
+    label: readout out
+    parts:
+    - {stage: not_stated, part: isolator, details: About 60 dB of isolation in total}
+    - {stage: not_stated, part: hemt}
+- id: W2
+  devices: [D4]
+  fridge: Oxford DR200
+  base_temperature_mK: 14
+  shielding: [cryoperm, other]
+  data_location: Supplementary material S2
+  source_version: arXiv:1909.09165v2
+  details: Sample 2 cooled to 14 mK, Cryoperm shield and inner radiation shield (other), previous-generation indium-sealed
+    box. Qubit control pulses go through the common readout bus because of the few coaxial lines, and the control lines
+    are terminated in 50 Ohm on the package.
+  lines:
+  - role: input
+    label: readout bus
+    stated_attenuation_dB: 80
+    parts:
+    - {stage: not_stated, part: lowpass_filter, details: LC filter}
+    - {stage: not_stated, part: ir_filter, model: Eccosorb}
+  - role: output
+    label: readout out
+    parts:
+    - {stage: not_stated, part: isolator, details: About 80 dB of isolation in total}
+    - {stage: not_stated, part: hemt}

@@ -1,6 +1,6 @@
 # Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
 citekey: milul2023superconducting
-institution: null
+institution: Weizmann Institute of Science
 key_variable: High-purity Nb cavity with BCP etch
 curation:
   source_read: arXiv PDF
@@ -16,7 +16,12 @@ devices:
   freq_GHz_min: 4.3
   freq_GHz_max: 4.3
   n_devices: 1
-  notes: BCP-etched, no vacuum anneal
+  notes: BCP-etched, no vacuum anneal. Fundamental TM010 mode at 4.301 GHz (Table I). Sub-devices are the cooldowns of
+    Table IV, each with a different transmon chip and preceded by a cavity etch.
+  sub_devices:
+  - {label: Cooldown I, physical: Nb cavity, cooldown: 1}
+  - {label: Cooldown II, physical: Nb cavity, cooldown: 2}
+  - {label: Cooldown III, physical: Nb cavity, cooldown: 3, notes: The cooldown of all main-text results}
   fabrication:
     data_location: Sec. II, Fig. 1, Fig. 6, Appendix B (3. Seam loss, 4. Conductive loss), Appendix C (Cavity manufacturing
       and surface preparation), Appendix D, Appendix E, Acknowledgments
@@ -87,30 +92,161 @@ measurements:
   unit: ms
   statistic: single
   uncertainty: 0.2
-  data_location: Main text
-  notes: Single-photon
+  data_location: Sec. III, Fig. 3(a), Table I
+  source_version: VoR
+  conditions: {photon_number: 1, freq_GHz: 4.301, temperature_mK: 10}
+  notes: Single-photon Fock state lifetime with the transmon chip inserted (cooldown III). Appendix B says the cavity
+    was kept near 10 mK.
 - device: D1
   quantity: T2R
   value: 34
   unit: ms
   statistic: single
   uncertainty: 1
-  data_location: Main text
+  data_location: Abstract, Sec. III, Fig. 3(b), Table I
+  source_version: VoR
+  conditions: {freq_GHz: 4.301, temperature_mK: 10}
+  notes: Survival of the (|0> + |1>) superposition fitted with a damped sinusoid, cooldown III.
+- device: D1
+  quantity: T1
+  value: 0.11
+  unit: s
+  statistic: max_single
+  data_location: Sec. II, Fig. 2
+  source_version: VoR
+  conditions: {freq_GHz: 4.3, temperature_mK: 10}
+  notes: Classical ring-down of the bare cavity (no transmon chip) shortly after the first etch, loaded decay time,
+    loaded Q 3e9 and external Q 1.3e10 as stated. The paper states an intrinsic decay time of 0.14 s from these. The
+    decay time later degraded to 30 ms and stayed there through repeated etching.
+- device: D1
+  quantity: T1
+  value: 30
+  unit: ms
+  statistic: single
+  data_location: Sec. II, Fig. 2
+  source_version: VoR
+  conditions: {freq_GHz: 4.3, temperature_mK: 10}
+  notes: Classical ring-down of the bare cavity after the surface degradation, the state in which later data were taken.
 - device: D2
   quantity: T1
   value: 110
   unit: us
   statistic: single
-  data_location: Table I
+  data_location: Sec. III, Table I
+  source_version: VoR
+  conditions: {freq_GHz: 3.099}
 - device: D2
   quantity: T2R
   value: 16
   unit: us
   statistic: single
-  data_location: Table I
+  data_location: Sec. III, Table I
+  source_version: VoR
+  conditions: {freq_GHz: 3.099}
+  notes: Coherence without echo. The paper does not name the protocol beyond that, stored as Ramsey by the earlier read.
 - device: D2
   quantity: T2E
   value: 80
   unit: us
   statistic: single
-  data_location: Table I
+  data_location: Sec. III, Table I
+  source_version: VoR
+  conditions: {freq_GHz: 3.099}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: ms
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Cooldown I, 25.7]
+  - [Cooldown II, 22.3]
+  - [Cooldown III, 25.6]
+  method: table
+  data_location: Appendix D, Table IV
+  source_version: VoR
+  notes: Single-photon cavity lifetime per cooldown, each with a different transmon chip. Table IV also gives the
+    transmon thermal population, transmon decay rate and dispersive shift per cooldown.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: ms
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Cooldown I, 1.2]
+  - [Cooldown II, 1.2]
+  - [Cooldown III, 34.0]
+  method: table
+  data_location: Appendix D, Table IV
+  source_version: VoR
+  notes: Cavity single-photon coherence time per cooldown, limited in I and II by transmon thermal population (7.2 and
+    2.9 percent vs 0.1 percent in III).
+pending_figures:
+- {figure: Fig. 5, what: Cat-state decoherence rate vs cat size S}
+- {figure: Fig. 2, what: Bare-cavity classical ring-down traces before and after degradation}
+setups:
+- id: W1
+  devices: [D1, D2]
+  data_location: Appendix D, Fig. 7
+  source_version: VoR
+  shielding: [magnetic_shield, light_tight, ir_shield]
+  details: Dilution refrigerator, model not stated. Plates drawn at 50 K, 4 K, 1 K, 100 mK and 10 mK, assigned to 50K,
+    4K, still, cold_plate and mxc. A room-temperature magnetic shield and a 1 mm Amumetal 4K shield around the cavity,
+    plus a thermalized OFHC copper light-tight enclosure. Eccosorb paint near the undercoupled cavity pin. Room
+    temperature rf switches block control-electronics noise while idling. Eccosorb filters and the cryogenic directional
+    coupler from Quantum Microwave, Quantum Machines OPX control. For the ring-down of Fig. 2 the readout lines were
+    connected to the cavity pin, otherwise the cavity was driven through the transmon drive line.
+  lines:
+  - role: readout_input
+    label: Readout Input
+    parts:
+    - {stage: 50K, part: attenuator, dB: 0}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: K&L}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: ir_filter, model: Eccosorb, details: Next to the chip port}
+  - role: drive
+    label: Transmon & Cavity Drive
+    parts:
+    - {stage: 50K, part: attenuator, dB: 0}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: K&L}
+    - {stage: mxc, part: ir_filter, count: 2, model: Eccosorb}
+  - role: pump
+    label: TWPA Pump
+    parts:
+    - {stage: 50K, part: attenuator, dB: 0}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 6}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Joins the pump to the readout output before the TWPA}
+  - role: output
+    label: Readout Output
+    parts:
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: twpa, model: Silent Waves}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: K&L}
+    - {stage: mxc, part: isolator, count: 2, details: Drawn as terminated circulators}
+    - {stage: mxc, part: attenuator, dB: 0}
+    - {stage: cold_plate, part: attenuator, dB: 0}
+    - {stage: still, part: attenuator, dB: 0}
+    - {stage: 4K, part: hemt, model: LNF}
+    - {stage: 4K, part: attenuator, dB: 0}
+    - {stage: 50K, part: attenuator, dB: 0}

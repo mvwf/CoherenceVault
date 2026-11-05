@@ -1,5 +1,18 @@
 citekey,setup_id,devices,fridge,base_temperature_mK,shielding,line,role,line_label,line_count,stated_attenuation_dB,position,stage,part,dB,cutoff_GHz,gain_dB,count,model,optional,details,data_location,source_version
 acharya2024quantum,W1,D1 D2,,,,1,output,,,,1,not_stated,jpa,,,,,Lumped Element Snake Amplifier (LESA),,,Supplementary Information Section I.B (Device Benchmarking),VoR
+altoe2020localization,W1,D1 D2,HPD Rainer 103 ADR,65,cryoperm; superconducting_shield; ir_shield,1,input,In,,,1,4K,attenuator,,,,,,,,"Appendix H, Fig. 18(c)",VoR
+altoe2020localization,W1,D1 D2,HPD Rainer 103 ADR,65,cryoperm; superconducting_shield; ir_shield,1,input,In,,,2,not_stated,attenuator,,,,,,,,"Appendix H, Fig. 18(c)",VoR
+altoe2020localization,W1,D1 D2,HPD Rainer 103 ADR,65,cryoperm; superconducting_shield; ir_shield,1,input,In,,,3,mxc,ir_filter,,,,2,,,Homemade absorptive filters,"Appendix H, Fig. 18(c)",VoR
+altoe2020localization,W1,D1 D2,HPD Rainer 103 ADR,65,cryoperm; superconducting_shield; ir_shield,1,input,In,,,4,mxc,attenuator,,,,,,,,"Appendix H, Fig. 18(c)",VoR
+altoe2020localization,W1,D1 D2,HPD Rainer 103 ADR,65,cryoperm; superconducting_shield; ir_shield,1,input,In,,,5,mxc,highpass_filter,,,,,Mini-Circuits VHF-3100+,,,"Appendix H, Fig. 18(c)",VoR
+altoe2020localization,W1,D1 D2,HPD Rainer 103 ADR,65,cryoperm; superconducting_shield; ir_shield,1,input,In,,,6,mxc,circulator,,,,,,,Separates the reflected signal,"Appendix H, Fig. 18(c)",VoR
+altoe2020localization,W1,D1 D2,HPD Rainer 103 ADR,65,cryoperm; superconducting_shield; ir_shield,2,output,Out,,,1,mxc,circulator,,,,,,,The same circulator as on the input,"Appendix H, Fig. 18(c)",VoR
+altoe2020localization,W1,D1 D2,HPD Rainer 103 ADR,65,cryoperm; superconducting_shield; ir_shield,2,output,Out,,,2,mxc,lowpass_filter,,,,,K&L,,LPF1 in the figure. The text gives K&L 10 and 12 GHz filters without saying which is which,"Appendix H, Fig. 18(c)",VoR
+altoe2020localization,W1,D1 D2,HPD Rainer 103 ADR,65,cryoperm; superconducting_shield; ir_shield,2,output,Out,,,3,mxc,isolator,,,,,,,Drawn as a one-way element,"Appendix H, Fig. 18(c)",VoR
+altoe2020localization,W1,D1 D2,HPD Rainer 103 ADR,65,cryoperm; superconducting_shield; ir_shield,2,output,Out,,,4,mxc,circulator,,,,,,,Terminated circulator,"Appendix H, Fig. 18(c)",VoR
+altoe2020localization,W1,D1 D2,HPD Rainer 103 ADR,65,cryoperm; superconducting_shield; ir_shield,2,output,Out,,,5,mxc,lowpass_filter,,,,,K&L,,LPF2 in the figure,"Appendix H, Fig. 18(c)",VoR
+altoe2020localization,W1,D1 D2,HPD Rainer 103 ADR,65,cryoperm; superconducting_shield; ir_shield,2,output,Out,,,6,mxc,ir_filter,,,,,,,Homemade absorptive filter,"Appendix H, Fig. 18(c)",VoR
+altoe2020localization,W1,D1 D2,HPD Rainer 103 ADR,65,cryoperm; superconducting_shield; ir_shield,2,output,Out,,,7,4K,hemt,,,40,,Low Noise Factory LNC4-8A,,At 2.7 K,"Appendix H, Fig. 18(c)",VoR
 bal2023systematic,W1,D1 D2 D3 D4 D5,,,mu_metal; ir_shield,1,input,,,52,1,4K,attenuator,20,,,,,,,"Fig. 1c, main text (Qubit results), Supplementary Methods (Qubit Measurement Setup and Method)",VoR
 bal2023systematic,W1,D1 D2 D3 D4 D5,,,mu_metal; ir_shield,1,input,,,52,2,still,attenuator,6,,,,,,,"Fig. 1c, main text (Qubit results), Supplementary Methods (Qubit Measurement Setup and Method)",VoR
 bal2023systematic,W1,D1 D2 D3 D4 D5,,,mu_metal; ir_shield,1,input,,,52,3,cold_plate,attenuator,6,,,,,,,"Fig. 1c, main text (Qubit results), Supplementary Methods (Qubit Measurement Setup and Method)",VoR
@@ -17,6 +30,28 @@ bal2023systematic,W1,D1 D2 D3 D4 D5,,,mu_metal; ir_shield,2,output,,,,7,still,at
 bal2023systematic,W1,D1 D2 D3 D4 D5,,,mu_metal; ir_shield,2,output,,,,8,4K,hemt,,,30,,,,On the 2.8 K (3K) stage,"Fig. 1c, main text (Qubit results), Supplementary Methods (Qubit Measurement Setup and Method)",VoR
 bal2023systematic,W2,D1 D6 D7,,10,superconducting_shield; cryoperm; ir_shield,1,input,,,76,1,not_stated,lowpass_filter,,7.65,,,,,,Supplementary Methods (Qubit Measurement Setup and Method),VoR
 bal2023systematic,W2,D1 D6 D7,,10,superconducting_shield; cryoperm; ir_shield,2,output,,,,1,4K,hemt,,,,,,,,Supplementary Methods (Qubit Measurement Setup and Method),VoR
+burnett2019decoherence,W1,D1 D2,,,superconducting_shield; cryoperm; ir_shield,1,input,Input,,,1,50K,attenuator,3,,,,,,,"Methods (Experimental details), Fig. 6(a)",VoR
+burnett2019decoherence,W1,D1 D2,,,superconducting_shield; cryoperm; ir_shield,1,input,Input,,,2,4K,attenuator,6,,,,,,,"Methods (Experimental details), Fig. 6(a)",VoR
+burnett2019decoherence,W1,D1 D2,,,superconducting_shield; cryoperm; ir_shield,1,input,Input,,,3,still,attenuator,10,,,,,,,"Methods (Experimental details), Fig. 6(a)",VoR
+burnett2019decoherence,W1,D1 D2,,,superconducting_shield; cryoperm; ir_shield,1,input,Input,,,4,cold_plate,attenuator,20,,,,,,,"Methods (Experimental details), Fig. 6(a)",VoR
+burnett2019decoherence,W1,D1 D2,,,superconducting_shield; cryoperm; ir_shield,1,input,Input,,,5,mxc,attenuator,21,,,,,,,"Methods (Experimental details), Fig. 6(a)",VoR
+burnett2019decoherence,W1,D1 D2,,,superconducting_shield; cryoperm; ir_shield,1,input,Input,,,6,mxc,bandpass_filter,,,,,,,,"Methods (Experimental details), Fig. 6(a)",VoR
+burnett2019decoherence,W1,D1 D2,,,superconducting_shield; cryoperm; ir_shield,1,input,Input,,,7,mxc,ir_filter,,,,,Eccosorb,,,"Methods (Experimental details), Fig. 6(a)",VoR
+burnett2019decoherence,W1,D1 D2,,,superconducting_shield; cryoperm; ir_shield,2,output,Output,,,1,mxc,bandpass_filter,,,,,,,,"Methods (Experimental details), Fig. 6(a)",VoR
+burnett2019decoherence,W1,D1 D2,,,superconducting_shield; cryoperm; ir_shield,2,output,Output,,,2,mxc,isolator,,,,2,,,,"Methods (Experimental details), Fig. 6(a)",VoR
+burnett2019decoherence,W1,D1 D2,,,superconducting_shield; cryoperm; ir_shield,2,output,Output,,,3,4K,hemt,,,,,,,,"Methods (Experimental details), Fig. 6(a)",VoR
+crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,1,input,Input,,,1,50K,attenuator,,,,,,,0 to 10 dB depending on the line,"Appendix A 3, Fig. 6",VoR
+crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,1,input,Input,,,2,4K,attenuator,,,,,,,15 to 25 dB depending on the line,"Appendix A 3, Fig. 6",VoR
+crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,1,input,Input,,,3,cold_plate,attenuator,,,,,,,"0 to 10 dB depending on the line, plate drawn at 100 mK","Appendix A 3, Fig. 6",VoR
+crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,1,input,Input,,,4,mxc,attenuator,,,,,,,0 to 30 dB depending on the line,"Appendix A 3, Fig. 6",VoR
+crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,1,input,Input,,,5,mxc,lowpass_filter,,12,,,K&L Microwave 6L250-00089,,,"Appendix A 3, Fig. 6",VoR
+crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,1,input,Input,,,6,mxc,attenuator,,,,,,,0 to 24 dB depending on the line,"Appendix A 3, Fig. 6",VoR
+crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,1,input,Input,,,7,sample,ir_filter,,,,,,,Eccosorb filter inside the magnetic shield,"Appendix A 3, Fig. 6",VoR
+crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,2,output,Output,,,1,sample,ir_filter,,,,,,,"Eccosorb filter inside the magnetic shield, same part as the input","Appendix A 3, Fig. 6",VoR
+crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,2,output,Output,,,2,mxc,lowpass_filter,,12,,,K&L Microwave 6L250-00089,,,"Appendix A 3, Fig. 6",VoR
+crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,2,output,Output,,,3,mxc,isolator,,,,2,QuinStar QCI-075900XM00,,,"Appendix A 3, Fig. 6",VoR
+crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,2,output,Output,,,4,mxc,twpa,,,,,MIT Lincoln Laboratory,1,"Used for several devices, in its own magnetic shield after the second isolator, pumped through a separate input line","Appendix A 3, Fig. 6",VoR
+crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,2,output,Output,,,5,4K,hemt,,,,,Low Noise Factory LNF-LNC4_8F,,,"Appendix A 3, Fig. 6",VoR
 joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,1,50K,attenuator,0,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
 joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,2,4K,attenuator,10,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
 joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,3,still,attenuator,20,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
@@ -73,6 +108,53 @@ kono2023mechanically,W1,D1,BlueFors BF-LD250,10,superconducting_shield; magnetic
 kono2023mechanically,W1,D1,BlueFors BF-LD250,10,superconducting_shield; magnetic_shield; other,3,output,Readout out,,,7,mxc,ir_filter,,,,,,,Eccosorb filter,"Methods (Cryogenic wiring and room temperature measurement setup), Fig. 8, Fig. 9",VoR
 kono2023mechanically,W1,D1,BlueFors BF-LD250,10,superconducting_shield; magnetic_shield; other,3,output,Readout out,,,8,4K,dc_block,,,,,,,,"Methods (Cryogenic wiring and room temperature measurement setup), Fig. 8, Fig. 9",VoR
 kono2023mechanically,W1,D1,BlueFors BF-LD250,10,superconducting_shield; magnetic_shield; other,3,output,Readout out,,,9,4K,hemt,,,,,,,,"Methods (Cryogenic wiring and room temperature measurement setup), Fig. 8, Fig. 9",VoR
+kreikebaum2019improving,W1,D3,BluFors XLD400,8,cryoperm; superconducting_shield; light_tight; other,1,drive,control,8,60,1,not_stated,lowpass_filter,,,,,,,LC filter,Supplementary material S2,arXiv:1909.09165v2
+kreikebaum2019improving,W1,D3,BluFors XLD400,8,cryoperm; superconducting_shield; light_tight; other,1,drive,control,8,60,2,not_stated,ir_filter,,,,,Eccosorb,,,Supplementary material S2,arXiv:1909.09165v2
+kreikebaum2019improving,W1,D3,BluFors XLD400,8,cryoperm; superconducting_shield; light_tight; other,2,readout_input,readout bus,,80,1,not_stated,lowpass_filter,,,,,,,LC filter,Supplementary material S2,arXiv:1909.09165v2
+kreikebaum2019improving,W1,D3,BluFors XLD400,8,cryoperm; superconducting_shield; light_tight; other,2,readout_input,readout bus,,80,2,not_stated,ir_filter,,,,,Eccosorb,,,Supplementary material S2,arXiv:1909.09165v2
+kreikebaum2019improving,W1,D3,BluFors XLD400,8,cryoperm; superconducting_shield; light_tight; other,3,output,readout out,,,1,not_stated,isolator,,,,,,,About 60 dB of isolation in total,Supplementary material S2,arXiv:1909.09165v2
+kreikebaum2019improving,W1,D3,BluFors XLD400,8,cryoperm; superconducting_shield; light_tight; other,3,output,readout out,,,2,not_stated,hemt,,,,,,,,Supplementary material S2,arXiv:1909.09165v2
+kreikebaum2019improving,W2,D4,Oxford DR200,14,cryoperm; other,1,input,readout bus,,80,1,not_stated,lowpass_filter,,,,,,,LC filter,Supplementary material S2,arXiv:1909.09165v2
+kreikebaum2019improving,W2,D4,Oxford DR200,14,cryoperm; other,1,input,readout bus,,80,2,not_stated,ir_filter,,,,,Eccosorb,,,Supplementary material S2,arXiv:1909.09165v2
+kreikebaum2019improving,W2,D4,Oxford DR200,14,cryoperm; other,2,output,readout out,,,1,not_stated,isolator,,,,,,,About 80 dB of isolation in total,Supplementary material S2,arXiv:1909.09165v2
+kreikebaum2019improving,W2,D4,Oxford DR200,14,cryoperm; other,2,output,readout out,,,2,not_stated,hemt,,,,,,,,Supplementary material S2,arXiv:1909.09165v2
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,1,readout_input,Readout Input,,,1,50K,attenuator,0,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,1,readout_input,Readout Input,,,2,4K,attenuator,10,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,1,readout_input,Readout Input,,,3,still,attenuator,10,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,1,readout_input,Readout Input,,,4,cold_plate,attenuator,20,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,1,readout_input,Readout Input,,,5,mxc,attenuator,20,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,1,readout_input,Readout Input,,,6,mxc,attenuator,10,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,1,readout_input,Readout Input,,,7,mxc,lowpass_filter,,10,,,K&L,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,1,readout_input,Readout Input,,,8,mxc,ir_filter,,,,,Eccosorb,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,1,readout_input,Readout Input,,,9,mxc,circulator,,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,1,readout_input,Readout Input,,,10,mxc,ir_filter,,,,,Eccosorb,,Next to the chip port,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,2,drive,Transmon & Cavity Drive,,,1,50K,attenuator,0,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,2,drive,Transmon & Cavity Drive,,,2,4K,attenuator,10,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,2,drive,Transmon & Cavity Drive,,,3,still,attenuator,10,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,2,drive,Transmon & Cavity Drive,,,4,cold_plate,attenuator,20,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,2,drive,Transmon & Cavity Drive,,,5,mxc,attenuator,20,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,2,drive,Transmon & Cavity Drive,,,6,mxc,lowpass_filter,,10,,,K&L,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,2,drive,Transmon & Cavity Drive,,,7,mxc,ir_filter,,,,2,Eccosorb,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,3,pump,TWPA Pump,,,1,50K,attenuator,0,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,3,pump,TWPA Pump,,,2,4K,attenuator,10,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,3,pump,TWPA Pump,,,3,still,attenuator,10,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,3,pump,TWPA Pump,,,4,cold_plate,attenuator,6,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,3,pump,TWPA Pump,,,5,mxc,attenuator,6,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,3,pump,TWPA Pump,,,6,mxc,ir_filter,,,,,Eccosorb,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,3,pump,TWPA Pump,,,7,mxc,directional_coupler,20,,,,,,Joins the pump to the readout output before the TWPA,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,4,output,Readout Output,,,1,mxc,ir_filter,,,,,Eccosorb,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,4,output,Readout Output,,,2,mxc,circulator,,,,2,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,4,output,Readout Output,,,3,mxc,directional_coupler,20,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,4,output,Readout Output,,,4,mxc,twpa,,,,,Silent Waves,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,4,output,Readout Output,,,5,mxc,ir_filter,,,,,Eccosorb,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,4,output,Readout Output,,,6,mxc,lowpass_filter,,10,,,K&L,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,4,output,Readout Output,,,7,mxc,isolator,,,,2,,,Drawn as terminated circulators,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,4,output,Readout Output,,,8,mxc,attenuator,0,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,4,output,Readout Output,,,9,cold_plate,attenuator,0,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,4,output,Readout Output,,,10,still,attenuator,0,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,4,output,Readout Output,,,11,4K,hemt,,,,,LNF,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,4,output,Readout Output,,,12,4K,attenuator,0,,,,,,,"Appendix D, Fig. 7",VoR
+milul2023superconducting,W1,D1 D2,,,magnetic_shield; light_tight; ir_shield,4,output,Readout Output,,,13,50K,attenuator,0,,,,,,,"Appendix D, Fig. 7",VoR
 olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,1,input,,,60,1,room_temperature,attenuator,,,,,,,Programmable attenuator 5 to 60 dB,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
 olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,1,input,,,60,2,room_temperature,dc_block,,,,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
 olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,1,input,,,60,3,4K,attenuator,10,,,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285

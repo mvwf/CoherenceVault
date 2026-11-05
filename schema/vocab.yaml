@@ -272,3 +272,31 @@ setup_part_fields:
   model:      {type: text, meaning: Maker and model as the source gives it}
   optional:   {type: boolean, meaning: Present only for some measurements, say which in details}
   details:    {type: text}
+
+# Transparency checklist. Most items are worked out by build.py from what the record already holds
+# (data/build/qvault_transparency.csv). Items with no other field are curated in an optional `transparency`
+# mapping on a record, one entry per item, filled only from what the source states.
+transparency_states:
+  stated:      The version read states it in full
+  partly:      The version read states part of it
+  not_found:   Not found in the version read (the record says where it looked)
+  not_checked: Nobody has checked yet
+transparency_items:
+  fab_recipe:          {label: Fabrication recipe (deposition and etch), derived: true}
+  substrate_prep:      {label: Substrate preparation, derived: true}
+  design_values:       {label: Device geometry and design values, derived: true}
+  wiring:              {label: Wiring diagram, derived: true}
+  attenuation:         {label: Attenuation per line, derived: true}
+  amplifiers:          {label: Amplifier chain, derived: true}
+  shielding_filtering: {label: Shielding and filtering, derived: true}
+  conditions:          {label: "Measurement conditions (temperature, photon number or power)", derived: true}
+  per_device:          {label: Per-device or raw numbers (tables or figures), derived: true}
+  raw_data:            {label: Raw data shared in a repository, derived: false}
+  analysis_code:       {label: Analysis code shared, derived: false}
+transparency_fields:
+  state:         {type: enum, meaning: One of transparency_states (required)}
+  link:          {type: text, meaning: DOI or URL of the shared data or code, as the source gives it}
+  data_location: {type: text, meaning: Where in the source the statement is, for example Data availability}
+  source_version: {type: text, meaning: Version read when it differs from curation.source_version}
+  notes:         {type: text, meaning: What the source says, in our own words}
+

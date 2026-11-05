@@ -75,6 +75,7 @@ route("home", main => {
       card("chip", "Qubits and fabrication", "Which qubits people measure, what they are made of, and every recorded process step from substrate to package.", "#/fabrication"),
       card("fridge", "Measurement setups", "Every recorded cryostat wiring drawn the same way: attenuation, filters, isolators and amplifiers per line.", "#/setups"),
       card("globe", "People and places", "Where the papers come from: a map of institutions, and the first and last authors behind every value.", "#/people"),
+      card("check", "Transparency", "How often papers state their fabrication, wiring, conditions and data, and what to include in yours.", "#/transparency"),
       card("wave", "Simulate an experiment", "Turn a stored T1, T2 or Q into a synthetic decay, Ramsey trace or resonator sweep, and fit it.", "#/simulate"),
       card("sql", "Ask in SQL", "Run the saved queries or your own SQL against the whole database, right in the browser.", "#/sql"),
       card("plus", "Add or correct numbers", "Write a record in the editor, check it with the same validator the command line uses, and send it for review.", "#/edit"),
@@ -108,6 +109,7 @@ function bestT1Chart() {
 }
 
 const ICONS = {
+  check: "M4 12l5 5L20 6",
   globe: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3.5 3 3.5 15 0 18M12 3c-3.5 3-3.5 15 0 18",
   explore: "M3 3v18h18M7 15l4-4 3 3 6-6",
   figure: "M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4",
@@ -133,7 +135,7 @@ function card(ic, title, text, href) {
 // ------------------------------------------------------------------ Explore
 
 const FACETS = [["quantity", "Quantity"], ["type", "Device type"], ["metal_group", "Base metal"], ["substrate_group", "Substrate"],
-  ["statistic", "Statistic"], ["tier", "Tier"]];
+  ["statistic", "Statistic"], ["tier", "Tier"], ["tr_wiring", "Paper states its wiring"], ["tr_raw_data", "Paper shares raw data"]];
 
 // What a statistic or quantity code means, from the vocabulary, for tooltips and the glossary.
 const statMeaning = s => (QV.vocab.statistics || {})[s] || "";
@@ -159,7 +161,10 @@ function rowMatches(r, text) {
 }
 // The grouped fields the filters use, added to every measurement row once.
 function withGroups(rows) {
-  rows.forEach(r => { if (r.metal_group === undefined) { r.metal_group = metalGroup(r.base_metal); r.substrate_group = substrateMaterial(r); } });
+  rows.forEach(r => {
+    if (r.metal_group === undefined) { r.metal_group = metalGroup(r.base_metal); r.substrate_group = substrateMaterial(r); }
+    if (r.tr_wiring === undefined) { r.tr_wiring = QV.trBy[r.citekey]?.wiring?.state || ""; r.tr_raw_data = QV.trBy[r.citekey]?.raw_data?.state || ""; }
+  });
   return rows;
 }
 
@@ -192,7 +197,7 @@ route("explore", (main, _args, params) => {
         return h("label", {}, label, h("select", { onchange: e => { state[k] = e.target.value; draw(); } },
           h("option", { value: "" }, "any"),
           Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(v => h("option", { value: v, selected: v === state[k], title: k === "statistic" ? statMeaning(v) : k === "quantity" ? quantityMeaning(v) : "" },
-            `${k === "statistic" ? statLabel(v) : v} (${counts[v]})`))));
+            `${k === "statistic" ? statLabel(v) : k.startsWith("tr_") ? TR_STATE[v]?.label || v : v} (${counts[v]})`))));
       }),
       h("label.check", {}, h("input", { type: "checkbox", checked: state.all, onchange: e => { state.all = e.target.checked; draw(); } }), "include superseded values"),
       h("button.link", { type: "button", onclick: () => { FACETS.forEach(([k]) => { state[k] = ""; }); state.text = ""; draw(); } }, "Clear filters"));
@@ -265,6 +270,7 @@ route("explore", (main, _args, params) => {
         ["substrate", "Substrate"],
         ["tier", "Tier", r => tierBadge(r.tier)],
         ["verified", "Verified", r => (QV.sourceMap[r.citekey]?.human_verified === "True" ? "yes" : h("span.muted", { title: "No person has checked this paper's values yet" }, "not yet"))],
+        ["tr", "Paper checklist", r => trMini(r.citekey)],
         ["data_location", "Where in the paper"],
         ["source_version", "Version", r => h("span", { title: r.source_version === "VoR" ? "VoR: the published version of the paper" : "" }, r.source_version)],
       ].concat(state.all ? [["status", "Status"]] : []), { limit: 50, onRow: r => go(`paper/${r.citekey}`) }));
@@ -302,7 +308,8 @@ function exploreSQL(state) {
   FACETS.forEach(([k]) => {
     if (!state[k]) return;
     const v = state[k].replace(/'/g, "''");
-    where.push(`${k} = '${v}'`);
+    if (k.startsWith("tr_")) where.push(`citekey IN (SELECT citekey FROM transparency WHERE item = '${k.slice(3)}' AND state = '${v}')`);
+    else where.push(`${k} = '${v}'`);
   });
   return `SELECT citekey, device_id, quantity, value, unit, value_si, statistic, type, metal_group, substrate_group, base_metal, substrate, tier, data_location, source_version\nFROM measurements_flat\n${where.filter(Boolean).length ? "WHERE " + where.filter(Boolean).join("\n  AND ") + "\n" : ""}ORDER BY value_si DESC`;
 }
@@ -345,7 +352,7 @@ route("paper", (main, [key]) => {
       h("button.secondary", { onclick: async () => toast((await copyText(bib?.text || "")) ? "BibTeX copied" : "Copy failed, the entry is at the bottom of the page") }, "Copy BibTeX")),
     h("nav.toc", { "aria-label": "On this page" }, h("b", {}, "On this page: "),
       [["devices", "Devices"], ["values", "Values"], (rec.series || []).length ? ["figures", "Figures and tables"] : null,
-        ["design", "Design and fabrication"], ["setup", "Measurement setup"], (rec.pending_figures || []).length ? ["pending", "Still to digitize"] : null]
+        ["design", "Design and fabrication"], ["setup", "Measurement setup"], ["transparency", "Transparency"], (rec.pending_figures || []).length ? ["pending", "Still to digitize"] : null]
         .filter(Boolean).flatMap(([id, l], i) => [i ? " · " : "", h("a", { href: "#", onclick: e => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); } }, l)])),
     h("h2", { id: "devices" }, "Devices"),
     table((rec.devices || []).map(d => ({ ...d, freq: d.freq_GHz_min != null ? `${d.freq_GHz_min}${d.freq_GHz_max !== d.freq_GHz_min ? "–" + d.freq_GHz_max : ""}` : "" })), [
@@ -370,7 +377,7 @@ route("paper", (main, [key]) => {
       h("p.muted", {}, "Replotted from the numbers Q-Vault holds, not copied from the paper. Each card says where the numbers are, so you can compare with the original.")));
     main.append(h("div.fig-grid", {}, series.map(sr => figureCard(key, sr))));
   }
-  main.append(...ds, ...ss);
+  main.append(...ds, ...ss, ...transparencySection(key, rec));
   if ((rec.pending_figures || []).length)
     main.append(h("h2", { id: "pending" }, "Figures still to digitize"),
       h("ul.pending", {}, rec.pending_figures.map(p => h("li", {}, h("b", {}, p.figure), ` ${p.what} `, h("a", { href: paperURL(s, cur.source_version), target: "_blank", rel: "noopener" }, "see it in the paper")))));

@@ -178,6 +178,9 @@ function loadBundle() {
   QV.subDevices = QV.csv("data/build/qvault_sub_devices.csv");
   QV.devices = QV.csv("data/build/qvault_devices.csv");
   QV.setupParts = QV.csv("data/build/qvault_setup_parts.csv");
+  QV.transparency = QV.csv("data/build/qvault_transparency.csv");
+  QV.trBy = {};
+  QV.transparency.forEach(r => { (QV.trBy[r.citekey] ||= {})[r.item] = r; });
   QV.tasks = QV.csv("logs/vor_queue.csv");
   QV.curationLog = QV.csv("logs/curation_log.csv");
   QV.versionLog = QV.csv("logs/version_log.csv");
@@ -234,6 +237,7 @@ async function getSQL() {
     sources: "data/build/qvault_sources.csv",
     sub_devices: "data/build/qvault_sub_devices.csv",
     setup_parts: "data/build/qvault_setup_parts.csv",
+    transparency: "data/build/qvault_transparency.csv",
     devices: "data/build/qvault_devices.csv",
     series_summary: "data/build/qvault_series_summary.csv",
     vor_queue: "logs/vor_queue.csv",

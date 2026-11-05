@@ -19,6 +19,7 @@ import sqlite3
 import statistics
 
 import export_web
+import transparency
 from qvlib import (BUILD_DIR, design_columns, design_map, load_sources, load_vocab, metal_group, read_bib,
                    series_points, sub_device_map, substrate_group, to_si)
 
@@ -188,6 +189,11 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=SETUP_COLS)
         w.writeheader()
         w.writerows(setup_rows)
+    tr_rows = [r for key, s in sources.items() for r in transparency.checklist(key, s, load_vocab())]
+    with open(BUILD_DIR / "qvault_transparency.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=transparency.COLS)
+        w.writeheader()
+        w.writerows(tr_rows)
     with open(BUILD_DIR / "qvault_series_summary.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SUMMARY_COLS)
         w.writeheader()
@@ -198,7 +204,8 @@ def main() -> None:
     con = sqlite3.connect(db)
     for name, cols, rows in (("sources", SRC_COLS, src_rows), ("devices", DEV_COLS, dev_rows), ("measurements", MEAS_COLS, meas_rows),
                              ("series_points", POINT_COLS, point_rows), ("series_summary", SUMMARY_COLS, summary_rows),
-                             ("sub_devices", SUBDEV_COLS, sub_rows), ("setup_parts", SETUP_COLS, setup_rows)):
+                             ("sub_devices", SUBDEV_COLS, sub_rows), ("setup_parts", SETUP_COLS, setup_rows),
+                             ("transparency", transparency.COLS, tr_rows)):
         con.execute(f"CREATE TABLE {name} ({', '.join(cols)})")
         con.executemany(f"INSERT INTO {name} VALUES ({', '.join('?' for _ in cols)})",
                         [[None if r.get(c) is None else (r[c] if isinstance(r[c], (int, float)) else str(r[c])) for c in cols] for r in rows])

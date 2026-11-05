@@ -356,6 +356,31 @@ def check_summaries(stem: str, s: dict, W) -> None:
                         f"from series {x.get('id')} ({len(vals)} points)")
 
 
+def check_transparency(stem: str, s: dict, vocab: dict, E) -> None:
+    t = s.get("transparency")
+    if t is None:
+        return
+    if not isinstance(t, dict):
+        E(stem, "transparency: must be a mapping of item -> entry")
+        return
+    items = {k for k, v in vocab["transparency_items"].items() if not v.get("derived")}
+    for item, entry in t.items():
+        tag = f"transparency.{item}"
+        if item not in items:
+            E(stem, f"{tag}: not a curated item (one of {sorted(items)}; the others are worked out from the record)")
+            continue
+        if not isinstance(entry, dict):
+            E(stem, f"{tag}: must be a mapping with a state")
+            continue
+        extra = set(entry) - set(vocab["transparency_fields"])
+        if extra:
+            E(stem, f"{tag}: unknown keys {sorted(extra)}")
+        if entry.get("state") not in vocab["transparency_states"]:
+            E(stem, f"{tag}: state '{entry.get('state')}' not in transparency_states")
+        if entry.get("state") == "stated" and not entry.get("link"):
+            E(stem, f"{tag}: a stated item needs the link the source gives")
+
+
 def check_pending(stem: str, s: dict, E) -> None:
     for i, f in enumerate(s.get("pending_figures") or []):
         if not isinstance(f, dict) or not f.get("figure") or not f.get("what"):
@@ -490,6 +515,7 @@ def main() -> int:
         check_series(stem, s, devs, vocab, E, W)
         check_summaries(stem, s, W)
         check_pending(stem, s, E)
+        check_transparency(stem, s, vocab, E)
 
     for k in bibmap:
         if k not in sources:

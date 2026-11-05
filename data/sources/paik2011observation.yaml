@@ -19,6 +19,31 @@ devices:
   freq_GHz_min: 6.77
   freq_GHz_max: 7.77
   n_devices: 4
+  qubit:
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    details: Two superconducting electrodes connected by a single small Al junction (J qubits) form a broadband dipole
+      antenna (1 mm long, electrodes about 0.5 mm) through which the qubit couples to the TE101 mode of the cavity near
+      8 GHz. The electrodes also form the shunt capacitance (C_Sigma about 70 fF). The device entry also holds a SQUID
+      qubit (S, Table I), so junction_config is left out. The qubits cannot be tuned into resonance with the cavity and
+      are operated in the dispersive limit. Anharmonicity -200 to -300 MHz.
+    data_location: Main text p. 1-2, Fig. 1 and Table I caption
+    source_version: arXiv:1105.4652v4
+  fabrication:
+    data_location: Main text p. 1-2 and Fig. 1 caption
+    source_version: arXiv:1105.4652v4
+    substrate:
+      material: sapphire
+      orientation: c-plane
+    base_film:
+      material: Al
+    packaging:
+      enclosure: 3D rectangular waveguide cavity machined from aluminum alloy 6061 T6, made of two halves (Fig. 1b shows
+        one half)
+      enclosure_material: al
+      details: Four different cavities (A, B, C, D, Table I). Qubit mounted at the center of the cavity.
+    notes: The paper gives no fabrication process beyond an aluminum transmon with a dipole antenna on c-plane sapphire
+      and a single small aluminum Josephson junction.
 measurements:
 - device: D1
   quantity: T1

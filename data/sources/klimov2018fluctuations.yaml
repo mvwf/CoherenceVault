@@ -12,5 +12,34 @@ curation:
 devices:
 - id: D1
   type: transmon
+  qubit:
+    tunability: flux_tunable
+    capacitor_geometry: xmon
+    details: Frequency-tunable Xmon transmons with a SQUID and a SQUID flux-bias line, design similar to refs. 1, 2, 3 and
+      17 (Barends et al. 2014, Kelly et al. 2015, Barends et al. 2016, Barends et al. 2013). The paper does not say
+      whether the SQUID junctions are symmetric. Control and readout circuit similar to ref. 1.
+    data_location: Main text, Fig. 1, Supplement S1 (Sample) and S6
+    source_version: arXiv:1809.01043v1
+  fabrication:
+    data_location: Supplement S1 (Sample), Acknowledgements
+    source_version: arXiv:1809.01043v1
+    facility: UC Santa Barbara Nanofabrication Facility
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: The qubit capacitor and control wiring were patterned by depositing Al in an electron beam evaporator.
+    patterning:
+      etch: dry_chlorine
+      details: BCl3 + Cl2 plasma in an ICP etcher.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      deposition: ebeam_evaporation
+      details: SQUID junctions patterned by shadow-evaporating Al in an electron beam evaporator, with the native AlOx as
+        the junction dielectric. No oxidation recipe or bridge geometry is given.
+    packaging:
+      details: Hybrid flip-chip device, a qubit chip bump bonded to a control-wiring chip. Measured in a dilution
+        refrigerator at 15 mK.
+    notes: Design and process are described only briefly, as similar to refs. 1 to 3 and 17.
 measurements: []
 notes: Qualitative source. No numeric values in the version read. Re-extract from full text.

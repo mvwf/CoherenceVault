@@ -14,6 +14,24 @@ devices:
   type: material_probe
   substrate: sapphire (EFG and HEMEX)
   notes: Dielectric dipper in 3D cavity
+  fabrication:
+    data_location: Fig. 1 caption, Sec. III, Fig. 3 caption, Appendix D (Sample preparation)
+    source_version: VoR
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      preparation: [solvent_clean]
+      details: Bare sapphire samples, no film or lithography. All cut from double-side-polished c-plane wafers with a
+        LatticeGear FlexScribe to 6 mm x 45 mm, cleaned with isopropanol and blown dry with nitrogen, dimensions checked by
+        wafer micrometer and Zeta-20 optical profilometer. Grade and thickness differ between samples, 100 um and 460 um EFG
+        sapphire (Kyocera, cut from sheets grown by the same EFG method as substrates of refs. 2 and 3) and 440 um HEMEX
+        sapphire (GT Advanced Technologies, now Crystal Systems, HEM boule screened by the manufacturer for low optical
+        absorption and wavefront aberration).
+    packaging:
+      enclosure: Lambda/4 coaxial stub cavity with the sample inserted into its waveguide to position z by a piezoelectric
+        positioner, mounted to the base of a dilution refrigerator
+      enclosure_material: al
+      details: Cavity machined from 4N aluminum and etched (ref. 25).
 measurements:
 - device: D1
   quantity: tan_delta

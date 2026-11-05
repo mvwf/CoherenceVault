@@ -13,6 +13,37 @@ devices:
 - id: D1
   type: transmon
   architecture: 3D (Cu cavity)
+  qubit:
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: 3d_cavity
+    regime: EJ/EC = 49, transmon regime
+    details: Two capacitor pads of 350 x 700 um2 each separated by a 50 um wire interrupted by the junction. Pads are a mesh
+      of 5 um wires with 20 um x 20 um holes to suppress vortex trapping and motion. Read out dispersively through the
+      TE101 mode of the enclosure at 12.1 GHz, with the qubit at a cavity symmetry point. Cavity under-coupled to the lines,
+      internally limited Q = 10,400 from the copper walls.
+    data_location: Main text p. 2-3 and Fig. 1 caption
+    source_version: arXiv:1202.5533v1
+  fabrication:
+    data_location: Main text p. 2-3 and Fig. 1 caption
+    source_version: arXiv:1202.5533v1
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 330
+      details: 3 inch wafer process, diced into 3.2 mm x 6.7 mm chips.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      details: Shadow evaporated Al/AlOx/Al junction.
+    packaging:
+      enclosure: cavity machined from bulk OFHC copper in two halves, interior 18.6 x 15.5 x 4.2 mm3 plus symmetric
+        cylindrical perturbations (d = 7.7 mm, h = 4 mm) of the ceiling for bulkhead SMA connectors
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Cavity closed with brass screws, wrapped with Eccosorb foam and aluminized mylar against stray radiation,
+        placed inside a cryoperm magnetic shield and thermalized to the mixing chamber.
 measurements:
 - device: D1
   quantity: T1

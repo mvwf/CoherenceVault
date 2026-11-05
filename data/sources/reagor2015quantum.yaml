@@ -17,6 +17,18 @@ devices:
   freq_GHz_max: 4.25
   n_devices: 1
   notes: Coaxial lambda/4 memory
+  fabrication:
+    data_location: Sec. II A (Design of the cavity memory), Fig. 1
+    base_film:
+      material: Al
+      details: Bulk cavity. High-purity (4N) aluminum, citing ref. 21 for the material. The inner and outer conductors of
+        the coaxial lambda/4 line are formed from one continuous piece of aluminum, shorted at one end, with a circular
+        waveguide section of radius 5 mm beyond the open end and a light-tight seal at length L of about 10/|beta|. No
+        machining, etching or annealing recipe is stated.
+    packaging:
+      enclosure: The coaxial lambda/4 cavity itself, driven by a pin coupler through a hole in the side wall, with the
+        seam placed after the evanescent waveguide section
+      enclosure_material: al
 - id: D2
   type: transmon
   architecture: 3D
@@ -25,6 +37,41 @@ devices:
   freq_GHz_min: 7.9
   freq_GHz_max: 7.9
   n_devices: 1
+  qubit:
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    details: Dipole antenna pads about 2 mm long and 50 um wide, on a sapphire chip inserted through a small hole into the
+      memory cavity, also coupled to a second, strongly overcoupled readout cavity at 9.8 GHz. Read out through a JPC.
+    data_location: Sec. III A (Transmon fabrication and properties), Fig. 2
+  fabrication:
+    data_location: Sec. III A (Transmon fabrication and properties), Fig. 2
+    substrate:
+      material: sapphire
+      thickness_um: 430
+      preparation: [other]
+      details: Sapphire surface cleaned with Ar/O2 ion etching before deposition.
+    base_film:
+      material: Al
+      details: Antenna and junction deposited together by double-angle evaporation (+-28 degrees), 20 nm and 60 nm. The
+        evaporation source type is not stated.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: MMA and PMMA bilayer, antenna and junction written in a single electron-beam lithography step.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      oxidation: 720 s in 2000 Pa static 85% Ar and 15% O2 between the two Al layers, and again (600 s, 400 Pa) before
+        removing the sample
+      details: Niemeyer-Dolan bridge process, double-angle evaporation at +-28 degrees, 20 nm then 60 nm Al. Room-temperature
+        normal-state resistance after liftoff 3.5 kOhm (not stored as a measurement).
+    packaging:
+      enclosure: Transmon chip inserted through a small hole into the coaxial memory cavity, coupled to a second readout
+        cavity
+      enclosure_material: al
+      details: The memory cavity is 4N aluminum. The readout cavity material is not stated.
 measurements:
 - device: D1
   quantity: T1

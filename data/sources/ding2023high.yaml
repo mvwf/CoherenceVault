@@ -13,6 +13,19 @@ devices:
 - id: D1
   type: fluxonium
   n_devices: 2
+  qubit:
+    tunability: flux_tunable
+    superinductance: junction_array
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    details: Two differential (floating) fluxonium qubits capacitively coupled to a grounded flux-tunable transmon coupler
+      in a 2D planar layout, each with its own readout resonator (7.08 to 7.20 GHz), charge line and local flux line.
+      Appendix B says the differential design allows a larger total area of capacitor pads. Arrays of 102 Josephson
+      junctions in series form the fluxonium inductances. The Hamiltonian has one EJ term per fluxonium, but the text does not
+      describe the small junction, so junction_config is left out. A global coil
+      biases both fluxoniums near 0.5 Phi0, local flux lines fine-tune. Device B is an identically designed second chip.
+    data_location: Sec. II (FTF architecture), Fig. 1 caption, Table I, Appendices A, B and L
+    source_version: VoR
 measurements:
 - device: D1
   quantity: F2Q

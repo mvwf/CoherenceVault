@@ -17,6 +17,30 @@ devices:
   freq_GHz_max: 4.3
   n_devices: 1
   notes: BCP-etched, no vacuum anneal
+  fabrication:
+    data_location: Sec. II, Fig. 1, Fig. 6, Appendix B (3. Seam loss, 4. Conductive loss), Appendix C (Cavity manufacturing
+      and surface preparation), Appendix D, Appendix E, Acknowledgments
+    source_version: VoR
+    base_film:
+      material: Nb
+      vendor_or_tool: RI Research Instruments GmbH (manufactured the cavity)
+      details: Bulk cavity. A flat section and a half-elliptical section, both CNC machined from high-purity niobium with
+        RRR of at least 300, joined by an equatorial electron-beam weld (inner diameter 59 mm at the weld). No vacuum anneal.
+    post_treatment:
+      steps: [other]
+      details: 'First a 20 um buffered chemical polishing (BCP) etch in 1:1:2 HF:HNO3:H3PO4, 15 min with the cavity cooled
+        below 12 C (1.35 um/min), then a high-pressure water rinse. Before cooldown a second 30 um BCP etch in 1:1:2
+        HF:HNO3:H2O (as printed), 5 min below 10 C (6 um/min), to remove regrown oxide, and the cavity was cooled down
+        within 1 h of the final etch. Data in the main text were taken after a degradation of the ring-down time from
+        0.11 s to 30 ms that persisted through repeated etching steps.'
+    packaging:
+      enclosure: The cavity itself. The transmon chip housing (aluminum) joins the narrow waveguide at the center of the
+        flat part through an indium gasket, with the seam 6 mm deep in a 2 mm radius waveguide
+      magnetic_shield: true
+      ir_shielding: true
+      details: Two magnetic shields, one at room temperature and a 1 mm thick Amumetal 4K shield around the cavity. Whole
+        system inside a thermalized OFHC copper shield, Eccosorb IR filters on all lines near the ports and Eccosorb paint
+        near the undercoupled cavity pin. Cavity and chip clamp thermalized to the mixing chamber with thermal straps.
 - id: D2
   type: transmon
   architecture: 3D
@@ -26,6 +50,36 @@ devices:
   freq_GHz_min: 3.1
   freq_GHz_max: 3.1
   n_devices: 1
+  qubit:
+    capacitor_geometry: 3d_antenna
+    readout: planar_resonator
+    details: Small circular antenna protruding about 1 mm into the cavity through a narrow waveguide, coupled to an on-chip
+      stripline readout resonator (Fig. 1, Fig. 6b). Integration follows Axline et al. (ref. 32).
+    data_location: Sec. II, Sec. III, Fig. 1, Fig. 6, Appendix E
+    source_version: VoR
+  fabrication:
+    data_location: Appendix E (Transmon chip integration), Fig. 6
+    source_version: VoR
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: EFG
+      thickness_um: 430
+    base_film:
+      material: Al
+      details: Transmon and stripline readout resonator deposited in a single step by shadow evaporation. No further
+        process is stated.
+    junction:
+      method: double_angle
+      details: Deposited in the same single shadow-evaporation step as the transmon and resonator. No bridge geometry,
+        oxidation or lithography is stated.
+    packaging:
+      enclosure: Cylindrical aluminum housing with an OFHC copper clamp, connected to the cavity waveguide by an indium
+        gasket
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Same shielding and filtering as the cavity (Appendix B 4 and Appendix D).
 measurements:
 - device: D1
   quantity: T1

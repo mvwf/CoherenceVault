@@ -14,6 +14,34 @@ devices:
   type: transmon
   architecture: processor
   n_devices: 105
+  qubit:
+    tunability: mixed
+    purcell_filter: true
+    details: 105 transmon qubits and 182 tunable couplers in 15 rows and 7 columns, anharmonicity about -230 MHz. Each qubit
+      has a control line for XY and iSWAP-like gates except Q022 and Q037, whose frequencies are non-tunable. Each coupler
+      has a control line. One readout resonator per qubit on the second chip, coupled at about 130 MHz with about 10 MHz
+      linewidth, each sharing a bandpass filter with six other resonators against Purcell decay. Capacitance, Josephson
+      inductance and the qubit capacitor pad shape were optimized to reduce charge and flux noise sensitivity and surface
+      dielectric loss.
+    data_location: Main text (Zuchongzhi 3.0 quantum processor), Fig. 1, Supplementary Section I.A (Quantum processor)
+    source_version: arXiv:2412.11924v1
+  fabrication:
+    data_location: Main text (Zuchongzhi 3.0 quantum processor), Fig. 1 caption, Supplementary Section I.A (Quantum
+      processor)
+    source_version: arXiv:2412.11924v1
+    substrate:
+      material: sapphire
+      details: Two sapphire chips, the top one with the 105 qubits and 182 couplers, the bottom one with all control lines
+        and readout resonators.
+    base_film:
+      material: Ta
+      details: Tantalum base wiring lithographically defined on the top (qubit) sapphire substrate, and aluminium on the
+        bottom sapphire substrate. No deposition method, temperature or thickness is given.
+    packaging:
+      details: The two chips are bonded with an indium bump flip-chip technique.
+    notes: The fabrication process closely follows that of Zuchongzhi 2.0 (supplement ref. 3, Wu et al., Phys. Rev. Lett.
+      127, 180501 (2021)), with tantalum film for the base wiring on the top substrate as the key change. That recipe is
+      not copied here.
 measurements:
 - device: D1
   quantity: T1

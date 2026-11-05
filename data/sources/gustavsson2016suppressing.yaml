@@ -16,6 +16,15 @@ devices:
   freq_GHz_max: 5.4
   n_devices: 1
   notes: Device A
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    readout: other
+    details: Traditional flux qubit (device A) read out by switching-current measurement of a dc SQUID that surrounds the
+      qubit loop. Fig. 1A marks four junctions in the qubit loop and two in the SQUID, and shows a normal-metal ground
+      electrode. Operated close to half a flux quantum (5.37 GHz), and the decay was also measured against applied flux.
+      Parameters are described in ref. 32 (Bylander et al., Nature Phys. 7, 565 (2011)).
+    data_location: Main text, Fig. 1A and caption, Supplementary Sections S1 and S4
 measurements:
 - device: D1
   quantity: T1

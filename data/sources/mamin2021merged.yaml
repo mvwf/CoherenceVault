@@ -21,6 +21,45 @@ devices:
   freq_GHz_max: 5.0
   n_devices: 14
   notes: Unannealed
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: merged_element
+    readout: planar_resonator
+    regime: EJ/EC mostly 20 to 30 (Table II 25 to 32 for the unannealed qubits), lower than the targeted 40
+    details: Merged-element transmon, the Josephson junction (1.4 or 1.9 um2 in Table II, about 62 fF) acts as its own
+      shunt capacitor and holds about 93% of the design capacitance. Two 100 um long, 0.5 um wide antenna arms couple the
+      junction to a quarter-wave coplanar waveguide resonator (about 7 GHz) and to the ground plane. Resonators are
+      inductively coupled to a 50 ohm feedline for transmission-mode dispersive readout. A separate two-junction (SQUID)
+      MET used for TLS spectroscopy is not part of this entry.
+    data_location: Sec. II, Fig. 1, Table I, Table II, Sec. IV (Qubit characterization)
+    source_version: arXiv:2103.09163v2
+  fabrication:
+    data_location: Sec. III (Fabrication)
+    source_version: arXiv:2103.09163v2
+    substrate:
+      material: si
+      orientation: (100)
+      details: Intrinsic, high resistivity (100) silicon wafers.
+    base_film:
+      material: Nb
+      details: Niobium structures such as the coplanar waveguide resonators are made before the junctions. The MET itself
+        (junction and antenna arms) is the evaporated Al layers.
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Standard optical lithography process at 248 nm wavelength, followed by reactive ion etching.
+    junction:
+      stack: Al/AlOx/Al
+      method: merged_element
+      lithography: ebeam
+      ion_clean: true
+      oxidation: 4 hours at 600 Torr O2 for the qubits, in a separate chamber without breaking vacuum
+      details: Variation of a bridgeless Manhattan approach. E-beam pattern in a 660 nm thick positive-tone bilayer resist.
+        Al1 50 nm at 45 deg polar angle along one antenna arm (base electrode and first arm), oxidation, wafer rotated 90 deg
+        azimuthally, Al2 100 nm (counter electrode and second arm), solvent strip liftoff. The paper calls the depositions
+        angled evaporations without naming the kind. Junction areas 1 to 2.4 um2 were made. For these unannealed devices a brief argon ion
+        milling step was done just before the Al1 deposition, which improved yield.
 - id: D2
   type: transmon
   architecture: 2D
@@ -32,6 +71,114 @@ devices:
   freq_GHz_max: 3.8
   n_devices: 8
   notes: Annealed
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: merged_element
+    readout: planar_resonator
+    regime: EJ/EC mostly 20 to 30 (Table II 21 to 27 for the annealed qubits), lower than the targeted 40
+    details: Merged-element transmon, the Josephson junction (1.4 or 1.9 um2 in Table II, about 62 fF) acts as its own
+      shunt capacitor and holds about 93% of the design capacitance. Two 100 um long, 0.5 um wide antenna arms couple the
+      junction to a quarter-wave coplanar waveguide resonator (about 7 GHz) and to the ground plane. Resonators are
+      inductively coupled to a 50 ohm feedline for transmission-mode dispersive readout. A separate two-junction (SQUID)
+      MET used for TLS spectroscopy is not part of this entry.
+    data_location: Sec. II, Fig. 1, Table I, Table II, Sec. IV (Qubit characterization)
+    source_version: arXiv:2103.09163v2
+  fabrication:
+    data_location: Sec. III (Fabrication)
+    source_version: arXiv:2103.09163v2
+    substrate:
+      material: si
+      orientation: (100)
+      details: Intrinsic, high resistivity (100) silicon wafers.
+    base_film:
+      material: Nb
+      details: Niobium structures such as the coplanar waveguide resonators are made before the junctions. The MET itself
+        (junction and antenna arms) is the evaporated Al layers.
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Standard optical lithography process at 248 nm wavelength, followed by reactive ion etching.
+    junction:
+      stack: Al/AlOx/Al
+      method: merged_element
+      lithography: ebeam
+      oxidation: 4 hours at 600 Torr O2 for the qubits, in a separate chamber without breaking vacuum
+      details: Variation of a bridgeless Manhattan approach. E-beam pattern in a 660 nm thick positive-tone bilayer resist.
+        Al1 50 nm at 45 deg polar angle along one antenna arm (base electrode and first arm), oxidation, wafer rotated 90 deg
+        azimuthally, Al2 100 nm (counter electrode and second arm), solvent strip liftoff. The paper calls the depositions
+        angled evaporations without naming the kind. Junction areas 1 to 2.4 um2 were made. The paper states the argon ion mill only for the unannealed devices.
+    post_treatment:
+      steps: [anneal]
+      details: Rapid thermal anneal in a nitrogen atmosphere. Anneals of 5 min at 375 and 425 C were tested, and the qubit
+        resistances are quoted for junctions annealed at 425 C.
+- id: D3
+  type: josephson_junction
+  architecture: 2D
+  base_metal: Al
+  substrate: Si (100), high resistivity
+  junction_stack: Al/AlOx/Al
+  junction_method: merged-element, Manhattan
+  notes: Initial test junctions of 2.4 um2 area with a 1 hour oxidation at 600 Torr, room temperature resistance before
+    and after a 5 min rapid thermal anneal in N2 (375 or 425 C).
+  fabrication:
+    data_location: Sec. III (Fabrication)
+    source_version: arXiv:2103.09163v2
+    substrate:
+      material: si
+      orientation: (100)
+      details: Intrinsic, high resistivity (100) silicon wafers.
+    base_film:
+      material: Nb
+      details: Niobium structures such as the coplanar waveguide resonators are made before the junctions. The MET itself
+        (junction and antenna arms) is the evaporated Al layers.
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Standard optical lithography process at 248 nm wavelength, followed by reactive ion etching.
+    junction:
+      stack: Al/AlOx/Al
+      method: merged_element
+      lithography: ebeam
+      oxidation: 1 hour at 600 Torr O2
+      details: Same merged-element junction process as the qubits (bridgeless Manhattan variation, Al1 50 nm at 45 deg,
+        oxidation without breaking vacuum, Al2 100 nm after a 90 deg azimuthal rotation, solvent liftoff).
+    post_treatment:
+      details: Some junctions got a 5 min rapid thermal anneal in nitrogen at 375 or 425 C, others none, so steps is left out.
+- id: D4
+  type: josephson_junction
+  architecture: 2D
+  base_metal: Al
+  substrate: Si (100), high resistivity
+  junction_stack: Al/AlOx/Al
+  junction_method: merged-element, Manhattan
+  notes: Junctions made with the 4 hour, 600 Torr oxidation used for the qubits, room temperature resistance unannealed
+    and after a 425 C anneal. The paper does not say whether these are the qubit junctions or separate test junctions,
+    nor their area.
+  fabrication:
+    data_location: Sec. III (Fabrication)
+    source_version: arXiv:2103.09163v2
+    substrate:
+      material: si
+      orientation: (100)
+      details: Intrinsic, high resistivity (100) silicon wafers.
+    base_film:
+      material: Nb
+      details: Niobium structures such as the coplanar waveguide resonators are made before the junctions. The MET itself
+        (junction and antenna arms) is the evaporated Al layers.
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Standard optical lithography process at 248 nm wavelength, followed by reactive ion etching.
+    junction:
+      stack: Al/AlOx/Al
+      method: merged_element
+      lithography: ebeam
+      oxidation: 4 hours at 600 Torr O2
+      details: Same merged-element junction process as the qubits (bridgeless Manhattan variation, Al1 50 nm at 45 deg,
+        oxidation without breaking vacuum, Al2 100 nm after a 90 deg azimuthal rotation, solvent liftoff).
+    post_treatment:
+      details: Some junctions annealed at 425 C (rapid thermal anneal in nitrogen), others unannealed, so steps is left out.
 measurements:
 - device: D1
   quantity: T1
@@ -66,3 +213,39 @@ measurements:
   qualifier: '~'
   data_location: Table
   notes: Device K7; annealing status to verify
+- device: D3
+  quantity: Rn
+  value: 5.3
+  unit: kOhm
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. III (Fabrication)
+  source_version: arXiv:2103.09163v2
+  notes: Room temperature, unannealed, 2.4 um2, 1 h oxidation at 600 Torr. Paper says in the vicinity of 5.3 kOhm
+- device: D3
+  quantity: Rn
+  value: 6.2
+  unit: kOhm
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. III (Fabrication)
+  source_version: arXiv:2103.09163v2
+  notes: Room temperature, after 5 min anneal at 375 or 425 C (both gave about 6.2 kOhm), 2.4 um2, 1 h oxidation
+- device: D4
+  quantity: Rn
+  value: 6.6
+  unit: kOhm
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. III (Fabrication)
+  source_version: arXiv:2103.09163v2
+  notes: Room temperature, unannealed junctions, 4 h oxidation at 600 Torr
+- device: D4
+  quantity: Rn
+  value: 9.0
+  unit: kOhm
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. III (Fabrication)
+  source_version: arXiv:2103.09163v2
+  notes: Room temperature, junctions annealed at 425 C, 4 h oxidation at 600 Torr

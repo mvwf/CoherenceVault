@@ -15,5 +15,40 @@ devices:
   base_metal: Ta
   base_metal_phase: alpha
   substrate: Si
+  fabrication:
+    data_location: Sec. 2 (Characterization of alpha-tantalum films), Sec. 3 (Resonator microwave characterization), Sec. 4
+      (Resonator interface characterization)
+    source_version: VoR
+    facility: 300 mm fabrication facility
+    substrate:
+      material: si
+      wafer_diameter_mm: 300
+      preparation: [hf_dip]
+      details: Pristine 300 mm Si wafers, HF-cleaned before Ta deposition. The paper notes negligible oxide growth between the
+        HF clean and the metal deposition.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      thickness_nm: 100
+      seed_layer: none
+      details: Nominal 100 nm, polycrystalline alpha-Ta sputtered directly on Si at 400 C, 450 C and 500 C (ref. 49).
+        Chips from all three films are lumped in this device entry, so deposition_temp_C is left out.
+    patterning:
+      etch: other
+      details: Industry-standard 300 mm processes with subtractive dry etching similar to ref. 54 (the etch chemistry is not
+        stated). A SiO2 hard mask protects the top metal surface during the post-etch oxygen plasma clean. Gap 4.5 um, center
+        trace 10 um.
+    post_treatment:
+      steps: [oxygen_ash]
+      details: Oxygen plasma after the metal etch to clean post-etch residues (side walls exposed, top under the SiO2 hard
+        mask), then a second oxygen plasma on individual chips after the protective dicing resist is removed. Reference chips
+        stop here. HF-treated chips (three of the six) then get 60 s in 5.5% HF, the treatment of Verjauw et al. (ref. 36), no
+        more than 12 h before packaging and cooldown, stored in N2 meanwhile. The HF step differs between chips of this
+        entry and is left out of steps.
+    packaging:
+      wirebonded: true
+      details: Measured at 10 mK in a dilution refrigerator. No package details stated.
+    notes: All authors are at imec, but the paper names the facility only as a 300 mm fabrication facility.
 measurements: []
 notes: Qualitative source. No numeric values in the version read. Re-extract from full text.

@@ -14,6 +14,53 @@ devices:
   type: resonator_cpw
   base_metal: Nb
   substrate: Si
+  fabrication:
+    data_location: Section II (Chamber Hygiene and Fabrication), Appendix A (Device Fabrication, A1 to A5), Appendix D1
+      (Fridge setups)
+    source_version: arXiv:2503.13285v2
+    facility: Cornell NanoScale Facility (CNF) and Cornell Center for Materials Research (CCMR), per author contributions
+    substrate:
+      material: si
+      orientation: (100)
+      grade: Float zone, WaferPro
+      resistivity_kohm_cm: 10
+      thickness_um: 525
+      wafer_diameter_mm: 100
+      details: Three preparations compared (BOE, Anneal, Thermal), so preparation is left out of the structured fields. BOE,
+        RCA SC-1 (6:1:1 DI:NH4OH:H2O2, 70 C, 10 min) and SC-2 (6:1:1 DI:HCl:H2O2, 70 C, 10 min), then within 1 h a 1 min
+        10:1 BOE, loaded within 5 min and load lock pumped 1.5 to 2 h below 8e-7 Torr. Anneal, the BOE steps plus an in situ
+        flash anneal above 700 C for 3 to 4 min and overnight cool (about 12 h). Thermal, RCA clean, 6 h dry thermal oxidation
+        to about 160 nm SiO2, 30 min N2 anneal at 1000 C, oxide removed in 5 min 10:1 BOE (about 100 nm of Si consumed), then
+        the flash anneal and cooldown. Resistivity stated as >= 10 kOhm cm.
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 60
+      vendor_or_tool: AJA International magnetron sputtering chamber with seven 2 in guns, in use for magnetic materials (Fe,
+        Co, Ni) for over 20 years
+      details: 2 mTorr and 70 sccm UHP Ar, 3N5 2 in Nb target, 325 W, target-to-substrate distance about 20 to 30 cm, about
+        2.4 A/s, 50 rpm rotation. Base pressure 1e-9 to 2e-9 Torr during depositions (3e-8 Torr reachable without
+        gettering). Two chamber procedures, DP1 (only superconducting targets loaded, bead-blast, Scotch-Brite scrub, Nb and
+        Ti seasoning) and DP2 (Nb co-loaded with permalloy, Co and CoFeB targets). Control Nb films were also grown by
+        e-beam evaporation in a UHV chamber (below 1e-10 Torr, 0.13 A/s, 25 C) on HF-treated 3 in Si(001), with and without
+        an 800 C in situ anneal (Appendix A4).
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: MP S1813 at 3000 rpm, G-line stepper, MP 321 MIF develop, 60 s low-power O2 plasma pre-etch (Oxford 80). Pan
+        ICP-RIE Plasma-Therm 770, light etch BCl3:Cl2:Ar 2:30:5 sccm at 26/800 W RIE/ICP and 13 mTorr, then main etch
+        BCl3:Cl2:Ar 30:20:5 sccm at 12/800 W and 7 mTorr, about 40 nm overetch into Si.
+    post_treatment:
+      details: Strip bath differs between chips, so steps are left out. 1165 path, MP 1165 at 80 C overnight, 15 min
+        sonications in 1165, acetone and IPA, 10 min O2 plasma, repeated after dicing. AZ path, IMM AZ 300T at 80 to 90 C for
+        1 h with stirring, 10 min sonications in IPA and DI, DI and IPA rinses, repeated after dicing, 60 s gentle O2 plasma
+        before packaging. Some chips then got a 2% HF dip for 18 or 60 s, or a 20 min 10:1 BOE, hours to days before loading
+        (Table S5).
+    packaging:
+      details: Measured in five or six dilution refrigerators (Meehl, NIST, SU, McMahon, McMahon2, Fatemi) with different
+        shielding and filtering, Eccosorb filters on the lines, Berkeley-black-coated copper shim around the packages in
+        some setups. Package not otherwise described.
+    notes: Corresponding authors at Cornell, co-authors at Syracuse, CU Boulder and NIST, LPS and NY Creates.
 measurements:
 - device: D1
   quantity: Qi_LP

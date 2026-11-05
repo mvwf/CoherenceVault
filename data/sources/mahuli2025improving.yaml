@@ -20,6 +20,59 @@ devices:
   freq_GHz_min: 3.0
   freq_GHz_max: 3.0
   notes: Untreated reference chips, tunable transmons
+  qubit:
+    tunability: flux_tunable
+    capacitor_geometry: single_pad
+    readout: planar_resonator
+    details: Four tunable transmons (Q1 to Q4) per chip with variable-size junctions (200 nm long, 157 to 286 nm wide) and
+      constant-geometry shunt capacitors (24 um wide, 30 um gap to ground, 631 to 684 um long, Cq 85 to 87 fF), each with
+      XY and Z lines and a CPW readout resonator (5.55 to 6.56 GHz) on a transmission line. Capacitor geometry read from
+      the Fig. SI-1(a) micrograph, a single bar. Junction configuration not stated.
+    data_location: Main text Section B, Supplementary Information Section I and Fig. SI-1
+    source_version: arXiv:2506.17474v2
+  fabrication:
+    data_location: Methods B (Device Fabrication) and A (Surface Treatment, ALE and ALD process), Supplementary Section I
+    source_version: arXiv:2506.17474v2
+    substrate:
+      material: si
+      resistivity_kohm_cm: 20
+      preparation: [oxygen_plasma, boe]
+      details: High-resistivity Si (> 20 kOhm cm) wafers. 10 min remote O2 plasma at 150 W (Tergeo asher) at the start, then
+        after ground-layer lithography a 10 s direct O2 plasma (Oxford etcher) and 15 s 10:1 BOE before the Al deposition.
+        Chips come from two wafers made with the same flow.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 100
+      base_pressure_torr: 1.0e-9
+      vendor_or_tool: Angstrom e-beam evaporator
+      details: 10 A/s. Ground layer made by liftoff.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: SurPass 3000 adhesion promoter and ma-N 2403 resist, 90 C bake, e-beam lithography, ma-D 525 develop. Liftoff in
+        NMP at 150 C for 2 h, 5 min acetone sonication, IPA and acetone rinse. Al airbridges (400 nm Al after in situ ion
+        milling, 10 A/s, 1e-9 Torr) are built over a 1 um evaporated SiO2 scaffold patterned with a PMMA/PMGI/ZEP tri-layer.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Angstrom e-beam double-angle evaporator
+      details: 5 min remote O2 plasma on the Al ground plane, MMA EL11 and PMMA A4 950K bilayer baked at 170 C, e-beam
+        lithography, cold develop in 3:1 IPA:H2O at 1.6 C, O2 descum. 5 min vapor HF, loaded within 5 min, deposition at 60
+        and 0 deg with the same rate and base pressure as the ground layer. Oxidation recipe not stated. Liftoff 2 h hot NMP
+        at 150 C, acetone sonication, IPA and acetone rinse, 10 min remote O2 plasma.
+    post_treatment:
+      steps: [oxygen_plasma, vapor_hf]
+      details: After dicing (PMMA EL11 protect coat, ADT saw, 7 min UV cure), 10 min hot NMP at 150 C, IPA and acetone
+        rinse and 10 min remote O2 plasma, then vapor HF removes the SiO2 scaffold to release the airbridges. These control
+        chips got no ALE+ALD. One untreated chip was also measured before and after a 300 C vacuum anneal in the ALD chamber
+        (annealed-only control).
+    packaging:
+      enclosure: PCB
+      wirebonded: true
+      details: Dilution refrigerator at 10 mK base temperature, 75 dB input attenuation.
 - id: D2
   type: transmon
   architecture: 2D
@@ -31,6 +84,60 @@ devices:
   freq_GHz_max: 3.0
   n_devices: 20
   notes: ALE (50 cycles TMA/HF-pyridine) + ALD (~1 nm Al2O3) at 300 C
+  qubit:
+    tunability: flux_tunable
+    capacitor_geometry: single_pad
+    readout: planar_resonator
+    details: Four tunable transmons (Q1 to Q4) per chip with variable-size junctions (200 nm long, 157 to 286 nm wide) and
+      constant-geometry shunt capacitors (24 um wide, 30 um gap to ground, 631 to 684 um long, Cq 85 to 87 fF), each with
+      XY and Z lines and a CPW readout resonator (5.55 to 6.56 GHz) on a transmission line. Capacitor geometry read from
+      the Fig. SI-1(a) micrograph, a single bar. Junction configuration not stated.
+    data_location: Main text Section B, Supplementary Information Section I and Fig. SI-1
+    source_version: arXiv:2506.17474v2
+  fabrication:
+    data_location: Methods B (Device Fabrication) and A (Surface Treatment, ALE and ALD process), Supplementary Section I
+    source_version: arXiv:2506.17474v2
+    substrate:
+      material: si
+      resistivity_kohm_cm: 20
+      preparation: [oxygen_plasma, boe]
+      details: High-resistivity Si (> 20 kOhm cm) wafers. 10 min remote O2 plasma at 150 W (Tergeo asher) at the start, then
+        after ground-layer lithography a 10 s direct O2 plasma (Oxford etcher) and 15 s 10:1 BOE before the Al deposition.
+        Chips come from two wafers made with the same flow.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 100
+      base_pressure_torr: 1.0e-9
+      vendor_or_tool: Angstrom e-beam evaporator
+      capping_layer: About 1 nm ALD Al2O3 grown in situ after ALE removed the native Al oxide, applied to the finished chip (see post_treatment)
+      details: 10 A/s. Ground layer made by liftoff.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: SurPass 3000 adhesion promoter and ma-N 2403 resist, 90 C bake, e-beam lithography, ma-D 525 develop. Liftoff in
+        NMP at 150 C for 2 h, 5 min acetone sonication, IPA and acetone rinse. Al airbridges (400 nm Al after in situ ion
+        milling, 10 A/s, 1e-9 Torr) are built over a 1 um evaporated SiO2 scaffold patterned with a PMMA/PMGI/ZEP tri-layer.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Angstrom e-beam double-angle evaporator
+      details: 5 min remote O2 plasma on the Al ground plane, MMA EL11 and PMMA A4 950K bilayer baked at 170 C, e-beam
+        lithography, cold develop in 3:1 IPA:H2O at 1.6 C, O2 descum. 5 min vapor HF, loaded within 5 min, deposition at 60
+        and 0 deg with the same rate and base pressure as the ground layer. Oxidation recipe not stated. Liftoff 2 h hot NMP
+        at 150 C, acetone sonication, IPA and acetone rinse, 10 min remote O2 plasma.
+    post_treatment:
+      steps: [oxygen_plasma, vapor_hf, other, encapsulation]
+      details: Same dicing, NMP, remote O2 plasma and vapor HF airbridge release as the controls. Then, on individual
+        chips, in situ ALE of the Al native oxide (50 cycles of HF-pyridine and TMA at 300 C, 0.5 A/cycle, dose sequence
+        1-10-1-10 s) followed without breaking vacuum by 10 cycles of Al2O3 ALD (TMA and H2O at 300 C, 1 A/cycle, 0.2-10-0.2-10
+        s) in a Picosun/AMAT R-200, about 11 hPa process pressure. ALE is recorded as other.
+    packaging:
+      enclosure: PCB
+      wirebonded: true
+      details: Dilution refrigerator at 10 mK base temperature, 75 dB input attenuation.
 measurements:
 - device: D1
   quantity: T1

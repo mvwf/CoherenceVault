@@ -13,6 +13,57 @@ devices:
 - id: D1
   type: transmon
   architecture: 2D (Xmon)
+  qubit:
+    tunability: flux_tunable
+    junction_config: symmetric_squid
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    regime: EJ/EC about 95, frequencies around 6 GHz unbiased, nonlinearity around 230 MHz
+    details: Grounded cross-shaped capacitor formed by intersecting two coplanar waveguide lines, embedded in an
+      uninterrupted groundplane. The SQUID is a rectangular ring with two identically sized Al junctions, Z line
+      galvanically connected (M = 2.2 pH), XY line coupled with 60 aF. Quarter-wave readout resonator at 6.4 to 6.7 GHz,
+      frequency-multiplexed on a readout line, and a quantum bus resonator. Six Xmons on two chips vary the centre line
+      and gap width from 8,4 um to 24,24 um with arm length 130 or 165 um.
+    data_location: Main text and Fig. 1, Supplementary Material Fig. S1
+    source_version: arXiv:1304.2322v1
+  fabrication:
+    data_location: Supplementary Material (Device fabrication), main text, Acknowledgements
+    source_version: arXiv:1304.2322v1
+    facility: UC Santa Barbara Nanofabrication Facility and the NanoStructures Cleanroom Facility
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      preparation: [in_situ_bake, anneal]
+      anneal_C: 850
+      details: Load-lock outgassing at 200 C, then heating to 850 C in about 1e-6 Torr activated oxygen, identical to the
+        process of Ref. [1] of the supplement (Megrant et al., Appl. Phys. Lett. 100, 113510 (2012)).
+    base_film:
+      material: Al
+      deposition: mbe
+      deposition_temp_C: room_temperature
+      thickness_nm: 100
+      details: Approximately 100 nm MBE Al. The first deposition forms the qubit capacitor, groundplane, readout resonator
+        and control and readout wiring.
+    patterning:
+      etch: dry_chlorine
+      details: BCl3/Cl2 reactive ion etch.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      oxidation: 80 min at 5.0 mbar
+      details: 0.30 x 0.20 um2 junctions, 30 nm bottom and 100 nm top Al by double-angle shadow evaporation in a high vacuum
+        electron-beam evaporator with base pressure approximately 5e-8 Torr. PMMA/copolymer bilayer (approximately 0.30 and
+        0.50 um). 3 min Ar ion mill (400 V, 21 mA, beam width about 3.2 in) for galvanic contact to the first Al layer,
+        removing about 40 nm of top resist. Lift-off in N-methyl-2-pyrrolidinone at 80 C. The junction resistance changes
+        less than 1% over ten days.
+    packaging:
+      magnetic_shield: true
+      ir_shielding: true
+      details: Dilution refrigerator at 30 mK base temperature with multistage infrared shielding (ref. 21), room temperature
+        and cryogenic magnetic shields, and nonmagnetic microwave connectors.
 measurements:
 - device: D1
   quantity: T1

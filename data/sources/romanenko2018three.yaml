@@ -17,6 +17,24 @@ devices:
   freq_GHz_max: 5.0
   n_devices: 3
   notes: Elliptical SRF cavities, <20 mK
+  fabrication:
+    data_location: Sec. II (Experimental approach), Sec. III B Table I, Sec. III C, Fig. 1
+    base_film:
+      material: Nb
+      details: Bulk cavities. Single-cell TESLA-shape cavities (TM010 at 1.3, 2.6 and 5.0 GHz) made of fine-grain bulk
+        niobium with residual resistivity ratio of about 200 or more (written as a lower bound with approximately). No
+        forming, machining or chemical-etching recipe is stated.
+    post_treatment:
+      details: Vacuum heat treatment in a custom furnace (ref. 13) to remove the Nb2O5, differing between cavities. The 1.3 GHz
+        cavity was treated at 340 C (several hours, 3 h in Table I) and the 5 GHz cavity at 450 C (3 h in Table I) as the
+        last step of cavity preparation, and both were also measured before treatment. No heat treatment is reported for the 2.6 GHz cavity (Table I, oxide
+        treatment No). TOF-SIMS on a cavity cutout after a 400 C 1 h in situ treatment showed the about 5 nm Nb2O5 dissolved and
+        near-surface nitrogen enrichment.
+    packaging:
+      enclosure: The cavity itself, coupled by axial pin couplers at both beam-tube ends
+      magnetic_shield: true
+      details: Double-layer magnetic shielding around the full cryostat, dc ambient field below 2 mG at the outside cavity
+        surfaces by magnetometers.
 measurements:
 - device: D1
   quantity: T1

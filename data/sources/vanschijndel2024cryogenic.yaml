@@ -15,11 +15,88 @@ devices:
   base_metal: Ta
   base_metal_phase: alpha
   substrate: Si (111)
+  fabrication:
+    data_location: Methods, Results (CPW resonators), Appendix A (Surface preparation), Acknowledgments
+    source_version: arXiv:2405.12417v1
+    facility: UCSB (acknowledges the UCSB MRSEC shared facilities and the Nanotech UCSB Nanofabrication facility)
+    substrate:
+      material: si
+      orientation: (111)
+      preparation: [other, anneal]
+      details: Diced into 10 x 10 mm samples and cleaned "similarly" to the sapphire substrates (which got solvents and 3:1
+        piranha), intentionally oxidized by UV ozone before loading, then in-situ atomic hydrogen anneal at 800 C followed
+        by a hydrogen-free anneal at 1000 C, giving a 7x7 reconstruction in RHEED. The ICP etch trenches the Si by about
+        100 nm.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: mbe
+      thickness_nm: 50
+      base_pressure_torr: 1.5e-11
+      seed_layer: none
+      vendor_or_tool: Scienta Omicron LT EVO 50 MBE chamber
+      details: Ta evaporated from an electron-beam source in a separate chamber behind a gate valve, main chamber below 1e-10
+        mbar during growth. Substrate actively cooled, manipulator at 7 K (substrate believed less than 10 K warmer, below 20 K
+        during deposition), so deposition_temp_C is left out. Base pressure 2e-11 mbar with an LN2 shroud (1.5e-11 Torr is the
+        unit conversion). Nominal 50 nm by quartz-crystal microbalance. Polycrystalline alpha-Ta, no seed layer.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Direct write photolithography on 10 mm x 10 mm chips, Ta etched in an ICP tool with Cl2/BCl3, the same process
+        for Si and sapphire. Center conductor 6 um, gap 3 um.
+    post_treatment:
+      steps: [boe]
+      details: Protective resist, dicing to 7.5 mm x 7.5 mm, resist stripped, then 6:1 BOE for 2 min, DI water rinse and N2
+        dry.
+    packaging:
+      enclosure: 2-port vetted package
+      wirebonded: true
+      details: Aluminum wire bonds. Dilution refrigerator with 35 mK base temperature, JPA on the mixing chamber for low-power
+        measurements.
 - id: D2
   type: resonator_cpw
   base_metal: Ta
   base_metal_phase: alpha
   substrate: sapphire (0001)
+  fabrication:
+    data_location: Methods, Results (CPW resonators), Appendix A (Surface preparation), Acknowledgments
+    source_version: arXiv:2405.12417v1
+    facility: UCSB (acknowledges the UCSB MRSEC shared facilities and the Nanotech UCSB Nanofabrication facility)
+    substrate:
+      material: sapphire
+      orientation: c-plane (0001)
+      wafer_diameter_mm: 76.2
+      preparation: [solvent_clean, piranha, anneal]
+      anneal_C: 700
+      details: 3 inch Al2O3 (0001) wafers (76.2 mm is the unit conversion) coated in resist and diced into 10 x 10 mm samples,
+        solvent cleaned, 3:1 H2SO4:H2O2 piranha for 5 min, loaded into UHV, degassed and annealed at a thermocouple
+        temperature of 700 C. The etch does not appreciably etch sapphire, so these resonators are not trenched.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: mbe
+      thickness_nm: 50
+      base_pressure_torr: 1.5e-11
+      seed_layer: none
+      vendor_or_tool: Scienta Omicron LT EVO 50 MBE chamber
+      details: Ta evaporated from an electron-beam source in a separate chamber behind a gate valve, main chamber below 1e-10
+        mbar during growth. Substrate actively cooled, manipulator at 7 K (substrate believed less than 10 K warmer, below 20 K
+        during deposition), so deposition_temp_C is left out. Base pressure 2e-11 mbar with an LN2 shroud (1.5e-11 Torr is the
+        unit conversion). Nominal 50 nm by quartz-crystal microbalance. Polycrystalline alpha-Ta, no seed layer.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Direct write photolithography on 10 mm x 10 mm chips, Ta etched in an ICP tool with Cl2/BCl3, the same process
+        for Si and sapphire. Center conductor 6 um, gap 3 um.
+    post_treatment:
+      steps: [boe]
+      details: Protective resist, dicing to 7.5 mm x 7.5 mm, resist stripped, then 6:1 BOE for 2 min, DI water rinse and N2
+        dry.
+    packaging:
+      enclosure: 2-port vetted package
+      wirebonded: true
+      details: Aluminum wire bonds. Dilution refrigerator with 35 mK base temperature, JPA on the mixing chamber for low-power
+        measurements.
 measurements:
 - device: D1
   quantity: Qi_LP

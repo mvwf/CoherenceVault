@@ -16,6 +16,30 @@ devices:
   substrate: EFG and HEM sapphire
   n_devices: 35
   notes: 35 devices on 6 wafers
+  qubit:
+    readout: 3d_cavity
+    details: Four reference 3D transmon designs with different sensitivities to the interface layers, Hero, Extended Hero
+      (scaled from the original 3D qubit of ref. 13), Guard (small gap along the whole qubit) and Skeleton (thin floating
+      metal islands in the gap between the two main capacitive pads), Fig. 1c. Some qubits share a capacitor design
+      but have different junction areas, so their frequencies differ by a factor of two. Each device sits alone in an
+      aluminum cavity (Fig. 1a).
+    data_location: Main text p. 1-2 and Fig. 1
+    source_version: arXiv:1509.03859v1
+  fabrication:
+    data_location: Main text p. 2-3 and Fig. 1, Fig. 3 caption
+    source_version: arXiv:1509.03859v1
+    substrate:
+      material: sapphire
+      details: Two substrate types. c-plane EFG sapphire from Kyocera (as in ref. 14) and HEM sapphire from GT Advanced
+        Technologies. The device entry mixes both, so grade is left out.
+    patterning:
+      etch: liftoff
+      details: The paper names only the lift-off medium. Acetone in the original process, glacial acetic acid as a process
+        variation (green and purple points in Fig. 3b,d). Film material and deposition are not stated.
+    packaging:
+      enclosure: aluminum cavity housing a single 3D transmon
+      enclosure_material: al
+      details: Two dilution refrigerators with microwave switches, up to twelve devices per cooldown.
 measurements:
 - device: D1
   quantity: tan_delta

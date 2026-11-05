@@ -3,6 +3,34 @@
 Prepared 2026-10-29 at the end of a claude.ai session with Mattias Fitzpatrick. This file says what
 exists, what is trustworthy, what is not yet, and what to do first. Read it together with `CLAUDE.md`.
 
+## Work in progress (updated 2026-11-04)
+
+**Fabrication backfill.** Finished on 2026-11-04 (PR #32, branch `backfill/fabrication`). All 47 records
+were read again for their methods: 44 are complete and 3 are partial because the paper describes no process
+(carroll2021dynamics, gustavsson2016suppressing, ding2023high). These 3 stay on the `fabrication` task list.
+The workers also added junction devices and values for hertzberg2020laser, kim2021enhanced, kreikebaum2019improving,
+mamin2021merged, stehli2020coherent and verjauw2022path. Every row of `logs/fabrication_backfill.csv` with a
+`flags` entry needs a person to look at it. The flags fall into four groups:
+
+* Existing numbers that disagree with the version the worker read (read2022precision, altoe2020localization,
+  nguyen2018high, nersisyan2019manufacturing, chang2013improved, bal2023systematic). Each needs the superseded
+  procedure of `CLAUDE.md` rule 3, not an edit.
+* Records still at Tier D although the full text has now been read, with more numbers to extract (barends2013coherent,
+  klimov2018fluctuations, rigetti2012superconducting, gingras2025improving, wang2021hexagonal, olszewski2025low,
+  tuokkola2024methods, lozano2022manufacturing, marcaud2025low, carroll2021dynamics).
+* Metadata fixes. Missing institutions or ones marked "(verify)", `curation.source_version` without a vN, and
+  device types to revisit (kim2021enhanced D1 is a flux qubit, kreikebaum2019improving D1 is single junctions).
+* Proposed vocabulary. au_plated_cu, flip-chip packaging, hmds and uv_ozone steps, a generic optical lithography
+  value, bulk-cavity terms (bulk material, BCP, electropolish, vacuum anneal, RRR), kOhm um2 for RA, and a field for
+  cryogenic growth temperature.
+
+To continue an unfinished backfill in future (for example after new records arrive), follow
+`docs/FABRICATION_BACKFILL.md` with the records listed by `grep ',fabrication,' logs/vor_queue.csv`.
+
+**Next after the backfill.** Run a literature search for Josephson junction papers (oxidation, aging,
+variability, critical-current noise, junction TLS) into `bib/candidates.bib`, and curate them as
+`josephson_junction` devices.
+
 ## What exists
 
 * **49 literature sources** in `data/sources/*.yaml`, with 60 device entries and 147 measurements,

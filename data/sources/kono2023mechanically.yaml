@@ -19,6 +19,72 @@ devices:
   freq_GHz_min: 4.794
   freq_GHz_max: 6.231
   n_devices: 4
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    purcell_filter: true
+    details: Four frequency-fixed transmons, each a single Al/AlOx/Al junction shunted by a Nb capacitor, Al electrode and
+      bandage area minimized. Each qubit couples to its own lambda/4 readout resonator near 7 GHz, and all share a lambda/2
+      Purcell filter designed for 7 GHz and 300 MHz bandwidth on the feed line.
+    data_location: Results (Long-lived superconducting transmon qubits), Fig. 1, Table 1
+    source_version: VoR
+  fabrication:
+    data_location: Supplementary Note 1 (Fabrication details), Methods (Cryogenic wiring and room temperature measurement
+      setup), Fig. 9, Acknowledgements
+    source_version: VoR
+    facility: Center of MicroNanoTechnology (CMi), EPFL
+    substrate:
+      material: si
+      orientation: (100)
+      grade: intrinsic float zone, double-side polished, Siegert
+      resistivity_kohm_cm: 10
+      thickness_um: 525
+      preparation: [piranha, boe]
+      details: 4 inch wafers, resistivity > 10 kOhm cm. Two piranha baths (H2SO4 96% at 100 C with H2O2 30%) for 5 min each,
+        DI rinse, then buffered HF (NH4F 40% and HF 50%, 7:1) for 5 min, DI rinse, spin dry, and transfer to the sputter
+        load lock in less than 3 min.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 150
+      vendor_or_tool: Pfeiffer SPIDER sputtering system
+      details: Ar flow tuned for about -100 MPa film stress. The film of the multi-qubit device had -130 MPa stress.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: 1.5 um AZ ECI 3007 resist, MLA 150 direct laser writer, AZ 726 MIF develop, 10 s O2 plasma descum. Inductively
+        coupled SF6 plasma etch (SPTS APS) at 2 mTorr, 40 sccm, 250 W RF source power with He backside cooling, endpoint
+        on the 440 nm SiF line plus 5 s, about 70 s in total, giving about 150 nm Si over-etch (Fig. S2 states about 160 nm).
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      tool: Plassys MEB550SL3
+      uhv: true
+      ion_clean: true
+      bandage: true
+      oxidation: 10 min at 0.07 Torr
+      details: Manhattan process with in-situ bandage pads, MMA EL9 / PMMA 495 A8 bilayer, Raith EBPG5000+ at 100 kV and
+        200 pA with two doses. Load lock pumped 10 h to below 1e-7 Torr, 1 min ozone ash, Ti gettering to below 2e-9
+        Torr before every Al evaporation. Bottom Al 40 nm at 0.5 nm/s, oxidation, top Al 2 x 30 nm at phi = +/-90 deg.
+        Ar ion milling of the Nb contact areas in the load lock (4 min at each of two angles), then 30/100/100 nm Al
+        connecting leads, and a final 15 Torr O2 10 min protective oxidation. The paper says shadow evaporation in this
+        ultra-high vacuum system and does not name the evaporation source. Target junction resistance about 7 kOhm.
+        Liftoff in remover 1165.
+    post_treatment:
+      steps: [oxygen_plasma, residue_remover, solvent_clean, oxygen_plasma, hf_dip, residue_remover, solvent_clean]
+      details: After the Nb etch, 2 min low-power O2 plasma, remover 1165 at 60 C with sonication and overnight, acetone and
+        IPA. Before e-beam resist, 1 min O2 plasma and 5 min 1% HF dip. After junction liftoff and dicing (under AZ ECI
+        3007 with HMDS), remover 1165 at 60 C for 30 min, acetone and IPA without sonication.
+    packaging:
+      enclosure: Gold-plated Cu sample table with an air gap under the chip, PCB with double ground planes, Al lid
+      enclosure_material: other
+      magnetic_shield: true
+      wirebonded: true
+      details: Chip fixed with diluted GE varnish, bonded with 20 um Al wire (F&S Bondtec 56i). Al and Amumetal-4K magnetic
+        shields and a Cu shield thermalized to the mixing chamber, plus an outer Amumetal shield at 300 K. Eccosorb filters
+        are on the lines. Enclosure is gold-plated Cu with an Al lid.
 measurements:
 - device: D1
   quantity: T1

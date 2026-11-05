@@ -17,12 +17,118 @@ devices:
   substrate: HEMEX sapphire, annealed 1200 C in O2
   n_devices: 4
   notes: Hairpin stripline quantum memories QM1-QM4
+  fabrication:
+    data_location: Main text (Optimized geometry to maximize coherence in a quantum memory), Methods (Device fabrication,
+      Device packaging, Measurement setup), Supplementary Notes 4 and 7
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: HEMEX
+      preparation: [piranha, anneal]
+      anneal_C: 1200
+      details: Piranha 2:1 H2SO4:H2O2 for 20 min and 20 min DI rinse, then anneal in a FirstNano EasyTube 6000 furnace in an
+        oxygen-rich ambient (preheat 200 C under N2, O2 purge, ramp 400 C/hr to 1200 C under flowing O2, 1 h hold with
+        gas flows off, passive cooling over about 6 h under 4:1 N2:O2). HEMEX wafers are HEM wafers graded on optical
+        properties.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      deposition_temp_C: 800
+      thickness_nm: 150
+      details: DC magnetron sputtering, about 150 nm at 6 mTorr Ar and 2.5 A/s, cooled at 10 C/min after deposition. Films
+        are (110) or (111)-oriented alpha phase by XRD, Tc > 4.1 K and RRR > 15 (best film Tc 4.3 K, RRR 55.8).
+    patterning:
+      lithography: contact_optical
+      etch: dry_fluorine
+      details: S1827 photoresist, glass photomask on a Suss MJB4 contact aligner, MF319 develop 1 min, 1 min hard bake at
+        120 C, O2 plasma descum (AutoGlow 200, 150 W, 300 mTorr, 2 min). Etched in an Oxford 80+ RIE with SF6 (20 sccm,
+        10 mTorr, 50 W RF) at 100 nm/min.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys UMS300
+      ion_clean: true
+      oxidation: Static oxidation in 85:15 Ar:O2 at 30 Torr for 10 min between the two Al layers, then a second static
+        oxidation in the same mixture at 100 Torr for 5 min to cap the top Al
+      details: Junction of the ancilla transmon on each memory chip. Dehydration bake 180 C 5 min, 700 nm MMA (8.5) MAA
+        EL13 and 200 nm 950K PMMA A4 (180 C 5 min bake each), 15 nm e-beam Al anticharging layer, Raith EBPG 5200+, anticharging
+        layer removed in MF312 for 80 s, develop 3:1 IPA:H2O at 6 C for 2 min. Ar ion beam clean at 400 V, 34 s at each
+        of +-45 degree tilt, to remove Ta oxide from the sidewall and under the bridge. Al at +-25 degrees, 20 nm then
+        30 nm. Liftoff in NMP at 90 C for 1 h with sonication in NMP, acetone, IPA and DI water. The Ta leads contact the
+        Al junction through an overlapping Ta/Al region (Fig. 3a inset).
+    post_treatment:
+      steps: [solvent_clean, piranha, boe]
+      details: After the Ta etch, resist removed by 2 min sonication each in NMP, acetone, IPA and DI water, 20 min piranha,
+        then Transene 10:1 BOE for 20 min to strip Ta oxide and 20 min DI rinse. After the junction step the wafer was coated
+        with protective resist, diced (ADT ProVectus 7100) into 40 mm x 4 mm chips and sonicated in NMP, acetone, IPA and
+        DI water.
+    packaging:
+      enclosure: Cylindrical coaxial tunnel package, about 34 mm long and 5 mm in diameter, chip clamped at both ends by
+        beryllium-copper leaf springs that also form the end caps, transverse coupling feedline in a multiplexed hanger
+        configuration
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Conventionally machined high-purity (5N5) aluminum, chemically etched in Transene Aluminum Etchant Type A
+        (phosphoric and nitric acid) at 50 C for 2 h. Packages sit inside a light-tight gold-plated copper shield coated
+        inside with Berkeley black, wrapped in 1/64 in lead foil, inside a Cryoperm can.
+    notes: The four hairpin memories were made with the tantalum process on annealed HEMEX sapphire. Substrate thickness of
+      the memory chips is not stated (tripole devices were 430 to 650 um, Supplementary Table S5).
 - id: D2
   type: resonator_stripline
   architecture: 3D coaxial tunnel
   base_metal: Ta
   substrate: annealed sapphire
   notes: Tripole stripline, D2 mode
+  fabrication:
+    data_location: Main text (Characterizing microwave losses in thin films with tripole striplines), Methods (Device
+      fabrication, Device packaging, Measurement setup), Supplementary Tables S1 and S5, Supplementary Note 7
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: HEMEX
+      preparation: [piranha, anneal]
+      anneal_C: 1200
+      details: Piranha 2:1 H2SO4:H2O2 for 20 min and 20 min DI rinse, then anneal in a FirstNano EasyTube 6000 furnace in an
+        oxygen-rich ambient (preheat 200 C under N2, O2 purge, ramp 400 C/hr to 1200 C under flowing O2, 1 h hold with
+        gas flows off, passive cooling over about 6 h under 4:1 N2:O2). HEMEX wafers are HEM wafers graded on optical
+        properties.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      deposition_temp_C: 800
+      thickness_nm: 150
+      details: DC magnetron sputtering, about 150 nm at 6 mTorr Ar and 2.5 A/s, cooled at 10 C/min after deposition. Films
+        are (110) or (111)-oriented alpha phase by XRD, Tc > 4.1 K and RRR > 15 (best film Tc 4.3 K, RRR 55.8).
+    patterning:
+      lithography: contact_optical
+      etch: dry_fluorine
+      details: S1827 photoresist, glass photomask on a Suss MJB4 contact aligner, MF319 develop 1 min, 1 min hard bake at
+        120 C, O2 plasma descum (AutoGlow 200, 150 W, 300 mTorr, 2 min). Etched in an Oxford 80+ RIE with SF6 (20 sccm,
+        10 mTorr, 50 W RF) at 100 nm/min.
+    post_treatment:
+      steps: [solvent_clean, piranha, boe]
+      details: After the Ta etch, resist removed by 2 min sonication each in NMP, acetone, IPA and DI water, 20 min piranha,
+        then Transene 10:1 BOE for 20 min to strip Ta oxide and 20 min DI rinse. After the junction step the wafer was coated
+        with protective resist, diced (ADT ProVectus 7100) into 40 mm x 4 mm chips and sonicated in NMP, acetone, IPA and
+        DI water.
+    packaging:
+      enclosure: Cylindrical coaxial tunnel package, about 34 mm long and 5 mm in diameter, chip clamped at both ends by
+        beryllium-copper leaf springs that also form the end caps, transverse coupling feedline in a multiplexed hanger
+        configuration
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Conventionally machined high-purity (5N5) aluminum, chemically etched in Transene Aluminum Etchant Type A
+        (phosphoric and nitric acid) at 50 C for 2 h. Packages sit inside a light-tight gold-plated copper shield coated
+        inside with Berkeley black, wrapped in 1/64 in lead foil, inside a Cryoperm can.
+    notes: The main text describes the tripole stripline of Fig. 2a as Ta on HEMEX sapphire annealed at 1200 C in O2. The
+      record does not say which Table S1 device D2 is. Annealed HEMEX Ta tripoles are BF22 TSL1 to TSL4, on 650 um
+      substrates (Table S5). Al-based devices in the paper were e-beam evaporated and patterned by liftoff instead.
 measurements:
 - device: D1
   quantity: T1

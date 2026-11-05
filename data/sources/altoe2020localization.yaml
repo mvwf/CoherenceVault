@@ -16,12 +16,93 @@ devices:
   base_metal: Nb
   substrate: Si (high resistivity)
   notes: Before oxide removal
+  fabrication:
+    data_location: Sec. II (Experimental approach), Sec. III, Fig. 1 caption, Appendix A (Resonator fabrication and sample
+      handling), Appendix D (BOE chemistry), Appendix E, Appendix H (resonator cryogenic measurement), Table I
+    source_version: VoR
+    facility: Siddiqi Laboratories, UC Berkeley Physics (chip fabrication, resist stripping, BOE etching); some etching at
+      the Molecular Foundry Nanofabrication Facility, LBNL
+    substrate:
+      material: si
+      orientation: (100)
+      grade: double-side polished, intrinsic, high resistivity
+      resistivity_kohm_cm: 8
+      wafer_diameter_mm: 150
+      preparation: [piranha, hf_dip]
+      details: Resistivity stated as >= 8000 Ohm cm. Piranha (sulfuric acid and hydrogen peroxide at 120 C) for 10 min, then
+        1 min in 10:1 HF (49% HF), then loaded immediately into the sputter system. All chips cut from a single 150 mm wafer.
+    base_film:
+      material: Nb
+      deposition: sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 180
+      base_pressure_torr: 5.0e-8
+      details: Approximately 180 nm, magnetron sputtered in an ultrahigh-vacuum load-locked system, process-chamber base pressure
+        <= 5e-8 Torr, deposition pressure 1.5 mTorr, 10 min. The process is typical of the group's qubit fabrication process
+        detailed in ref. 23.
+    patterning:
+      lithography: ebeam
+      etch: dry_chlorine
+      details: 100 kV Raith EBPG 5150 with MMA EL-13 resist, developed in 3:1 IPA:MIBK, etched in an inductively coupled
+        reactive-ion etcher (BCl3-Cl2), over-etching about 75 nm into the Si. 2 um x 2 um flux traps on a 10 um grid in the
+        ground plane. Residual resist removed with Microposit Remover 1165 at 80 C, then recoated with MMA EL-13 for dicing
+        and storage.
+    post_treatment:
+      steps: [solvent_clean, oxygen_ash]
+      details: Protective resist stripped by an acetone spray (about 30 s) and about 12 h in Remover 1165 at 80 C, then
+        sonication in DI water, acetone and IPA at 50 C, then 1 min oxygen plasma ash. Standard (unetched) reference chips.
+    packaging:
+      enclosure: Shielded sample box in an HPD Rainer 103 ADR
+      wirebonded: true
+      details: Shielding similar to Kreikebaum et al. (ref. 67). Measured in reflection at about 100 mK.
 - id: D2
   type: resonator_cpw
   architecture: 2D
   base_metal: Nb
   substrate: Si (high resistivity)
   notes: After oxide removal
+  fabrication:
+    data_location: Sec. II (Experimental approach), Sec. III, Fig. 1 caption, Appendix A (Resonator fabrication and sample
+      handling), Appendix D (BOE chemistry), Appendix E, Appendix H (resonator cryogenic measurement), Table I
+    source_version: VoR
+    facility: Siddiqi Laboratories, UC Berkeley Physics (chip fabrication, resist stripping, BOE etching); some etching at
+      the Molecular Foundry Nanofabrication Facility, LBNL
+    substrate:
+      material: si
+      orientation: (100)
+      grade: double-side polished, intrinsic, high resistivity
+      resistivity_kohm_cm: 8
+      wafer_diameter_mm: 150
+      preparation: [piranha, hf_dip]
+      details: Resistivity stated as >= 8000 Ohm cm. Piranha (sulfuric acid and hydrogen peroxide at 120 C) for 10 min, then
+        1 min in 10:1 HF (49% HF), then loaded immediately into the sputter system. All chips cut from a single 150 mm wafer.
+    base_film:
+      material: Nb
+      deposition: sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 180
+      base_pressure_torr: 5.0e-8
+      details: Approximately 180 nm, magnetron sputtered in an ultrahigh-vacuum load-locked system, process-chamber base pressure
+        <= 5e-8 Torr, deposition pressure 1.5 mTorr, 10 min. The process is typical of the group's qubit fabrication process
+        detailed in ref. 23.
+    patterning:
+      lithography: ebeam
+      etch: dry_chlorine
+      details: 100 kV Raith EBPG 5150 with MMA EL-13 resist, developed in 3:1 IPA:MIBK, etched in an inductively coupled
+        reactive-ion etcher (BCl3-Cl2), over-etching about 75 nm into the Si. 2 um x 2 um flux traps on a 10 um grid in the
+        ground plane. Residual resist removed with Microposit Remover 1165 at 80 C, then recoated with MMA EL-13 for dicing
+        and storage.
+    post_treatment:
+      steps: [solvent_clean, oxygen_ash, boe]
+      details: Protective resist stripped as for the reference chips (Remover 1165, sonication, 1 min oxygen ash), then
+        buffered oxide etch. Main-text chips were hand-agitated in 5:1 BOE for 30, 60, 240, 600, 900 or 1200 s at UCB and
+        rinsed in DI water. Two more chips were etched at LBNL in 10:1 BOE, one for 300 s and one for 1200 s followed by 60 s
+        in 5:1 BOE (Table I). About 1 h in ambient between etching and mounting. The etch time differs between chips and this
+        entry has no sub-devices.
+    packaging:
+      enclosure: Shielded sample box in an HPD Rainer 103 ADR
+      wirebonded: true
+      details: Shielding similar to Kreikebaum et al. (ref. 67). Measured in reflection at about 100 mK.
 measurements:
 - device: D1
   quantity: Qi_SP

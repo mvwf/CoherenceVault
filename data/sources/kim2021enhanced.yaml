@@ -17,6 +17,98 @@ devices:
   junction_stack: NbN/AlN/NbN
   junction_method: epitaxial
   notes: Qubit design not stated in abstract
+  fabrication:
+    data_location: Methods (Fabrication of all-nitride superconducting qubit, Device parameters, Experimental setup), Fig. 1
+    source_version: VoR
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 20
+      details: High-resistivity Si, stated as greater than 20 kOhm cm. Orientation from the Fig. 1e cross-section.
+    base_film:
+      material: NbN
+      deposition: dc_sputter
+      thickness_nm: 150
+      seed_layer: TiN (50 nm buffer)
+      details: Epitaxial NbN/AlN/NbN trilayer grown on the TiN buffer by dc-magnetron sputtering. Methods writes the stack as
+        NbN (200 nm)/AlN (about 1.8 nm)/NbN (150 nm), and the Fig. 1e cross-section shows the 150 nm NbN as the lower
+        (base) layer on TiN and the 200 nm NbN on top. The resonator and capacitor patterns are made in the lower NbN and
+        TiN. The 300 nm NbTiN wiring layer is also dc-magnetron sputtered. Methods cites refs. 27 and 37 for the process.
+    patterning:
+      lithography: stepper_optical
+      etch: dry_fluorine
+      details: Conventional photolithography with an i-line stepper (Canon FPA-3030i5+) and reactive ion etching with CF4
+        or CHF3. First the junctions are formed by etching the upper NbN and AlN, then the resonator and capacitor by etching
+        the lower NbN and TiN. A SiO2 isolation layer is deposited, planarized by CMP, contact holes opened, and the 300 nm
+        NbTiN wiring layer (chosen for its lower gap, Tc 14 to 14.5 K, to trap quasiparticles) is sputtered and patterned.
+    junction:
+      stack: NbN/AlN/NbN
+      method: trilayer
+      lithography: stepper_optical
+      deposition: sputter
+      details: Fully epitaxial trilayer with an AlN barrier of about 1.8 nm (by TEM), grown in situ by dc-magnetron sputtering,
+        junction defined by RIE of the upper NbN and AlN. Circular junctions contacted through CMP-planarized SiO2 by the
+        NbTiN wiring layer.
+    post_treatment:
+      steps: [boe]
+      details: The SiO2 isolation layer is removed by etching with buffered hydrogen fluoride (BHF) just before measurement.
+        Jc of test junctions did not change after the BHF etch.
+    packaging:
+      enclosure: Sample holder made of gold-plated copper, anchored to the mixing chamber
+      enclosure_material: other
+      magnetic_shield: true
+      details: Gold-plated copper holder covered by a three-layer shield, one aluminum-based superconducting and two
+        mu-metal shields.
+    notes: Device is a capacitively shunted flux qubit with three NbN/AlN/NbN junctions (two of 1.07 um and one of 0.645 um
+      diameter after fabrication, designed 1.08 um and 0.70 um), shunt capacitance from two rectangular NbN pads, read out
+      through a lambda/2 NbN CPW resonator (6.0 mm, 10 um center, 6 um gap). No qubit block because the device type is
+      other.
+- id: D2
+  type: josephson_junction
+  architecture: 2D
+  base_metal: NbN
+  substrate: Si with TiN buffer
+  junction_stack: NbN/AlN/NbN
+  junction_method: epitaxial
+  notes: Test junctions fabricated on the same wafer as the qubit, current-voltage characteristics measured at 4.2 K
+    (Methods). Number and size of test junctions not stated.
+  fabrication:
+    data_location: Methods (Fabrication of all-nitride superconducting qubit)
+    source_version: VoR
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 20
+      details: High-resistivity Si, stated as greater than 20 kOhm cm. Orientation from the Fig. 1e cross-section.
+    base_film:
+      material: NbN
+      deposition: dc_sputter
+      thickness_nm: 150
+      seed_layer: TiN (50 nm buffer)
+      details: Epitaxial NbN/AlN/NbN trilayer grown on the TiN buffer by dc-magnetron sputtering. Methods writes the stack as
+        NbN (200 nm)/AlN (about 1.8 nm)/NbN (150 nm), and the Fig. 1e cross-section shows the 150 nm NbN as the lower
+        (base) layer on TiN and the 200 nm NbN on top. The resonator and capacitor patterns are made in the lower NbN and
+        TiN. The 300 nm NbTiN wiring layer is also dc-magnetron sputtered. Methods cites refs. 27 and 37 for the process.
+    patterning:
+      lithography: stepper_optical
+      etch: dry_fluorine
+      details: Conventional photolithography with an i-line stepper (Canon FPA-3030i5+) and reactive ion etching with CF4
+        or CHF3. First the junctions are formed by etching the upper NbN and AlN, then the resonator and capacitor by etching
+        the lower NbN and TiN. A SiO2 isolation layer is deposited, planarized by CMP, contact holes opened, and the 300 nm
+        NbTiN wiring layer (chosen for its lower gap, Tc 14 to 14.5 K, to trap quasiparticles) is sputtered and patterned.
+    junction:
+      stack: NbN/AlN/NbN
+      method: trilayer
+      lithography: stepper_optical
+      deposition: sputter
+      details: Fully epitaxial trilayer with an AlN barrier of about 1.8 nm (by TEM), grown in situ by dc-magnetron sputtering,
+        junction defined by RIE of the upper NbN and AlN. Circular junctions contacted through CMP-planarized SiO2 by the
+        NbTiN wiring layer.
+    post_treatment:
+      steps: [boe]
+      details: The SiO2 isolation layer is removed by etching with buffered hydrogen fluoride (BHF) just before measurement.
+        Jc of test junctions did not change after the BHF etch.
+    notes: Same wafer and process as D1.
 measurements:
 - device: D1
   quantity: T1
@@ -30,3 +122,22 @@ measurements:
   unit: us
   statistic: reported
   data_location: Abstract
+- device: D2
+  quantity: Jc
+  value: 40
+  unit: A/cm2
+  statistic: min
+  data_location: Methods (Fabrication of all-nitride superconducting qubit)
+  source_version: VoR
+  conditions: {temperature_mK: 4200}
+  notes: Stated range 40-48 A/cm2 from current-voltage characteristics of test JJs on the qubit wafer at 4.2 K (liquid
+    helium temperature, not a mixing chamber temperature).
+- device: D2
+  quantity: Jc
+  value: 48
+  unit: A/cm2
+  statistic: max
+  data_location: Methods (Fabrication of all-nitride superconducting qubit)
+  source_version: VoR
+  conditions: {temperature_mK: 4200}
+  notes: Upper end of the stated range 40-48 A/cm2, test JJs at 4.2 K.

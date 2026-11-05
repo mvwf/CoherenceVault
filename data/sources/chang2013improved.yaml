@@ -16,6 +16,56 @@ devices:
   base_metal: TiN (capacitor)
   junction_stack: Al/AlOx/Al
   junction_method: lift-off
+  qubit:
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    details: TiN interdigitated shunting capacitors (IDC) of total capacitance about 100 to 150 fF, finger width and
+      separation kept equal (30 um pitch for samples A and B, 5 um for C and D, Table I). Qubits weakly coupled (g about
+      40 to 50 MHz) to a 6.14 mm TiN CPW resonator with a lambda/2 resonance near 6.5 GHz. Comparison qubits with lift-off
+      Al capacitors (Fig. 1d) are not part of this device entry.
+    data_location: Main text p. 1-2, Fig. 1 and Table I
+    source_version: arXiv:1303.4071v1
+  fabrication:
+    data_location: Main text p. 1-2 (TiN growth and qubit fabrication) and Fig. 1a
+    source_version: arXiv:1303.4071v1
+    substrate:
+      material: si
+      grade: high resistivity intrinsic Si
+      resistivity_kohm_cm: 20
+      thickness_um: 225
+      preparation: [hf_dip]
+      details: Resistivity rho > 20 kOhm-cm. HF etch removes the native oxide and leaves a hydrogen-terminated surface,
+        then the surface is heated to 500 C in the deposition system. Thickness 225 um from the Fig. 1a layer cartoon.
+    base_film:
+      material: TiN
+      phase: (200)-textured
+      deposition: dc_sputter
+      deposition_temp_C: 500
+      thickness_nm: 30
+      seed_layer: about 2 nm amorphous SiN
+      details: Reactive DC sputtering of a pure Ti target in Ar:N2 at the same temperature as the 500 C pre-heat. While
+        the source stabilizes with the shutter closed, the Ar:N2 plasma forms the thin amorphous SiN buffer layer. A 4 W
+        RF, 100 V DC self-bias was added to the substrate during growth.
+    patterning:
+      lithography: contact_optical
+      etch: dry_chlorine
+      details: Nb alignment marks deposited through a shadow mask in non-device areas. Contact lithography in i-line
+        resist, timed Cl2/BCl3 reactive ion etch at low pressure and high bias in an inductively coupled plasma tool,
+        giving a 125 nm recess into the Si substrate.
+    junction:
+      method: double_angle
+      ion_clean: true
+      details: The only component not made of TiN. Fabricated by shadow evaporation (ref. 16). Contact to the TiN layers
+        is made with an ion mill clean step to remove surface oxide. Junction materials are not stated beyond comparison
+        with lift-off Al deposited together with the junction.
+    post_treatment:
+      steps: [solvent_clean, other]
+      details: Immediately after etching, resist stripped by manual agitation in acetone, then chlorine residue removed in
+        a room-temperature water bath (dechlorination, the other step).
+    packaging:
+      details: Measured using appropriate microwave shielding methods (ref. 17), not described further.
+    notes: Portions of this work were completed in the IBM T.J. Watson Microelectronics Research Laboratory
+      (Acknowledgments). The paper does not say which facility made which layer.
 measurements:
 - device: D1
   quantity: T1

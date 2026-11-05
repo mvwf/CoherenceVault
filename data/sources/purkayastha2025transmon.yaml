@@ -20,6 +20,61 @@ devices:
   freq_GHz_min: 3.5
   freq_GHz_max: 6.6
   n_devices: 2
+  qubit:
+    tunability: gate_tunable
+    junction_config: nanowire_junction
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    regime: Designed Ec/h about 380 MHz, EJ/Ec about 10 to 20 at the lower frequencies
+    details: Symmetric two-pad floating capacitor with a side gate line routed to the junction. Each qubit is capacitively
+      coupled to a lambda/4 CPW resonator (Qc about 2000, bare fr 8.182 GHz for Qubit A and 7.706 GHz for Qubit B),
+      inductively coupled to a common transmission line. The Sn-InAs nanowire junction is tuned by the gate voltage over
+      about 3 GHz.
+    data_location: Section II (Device design), Section III, Section VI, Fig. 1
+  fabrication:
+    data_location: Supplementary S1 (Nanowire growth), S2 (Device fabrication), S3 (Measurement setup), main text Sections
+      II and VI, Acknowledgments
+    facility: Nanoscale Fabrication and Characterization Facility (NFCF) at PINSE and Western Pennsylvania Quantum
+      Information Core (WPQIC), University of Pittsburgh
+    substrate:
+      material: si
+      grade: high resistivity
+      resistivity_kohm_cm: 5
+      preparation: [piranha, boe]
+      details: Acid cleaned (Piranha + BOE). Resistivity stated as > 5 kOhm cm.
+    base_film:
+      material: NbTiN
+      deposition: dc_sputter
+      deposition_temp_C: 600
+      thickness_nm: 120
+      vendor_or_tool: AJA DC magnetron sputtering chamber
+    patterning:
+      lithography: other
+      etch: dry_chlorine
+      details: Optical lithography (tool not stated) for the readout resonators, transmission line, gate line and qubit
+        capacitors, ICP-RIE chlorine etch. Ti/Au fine markers by e-beam lithography between the capacitor pads.
+    junction:
+      stack: Sn/InAs nanowire/Sn
+      method: nanowire
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      uhv: true
+      ion_clean: true
+      bandage: true
+      details: InAs nanowires grown by Au-assisted VLS in MBE on InAs (001), diameter 50 to 70 nm. After atomic hydrogen
+        cleaning, a 15 nm beta-Sn half shell is evaporated in UHV at 85 K at a shallow angle so that a crossing nanowire
+        shadows the junction (etch-free, 70 to 120 nm long), then capped in situ with 3 nm AlOx by e-beam at normal
+        incidence. Nanowires are placed between the capacitor pads with a micromanipulator needle and located by SEM.
+        E-beam-defined contacts, 80 s of 250 V, 15 mA in-situ Ar milling removes the AlOx cap, then e-beam evaporated Al
+        patches connect the nanowire to the NbTiN circuit, liftoff in acetone and IPA. The deposition field is the Al
+        contact patch. Growth details in ref. 30.
+    packaging:
+      enclosure: Copper PCB in a copper octobox
+      enclosure_material: cu
+      magnetic_shield: false
+      details: Copper ground plane below the chip. The dilution refrigerator (Oxford Triton DR200, base 20 mK) has no
+        mu-metal shielding. Eccosorb and low-pass filters on the input, output and gate lines.
+    notes: Readout resonators fabricated under identical conditions without nanowires were measured separately (S4).
 measurements:
 - device: D1
   quantity: T1

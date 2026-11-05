@@ -12,7 +12,22 @@ const PART_SHORT = {
   bias_tee: "Bias tee", directional_coupler: "Coupler", isolator: "ISO", circulator: "CIRC", switch: "Switch",
   jpa: "JPA", twpa: "TWPA", hemt: "HEMT", amplifier: "AMP", other: "Other",
 };
-const ROLE_LABEL = { input: "Input", drive: "Drive", readout_input: "Readout in", output: "Output", flux: "Flux", pump: "Pump", other: "Other" };
+const ROLE_LABEL = { input: "Input", drive: "Drive", readout_input: "Readout in", output: "Output", flux: "Flux", drive_flux: "XY + Z", pump: "Pump", other: "Other" };
+// What each line role carries, in the order the breakdown on the Setups page lists them.
+const ROLE_ORDER = ["drive", "readout_input", "input", "flux", "drive_flux", "pump", "output", "other"];
+const ROLE_LONG = {
+  drive: "Qubit drive (XY or charge line)",
+  readout_input: "Readout input",
+  input: "Shared input (drive and readout on one line, or a resonator's only probe line)",
+  flux: "Flux (Z, coupler and coil bias)",
+  drive_flux: "Drive and flux on one line (XY + Z)",
+  pump: "Amplifier pump (TWPA, JPA, SPA)",
+  output: "Readout output (back up to the amplifiers)",
+  other: "Other lines (for example DC gate bias)",
+};
+
+// An SVG element with a hover title.
+const titled = (el, t) => { el.append(svgEl("title", {}, t)); return el; };
 
 function partText(p) {
   if (p.part === "attenuator") return `${fmt(p.dB)} dB`;
@@ -50,7 +65,7 @@ function cryostatDiagram(w) {
     if (OUTPUT_ROLES.includes(ln.role)) Object.values(g).forEach(a => a.reverse());
     return g;
   });
-  const PH = 26, GAP = 8, COL = 112, LEFT = 112, TOP = 48;
+  const PH = 26, GAP = 8, COL = 112, LEFT = 112, TOP = 62;
   const rows = Object.fromEntries(stages.map(s => [s, Math.max(1, ...byLine.map(g => (g[s] || []).length))]));
   const bandH = s => 22 + rows[s] * (PH + GAP);
   const yOf = {};
@@ -75,10 +90,14 @@ function cryostatDiagram(w) {
 
   lines.forEach((ln, i) => {
     const x = colX(i), out = OUTPUT_ROLES.includes(ln.role);
-    svg.append(svgEl("line", { x1: x, x2: x, y1: 26, y2: chipY + 10, class: "cry-wire" }));
-    // Arrow for the direction of the signal, and the line name.
-    svg.append(svgEl("path", { d: out ? `M${x - 5} 34 L${x} 24 L${x + 5} 34` : `M${x - 5} 28 L${x} 38 L${x + 5} 28`, class: "cry-arrow" }));
-    svg.append(svgEl("text", { x, y: 16, "text-anchor": "middle", class: "cry-line" }, `${ln.label || ROLE_LABEL[ln.role] || ln.role}${ln.count > 1 ? ` ×${ln.count}` : ""}`));
+    svg.append(svgEl("line", { x1: x, x2: x, y1: 40, y2: chipY + 10, class: `cry-wire role-${ln.role}` }));
+    // The line's name, a tag with its role, and an arrow for the direction of the signal.
+    const name = `${ln.label || ROLE_LABEL[ln.role] || ln.role}${ln.count > 1 ? ` ×${ln.count}` : ""}`;
+    svg.append(titled(svgEl("text", { x, y: 13, "text-anchor": "middle", class: "cry-line" }, name.length > 17 ? name.slice(0, 16) + "…" : name), name));
+    const tag = ROLE_LABEL[ln.role] || ln.role, tw = 8 + tag.length * 6.2;
+    svg.append(titled(svgEl("rect", { x: x - tw / 2, y: 19, width: tw, height: 15, rx: 7.5, class: `cry-role role-${ln.role}` }), ROLE_LONG[ln.role] || ln.role));
+    svg.append(svgEl("text", { x, y: 30, "text-anchor": "middle", class: "cry-role-text" }, tag));
+    svg.append(svgEl("path", { d: out ? `M${x - 5} 48 L${x} 38 L${x + 5} 48` : `M${x - 5} 40 L${x} 50 L${x + 5} 40`, class: "cry-arrow" }));
     stages.forEach(s => {
       (byLine[i][s] || []).forEach((p, k) => {
         const py = yOf[s] + 14 + k * (PH + GAP), g = svgEl("g", { class: `cry-part ${p.optional ? "optional" : ""} part-${p.part}` });
@@ -138,7 +157,7 @@ function setupSection(key, rec, s) {
 // Sketch of a qubit design from its qubit block. Not to scale. Unrecorded parts are dashed placeholders.
 function deviceSketch(d) {
   const q = d.qubit || {}, f = d.fabrication || {};
-  const W = 280, H = 170, cx = 120, cy = 92;
+  const W = 340, H = 170, cx = 120, cy = 92;
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "sketch", role: "img",
     "aria-label": `Sketch of ${d.id}: ${[q.capacitor_geometry, q.junction_config, q.superinductance, q.readout].filter(Boolean).map(words).join(", ") || "design not recorded"}` });
   svg.append(svgEl("rect", { x: 1, y: 1, width: W - 2, height: H - 2, rx: 10, class: "sk-ground" }));
@@ -178,25 +197,136 @@ function deviceSketch(d) {
     svg.append(svgEl("text", { x: cx, y: yA + 20, "text-anchor": "middle", class: "sk-note" },
       `${words(q.superinductance)}${q.n_array_junctions ? `, ${fmt(q.n_array_junctions)} junctions` : ""}`));
   }
-  // Readout on the right: resonator meander or cavity, with the Purcell filter between it and the feedline.
-  const rx = 246;
-  if (q.readout === "planar_resonator") {
-    svg.append(svgEl("path", { d: `M${rx} 30 v12 h-10 v10 h20 v10 h-20 v10 h20 v10 h-10 v18 H${q.capacitor_geometry === "double_pad" ? cx + 94 : cx + 60}`, class: "sk-wire" }));
-    svg.append(svgEl("text", { x: rx, y: 18, "text-anchor": "middle", class: "sk-note" }, "resonator"));
+  // Readout on the right: the feedline across the top, then (when recorded) the Purcell filter, then the readout
+  // resonator meander down to the qubit. A filter always sits between the resonator and the feedline.
+  const rx = 262, planar = q.readout === "planar_resonator" || (q.purcell_filter && q.readout !== "3d_cavity");
+  if (planar) {
+    svg.append(svgEl("rect", { x: 196, y: 8, width: W - 202, height: 5, rx: 2, class: "sk-metal" }));
+    svg.append(svgEl("text", { x: W - 8, y: 26, "text-anchor": "end", class: "sk-note" }, "feedline"));
+    if (q.purcell_filter) {
+      svg.append(svgEl("path", { d: `M${rx} 13 V18 M${rx} 34 V48`, class: "sk-wire" }));
+      svg.append(svgEl("rect", { x: rx - 14, y: 18, width: 28, height: 16, rx: 3, class: "sk-filter" }));
+      svg.append(svgEl("path", { d: `M${rx - 8} 26 q4 -6 8 0 q4 6 8 0`, class: "sk-wire" }));
+      svg.append(svgEl("text", { x: rx - 18, y: 30, "text-anchor": "end", class: "sk-note" }, "Purcell filter"));
+    } else {
+      svg.append(svgEl("path", { d: `M${rx} 13 V40 M${rx - 7} 40 h14 M${rx - 7} 44 h14 M${rx} 44 V48`, class: "sk-wire" }));
+    }
+    const known = q.readout === "planar_resonator";
+    svg.append(svgEl("path", { d: `M${rx} 48 h-10 v10 h20 v10 h-20 v10 h20 v10 h-10 v12 H${q.capacitor_geometry === "double_pad" ? cx + 94 : cx + 60}`,
+      class: known ? "sk-wire" : "sk-wire sk-unknown" }));
+    svg.append(svgEl("text", { x: rx + 16, y: 74, class: "sk-note" }, known ? "resonator" : "resonator ?"));
   } else if (q.readout === "3d_cavity" && q.capacitor_geometry !== "3d_antenna") {
     svg.append(svgEl("rect", { x: 6, y: 6, width: W - 12, height: H - 12, rx: 16, class: "sk-cavity" }));
     svg.append(svgEl("text", { x: W - 14, y: 20, "text-anchor": "end", class: "sk-note" }, "3D cavity"));
   } else if (!q.readout) {
     svg.append(svgEl("text", { x: rx, y: 18, "text-anchor": "middle", class: "sk-note" }, "readout ?"));
   }
-  if (q.purcell_filter) {
-    svg.append(svgEl("rect", { x: rx - 14, y: 120, width: 28, height: 14, rx: 3, class: "sk-filter" }));
-    svg.append(svgEl("text", { x: rx, y: 150, "text-anchor": "middle", class: "sk-note" }, "Purcell filter"));
-  }
   // Stated design dimensions, as labels only. The drawing itself is not to scale.
   const dims = [q.pad_length_um != null && q.pad_width_um != null ? `pads ${fmt(q.pad_length_um)} × ${fmt(q.pad_width_um)} µm` : "",
     q.pad_gap_um != null ? `gap ${fmt(q.pad_gap_um)} µm` : ""].filter(Boolean).join(", ");
   svg.append(svgEl("text", { x: 12, y: H - 10, class: "sk-note" }, dims || "not to scale"));
+  return svg;
+}
+
+// Lumped-element circuit of a qubit and its readout, from the record's type and qubit block: the qubit on the left,
+// a coupling capacitor, the readout resonator (or 3D cavity mode), the Purcell filter when there is one, and the
+// feedline. A part the record does not state is drawn dashed. It shows the circuit kind, not values.
+function circuitSketch(d) {
+  const q = d.qubit || {}, type = d.type;
+  const W = 400, H = 160, TOP = 34, GND = 134;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "sketch circuit", role: "img",
+    "aria-label": `Circuit of ${d.id}: ${words(type)}${q.readout ? `, read out through a ${words(q.readout)}` : ""}${q.purcell_filter ? " with a Purcell filter" : ""}` });
+  const P = (dd, cls = "sk-wire") => svg.append(svgEl("path", { d: dd, class: cls }));
+  const T = (x, y, t, a = "middle", cls = "sk-note") => svg.append(svgEl("text", { x, y, "text-anchor": a, class: cls }, t));
+  const unknown = c => (c ? "sk-wire" : "sk-wire sk-unknown");
+  // vertical elements between the top node and ground
+  const cap = (x, cls = "sk-wire") => P(`M${x} ${TOP} V${(TOP + GND) / 2 - 3} M${x - 10} ${(TOP + GND) / 2 - 3} h20 M${x - 10} ${(TOP + GND) / 2 + 3} h20 M${x} ${(TOP + GND) / 2 + 3} V${GND}`, cls);
+  const ind = (x, cls = "sk-wire") => { const m = (TOP + GND) / 2; P(`M${x} ${TOP} V${m - 20} ` + Array.from({ length: 4 }, () => "q8 5 0 10").join(" ") + ` V${GND}`, cls); };
+  const jj = (x, y, s = 1) => {
+    svg.append(svgEl("path", { d: `M${x - 6 * s} ${y - 6 * s} L${x + 6 * s} ${y + 6 * s} M${x + 6 * s} ${y - 6 * s} L${x - 6 * s} ${y + 6 * s}`, class: "sk-jj-x" }));
+  };
+  const jjBranch = (x, cls = "sk-wire") => { const m = (TOP + GND) / 2; P(`M${x} ${TOP} V${GND}`, cls); jj(x, m); };
+  const squid = (x, asym) => {
+    const m = (TOP + GND) / 2;
+    P(`M${x} ${TOP} V${m - 16} M${x - 12} ${m - 16} h24 v32 h-24 z M${x} ${m + 16} V${GND}`);
+    jj(x - 12, m, 0.9); jj(x + 12, m, asym ? 0.55 : 0.9);
+    P(`M${x + 34} ${m + 18} q-10 -10 0 -20 q10 -10 0 -20`, "sk-flux"); T(x + 40, m - 22, "Φ", "start");
+  };
+  const array = (x, cls) => { const m = (TOP + GND) / 2; P(`M${x} ${TOP} V${GND}`, cls); for (let i = -2; i <= 2; i++) jj(x, m + i * 11, 0.45); };
+
+  // ---- the qubit
+  let qx0 = 30, qx1;
+  const tunable = q.tunability === "flux_tunable" || ["symmetric_squid", "asymmetric_squid"].includes(q.junction_config);
+  if (type === "fluxonium") {
+    cap(40, unknown(q.capacitor_geometry)); jjBranch(80, unknown(q.junction_config));
+    if (q.superinductance === "junction_array") array(120);
+    else ind(120, unknown(q.superinductance));
+    qx1 = 120; P(`M40 ${TOP} H${qx1}`);
+    T(20, 12, "fluxonium: C ∥ JJ ∥ L", "start");
+    T(128, GND - 8, q.superinductance ? words(q.superinductance) : "L ?", "start");
+  } else if (type === "flux_qubit") {
+    const m = (TOP + GND) / 2;
+    P(`M50 ${TOP} V${m - 26} H110 V${m + 26} H50 V${TOP} M80 ${m + 26} V${GND}`);
+    jj(50, m); jj(110, m); jj(80, m - 26, 0.7);
+    T(80, m + 4, "Φ"); T(20, 12, "flux qubit: loop with junctions", "start");
+    qx1 = 110; P(`M50 ${TOP} H${qx1}`);
+  } else {
+    cap(45, unknown(q.capacitor_geometry));
+    if (type === "gatemon" || q.junction_config === "nanowire_junction") {
+      const m = (TOP + GND) / 2;
+      P(`M95 ${TOP} V${m - 9} M95 ${m + 9} V${GND}`); svg.append(svgEl("rect", { x: 89, y: m - 9, width: 12, height: 18, rx: 3, class: "sk-filter" }));
+      P(`M101 ${m} h14`); T(118, m + 4, "V_g", "start");
+      T(20, 12, "gatemon: C ∥ gate-tuned junction", "start");
+    } else if (tunable && q.junction_config !== "single_junction") {
+      squid(95, q.junction_config === "asymmetric_squid");
+      T(20, 12, "transmon: C ∥ SQUID", "start");
+    } else {
+      jjBranch(95, unknown(q.junction_config));
+      T(20, 12, `transmon: C ∥ JJ${q.junction_config ? "" : " ?"}`, "start");
+    }
+    qx1 = 95; P(`M45 ${TOP} H${qx1}`);
+  }
+  // ---- coupling capacitor in series along the top
+  const series = (x, label) => { P(`M${x - 14} ${TOP} H${x - 3} M${x - 3} ${TOP - 9} v18 M${x + 3} ${TOP - 9} v18 M${x + 3} ${TOP} H${x + 14}`); if (label) T(x, TOP + 22, label); };
+  let x = qx1 + 14;
+  P(`M${qx1} ${TOP} H${x}`);
+  const ro = q.readout;
+  if (ro === "3d_cavity") {
+    series(x + 14, "g"); x += 28;
+    cap(x + 16); ind(x + 56); P(`M${x} ${TOP} H${x + 56}`);
+    T(x + 36, 24, "cavity mode");
+    svg.append(svgEl("rect", { x: 22, y: 18, width: x + 70 - 22, height: GND - 10, rx: 14, class: "sk-cavity" }));
+    T(x + 66, GND + 14, "3D cavity", "end");
+    x += 56; series(x + 14, "port"); x += 28;
+    P(`M${x} ${TOP} H${x + 16}`); x += 16;
+    svg.append(svgEl("circle", { cx: x + 5, cy: TOP, r: 5, class: "sk-metal" })); T(x + 5, TOP + 22, "pin");
+    x += 20;
+  } else if (ro === "planar_resonator" || q.purcell_filter || ro === "other") {
+    const known = ro === "planar_resonator";
+    series(x + 14, "g"); x += 28;
+    cap(x + 16, unknown(known)); ind(x + 56, unknown(known)); P(`M${x} ${TOP} H${x + 56}`, unknown(known));
+    T(x + 36, 24, known ? "resonator" : ro === "other" ? "readout (other)" : "resonator ?");
+    x += 56;
+    if (q.purcell_filter) {
+      series(x + 14, "κ"); x += 28;
+      cap(x + 16); ind(x + 56); P(`M${x} ${TOP} H${x + 56}`);
+      T(x + 36, 24, "Purcell filter"); x += 56;
+    }
+    series(x + 14, q.purcell_filter ? "" : "κ"); x += 28;
+    P(`M${x} ${TOP} H${x + 10}`); x += 10;
+    svg.append(svgEl("rect", { x, y: 10, width: 5, height: GND - 10, class: "sk-feed" }));
+    T(x + 10, GND - 4, "feedline", "start");
+    x += 50;
+  } else {
+    svg.append(svgEl("rect", { x: x + 6, y: TOP - 14, width: 110, height: 60, rx: 6, class: "sk-unknown" }));
+    T(x + 61, TOP + 20, "readout not recorded");
+    x += 120;
+  }
+  // ground rail under everything, and the drawing cropped to what was drawn
+  P(`M14 ${GND} H${x}`, "sk-ground-rail");
+  T(16, GND + 14, "ground", "start");
+  svg.setAttribute("viewBox", `0 0 ${Math.max(x + 6, 200)} ${H}`);
+  svg.style.width = `${Math.max(x + 6, 200)}px`;
   return svg;
 }
 
@@ -250,6 +380,74 @@ function junctionSketch(method) {
   return svg;
 }
 
+// Attenuation by line role, across every recorded setup: a strip chart of each line's total and a table of the
+// typical attenuation at each plate. Totals are the paper's stated total, else the sum of the listed attenuators.
+const median = a => { const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length ? (b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2) : null; };
+const stageAtt = (ln, st) => (ln.parts || []).filter(p => p.stage === st && p.part === "attenuator" && !p.optional && p.dB != null)
+  .reduce((a, p) => a + p.dB * (p.count || 1), 0);
+function roleBreakdown(setups) {
+  const lines = setups.flatMap(({ key, w }) => (w.lines || []).map(ln => {
+    const att = lineAttenuation(ln), stated = ln.stated_attenuation_dB;
+    return { key, setup: w.id, ln, role: ln.role, total: stated != null ? stated : att || null, stated: stated != null,
+      hasAtt: (ln.parts || []).some(p => p.part === "attenuator" && p.dB != null && !p.optional) };
+  }));
+  const roles = ROLE_ORDER.filter(r => lines.some(l => l.role === r));
+  const stages = STAGE_ORDER.filter(st => lines.some(l => l.role !== "output" && stageAtt(l.ln, st) > 0));
+  // Strip chart, one row per role that has any total
+  const withTot = roles.filter(r => r !== "output" && lines.some(l => l.role === r && l.total != null));
+  const W = 720, L = 190, R = 20, RH = 30, T = 10, max = Math.max(100, ...lines.map(l => l.total || 0));
+  const X = v => L + (W - L - R) * v / max, H = T + RH * withTot.length + 30;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "role-strip", role: "img",
+    "aria-label": "Total attenuation of every input line, grouped by what the line carries" });
+  for (let v = 0; v <= max; v += 20) {
+    svg.append(svgEl("line", { x1: X(v), x2: X(v), y1: T, y2: H - 24, class: "grid" }));
+    svg.append(svgEl("text", { x: X(v), y: H - 8, "text-anchor": "middle", class: "tick" }, `${v} dB`));
+  }
+  withTot.forEach((r, i) => {
+    const y = T + RH * i + RH / 2;
+    svg.append(svgEl("text", { x: L - 10, y: y + 4, "text-anchor": "end", class: "cry-text" }, ROLE_LONG[r].split(" (")[0]));
+    const mine = lines.filter(l => l.role === r && l.total != null);
+    mine.forEach((l, k) => {
+      const a = svgEl("a", { href: `#/paper/${encodeURIComponent(l.key)}` });
+      a.append(titled(svgEl("circle", { cx: X(l.total), cy: y + ((k % 3) - 1) * 5, r: 5, class: `role-dot role-${r}${l.stated ? "" : " summed"}` }),
+        `${l.key} · ${l.setup} · ${l.ln.label || ROLE_LABEL[r]}: ${fmt(l.total)} dB ${l.stated ? "stated" : "summed from the listed attenuators"}`));
+      svg.append(a);
+    });
+    const m = median(mine.map(l => l.total));
+    svg.append(svgEl("path", { d: `M${X(m)} ${y - 11} V${y + 11}`, class: "role-median" }));
+  });
+  const rows = roles.map(r => {
+    const mine = lines.filter(l => l.role === r), tot = mine.filter(l => l.total != null).map(l => l.total);
+    const row = { role: r, label: ROLE_LONG[r], n: mine.length, papers: new Set(mine.map(l => l.key)).size,
+      total: tot.length ? `${fmt(median(tot))} dB` : "", total_n: median(tot), range: tot.length > 1 ? `${fmt(Math.min(...tot))} to ${fmt(Math.max(...tot))} dB` : "",
+      known: `${tot.length} of ${mine.length}` };
+    if (r === "output") {
+      const iso = mine.map(l => (l.ln.parts || []).filter(p => ["isolator", "circulator"].includes(p.part) && !p.optional).reduce((a, p) => a + (p.count || 1), 0));
+      const chains = {};
+      mine.forEach(l => { const c = (l.ln.parts || []).filter(p => AMPS.includes(p.part) && !p.optional).map(p => PART_SHORT[p.part]).join(" → ") || "none listed"; chains[c] = (chains[c] || 0) + 1; });
+      row.total = `${fmt(median(iso))} isolators or circulators (median)`;
+      row.range = Object.entries(chains).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c, n]) => `${c} (${n})`).join("; ");
+      row.known = "";
+    }
+    stages.forEach(st => {
+      const att = mine.filter(l => l.hasAtt).map(l => stageAtt(l.ln, st));
+      row[st] = r === "output" || !att.length ? "" : `${fmt(median(att))}`;
+      row[st + "_t"] = att.length ? `median of ${att.length} lines with listed attenuators, range ${fmt(Math.min(...att))} to ${fmt(Math.max(...att))} dB` : "";
+    });
+    return row;
+  });
+  return [
+    h("p.small.muted", {}, "Each dot is one line of one setup: filled when the paper states the line's total, hollow when it is the sum of the attenuators the paper lists. The bar is the median. Click a dot to open the paper."),
+    h("div.role-strip-wrap", {}, svg),
+    table(rows, [
+      ["label", "Line", r => h("span", { title: r.label }, h("span", { class: `role-chip role-${r.role}` }, ROLE_LABEL[r.role]), h("br"), h("small", {}, r.label.split(" (")[0]))],
+      ["n", "Lines", r => `${r.n} in ${r.papers} paper${r.papers > 1 ? "s" : ""}`, r => r.n],
+      ["total", "Typical total", null, r => r.total_n], ["range", "Range, or amplifier chains on output"], ["known", "Total known"],
+      ...stages.map(st => [st, `${STAGE_LABEL[st]} dB`, r => h("span", { title: r[st + "_t"] }, r[st]), r => (r[st] === "" ? null : Number(r[st]))])]),
+    h("p.small.muted", {}, "Plate columns: the median attenuation at that plate over the lines of that kind whose attenuators are listed, counting 0 where a line has none at that plate. Hover a number for the range. Worked out from the records here, not stored."),
+  ];
+}
+
 // #/setups: every recorded cryostat wiring side by side, with what each paper measured in it.
 route("setups", main => {
   const setups = [];
@@ -283,6 +481,9 @@ route("setups", main => {
       h("div.meter", { role: "img", "aria-label": `${[...measured].filter(k => wired.has(k)).length} of ${measured.size} wired` },
         h("span", { style: `width:${(100 * [...measured].filter(k => wired.has(k)).length / Math.max(1, measured.size)).toFixed(1)}%` })),
       h("p.small", {}, "The rest are on the ", h("a", { href: "#/tasks?task=setup" }, "to-do list"), ".")),
+    h("h2", { id: "by-role" }, "Attenuation by line"),
+    h("p", {}, "Lines are wired for what they carry. Drive and readout inputs are attenuated heavily to remove room-temperature noise, flux lines carry slow bias currents and in these records carry less attenuation, and output lines bring the signal up through isolators and amplifiers instead."),
+    ...roleBreakdown(setups),
     h("h2", {}, "Side by side"),
     h("p.small.muted", {}, "Input attenuation: \"stated\" is the paper's own total for the line. Σ is the sum of the attenuators the paper lists stage by stage, worked out here and not stored. \"not recorded\" means the paper gives neither. Click a column to sort."),
     rows.length ? table(rows, [

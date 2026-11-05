@@ -194,7 +194,7 @@ setups:
   source_version: VoR                # when it differs from curation.source_version
   details: anything else in the paper's words
   lines:
-  - role: input                      # input (drive and readout on one line), drive, readout_input, output, flux, pump, other
+  - role: input                      # input (drive and readout on one line), drive, readout_input, output, flux, drive_flux, pump, other
     label: IN                        # the line's name in the figure
     stated_attenuation_dB: 66        # the paper's own total, often the only number given
     parts:                           # in signal order: room temperature to sample, or sample up for output

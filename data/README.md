@@ -43,3 +43,11 @@ The full format is in [`schema/schema.md`](../schema/schema.md), and the allowed
 `qvault.sqlite` holds the same tables as a database for the query website. It is rebuilt locally and not stored in git.
 
 Values are stored in the unit the paper used. The column `value_si` converts them to SI units, so that numbers from different papers can be sorted together.
+
+## people/
+
+`authorships.csv` and `institutions.csv` hold every paper's authors (with OpenAlex's first, middle or last
+position) and the institutions OpenAlex links to them, with ROR, country and coordinates. They are fetched from
+the open OpenAlex API by `scripts/fetch_affiliations.py`, exactly as OpenAlex states them, and each lookup is
+logged in `logs/affiliations_log.csv`. Do not edit them by hand; fix the record upstream in OpenAlex or rerun the
+script. The website's People page is drawn from them.

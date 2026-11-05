@@ -74,6 +74,7 @@ route("home", main => {
       card("figure", "See the figures", "Every table and curve Q-Vault holds, replotted, with a link to where it appears in the paper.", "#/figures"),
       card("chip", "Qubits and fabrication", "Which qubits people measure, what they are made of, and every recorded process step from substrate to package.", "#/fabrication"),
       card("fridge", "Measurement setups", "Every recorded cryostat wiring drawn the same way: attenuation, filters, isolators and amplifiers per line.", "#/setups"),
+      card("globe", "People and places", "Where the papers come from: a map of institutions, and the first and last authors behind every value.", "#/people"),
       card("wave", "Simulate an experiment", "Turn a stored T1, T2 or Q into a synthetic decay, Ramsey trace or resonator sweep, and fit it.", "#/simulate"),
       card("sql", "Ask in SQL", "Run the saved queries or your own SQL against the whole database, right in the browser.", "#/sql"),
       card("plus", "Add or correct numbers", "Write a record in the editor, check it with the same validator the command line uses, and send it for review.", "#/edit"),
@@ -107,6 +108,7 @@ function bestT1Chart() {
 }
 
 const ICONS = {
+  globe: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3.5 3 3.5 15 0 18M12 3c-3.5 3-3.5 15 0 18",
   explore: "M3 3v18h18M7 15l4-4 3 3 6-6",
   figure: "M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4",
   wave: "M2 12c2.5 0 2.5-7 5-7s2.5 14 5 14 2.5-10 5-10 2.5 3 5 3",
@@ -330,6 +332,11 @@ route("paper", (main, [key]) => {
       fact("Checked against the published version", s.qv_vor_checked === "yes" ? "yes" : "not yet"),
       fact("Verified by a person", s.human_verified === "True" ? "yes" : "not yet"),
       fact("Institution", s.institution),
+      fact("First and last author", (() => {
+        const a = QV.csv("data/people/authorships.csv").filter(r => r.citekey === key && (r.position === "first" || r.position === "last"));
+        return a.length ? h("span", {}, a.flatMap((r, i) => [i ? "; " : "", `${r.author}${r.institutions ? ` (${r.institutions.split(" | ").join(", ")})` : ""}`]),
+          " · ", h("a", { href: "#/people" }, "map"), h("small.muted", {}, " (from OpenAlex)")) : "";
+      })()),
       fact("What varies", s.key_variable),
       fact("Curated by", `${cur.curated_by || ""} ${cur.curated_date ? "on " + cur.curated_date : ""}`)),
     h("div.actions", {},

@@ -24,6 +24,7 @@ PATTERNS = [
     "data/build/*.csv",
     "data/sources/*.yaml",
     "data/series/**/*.csv",
+    "data/people/*.csv",
     "bib/qvault.bib",
     "bib/candidates.bib",
     "schema/vocab.yaml",

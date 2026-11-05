@@ -240,7 +240,7 @@ setup_fields:
   details:             {type: text}
   notes:               {type: text}
 setup_line_fields:
-  role:     {type: enum, values: [input, drive, readout_input, output, flux, pump, other], meaning: input when one line carries both drive and readout}
+  role:     {type: enum, values: [input, drive, readout_input, output, flux, drive_flux, pump, other], meaning: "input when one line carries both drive and readout (or is the only probe line of a resonator), drive for qubit XY or charge control, readout_input for the readout probe alone, output for the line back up to the amplifiers, flux for Z, coupler and coil bias, drive_flux when XY and Z are combined on one line, pump for a parametric amplifier pump"}
   label:    {type: text, meaning: The line's name in the figure, for example IN or XY}
   count:    {type: number, meaning: Number of identical lines of this kind}
   stated_attenuation_dB: {type: number, meaning: Total attenuation of the line as the source states it, often the only number given}

@@ -4,7 +4,7 @@ institution: LBNL (verify)
 key_variable: Nb surface oxide removal
 curation:
   source_read: arXiv PDF
-  source_version: arXiv:2012.07604
+  source_version: arXiv:2012.07604v1
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -110,12 +110,35 @@ measurements:
   unit: '1'
   statistic: median
   data_location: Main text
+  source_version: arXiv:2012.07604v1
+  status: superseded
+- device: D1
+  quantity: Qi_SP
+  value: 930000.0
+  unit: '1'
+  statistic: median
+  data_location: Sec. III (Analysis of standard resonator)
+  notes: Median single-photon Qint of the 20 resonators on the two unetched test chips (QTLS = 1.30e6). Table I
+    gives the combined single-photon loss as 1.07 ppm. Supersedes the arXiv v1 value 0.94e6.
+  source_version: VoR
 - device: D2
   quantity: Qi_SP
   value: 5300000.0
   unit: '1'
   statistic: median
   data_location: Main text
+  source_version: arXiv:2012.07604v1
+  status: superseded
+- device: D2
+  quantity: Qi_SP
+  value: 5.0e+6
+  unit: '1'
+  statistic: median
+  qualifier: '>'
+  data_location: Abstract
+  notes: 'VoR abstract: "a median Q value over 5 x 10^6". The VoR no longer prints the arXiv v1 test-chip median of
+    5.3e6.'
+  source_version: VoR
 - device: D2
   quantity: Qi_SP
   value: 6000000.0

@@ -4,7 +4,7 @@ institution: IBM (verify)
 key_variable: TiN shunt capacitors
 curation:
   source_read: arXiv abstract
-  source_version: arXiv:1303.4071
+  source_version: arXiv:1303.4071v1
   tier: D
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -15,7 +15,7 @@ devices:
   architecture: 2D
   base_metal: TiN (capacitor)
   junction_stack: Al/AlOx/Al
-  junction_method: lift-off
+  junction_method: shadow evaporation
   qubit:
     capacitor_geometry: interdigitated
     readout: planar_resonator
@@ -82,3 +82,16 @@ measurements:
   statistic: best
   qualifier: '~'
   data_location: Abstract
+  source_version: arXiv:1303.4071v1
+  status: superseded
+  notes: Stored as T2 (protocol not stated) from the abstract. The full text shows it is a Ramsey T2*.
+- device: D1
+  quantity: T2R
+  value: 60
+  unit: us
+  statistic: best
+  qualifier: '~'
+  data_location: Abstract, Table I, Fig. 2
+  notes: 'Abstract: "relaxation and dephasing times up to ~60 us". Table I lists the dephasing time as T2* (58 us for
+    sample A, 56 us for sample B) and Fig. 2b shows Ramsey fringes.'
+  source_version: arXiv:1303.4071v1

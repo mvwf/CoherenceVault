@@ -330,15 +330,24 @@ def check_series(stem: str, s: dict, devs: dict, vocab: dict, E, W) -> None:
                     E(stem, f"device {dev} label {lb} ({st}): {q} {t2:.3g} s exceeds 2*T1 {2*t1[lb]:.3g} s")
 
 
+POPULATION_STATS = ("median", "mean", "min", "max", "p10", "p90")
+
+
 def check_summaries(stem: str, s: dict, W) -> None:
-    """Warn when a stated median or mean disagrees with the per_device series of the same device."""
-    series = [x for x in s.get("series") or [] if x.get("kind") == "per_device"
-              and x.get("status", "current") == "current" and x.get("statistic", "single") in ("single", "time_avg")]
+    """Warn when a stated median or mean disagrees with the per_device series of the same device.
+
+    A measurement's `per_device_statistic` picks the series to compare with (for example the mean over
+    qubits of each qubit's max_single T1), and a stated `n` that differs from the number of points means the
+    statistic covers other devices too, so there is nothing to compare."""
     for m in s.get("measurements") or []:
         st = m.get("statistic")
         if st not in ("median", "mean") or m.get("status", "current") != "current" or m.get("qualifier"):
             continue
-        for x in series:
+        want = (m["per_device_statistic"],) if m.get("per_device_statistic") else ("single", "time_avg")
+        for x in s.get("series") or []:
+            if x.get("kind") != "per_device" or x.get("status", "current") != "current" \
+                    or x.get("statistic", "single") not in want:
+                continue
             if x.get("device") != m.get("device") or x.get("quantity") != m.get("quantity"):
                 continue
             only = set(map(str, m.get("labels") or []))
@@ -348,6 +357,8 @@ def check_summaries(stem: str, s: dict, W) -> None:
             except (OSError, KeyError, TypeError):
                 continue
             if not vals or not all(isinstance(v, (int, float)) for v in vals):
+                continue
+            if isinstance(m.get("n"), int) and m["n"] != len(vals):
                 continue
             calc = statistics.median(vals) if st == "median" else statistics.fmean(vals)
             stated = to_si(m["value"], m["unit"])
@@ -455,6 +466,14 @@ def main() -> int:
             if m.get("status", "current") not in vocab["measurement_statuses"]:
                 E(stem, f"{tag}: status '{m.get('status')}' not in vocab")
             check_conditions(m.get("conditions"), tag, vocab, lambda msg: E(stem, msg))
+            if "n" in m and (not isinstance(m["n"], int) or isinstance(m["n"], bool) or m["n"] < 1):
+                E(stem, f"{tag}: n must be a positive integer (the number of devices the statistic covers)")
+            pds = m.get("per_device_statistic")
+            if pds is not None:
+                if pds not in vocab["statistics"]:
+                    E(stem, f"{tag}: per_device_statistic '{pds}' not in vocab")
+                if st not in POPULATION_STATS:
+                    E(stem, f"{tag}: per_device_statistic goes only with a statistic over devices {POPULATION_STATS}")
             dl = set((devs.get(m.get("device")) or {}).get("labels") or [])
             for lb in m.get("labels") or []:
                 if str(lb) not in dl:

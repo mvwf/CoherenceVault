@@ -43,8 +43,15 @@ measurements:
     source_version: VoR                    # optional, defaults to curation.source_version
     status: current                        # optional, current (default) or superseded
     labels: ['18']                         # optional, which sub-devices (device labels) the value covers
+    n: 17                                  # optional, how many devices a median, mean or range covers
+    per_device_statistic: time_avg         # optional, what each device contributes to a median or mean
     notes: free text
 ```
+
+`n` and `per_device_statistic` make a population statistic exact. For example "the mean over 45 qubits of
+each qubit's maximum Q" is `statistic: mean`, `n: 45`, `per_device_statistic: max_single`, while the mean of
+the same qubits' time-averaged Q is a different number with `per_device_statistic: time_avg`. Without them two
+such values look like duplicates, and a stated median over 14 devices is compared with a table that lists only 5.
 
 ## Conditions
 
@@ -248,6 +255,17 @@ go in their attributes instead.
   those points of the series.
 * Numbers in exponent form need a decimal point and a signed exponent (`6.57e+6`, `8.0e-4`), because
   PyYAML follows YAML 1.1 and reads `6.57e6` as text. The validator says so when it sees one.
+
+## The audit
+
+`scripts/audit.py` (run by `build.py`) asks whether the stored numbers agree with each other and with the
+physics that links them, which the validator does not. It compares Q with 2 pi f T1 label by label, orders a
+resonator's low-power and high-power Qi against its fitted Q_TLS0 and Q_other, refits every Qi versus photon
+number sweep with the TLS model, checks stated medians and means against their tables, and flags implausible
+values, ambiguous duplicates and unversioned `source_version` entries. It writes `data/build/qvault_audit.csv`.
+A finding is a lead, so a curator opens the paper, then fixes the record or adds a row to
+`logs/audit_reviewed.csv` that says why the finding is expected. Values the audit computes appear only in its
+findings, never in the database.
 
 ## Never overwrite a number
 

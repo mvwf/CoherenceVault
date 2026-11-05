@@ -18,6 +18,7 @@ import csv
 import sqlite3
 import statistics
 
+import audit
 import export_web
 from qvlib import (BUILD_DIR, design_columns, design_map, load_sources, load_vocab, read_bib, series_points,
                    sub_device_map, to_si)
@@ -38,7 +39,8 @@ SI_UNIT = {**{u: "s" for u in ("ns", "us", "ms", "s")}, **{u: "1/s" for u in ("1
 SUB_COLS = ["physical", "cooldown"] + list(load_vocab()["sub_device_attributes"])
 SUBDEV_COLS = ["citekey", "device_id", "label"] + SUB_COLS + ["notes"]
 MEAS_COLS = ["citekey", "device_id", "quantity", "value", "unit", "value_si", "statistic", "qualifier",
-             "uncertainty", "uncertainty_si", "data_location", "source_version", "status", "tier", "notes", "labels"] + COND_COLS
+             "uncertainty", "uncertainty_si", "data_location", "source_version", "status", "tier", "notes", "labels",
+             "n", "per_device_statistic"] + COND_COLS
 POINT_COLS = ["citekey", "series_id", "device_id", "kind", "quantity", "label", "x_variable", "x", "x_unit", "x_si",
               "value", "unit", "value_si", "err", "err_si", "qualifier", "statistic", "method", "tier",
               "data_location", "source_version", "status"] + COND_COLS + SUB_COLS
@@ -111,6 +113,7 @@ def main() -> None:
                 "source_version": m.get("source_version", cur.get("source_version")),
                 "status": m.get("status", "current"), "tier": cur.get("tier"), "notes": m.get("notes"),
                 "labels": " ".join(map(str, m["labels"])) if m.get("labels") else None,
+                "n": m.get("n"), "per_device_statistic": m.get("per_device_statistic"),
                 **{c: (m.get("conditions") or {}).get(c) for c in COND_COLS},
             })
         for x in s.get("series") or []:
@@ -218,6 +221,8 @@ def main() -> None:
     con.close()
     print(f"built {len(src_rows)} sources, {len(dev_rows)} devices, {len(meas_rows)} measurements, "
           f"{len(point_rows)} series points -> {BUILD_DIR}")
+    findings = audit.write(audit.audit())             # data/build/qvault_audit.csv, consistency leads for curators
+    print(f"audit: {findings} findings -> {audit.OUT.relative_to(audit.OUT.parents[2])}")
     export_web.export()                               # web/data/bundle.js for the website
 
 

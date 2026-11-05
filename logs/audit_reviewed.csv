@@ -1,0 +1,11 @@
+citekey,check,device,match,resolution,reviewed_by,date
+deng2022titanium,q_vs_t1,D1,label D8-,"Expected. Table I gives Q after removing the readout Purcell limit, so Q exceeds 2 pi f T1 of the measured T1. Values match arXiv:2205.03528v1 Table I.",Claude (audit pass),2026-11-05
+deng2022titanium,q_vs_t1,D1,label D5-1,"Source inconsistency. Table I prints Q 3.08e6 with f 4.11 GHz and T1 191.5 us, which is below 2 pi f T1 although Q is Purcell corrected. Stored as printed. A person should check the published version or ask the authors.",Claude (audit pass),2026-11-05
+romanenko2018three,range,D1,tan_delta,"Values as printed. Table I gives the intrinsic Nb2O5 loss tangent, which can reach 0.1. However Table I is internally inconsistent for 1.3 and 2.6 GHz (F delta0 divided by F is not delta0) in arXiv v2 and the published version alike. Noted on series S2.",Claude (audit pass),2026-11-05
+vandamme2024advanced,range,D1,tan_delta 1.67e-07,The paper states (1.67 +/- 1.69) x 10^-7 from an extrapolation to zero participation. Stored as printed.,Claude (audit pass),2026-11-05
+bal2023systematic,summary,D2,stated mean T1 40,The paper does not say how Table 2 averages. The curator note on the measurement already says so.,Claude (audit pass),2026-11-05
+bal2023systematic,summary,D5,stated mean T1 114,Supplementary Table 1 lists one more Au-capped qubit and the paper does not say whether Table 2 includes it. Curator note already says so.,Claude (audit pass),2026-11-05
+kreikebaum2019improving,summary,D1,stated mean Ic_RSD 1.8,"Different definition. The 1.8 percent is a 1x1 cm moving-window value averaged over the wafer, while Table I gives whole-wafer spreads. Curator note already says so.",Claude (audit pass),2026-11-05
+kreikebaum2019improving,summary,D3,stated mean T2E 107,"Source inconsistency. Table II and Table S1 print a mean of 107 us, while the eight Table S1 values average to 99.9 us.",Claude (audit pass),2026-11-05
+nersisyan2019manufacturing,summary,D5,stated mean Qi_SP,"Different population. The text averages over individual resonators, and the table rows are per device with some devices holding fewer resonators.",Claude (audit pass),2026-11-05
+olszewski2025low,summary,D1,stated median tan_delta,"Different population. The text pools all resonators of the chips, while the table gives one median per chip.",Claude (audit pass),2026-11-05

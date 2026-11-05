@@ -288,6 +288,8 @@ measurements:
   statistic: mean
   uncertainty: 0.18
   data_location: Main text (introduction paragraph)
+  n: 45
+  per_device_statistic: time_avg
   notes: Mean of time-averaged T1 across 45 qubits; uncertainty is spread
 - device: D1
   quantity: T1
@@ -321,6 +323,8 @@ measurements:
   unit: '1'
   statistic: mean
   data_location: Main text (Table 1 paragraph)
+  n: 45
+  per_device_statistic: time_avg
   notes: Mean over 45 qubits of time-averaged Q
 - device: D1
   quantity: F1Q
@@ -355,6 +359,8 @@ measurements:
   unit: '1'
   statistic: mean
   data_location: Main text (Table 1 paragraph)
+  n: 45
+  per_device_statistic: max_single
   notes: Mean over the 45 qubits of each qubit's maximum Q over time (not of the time-averaged Q)
 - device: D2
   quantity: T2CPMG

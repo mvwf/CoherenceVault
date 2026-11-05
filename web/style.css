@@ -75,6 +75,82 @@
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
 }
 
+/* ---------------------------------------------------------------- retro themes (retro.js)
+   The QuBlitz Arena look, from web/shared/retro.js of mvwf/qublitz: the same palettes as token sets, Press Start 2P
+   headings and Space Grotesk text. Arena is the default. The classic light and dark themes above stay on the switch. */
+:root[data-theme="arena"] {
+  color-scheme: dark;
+  --bg: #070a16; --surface: #0e1430; --panel: #151d42; --border: rgba(124,140,230,0.24); --border-strong: rgba(124,140,230,0.50);
+  --text: #eaf0ff; --muted: #9aa3cf; --accent: #2fe0d0; --accent-soft: rgba(47,224,208,0.16); --accent-text: #061016;
+  --ok: rgba(63,224,138,0.13); --ok-border: #3fe08a; --err: rgba(255,90,114,0.15); --err-border: #ff5a72;
+  --warn: rgba(245,183,60,0.13); --warn-border: #f5b73c;
+  --series-1: #5fb4ff; --series-2: #f5b73c; --series-3: #3fe08a; --series-other: #9aa3cf;
+  --grid: rgba(124,140,230,0.24); --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 10px 30px rgba(0,0,0,.35);
+  --rt-title: #f5b73c; --rt-glow: rgba(245,183,60,.45); --rt-bg-2: #0b1024; --rt-glow-a: #16203f; --rt-glow-b: #1c1448;
+  --rx-bg: #070a16; --rx-bg-2: #0b1024; --rx-bg-3: #11183a; --rx-ink: #eaf0ff; --rx-ink-2: #9aa3cf; --rx-dim: #9aa3cf;
+  --rx-teal: #2fe0d0; --rx-indigo: #8b7dff; --rx-gold: #f5b73c; --rx-rose: #ff4d9d; --rx-green: #3fe08a;
+  --rx-border: rgba(124,140,230,0.24); --rx-border-hi: rgba(124,140,230,0.50); --rx-glow-a: #16203f; --rx-glow-b: #1c1448;
+}
+:root[data-theme="synthwave"] {
+  color-scheme: dark;
+  --bg: #12051f; --surface: #1f0b33; --panel: #2a1042; --border: rgba(255,110,220,0.22); --border-strong: rgba(255,110,220,0.50);
+  --text: #fbeaff; --muted: #c7a6d9; --accent: #ff4fd8; --accent-soft: rgba(255,79,216,0.16); --accent-text: #1a0420;
+  --ok: rgba(77,252,176,0.13); --ok-border: #4dfcb0; --err: rgba(255,90,114,0.15); --err-border: #ff5a72;
+  --warn: rgba(255,207,74,0.13); --warn-border: #ffcf4a;
+  --series-1: #42d6ff; --series-2: #ffcf4a; --series-3: #4dfcb0; --series-other: #c7a6d9;
+  --grid: rgba(255,110,220,0.22); --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 10px 30px rgba(0,0,0,.35);
+  --rt-title: #42d6ff; --rt-glow: rgba(255,79,216,.55); --rt-bg-2: #1d0a33; --rt-glow-a: #3a0f4f; --rt-glow-b: #4a1236;
+  --rx-bg: #12051f; --rx-bg-2: #1d0a33; --rx-bg-3: #2a1042; --rx-ink: #fbeaff; --rx-ink-2: #c7a6d9; --rx-dim: #c7a6d9;
+  --rx-teal: #ff4fd8; --rx-indigo: #a98bff; --rx-gold: #ffcf4a; --rx-rose: #ff7a45; --rx-green: #4dfcb0;
+  --rx-border: rgba(255,110,220,0.22); --rx-border-hi: rgba(255,110,220,0.50); --rx-glow-a: #3a0f4f; --rx-glow-b: #4a1236;
+}
+:root[data-theme="phosphor"] {
+  color-scheme: dark;
+  --bg: #030a05; --surface: #06150b; --panel: #0a2012; --border: rgba(57,255,122,0.20); --border-strong: rgba(57,255,122,0.48);
+  --text: #c9ffd9; --muted: #6fbf8a; --accent: #39ff7a; --accent-soft: rgba(57,255,122,0.16); --accent-text: #021006;
+  --ok: rgba(57,255,122,0.13); --ok-border: #39ff7a; --err: rgba(255,107,90,0.15); --err-border: #ff6b5a;
+  --warn: rgba(232,255,106,0.13); --warn-border: #e8ff6a;
+  --series-1: #6af2ff; --series-2: #e8ff6a; --series-3: #39ff7a; --series-other: #6fbf8a;
+  --grid: rgba(57,255,122,0.20); --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 10px 30px rgba(0,0,0,.35);
+  --rt-title: #39ff7a; --rt-glow: rgba(57,255,122,.55); --rt-bg-2: #06130a; --rt-glow-a: #0b2614; --rt-glow-b: #082010;
+  --rx-bg: #030a05; --rx-bg-2: #06130a; --rx-bg-3: #0a2012; --rx-ink: #c9ffd9; --rx-ink-2: #6fbf8a; --rx-dim: #6fbf8a;
+  --rx-teal: #39ff7a; --rx-indigo: #7affd4; --rx-gold: #e8ff6a; --rx-rose: #ffb347; --rx-green: #39ff7a;
+  --rx-border: rgba(57,255,122,0.20); --rx-border-hi: rgba(57,255,122,0.48); --rx-glow-a: #0b2614; --rx-glow-b: #082010;
+}
+html.retro body {
+  font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(1200px 800px at 15% -10%, var(--rt-glow-a) 0%, transparent 55%),
+    radial-gradient(1100px 900px at 110% 8%, var(--rt-glow-b) 0%, transparent 55%),
+    linear-gradient(160deg, var(--bg) 0%, var(--rt-bg-2) 55%, var(--bg) 100%);
+  background-attachment: fixed;
+}
+html.retro body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+  background-image: radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%), radial-gradient(1px 1px at 64% 32%, #fff6 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 72%, #fff7 50%, transparent 51%), radial-gradient(1px 1px at 32% 82%, #fff5 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 48% 8%, #fff9 50%, transparent 51%), radial-gradient(1px 1px at 92% 44%, #fff5 50%, transparent 51%);
+  background-size: 420px 420px; }
+html.retro main, html.retro .foot { position: relative; z-index: 1; }
+html.retro ::selection { background: var(--accent); color: var(--accent-text); }
+html.retro h1 { font-family: "Press Start 2P", ui-monospace, monospace; font-weight: 400; font-size: clamp(16px, 2.6vw, 24px); line-height: 1.45;
+  letter-spacing: .02em; color: var(--rt-title); text-shadow: 0 0 18px var(--rt-glow), 0 2px 0 rgba(0,0,0,.6); }
+html.retro h2 { font-family: "Press Start 2P", ui-monospace, monospace; font-weight: 400; font-size: 12px; line-height: 1.7; letter-spacing: .06em;
+  color: var(--accent); text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 35%, transparent); }
+html.retro .brand { font-family: "Press Start 2P", ui-monospace, monospace; font-weight: 400; font-size: 13px; color: var(--rt-title); }
+html.retro .top { background: color-mix(in srgb, var(--bg) 80%, transparent); }
+html.retro .foot { background: color-mix(in srgb, var(--bg) 70%, transparent); }
+html.retro button:focus-visible, html.retro a:focus-visible { outline-color: var(--rx-gold); }
+html.retro-synthwave body { background: radial-gradient(900px 420px at 50% 115%, #ff7a4555 0%, transparent 60%),
+    radial-gradient(1200px 800px at 15% -10%, var(--rt-glow-a) 0%, transparent 55%), radial-gradient(1100px 900px at 110% 8%, var(--rt-glow-b) 0%, transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, var(--rt-bg-2) 70%, #2a0a3a 100%); background-attachment: fixed; }
+html.retro-synthwave body::before { opacity: .35; background-image: linear-gradient(transparent 0 calc(100% - 1px), #ff4fd833 calc(100% - 1px)),
+    linear-gradient(90deg, transparent 0 calc(100% - 1px), #ff4fd822 calc(100% - 1px));
+  background-size: 48px 48px; -webkit-mask-image: linear-gradient(to top, #000 0, transparent 45%); mask-image: linear-gradient(to top, #000 0, transparent 45%); }
+html.retro-phosphor body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+html.retro-phosphor h1 { animation: rt-flicker 6s infinite steps(1); }
+@keyframes rt-flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .82; } 98% { opacity: 1; } 99% { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { html.retro-phosphor h1 { animation: none; } }
+
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -102,11 +178,16 @@ small, .small { font-size: 12.5px; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 750; font-size: 1.08rem; letter-spacing: -0.01em; text-decoration: none; color: var(--text); }
 .logo { width: 28px; height: 28px; flex: none; }
 nav { display: flex; gap: 2px; flex: 1; overflow-x: auto; scrollbar-width: none; }
-nav a { white-space: nowrap; padding: 6px 11px; border-radius: 8px; text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
+nav a { white-space: nowrap; padding: 6px 8px; border-radius: 8px; text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
 nav a:hover { background: var(--panel); color: var(--text); }
 nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
-.theme { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 9px; cursor: pointer; flex: none; }
-.theme svg { width: 16px; height: 16px; fill: currentColor; }
+.theme { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--muted); border-radius: 999px; cursor: pointer; flex: none; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.theme:hover { color: var(--accent); border-color: var(--accent); filter: none; }
+.theme svg { width: 15px; height: 15px; flex: none; }
+/* Long option text (saved query names) must not widen the page on a phone. */
+select, textarea, input { max-width: 100%; }
+label:has(> select), div:has(> label > select) { min-width: 0; max-width: 100%; }
+@media (max-width: 560px) { .theme .theme-name { display: none; } .theme { padding: 0 11px; } }
 
 main { max-width: 1232px; margin: 0 auto; padding: 8px 16px 48px; outline: none; min-height: 70vh; }
 .foot {
@@ -336,16 +417,14 @@ ul.bars li > a:hover, ul.bars li > a:focus-visible { background: var(--panel); }
 /* Drawn diagrams (diagrams.js) in the retro look of the QuBlitz Arena: neon instruments on a deep-night panel, with
    pixel headings (Press Start 2P) and Space Grotesk text. The panels stay dark in both site themes, like the screen of
    an instrument, and every colour pair keeps at least 4.5:1 contrast for text. */
-@font-face { font-family: "Press Start 2P"; src: url(vendor/fonts/PressStart2P-Regular.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Space Grotesk"; src: url(vendor/fonts/SpaceGrotesk-Variable.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
 :root {
   --rx-bg: #070a16; --rx-bg-2: #0b1024; --rx-bg-3: #11183a; --rx-ink: #eaf0ff; --rx-ink-2: #aeb8e6; --rx-dim: #9aa3cf;
   --rx-teal: #2fe0d0; --rx-indigo: #8b7dff; --rx-gold: #f5b73c; --rx-rose: #ff4d9d; --rx-green: #3fe08a;
-  --rx-border: rgba(124,140,230,0.22); --rx-border-hi: rgba(124,140,230,0.5);
+  --rx-border: rgba(124,140,230,0.22); --rx-border-hi: rgba(124,140,230,0.5); --rx-glow-a: #16203f; --rx-glow-b: #1c1448;
   --rx-pixel: "Press Start 2P", ui-monospace, monospace; --rx-body: "Space Grotesk", system-ui, sans-serif;
 }
 .retro-panel, .cryostat-wrap, .sketch-host {
-  background: radial-gradient(600px 400px at 12% -10%, #16203f 0%, transparent 60%), radial-gradient(520px 420px at 110% 10%, #1c1448 0%, transparent 60%),
+  background: radial-gradient(600px 400px at 12% -10%, var(--rx-glow-a) 0%, transparent 60%), radial-gradient(520px 420px at 110% 10%, var(--rx-glow-b) 0%, transparent 60%),
     linear-gradient(160deg, var(--rx-bg) 0%, var(--rx-bg-2) 55%, var(--rx-bg) 100%);
   border: 1px solid var(--rx-border-hi); border-radius: 12px; box-shadow: inset 0 0 0 3px rgba(139,125,255,0.06), 0 6px 22px rgba(7,10,22,0.18);
 }
@@ -399,7 +478,7 @@ details.parts li:hover, details.parts li.hl { background: var(--accent-soft); }
 @media (prefers-reduced-motion: reduce) { details.parts li { transition: none; } }
 
 /* The tooltip of a diagram, styled as the Arena's retro dialogue box. */
-.tooltip.diagram-tip { background: rgba(11,16,36,0.97); color: var(--rx-ink); border: 2px solid var(--rx-indigo); border-radius: 4px; max-width: 300px; width: max-content;
+.tooltip.diagram-tip { background: color-mix(in srgb, var(--rx-bg-2) 97%, transparent); color: var(--rx-ink); border: 2px solid var(--rx-indigo); border-radius: 4px; max-width: 300px; width: max-content;
   font: 13px/1.5 var(--rx-body); padding: 10px 12px 9px; box-shadow: 0 0 0 1px rgba(7,10,22,0.8), 0 0 18px rgba(139,125,255,0.35); z-index: 20; }
 .tooltip.diagram-tip::after { content: ""; position: absolute; inset: 3px; border-top: 1px solid rgba(139,125,255,0.22); pointer-events: none; }
 .tooltip.diagram-tip.below { transform: none; }

@@ -152,6 +152,60 @@ measurements:
   data_location: Sec. III, Table I
   source_version: VoR
   conditions: {freq_GHz: 3.099}
+- device: D1
+  quantity: f_res
+  value: 4.301
+  unit: GHz
+  statistic: single
+  data_location: Appendix A, Table I
+  notes: Storage cavity resonance frequency omega_c/2pi.
+- device: D1
+  quantity: two_chi
+  value: 42
+  unit: kHz
+  statistic: single
+  data_location: Appendix A, Table I, Eq. (A1)
+  notes: Transmon-cavity dispersive shift. Eq. (A1) writes the term as -chi c^dag c q^dag q, so the paper's chi is the
+    full cavity shift per transmon excitation and is stored as two_chi.
+- device: D2
+  quantity: f01
+  value: 3.099
+  unit: GHz
+  statistic: single
+  data_location: Appendix A, Table I
+  notes: Transmon resonance frequency omega_q/2pi.
+- device: D2
+  quantity: anharmonicity
+  value: -146
+  unit: MHz
+  statistic: single
+  data_location: Appendix A, Table I, Eq. (A1)
+  notes: The table gives K_q/2pi = 146 MHz, and Eq. (A1) writes the transmon term as -(K_q/2) q^dag2 q^2, so alpha =
+    -K_q.
+- device: D2
+  quantity: f_readout
+  value: 7.889
+  unit: GHz
+  statistic: single
+  data_location: Appendix A, Table I
+  notes: Readout resonator resonance frequency omega_r/2pi. The table also gives the readout resonator lifetime T1r =
+    0.38 us.
+- device: D2
+  quantity: two_chi
+  value: 1.3
+  unit: MHz
+  statistic: single
+  data_location: Appendix A, Table I, Eq. (A1)
+  notes: Transmon-readout dispersive shift chi_qr, written as -chi_qr r^dag r q^dag q in Eq. (A1), so it is the full
+    shift.
+- device: D2
+  quantity: P_excited
+  value: 0.12
+  unit: percent
+  statistic: single
+  uncertainty: 0.02
+  data_location: Appendix A, Table I; Sec. III gives (1.2 +/- 0.2) x 10^-3
+  notes: Average transmon thermal population.
 series:
 - id: S1
   device: D1

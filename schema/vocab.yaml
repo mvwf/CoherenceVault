@@ -65,7 +65,7 @@ quantities:
   # so "kappa/2pi = 1.2 MHz" and "kappa = 2pi x 1.2 MHz" are both stored as kappa 1.2 MHz. Energies are E/h.
   # A rate the source gives in 1/us (angular) is not converted: say so in notes and leave it out if no unit fits.
   f01:           {units: [MHz, GHz], meaning: "Qubit 0-1 transition frequency at the operating point (put the flux point in conditions.flux_Phi0)"}
-  anharmonicity: {units: [MHz, GHz], signed: true, meaning: "Anharmonicity alpha/2pi = f12 - f01, negative for a transmon, as the source signs it"}
+  anharmonicity: {units: [MHz, GHz], signed: true, meaning: "Anharmonicity alpha/2pi = f12 - f01, negative for a transmon. Keep the sign the text or Hamiltonian fixes, a bare magnitude stays positive with a note"}
   EJ:            {units: [MHz, GHz], meaning: "Josephson energy EJ/h"}
   EC:            {units: [MHz, GHz], meaning: "Charging energy EC/h = e^2/(2 C h) unless notes give another convention"}
   EL:            {units: [MHz, GHz], meaning: "Inductive energy EL/h of a fluxonium or similar superinductance"}
@@ -74,7 +74,9 @@ quantities:
   L_J:           {units: [nH], meaning: "Josephson inductance of the junction or SQUID"}
   f_readout:     {units: [MHz, GHz], meaning: "Readout resonator or cavity frequency (the dressed frequency unless notes say bare)"}
   f_res:         {units: [MHz, GHz], meaning: "Mode frequency of a resonator or cavity device (not a readout resonator)"}
-  kappa:         {units: [Hz, kHz, MHz], meaning: "Linewidth kappa/2pi of the readout resonator or cavity, total unless notes say external"}
+  kappa:         {units: [Hz, kHz, MHz], meaning: "Total linewidth kappa/2pi of the readout resonator or cavity"}
+  kappa_ext:     {units: [Hz, kHz, MHz], meaning: "External (coupling) rate kappa_ex/2pi of the readout resonator or cavity"}
+  kappa_int:     {units: [Hz, kHz, MHz], meaning: "Internal loss rate kappa_in/2pi of the readout resonator or cavity"}
   chi:           {units: [kHz, MHz], signed: true, meaning: "Dispersive shift chi/2pi in H = chi a^dag a sigma_z, half the resonator shift between qubit g and e. A chi the source defines as the full g-e shift (H = chi a^dag a |e><e|) is two_chi"}
   two_chi:       {units: [kHz, MHz], signed: true, meaning: "Full dispersive shift 2chi/2pi, the resonator frequency difference between qubit g and e. Use when the source states 2chi"}
   g_qr:          {units: [MHz, GHz], meaning: "Qubit to readout resonator coupling g/2pi"}

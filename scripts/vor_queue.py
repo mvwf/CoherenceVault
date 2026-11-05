@@ -9,6 +9,7 @@ Tasks, in priority order:
   full_text         tier D (abstract only); re-extract from the full text
   qualitative       no numeric measurements yet
   fabrication       a device has no fabrication block, or a qubit has no qubit block
+  parameters        the circuit parameter pass (docs/PARAMS_PASS.md) has not read this record yet
   setup             a measured device is in no `setups` entry (cryostat wiring not recorded)
   digitize          a figure listed under pending_figures still needs digitizing into a series
   human_verify      no person has checked the numbers yet
@@ -24,7 +25,7 @@ import export_web
 from qvlib import CANDIDATES_PATH, LOG_DIR, load_sources, load_vocab, read_bib
 
 ORDER = ["sync_bib", "confirm_pub", "confirm_arxiv", "check_vor", "newer_arxiv", "full_text", "qualitative",
-         "fabrication", "setup", "digitize", "human_verify", "new_source"]
+         "fabrication", "parameters", "setup", "digitize", "human_verify", "new_source"]
 QUBIT_TYPES = load_vocab()["qubit_device_types"]
 
 
@@ -40,6 +41,9 @@ def main() -> None:
     sources = load_sources()
     vor_in_library = library_vor()
     _, bib = read_bib()
+    pp = LOG_DIR / "params_pass.csv"
+    params_done = {r["citekey"] for r in csv.DictReader(open(pp, newline=""))
+                   if r["status"] in ("done", "skipped")} if pp.exists() else set()
     rows = []
     for e in bib:
         k, f = e["key"], e["fields"]
@@ -65,6 +69,8 @@ def main() -> None:
                    or (d.get("type") in QUBIT_TYPES and "qubit" not in d)]
         if missing:
             rows.append((k, "fabrication", f"record qubit design and fabrication for {', '.join(map(str, missing))}"))
+        if k in sources and k not in params_done:
+            rows.append((k, "parameters", "read the paper for circuit parameters, readout and design files"))
         wired = {d for w in s.get("setups") or [] for d in w.get("devices") or []}
         measured = {m.get("device") for m in s.get("measurements") or []} | {x.get("device") for x in s.get("series") or []}
         unwired = sorted(str(d) for d in measured - wired if d)

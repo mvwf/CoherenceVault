@@ -192,6 +192,65 @@ measurements:
   data_location: Main text (qubit integration)
   notes: Transmon coherence time, protocol not stated
   conditions: {freq_GHz: 7.906, temperature_mK: 15}
+- device: D1
+  quantity: f_res
+  value: 4.25
+  unit: GHz
+  statistic: single
+  data_location: Supplement Table I (Experiment column), Eq. (S1)
+  notes: Storage cavity frequency omega_s/2pi, measured (simulation 4.246 GHz).
+- device: D1
+  quantity: two_chi
+  value: 499
+  unit: kHz
+  statistic: single
+  data_location: Supplement Table I (Experiment column), Eq. (S1)
+  notes: Storage-transmon cross-Kerr chi_sq/2pi = 4.99e5 Hz measured (simulation 5.56e5 Hz). Eq. (S1) writes -chi_sq
+    a^dag a b^dag b, so this is the full shift per transmon excitation. The main text rounds it to 0.5 MHz.
+- device: D2
+  quantity: f01
+  value: 7.906
+  unit: GHz
+  statistic: single
+  data_location: Supplement Table I (Experiment column), Eq. (S1)
+  notes: Transmon frequency omega_q/2pi, measured (simulation 7.878 GHz).
+- device: D2
+  quantity: anharmonicity
+  value: -146
+  unit: MHz
+  statistic: single
+  data_location: Supplement Table I (Experiment column), Eq. (S1)
+  notes: Transmon self-Kerr K_q/2pi = 1.46e8 Hz measured. Eq. (S1) writes -(K_q/2) b^dag b^dag b b, so alpha = -K_q.
+- device: D2
+  quantity: f_readout
+  value: 9.777
+  unit: GHz
+  statistic: single
+  data_location: Supplement Table I (Experiment column), Eq. (S1)
+  notes: Readout mode frequency omega_r/2pi, measured (simulation 9.653 GHz).
+- device: D2
+  quantity: two_chi
+  value: 825
+  unit: kHz
+  statistic: single
+  data_location: Supplement Table I (Experiment column), Eq. (S1)
+  notes: Transmon-readout cross-Kerr chi_rq/2pi = 8.25e5 Hz measured, the full shift by Eq. (S1).
+- device: D2
+  quantity: P_excited
+  value: 0.8
+  unit: percent
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 4b inset and caption, main text
+  notes: Equilibrium excited-state population from single-shot histograms with a parametric amplifier.
+- device: D2
+  quantity: T_eff
+  value: 80
+  unit: mK
+  statistic: single
+  qualifier: '~'
+  data_location: Main text (discussion of Fig. 4b)
+  notes: Effective temperature the paper gives for the about 0.8 percent excited-state population.
 pending_figures:
 - {figure: Fig. 4a, what: Memory decay rate vs transmon decay rate across 20 to 180 mK with simulation line}
 - {figure: Fig. 4b, what: Memory dephasing rate vs transmon excited-state population}

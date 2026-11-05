@@ -19,6 +19,7 @@ devices:
   junction_method: double-angle evaporation after vapor HF
   freq_GHz_min: 2.2
   freq_GHz_max: 4.4
+  labels: [Q1, Q2, Q3, Q4]
   notes: Untreated reference chips, tunable transmons. Five chips of four transmons were measured before treatment, plus
     six more untreated chips and one chip before and after a 300 C anneal only. The paper gives the measured range as
     2.2 to 4.4 GHz (main text and SI Section I), the SI table lists 2.3 to 4.9 GHz per design and Methods C says 2.5 to
@@ -248,6 +249,15 @@ measurements:
   data_location: Main text Section II.B and Fig. 2(c)
   notes: 90th percentile of the empirical CDF of Q after ALE+ALD
   conditions: {temperature_mK: 10}
+- device: D1
+  quantity: anharmonicity
+  value: 220
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Methods C
+  notes: Design anharmonicity, about 220 MHz for all transmons. The measured values were within 10 percent of it and
+    did not change with the treatment or the anneal. Printed as a magnitude.
 pending_figures:
 - {figure: Fig. 1, what: TLS loss vs power for three untreated and three treated resonators at 5.3 to 5.45 GHz}
 - {figure: Fig. 2(a), what: T1 vs frequency for untreated, treated and annealed-only transmons}
@@ -272,3 +282,54 @@ setups:
     parts:
     - {stage: 4K, part: hemt}
     - {stage: room_temperature, part: amplifier, details: Room-temperature amplifier}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 5.55]
+  - [Q2, 6.4]
+  - [Q3, 5.8]
+  - [Q4, 6.56]
+  method: table
+  data_location: SI Section I, Fig. SI-1(b) table
+  notes: Readout resonator frequency of each design position. Labels Q1 to Q4 are the four transmon positions of the
+    chip design, the same on every chip. The treated chips (D2) use the same design.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 59.7]
+  - [Q2, 78.4]
+  - [Q3, 60.6]
+  - [Q4, 61.1]
+  method: table
+  data_location: SI Section I, Fig. SI-1(b) table
+  notes: Qubit-resonator coupling strength g, a design or measurement parameter (the table mixes both and does not say
+    which). Labels Q1 to Q4 are the four transmon positions of the chip design, the same on every chip. The treated
+    chips (D2) use the same design.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: C_sigma
+  unit: fF
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 87.1]
+  - [Q2, 87.1]
+  - [Q3, 86.3]
+  - [Q4, 84.7]
+  method: table
+  data_location: SI Section I, Fig. SI-1(b) table
+  notes: Qubit capacitance Cq from the design table. The table also lists the coupling capacitance Cg (5.6, 6.23,
+    5.27, 4.32 fF) and the junction and capacitor dimensions. Labels Q1 to Q4 are the four transmon positions of the
+    chip design, the same on every chip. The treated chips (D2) use the same design.

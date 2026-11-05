@@ -91,6 +91,54 @@ measurements:
   conditions: {flux_Phi0: 0.5}
   notes: Average single-qubit Clifford RB fidelities for pulse widths 10 to 42 ns are consistently near or above 99.99%,
     individual and simultaneous within 5e-5.
+- device: D1
+  quantity: g_qq
+  value: 570
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Table I (device A)
+  labels: [F1]
+  notes: Coupling strength J1c between fluxonium 1 and the transmon coupler.
+- device: D1
+  quantity: g_qq
+  value: 560
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Table I (device A)
+  labels: [F2]
+  notes: Coupling strength J2c between fluxonium 2 and the transmon coupler.
+- device: D1
+  quantity: g_qq
+  value: 125
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Table I (device A)
+  labels: [F1, F2]
+  notes: Direct coupling strength J12 between the two fluxonium qubits.
+- device: D2
+  quantity: g_qq
+  value: 550
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Table I (device B)
+  labels: [F1]
+  notes: Coupling strength J1c between fluxonium 1 and the transmon coupler.
+- device: D2
+  quantity: g_qq
+  value: 550
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Table I (device B)
+  labels: [F2]
+  notes: Coupling strength J2c between fluxonium 2 and the transmon coupler.
+- device: D2
+  quantity: g_qq
+  value: 120
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Table I (device B)
+  labels: [F1, F2]
+  notes: Direct coupling strength J12 between the two fluxonium qubits.
 series:
 - id: S1
   device: D1
@@ -182,6 +230,142 @@ series:
   source_version: VoR
   conditions: {flux_Phi0: 0.5}
   notes: Each fluxonium biased at 0.5 Phi0 with the global coil only. The table gives no statistic or uncertainty.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [F1, 1.41]
+  - [F2, 1.3]
+  method: table
+  data_location: Table I (device A)
+  notes: Fit of two-tone spectroscopy and static ZZ versus coupler flux (device A).
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [F1, 0.8]
+  - [F2, 0.59]
+  method: table
+  data_location: Table I (device A)
+  notes: Fit of two-tone spectroscopy and static ZZ versus coupler flux (device A).
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [F1, 6.27]
+  - [F2, 5.71]
+  method: table
+  data_location: Table I (device A)
+  notes: Fit of two-tone spectroscopy and static ZZ versus coupler flux (device A). Each fluxonium has 102 array
+    junctions. The transmon coupler (EC 0.32 or 0.30 GHz, asymmetric SQUID EJ 3.4 and 13 or 3.0 and 13 GHz) is not a
+    sub-device of this entry.
+- id: S10
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [F1, 0.333]
+  - [F2, 0.242]
+  method: table
+  data_location: Table I (device A)
+  conditions: {flux_Phi0: 0.5}
+  notes: Fluxonium omega01/2pi at half flux quantum.
+- id: S11
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [F1, 7.19]
+  - [F2, 7.08]
+  method: table
+  data_location: Table I (device A)
+  notes: Readout resonator omega_r/2pi of each fluxonium. The coupler's readout resonator is at 7.3 GHz.
+- id: S12
+  device: D2
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [F1, 1.41]
+  - [F2, 1.33]
+  method: table
+  data_location: Table I (device B)
+  notes: Fit of two-tone spectroscopy and static ZZ versus coupler flux (device B).
+- id: S13
+  device: D2
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [F1, 0.88]
+  - [F2, 0.6]
+  method: table
+  data_location: Table I (device B)
+  notes: Fit of two-tone spectroscopy and static ZZ versus coupler flux (device B).
+- id: S14
+  device: D2
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [F1, 5.7]
+  - [F2, 5.4]
+  method: table
+  data_location: Table I (device B)
+  notes: Fit of two-tone spectroscopy and static ZZ versus coupler flux (device B). Each fluxonium has 102 array
+    junctions. The transmon coupler (EC 0.32 or 0.30 GHz, asymmetric SQUID EJ 3.4 and 13 or 3.0 and 13 GHz) is not a
+    sub-device of this entry.
+- id: S15
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [F1, 0.426]
+  - [F2, 0.281]
+  method: table
+  data_location: Table I (device B)
+  conditions: {flux_Phi0: 0.5}
+  notes: Fluxonium omega01/2pi at half flux quantum.
+- id: S16
+  device: D2
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [F1, 7.2]
+  - [F2, 7.09]
+  method: table
+  data_location: Table I (device B)
+  notes: Readout resonator omega_r/2pi of each fluxonium. The coupler's readout resonator is at 7.31 GHz.
 pending_figures:
 - {figure: Fig. 3(a), what: Single-qubit gate fidelity versus pulse width for both fluxoniums, individual and simultaneous}
 - {figure: Fig. 4(c), what: CZ fidelity versus coupler flux for the three noncomputational transitions}

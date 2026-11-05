@@ -190,7 +190,7 @@ def pr_link(branch: str, title: str, body: str = "") -> str:
 # Each column is (quantity, display unit). A cell takes a per-device table value first, then a measurement
 # that names exactly that label (or a device without labels), preferring the statistics in PARAM_STATS order.
 PARAM_QUANTITIES = [("f01", "GHz"), ("anharmonicity", "MHz"), ("EJ", "GHz"), ("EC", "MHz"), ("EL", "GHz"),
-                    ("EJ_EC", "1"), ("C_sigma", "fF"), ("f_readout", "GHz"), ("kappa", "MHz"), ("chi", "MHz"),
+                    ("EJ_EC", "1"), ("C_sigma", "fF"), ("f_readout", "GHz"), ("kappa", "MHz"), ("kappa_ext", "MHz"), ("chi", "MHz"),
                     ("two_chi", "MHz"), ("g_qr", "MHz"), ("T1_purcell", "us"), ("f_res", "GHz"), ("T1", "us"),
                     ("T2R", "us"), ("T2E", "us"), ("Q", "1"), ("Qi_SP", "1"), ("Qc", "1"), ("P_excited", "percent"), ("T_eff", "mK")]
 PARAM_STATS = ["time_avg", "single", "reported", "fit_parameter", "typical", "median", "mean", "best", "max_single"]

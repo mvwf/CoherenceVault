@@ -261,7 +261,7 @@ go in their attributes instead.
 The Hamiltonian and readout parameters of a qubit are ordinary quantities, stored as measurements (one value)
 or per_device series (a table with one row per qubit), exactly like T1. The quantities are `f01`,
 `anharmonicity`, `EJ`, `EC`, `EL`, `EJ_EC`, `C_sigma`, `L_J`, `f_readout`, `f_res`, `kappa`, `chi`, `two_chi`,
-`g_qr`, `g_qq`, `zz`, `T1_purcell`, `T_eff` and `P_excited` (meanings and units in `schema/vocab.yaml`).
+`kappa_ext`, `kappa_int`, `g_qr`, `g_qq`, `zz`, `T1_purcell`, `T_eff` and `P_excited` (meanings and units in `schema/vocab.yaml`).
 
 * Frequencies and couplings are ordinary frequencies. "kappa/2pi = 1.2 MHz" and "kappa = 2pi x 1.2 MHz" are
   both `kappa` 1.2 MHz. Energies are E/h in MHz or GHz.

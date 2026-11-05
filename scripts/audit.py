@@ -68,7 +68,7 @@ RANGES = {
     "Q_TLS0": (1e2, 1e13), "Q_other": (1e2, 1e13), "tan_delta": (1e-11, 1.0),
     "F1Q": (50, 100), "F2Q": (50, 100), "readout_error": (0, 50), "yield": (0, 100),
     "Gamma1": (1e-2, 1e9), "Gamma_phi": (1e-2, 1e9),
-    "f01": (1e7, 3e10), "f_readout": (1e8, 3e10), "f_res": (1e7, 3e10), "anharmonicity": (-3e9, 3e9),
+    "f01": (1e7, 3e10), "f_readout": (1e8, 3e10), "f_res": (1e7, 3e10), "anharmonicity": (-2e10, 2e10),
     "EJ": (1e7, 1e12), "EC": (1e5, 5e10), "EL": (1e5, 5e10), "EJ_EC": (0.1, 1e4),
     "kappa": (1.0, 1e9), "chi": (-1e9, 1e9), "two_chi": (-1e9, 1e9), "g_qr": (1e4, 5e9),
     "g_qq": (1e3, 5e9), "zz": (-1e9, 1e9), "T_eff": (1e-3, 1.0), "P_excited": (0, 100),

@@ -49,8 +49,9 @@ function designSection(key, rec, s) {
     const parts = [head];
     const isQubit = QUBIT_TYPES().includes(d.type), jMethod = d.fabrication?.junction?.method;
     if (isQubit || jMethod)
-      parts.push(h("div.sketches", {}, isQubit ? h("figure", {}, deviceSketch(d), h("figcaption.small.muted", {}, "Design sketch, not to scale")) : null,
-        jMethod ? h("figure", {}, junctionSketch(jMethod), h("figcaption.small.muted", {}, "Junction style, top view")) : null));
+      parts.push(h("div.sketches", {}, isQubit ? h("figure.sketch-fig", {}, deviceSketch(d, { key }),
+          h("figcaption.small.muted", {}, `Drawn from the record in the style of an optical micrograph: ${niceMaterial(d.fabrication?.base_film?.material || d.base_metal) || "film not stated"} on ${niceMaterial(d.fabrication?.substrate?.material || d.substrate) || "substrate not stated"}. Not to scale. Hover over, tap or tab to a part to see what it is.`)) : null,
+        jMethod ? h("figure", {}, junctionSketch(jMethod), h("figcaption.small.muted", {}, "Junction style, SEM-style top view")) : null));
     if (d.qubit) parts.push(h("section", {}, h("h4", {}, "Qubit design"), fabList(d.qubit, QV.vocab.qubit_fields), whereLine(s, d.qubit, cur)));
     const f = d.fabrication;
     if (f) {
@@ -215,7 +216,7 @@ function designGallery(rows) {
     const d = (QV.record(r.citekey)?.devices || []).find(x => x.id === r.device_id);
     if (!d) return null;
     return h("a.panel.design-thumb", { href: `#/paper/${encodeURIComponent(r.citekey)}`, title: d.qubit?.details || "" },
-      deviceSketch(d), h("p.small", {}, h("b", {}, r.citekey), ` · ${r.device_id} · ${words(r.type)}`),
+      deviceSketch(d, { interactive: false }), h("p.small", {}, h("b", {}, r.citekey), ` · ${r.device_id} · ${words(r.type)}`),
       h("p.small.muted", {}, [r.qubit_capacitor_geometry, r.qubit_junction_config, r.qubit_tunability].filter(Boolean).map(words).join(" · ")));
   }));
 }

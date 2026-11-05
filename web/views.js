@@ -292,7 +292,7 @@ function figureCard(key, sr, { showPaper = false } = {}) {
     const xs = pts.map(p => Number(p.x));
     const logx = Math.min(...xs) > 0 && Math.max(...xs) / Math.min(...xs) > 100;
     chart = plot({
-      xlabel: `${xvar.replace(/_/g, " ") || "x"}${unitText(pts[0].x_unit)}`, ylabel: `${sr.quantity}${unitText(unit)}`, logx, logy, height: 250, aspect: 560,
+      xlabel: `${xvar.replace(/_/g, " ") || "x"}${unitText(pts[0].x_unit)}`, ylabel: `${sr.quantity}${unitText(unit)}`, logx, logy, height: 300, aspect: 600,
       layers: [{ type: "dots", color: "var(--series-1)", r: 3.5, points: pts.map(p => ({ x: Number(p.x), y: Number(p.value), err: Number(p.err) || 0,
         tip: `${esc(p.label || p.device_id)}<br>${esc(xvar)} = ${esc(fmt(p.x))}${esc(unitText(p.x_unit))}<br>${esc(sr.quantity)} = ${esc(fmt(p.value))}${p.err ? " ± " + esc(fmt(p.err)) : ""}${esc(unitText(p.unit))}` })) }],
     });
@@ -300,7 +300,7 @@ function figureCard(key, sr, { showPaper = false } = {}) {
     // A table of devices has no x axis, so the devices are sorted by value. The spread is what the figure shows.
     const sorted = pts.slice().sort((a, b) => Number(a.value) - Number(b.value));
     chart = plot({
-      xlabel: "devices, sorted by value", ylabel: `${sr.quantity}${unitText(unit)}`, logy, height: 250, aspect: 560,
+      xlabel: "devices, sorted by value", ylabel: `${sr.quantity}${unitText(unit)}`, logy, height: 300, aspect: 600,
       xticks: sorted.length <= 12 ? sorted.map((p, i) => [i + 1, p.label || p.device_id]) : null,
       layers: [{ type: "dots", color: "var(--series-1)", r: 4, points: sorted.map((p, i) => ({ x: i + 1, y: Number(p.value), err: Number(p.err) || 0,
         tip: `${esc(p.label || p.device_id)}<br>${esc(sr.quantity)} = ${esc(fmt(p.value))}${p.err ? " ± " + esc(fmt(p.err)) : ""}${esc(unitText(p.unit))}` })) }],

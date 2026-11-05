@@ -61,9 +61,12 @@ The site is plain HTML, CSS and JavaScript with no build step.
 | `views.js` | Every page except the editor and Simulate |
 | `simulate.js` | The Simulate page: seeded synthetic traces, the same models as `labs/qvlabs.py`, and least-squares fits |
 | `editor.js` | The record editor |
+| `fab.js` | Qubit design and fabrication cards and the Fabrication page |
+| `diagrams.js` | The cryostat wiring diagrams and the chip and junction sketches, drawn from the records. Every part, plate and line explains itself on hover, tap or keyboard focus, with the model or part number the paper gives. Sketches are drawn like optical micrographs, with colours from the recorded film and substrate and an SEM-style zoom on the junction. The panels use the retro look of the QuBlitz Arena |
+| `params.js` | The Parameters page: the circuit parameter sheet, design-file links and the consistency audit |
 | `style.css` | Layout and the light and dark colour tokens |
 | `config.js` | Site settings, for now the link of the suggestion Google Form |
-| `vendor/` | [sql.js](https://github.com/sql-js/sql.js) 1.10.3 and [js-yaml](https://github.com/nodeca/js-yaml) 4.1.0, both MIT, kept here so the site works offline |
+| `vendor/` | [sql.js](https://github.com/sql-js/sql.js) 1.10.3 and [js-yaml](https://github.com/nodeca/js-yaml) 4.1.0, both MIT, and the fonts Press Start 2P and Space Grotesk (SIL Open Font License, as embedded in the QuBlitz Arena), kept here so the site works offline. Licenses are in `vendor/LICENSES.txt` |
 | `tests/smoke.js` | Opens every page in headless Chromium and runs the Check button once. CI runs it |
 
 To try a change, run `python scripts/build.py` and reload `web/index.html`. To run the test,

@@ -9,6 +9,8 @@ Outputs (never edit these by hand):
   data/build/qvault_sub_devices.csv    one row per sub-device with its attributes
   data/build/qvault_devices.csv        one row per device entry with its qubit design and fabrication
   data/build/qvault_setup_parts.csv    one row per part of each cryostat wiring line, in signal order
+  data/build/qvault_resources.csv      one row per design file, code or data link a source makes available
+  data/build/qvault_parameters.csv     one row per qubit or resonator: its stored circuit parameters and coherence side by side
   data/build/qvault.sqlite             tables: sources, devices, measurements, series_points,
                                        series_summary, sub_devices, setup_parts (gitignored)
 """
@@ -18,8 +20,9 @@ import csv
 import sqlite3
 import statistics
 
+import audit
 import export_web
-from qvlib import (BUILD_DIR, design_columns, design_map, load_sources, load_vocab, read_bib, series_points,
+from qvlib import (BUILD_DIR, PARAM_COLS, parameter_rows, design_columns, design_map, load_sources, load_vocab, read_bib, series_points,
                    sub_device_map, to_si)
 
 SRC_COLS = ["citekey", "first_author", "year", "title", "journal", "volume", "pages", "doi", "arxiv",
@@ -38,10 +41,12 @@ SI_UNIT = {**{u: "s" for u in ("ns", "us", "ms", "s")}, **{u: "1/s" for u in ("1
 SUB_COLS = ["physical", "cooldown"] + list(load_vocab()["sub_device_attributes"])
 SUBDEV_COLS = ["citekey", "device_id", "label"] + SUB_COLS + ["notes"]
 MEAS_COLS = ["citekey", "device_id", "quantity", "value", "unit", "value_si", "statistic", "qualifier",
-             "uncertainty", "uncertainty_si", "data_location", "source_version", "status", "tier", "notes", "labels"] + COND_COLS
+             "uncertainty", "uncertainty_si", "data_location", "source_version", "status", "tier", "notes", "labels",
+             "n", "per_device_statistic"] + COND_COLS
 POINT_COLS = ["citekey", "series_id", "device_id", "kind", "quantity", "label", "x_variable", "x", "x_unit", "x_si",
               "value", "unit", "value_si", "err", "err_si", "qualifier", "statistic", "method", "tier",
               "data_location", "source_version", "status"] + COND_COLS + SUB_COLS
+RESOURCE_COLS = ["citekey", "resource_id", "kind", "availability", "url", "license", "devices", "description", "data_location"]
 # One row per part of a setup line. position counts from 1 along the signal path of the line.
 SETUP_COLS = ["citekey", "setup_id", "devices", "fridge", "base_temperature_mK", "shielding", "line", "role", "line_label",
               "line_count", "stated_attenuation_dB", "position", "stage", "part", "dB", "cutoff_GHz", "gain_dB", "count", "model", "optional",
@@ -62,6 +67,7 @@ def main() -> None:
     _, bib = read_bib()
     bibmap = {e["key"]: e["fields"] for e in bib}
     src_rows, dev_rows, meas_rows, point_rows, summary_rows, sub_rows, setup_rows = [], [], [], [], [], [], []
+    res_rows, param_rows = [], []
     for key, s in sources.items():
         b = bibmap.get(key, {})
         cur = s.get("curation", {})
@@ -86,6 +92,12 @@ def main() -> None:
                 lb = str(sd.get("label"))
                 sub_rows.append({"citekey": key, "device_id": d.get("id"), "label": lb, "notes": sd.get("notes"),
                                  **sub_device_map({"sub_devices": [sd]})[lb]})
+        for r in s.get("resources") or []:
+            res_rows.append({"citekey": key, "resource_id": r.get("id"), "kind": r.get("kind"),
+                             "availability": r.get("availability"), "url": r.get("url"), "license": r.get("license"),
+                             "devices": " ".join(r.get("devices") or []), "description": r.get("description"),
+                             "data_location": r.get("data_location")})
+        param_rows.extend(parameter_rows(key, s))
         for w in s.get("setups") or []:
             for li, ln in enumerate(w.get("lines") or [], 1):
                 for o, pt in enumerate(ln.get("parts") or [], 1):
@@ -111,6 +123,7 @@ def main() -> None:
                 "source_version": m.get("source_version", cur.get("source_version")),
                 "status": m.get("status", "current"), "tier": cur.get("tier"), "notes": m.get("notes"),
                 "labels": " ".join(map(str, m["labels"])) if m.get("labels") else None,
+                "n": m.get("n"), "per_device_statistic": m.get("per_device_statistic"),
                 **{c: (m.get("conditions") or {}).get(c) for c in COND_COLS},
             })
         for x in s.get("series") or []:
@@ -185,6 +198,11 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=SETUP_COLS)
         w.writeheader()
         w.writerows(setup_rows)
+    for fname, cols, rows in (("qvault_resources.csv", RESOURCE_COLS, res_rows), ("qvault_parameters.csv", PARAM_COLS, param_rows)):
+        with open(BUILD_DIR / fname, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=cols)
+            w.writeheader()
+            w.writerows(rows)
     with open(BUILD_DIR / "qvault_series_summary.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SUMMARY_COLS)
         w.writeheader()
@@ -195,7 +213,8 @@ def main() -> None:
     con = sqlite3.connect(db)
     for name, cols, rows in (("sources", SRC_COLS, src_rows), ("devices", DEV_COLS, dev_rows), ("measurements", MEAS_COLS, meas_rows),
                              ("series_points", POINT_COLS, point_rows), ("series_summary", SUMMARY_COLS, summary_rows),
-                             ("sub_devices", SUBDEV_COLS, sub_rows), ("setup_parts", SETUP_COLS, setup_rows)):
+                             ("sub_devices", SUBDEV_COLS, sub_rows), ("setup_parts", SETUP_COLS, setup_rows),
+                             ("resources", RESOURCE_COLS, res_rows), ("parameters", PARAM_COLS, param_rows)):
         con.execute(f"CREATE TABLE {name} ({', '.join(cols)})")
         con.executemany(f"INSERT INTO {name} VALUES ({', '.join('?' for _ in cols)})",
                         [[None if r.get(c) is None else (r[c] if isinstance(r[c], (int, float)) else str(r[c])) for c in cols] for r in rows])
@@ -218,6 +237,8 @@ def main() -> None:
     con.close()
     print(f"built {len(src_rows)} sources, {len(dev_rows)} devices, {len(meas_rows)} measurements, "
           f"{len(point_rows)} series points -> {BUILD_DIR}")
+    findings = audit.write(audit.audit())             # data/build/qvault_audit.csv, consistency leads for curators
+    print(f"audit: {findings} findings -> {audit.OUT.relative_to(audit.OUT.parents[2])}")
     export_web.export()                               # web/data/bundle.js for the website
 
 

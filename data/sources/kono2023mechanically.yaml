@@ -284,6 +284,15 @@ measurements:
   source_version: VoR
   labels: [Q1]
   notes: Error of the E state, from state flips plus some separation error. The F-state error is about 8 percent.
+- device: D1
+  quantity: kappa_int
+  value: 0.01
+  unit: MHz
+  statistic: bound
+  qualifier: <
+  data_location: Table 1
+  labels: [Q1]
+  notes: Internal loss rate kappa_in/2pi of the Q1 readout resonator, stated as below 0.01 MHz.
 series:
 - id: S1
   device: D1
@@ -337,7 +346,127 @@ series:
   source_version: VoR
   conditions: {temperature_mK: 10}
   notes: Hahn-echo dephasing time of the G-E transition.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [Q0, 4.794064, 8.0e-6]
+  - [Q1, 5.20603, 2.0e-5]
+  - [Q2, 5.721, 1.0e-4]
+  - [Q3, 6.23127, 3.0e-5]
+  method: table
+  data_location: Table 1
+  notes: Qubit frequency omega_q/2pi with its stated uncertainty.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q0, -0.272]
+  - [Q1, -0.266]
+  - [Q2, -0.263]
+  - [Q3, -0.25]
+  method: table
+  data_location: Table 1
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q0, 7.07605]
+  - [Q1, 6.97984]
+  - [Q2, 6.885998]
+  - [Q3, 6.797376]
+  method: table
+  data_location: Table 1
+  notes: Readout resonator frequency omega_c/2pi.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: kappa_ext
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q0, 1.85]
+  - [Q1, 1.06]
+  - [Q2, 0.102]
+  - [Q3, 0.52]
+  method: table
+  data_location: Table 1
+  notes: External coupling rate kappa_ex/2pi of each readout resonator (not the total linewidth).
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: kappa_int
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q0, 0.11]
+  - [Q2, 0.02]
+  - [Q3, 0.01]
+  method: table
+  data_location: Table 1
+  notes: Internal loss rate kappa_in/2pi of each readout resonator. Q1 is given as an upper bound, stored as a
+    measurement.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q0, 0.65]
+  - [Q1, 0.95]
+  - [Q2, 1.7]
+  - [Q3, 6.6]
+  method: table
+  data_location: Table 1
+  notes: Dispersive shift chi_GE/2pi, which the table note defines as the resonator frequency difference between qubit
+    G and E, so the full shift. The table also gives chi_GF for Q0 and Q1 (1.04 and 1.55 MHz).
+- id: S10
+  device: D1
+  kind: per_device
+  quantity: T1_purcell
+  unit: ms
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q0, 127]
+  - [Q1, 35]
+  - [Q2, 26]
+  - [Q3, 0.2]
+  method: table
+  data_location: Table 1
+  notes: Simulated Purcell limit.
 pending_figures:
 - {figure: Fig. 1g, what: T1 of the four qubits over time with 5 h smoothing and histograms}
 - {figure: Supplementary Fig. S3, what: T1, T2E and qubit frequency of Q0 to Q3 over time, their histograms, and Allan
     deviations of T1 and frequency}
+resources:
+- id: R1
+  kind: raw_data
+  availability: open
+  url: https://doi.org/10.5281/zenodo.11034817
+  license: not_stated
+  description: Data behind the plots of the paper on Zenodo. Other data from the corresponding authors on request.
+  data_location: Data availability statement
+- id: R2
+  kind: analysis_code
+  availability: open
+  url: https://doi.org/10.5281/zenodo.11034817
+  license: not_stated
+  description: Code that produces the plots, in the same Zenodo record (the paper says it will be deposited there).
+  data_location: Code availability statement

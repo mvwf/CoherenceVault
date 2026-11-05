@@ -428,6 +428,21 @@ measurements:
   data_location: Sec. II C and Fig. 4d
   labels: [Qd11]
   notes: HMDS, tapered etch, bandage after a 400 V ion mill (Fig. 4d shows Qd11 as the only 400 V HMDS row). Table I gives the row as 52 +/- 16 us.
+- device: D5
+  quantity: f_res
+  value: 5.2
+  unit: GHz
+  statistic: min
+  data_location: Table I caption
+  notes: Resonator frequencies 5.2 to 5.6 GHz. The qubits of the companion devices are at 3.8 to 4.2 GHz with a
+    nominal 50 MHz detuning between neighbours.
+- device: D5
+  quantity: f_res
+  value: 5.6
+  unit: GHz
+  statistic: max
+  data_location: Table I caption
+  notes: Upper end of the resonator frequency range.
 series:
 - id: S1
   device: D4
@@ -519,3 +534,9 @@ pending_figures:
 - {figure: Fig. 4c, what: T1 of each qubit on the overlay devices Qd2 to Qd4 and Qd8 to Qd10}
 - {figure: Fig. 4d, what: T1 of each qubit on the bandage devices Qd11 to Qd15}
 - {figure: Fig. S2, what: Single-photon Qi on Rd9 and Rd10, and qubit T1 on Qd16 to Qd20}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: All data needed are in the paper and supplement, additional data may be requested from the authors.
+  data_location: Data and materials availability

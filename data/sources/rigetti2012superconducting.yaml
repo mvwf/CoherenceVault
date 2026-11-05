@@ -59,7 +59,7 @@ devices:
   notes: Sister device in the same cavity design with a qubit from the same wafer, but with an over-coupled feedline.
     Measured to test the role of cold internal dissipation and under-coupling. Its frequency is not stated.
   fabrication:
-    source_version: arXiv:1202.5533
+    source_version: arXiv:1202.5533v1
     data_location: Main text p. 4, with p. 3 for the shared wafer process
     substrate:
       material: sapphire
@@ -148,3 +148,63 @@ measurements:
   statistic: reported
   data_location: Main text p. 4
   notes: Ramsey T2* of the sister device, about ten times the pure dephasing rate of D1 according to the paper.
+- device: D1
+  quantity: EJ
+  value: 10.3946
+  unit: GHz
+  statistic: single
+  data_location: Main text (device and parameters paragraphs)
+  notes: Characteristic energy EJ/h of the qubit junction.
+- device: D1
+  quantity: C_sigma
+  value: 91
+  unit: fF
+  statistic: single
+  data_location: Main text (device and parameters paragraphs)
+  notes: Qubit capacitance C_Sigma determined from measurement.
+- device: D1
+  quantity: EJ_EC
+  value: 49
+  unit: '1'
+  statistic: reported
+  data_location: Main text (device and parameters paragraphs)
+  notes: EJ/EC that the paper says C_Sigma implies.
+- device: D1
+  quantity: f01
+  value: 4.2
+  unit: GHz
+  statistic: single
+  qualifier: '~'
+  data_location: Main text (device and parameters paragraphs)
+  notes: omega01/2pi approximately 4.2 GHz.
+- device: D1
+  quantity: f_readout
+  value: 12.1
+  unit: GHz
+  statistic: single
+  qualifier: '~'
+  data_location: Main text (device and parameters paragraphs)
+  notes: The TE101 cavity mode used for readout, omega_c/2pi approximately 12.1 GHz. Its internally limited Q is
+    10400.
+- device: D1
+  quantity: g_qr
+  value: 153
+  unit: MHz
+  statistic: single
+  data_location: Main text (device and parameters paragraphs)
+- device: D1
+  quantity: chi
+  value: 390
+  unit: kHz
+  statistic: single
+  data_location: Main text (device and parameters paragraphs)
+  notes: Printed as chi = 390 kHz. The paper does not say whether it is half or the whole qubit-state shift of the
+    cavity.
+- device: D1
+  quantity: T1_purcell
+  value: 400
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (device and parameters paragraphs)
+  notes: Purcell limit of about 400 us that the paper infers from the cavity Q.

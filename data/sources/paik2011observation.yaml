@@ -61,7 +61,7 @@ devices:
   notes: Cavities A to D that host the qubits, TE101 mode near 8 GHz, mode volume about 3 cm3. Bare cavity frequencies from
     Table I.
   fabrication:
-    source_version: arXiv:1105.4652
+    source_version: arXiv:1105.4652v4
     data_location: Main text p. 2 and Fig. 1b caption
     packaging:
       enclosure: Rectangular waveguide cavity machined in two halves from aluminum alloy 6061 T6
@@ -198,6 +198,90 @@ series:
   source_version: arXiv:1105.4652v4
   conditions: {temperature_mK: 10}
   notes: Spin-echo coherence time.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [J1, 6.808]
+  - [J1a, 6.769]
+  - [J2, 7.772]
+  - [J3, 7.058]
+  - [S, 7.625]
+  - [Sa, 7.43]
+  method: table
+  data_location: Table I
+  notes: Dressed qubit transition frequency.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [J1, 21.1]
+  - [J1a, 21.0]
+  - [J2, 28.6]
+  - [J3, 22.5]
+  - [S, 34.4]
+  - [Sa, 32.5]
+  method: table
+  data_location: Table I
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [J1, 0.301]
+  - [J1a, 0.301]
+  - [J2, 0.292]
+  - [J3, 0.304]
+  - [S, 0.227]
+  - [Sa, 0.228]
+  method: table
+  data_location: Table I
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [J1, 138.0]
+  - [J1a, 140.0]
+  - [J2, 152.0]
+  - [J3, 141.0]
+  - [S, 136.0]
+  - [Sa, 123.0]
+  method: table
+  data_location: Table I
+  notes: Qubit to cavity coupling strength g/2pi. The table also gives the cavity pull g^2/2pi delta, which is not
+    stored.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [J1, 8.0035]
+  - [J1a, 8.00375]
+  - [J2, 8.002]
+  - [J3, 7.9835]
+  - [S, 8.01065]
+  - [Sa, 8.06169]
+  method: table
+  data_location: Table I
+  notes: Bare frequency fc of the 3D cavity the qubit sits in (cavity letter in the table), used for readout.
 pending_figures:
 - {figure: Fig. 2c, what: Qubit frequency of J1 from repeated Ramsey measurements over 23 h}
 - {figure: Fig. 3, what: T1, T2 and echo time and frequency shift against temperature up to 200 mK}

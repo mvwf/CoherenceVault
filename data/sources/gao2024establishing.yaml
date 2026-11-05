@@ -112,6 +112,70 @@ measurements:
   notes: Printed as 8.67 per mille, average simultaneous readout error over the 83 qubits with active reset and 0-2
     readout at a 400 us sampling interval. Table S1 splits it into 4.97 per mille for |0> and 12.37 per mille for |1>.
     The main text and abstract give 0.82 percent instead
+- device: D1
+  quantity: f01
+  value: 4.914
+  unit: GHz
+  statistic: mean
+  data_location: Supplement Table S1 (83-qubit subset)
+  n: 83
+  notes: Qubit idle frequency over the 83 qubits of the random circuit sampling subset.
+- device: D1
+  quantity: f01
+  value: 4.92
+  unit: GHz
+  statistic: median
+  data_location: Supplement Table S1 (83-qubit subset)
+  n: 83
+  notes: Qubit idle frequency over the 83 qubits of the random circuit sampling subset.
+- device: D1
+  quantity: f01
+  value: 5.039
+  unit: GHz
+  statistic: mean
+  data_location: Supplement Table S1 (83-qubit subset)
+  n: 83
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Qubit maximum frequency over the 83-qubit subset.
+- device: D1
+  quantity: f01
+  value: 5.028
+  unit: GHz
+  statistic: median
+  data_location: Supplement Table S1 (83-qubit subset)
+  n: 83
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Qubit maximum frequency over the 83-qubit subset.
+- device: D1
+  quantity: anharmonicity
+  value: -229.4
+  unit: MHz
+  statistic: mean
+  data_location: Supplement Table S1 (83-qubit subset)
+  n: 83
+- device: D1
+  quantity: anharmonicity
+  value: -228.7
+  unit: MHz
+  statistic: median
+  data_location: Supplement Table S1 (83-qubit subset)
+  n: 83
+- device: D1
+  quantity: g_qr
+  value: 130
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (readout paragraph)
+  notes: Qubit to readout resonator coupling raised to about 130 MHz for fast readout.
+- device: D1
+  quantity: kappa
+  value: 10
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (readout paragraph)
+  notes: Readout resonator linewidths tuned to about 10 MHz.
 pending_figures:
 - {figure: Supplement Fig. S2b, what: Map of T1 at the idle frequency for all 105 qubits, values printed on the map}
 - {figure: Supplement Fig. S4, what: Parameter distributions of the 83-qubit subset}

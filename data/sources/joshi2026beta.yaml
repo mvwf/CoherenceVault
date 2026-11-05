@@ -1017,6 +1017,117 @@ series:
   method: table
   data_location: Supplement Table S5
   notes: '|Qc| from the S21 circle fit (Section S6), Table S5 prints it in units of 10^6.'
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 2.613]
+  - [Q2, 2.736]
+  - [Q3, 2.799]
+  - [Q4, 2.897]
+  - [Q5, 3.193]
+  - [Q6, 4.696]
+  - [Q7, 4.822]
+  - [Q8, 4.91]
+  - [Q9, 5.145]
+  - [Q10, 5.356]
+  - [Q11, 5.804]
+  method: table
+  data_location: Supplement Table S2, Section S4
+  notes: Qubit frequency omega_q/2pi from detuned Ramsey measurements.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 7.293]
+  - [Q2, 7.541]
+  - [Q3, 7.366]
+  - [Q4, 6.776]
+  - [Q5, 7.031]
+  - [Q6, 7.75]
+  - [Q7, 7.987]
+  - [Q8, 7.536]
+  - [Q9, 8.233]
+  - [Q10, 8.354]
+  - [Q11, 7.919]
+  method: table
+  data_location: Supplement Table S2, Section S4
+  notes: Readout resonator frequency omega_r/2pi from an asymmetric Lorentzian fit of the transmission.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 0.101]
+  - [Q2, 0.098]
+  - [Q3, 0.034]
+  - [Q4, 0.66]
+  - [Q5, 0.198]
+  - [Q6, 0.258]
+  - [Q7, 0.277]
+  - [Q8, 0.338]
+  - [Q9, 0.319]
+  - [Q10, 0.43]
+  - [Q11, 0.486]
+  method: table
+  data_location: Supplement Table S2, Section S4
+  notes: '|chi|/2pi, which Section S4 defines as half the measured resonator frequency difference between qubit g and e. Stored as the printed magnitude.'
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 0.443]
+  - [Q2, 0.353]
+  - [Q3, 0.499]
+  - [Q4, 0.822]
+  - [Q5, 1.089]
+  - [Q6, 0.488]
+  - [Q7, 0.299]
+  - [Q8, 0.313]
+  - [Q9, 0.914]
+  - [Q10, 0.586]
+  - [Q11, 0.504]
+  method: table
+  data_location: Supplement Table S2, Section S4
+  notes: Readout resonator linewidth kappa/2pi from the same lineshape fit.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 252.0]
+  - [Q2, 245.0]
+  - [Q3, 240.0]
+  - [Q4, 238.0]
+  - [Q5, 230.0]
+  - [Q6, 202.0]
+  - [Q7, 202.0]
+  - [Q8, 200.0]
+  - [Q9, 190.0]
+  - [Q10, 198.0]
+  - [Q11, 192.0]
+  method: table
+  data_location: Supplement Table S2, Section S4
+  notes: EC/h, estimated by the paper as the magnitude of the anharmonicity from e-f spectroscopy. EJ/EC (sub-device
+    attribute ej_ec) is then calculated by the paper from the transmon approximation.
 pending_figures:
 - figure: Fig. 3a
   what: Qint vs photon number at several temperatures for one CPW resonator (s = 6 um, t = 263 nm, so F6-CPW-6 or
@@ -1036,3 +1147,9 @@ pending_figures:
     and sigma2
 - figure: Fig. S11d-f
   what: Qint vs power and temperature for F17-CPW-2, -8 and -16 on Si
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Data and code are available from the corresponding author on request.
+  data_location: Data Availability Statement

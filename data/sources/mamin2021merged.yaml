@@ -202,6 +202,7 @@ measurements:
   unit: us
   statistic: median
   data_location: Sec. IV (Qubit characterization)
+  n: 14
   notes: Median over the 14 unannealed devices measured. Table II lists only the five best, so its median is higher
 - device: D2
   quantity: T1
@@ -209,6 +210,7 @@ measurements:
   unit: us
   statistic: median
   data_location: Sec. IV (Qubit characterization)
+  n: 8
   notes: Median over the 8 annealed devices measured. Table II lists only the five best, so its median is higher
 - device: D2
   quantity: T1
@@ -290,6 +292,7 @@ measurements:
   statistic: median
   data_location: Sec. IV (Qubit characterization)
   source_version: arXiv:2103.09163v2
+  n: 14
   notes: Median Q = 2 pi f01 T1 over the 14 unannealed devices, as stated. Table II lists only the five best
 - device: D2
   quantity: Q
@@ -298,6 +301,7 @@ measurements:
   statistic: median
   data_location: Sec. IV (Qubit characterization)
   source_version: arXiv:2103.09163v2
+  n: 8
   notes: Median Q over the 8 annealed devices, as stated. Table II lists only the five best
 - device: D1
   quantity: T1
@@ -330,6 +334,29 @@ measurements:
   notes: Upper bound on the loss tangent of the AlOx junction barrier, taken from the best mean Q with junction
     participation about 0.93. The paper calls it an effective single-photon value away from strongly coupled TLS, and
     writes it as approximately below.
+- device: D1
+  quantity: anharmonicity
+  value: 300
+  unit: MHz
+  statistic: min
+  data_location: Sec. IV (Qubit characterization)
+  notes: Anharmonicities typically ranged from 300 to 450 MHz, across annealed and unannealed devices. Sec. IV defines
+    alpha/2pi = f01 - f12 = 2 f01 - f02, so the values are positive.
+- device: D1
+  quantity: anharmonicity
+  value: 450
+  unit: MHz
+  statistic: max
+  data_location: Sec. IV (Qubit characterization)
+  notes: Upper end of the typical 300 to 450 MHz range.
+- device: D1
+  quantity: C_sigma
+  value: 67
+  unit: fF
+  statistic: typical
+  data_location: Sec. III (Fabrication)
+  notes: Design target for the total capacitance of the merged-element transmons (aimed for, with Ic 24 nA, a
+    frequency near 5 GHz, anharmonicity 350 MHz and EJ/EC near 40).
 series:
 - id: S1
   device: D2
@@ -485,6 +512,38 @@ series:
   method: table
   data_location: Table II (unannealed, mean Q in millions)
   source_version: arXiv:2103.09163v2
+- id: S11
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [A6, 404]
+  - [B9, 439]
+  - [A9, 426]
+  - [A5, 417]
+  - [B7, 376]
+  method: table
+  data_location: Table II (unannealed)
+  notes: Sec. IV defines alpha/2pi = f01 - f12 = 2 f01 - f02, so the values are positive.
+- id: S12
+  device: D2
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [J4, 414]
+  - [K7, 343]
+  - [J7, 362]
+  - [K5, 339]
+  - [J6, 368]
+  method: table
+  data_location: Table II (annealed)
+  notes: Sec. IV defines alpha/2pi = f01 - f12 = 2 f01 - f02, so the values are positive.
 pending_figures:
 - {figure: Fig. 2, what: DC I-V and dI/dV of 1 um2 test junctions at 20 mK, annealed and unannealed}
 - {figure: Fig. 4, what: Two-tone spectroscopy of a flux-tunable two-junction MET showing avoided crossings with TLS}

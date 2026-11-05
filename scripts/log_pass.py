@@ -21,7 +21,7 @@ import fcntl
 
 from qvlib import LOG_DIR
 
-LOG = LOG_DIR / "full_pass.csv"
+LOGS = {"full_pass": LOG_DIR / "full_pass.csv", "params_pass": LOG_DIR / "params_pass.csv"}
 VERSION_LOG = LOG_DIR / "version_log.csv"
 COLS = ["date", "citekey", "status", "worker", "read", "version", "vor_confirmed", "checked", "superseded",
         "added", "tier", "flags"]
@@ -46,6 +46,8 @@ def append(path, row: list | dict, header: list | None = None) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    ap.add_argument("--log", default="full_pass", choices=sorted(LOGS),
+                    help="which pass: full_pass (docs/FULL_PASS.md) or params_pass (docs/PARAMS_PASS.md)")
     r = sub.add_parser("record")
     r.add_argument("--citekey", required=True)
     r.add_argument("--status", required=True, choices=["done", "partial", "skipped"])
@@ -67,12 +69,12 @@ def main() -> None:
     a = ap.parse_args()
     today = dt.date.today().isoformat()
     if a.cmd == "record":
-        append(LOG, {"date": today, "citekey": a.citekey, "status": a.status, "worker": a.worker, "read": a.read,
+        append(LOGS[a.log], {"date": today, "citekey": a.citekey, "status": a.status, "worker": a.worker, "read": a.read,
                      "version": a.version, "vor_confirmed": a.vor_confirmed, "checked": a.checked,
                      "superseded": a.superseded, "added": a.added, "tier": a.tier, "flags": a.flags}, COLS)
-        print(f"logged {a.citekey} ({a.status}) -> logs/full_pass.csv")
+        print(f"logged {a.citekey} ({a.status}) -> logs/{a.log}.csv")
     else:
-        append(VERSION_LOG, [today, a.citekey, a.field, a.old, a.new, "full pass, superseded by the worker"])
+        append(VERSION_LOG, [today, a.citekey, a.field, a.old, a.new, f"{a.log.replace('_', ' ')}, superseded by the worker"])
         print(f"logged {a.citekey} {a.field} -> logs/version_log.csv")
 
 

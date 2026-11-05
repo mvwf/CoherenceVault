@@ -186,6 +186,82 @@ measurements:
   conditions: {freq_GHz: 3.759}
   notes: Centre and width (sigma, stored as uncertainty) of a Gaussian fit to the histogram of 2000 consecutive T1 values
     over about 65 h, cooldown 6, measured simultaneously with qubit A.
+- device: D1
+  quantity: f_readout
+  value: 6.035
+  unit: GHz
+  statistic: single
+  data_location: Table 1
+  notes: Readout resonator frequency of qubit A.
+- device: D1
+  quantity: f01
+  value: 4.437
+  unit: GHz
+  statistic: single
+  data_location: Table 1
+- device: D1
+  quantity: anharmonicity
+  value: -0.226
+  unit: GHz
+  statistic: single
+  data_location: Table 1
+  notes: f12 - f01.
+- device: D1
+  quantity: EJ
+  value: 13.42
+  unit: GHz
+  statistic: single
+  data_location: Table 1
+- device: D1
+  quantity: EC
+  value: 0.201
+  unit: GHz
+  statistic: single
+  data_location: Table 1
+- device: D1
+  quantity: EJ_EC
+  value: 66.67
+  unit: '1'
+  statistic: single
+  data_location: Table 1
+- device: D2
+  quantity: f_readout
+  value: 5.54
+  unit: GHz
+  statistic: single
+  data_location: Table 1
+  notes: Readout resonator frequency of qubit B.
+- device: D2
+  quantity: f01
+  value: 3.759
+  unit: GHz
+  statistic: single
+  data_location: Table 1
+- device: D2
+  quantity: anharmonicity
+  value: -0.278
+  unit: GHz
+  statistic: single
+  data_location: Table 1
+  notes: f12 - f01.
+- device: D2
+  quantity: EJ
+  value: 8.57
+  unit: GHz
+  statistic: single
+  data_location: Table 1
+- device: D2
+  quantity: EC
+  value: 0.235
+  unit: GHz
+  statistic: single
+  data_location: Table 1
+- device: D2
+  quantity: EJ_EC
+  value: 36.54
+  unit: '1'
+  statistic: single
+  data_location: Table 1
 series:
 - id: S1
   device: D1
@@ -239,3 +315,14 @@ setups:
     - {stage: mxc, part: bandpass_filter}
     - {stage: mxc, part: isolator, count: 2}
     - {stage: 4K, part: hemt}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: From the corresponding authors on reasonable request.
+  data_location: Data availability
+- id: R2
+  kind: analysis_code
+  availability: on_request
+  description: From the corresponding authors on reasonable request.
+  data_location: Code availability

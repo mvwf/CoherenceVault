@@ -153,7 +153,9 @@ series:
   data_location: Table I
   notes: Intrinsic TLS loss tangent delta0 of the Nb pentoxide, estimated by the authors from F delta0 and a filling factor
     calculated for an oxide of about 5 nm. The filling factors are 1.0e-7, 2.4e-8 and 1.2e-8 for 1.3, 2.6 and 5 GHz.
-    Not given for treated cavities.
+    Not given for treated cavities. Table I is internally inconsistent for the 1.3 and 2.6 GHz rows, because F delta0
+    divided by F does not give the printed delta0 (it does for 5 GHz). The values are stored as printed, in arXiv v2 and
+    the published version alike (audit 2026-11-05).
 pending_figures:
 - {figure: Fig. 2, what: Intrinsic Q vs accelerating field for all cavities at 1.4 to 1.5 K}
 - {figure: Fig. 3, what: Photon population decays of the 5 GHz cavity before and after the 450 C treatment}

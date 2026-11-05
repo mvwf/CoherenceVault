@@ -186,6 +186,41 @@ measurements:
   labels: [Q22]
   conditions: {flux_Phi0: sweet_spot, temperature_mK: 20}
   notes: Qubit B with no added noise and more than 1000 pi pulses, about 2 T1.
+- device: D1
+  quantity: f01
+  value: 4.701
+  unit: GHz
+  statistic: single
+  data_location: Supplementary Fig. 7 caption
+  labels: [Q22]
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Qubit B (Table row 22), from two-tone spectroscopy at the optimal bias point.
+- device: D1
+  quantity: anharmonicity
+  value: 490
+  unit: MHz
+  statistic: single
+  data_location: Supplementary Fig. 7 caption
+  labels: [Q22]
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Measured anharmonicity of qubit B, (omega12 - omega01)/2pi from two-tone spectroscopy. Positive, as for a
+    capacitively shunted flux qubit.
+- device: D1
+  quantity: two_chi
+  value: 0.9
+  unit: MHz
+  statistic: single
+  data_location: Fig. 5a
+  notes: Full dispersive shift 2chi/2pi of the readout resonator between qubit ground and excited state, written on
+    the panel. The caption does not name the qubit of the noise experiments. The excited qubit shifts the resonator
+    up, opposite to a typical transmon.
+- device: D1
+  quantity: kappa
+  value: 1.5
+  unit: MHz
+  statistic: single
+  data_location: Fig. 5a, Supplementary Note 11
+  notes: Readout resonator linewidth kappa/2pi, the same qubit and resonator as the two_chi value.
 series:
 - id: S1
   device: D1
@@ -257,6 +292,110 @@ series:
   data_location: Supplementary Table 1
   source_version: VoR
   notes: Junction critical current density, one of the two measured (not design) columns of the table.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 4.4]
+  - [Q2, 4.9]
+  - [Q3, 1.8]
+  - [Q4, 0.7]
+  - [Q5, 0.8]
+  - [Q6, 2.5]
+  - [Q7, 3.5]
+  - [Q8, 5.4]
+  - [Q9, 3.9]
+  - [Q10, 3.7]
+  - [Q11, 3.3]
+  - [Q12, 4.1]
+  - [Q13, 3.2]
+  - [Q14, 4.2]
+  - [Q15, 4.2]
+  - [Q16, 4.2]
+  - [Q17, 4.2]
+  - [Q18, 4.7]
+  - [Q19, 5.1]
+  - [Q20, 4.0]
+  - [Q21, 4.4]
+  - [Q22, 4.7]
+  method: table
+  data_location: Supplementary Table 1 (measured Delta column)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Measured qubit frequency Delta at the flux degeneracy point, the last column of the table. The design value
+    of each qubit's Delta is in the same table and differs, it is not stored.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 6.15]
+  - [Q2, 6.15]
+  - [Q3, 8.37]
+  - [Q4, 11.65]
+  - [Q5, 17.8]
+  - [Q6, 6.1]
+  - [Q7, 4.4]
+  - [Q8, 3.51]
+  - [Q9, 6.29]
+  - [Q10, 5.53]
+  - [Q11, 5.75]
+  - [Q12, 5.05]
+  - [Q13, 2.73]
+  - [Q14, 0.88]
+  - [Q15, 0.88]
+  - [Q16, 0.87]
+  - [Q17, 0.87]
+  - [Q18, 0.88]
+  - [Q19, 0.88]
+  - [Q20, 0.8]
+  - [Q21, 0.91]
+  - [Q22, 0.83]
+  method: table
+  data_location: Supplementary Table 1 (column A)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Design or simulated anharmonicity A at the degeneracy point, positive for these capacitively shunted flux
+    qubits. The caption says every parameter except Jc and the measured T1 is a design or simulation value.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T1_purcell
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 742.0]
+  - [Q2, 742.0]
+  - [Q3, 3014.0]
+  - [Q4, 2894.0]
+  - [Q5, 2894.0]
+  - [Q6, 742.0]
+  - [Q7, 241.0]
+  - [Q8, 408.0]
+  - [Q9, 536.0]
+  - [Q10, 305.0]
+  - [Q11, 762.0]
+  - [Q12, 467.0]
+  - [Q13, 1378.0]
+  - [Q14, 643.0]
+  - [Q15, 643.0]
+  - [Q16, 643.0]
+  - [Q17, 643.0]
+  - [Q18, 408.0]
+  - [Q19, 330.0]
+  - [Q20, 567.0]
+  - [Q21, 567.0]
+  - [Q22, 474.0]
+  method: table
+  data_location: Supplementary Table 1 (column T1P)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Simulated Purcell limit at the degeneracy point, from the design parameters.
 setups:
 - id: W1
   devices: [D1]
@@ -302,3 +441,10 @@ pending_figures:
 - {figure: Fig. 4b, what: Histograms of T1 from repeated traces for qubit B sets 1 and 2}
 - {figure: Fig. 6b, what: T2CPMG of qubit B against number of pi pulses from 1 to above 1000}
 - {figure: Fig. 5f, what: Echo pure-dephasing rate against added photon number}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Data are available from the corresponding author on request, with the permission of the US Government
+    sponsors.
+  data_location: Data availability statement

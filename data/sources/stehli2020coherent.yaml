@@ -236,6 +236,80 @@ series:
   data_location: Table II
   source_version: arXiv:2006.16862v2
   notes: Median spin-echo time over time of each qubit (the paper's column T2)
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [q1, 6460.0]
+  - [q2, 6632.0]
+  - [q3, 6462.0]
+  - [q4, 6457.0]
+  method: table
+  data_location: Table I (device parameters in MHz)
+  notes: Readout resonator frequency omega_r/2pi.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [q1, 3548.0]
+  - [q2, 3950.0]
+  - [q3, 3161.0]
+  - [q4, 3324.0]
+  method: table
+  data_location: Table I (device parameters in MHz)
+  notes: First qubit transition omega01/2pi.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [q1, -257.0]
+  - [q2, -262.0]
+  - [q3, -294.0]
+  - [q4, -300.0]
+  method: table
+  data_location: Table I (device parameters in MHz)
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [q1, 0.915]
+  - [q2, 0.514]
+  - [q3, 0.35]
+  - [q4, 0.774]
+  method: table
+  data_location: Table I (device parameters in MHz)
+  notes: The table's 'resulting dispersive shift' chi01/2pi, which the caption describes as following from g and the
+    detuning. The paper does not define it as half or the whole g-e shift.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [q1, 47.5]
+  - [q2, 45.6]
+  - [q3, 50.6]
+  - [q4, 49.3]
+  method: table
+  data_location: Table I (device parameters in MHz)
 pending_figures:
 - {figure: Fig. 4, what: Box plots of T1, T2R and T2 echo over time for q1 to q4}
 - {figure: Fig. S1, what: Full distributions of T1, T2R and T2 echo for q1 to q4}

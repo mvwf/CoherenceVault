@@ -288,6 +288,8 @@ measurements:
   statistic: mean
   uncertainty: 0.18
   data_location: Main text (introduction paragraph)
+  n: 45
+  per_device_statistic: time_avg
   notes: Mean of time-averaged T1 across 45 qubits; uncertainty is spread
 - device: D1
   quantity: T1
@@ -321,6 +323,8 @@ measurements:
   unit: '1'
   statistic: mean
   data_location: Main text (Table 1 paragraph)
+  n: 45
+  per_device_statistic: time_avg
   notes: Mean over 45 qubits of time-averaged Q
 - device: D1
   quantity: F1Q
@@ -355,6 +359,8 @@ measurements:
   unit: '1'
   statistic: mean
   data_location: Main text (Table 1 paragraph)
+  n: 45
+  per_device_statistic: max_single
   notes: Mean over the 45 qubits of each qubit's maximum Q over time (not of the time-averaged Q)
 - device: D2
   quantity: T2CPMG
@@ -400,6 +406,111 @@ measurements:
   data_location: Main text (resonator paragraph)
   notes: Estimated lower bound on the bulk-substrate-limited Q_TLS,0 of high-resistivity Si, from the scatter of Q_TLS,0
     about the surface loss fit
+- device: D1
+  quantity: f01
+  value: 3
+  unit: GHz
+  statistic: min
+  data_location: Extended data, Table 3 (transmon device parameters)
+  notes: Lower end of the stated range. Table 3 gives one set of ranges for the transmons of the paper, stored on D1.
+- device: D1
+  quantity: f01
+  value: 4
+  unit: GHz
+  statistic: max
+  data_location: Extended data, Table 3 (transmon device parameters)
+  notes: Upper end of the stated range. Table 3 gives one set of ranges for the transmons of the paper, stored on D1.
+- device: D1
+  quantity: f_readout
+  value: 6.8
+  unit: GHz
+  statistic: min
+  data_location: Extended data, Table 3 (transmon device parameters)
+  notes: Lower end of the stated range. Table 3 gives one set of ranges for the transmons of the paper, stored on D1.
+- device: D1
+  quantity: f_readout
+  value: 7.3
+  unit: GHz
+  statistic: max
+  data_location: Extended data, Table 3 (transmon device parameters)
+  notes: Upper end of the stated range. Table 3 gives one set of ranges for the transmons of the paper, stored on D1.
+- device: D1
+  quantity: kappa
+  value: 0.2
+  unit: MHz
+  statistic: min
+  data_location: Extended data, Table 3 (transmon device parameters)
+  notes: Lower end of the stated range. Table 3 gives one set of ranges for the transmons of the paper, stored on D1.
+- device: D1
+  quantity: kappa
+  value: 0.4
+  unit: MHz
+  statistic: max
+  data_location: Extended data, Table 3 (transmon device parameters)
+  notes: Upper end of the stated range. Table 3 gives one set of ranges for the transmons of the paper, stored on D1.
+- device: D1
+  quantity: chi
+  value: 0.2
+  unit: MHz
+  statistic: min
+  data_location: Extended data, Table 3 (transmon device parameters)
+  notes: Lower end of the stated range. The table prints chi/2pi, while the main text gives (2chi)/2pi = 300 kHz for
+    Table 2 qubit 2, so the table's convention may be the full shift. Table 3 gives one set of ranges for the
+    transmons of the paper, stored on D1.
+- device: D1
+  quantity: chi
+  value: 0.3
+  unit: MHz
+  statistic: max
+  data_location: Extended data, Table 3 (transmon device parameters)
+  notes: Upper end of the stated range. Table 3 gives one set of ranges for the transmons of the paper, stored on D1.
+- device: D1
+  quantity: g_qr
+  value: 50
+  unit: MHz
+  statistic: min
+  data_location: Extended data, Table 3 (transmon device parameters)
+  notes: Lower end of the stated range. Table 3 gives one set of ranges for the transmons of the paper, stored on D1.
+- device: D1
+  quantity: g_qr
+  value: 60
+  unit: MHz
+  statistic: max
+  data_location: Extended data, Table 3 (transmon device parameters)
+  notes: Upper end of the stated range. Table 3 gives one set of ranges for the transmons of the paper, stored on D1.
+- device: D1
+  quantity: EC
+  value: 200
+  unit: MHz
+  statistic: typical
+  data_location: Extended data, Table 3 (transmon device parameters)
+  notes: Ec/2pi of the transmon design. Table 3 gives one set of ranges for the transmons of the paper, stored on D1.
+- device: D1
+  quantity: T1_purcell
+  value: 100
+  unit: ms
+  statistic: typical
+  data_location: Extended data, Table 3 (transmon device parameters)
+  notes: Purcell limit T1,p of the design. Table 3 gives one set of ranges for the transmons of the paper, stored on
+    D1.
+- device: D2
+  quantity: kappa
+  value: 288
+  unit: kHz
+  statistic: single
+  data_location: Main text (noise spectral density paragraph)
+  labels: [Q2]
+  notes: Linewidth of the readout resonator of Table 2 qubit 2. A fit of the noise spectrum gives 299 +/- 8 kHz,
+    consistent with it.
+- device: D2
+  quantity: two_chi
+  value: 300
+  unit: kHz
+  statistic: single
+  data_location: Main text (noise spectral density paragraph)
+  labels: [Q2]
+  notes: Stark shift per photon (2chi)/2pi of Table 2 qubit 2. With it the paper estimates a thermal photon number
+    0.005 in the readout resonator, an effective resonator temperature of 61 mK.
 series:
 - id: S1
   device: D1
@@ -881,3 +992,14 @@ setups:
     - {stage: still, part: attenuator, dB: 6}
     - {stage: cold_plate, part: attenuator, dB: 0}
     - {stage: mxc, part: attenuator, dB: 30}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Data from the corresponding author on reasonable request.
+  data_location: Data availability statement
+- id: R2
+  kind: analysis_code
+  availability: on_request
+  description: Analysis code from the corresponding author on request.
+  data_location: Code availability statement

@@ -123,7 +123,7 @@ devices:
     Table S1 also gives each qubit's room-temperature probing frequency estimate (average 5.803 GHz) and its offset at
     8 mK (average -2.62 +/- 0.50 percent).
   qubit:
-    source_version: arXiv:1909.09165
+    source_version: arXiv:1909.09165v2
     tunability: fixed_frequency
     readout: planar_resonator
     purcell_filter: true
@@ -189,7 +189,7 @@ devices:
     readout bus and the control lines terminated in 50 Ohm on the package. Table S1 gives a probing estimate average of
     5.651 GHz and an offset at 14 mK of 0.38 +/- 0.40 percent.
   qubit:
-    source_version: arXiv:1909.09165
+    source_version: arXiv:1909.09165v2
     tunability: fixed_frequency
     readout: planar_resonator
     purcell_filter: true
@@ -336,6 +336,38 @@ measurements:
   source_version: arXiv:1909.09165v2
   conditions: {temperature_mK: 14}
   notes: Average over the 8 qubits of the chip, each a 50 h time average.
+- device: D3
+  quantity: kappa_ext
+  value: 1
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Supplement S1 (multi-qubit chip architecture)
+  notes: External coupling of the frequency-multiplexed quarter-wave readout resonators, which couple to a common
+    half-wave Purcell filter.
+- device: D3
+  quantity: EJ_EC
+  value: 70
+  unit: '1'
+  statistic: typical
+  data_location: Supplement S1
+  notes: Fixed-frequency transmons with EJ/EC = 70.
+- device: D4
+  quantity: kappa_ext
+  value: 1
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Supplement S1 (multi-qubit chip architecture)
+  notes: External coupling of the frequency-multiplexed quarter-wave readout resonators, which couple to a common
+    half-wave Purcell filter.
+- device: D4
+  quantity: EJ_EC
+  value: 70
+  unit: '1'
+  statistic: typical
+  data_location: Supplement S1
+  notes: Fixed-frequency transmons with EJ/EC = 70.
 series:
 - id: S1
   device: D1

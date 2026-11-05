@@ -324,6 +324,35 @@ measurements:
   data_location: Supplementary Fig. 2 caption
   source_version: VoR
   notes: Wet-etched devices, range stated as 4%-27%.
+- device: D1
+  quantity: f_readout
+  value: 5
+  unit: GHz
+  statistic: min
+  data_location: Methods (Qubit measurement setup)
+  notes: Readout resonator frequencies are in the range 5 to 6 GHz.
+- device: D1
+  quantity: f_readout
+  value: 6
+  unit: GHz
+  statistic: max
+  data_location: Methods (Qubit measurement setup)
+  notes: Upper end of the readout resonator range.
+- device: D1
+  quantity: anharmonicity
+  value: 200
+  unit: MHz
+  statistic: min
+  data_location: Methods (Qubit measurement setup)
+  notes: Qubit anharmonicities between 200 and 250 MHz, printed as magnitudes. Qubit frequencies were targeted at 3 to
+    4 GHz.
+- device: D1
+  quantity: anharmonicity
+  value: 250
+  unit: MHz
+  statistic: max
+  data_location: Methods (Qubit measurement setup)
+  notes: Upper end of the anharmonicity range.
 series:
 - id: S1
   device: D1
@@ -406,3 +435,14 @@ setups:
     - {stage: still, part: isolator, model: Low Noise Factory LNF-ISC4_8A}
     - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNC4_8C}
     - {stage: room_temperature, part: amplifier, model: LNA-30-04000800-07-10P, details: Ultra-low-noise room-temperature amplifier}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Data on reasonable request.
+  data_location: Data availability
+- id: R2
+  kind: analysis_code
+  availability: on_request
+  description: Codes on reasonable request.
+  data_location: Code availability

@@ -452,6 +452,167 @@ series:
   data_location: Supplementary Table 1 (Q in units of 1e6)
   source_version: VoR
   conditions: {temperature_mK: 10}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 4.711]
+  - [Q2, 4.662]
+  - [Q3, 4.923]
+  - [Q4, 4.721]
+  - [Q5, 4.634]
+  - [Q6, 4.449]
+  - [Q7, 3.65]
+  - [Q8, 4.689]
+  - [Q9, 4.388]
+  - [Q10, 4.251]
+  - [Q11, 4.126]
+  - [Q12, 3.939]
+  - [Q13, 3.742]
+  - [Q14, 4.51]
+  - [Q15, 4.221]
+  - [Q16, 3.883]
+  - [Q17, 4.027]
+  - [Q18, 3.692]
+  - [Q19, 4.899]
+  - [Q20, 4.49]
+  - [Q21, 4.283]
+  - [Q22, 4.729]
+  - [Q23, 4.421]
+  - [Q24, 4.176]
+  - [Q25, 2.873]
+  - [Q26, 3.164]
+  - [Q27, 3.016]
+  - [Q28, 3.206]
+  - [Q29, 3.49]
+  - [Q30, 2.776]
+  - [Q31, 3.895]
+  - [Q32, 4.641]
+  - [Q33, 4.81]
+  - [Q34, 4.672]
+  - [Q35, 4.798]
+  - [Q36, 4.75]
+  - [Q37, 4.83]
+  - [Q38, 5.025]
+  - [Q39, 3.056]
+  - [Q40, 3.327]
+  - [Q41, 3.564]
+  - [Q42, 3.827]
+  method: table
+  data_location: Supplementary Table 1
+  notes: Qubit frequency omega_q/2pi.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 6.035]
+  - [Q2, 6.173]
+  - [Q3, 6.317]
+  - [Q4, 6.039]
+  - [Q5, 6.175]
+  - [Q6, 6.32]
+  - [Q7, 6.036]
+  - [Q8, 6.401]
+  - [Q9, 6.036]
+  - [Q10, 6.102]
+  - [Q11, 6.259]
+  - [Q12, 6.097]
+  - [Q13, 6.254]
+  - [Q14, 6.075]
+  - [Q15, 6.212]
+  - [Q16, 6.355]
+  - [Q17, 6.07]
+  - [Q18, 6.35]
+  - [Q19, 6.072]
+  - [Q20, 6.209]
+  - [Q21, 6.352]
+  - [Q22, 6.113]
+  - [Q23, 6.251]
+  - [Q24, 6.396]
+  - [Q25, 6.25]
+  - [Q26, 6.393]
+  - [Q27, 6.386]
+  - [Q28, 6.108]
+  - [Q29, 6.246]
+  - [Q30, 6.244]
+  - [Q31, 6.39]
+  - [Q32, 6.304]
+  - [Q33, 6.577]
+  - [Q34, 6.44]
+  - [Q35, 6.722]
+  - [Q36, 6.303]
+  - [Q37, 6.441]
+  - [Q38, 6.578]
+  - [Q39, 6.32]
+  - [Q40, 6.456]
+  - [Q41, 6.739]
+  - [Q42, 6.891]
+  method: table
+  data_location: Supplementary Table 1
+  notes: Readout resonator frequency omega_r/2pi. The table also gives the detuning between the two.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: T1_purcell
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 64.0]
+  - [Q2, 155.0]
+  - [Q3, 95.0]
+  - [Q4, 155.0]
+  - [Q5, 151.0]
+  - [Q6, 118.0]
+  - [Q7, 255.0]
+  - [Q8, 223.0]
+  - [Q9, 370.0]
+  - [Q10, 436.0]
+  - [Q11, 192.0]
+  - [Q12, 384.0]
+  - [Q13, 512.0]
+  - [Q14, 127.0]
+  - [Q15, 421.0]
+  - [Q16, 545.0]
+  - [Q17, 247.0]
+  - [Q18, 716.0]
+  - [Q19, 94.0]
+  - [Q20, 202.0]
+  - [Q21, 245.0]
+  - [Q22, 108.0]
+  - [Q23, 211.0]
+  - [Q24, 285.0]
+  - [Q25, 1678.0]
+  - [Q26, 1360.0]
+  - [Q27, 1141.0]
+  - [Q28, 766.0]
+  - [Q29, 739.0]
+  - [Q30, 1909.0]
+  - [Q31, 505.0]
+  - [Q32, 73.0]
+  - [Q33, 120.0]
+  - [Q34, 236.0]
+  - [Q35, 140.0]
+  - [Q36, 85.0]
+  - [Q37, 138.0]
+  - [Q38, 61.0]
+  - [Q39, 1682.0]
+  - [Q40, 1727.0]
+  - [Q41, 1263.0]
+  - [Q42, 985.0]
+  method: table
+  data_location: Supplementary Table 1
+  notes: Purcell decay time Tp, calculated by the paper from the device parameters (main text Eq. 2, with kappa from
+    the loaded Q and g from chi and the detuning). The supplement notes that Q38 measured a T1 above its Tp, likely
+    because an impedance mismatch makes the resonance asymmetric.
 pending_figures:
 - {figure: Fig. 1b, what: Time-averaged qubit Q versus T1/Tp for 40 qubits on 150, 300 and 500 nm films}
 - {figure: Fig. 1d, what: 160 T1 measurements of qubit Q27 over 48 h}
@@ -497,3 +658,11 @@ setups:
     - {stage: room_temperature, part: amplifier, gain_dB: 26}
     - {stage: room_temperature, part: attenuator, dB: 1}
     - {stage: room_temperature, part: amplifier, gain_dB: 26}
+resources:
+- id: R1
+  kind: raw_data
+  availability: open
+  url: https://doi.org/10.5281/zenodo.10721057
+  license: not_stated
+  description: Data supporting the findings of the paper on Zenodo.
+  data_location: Data availability statement

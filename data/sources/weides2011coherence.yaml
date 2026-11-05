@@ -167,6 +167,74 @@ measurements:
   source_version: arXiv:1111.5083v3
   notes: Internal single-photon loss of Re/Ti CPW resonators patterned first and exposed to later processing.
     Resonators patterned last showed no such increase
+- device: D1
+  quantity: f01
+  value: 7.3
+  unit: GHz
+  statistic: single
+  data_location: Main text (spectroscopy paragraph)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Maximum qubit frequency omega10/2pi at the sweet spot, 1 GHz below the readout resonator.
+- device: D1
+  quantity: EC
+  value: 97
+  unit: MHz
+  statistic: single
+  data_location: Main text (spectroscopy paragraph)
+  notes: EC/h determined from the anharmonicity measured by single-tone spectroscopy versus power.
+- device: D1
+  quantity: anharmonicity
+  value: 100
+  unit: MHz
+  statistic: single
+  data_location: Main text (spectroscopy paragraph)
+  notes: Device anharmonicity from single-tone spectroscopy versus power, printed as a magnitude.
+- device: D1
+  quantity: EJ_EC
+  value: 720
+  unit: '1'
+  statistic: single
+  data_location: Main text (spectroscopy paragraph)
+  conditions: {flux_Phi0: sweet_spot}
+- device: D1
+  quantity: C_sigma
+  value: 200
+  unit: fF
+  statistic: single
+  data_location: Main text (spectroscopy paragraph)
+  notes: Total qubit capacitance C_P.
+- device: D1
+  quantity: f_readout
+  value: 8.3
+  unit: GHz
+  statistic: single
+  data_location: Main text (device paragraph)
+  notes: Meandered readout resonator.
+- device: D1
+  quantity: kappa
+  value: 0.8
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (device paragraph)
+  notes: Average photon loss rate kappa/2pi set by the coupling capacitors (designed coupling Q of 10000), a design
+    value.
+- device: D1
+  quantity: g_qr
+  value: 85
+  unit: MHz
+  statistic: typical
+  data_location: Main text (device paragraph)
+  notes: Designed vacuum Rabi frequency g/2pi.
+- device: D1
+  quantity: T1_purcell
+  value: 27
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (device paragraph)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Purcell-limited relaxation time the paper calculates as (Delta/g)^2/kappa at the sweet spot.
 pending_figures:
 - {figure: Fig. 2, what: Qubit spectroscopy vs flux with avoided crossings from TLS}
 setups:

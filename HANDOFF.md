@@ -12,9 +12,10 @@ The workers also added junction devices and values for hertzberg2020laser, kim20
 mamin2021merged, stehli2020coherent and verjauw2022path. Every row of `logs/fabrication_backfill.csv` with a
 `flags` entry needs a person to look at it. The flags fall into four groups:
 
-* Existing numbers that disagree with the version the worker read (read2022precision, altoe2020localization,
-  nguyen2018high, nersisyan2019manufacturing, chang2013improved, bal2023systematic). Each needs the superseded
-  procedure of `CLAUDE.md` rule 3, not an edit.
+* Existing numbers that disagreed with the version the worker read. Resolved on 2026-11-04 (branch
+  `fix/flagged-discrepancies`): each flag was checked against the paper, the old values were marked superseded
+  and the replacements logged in `logs/version_log.csv` (read2022precision, altoe2020localization, nguyen2018high,
+  nersisyan2019manufacturing, chang2013improved, bal2023systematic).
 * Records still at Tier D although the full text has now been read, with more numbers to extract (barends2013coherent,
   klimov2018fluctuations, rigetti2012superconducting, gingras2025improving, wang2021hexagonal, olszewski2025low,
   tuokkola2024methods, lozano2022manufacturing, marcaud2025low, carroll2021dynamics).

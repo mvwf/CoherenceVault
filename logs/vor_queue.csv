@@ -17,7 +17,6 @@ gustavsson2016suppressing,check_vor,"numbers from arXiv:1612.08462; no openly li
 hertzberg2020laser,check_vor,numbers from arXiv:2009.00781v3; openly licensed VoR is in the paper library
 kim2021enhanced,check_vor,numbers from arXiv:2103.07711v1; openly licensed VoR is in the paper library
 klimov2018fluctuations,check_vor,"numbers from arXiv:1809.01043; no openly licensed VoR, so it cannot be checked from open sources"
-kono2023mechanically,check_vor,numbers from arXiv:2305.02591v1; openly licensed VoR is in the paper library
 kreikebaum2019improving,check_vor,"numbers from arXiv:1909.09165; no openly licensed VoR, so it cannot be checked from open sources"
 lozano2022manufacturing,check_vor,"numbers from arXiv:2211.16437; no openly licensed VoR, so it cannot be checked from open sources"
 mahuli2025improving,check_vor,"numbers from arXiv:2506.17474v1; no openly licensed VoR, so it cannot be checked from open sources"
@@ -71,7 +70,6 @@ verjauw2022path,newer_arxiv,"read arXiv:2202.10303 (latest as of 2026-10-29), la
 wang2021transmon,newer_arxiv,"read arXiv:2105.09890 (latest as of 2026-10-29), latest v1"
 weides2011coherence,newer_arxiv,"read arXiv:1111.5083, latest v3"
 yan2015flux,newer_arxiv,"read arXiv:1508.06299, latest v4"
-bal2023systematic,full_text,abstract only
 barends2013coherent,full_text,abstract only
 carroll2021dynamics,full_text,abstract only
 chang2013improved,full_text,abstract only
@@ -88,7 +86,6 @@ read2022precision,full_text,abstract only
 rigetti2012superconducting,full_text,abstract only
 stehli2020coherent,full_text,abstract only
 tuokkola2024methods,full_text,abstract only
-vanschijndel2024cryogenic,full_text,abstract only
 wang2021hexagonal,full_text,abstract only
 yan2015flux,full_text,abstract only
 carroll2021dynamics,qualitative,no numeric values
@@ -115,7 +112,6 @@ gingras2025improving,setup,record the cryostat wiring for D1
 gustavsson2016suppressing,setup,record the cryostat wiring for D1
 hertzberg2020laser,setup,"record the cryostat wiring for D1, D2"
 kim2021enhanced,setup,"record the cryostat wiring for D1, D2"
-kono2023mechanically,setup,record the cryostat wiring for D1
 kreikebaum2019improving,setup,"record the cryostat wiring for D1, D2"
 mahuli2025improving,setup,"record the cryostat wiring for D1, D2"
 mamin2021merged,setup,"record the cryostat wiring for D1, D2, D3, D4"
@@ -128,13 +124,11 @@ purkayastha2025transmon,setup,record the cryostat wiring for D1
 read2022precision,setup,record the cryostat wiring for D1
 reagor2015quantum,setup,"record the cryostat wiring for D1, D2"
 rigetti2012superconducting,setup,record the cryostat wiring for D1
-romanenko2018three,setup,record the cryostat wiring for D1
 somoroff2021millisecond,setup,record the cryostat wiring for D1
 stehli2020coherent,setup,"record the cryostat wiring for D1, D2"
 tuokkola2024methods,setup,record the cryostat wiring for D1
 urade2023microwave,setup,record the cryostat wiring for D1
 vandamme2024advanced,setup,"record the cryostat wiring for D1, D2"
-vanschijndel2024cryogenic,setup,"record the cryostat wiring for D1, D2"
 verjauw2022path,setup,"record the cryostat wiring for D1, D2, D3"
 wang2015surface,setup,record the cryostat wiring for D1
 wang2021hexagonal,setup,record the cryostat wiring for D1
@@ -142,6 +136,13 @@ wang2021transmon,setup,record the cryostat wiring for D1
 weides2011coherence,setup,record the cryostat wiring for D1
 yan2015flux,setup,record the cryostat wiring for D1
 yang2026real,setup,record the cryostat wiring for D1
+bal2023systematic,digitize,Fig. 3a: T1 box plots over 10 h for each qubit of the five sapphire sets
+bal2023systematic,digitize,Fig. 3b: T1 box plots for the uncapped and Ta-capped Nb qubits on Si
+bal2023systematic,digitize,Fig. 3c: Standard deviation vs average of T1 per qubit with the TLS scaling fit
+bal2023systematic,digitize,Fig. 3e: T1 of one Ta-capped qubit over 10 h of consecutive measurements
+bal2023systematic,digitize,Fig. 4a: T1 box plots of the Ta-capped qubits by geometry A
+bal2023systematic,digitize,Fig. 4b: T1 of one geometry B qubit over 70 h
+bal2023systematic,digitize,Supplementary Fig. 2: T2
 crowley2023disentangling,digitize,Fig. 2(a): Qint vs photon number and temperature for one resonator (power and temperature sweep)
 crowley2023disentangling,digitize,Fig. 4: QTLS(n=1) vs surface participation ratio for all devices
 crowley2023disentangling,digitize,Fig. 22: Fitted TLS and quasiparticle parameters (D
@@ -154,14 +155,21 @@ joshi2026beta,digitize,"Fig. S4c, S4f: T1, T2R and T2E time series of Q4 and Q7"
 joshi2026beta,digitize,"Fig. S6d-e: Qint vs power and temperature for F2-CPW-14 and F8-LE-35, with fits"
 joshi2026beta,digitize,"Fig. S7: Highest low-power (Pin < -80 dBm, T < 15 mK) Qint of every resonator vs alpha, sheet kinetic inductance and sigma2"
 joshi2026beta,digitize,"Fig. S11d-f: Qint vs power and temperature for F17-CPW-2, -8 and -16 on Si"
+kono2023mechanically,digitize,Fig. 1g: T1 of the four qubits over time with 5 h smoothing and histograms
+kono2023mechanically,digitize,Supplementary Fig. S3: T1
 place2020new,digitize,Fig. 2a: T1 and T2CPMG of Device 18 over time
 place2020new,digitize,Fig. 2b: T1 time-series box plots for Devices 11 to 18 (median and quartiles)
 place2020new,digitize,Fig. 2d: T2CPMG of Device 11 vs number of CPMG gates
-place2020new,digitize,Supplementary Fig. 11: Noise spectral density from dynamical decoupling
+place2020new,digitize,Supplementary Fig. 11: T2CPMG vs number of pulses for Device 11c and the noise spectral density derived from it
+romanenko2018three,digitize,Fig. 2: Intrinsic Q vs accelerating field for all cavities at 1.4 to 1.5 K
+romanenko2018three,digitize,Fig. 3: Photon population decays of the 5 GHz cavity before and after the 450 C treatment
+romanenko2018three,digitize,Fig. 4: Intrinsic Q vs temperature for all cavities with TLS model fits
 somoroff2021millisecond,digitize,Fig. 4(a): T1 of the 0-1 transition vs external flux near half flux
 somoroff2021millisecond,digitize,Fig. 4(b): T1 of the 0-2 transition vs external flux with dielectric and quasiparticle limits
 vandamme2024advanced,digitize,Fig. 4a: RSD of JJ normal resistance (across wafer and one die) and of qubit frequency against estimated JJ area
 vandamme2024advanced,digitize,Fig. 4b: JJ normal resistance against estimated area 5 and 146 days after fabrication
+vanschijndel2024cryogenic,digitize,Fig. 5a: Qi vs average photon number for a Ta on Si(111) and a Ta on sapphire resonator
+vanschijndel2024cryogenic,digitize,Fig. 5b: Average
 yang2026real,digitize,Fig. 2(d): interleaved T1 and T2E over 54 h (dataset 1
 yang2026real,digitize,Fig. 4(a): T1 over 54 h from interleaved T1 and AC Stark sequences (dataset 7
 yang2026real,digitize,Fig. S3: T1 and T2E over time for all nine datasets (qubits 1 to 5)

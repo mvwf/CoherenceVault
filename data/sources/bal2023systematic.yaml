@@ -5,7 +5,7 @@ key_variable: Nb surface encapsulation (Ta, Al, TiN, Au caps)
 curation:
   source_read: arXiv abstract
   source_version: arXiv:2304.13257v3
-  tier: D
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -15,7 +15,9 @@ devices:
   architecture: 2D
   base_metal: Nb (Ta-capped)
   substrate: sapphire and Si
-  notes: Encapsulated Nb gives 2-5x T1 over native-oxide Nb
+  notes: Encapsulated Nb gives 2-5x T1 over native-oxide Nb. The per-qubit tables and sub-devices of this entry are the
+    Ta-capped qubits on sapphire (Supplementary Tables 1 and 2, labels are table and row number). The Ta-capped qubits on
+    Si from the Rigetti foundry also have their own entry D7, which carries their numbers.
   qubit:
     tunability: fixed_frequency
     junction_config: single_junction
@@ -24,7 +26,7 @@ devices:
     details: A pair of rectangular shunt capacitor paddles joined by a single junction, paddle size varied at fixed gap
       (geometries A, B and C, Fig. 1a). All qubits are fixed frequency to limit flux noise. Each qubit couples to a
       quarter-wave readout resonator (6.8 to 7.2 GHz) inductively coupled to a 50 Ohm feedline. Four qubits per 7.5 x 7.5
-      mm2 sapphire chip.
+      mm2 sapphire chip. Qubit frequencies span 3.4 to 6 GHz (Supplementary Tables 1 and 2).
     data_location: Supplementary Methods (Qubit Fabrication) and Fig. 1a
     source_version: VoR
   fabrication:
@@ -71,31 +73,439 @@ devices:
         superconducting and cryoperm cans with a blackbody absorber.
     notes: Both abstract T1 values in this record (median above 300 us, maximum up to 600 us) come from Ta-capped Nb on
       sapphire, geometry B (main text, Fig. 4).
+  sub_devices:
+  - label: ST1-17
+    attributes: {geometry: A, mode_freq_GHz: 5.005}
+  - label: ST1-18
+    attributes: {geometry: A, mode_freq_GHz: 4.746}
+  - label: ST1-19
+    attributes: {geometry: A, mode_freq_GHz: 4.707}
+  - label: ST1-20
+    attributes: {geometry: A, mode_freq_GHz: 4.488}
+  - label: ST2-1
+    attributes: {geometry: A, mode_freq_GHz: 3.476}
+  - label: ST2-2
+    attributes: {geometry: A, mode_freq_GHz: 3.485}
+  - label: ST2-3
+    attributes: {geometry: A, mode_freq_GHz: 3.477}
+  - label: ST2-4
+    attributes: {geometry: A, mode_freq_GHz: 3.53}
+  - label: ST2-5
+    attributes: {geometry: B, mode_freq_GHz: 3.945}
+  - label: ST2-6
+    attributes: {geometry: B, mode_freq_GHz: 3.952}
+  - label: ST2-7
+    attributes: {geometry: B, mode_freq_GHz: 3.814}
+  - label: ST2-8
+    attributes: {geometry: B, mode_freq_GHz: 3.93}
+  - label: ST2-9
+    attributes: {geometry: C, mode_freq_GHz: 3.737}
+  - label: ST2-10
+    attributes: {geometry: C, mode_freq_GHz: 3.634}
+  - label: ST2-11
+    attributes: {geometry: C, mode_freq_GHz: 3.904}
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  n_devices: 2
+  notes: Baseline uncapped Nb on sapphire (PNF), geometry A. Labels are Supplementary Table 1 row numbers.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    details: Same rectangular-paddle test design as the Ta-capped qubits, geometry A (Fig. 1a).
+    data_location: Supplementary Methods (Qubit Fabrication), Fig. 1a
+    source_version: VoR
+  fabrication:
+    data_location: Supplementary Methods (Qubit Fabrication), Table 1
+    source_version: VoR
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: HEMEX, HEM Sapphire, double-side polished
+      thickness_um: 550
+      preparation: [solvent_clean, other, in_situ_bake]
+      anneal_C: 200
+      details: NMP at 80 C with sonication, then IPA, acetone, IPA and DI soaks, then 5:1:1 DI water, ammonium hydroxide and
+        hydrogen peroxide at 65 C for 5 min, then a 30 min dehydration at 200 C in the sputter tool.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      capping_layer: none, native Nb oxide
+      vendor_or_tool: AJA ATC 2200
+      details: Base pressure below 1e-7 Torr, 3 in Nb target of 99.95 percent, 30 sccm Ar at 3.5 mTorr, 600 W, 20 rpm,
+        about 19 nm/min.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Heidelberg MLA 150, ICP-RIE in Cl2, BCl3 and Ar at 30, 10 and 10 sccm with about 20 nm overetch into the
+        sapphire. Resist removed by O2 ashing and hot NMP.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      ion_clean: true
+      details: Double-angle shadow evaporation with solvent liftoff, exposed at 100 kV. A later liftoff step connects the
+        junction to the circuit, with Ar ion milling just before the Al. Oxidation recipe not stated.
+    post_treatment:
+      steps: [other]
+      details: Mild UV ozone for 10 min after the junction lead liftoff.
+    packaging:
+      enclosure: Gold-plated copper box on a gold-coated copper cold finger on the mixing plate
+      magnetic_shield: true
+      ir_shielding: true
+      details: Eccosorb filters on input and output lines, enclosure and filters inside magnetic shielding (a mu-metal
+        shield in Fig. 1c).
+  sub_devices:
+  - label: ST1-1
+    attributes: {geometry: A, mode_freq_GHz: 5.986}
+  - label: ST1-2
+    attributes: {geometry: A, mode_freq_GHz: 5.796}
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Nb (TiN-capped)
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  n_devices: 3
+  notes: Nb capped with ALD TiN on sapphire (PNF), geometry A. Labels are Supplementary Table 1 row numbers.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    details: Same rectangular-paddle test design as the Ta-capped qubits, geometry A (Fig. 1a).
+    data_location: Supplementary Methods (Qubit Fabrication), Fig. 1a
+    source_version: VoR
+  fabrication:
+    data_location: Supplementary Methods (Qubit Fabrication), Table 1
+    source_version: VoR
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: HEMEX, HEM Sapphire, double-side polished
+      thickness_um: 550
+      preparation: [solvent_clean, other, in_situ_bake]
+      anneal_C: 200
+      details: NMP at 80 C with sonication, then IPA, acetone, IPA and DI soaks, then 5:1:1 DI water, ammonium hydroxide and
+        hydrogen peroxide at 65 C for 5 min, then a 30 min dehydration at 200 C in the sputter tool.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      capping_layer: TiN by plasma-enhanced ALD (Ultratech/Cambridge Fiji G2), 40 cycles of a 250 ms TDMAT dose and a 30 s N2
+        plasma with 5 s purges, sample at 270 C, loaded right after the Nb sputter. Roughly 5 nm in Fig. 2c, 10 to 15 nm in
+        the Supplementary Methods.
+      vendor_or_tool: AJA ATC 2200
+      details: Base pressure below 1e-7 Torr, 3 in Nb target of 99.95 percent, 30 sccm Ar at 3.5 mTorr, 600 W, 20 rpm,
+        about 19 nm/min.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Heidelberg MLA 150, ICP-RIE in Cl2, BCl3 and Ar at 30, 10 and 10 sccm with about 20 nm overetch into the
+        sapphire. Resist removed by O2 ashing and hot NMP.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      ion_clean: true
+      details: Double-angle shadow evaporation with solvent liftoff, exposed at 100 kV. A later liftoff step connects the
+        junction to the circuit, with Ar ion milling just before the Al. Oxidation recipe not stated.
+    post_treatment:
+      steps: [other]
+      details: Mild UV ozone for 10 min after the junction lead liftoff.
+    packaging:
+      enclosure: Gold-plated copper box on a gold-coated copper cold finger on the mixing plate
+      magnetic_shield: true
+      ir_shielding: true
+      details: Eccosorb filters on input and output lines, enclosure and filters inside magnetic shielding (a mu-metal
+        shield in Fig. 1c).
+  sub_devices:
+  - label: ST1-3
+    attributes: {geometry: A, mode_freq_GHz: 4.99}
+  - label: ST1-4
+    attributes: {geometry: A, mode_freq_GHz: 4.721}
+  - label: ST1-5
+    attributes: {geometry: A, mode_freq_GHz: 4.645}
+- id: D4
+  type: transmon
+  architecture: 2D
+  base_metal: Nb (Al-capped)
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  n_devices: 4
+  notes: Nb capped in situ with sputtered Al on sapphire (PNF), geometry A. Labels are Supplementary Table 1 row numbers.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    details: Same rectangular-paddle test design as the Ta-capped qubits, geometry A (Fig. 1a).
+    data_location: Supplementary Methods (Qubit Fabrication), Fig. 1a
+    source_version: VoR
+  fabrication:
+    data_location: Supplementary Methods (Qubit Fabrication), Table 1
+    source_version: VoR
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: HEMEX, HEM Sapphire, double-side polished
+      thickness_um: 550
+      preparation: [solvent_clean, other, in_situ_bake]
+      anneal_C: 200
+      details: NMP at 80 C with sonication, then IPA, acetone, IPA and DI soaks, then 5:1:1 DI water, ammonium hydroxide and
+        hydrogen peroxide at 65 C for 5 min, then a 30 min dehydration at 200 C in the sputter tool.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      capping_layer: Al sputtered in situ without breaking vacuum, 3 in target of 99.9995 percent, 500 W DC. Roughly 10 nm in
+        Fig. 2b, 10 to 15 nm in the Supplementary Methods.
+      vendor_or_tool: AJA ATC 2200
+      details: Base pressure below 1e-7 Torr, 3 in Nb target of 99.95 percent, 30 sccm Ar at 3.5 mTorr, 600 W, 20 rpm,
+        about 19 nm/min.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Heidelberg MLA 150, ICP-RIE in Cl2, BCl3 and Ar at 30, 10 and 10 sccm with about 20 nm overetch into the
+        sapphire. Resist removed by O2 ashing and hot NMP.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      ion_clean: true
+      details: Double-angle shadow evaporation with solvent liftoff, exposed at 100 kV. A later liftoff step connects the
+        junction to the circuit, with Ar ion milling just before the Al. Oxidation recipe not stated.
+    post_treatment:
+      steps: [other]
+      details: Mild UV ozone for 10 min after the junction lead liftoff.
+    packaging:
+      enclosure: Gold-plated copper box on a gold-coated copper cold finger on the mixing plate
+      magnetic_shield: true
+      ir_shielding: true
+      details: Eccosorb filters on input and output lines, enclosure and filters inside magnetic shielding (a mu-metal
+        shield in Fig. 1c).
+  sub_devices:
+  - label: ST1-6
+    attributes: {geometry: A, mode_freq_GHz: 4.894}
+  - label: ST1-7
+    attributes: {geometry: A, mode_freq_GHz: 4.968}
+  - label: ST1-8
+    attributes: {geometry: A, mode_freq_GHz: 4.586}
+  - label: ST1-9
+    attributes: {geometry: A, mode_freq_GHz: 4.512}
+- id: D5
+  type: transmon
+  architecture: 2D
+  base_metal: Nb (Au-capped)
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  n_devices: 7
+  notes: Nb capped with evaporated Au on sapphire (PNF), geometry A. Labels are Supplementary Table 1 row numbers.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    details: Same rectangular-paddle test design as the Ta-capped qubits, geometry A (Fig. 1a).
+    data_location: Supplementary Methods (Qubit Fabrication), Fig. 1a
+    source_version: VoR
+  fabrication:
+    data_location: Supplementary Methods (Qubit Fabrication), Table 1
+    source_version: VoR
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: HEMEX, HEM Sapphire, double-side polished
+      thickness_um: 550
+      preparation: [solvent_clean, other, in_situ_bake]
+      anneal_C: 200
+      details: NMP at 80 C with sonication, then IPA, acetone, IPA and DI soaks, then 5:1:1 DI water, ammonium hydroxide and
+        hydrogen peroxide at 65 C for 5 min, then a 30 min dehydration at 200 C in the sputter tool.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      capping_layer: Au, 10 nm by e-beam evaporation at 1 A/s with 10 rpm rotation (Angstrom EvoVac, base pressure 2e-7 Torr),
+        after the Nb oxide was Ar ion milled for 15 min at 400 V beam, 80 V accelerator and 15 mA.
+      vendor_or_tool: AJA ATC 2200
+      details: Base pressure below 1e-7 Torr, 3 in Nb target of 99.95 percent, 30 sccm Ar at 3.5 mTorr, 600 W, 20 rpm,
+        about 19 nm/min.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Heidelberg MLA 150, ICP-RIE in Cl2, BCl3 and Ar at 30, 10 and 10 sccm with about 20 nm overetch into the
+        sapphire. Resist removed by O2 ashing and hot NMP.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      ion_clean: true
+      details: Double-angle shadow evaporation with solvent liftoff, exposed at 100 kV. A later liftoff step connects the
+        junction to the circuit, with Ar ion milling just before the Al. Oxidation recipe not stated.
+    post_treatment:
+      steps: [other]
+      details: Mild UV ozone for 10 min after the junction lead liftoff.
+    packaging:
+      enclosure: Gold-plated copper box on a gold-coated copper cold finger on the mixing plate
+      magnetic_shield: true
+      ir_shielding: true
+      details: Eccosorb filters on input and output lines, enclosure and filters inside magnetic shielding (a mu-metal
+        shield in Fig. 1c).
+  sub_devices:
+  - label: ST1-10
+    attributes: {geometry: A, mode_freq_GHz: 4.637}
+  - label: ST1-11
+    attributes: {geometry: A, mode_freq_GHz: 4.077}
+  - label: ST1-12
+    attributes: {geometry: A, mode_freq_GHz: 4.185}
+  - label: ST1-13
+    attributes: {geometry: A, mode_freq_GHz: 4.193}
+  - label: ST1-14
+    attributes: {geometry: A, mode_freq_GHz: 4.657}
+  - label: ST1-15
+    attributes: {geometry: A, mode_freq_GHz: 4.749}
+  - label: ST1-16
+    attributes: {geometry: A, mode_freq_GHz: 4.782}
+- id: D6
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si(100)
+  junction_stack: Al/AlOx/Al
+  notes: Baseline uncapped Nb on Si from the Rigetti foundry, same test geometry. No per-qubit table.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    details: Same rectangular-paddle test design as the Ta-capped qubits, geometry A (Fig. 1a).
+    data_location: Main text (Qubit results), Supplementary Methods (Qubit Fabrication)
+    source_version: VoR
+  fabrication:
+    data_location: Supplementary Methods (Qubit Fabrication), Table 1, main text (Qubit results)
+    source_version: VoR
+    facility: Rigetti Computing foundry, Fremont
+    substrate:
+      material: si
+      orientation: (100)
+      grade: high resistivity
+      preparation: [rca, boe]
+      details: RCA clean then buffered oxide etch, loaded straight into the deposition system.
+    base_film:
+      material: Nb
+      deposition: hipims
+      deposition_temp_C: room_temperature
+      capping_layer: none, native Nb oxide
+      details: 6 in Nb target of 99.9995 percent, base pressure below 1e-8 Torr.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Same patterning as the sapphire devices as the Supplementary Methods describe it, with about 70 nm overetch
+        into the Si.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      ion_clean: true
+      details: Double-angle bridge-less liftoff, then a separate liftoff step for the connection to the circuit with Ar ion
+        milling just before the Al.
+    packaging:
+      enclosure: PCB thermally anchored on the mixing chamber plate
+      magnetic_shield: true
+      ir_shielding: true
+      details: Superconducting and Cryoperm cans with a blackbody absorber.
+- id: D7
+  type: transmon
+  architecture: 2D
+  base_metal: Nb (Ta-capped)
+  substrate: high-resistivity Si(100)
+  junction_stack: Al/AlOx/Al
+  notes: Ta-capped Nb on Si from the Rigetti foundry, same test geometry. Also covered by the broader entry D1, but its
+    numbers are kept here. No per-qubit table.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    details: Same rectangular-paddle test design as the Ta-capped qubits, geometry A (Fig. 1a).
+    data_location: Main text (Qubit results), Supplementary Methods (Qubit Fabrication)
+    source_version: VoR
+  fabrication:
+    data_location: Supplementary Methods (Qubit Fabrication), Table 1, main text (Qubit results)
+    source_version: VoR
+    facility: Rigetti Computing foundry, Fremont
+    substrate:
+      material: si
+      orientation: (100)
+      grade: high resistivity
+      preparation: [rca, boe]
+      details: RCA clean then buffered oxide etch, loaded straight into the deposition system.
+    base_film:
+      material: Nb
+      deposition: hipims
+      deposition_temp_C: room_temperature
+      capping_layer: Ta sputtered in situ without breaking vacuum
+      details: 6 in Nb target of 99.9995 percent, base pressure below 1e-8 Torr.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Same patterning as the sapphire devices as the Supplementary Methods describe it, with about 70 nm overetch
+        into the Si.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      ion_clean: true
+      details: Double-angle bridge-less liftoff, then a separate liftoff step for the connection to the circuit with Ar ion
+        milling just before the Al.
+    packaging:
+      enclosure: PCB thermally anchored on the mixing chamber plate
+      magnetic_shield: true
+      ir_shielding: true
+      details: Superconducting and Cryoperm cans with a blackbody absorber.
 setups:
 - id: W1
-  devices: [D1]
-  shielding: [magnetic_shield, ir_shield]
-  details: Fridge for the sapphire devices, which carry both T1 values of this record. All qubit enclosures and
-    Eccosorb filters sit inside magnetic shielding and are wired to cryogenic switches on the mixing stage, so all
-    qubits share one input and one output line. The 52 dB of attenuation is distributed across stages that are not
-    listed. The HEMT is on the 3K stage, drawn here as 4K. K&L low-pass filters remove noise above 10 GHz, their lines
-    and stages are not stated.
-  data_location: Supplementary Methods (Qubit Measurement Setup and Method)
+  devices: [D1, D2, D3, D4, D5]
+  shielding: [mu_metal, ir_shield]
+  details: Fridge for the sapphire devices, measured at around 40 mK. Plates in Fig. 1c are 2.8 K, 960 mK, 100 mK and
+    40 mK, mapped here to 4K, still, cold_plate and mxc. The 2.8 K and colder input attenuators are stainless-steel
+    bodied except the last 20 dB, which is copper bodied. Two SP6T cryogenic switches on the mixing stage select the
+    chip, so all qubits share one input and one output line, and one RF line carries both qubit and readout pulses. Each
+    chip sits in a gold-plated copper box with Eccosorb filters on both ports, inside a mu-metal shield. The three output
+    circulators with 50 Ohm loads give 60 dB isolation in total. The HEMT gain is drawn as 30 dB.
+  data_location: Fig. 1c, main text (Qubit results), Supplementary Methods (Qubit Measurement Setup and Method)
   source_version: VoR
   lines:
   - role: input
     stated_attenuation_dB: 52
     parts:
-    - {stage: mxc, part: switch, details: Cryogenic switch on the mixing stage selects the qubit}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 20, details: Copper body}
+    - {stage: mxc, part: lowpass_filter, model: K&L Microwave, details: Removes noise above 10 GHz}
+    - {stage: mxc, part: switch, details: SP6T switch selects the chip}
     - {stage: sample, part: ir_filter, model: Eccosorb}
   - role: output
     parts:
     - {stage: sample, part: ir_filter, model: Eccosorb}
-    - {stage: mxc, part: switch}
-    - {stage: not_stated, part: isolator, count: 3, details: 60 dB isolation in total}
-    - {stage: 4K, part: hemt, details: On the 3K stage}
+    - {stage: mxc, part: switch, details: SP6T switch}
+    - {stage: mxc, part: isolator, count: 3, details: "Circulators with 50 Ohm loads, 60 dB isolation in total"}
+    - {stage: mxc, part: lowpass_filter, model: K&L Microwave}
+    - {stage: mxc, part: ir_filter, details: Weak Eccosorb filter}
+    - {stage: cold_plate, part: attenuator, dB: 0}
+    - {stage: still, part: attenuator, dB: 0}
+    - {stage: 4K, part: hemt, gain_dB: 30, details: On the 2.8 K (3K) stage}
 - id: W2
-  devices: [D1]
+  devices: [D1, D6, D7]
   base_temperature_mK: 10
   shielding: [superconducting_shield, cryoperm, ir_shield]
   details: A different fridge with a similar configuration, used for the devices on Si. Chips sit on a PCB on the
@@ -120,6 +530,8 @@ measurements:
   statistic: median
   qualifier: '>'
   data_location: Abstract
+  labels: [ST2-5, ST2-6, ST2-7, ST2-8]
+  conditions: {temperature_mK: 40}
 - device: D1
   quantity: T1
   value: 600
@@ -140,3 +552,364 @@ measurements:
     qubit (mean 323 us), and Fig. 4c the single decay curve with T1 = 586 us. The text reports several individual
     measurements above 550 us.'
   source_version: VoR
+- device: D1
+  quantity: T1
+  value: 120
+  unit: us
+  statistic: mean
+  data_location: Table 2
+  source_version: VoR
+  labels: [ST1-17, ST1-18, ST1-19, ST1-20]
+  conditions: {temperature_mK: 40}
+  notes: Average T1 of the Ta-capped set on sapphire.
+- device: D1
+  quantity: T1
+  value: 198
+  unit: us
+  statistic: max_single
+  data_location: Fig. 3d and 3e
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Best single T1 of one Ta-capped geometry A qubit measured for 10 h. The paper does not name the qubit.
+- device: D1
+  quantity: T1
+  value: 161
+  unit: us
+  statistic: time_avg
+  data_location: Fig. 3e
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Average over 10 h of consecutive T1 measurements of that same qubit, with a standard deviation of 15 us.
+- device: D1
+  quantity: T1
+  value: 323
+  unit: us
+  statistic: time_avg
+  data_location: Fig. 4b
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Average over 70 h of consecutive T1 measurements of one geometry B qubit. The paper does not name the qubit.
+- device: D1
+  quantity: T1
+  value: 586
+  unit: us
+  statistic: single
+  data_location: Fig. 4c
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Single decay of that geometry B qubit, the starred point of Fig. 4b.
+- device: D2
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: mean
+  data_location: Table 2
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Average T1 of the uncapped Nb set on sapphire. The two rows of Supplementary Table 1 average to a slightly lower number, the paper does not say how Table 2 averages.
+- device: D2
+  quantity: T1
+  value: 50
+  unit: us
+  statistic: max_single
+  qualifier: '~'
+  data_location: Fig. 3a caption
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Largest T1 measured on the uncapped Nb control qubits.
+- device: D3
+  quantity: T1
+  value: 72
+  unit: us
+  statistic: mean
+  data_location: Table 2
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Average T1 of the TiN-capped set on sapphire.
+- device: D4
+  quantity: T1
+  value: 75
+  unit: us
+  statistic: mean
+  data_location: Table 2
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Average T1 of the Al-capped set on sapphire.
+- device: D5
+  quantity: T1
+  value: 114
+  unit: us
+  statistic: mean
+  data_location: Table 2
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Average T1 of the Au-capped set on sapphire. Supplementary Table 1 also lists one Au-capped qubit at 27 us, the paper does not say whether Table 2 includes it.
+- device: D6
+  quantity: T1
+  value: 110
+  unit: us
+  statistic: mean
+  data_location: Table 2
+  source_version: VoR
+  notes: Average T1 of the uncapped Nb set on Si.
+- device: D6
+  quantity: T1
+  value: 120
+  unit: us
+  statistic: median
+  qualifier: '~'
+  data_location: Main text (Qubit results), Fig. 3b
+  source_version: VoR
+  notes: Median T1 of the uncapped Nb qubits on Si.
+- device: D7
+  quantity: T1
+  value: 200
+  unit: us
+  statistic: mean
+  data_location: Table 2
+  source_version: VoR
+  notes: Average T1 of the Ta-capped set on Si.
+- device: D7
+  quantity: T1
+  value: 200
+  unit: us
+  statistic: median
+  qualifier: '~'
+  data_location: Main text (Qubit results), Fig. 3b
+  source_version: VoR
+  notes: Median T1 of the Ta-capped qubits on Si.
+- device: D7
+  quantity: T1
+  value: 451
+  unit: us
+  statistic: max
+  data_location: Main text (Qubit results), Fig. 3b
+  source_version: VoR
+  notes: The paper gives 451 us as the largest T1 in the Fig. 3b box plot, which shows both the capped and uncapped Si sets without saying which set it came from. Kept here because the uncapped median is far lower, a reviewer should confirm.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [ST1-17, 102]
+  - [ST1-18, 118]
+  - [ST1-19, 103]
+  - [ST1-20, 161]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Average T1 per qubit as printed. The paper gives no qubit names, so labels are the table and row number in print
+    order. Measured at around 40 mK.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [ST1-17, 3.2e+6]
+  - [ST1-18, 3.5e+6]
+  - [ST1-19, 3.0e+6]
+  - [ST1-20, 4.5e+6]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: Quality factor printed by the authors in millions, from the average T1 and the qubit frequency.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [ST2-1, 131]
+  - [ST2-2, 136]
+  - [ST2-3, 186]
+  - [ST2-4, 120]
+  - [ST2-5, 280]
+  - [ST2-6, 324]
+  - [ST2-7, 262]
+  - [ST2-8, 214]
+  - [ST2-9, 193]
+  - [ST2-10, 199]
+  - [ST2-11, 109]
+  method: table
+  data_location: Supplementary Table 2
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Average T1 per qubit as printed. The paper gives no qubit names, so labels are the table and row number in print
+    order. Measured at around 40 mK.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [ST2-1, 2.9e+6]
+  - [ST2-2, 3.0e+6]
+  - [ST2-3, 4.1e+6]
+  - [ST2-4, 2.7e+6]
+  - [ST2-5, 6.9e+6]
+  - [ST2-6, 8.0e+6]
+  - [ST2-7, 6.3e+6]
+  - [ST2-8, 5.3e+6]
+  - [ST2-9, 4.5e+6]
+  - [ST2-10, 4.5e+6]
+  - [ST2-11, 2.7e+6]
+  method: table
+  data_location: Supplementary Table 2
+  source_version: VoR
+  notes: Quality factor printed by the authors in millions, from the average T1 and the qubit frequency.
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [ST1-1, 54]
+  - [ST1-2, 21]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Average T1 per qubit as printed. The paper gives no qubit names, so labels are the table and row number in print
+    order. Measured at around 40 mK.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [ST1-1, 2.0e+6]
+  - [ST1-2, 0.8e+6]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: Quality factor printed by the authors in millions, from the average T1 and the qubit frequency.
+- id: S7
+  device: D3
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [ST1-3, 60]
+  - [ST1-4, 105]
+  - [ST1-5, 55]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Average T1 per qubit as printed. The paper gives no qubit names, so labels are the table and row number in print
+    order. Measured at around 40 mK.
+- id: S8
+  device: D3
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [ST1-3, 1.9e+6]
+  - [ST1-4, 3.1e+6]
+  - [ST1-5, 1.6e+6]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: Quality factor printed by the authors in millions, from the average T1 and the qubit frequency.
+- id: S9
+  device: D4
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [ST1-6, 77]
+  - [ST1-7, 69]
+  - [ST1-8, 86]
+  - [ST1-9, 78]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Average T1 per qubit as printed. The paper gives no qubit names, so labels are the table and row number in print
+    order. Measured at around 40 mK.
+- id: S10
+  device: D4
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [ST1-6, 2.4e+6]
+  - [ST1-7, 2.2e+6]
+  - [ST1-8, 2.5e+6]
+  - [ST1-9, 2.2e+6]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: Quality factor printed by the authors in millions, from the average T1 and the qubit frequency.
+- id: S11
+  device: D5
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [ST1-10, 80]
+  - [ST1-11, 134]
+  - [ST1-12, 100]
+  - [ST1-13, 120]
+  - [ST1-14, 109]
+  - [ST1-15, 137]
+  - [ST1-16, 27]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 40}
+  notes: Average T1 per qubit as printed. The paper gives no qubit names, so labels are the table and row number in print
+    order. Measured at around 40 mK.
+- id: S12
+  device: D5
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [ST1-10, 2.3e+6]
+  - [ST1-11, 3.4e+6]
+  - [ST1-12, 2.6e+6]
+  - [ST1-13, 3.2e+6]
+  - [ST1-14, 3.2e+6]
+  - [ST1-15, 4.1e+6]
+  - [ST1-16, 0.8e+6]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: Quality factor printed by the authors in millions, from the average T1 and the qubit frequency.
+pending_figures:
+- {figure: Fig. 3a, what: T1 box plots over 10 h for each qubit of the five sapphire sets}
+- {figure: Fig. 3b, what: T1 box plots for the uncapped and Ta-capped Nb qubits on Si}
+- {figure: Fig. 3c, what: Standard deviation vs average of T1 per qubit with the TLS scaling fit}
+- {figure: Fig. 3e, what: T1 of one Ta-capped qubit over 10 h of consecutive measurements}
+- {figure: Fig. 4a, what: T1 box plots of the Ta-capped qubits by geometry A, B and C}
+- {figure: Fig. 4b, what: T1 of one geometry B qubit over 70 h}
+- {figure: Supplementary Fig. 2, what: T2, T2 echo and Tphi box plots for the Si devices}

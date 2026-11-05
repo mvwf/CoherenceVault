@@ -25,7 +25,8 @@ devices:
     readout: planar_resonator
     purcell_filter: true
     details: Four frequency-fixed transmons, each a single Al/AlOx/Al junction shunted by a Nb capacitor, Al electrode and
-      bandage area minimized. Each qubit couples to its own lambda/4 readout resonator near 7 GHz, and all share a lambda/2
+      bandage area minimized. Anharmonicities -0.250 to -0.272 GHz (Table 1). Simulated Purcell limits are 127, 35, 26 and
+      0.2 ms for Q0 to Q3. Each qubit couples to its own lambda/4 readout resonator near 7 GHz, and all share a lambda/2
       Purcell filter designed for 7 GHz and 300 MHz bandwidth on the feed line.
     data_location: Results (Long-lived superconducting transmon qubits), Fig. 1, Table 1
     source_version: VoR
@@ -85,6 +86,66 @@ devices:
       details: Chip fixed with diluted GE varnish, bonded with 20 um Al wire (F&S Bondtec 56i). Al and Amumetal-4K magnetic
         shields and a Cu shield thermalized to the mixing chamber, plus an outer Amumetal shield at 300 K. Eccosorb filters
         are on the lines. Enclosure is gold-plated Cu with an Al lid.
+  sub_devices:
+  - label: Q0
+    attributes: {mode_freq_GHz: 4.794064}
+  - label: Q1
+    attributes: {mode_freq_GHz: 5.20603}
+  - label: Q2
+    attributes: {mode_freq_GHz: 5.721}
+  - label: Q3
+    attributes: {mode_freq_GHz: 6.23127}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors BF-LD250
+  base_temperature_mK: 10
+  shielding: [superconducting_shield, magnetic_shield, other]
+  data_location: Methods (Cryogenic wiring and room temperature measurement setup), Fig. 8, Fig. 9
+  source_version: VoR
+  details: The sample sits at the mixing chamber (about 10 mK) inside Cu, Al and Amumetal 4K shields, with a Cu radiation
+    shield at 10 mK around the whole mixing-chamber setup and an outer Amumetal shield at the 300 K vacuum can, besides the
+    standard 50 K, 3 K and 0.8 K radiation shields. The device is measured in reflection, so the input reaches it through
+    the first circulator of the output chain. Control and readout tones are combined at room temperature by a 20 dB
+    coupler. Plate labels in Fig. 8 are 50 K, 3 K, 0.8 K, 0.1 K and 10 mK, mapped here to 50K, 4K, still, cold_plate and
+    mxc. The output isolators are drawn as circulators with terminators, one terminated in crystalline quartz. The JTWPA
+    was pumped for about 20 dB gain. An accelerometer on the top plate and an electromagnet hammer were added for the
+    vibration studies.
+  lines:
+  - role: input
+    label: Control and readout
+    stated_attenuation_dB: 72
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: mxc, part: attenuator, dB: 20, details: Made of crystalline quartz}
+    - {stage: mxc, part: circulator, details: Routes the input to the device and the reflected signal to the output}
+  - role: pump
+    label: JTWPA pump
+    parts:
+    - {stage: 50K, part: attenuator, dB: 1}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    details: Joins the output line through the 20 dB directional coupler after the device.
+  - role: output
+    label: Readout out
+    parts:
+    - {stage: mxc, part: circulator, details: Shared with the input line}
+    - {stage: mxc, part: isolator, count: 2, details: "Drawn as terminated circulators, one terminator of crystalline quartz"}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Adds the JTWPA pump}
+    - {stage: mxc, part: twpa, model: JTWPA from MIT Lincoln Laboratory, gain_dB: 20, details: About 20 dB gain after pump optimization}
+    - {stage: mxc, part: isolator, details: Drawn as a terminated circulator}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: 4K, part: dc_block}
+    - {stage: 4K, part: hemt}
 measurements:
 - device: D1
   quantity: T1
@@ -93,13 +154,27 @@ measurements:
   statistic: best
   uncertainty: 0.04
   data_location: Fig. 1e, Q0
+  status: superseded
+- device: D1
+  quantity: T1
+  value: 0.45
+  unit: ms
+  statistic: max_single
+  uncertainty: 0.04
+  data_location: Results (Long-lived superconducting transmon qubits), Fig. 1e, Q0
+  source_version: VoR
+  labels: [Q0]
+  conditions: {freq_GHz: 4.794064, temperature_mK: 10}
+  notes: Longest value among the repeated time traces of Q0, as the paper states it.
 - device: D1
   quantity: T1
   value: 0.21
   unit: ms
   statistic: time_avg
   uncertainty: 0.06
-  data_location: Table I, Q0
+  data_location: Table 1, Q0
+  labels: [Q0]
+  conditions: {freq_GHz: 4.794064, temperature_mK: 10}
 - device: D1
   quantity: T2R
   value: 0.18
@@ -107,6 +182,18 @@ measurements:
   statistic: best
   uncertainty: 0.02
   data_location: Main text, Q0
+  status: superseded
+- device: D1
+  quantity: T2R
+  value: 0.18
+  unit: ms
+  statistic: max_single
+  uncertainty: 0.02
+  data_location: Results (Long-lived superconducting transmon qubits), Fig. 1f, Q0
+  source_version: VoR
+  labels: [Q0]
+  conditions: {freq_GHz: 4.794064, temperature_mK: 10}
+  notes: Longest value among the repeated time traces of Q0, as the paper states it.
 - device: D1
   quantity: T2E
   value: 0.37
@@ -114,10 +201,140 @@ measurements:
   statistic: best
   uncertainty: 0.08
   data_location: Main text, Q0
+  status: superseded
+- device: D1
+  quantity: T2E
+  value: 0.37
+  unit: ms
+  statistic: max_single
+  uncertainty: 0.08
+  data_location: Results (Long-lived superconducting transmon qubits), Fig. 1f, Q0
+  source_version: VoR
+  labels: [Q0]
+  conditions: {freq_GHz: 4.794064, temperature_mK: 10}
+  notes: Longest value among the repeated time traces of Q0, as the paper states it.
 - device: D1
   quantity: T2E
   value: 0.29
   unit: ms
   statistic: time_avg
   uncertainty: 0.09
-  data_location: Table I, Q0
+  data_location: Table 1, Q0
+  labels: [Q0]
+  conditions: {freq_GHz: 4.794064, temperature_mK: 10}
+- device: D1
+  quantity: Q
+  value: 5.0e+6
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract
+  source_version: VoR
+  notes: Quality factor matching the average lifetime of about 0.2 ms. The abstract does not say which qubits, the main
+    text gives that average for Q0 and Q1.
+- device: D1
+  quantity: Q
+  value: 1.0e+7
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract
+  source_version: VoR
+  notes: Quality factor matching the longest lifetime above 0.4 ms (Q0).
+- device: D1
+  quantity: readout_error
+  value: 0.08
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Results (Long-lived superconducting transmon qubits), Supplementary Note 3
+  source_version: VoR
+  labels: [Q0]
+  notes: Error of the G state, mostly separation error. The paper writes it as less than or about.
+- device: D1
+  quantity: readout_error
+  value: 0.04
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Results (Long-lived superconducting transmon qubits), Supplementary Note 3
+  source_version: VoR
+  labels: [Q1]
+  notes: Error of the G state, mostly separation error. The paper writes it as less than or about.
+- device: D1
+  quantity: readout_error
+  value: 2
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Results (Long-lived superconducting transmon qubits), Supplementary Note 3
+  source_version: VoR
+  labels: [Q0]
+  notes: Error of the E state, mostly state flips during readout. The F-state error is about 5 percent.
+- device: D1
+  quantity: readout_error
+  value: 5
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Results (Long-lived superconducting transmon qubits), Supplementary Note 3
+  source_version: VoR
+  labels: [Q1]
+  notes: Error of the E state, from state flips plus some separation error. The F-state error is about 8 percent.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: ms
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q0, 0.21, 0.06]
+  - [Q1, 0.18, 0.05]
+  - [Q2, 0.04, 0.005]
+  - [Q3, 0.08, 0.02]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Relaxation time of the first excited state from the long-term measurements. The table also gives the F-state
+    relaxation time, 0.1 ms for Q0 and 0.08 ms for Q1, which has no quantity here.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: ms
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q0, 0.1, 0.05]
+  - [Q1, 0.06, 0.03]
+  - [Q2, 0.02, 0.01]
+  - [Q3, 0.06, 0.03]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Ramsey dephasing time of the G-E transition (T2* in the paper).
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: ms
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q0, 0.29, 0.09]
+  - [Q1, 0.22, 0.07]
+  - [Q2, 0.08, 0.01]
+  - [Q3, 0.08, 0.03]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Hahn-echo dephasing time of the G-E transition.
+pending_figures:
+- {figure: Fig. 1g, what: T1 of the four qubits over time with 5 h smoothing and histograms}
+- {figure: Supplementary Fig. S3, what: T1, T2E and qubit frequency of Q0 to Q3 over time, their histograms, and Allan
+    deviations of T1 and frequency}

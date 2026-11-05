@@ -35,18 +35,126 @@ devices:
       magnetic_shield: true
       details: Double-layer magnetic shielding around the full cryostat, dc ambient field below 2 mG at the outside cavity
         surfaces by magnetometers.
+  sub_devices:
+  - label: 1.3GHz
+    physical: 1.3 GHz cavity
+    notes: Before the 340 C treatment
+    attributes: {mode_freq_GHz: 1.3}
+  - label: 1.3GHz-340C
+    physical: 1.3 GHz cavity
+    notes: After a 340 C vacuum heat treatment for 3 h
+    attributes: {mode_freq_GHz: 1.3}
+  - label: 2.6GHz
+    physical: 2.6 GHz cavity
+    notes: No oxide treatment
+    attributes: {mode_freq_GHz: 2.6}
+  - label: 5GHz
+    physical: 5 GHz cavity
+    notes: Before the 450 C treatment
+    attributes: {mode_freq_GHz: 5.0}
+  - label: 5GHz-450C
+    physical: 5 GHz cavity
+    notes: After a 450 C vacuum heat treatment for 3 h
+    attributes: {mode_freq_GHz: 5.0}
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [magnetic_shield]
+  data_location: Fig. 1c, Sec. II (Experimental approach)
+  details: Dilution refrigerator at 10 to 20 mK, with a double-layer magnetic shield around the whole cryostat that keeps
+    the dc field at the cavity below 2 mG. The figure is called typical, attenuators and amplifiers changed between
+    frequencies and cooldowns. Plate lines are drawn at 3 K, 1 K and 10 to 20 mK with each label just above its line, so
+    parts below a label are put on that stage (3 K as 4K, 1 K as still, 10 to 20 mK as mxc). The cavity is measured in
+    transmission through pin couplers at both beam-tube ends, with a spectrum analyzer recording the decay. The earlier
+    1.4 K liquid-helium measurements used a separate vertical test stand that is not drawn.
+  lines:
+  - role: input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    parts:
+    - {stage: mxc, part: isolator, count: 3, details: Drawn as circulators with 50 Ohm loads}
+    - {stage: not_stated, part: jpa, optional: true, details: Used in one run of the 5 GHz cavity}
+    - {stage: 4K, part: hemt, gain_dB: 35}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40, details: Room-temperature amplifier before the spectrum analyzer}
 measurements:
 - device: D1
   quantity: T1
   value: 2
   unit: s
   statistic: best
-  data_location: Main text
-  notes: Photon lifetime after heat treatment (0.5-2 s)
+  data_location: Abstract, Sec. III B and Conclusion
+  notes: Photon lifetime after heat treatment (0.5-2 s). The paper does not say which treated cavity reached 2 s. Measured at
+    10 to 20 mK.
+  labels: [1.3GHz-340C, 5GHz-450C]
 - device: D1
   quantity: T1
   value: 32
   unit: ms
   statistic: single
-  data_location: Main text
-  notes: 5 GHz cavity without heat treatment
+  data_location: Sec. III B
+  notes: 5 GHz cavity without heat treatment, the shortest lifetime in the study. Measured at 10 to 20 mK.
+  labels: [5GHz]
+  conditions: {freq_GHz: 5.0}
+- device: D1
+  quantity: T1
+  value: 0.5
+  unit: s
+  statistic: min
+  data_location: Sec. III B
+  notes: Low end of the 0.5 to 2 s photon lifetimes after heat treatment, the high end is the 2 s value. Measured at 10 to
+    20 mK.
+  labels: [1.3GHz-340C, 5GHz-450C]
+- device: D1
+  quantity: Q
+  value: 4.0e+11
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Sec. II, Fig. 2
+  labels: [1.3GHz-340C]
+  conditions: {freq_GHz: 1.3}
+  notes: Intrinsic Q over a broad range of accelerating fields at 1.4 to 1.5 K in the vertical test dewar, written as
+    greater than or about. Not a dilution-refrigerator value.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [1.3GHz, 5.2e-10]
+  - [2.6GHz, 8.2e-10]
+  - [5GHz, 9.1e-10]
+  - [1.3GHz-340C, 6.7e-11]
+  - [5GHz-450C, 5.6e-11]
+  method: table
+  data_location: Table I
+  notes: The product F delta0 of filling factor and zero-temperature TLS loss tangent from a standard TLS model fit of Q(T)
+    with a fixed residual resistance and geometry factor G = 268 Ohm. This is the TLS loss of the whole mode, not of the
+    oxide alone.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [1.3GHz, 0.17]
+  - [2.6GHz, 0.13]
+  - [5GHz, 0.08]
+  method: table
+  data_location: Table I
+  notes: Intrinsic TLS loss tangent delta0 of the Nb pentoxide, estimated by the authors from F delta0 and a filling factor
+    calculated for an oxide of about 5 nm. The filling factors are 1.0e-7, 2.4e-8 and 1.2e-8 for 1.3, 2.6 and 5 GHz.
+    Not given for treated cavities.
+pending_figures:
+- {figure: Fig. 2, what: Intrinsic Q vs accelerating field for all cavities at 1.4 to 1.5 K}
+- {figure: Fig. 3, what: Photon population decays of the 5 GHz cavity before and after the 450 C treatment}
+- {figure: Fig. 4, what: Intrinsic Q vs temperature for all cavities with TLS model fits}

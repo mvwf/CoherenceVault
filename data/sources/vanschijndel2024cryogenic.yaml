@@ -5,7 +5,7 @@ key_variable: Cryogenic (<20 K) Ta growth
 curation:
   source_read: arXiv abstract
   source_version: arXiv:2405.12417
-  tier: D
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -15,6 +15,10 @@ devices:
   base_metal: Ta
   base_metal_phase: alpha
   substrate: Si (111)
+  notes: Chips of eight quarter-wave hanger CPW resonators inductively coupled to one feedline, designed for 5.5 to 6.5 GHz
+    and Qc of about 2e5, center conductor 6 um and gap 3 um, chosen small to raise surface participation. Si chips are
+    trenched by about 100 nm in the Ta etch. Film grown at a 7 K manipulator temperature. On Si(111) the film has an RRR
+    of 16.3 (Fig. 3a).
   fabrication:
     data_location: Methods, Results (CPW resonators), Appendix A (Surface preparation), Acknowledgments
     source_version: arXiv:2405.12417v1
@@ -58,6 +62,9 @@ devices:
   base_metal: Ta
   base_metal_phase: alpha
   substrate: sapphire (0001)
+  notes: Same eight-resonator hanger design as D1 (6 um center conductor, 3 um gap), not trenched because the etch does
+    not attack sapphire. The 50 nm film grown at a 7 K manipulator temperature on sapphire has a room-temperature
+    resistivity of 13.4 uOhm cm, RRR 17.3, Tc 4.14 K and 0.45 nm RMS roughness (Fig. 1, Fig. 2b).
   fabrication:
     data_location: Methods, Results (CPW resonators), Appendix A (Surface preparation), Acknowledgments
     source_version: arXiv:2405.12417v1
@@ -97,6 +104,19 @@ devices:
       wirebonded: true
       details: Aluminum wire bonds. Dilution refrigerator with 35 mK base temperature, JPA on the mixing chamber for low-power
         measurements.
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 35
+  data_location: Methods
+  source_version: arXiv:2405.12417v1
+  details: Transmission (S21) measurement in a dilution refrigerator. The paper says the attenuation and amplification
+    follow its reference 37 and draws no wiring, so only the added JPA is listed. Drive powers ran from a few million to
+    about 0.01 photons.
+  lines:
+  - role: output
+    parts:
+    - {stage: mxc, part: jpa, optional: true, details: Used for the low-power measurements}
 measurements:
 - device: D1
   quantity: Qi_LP
@@ -104,9 +124,54 @@ measurements:
   unit: '1'
   statistic: reported
   data_location: Abstract
+  conditions: {temperature_mK: 35}
 - device: D2
   quantity: Qi_LP
   value: 700000.0
   unit: '1'
   statistic: reported
   data_location: Abstract
+  conditions: {temperature_mK: 35}
+- device: D1
+  quantity: Qi_LP
+  value: 1.9e+6
+  unit: '1'
+  statistic: mean
+  data_location: Results and Discussion, Fig. 5b
+  source_version: arXiv:2405.12417v1
+  conditions: {temperature_mK: 35}
+  notes: Average over the resonators of the Ta on Si(111) chip. Each resonator value is the mean of all points below 0.5
+    photons. Fit with the diameter correction method.
+- device: D2
+  quantity: Qi_LP
+  value: 7.29e+5
+  unit: '1'
+  statistic: mean
+  data_location: Results and Discussion, Fig. 5b
+  source_version: arXiv:2405.12417v1
+  conditions: {temperature_mK: 35}
+  notes: Average over the resonators of the Ta on sapphire chip, written as 729k in the text. Each resonator value is the
+    mean of all points below 0.5 photons. Fit with the diameter correction method.
+- device: D1
+  quantity: tan_delta
+  value: 5.3e-7
+  unit: '1'
+  statistic: mean
+  data_location: Results and Discussion
+  source_version: arXiv:2405.12417v1
+  conditions: {temperature_mK: 35}
+  notes: Low-power loss, defined by the authors as the inverse of the average Qi,LP. Total effective loss of the resonator,
+    not split into interfaces.
+- device: D2
+  quantity: tan_delta
+  value: 1.4e-6
+  unit: '1'
+  statistic: mean
+  data_location: Results and Discussion
+  source_version: arXiv:2405.12417v1
+  conditions: {temperature_mK: 35}
+  notes: Low-power loss, defined by the authors as the inverse of the average Qi,LP. Total effective loss of the resonator,
+    not split into interfaces.
+pending_figures:
+- {figure: Fig. 5a, what: Qi vs average photon number for a Ta on Si(111) and a Ta on sapphire resonator}
+- {figure: Fig. 5b, what: Average, maximum and minimum Qi,LP for the Si(111) and sapphire chips}

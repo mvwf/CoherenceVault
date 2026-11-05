@@ -25,6 +25,17 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
     if (failed) errors.push(`${r}: ${failed}`);
     console.log(`ok ${r}`);
   }
+  // The theme switch: Arena is the default, the button cycles all five themes, and ?theme= picks one.
+  await page.goto(base + "#/");
+  await page.waitForTimeout(300);
+  const themes = [await page.evaluate(() => document.documentElement.dataset.theme)];
+  for (let i = 0; i < 5; i++) { await page.click(".theme"); themes.push(await page.evaluate(() => document.documentElement.dataset.theme)); }
+  if (themes.join(" ") !== "arena synthwave phosphor light dark arena") errors.push(`theme cycle: ${themes.join(" ")}`);
+  else console.log("ok theme switch cycles " + themes.join(" > "));
+  await page.goto(base.replace("index.html", "index.html?theme=phosphor") + "#/paper/joshi2026beta");
+  await page.waitForTimeout(500);
+  if (await page.evaluate(() => document.documentElement.dataset.theme) !== "phosphor") errors.push("?theme=phosphor not applied");
+  else console.log("ok ?theme= picks a theme");
   await page.goto(base + "#/sql");
   await page.waitForFunction(() => /\d+ rows/.test(document.querySelector("main").innerText), null, { timeout: 30000 });
   console.log("ok SQL returns rows");

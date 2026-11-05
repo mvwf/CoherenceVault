@@ -5,14 +5,48 @@ key_variable: Fluxonium pair with tunable transmon coupler
 curation:
   source_read: arXiv abstract
   source_version: arXiv:2304.06087v1
-  tier: D
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
 devices:
 - id: D1
   type: fluxonium
+  architecture: 2D
   n_devices: 2
+  freq_GHz_min: 0.242
+  freq_GHz_max: 0.333
+  notes: Device A, two differential fluxonium qubits (labels F1 and F2 for the paper's fluxonium 1 and 2) coupled through
+    a flux-tunable transmon coupler (EC 0.32 GHz, coupler readout 7.30 GHz, no stated coherence). Unless stated otherwise
+    the paper's data are on device A. The paper gives no fabrication process beyond the 102-junction arrays; the author
+    contributions credit two MIT Lincoln Laboratory authors with fabrication and packaging.
+  sub_devices:
+  - {label: F1, attributes: {mode_freq_GHz: 0.333}, notes: 'EC 1.41, EL 0.80, EJ 6.27 GHz, readout 7.19 GHz'}
+  - {label: F2, attributes: {mode_freq_GHz: 0.242}, notes: 'EC 1.30, EL 0.59, EJ 5.71 GHz, readout 7.08 GHz'}
+  qubit:
+    tunability: flux_tunable
+    superinductance: junction_array
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    details: Two differential (floating) fluxonium qubits capacitively coupled to a grounded flux-tunable transmon coupler
+      in a 2D planar layout, each with its own readout resonator (7.08 to 7.20 GHz), charge line and local flux line.
+      Appendix B says the differential design allows a larger total area of capacitor pads. Arrays of 102 Josephson
+      junctions in series form the fluxonium inductances. The Hamiltonian has one EJ term per fluxonium, but the text does not
+      describe the small junction, so junction_config is left out. A global coil
+      biases both fluxoniums near 0.5 Phi0, local flux lines fine-tune. Device B is an identically designed second chip.
+    data_location: Sec. II (FTF architecture), Fig. 1 caption, Table I, Appendices A, B and L
+    source_version: VoR
+- id: D2
+  type: fluxonium
+  architecture: 2D
+  n_devices: 2
+  freq_GHz_min: 0.281
+  freq_GHz_max: 0.426
+  notes: Device B, an identically designed second chip (Appendix L). Hamiltonian parameters differ by up to 10% from
+    device A and its noncomputational states by up to 300 MHz. Coupler EC 0.30 GHz, readout 7.31 GHz.
+  sub_devices:
+  - {label: F1, attributes: {mode_freq_GHz: 0.426}, notes: 'EC 1.41, EL 0.88, EJ 5.7 GHz, readout 7.20 GHz'}
+  - {label: F2, attributes: {mode_freq_GHz: 0.281}, notes: 'EC 1.33, EL 0.60, EJ 5.4 GHz, readout 7.09 GHz'}
   qubit:
     tunability: flux_tunable
     superinductance: junction_array
@@ -33,5 +67,197 @@ measurements:
   unit: percent
   statistic: mean
   uncertainty: 0.009
-  data_location: Abstract
-  notes: CZ, with reinforcement-learning calibration
+  data_location: Abstract, Sec. IV (reinforcement learning), Fig. 5(c)
+  notes: CZ on device A, |101>-|102> transition at coupler flux about 0.575 Phi0, pulse shape trained by model-free
+    reinforcement learning, averaged over about one hour of interleaved RB between training runs.
+- device: D1
+  quantity: F2Q
+  value: 99.89
+  unit: percent
+  statistic: single
+  uncertainty: 0.02
+  data_location: Sec. IV (CZ gate), Fig. 5(a)
+  source_version: VoR
+  notes: Physics-calibrated CZ at the optimal 85 ns gate time on the |101>-|102> transition, interleaved RB. The abstract
+    gives peak CZ fidelities of 99.85% to 99.9% over bias points and both devices.
+- device: D1
+  quantity: F1Q
+  value: 99.99
+  unit: percent
+  statistic: typical
+  qualifier: '~'
+  data_location: Sec. IV A (single-qubit gates), Fig. 3(a)
+  source_version: VoR
+  conditions: {flux_Phi0: 0.5}
+  notes: Average single-qubit Clifford RB fidelities for pulse widths 10 to 42 ns are consistently near or above 99.99%,
+    individual and simultaneous within 5e-5.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [F1, 560]
+  - [F2, 1090]
+  method: table
+  data_location: Table I (device A)
+  source_version: VoR
+  conditions: {flux_Phi0: 0.5}
+  notes: Each fluxonium biased at 0.5 Phi0 with the global coil only. The table gives no statistic or uncertainty.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [F1, 160]
+  - [F2, 70]
+  method: table
+  data_location: Table I (device A)
+  source_version: VoR
+  conditions: {flux_Phi0: 0.5}
+  notes: Each fluxonium biased at 0.5 Phi0 with the global coil only. The table gives no statistic or uncertainty.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [F1, 200]
+  - [F2, 190]
+  method: table
+  data_location: Table I (device A)
+  source_version: VoR
+  conditions: {flux_Phi0: 0.5}
+  notes: Each fluxonium biased at 0.5 Phi0 with the global coil only. The table gives no statistic or uncertainty.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [F1, 450]
+  - [F2, 1200]
+  method: table
+  data_location: Table I (device B)
+  source_version: VoR
+  conditions: {flux_Phi0: 0.5}
+  notes: Each fluxonium biased at 0.5 Phi0 with the global coil only. The table gives no statistic or uncertainty.
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [F1, 230]
+  - [F2, 135]
+  method: table
+  data_location: Table I (device B)
+  source_version: VoR
+  conditions: {flux_Phi0: 0.5}
+  notes: Each fluxonium biased at 0.5 Phi0 with the global coil only. The table gives no statistic or uncertainty.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [F1, 240]
+  - [F2, 310]
+  method: table
+  data_location: Table I (device B)
+  source_version: VoR
+  conditions: {flux_Phi0: 0.5}
+  notes: Each fluxonium biased at 0.5 Phi0 with the global coil only. The table gives no statistic or uncertainty.
+pending_figures:
+- {figure: Fig. 3(a), what: Single-qubit gate fidelity versus pulse width for both fluxoniums, individual and simultaneous}
+- {figure: Fig. 4(c), what: CZ fidelity versus coupler flux for the three noncomputational transitions}
+- {figure: Fig. 5(a), what: CZ fidelity versus pulse width}
+- {figure: Fig. 5(c), what: CZ fidelity over a reinforcement-learning run}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Bluefors XLD600
+  base_temperature_mK: 20
+  shielding: [superconducting_shield, cryoperm]
+  data_location: Appendix A (Wiring), Fig. 6, Table II
+  source_version: VoR
+  details: Operated at around 20 mK. Superconducting can inside a Cryoperm-10 can at the mixing chamber. Stated totals are
+    23 dB on coupler flux lines, 30 dB on fluxonium flux lines, 50 dB on charge lines and 70 dB on the readout input, with
+    the still attenuator varying between 3 and 10 dB across flux lines of the two devices. Parts are placed on the plate
+    drawn just above them in Fig. 6. Single- and two-qubit pulses for each qubit are combined at room temperature in a Marki
+    diplexer (DPXN-2 or DPXN-0R5). Electronics are Keysight M3202A AWGs, SGS100A sources, an M3102A digitizer and a QDevil
+    QDAC for dc flux.
+  lines:
+  - role: readout_input
+    label: readout input
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20, count: 2}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: circulator}
+  - role: drive
+    label: charge line
+    count: 2
+    stated_attenuation_dB: 50
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 6.4}
+  - role: flux
+    label: fluxonium flux line
+    count: 2
+    stated_attenuation_dB: 30
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.08}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.0019}
+  - role: flux
+    label: coupler flux line
+    stated_attenuation_dB: 23
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.08}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.0019}
+  - role: flux
+    label: global coil
+    parts:
+    - {stage: room_temperature, part: other, details: 1 kOhm series resistor}
+    - {stage: 4K, part: lowpass_filter, details: Homemade RC filter with 16 kHz cutoff on a twisted pair}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, details: Pump joins the output line ahead of the TWPA}
+  - role: output
+    label: readout output
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler, details: 'Pump port, other port terminated in 50 Ohm'}
+    - {stage: mxc, part: twpa, details: Pumped by a Holzworth synthesizer}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 3}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: MITEQ, details: Room-temperature HEMT}
+    - {stage: room_temperature, part: amplifier, model: Stanford Research SR445A, details: Final preamplifier before the Keysight M3102A digitizer}

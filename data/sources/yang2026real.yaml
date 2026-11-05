@@ -82,3 +82,51 @@ pending_figures:
 - {figure: Fig. 4(a), what: T1 over 54 h from interleaved T1 and AC Stark sequences (dataset 7, qubit 5)}
 - {figure: Fig. S3, what: T1 and T2E over time for all nine datasets (qubits 1 to 5), dense}
 - {figure: Fig. S4, what: histograms of T1 and T2E for each dataset}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors XLD400
+  data_location: Appendix A 1, Fig. S1
+  details: Stages read from Fig. S1 (50 K, 4 K, 1 K, 100 mK and 10 mK lines), with 1 K taken as the still and 100 mK as
+    the cold plate, and each part placed on the plate drawn just above it, except the HEMT, which is drawn just above the
+    4 K line and is put on the 4 K plate. Control and readout by a Quantum Machines OPX+ with Keysight E8267D local
+    oscillators and Marki IQ mixers, TWPA pump from a Holzworth HS9000. Base temperature and shielding are not stated.
+  lines:
+  - role: drive
+    label: qubit drive
+    parts:
+    - {stage: room_temperature, part: amplifier, model: Mini-Circuits ZVE-3W-83+}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 6}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: lowpass_filter, model: HERD}
+    - {stage: mxc, part: ir_filter, model: Eccosorb low-pass}
+  - role: readout_input
+    label: resonator probe
+    parts:
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 6}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: lowpass_filter, model: HERD}
+    - {stage: mxc, part: ir_filter, model: Eccosorb low-pass}
+  - role: output
+    label: readout
+    parts:
+    - {stage: mxc, part: ir_filter, model: Eccosorb low-pass}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNC4-8C}
+    - {stage: room_temperature, part: amplifier, model: Narda-MITEQ AFS3}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 1}
+    - {stage: cold_plate, part: attenuator, dB: 15}

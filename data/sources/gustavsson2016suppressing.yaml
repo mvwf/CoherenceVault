@@ -15,7 +15,9 @@ devices:
   freq_GHz_min: 5.4
   freq_GHz_max: 5.4
   n_devices: 1
-  notes: Device A
+  notes: Device A. The paper gives no fabrication details (it refers to ref. 32 for the device), only that it has a
+    normal-metal ground electrode and that the central island is thicker than the two lateral ones. Fitted gap 0.233 meV
+    (Supplementary Section S3).
   qubit:
     tunability: flux_tunable
     junction_config: multi_junction
@@ -25,21 +27,42 @@ devices:
       electrode. Operated close to half a flux quantum (5.37 GHz), and the decay was also measured against applied flux.
       Parameters are described in ref. 32 (Bylander et al., Nature Phys. 7, 565 (2011)).
     data_location: Main text, Fig. 1A and caption, Supplementary Sections S1 and S4
+- id: D2
+  type: flux_qubit
+  n_devices: 1
+  freq_GHz_min: 4.7
+  freq_GHz_max: 4.7
+  notes: Device B, a capacitively shunted flux qubit with large square capacitor plates and three junctions in the loop,
+    dispersively read out, no normal-metal ground electrode. Operated at flux bias f = 0 at 4.7 GHz. It switches slowly
+    (hours to days) between a stable exponential-decay configuration and an unstable non-exponential one. Device and setup
+    are described in ref. 24, fabrication is not given here. A third device C (same design, other run, 3.7 GHz) is used
+    only for the 2 pi pulse control in Supplementary Section S7 and has no stated coherence numbers.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    capacitor_geometry: other
+    readout: other
+    details: C-shunt flux qubit, loop with three Josephson junctions shunted by two large square capacitor pads (Fig. 3A),
+      dispersive readout with a HEMT amplifier.
+    data_location: Main text (device B paragraph), Fig. 3A, Supplementary Section S6
+    source_version: arXiv:1612.08462v1
 measurements:
 - device: D1
   quantity: T1
   value: 8
   unit: us
   statistic: single
-  data_location: Fig. 1
-  notes: 1/e decay before pumping
+  data_location: Fig. 2B
+  conditions: {freq_GHz: 5.37}
+  notes: 1/e decay time of the non-exponential decay before pumping (N = 0), not an exponential T1
 - device: D1
   quantity: T1
   value: 26
   unit: us
   statistic: single
-  data_location: Fig. 1
-  notes: After 40 pump pulses
+  data_location: Fig. 2B
+  conditions: {freq_GHz: 5.37}
+  notes: 1/e decay time after 40 pump pulses with a 10 us period
 - device: D1
   quantity: n_qp
   value: 2.2
@@ -48,3 +71,99 @@ measurements:
   qualifier: '~'
   data_location: Main text
   notes: Before pumping; ~0.5 after
+  status: superseded
+- device: D1
+  quantity: n_qp
+  value: 2.2
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Main text (pumping paragraph), Fig. 2C
+  source_version: arXiv:1612.08462v1
+  conditions: {freq_GHz: 5.37}
+  notes: Average quasiparticle number from the Eq. 1 fit before pumping (N = 0) in the Fig. 2 run, T1R fixed at 55 us. The
+    paper gives no approximate sign for this value.
+- device: D1
+  quantity: n_qp
+  value: 0.5
+  unit: '1'
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Main text (pumping paragraph), Fig. 2C
+  source_version: arXiv:1612.08462v1
+  conditions: {freq_GHz: 5.37}
+  notes: After 40 pump pulses, where it saturates
+- device: D1
+  quantity: n_qp
+  value: 2.5
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Main text, Fig. 1B
+  source_version: arXiv:1612.08462v1
+  conditions: {freq_GHz: 5.37}
+  notes: Eq. 1 fit to the averaged decay of Fig. 1B (100 traces), which also gives 23 us per quasiparticle
+- device: D1
+  quantity: T1
+  value: 55
+  unit: us
+  statistic: fit_parameter
+  data_location: Main text, Fig. 1B
+  source_version: arXiv:1612.08462v1
+  conditions: {freq_GHz: 5.37}
+  notes: Residual relaxation time T1R from channels other than quasiparticles, from the Eq. 1 fit. The decay time per
+    quasiparticle is 23 us in this fit and falls from 20 to about 7 us with pumping (Fig. 2D).
+- device: D1
+  quantity: x_qp
+  value: 1.0e-4
+  unit: '1'
+  statistic: bound
+  qualifier: <
+  data_location: Main text (after the recovery paragraph)
+  source_version: arXiv:1612.08462v1
+  notes: Upper bound on the normalized quasiparticle density, about 1e-4 to 1e-5 for nqp 2.5 to 0.5, assuming all
+    decay-inducing quasiparticles sit on the qubit islands. Stored at the upper end of the stated range.
+- device: D2
+  quantity: n_qp
+  value: 0.87
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.02
+  data_location: Main text (device B paragraph), Fig. 3B caption
+  source_version: arXiv:1612.08462v1
+  conditions: {freq_GHz: 4.7}
+  notes: Unstable (non-exponential) configuration, no pumping, average of 15 traces over one hour
+- device: D2
+  quantity: n_qp
+  value: 0.35
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.02
+  data_location: Main text (device B paragraph), Fig. 3B caption
+  source_version: arXiv:1612.08462v1
+  conditions: {freq_GHz: 4.7}
+  notes: Same configuration with 5 pump pulses at a 30 us period
+- device: D2
+  quantity: T1
+  value: 42.6
+  unit: us
+  statistic: time_avg
+  uncertainty: 0.3
+  data_location: Fig. 4A
+  source_version: arXiv:1612.08462v1
+  conditions: {freq_GHz: 4.7}
+  notes: Exponential fit to averaged decay traces without pumping, in a near-exponential configuration a week after Fig. 3
+- device: D2
+  quantity: T1
+  value: 45.0
+  unit: us
+  statistic: time_avg
+  uncertainty: 0.2
+  data_location: Fig. 4A
+  source_version: arXiv:1612.08462v1
+  conditions: {freq_GHz: 4.7}
+  notes: Same with 5 pump pulses at a 30 us period
+pending_figures:
+- {figure: Fig. 2C, what: Average quasiparticle number versus number of pump pulses (device A)}
+- {figure: Fig. 2D, what: Decay time per quasiparticle versus number of pump pulses (device A)}
+- {figure: Supplementary Fig. S1, what: T1 of device A versus refrigerator temperature}
+- {figure: Supplementary Fig. S2, what: Decay time per quasiparticle versus flux bias (device A)}
+- {figure: Supplementary Fig. S3, what: Quasiparticle number recovery versus delay after pumping}

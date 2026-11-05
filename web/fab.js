@@ -41,7 +41,7 @@ function designSection(key, rec, s) {
   const devs = rec.devices || [];
   const recorded = devs.filter(d => d.qubit || d.fabrication).length;
   const cards = devs.map(d => {
-    const head = h("header", {}, h("h3", {}, `${d.id} · ${words(d.type)}`),
+    const head = h("header", {}, h("div.fig-title", {}, h("h3", {}, `${d.id} · ${words(d.type)}`), pinButton(key, d.id)),
       h("p.small.muted", {}, [d.base_metal, d.substrate, d.junction_stack].filter(Boolean).join(" · ")));
     if (!d.qubit && !d.fabrication)
       return h("article.fab-card.empty", {}, head, h("p.muted", {}, "How this device was made is not recorded yet. ",

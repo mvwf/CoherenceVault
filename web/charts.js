@@ -83,7 +83,7 @@ function plot({ layers, xlabel = "", ylabel = "", logx = false, logy = false, he
     const color = l.color || "var(--series-1)";
     if (l.type === "line") {
       const d = l.points.map((p, i) => `${i ? "L" : "M"}${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join("");
-      svg.append(svgEl("path", { d, class: "line", stroke: color, "stroke-dasharray": l.dash || null }));
+      svg.append(svgEl("path", { d, class: "line", stroke: color, "stroke-dasharray": l.dash || null, style: l.width || l.opacity ? `stroke-width:${l.width || 2};opacity:${l.opacity ?? 1}` : null }));
       continue;
     }
     for (const p of l.points) {
@@ -92,7 +92,9 @@ function plot({ layers, xlabel = "", ylabel = "", logx = false, logy = false, he
         svg.append(svgEl("line", { x1: X(p.x), x2: X(p.x), y1: Y(lo), y2: Y(p.y + p.err), class: "errbar", stroke: color }));
       }
       const c = svgEl("circle", { cx: X(p.x), cy: Y(p.y), r: l.r || 4.5, fill: l.hollow || p.hollow ? "var(--surface)" : color, stroke: color,
-        class: `dot${l.hollow || p.hollow ? " hollow" : ""}${p.onclick ? " link" : ""}`, tabindex: p.tip ? 0 : null });
+        class: `dot${l.hollow || p.hollow ? " hollow" : ""}${p.onclick ? " link" : ""}`, tabindex: p.tip ? 0 : null,
+        // The stylesheet outlines filled dots in the surface colour, so a hollow dot sets its own outline colour.
+        style: [l.hollow || p.hollow ? `stroke:${color}` : "", l.opacity != null ? `opacity:${l.opacity}` : ""].filter(Boolean).join(";") || null });
       if (p.tip) {
         const show = () => {
           tip.hidden = false;

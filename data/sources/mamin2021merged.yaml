@@ -35,8 +35,9 @@ devices:
     data_location: Sec. II, Fig. 1, Table I, Table II, Sec. IV (Qubit characterization)
     source_version: arXiv:2103.09163v2
   fabrication:
-    data_location: Sec. III (Fabrication)
+    data_location: Sec. III (Fabrication), Acknowledgments
     source_version: arXiv:2103.09163v2
+    facility: IBM Microelectronics Research Lab and Central Scientific Services
     substrate:
       material: si
       orientation: (100)
@@ -60,6 +61,12 @@ devices:
         azimuthally, Al2 100 nm (counter electrode and second arm), solvent strip liftoff. The paper calls the depositions
         angled evaporations without naming the kind. Junction areas 1 to 2.4 um2 were made. For these unannealed devices a brief argon ion
         milling step was done just before the Al1 deposition, which improved yield.
+  sub_devices:
+  - {label: A6, attributes: {junction_area_um2: 1.9, mode_freq_GHz: 4.978, ej_ec: 32}}
+  - {label: B9, attributes: {junction_area_um2: 1.4, mode_freq_GHz: 4.521, ej_ec: 25}}
+  - {label: A9, attributes: {junction_area_um2: 1.4, mode_freq_GHz: 4.61, ej_ec: 26}}
+  - {label: A5, attributes: {junction_area_um2: 1.9, mode_freq_GHz: 5.032, ej_ec: 31}}
+  - {label: B7, attributes: {junction_area_um2: 1.9, mode_freq_GHz: 4.503, ej_ec: 30}}
 - id: D2
   type: transmon
   architecture: 2D
@@ -85,8 +92,9 @@ devices:
     data_location: Sec. II, Fig. 1, Table I, Table II, Sec. IV (Qubit characterization)
     source_version: arXiv:2103.09163v2
   fabrication:
-    data_location: Sec. III (Fabrication)
+    data_location: Sec. III (Fabrication), Acknowledgments
     source_version: arXiv:2103.09163v2
+    facility: IBM Microelectronics Research Lab and Central Scientific Services
     substrate:
       material: si
       orientation: (100)
@@ -112,6 +120,12 @@ devices:
       steps: [anneal]
       details: Rapid thermal anneal in a nitrogen atmosphere. Anneals of 5 min at 375 and 425 C were tested, and the qubit
         resistances are quoted for junctions annealed at 425 C.
+  sub_devices:
+  - {label: J4, attributes: {junction_area_um2: 1.4, mode_freq_GHz: 3.808, ej_ec: 21}}
+  - {label: K7, attributes: {junction_area_um2: 1.9, mode_freq_GHz: 3.747, ej_ec: 27}}
+  - {label: J7, attributes: {junction_area_um2: 1.9, mode_freq_GHz: 3.748, ej_ec: 25}}
+  - {label: K5, attributes: {junction_area_um2: 1.9, mode_freq_GHz: 3.771, ej_ec: 27}}
+  - {label: J6, attributes: {junction_area_um2: 1.9, mode_freq_GHz: 3.758, ej_ec: 24}}
 - id: D3
   type: josephson_junction
   architecture: 2D
@@ -122,8 +136,9 @@ devices:
   notes: Initial test junctions of 2.4 um2 area with a 1 hour oxidation at 600 Torr, room temperature resistance before
     and after a 5 min rapid thermal anneal in N2 (375 or 425 C).
   fabrication:
-    data_location: Sec. III (Fabrication)
+    data_location: Sec. III (Fabrication), Acknowledgments
     source_version: arXiv:2103.09163v2
+    facility: IBM Microelectronics Research Lab and Central Scientific Services
     substrate:
       material: si
       orientation: (100)
@@ -156,8 +171,9 @@ devices:
     and after a 425 C anneal. The paper does not say whether these are the qubit junctions or separate test junctions,
     nor their area.
   fabrication:
-    data_location: Sec. III (Fabrication)
+    data_location: Sec. III (Fabrication), Acknowledgments
     source_version: arXiv:2103.09163v2
+    facility: IBM Microelectronics Research Lab and Central Scientific Services
     substrate:
       material: si
       orientation: (100)
@@ -185,26 +201,32 @@ measurements:
   value: 13
   unit: us
   statistic: median
-  data_location: Main text
+  data_location: Sec. IV (Qubit characterization)
+  notes: Median over the 14 unannealed devices measured. Table II lists only the five best, so its median is higher
 - device: D2
   quantity: T1
   value: 46
   unit: us
   statistic: median
-  data_location: Main text
+  data_location: Sec. IV (Qubit characterization)
+  notes: Median over the 8 annealed devices measured. Table II lists only the five best, so its median is higher
 - device: D2
   quantity: T1
   value: 89.9
   unit: us
   statistic: time_avg
-  data_location: Table
-  notes: Best device J4
+  data_location: Table II, qubit J4
+  labels: [J4]
+  conditions: {freq_GHz: 3.808}
+  notes: Best device J4, mean over repeated measurements (standard deviation 75.9 us in Table II)
 - device: D2
   quantity: T1
   value: 234
   unit: us
   statistic: max_single
-  data_location: Main text
+  data_location: Table II, qubit J4 (best T1)
+  labels: [J4]
+  conditions: {freq_GHz: 3.808}
 - device: D2
   quantity: T2E
   value: 50
@@ -213,6 +235,17 @@ measurements:
   qualifier: '~'
   data_location: Table
   notes: Device K7; annealing status to verify
+  status: superseded
+- device: D2
+  quantity: T2E
+  value: 50
+  unit: us
+  statistic: max_single
+  data_location: Table II, qubit K7 (best T2-echo)
+  source_version: arXiv:2103.09163v2
+  labels: [K7]
+  conditions: {freq_GHz: 3.747}
+  notes: K7 is in the annealed group of Table II. The table gives the best echo time without an approximate sign.
 - device: D3
   quantity: Rn
   value: 5.3
@@ -249,3 +282,208 @@ measurements:
   data_location: Sec. III (Fabrication)
   source_version: arXiv:2103.09163v2
   notes: Room temperature, junctions annealed at 425 C, 4 h oxidation at 600 Torr
+- device: D1
+  quantity: Q
+  value: 3.8e+5
+  unit: '1'
+  statistic: median
+  data_location: Sec. IV (Qubit characterization)
+  source_version: arXiv:2103.09163v2
+  notes: Median Q = 2 pi f01 T1 over the 14 unannealed devices, as stated. Table II lists only the five best
+- device: D2
+  quantity: Q
+  value: 1.1e+6
+  unit: '1'
+  statistic: median
+  data_location: Sec. IV (Qubit characterization)
+  source_version: arXiv:2103.09163v2
+  notes: Median Q over the 8 annealed devices, as stated. Table II lists only the five best
+- device: D1
+  quantity: T1
+  value: 34.4
+  unit: us
+  statistic: time_avg
+  data_location: Sec. IV and Table II, qubit A6
+  source_version: arXiv:2103.09163v2
+  labels: [A6]
+  conditions: {freq_GHz: 4.978}
+  notes: Best unannealed device, mean of 87 measurements over several hours
+- device: D2
+  quantity: Q
+  value: 2.2e+6
+  unit: '1'
+  statistic: time_avg
+  data_location: Table II, qubit J4 (mean Q)
+  source_version: arXiv:2103.09163v2
+  labels: [J4]
+  conditions: {freq_GHz: 3.808}
+  notes: Best mean Q, used in Sec. VI for the junction loss tangent bound
+- device: D2
+  quantity: tan_delta
+  value: 5.0e-7
+  unit: '1'
+  statistic: bound
+  qualifier: <
+  data_location: Sec. VI
+  source_version: arXiv:2103.09163v2
+  notes: Upper bound on the loss tangent of the AlOx junction barrier, taken from the best mean Q with junction
+    participation about 0.93. The paper calls it an effective single-photon value away from strongly coupled TLS, and
+    writes it as approximately below.
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [J4, 89.9, 75.9]
+  - [K7, 88.1, 12.6]
+  - [J7, 87.4, 52.5]
+  - [K5, 50.3, 8.7]
+  - [J6, 38.1, 1.6]
+  method: table
+  data_location: Table II (annealed, mean T1)
+  source_version: arXiv:2103.09163v2
+  notes: The five best annealed qubits. err is the standard deviation over repeated measurements as tabulated.
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: max_single
+  columns: [label, value]
+  points:
+  - [J4, 234]
+  - [K7, 109]
+  - [J7, 154]
+  - [K5, 65]
+  - [J6, 41]
+  method: table
+  data_location: Table II (annealed, best T1)
+  source_version: arXiv:2103.09163v2
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [K7, 41.1, 3.8]
+  - [K5, 33.4, 3.1]
+  - [J6, 43.3, 2.2]
+  method: table
+  data_location: Table II (annealed, mean T2-echo)
+  source_version: arXiv:2103.09163v2
+  notes: Not every qubit was measured for echo. err is the tabulated standard deviation.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: max_single
+  columns: [label, value]
+  points:
+  - [K7, 50]
+  - [K5, 39]
+  - [J6, 46]
+  method: table
+  data_location: Table II (annealed, best T2-echo)
+  source_version: arXiv:2103.09163v2
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [J4, 2.2e+6]
+  - [K7, 2.1e+6]
+  - [J7, 2.1e+6]
+  - [K5, 1.2e+6]
+  - [J6, 9.0e+5]
+  method: table
+  data_location: Table II (annealed, mean Q in millions)
+  source_version: arXiv:2103.09163v2
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [A6, 34.4, 3.9]
+  - [B9, 16.9, 6.4]
+  - [A9, 16.1, 8.6]
+  - [A5, 14.6, 6.2]
+  - [B7, 11.8, 2.3]
+  method: table
+  data_location: Table II (unannealed, mean T1)
+  source_version: arXiv:2103.09163v2
+  notes: The five best unannealed qubits. err is the tabulated standard deviation over repeated measurements.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: max_single
+  columns: [label, value]
+  points:
+  - [A6, 41]
+  - [B9, 23]
+  - [A9, 29]
+  - [A5, 32]
+  - [B7, 15]
+  method: table
+  data_location: Table II (unannealed, best T1)
+  source_version: arXiv:2103.09163v2
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [A6, 21.1, 2.0]
+  - [A5, 20.5, 6.8]
+  method: table
+  data_location: Table II (unannealed, mean T2-echo)
+  source_version: arXiv:2103.09163v2
+  notes: err is the tabulated standard deviation.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: max_single
+  columns: [label, value]
+  points:
+  - [A6, 28]
+  - [A5, 32]
+  method: table
+  data_location: Table II (unannealed, best T2-echo)
+  source_version: arXiv:2103.09163v2
+- id: S10
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [A6, 1.1e+6]
+  - [B9, 4.8e+5]
+  - [A9, 4.7e+5]
+  - [A5, 4.6e+5]
+  - [B7, 3.3e+5]
+  method: table
+  data_location: Table II (unannealed, mean Q in millions)
+  source_version: arXiv:2103.09163v2
+pending_figures:
+- {figure: Fig. 2, what: DC I-V and dI/dV of 1 um2 test junctions at 20 mK, annealed and unannealed}
+- {figure: Fig. 4, what: Two-tone spectroscopy of a flux-tunable two-junction MET showing avoided crossings with TLS}

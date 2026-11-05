@@ -22,7 +22,7 @@ function h(tag, attrs, ...kids) {
     else if (k === "html") node.innerHTML = v;
     else node.setAttribute(k, v === true ? "" : v);
   }
-  for (const kid of kids.flat()) if (kid != null && kid !== false) node.append(kid instanceof Node ? kid : String(kid));
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) node.append(kid instanceof Node ? kid : String(kid));
   return node;
 }
 
@@ -349,6 +349,8 @@ function render() {
   const view = QV.routes[name] || QV.routes.notfound;
   try {
     view(main, args, params);
+    // A filter click that should not move the page (Fabrication bars) leaves its scroll position here.
+    if (QV.keepScroll != null) { const y = QV.keepScroll; QV.keepScroll = null; requestAnimationFrame(() => window.scrollTo(0, y)); }
   } catch (err) {
     console.error(err);
     main.append(h("div.notice.error", {}, h("strong", {}, "This page failed to draw. "), String(err)));

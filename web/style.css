@@ -338,10 +338,12 @@ ul.bars li > a:hover, ul.bars li > a:focus-visible { background: var(--panel); }
 .setup-cards { display: grid; gap: 16px; margin-bottom: 8px; }
 .setup-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
 .setup-card header h3 { margin: 0 0 2px; }
-.setup-body { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 20px; align-items: start; }
+.setup-body { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: 20px; align-items: start; }
 @media (max-width: 760px) { .setup-body { grid-template-columns: 1fr; } }
 .cryostat-wrap { overflow-x: auto; }
-svg.cryostat { width: 100%; max-width: 640px; min-width: 300px; height: auto; display: block; }
+svg.cryostat { width: 100%; max-width: 620px; height: auto; display: block; }
+.setup-thumb { overflow: hidden; }
+.setup-thumb svg.cryostat { max-width: 100%; }
 .cry-plate { stroke: var(--border-strong); stroke-width: 2; }
 .cry-plate.unknown { stroke-dasharray: 5 4; }
 .cry-stage { fill: var(--muted); font-size: 11px; }
@@ -425,3 +427,24 @@ td .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: ver
   .menu-toggle { margin-left: auto; }
 }
 ul.bars li.selected > a { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+/* Usability round 2 */
+h2[id], h3[id], [id].section-head { scroll-margin-top: 76px; }
+.sort-mark { color: var(--muted); font-size: 0.85em; }
+th button.sort:hover .sort-mark { color: var(--accent); }
+.chip.removable { text-decoration: none; margin: 0 2px; }
+@media (max-width: 640px) {
+  .start-from label.inline { display: grid; gap: 4px; }
+  .start-from select, .start-from label { width: 100%; }
+  textarea.editor { white-space: pre; overflow-x: auto; }
+  textarea, input, select, pre.code { max-width: 100%; box-sizing: border-box; }
+  .editor-layout { grid-template-columns: 1fr !important; }
+  nav.toc { line-height: 1.9; }
+  nav.toc b { display: block; }
+  dl.glossary code, dl.glossary dt, main p a, main li a { overflow-wrap: anywhere; }
+  .fig-card .fig-paper, .fig-card h3 { overflow-wrap: anywhere; }
+  .badge { width: auto; justify-self: start; }
+  label.check { justify-content: flex-start; }
+}
+@media (max-width: 760px) { header.top.menu-open { background: var(--bg); backdrop-filter: none; } }
+main select { max-width: 100%; min-width: 0; }
+@media (max-width: 640px) { main label { max-width: 100%; min-width: 0; white-space: normal; } main label select { width: 100%; } }

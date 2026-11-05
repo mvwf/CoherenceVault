@@ -40,7 +40,10 @@ function designSection(key, rec, s) {
   const cur = rec.curation || {};
   const devs = rec.devices || [];
   const recorded = devs.filter(d => d.qubit || d.fabrication).length;
-  const cards = devs.map(d => {
+  // A device whose fabrication block repeats an earlier device's (apart from where it is described) says so in one line.
+  const fabKey = d => d.fabrication ? JSON.stringify({ ...d.fabrication, data_location: "", source_version: "", notes: "" }) : "";
+  const cards = devs.map((d, i) => {
+    const same = d.fabrication && devs.slice(0, i).find(e => fabKey(e) === fabKey(d));
     const head = h("header", {}, h("h3", {}, `${d.id} · ${words(d.type)}`),
       h("p.small.muted", {}, [d.base_metal, d.substrate, d.junction_stack].filter(Boolean).join(" · ")));
     if (!d.qubit && !d.fabrication)
@@ -53,7 +56,8 @@ function designSection(key, rec, s) {
         jMethod ? h("figure", {}, junctionSketch(jMethod), h("figcaption.small.muted", {}, "Junction style, top view")) : null));
     if (d.qubit) parts.push(h("section", {}, h("h4", {}, "Qubit design"), fabList(d.qubit, QV.vocab.qubit_fields), whereLine(s, d.qubit, cur)));
     const f = d.fabrication;
-    if (f) {
+    if (f && same) parts.push(h("section", {}, h("h4", {}, "Fabrication"), h("p", {}, `Same process as ${same.id}, see above.`)));
+    else if (f) {
       const secs = FAB_SECTIONS.filter(([k]) => f[k]);
       parts.push(h("section", {}, h("h4", {}, "Fabrication"),
         f.facility ? h("p.small", {}, h("b", {}, "Facility "), f.facility) : null,
@@ -70,14 +74,14 @@ function designSection(key, rec, s) {
 }
 
 // Horizontal bars for counts. One hue, values labelled directly, each bar a link when href is given.
-function barList(counts, { href, total, unit = "", selected = [] } = {}) {
+function barList(counts, { href, total, unit = "", selected = [], keepScroll = false } = {}) {
   const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
   const max = Math.max(1, ...entries.map(e => e[1]));
   if (!entries.length) return h("p.small.muted", {}, "Nothing recorded yet.");
   return h("ul.bars", {}, entries.map(([k, n]) => {
     const inner = [h("span.bar-label", { title: words(k) }, words(k)), h("span.bar-track", {}, h("span.bar-fill", { style: `width:${(100 * n / max).toFixed(1)}%` })),
       h("span.bar-n", {}, `${n}${unit}`)];
-    return h("li", { title: total ? `${n} of ${total}` : "", class: selected.includes(k) ? "selected" : "" }, href ? h("a", { href: href(k), "aria-pressed": selected.includes(k) ? "true" : "false" }, inner) : h("div", {}, inner));
+    return h("li", { title: total ? `${n} of ${total}` : "", class: selected.includes(k) ? "selected" : "" }, href ? h("a", { href: href(k), "aria-pressed": selected.includes(k) ? "true" : "false", onclick: keepScroll ? () => { QV.keepScroll = window.scrollY; } : null }, inner) : h("div", {}, inner));
   }));
 }
 
@@ -95,12 +99,20 @@ route("fabrication", (main, _args, params) => {
   const withFab = devs.filter(d => d.fab_data_location);
   const withQubit = qubits.filter(d => d.qubit_data_location);
   const papersOf = rows => new Set(rows.map(r => r.citekey)).size;
-  // A bar filter can hold several values of one field, joined by "|", and a device matches any of them.
-  const fKey = params.get("f") || "", fVals = (params.get("v") || "").split("|").filter(Boolean);
+  // Filters: each field in the address holds values joined by "|". A device matches when, for every filtered field,
+  // it has any of that field's values (so values of one card combine with "or", cards with "and").
+  const FILTERABLE = ["type", "fab_base_film_material", "fab_substrate_material", "fab_substrate_preparation", "fab_base_film_deposition",
+    "fab_patterning_lithography", "fab_patterning_etch", "fab_junction_method", "fab_post_treatment_steps", "fab_packaging_enclosure_material",
+    ...QUBIT_FACETS.map(([k]) => `qubit_${k}`)];
+  const filters = {};
+  FILTERABLE.forEach(f => { const v = (params.get(f) || "").split("|").filter(Boolean); if (v.length) filters[f] = v; });
+  if (params.get("f") && params.get("v")) filters[params.get("f")] = params.get("v").split("|").filter(Boolean);   // older links
+  const filterHref = next => { const q = new URLSearchParams(); Object.entries(next).forEach(([f, v]) => v.length && q.set(f, v.join("|"))); return `#/fabrication${[...q].length ? "?" + q : ""}`; };
   const toggleHref = (field, v) => {
-    const next = field === fKey ? (fVals.includes(v) ? fVals.filter(x => x !== v) : fVals.concat(v)) : [v];
-    return next.length ? `#/fabrication?f=${field}&v=${encodeURIComponent(next.join("|"))}` : "#/fabrication";
+    const cur = filters[field] || [];
+    return filterHref({ ...filters, [field]: cur.includes(v) ? cur.filter(x => x !== v) : cur.concat(v) });
   };
+  const fKey = Object.keys(filters).length ? Object.keys(filters)[0] : "";
 
   // Best headline T1 and Q of each device entry, to show next to its process. Q is the qubit quality factor or,
   // for resonators, the internal Q (single-photon, low or high power), labelled with which one it is.
@@ -126,35 +138,37 @@ route("fabrication", (main, _args, params) => {
 
   // A panel of bars for one field. Clicking a bar lists the devices with that value in the process table.
   const facetPanel = (title, field, rows) => h("div.panel.facet", {},
-    h("h3", {}, title), barList(tally(rows, r => (r[field] || "").split("; ").filter(Boolean)), { href: v => toggleHref(field, v), selected: field === fKey ? fVals : [] }));
+    h("h3", {}, title), barList(tally(rows, r => (r[field] || "").split("; ").filter(Boolean)), { href: v => toggleHref(field, v), selected: filters[field] || [], keepScroll: true }));
   const groupPanel = (title, counts, href, note) => h("div.panel.facet", {}, h("h3", {}, title), barList(counts, { href }), h("p.small.muted", {}, note));
 
   const FAB_FACETS = [
+    ["Device type", "type"], ["Base film material", "fab_base_film_material"],
     ["Substrate", "fab_substrate_material"], ["Substrate preparation", "fab_substrate_preparation"],
     ["Base film deposition", "fab_base_film_deposition"], ["Lithography", "fab_patterning_lithography"],
     ["Etch", "fab_patterning_etch"], ["Junction method", "fab_junction_method"],
     ["After patterning", "fab_post_treatment_steps"], ["Enclosure", "fab_packaging_enclosure_material"]];
 
-  const shown = withFab.concat(qubits.filter(d => !d.fab_data_location && fKey.startsWith("qubit_")))
-    .filter(d => !fKey || (d[fKey] || "").split("; ").some(v => fVals.includes(v)));
+  const shown = withFab.concat(qubits.filter(d => !d.fab_data_location && Object.keys(filters).some(f => f.startsWith("qubit_"))))
+    .filter(d => Object.entries(filters).every(([f, vals]) => (d[f] || "").split("; ").some(v => vals.includes(v))));
   const facetLabel = Object.fromEntries(FAB_FACETS.map(([l, f]) => [f, l]).concat(QUBIT_FACETS.map(([k, l]) => [`qubit_${k}`, l])));
   const joinParts = (...xs) => xs.filter(x => x !== "" && x != null).join(", ");
   const processTable = table(shown.map(d => ({
     ...d,
     substrate_txt: joinParts(words(d.fab_substrate_material || ""), d.fab_substrate_orientation, d.fab_substrate_preparation && `prep: ${words(d.fab_substrate_preparation)}`),
-    film_txt: joinParts(d.fab_base_film_material, d.fab_base_film_phase, words(d.fab_base_film_deposition || ""),
+    film_txt: joinParts(d.fab_base_film_material, d.fab_base_film_phase, d.fab_base_film_capping_layer && `capped with ${d.fab_base_film_capping_layer}`, words(d.fab_base_film_deposition || ""),
       d.fab_base_film_deposition_temp_C && (d.fab_base_film_deposition_temp_C === "room_temperature" ? "room temperature" : `${d.fab_base_film_deposition_temp_C} °C`),
       d.fab_base_film_thickness_nm && `${d.fab_base_film_thickness_nm} nm`),
     pattern_txt: joinParts(words(d.fab_patterning_lithography || ""), words(d.fab_patterning_etch || "")),
     junction_txt: joinParts(words(d.fab_junction_method || ""), d.fab_junction_ion_clean === "1" ? "ion clean" : "", d.fab_junction_uhv === "1" ? "UHV" : ""),
     post_txt: words(d.fab_post_treatment_steps || ""),
-    t1: bestText(d, "T1"), q: bestText(d, "Q"),
+    t1: bestText(d, "T1"), q: bestText(d, "Q"), t1_stat: bestM(d, "T1")?.statistic, q_stat: bestM(d, "Q")?.statistic, q_quantity: bestM(d, "Q")?.quantity,
     t1_si: Number(bestM(d, "T1")?.value_si), q_si: Number(bestM(d, "Q")?.value_si),
   })), [
     ["citekey", "Paper", r => h("span", {}, paperLink(r.citekey), h("br"), h("small.muted", {}, sourceLabel(r.citekey)))],
     ["device_id", "Device"], ["type", "Type", r => words(r.type)],
     ["substrate_txt", "Substrate"], ["film_txt", "Base film"], ["pattern_txt", "Patterning"], ["junction_txt", "Junction"],
-    ["post_txt", "After patterning"], ["t1", "Best T1", null, r => r.t1_si], ["q", "Best Q", null, r => r.q_si]], { limit: 50, onRow: r => go(`paper/${r.citekey}`) });
+    ["post_txt", "After patterning"], ["t1", "Best T1", r => r.t1 ? h("span", {}, r.t1, h("br"), h("small.muted", {}, statLabel(r.t1_stat))) : "", r => r.t1_si],
+    ["q", "Best Q", r => r.q ? h("span", { title: quantityMeaning(r.q_quantity) }, r.q, h("br"), h("small.muted", {}, statLabel(r.q_stat))) : "", r => r.q_si]], { limit: 50, onRow: r => go(`paper/${r.citekey}`) });
 
   main.append(
     h("h1", {}, "Qubits and fabrication"),
@@ -173,15 +187,18 @@ route("fabrication", (main, _args, params) => {
 
     h("h2", { id: "process" }, "Every recorded process"),
     h("p.muted", {}, "One row per device entry, with its process and its best T1 and Q side by side. Click a column to sort, or use the bars under Fabrication choices to filter."),
-    fKey ? h("p.note", {}, "Showing devices where ", h("b", {}, facetLabel[fKey] || fieldLabel(fKey.replace(/^fab_|^qubit_/, ""))), " includes ",
-      h("b", {}, fVals.map(words).join(" or ")), ` (${shown.length} devices). `, h("a", { href: "#/fabrication" }, "Show all")) : "",
+    fKey ? h("p.note", {}, `Showing ${shown.length} devices where `,
+      Object.entries(filters).flatMap(([f, vals], i) => [i ? " and " : "", h("b", {}, facetLabel[f] || fieldLabel(f.replace(/^fab_|^qubit_/, ""))), " is ",
+        vals.flatMap((v, j) => [j ? " or " : "", h("a.chip.removable", { href: toggleHref(f, v), title: "Remove this filter" }, `${words(v)} ×`)])]),
+      ". ", h("a", { href: "#/fabrication" }, "Clear all")) : "",
     processTable,
     h("p.small.muted", {}, "Best T1 and best Q are the largest headline values of the same device entry, whatever their statistic. For resonators Best Q is the internal Q, labelled with its kind. In SQL, every fab_ and qubit_ column is in ",
-      h("code", {}, "measurements_flat"), " and ", h("code", {}, "devices"), ". ",
+      h("code", {}, "measurements_flat"), " and ", h("code", {}, "devices"), ". A ~ before a value means the paper gives it as approximate. For resonators and cavities T1 is the photon lifetime. ",
       h("a", { href: `#/sql?${new URLSearchParams({ q: QV.queries.t1_by_fabrication?.sql || "SELECT * FROM devices" })}` }, "Try the saved query"), "."),
 
     h("h2", { id: "choices" }, "Fabrication choices"),
-    h("p.muted", {}, `Across the ${withFab.length} device entries with a fabrication record. Click bars to filter the process table above. Several bars of one card combine with "or".`),
+    h("p.muted", {}, `Across the ${withFab.length} device entries with a fabrication record. Click bars to filter the process table above: bars of one card combine with "or", cards with "and". `,
+      fKey ? h("a", { href: "#", onclick: e => { e.preventDefault(); document.getElementById("process")?.scrollIntoView({ behavior: "smooth" }); } }, `See the ${shown.length} matching devices`) : ""),
     h("div.facet-grid", {}, FAB_FACETS.map(([label, field]) => facetPanel(label, field, withFab))),
 
     h("h2", { id: "junctions" }, "Josephson junctions"),
@@ -205,7 +222,7 @@ route("fabrication", (main, _args, params) => {
     h("details", {}, h("summary", {}, "Show sketches of the qubits whose capacitor or junctions are recorded"),
       h("p.muted", {}, "Drawn from each qubit's fields, not to scale. Dashed shapes are parts the paper does not state. Click one to open the paper."),
       designGallery(withQubit.filter(r => r.qubit_capacitor_geometry || r.qubit_junction_config || r.qubit_superinductance))));
-  if (fKey) document.getElementById("process")?.scrollIntoView();
+
 });
 
 // Every junction-level value, with the junction process of its device next to it.

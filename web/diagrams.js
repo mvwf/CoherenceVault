@@ -284,6 +284,7 @@ route("setups", main => {
         h("span", { style: `width:${(100 * [...measured].filter(k => wired.has(k)).length / Math.max(1, measured.size)).toFixed(1)}%` })),
       h("p.small", {}, "The rest are on the ", h("a", { href: "#/tasks?task=setup" }, "to-do list"), ".")),
     h("h2", {}, "Side by side"),
+    h("p.small.muted", {}, "Input attenuation: \"stated\" is the paper's own total for the line. Σ is the sum of the attenuators the paper lists stage by stage, worked out here and not stored. \"not recorded\" means the paper gives neither. Click a column to sort."),
     rows.length ? table(rows, [
       ["citekey", "Paper", r => h("span", {}, paperLink(r.citekey), h("br"), h("small.muted", {}, sourceLabel(r.citekey)))],
       ["setup", "Setup"], ["devices", "Devices"], ["fridge", "Fridge"], ["att", "Input attenuation", null, r => (r.att_n >= 0 ? r.att_n : null)],

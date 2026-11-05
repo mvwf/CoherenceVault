@@ -53,28 +53,32 @@ def strip_fence(text: str) -> str:
     return (m.group(1) if m else (text or "")).strip("\n") + "\n"
 
 
-def _measurements(rec: dict) -> dict:
-    out = {}
+def _measurements(rec: dict) -> list[tuple]:
+    """Each headline value as (identity, value, unit). The identity is device, quantity, statistic, location and version."""
+    out = []
     for m in (rec or {}).get("measurements") or []:
         if isinstance(m, dict):
-            k = (m.get("device"), m.get("quantity"), m.get("statistic"), m.get("data_location"), m.get("source_version"))
-            out[k] = (m.get("value"), m.get("unit"), m.get("status", "current"))
+            out.append(((m.get("device"), m.get("quantity"), m.get("statistic"), m.get("data_location"), m.get("source_version")),
+                        m.get("value"), m.get("unit")))
     return out
 
 
 def value_changes(old: dict | None, new: dict) -> list[str]:
     """Headline values that a submission removed or changed. Q-Vault never overwrites a number, so each
-    one needs a reason in the pull request (normally: mark the old one superseded and add the new one)."""
+    one needs a reason in the pull request (normally: mark the old one superseded and add the new one).
+    An old value kept in the new record, with any status (superseded included), is not a change."""
     if not old:
         return []
-    a, b = _measurements(old), _measurements(new)
+    remaining = _measurements(new)
     notes = []
-    for k, (v, u, st) in a.items():
+    for k, v, u in _measurements(old):
         name = f"{k[0]} {k[1]} ({k[2]}, {k[3]})"
-        if k not in b:
-            notes.append(f"removed {name} = {v} {u}")
-        elif b[k][:2] != (v, u):
-            notes.append(f"changed {name} from {v} {u} to {b[k][0]} {b[k][1]}")
+        keep = next((i for i, (k2, v2, u2) in enumerate(remaining) if k2 == k and (v2, u2) == (v, u)), None)
+        if keep is not None:
+            remaining.pop(keep)
+            continue
+        other = next(((v2, u2) for k2, v2, u2 in remaining if k2 == k), None)
+        notes.append(f"changed {name} from {v} {u} to {other[0]} {other[1]}" if other else f"removed {name} = {v} {u}")
     return notes
 
 

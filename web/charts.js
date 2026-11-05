@@ -140,16 +140,39 @@ function scatter(points, { xlabel, ylabel, logx = false, logy = true, height = 3
   return fig;
 }
 
-// Save the first chart inside `node` as an SVG file, with the page's colours written in.
-function downloadSVG(node, name) {
+// Save the first chart inside `node` as a standalone SVG file: styles written into each element (so it looks the same
+// outside the site), a title above, the legend and a source line below.
+function downloadSVG(node, name, { title = "", footer = "" } = {}) {
   const svg = node.querySelector("svg");
   if (!svg) return;
   const copy = svg.cloneNode(true);
-  const css = getComputedStyle(document.documentElement);
-  copy.setAttribute("xmlns", SVGNS);
-  copy.querySelectorAll("*").forEach(e => ["fill", "stroke", "style"].forEach(a => {
-    const v = e.getAttribute(a);
-    if (v && v.includes("var(")) e.setAttribute(a, v.replace(/var\((--[\w-]+)\)/g, (_, n) => css.getPropertyValue(n).trim()));
-  }));
-  download(name, new XMLSerializer().serializeToString(copy), "image/svg+xml");
+  const PROPS = ["fill", "stroke", "stroke-width", "stroke-dasharray", "opacity", "font-size", "font-family", "font-weight", "text-anchor"];
+  const src = [svg, ...svg.querySelectorAll("*")], dst = [copy, ...copy.querySelectorAll("*")];
+  src.forEach((el, i) => {
+    const cs = getComputedStyle(el);
+    dst[i].setAttribute("style", PROPS.map(pr => `${pr}:${cs.getPropertyValue(pr)}`).join(";"));
+    dst[i].removeAttribute("class");
+  });
+  const vb = (svg.getAttribute("viewBox") || `0 0 ${svg.clientWidth} ${svg.clientHeight}`).split(/\s+/).map(Number);
+  const [w, hgt] = [vb[2], vb[3]];
+  const legend = [...node.querySelectorAll(".legend span")].map(s => ({ label: s.textContent, color: getComputedStyle(s.querySelector("i") || s).backgroundColor }));
+  const out = document.createElementNS(SVGNS, "svg");
+  out.setAttribute("xmlns", SVGNS);
+  out.setAttribute("viewBox", `0 0 ${w} ${hgt + 70}`);
+  out.setAttribute("width", w);
+  out.setAttribute("height", hgt + 70);
+  const ink = getComputedStyle(document.body).color, bg = getComputedStyle(document.body).backgroundColor;
+  out.append(svgEl("rect", { x: 0, y: 0, width: w, height: hgt + 70, fill: bg }));
+  out.append(svgEl("text", { x: 8, y: 20, "font-size": 15, "font-weight": 700, fill: ink, "font-family": "sans-serif" }, title));
+  const g = svgEl("g", { transform: "translate(0,28)" });
+  g.append(...copy.childNodes);
+  out.append(g);
+  let x = 8;
+  legend.forEach(l => {
+    out.append(svgEl("circle", { cx: x + 5, cy: hgt + 42, r: 5, fill: l.color }));
+    out.append(svgEl("text", { x: x + 14, y: hgt + 46, "font-size": 12, fill: ink, "font-family": "sans-serif" }, l.label));
+    x += 24 + l.label.length * 7;
+  });
+  out.append(svgEl("text", { x: 8, y: hgt + 64, "font-size": 10, fill: ink, opacity: 0.7, "font-family": "sans-serif" }, footer));
+  download(name, new XMLSerializer().serializeToString(out), "image/svg+xml");
 }

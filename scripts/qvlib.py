@@ -58,6 +58,25 @@ def sub_device_map(device: dict) -> dict[str, dict]:
     return out
 
 
+def metal_group(base_metal) -> str:
+    """The element symbol a free-text base_metal starts with, so 'Nb (Ta-capped)' groups as Nb. Same rule as the website."""
+    m = re.match(r"[A-Z][a-z]?(?:[A-Z][a-z]?)*(?:/[A-Z][a-z]?)?", str(base_metal or ""))
+    return m.group(0) if m else "not stated"
+
+
+SUBSTRATE_WORDS = {"si": "silicon", "sapphire": "sapphire", "quartz": "quartz", "gaas": "GaAs", "sic": "SiC", "other": "other"}
+
+
+def substrate_group(device: dict) -> str:
+    """Substrate material: the fabrication record's when present, else grouped from the free text. Same rule as the website."""
+    mat = ((device.get("fabrication") or {}).get("substrate") or {}).get("material")
+    if mat in SUBSTRATE_WORDS:
+        return SUBSTRATE_WORDS[mat]
+    t = str(device.get("substrate") or "")
+    sa, si = bool(re.search("sapph", t, re.I)), bool(re.search(r"\bSi\b|silicon", t, re.I))
+    return "sapphire and Si" if sa and si else "sapphire" if sa else "silicon" if si else "other" if t else "not stated"
+
+
 def design_columns(vocab: dict) -> list[str]:
     """Flat column names of the qubit and fabrication blocks: qubit_<field> and fab_<section>_<field>."""
     cols = [f"qubit_{k}" for k in vocab["qubit_fields"]] + ["qubit_data_location", "qubit_source_version"]

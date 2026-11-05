@@ -4,7 +4,7 @@
 Tasks, in priority order:
   sync_bib          bibliographic fields not yet verified against doi.org
   confirm_pub       preprint with a publication hint; find the published version
-  check_vor         published, but numbers were read from a preprint and not yet checked
+  check_vor         published under an open license, but numbers not yet checked against it
   newer_arxiv       a newer arXiv version exists than the one numbers were read from
   full_text         tier D (abstract only); re-extract from the full text
   qualitative       no numeric measurements yet
@@ -49,10 +49,10 @@ def main() -> None:
             rows.append((k, "sync_bib", f.get("qv_bib_status", "")))
         if f.get("qv_status") == "preprint_with_publication_hint":
             rows.append((k, "confirm_pub", f.get("qv_publication_hint", "")))
-        if f.get("qv_status") == "published" and f.get("qv_vor_checked") != "yes":
-            lib = ("openly licensed VoR is in the paper library" if k in vor_in_library
-                   else "no openly licensed VoR, so it cannot be checked from open sources")
-            rows.append((k, "check_vor", f"numbers from {f.get('qv_extracted_from')}; {lib}"))
+        # Q-Vault uses open sources only, so a published version is checked only when an openly licensed copy is
+        # in the paper library. A paywalled one is not a task anybody can do.
+        if f.get("qv_status") == "published" and f.get("qv_vor_checked") != "yes" and k in vor_in_library:
+            rows.append((k, "check_vor", f"numbers from {f.get('qv_extracted_from')}; the openly licensed VoR is in the paper library"))
         m_read = re.search(r"v(\d+)$", f.get("qv_extracted_from", ""))
         m_last = re.search(r"v(\d+)$", f.get("qv_arxiv_latest", ""))
         if m_last and (not m_read or int(m_last.group(1)) > int(m_read.group(1))) and "VoR" not in f.get("qv_extracted_from", ""):

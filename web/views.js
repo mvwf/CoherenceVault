@@ -33,9 +33,9 @@ function table(rows, cols, { limit = 200, onRow } = {}) {
     const shown = rs.slice(0, shownN);
     const thead = h("tr", {}, cols.map(([k, label]) =>
       h("th", { scope: "col" }, h("button.sort", {
-        onclick: () => { dir = sortKey === k ? -dir : 1; sortKey = k; draw(); },
+        onclick: () => { const numeric = cols.find(c => c[0] === k)?.[3] || k.endsWith("_si"); dir = sortKey === k ? -dir : numeric ? -1 : 1; sortKey = k; draw(); },
         "aria-sort": sortKey === k ? (dir > 0 ? "ascending" : "descending") : "none",
-      }, label, sortKey === k ? (dir > 0 ? " ▲" : " ▼") : ""))));
+      }, label, h("span.sort-mark", { "aria-hidden": "true" }, sortKey === k ? (dir > 0 ? " ▲" : " ▼") : " ↕")))));
     const body = shown.map(r => h("tr", onRow ? { class: "clickable", onclick: e => { if (e.target.tagName !== "A") onRow(r); } } : {},
       cols.map(([k, label, fn]) => h("td", { "data-label": label }, fn ? fn(r) : r[k]))));
     wrap.replaceChildren(h("table.rowcards", {}, h("thead", {}, thead), h("tbody", {}, body)));
@@ -135,8 +135,14 @@ const FACETS = [["quantity", "Quantity"], ["type", "Device type"], ["metal_group
 
 // What a statistic or quantity code means, from the vocabulary, for tooltips and the glossary.
 const statMeaning = s => (QV.vocab.statistics || {})[s] || "";
+// Plain names for the statistic codes. The code stays in the data and in SQL, the name is what people read.
+const STAT_LABEL = { best: "best device", max_single: "largest single", time_avg: "time average", fit_parameter: "fit parameter",
+  p90: "90th percentile", p10: "10th percentile", single: "single", typical: "typical", reported: "reported", bound: "bound",
+  min: "min", max: "max", median: "median", mean: "mean" };
+const statLabel = s => STAT_LABEL[s] || s;
+const unitText2 = u => (u === "us" ? "µs" : u === "1" ? "" : u || "");
 const quantityMeaning = q => (QV.vocab.quantities || {})[q]?.meaning || "";
-const statCell = r => h("span.term", { title: statMeaning(r.statistic) }, r.statistic);
+const statCell = r => h("span.term", { title: `${r.statistic}: ${statMeaning(r.statistic)}` }, statLabel(r.statistic));
 const quantityCell = r => h("span.term", { title: quantityMeaning(r.quantity) }, r.quantity);
 
 // Search words: every word must match somewhere in the row. Element names also match their symbols.
@@ -183,7 +189,8 @@ route("explore", (main, _args, params) => {
         rowsFor(k).forEach(r => { if (r[k]) counts[r[k]] = (counts[r[k]] || 0) + 1; });
         return h("label", {}, label, h("select", { onchange: e => { state[k] = e.target.value; draw(); } },
           h("option", { value: "" }, "any"),
-          Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(v => h("option", { value: v, selected: v === state[k], title: k === "statistic" ? statMeaning(v) : k === "quantity" ? quantityMeaning(v) : "" }, `${v} (${counts[v]})`))));
+          Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(v => h("option", { value: v, selected: v === state[k], title: k === "statistic" ? statMeaning(v) : k === "quantity" ? quantityMeaning(v) : "" },
+            `${k === "statistic" ? statLabel(v) : v} (${counts[v]})`))));
       }),
       h("label.check", {}, h("input", { type: "checkbox", checked: state.all, onchange: e => { state.all = e.target.checked; draw(); } }), "include superseded values"),
       h("button.link", { type: "button", onclick: () => { FACETS.forEach(([k]) => { state[k] = ""; }); state.text = ""; draw(); } }, "Clear filters"));
@@ -218,18 +225,27 @@ route("explore", (main, _args, params) => {
             h("label.inline", {}, "Colour by ", h("select", { onchange: e => { state.color = e.target.value; drawResults(); } },
               [["metal_group", "base metal"], ["substrate_group", "substrate"], ["type", "device type"], ["statistic", "statistic"], ["tier", "tier"]]
                 .map(([c, l]) => h("option", { value: c, selected: c === state.color }, l)))),
-            h("button.secondary", { type: "button", onclick: () => downloadSVG(chart, `qvault_${q}_by_${state.x}.svg`) }, "Download plot (SVG)"))),
+            h("button.secondary", { type: "button", onclick: () => downloadSVG(chart, `qvault_${q}_by_${X_AXES[state.x].replace(/ /g, "_")}.svg`, {
+              title: `${q}${state.statistic ? ` (${statLabel(state.statistic)})` : ""}${state.type ? `, ${state.type}` : ""}${state.metal_group ? `, ${state.metal_group}` : ""}${state.substrate_group ? `, on ${state.substrate_group}` : ""}, by ${X_AXES[state.x]}`,
+              footer: `Q-Vault ${QV.bundle.commit ? QV.bundle.commit.slice(0, 7) : ""}, built ${String(QV.bundle.built || "").slice(0, 10)}. ${rows.length} values from ${new Set(rows.map(r => r.citekey)).size} papers. ${location.href}`,
+            }) }, "Download plot (SVG)"))),
+        rows.some(r => /resonator|cavity/.test(r.type || "")) && rows.some(r => !/resonator|cavity/.test(r.type || "")) && isTime
+          ? h("p.note.small", {}, h("b", {}, "This plot mixes qubits with resonators or cavities. "), "Their T1 is a photon lifetime, often much longer. Set Device type to compare like with like.")
+          : "",
         Object.keys(stats).length > 1 && !state.statistic
           ? h("p.note.small", {}, h("b", {}, "This plot mixes kinds of value: "), Object.entries(stats).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} (${n})`).join(", "),
             ". A best value and a median are not comparable. Pick one in the Statistic filter to compare like with like.")
           : "",
-        chart);
+        chart,
+        cats ? groupSummary(rows, state.x, cats, isTime) : "");
     } else {
       plot.append(h("p.muted", {}, "Choose one quantity in the filters to plot it."));
     }
     const nPapers = new Set(rows.map(r => r.citekey)).size;
+    const nVerified = rows.filter(r => QV.sourceMap[r.citekey]?.human_verified === "True").length;
     out.replaceChildren(
-      h("div.row", {}, h("p", {}, h("b", {}, rows.length), " values from ", h("b", {}, nPapers), " papers"),
+      h("div.row", {}, h("p", {}, h("b", {}, rows.length), " values from ", h("b", {}, nPapers), " papers. ",
+          h("span.muted", {}, `${nVerified} of them verified by a person.`)),
         h("div.actions", {},
           h("button", { onclick: () => download("qvault_measurements_filtered.csv", toCSV(rows)) }, "Download these rows (CSV)"),
           h("a.small", { href: "#/help?topic=columns" }, "What the columns mean"),
@@ -240,18 +256,43 @@ route("explore", (main, _args, params) => {
         ["citekey", "Paper", r => h("span", {}, paperLink(r.citekey), h("br"), h("small.muted", {}, sourceLabel(r.citekey)))],
         ["device_id", "Device"],
         ["quantity", "Quantity", quantityCell],
-        ["value_si", "Value", r => `${r.qualifier || ""}${fmt(r.value)} ${r.unit === "1" ? "" : r.unit}`],
+        ["value_si", "Value", valueCell],
         ["statistic", "Statistic", statCell],
         ["type", "Type"],
         ["base_metal", "Metal"],
         ["substrate", "Substrate"],
         ["tier", "Tier", r => tierBadge(r.tier)],
+        ["verified", "Verified", r => (QV.sourceMap[r.citekey]?.human_verified === "True" ? "yes" : h("span.muted", { title: "No person has checked this paper's values yet" }, "not yet"))],
         ["data_location", "Where in the paper"],
-        ["source_version", "Version"],
+        ["source_version", "Version", r => h("span", { title: r.source_version === "VoR" ? "VoR: the published version of the paper" : "" }, r.source_version)],
       ].concat(state.all ? [["status", "Status"]] : []), { limit: 50, onRow: r => go(`paper/${r.citekey}`) }));
   };
   draw();
 });
+
+// A value as it reads best: times in one unit chosen from the value, the printed form in the tooltip.
+function valueCell(r) {
+  const printed = `${r.qualifier || ""}${fmt(r.value)} ${unitText2(r.unit)}`.trim();
+  const isTime = ["ns", "us", "ms", "s"].includes(r.unit);
+  const shown = isTime ? `${r.qualifier || ""}${fmtTime(r.value_si)}` : printed;
+  return h("span", { title: isTime && shown !== printed ? `as printed: ${printed}` : "" }, shown, r.uncertainty ? ` ± ${fmt(r.uncertainty)} ${unitText2(r.unit)}` : "");
+}
+
+// Under a plot grouped along x: how many values and papers each group has, and their median.
+function groupSummary(rows, field, cats, isTime) {
+  const fmtV = v => (isTime ? fmtTime(v) : fmt(v));
+  const items = cats.map(c => {
+    const vs = rows.filter(r => (r[field] || "not stated") === c).map(r => Number(r.value_si)).filter(Number.isFinite).sort((a, b) => a - b);
+    const papers = new Set(rows.filter(r => (r[field] || "not stated") === c).map(r => r.citekey)).size;
+    const med = vs.length ? (vs.length % 2 ? vs[(vs.length - 1) / 2] : (vs[vs.length / 2 - 1] + vs[vs.length / 2]) / 2) : null;
+    return { c, n: vs.length, papers, med };
+  });
+  return h("div", {}, h("h3", {}, "Per group"),
+    h("div.table-wrap", {}, h("table.rowcards", {}, h("thead", {}, h("tr", {}, ["Group", "Values", "Papers", "Median"].map(x => h("th", {}, x)))),
+      h("tbody", {}, items.map(i => h("tr", {}, h("td", { "data-label": "Group" }, i.c), h("td", { "data-label": "Values" }, String(i.n)),
+        h("td", { "data-label": "Papers" }, String(i.papers)), h("td", { "data-label": "Median" }, i.med == null ? "" : fmtV(i.med))))))),
+    h("p.small.muted", {}, "The median of the values shown, whatever their statistic unless you pick one. A group with values from one or two papers mostly reflects those papers."));
+}
 
 function exploreSQL(state) {
   const where = [state.all ? null : "status = 'current'"];
@@ -259,11 +300,9 @@ function exploreSQL(state) {
   FACETS.forEach(([k]) => {
     if (!state[k]) return;
     const v = state[k].replace(/'/g, "''");
-    if (k === "metal_group") where.push(`base_metal LIKE '${v}%'`);
-    else if (k === "substrate_group") where.push(`(fab_substrate_material = '${({ silicon: "si", GaAs: "gaas", SiC: "sic" })[v] || v}' OR substrate LIKE '%${v === "silicon" ? "Si" : v}%')`);
-    else where.push(`${k} = '${v}'`);
+    where.push(`${k} = '${v}'`);
   });
-  return `SELECT citekey, device_id, quantity, value, unit, statistic, type, base_metal, substrate, tier, data_location, source_version\nFROM measurements_flat\n${where.filter(Boolean).length ? "WHERE " + where.filter(Boolean).join("\n  AND ") + "\n" : ""}ORDER BY value_si DESC`;
+  return `SELECT citekey, device_id, quantity, value, unit, value_si, statistic, type, metal_group, substrate_group, base_metal, substrate, tier, data_location, source_version\nFROM measurements_flat\n${where.filter(Boolean).length ? "WHERE " + where.filter(Boolean).join("\n  AND ") + "\n" : ""}ORDER BY value_si DESC`;
 }
 
 // ------------------------------------------------------------------ Paper
@@ -308,12 +347,12 @@ route("paper", (main, [key]) => {
     h("h2", { id: "values" }, "Headline values"),
     meas.length ? table(meas, [
       ["device_id", "Device"], ["quantity", "Quantity", quantityCell],
-      ["value_si", "Value", r => `${r.qualifier || ""}${fmt(r.value)}${r.uncertainty ? " ± " + fmt(r.uncertainty) : ""} ${r.unit === "1" ? "" : r.unit}`],
+      ["value_si", "Value", valueCell],
       ["statistic", "Statistic", statCell], ["data_location", "Where"], ["source_version", "Version"], ["status", "Status"],
       ["notes", "Notes", r => noteCell(r.notes)],
       ["", "", r => h("span.row-actions", {},
         simLink(r) ? h("a.chip", { href: simLink(r), title: "Make a synthetic trace from this value and fit it" }, "Simulate") : "",
-        h("a.chip", { href: `#/report?${new URLSearchParams({ source: key, value: `${r.device_id} ${r.quantity} stored as ${r.qualifier || ""}${r.value} ${r.unit === "1" ? "" : r.unit} (${r.statistic}, ${r.data_location}): `, location: r.data_location || "" })}`, title: "Report a problem with this value" }, "Report"))]]) : h("p.muted", {}, "No numbers extracted yet."));
+        h("a.chip", { href: `#/report?${new URLSearchParams({ source: key, value: `${r.device_id} ${r.quantity} stored as ${r.qualifier || ""}${r.value} ${r.unit === "1" ? "" : r.unit} (${r.statistic}, ${r.data_location}): `, location: r.data_location || "" })}`, title: "Report a problem with this value" }, "Report"))]]) : h("p.muted", {}, (rec.series || []).length ? "No single headline values. The numbers are in the figures and tables below." : "No numbers extracted yet."));
   const ds = designSection(key, rec, s), ss = setupSection(key, rec, s);
   if (ds[0]) ds[0].id = "design";
   if (ss[0]) ss[0].id = "setup";
@@ -341,7 +380,7 @@ function paperURL(s, version) {
   return s.arxiv ? `https://arxiv.org/abs/${s.arxiv}` : "#";
 }
 
-const unitText = u => (u && u !== "1" ? ` (${u})` : "");
+const unitText = u => (u && u !== "1" ? ` (${u === "us" ? "µs" : u})` : "");
 
 // One series of a paper as a card: the replotted points, where they are in the paper, the table, and links.
 function figureCard(key, sr, { showPaper = false } = {}) {
@@ -474,34 +513,37 @@ route("sql", (main, _args, params) => {
 route("suggest", (main, _args, params) => {
   const result = h("div");
   const form = h("form.stack", { onsubmit: e => { e.preventDefault(); check(); } },
-    h("label", {}, "DOI, arXiv ID or link", h("input", { name: "identifier", required: true, value: params.get("id") || "", placeholder: "10.1103/PhysRevX.13.041005 or 2301.07848 or https://arxiv.org/abs/2301.07848" })),
+    h("label", {}, "DOI, arXiv ID or link (several are fine, separated by spaces)", h("input", { name: "identifier", required: true, value: params.get("id") || "", placeholder: "10.1103/PhysRevX.13.041005 or 2301.07848 or https://arxiv.org/abs/2301.07848" })),
     h("label", {}, "What data does it report?", h("textarea", { name: "data", rows: 2, placeholder: "For example T1 of 20 transmons in a table, Qi vs photon number" })),
     h("label", {}, "Raw data or dataset link (optional)", h("input", { name: "dataset" })),
     h("label", {}, "Are you an author?", h("select", { name: "author" }, ["No", "Yes", "Yes, and I can share the raw data"].map(o => h("option", {}, o)))),
     h("label", {}, "Anything else? (optional)", h("textarea", { name: "notes", rows: 2 })),
     h("div.actions", {}, h("button", { type: "submit" }, "Check and continue")));
+  // Several identifiers (separated by spaces, commas or new lines) each get their own answer.
   const check = () => {
     const fd = Object.fromEntries(new FormData(form));
-    const [kind, id] = parseIdentifier(fd.identifier);
-    if (!kind) { result.replaceChildren(h("div.notice.error", {}, "That does not look like a DOI, an arXiv ID or a link containing one.")); return; }
+    const ids = fd.identifier.split(/[\s,;]+/).filter(Boolean);
+    result.replaceChildren(...ids.map(one => checkOne(one, fd)));
+  };
+  const checkOne = (raw, fd) => {
+    const [kind, id] = parseIdentifier(raw);
+    if (!kind) return h("div.notice.error", {}, `"${raw}" does not look like a DOI, an arXiv ID or a link containing one.`);
     const hit = findWork(kind, id);
-    if (hit?.where === "qvault") {
-      result.replaceChildren(h("div.notice", {}, `Q-Vault already has this paper as `, paperLink(hit.entry.key), ". To correct or add numbers, ", h("a", { href: `#/edit/${hit.entry.key}` }, "edit its record"), "."));
-      return;
-    }
-    if (hit?.where === "candidates") {
-      result.replaceChildren(h("div.notice", {}, `This paper is already in the intake queue as ${hit.entry.key}, waiting to be curated. `, h("a", { href: `#/edit?new=${hit.entry.key}` }, "Start its record"), " or see the ", h("a", { href: "#/tasks" }, "to-do list"), "."));
-      return;
-    }
-    const url = issueURL("suggest-paper.yml", { identifier: fd.identifier.trim(), data: fd.data, dataset: fd.dataset, author: fd.author, notes: fd.notes }, `Suggest: ${kind === "doi" ? "doi:" : "arXiv:"}${id}`);
+    if (hit?.where === "qvault")
+      return h("div.notice", {}, h("b", {}, `${kind === "doi" ? "DOI" : "arXiv"} ${id}: `), "Q-Vault already has this paper as ", paperLink(hit.entry.key), ". To correct or add numbers, ", h("a", { href: `#/edit/${hit.entry.key}` }, "edit its record"), ".");
+    if (hit?.where === "candidates")
+      return h("div.notice", {}, h("b", {}, `${kind === "doi" ? "DOI" : "arXiv"} ${id}: `), `already in the intake queue as ${hit.entry.key}, waiting to be curated. `, h("a", { href: `#/edit?new=${hit.entry.key}` }, "Start its record"), ".");
+    const look = kind === "doi" ? `https://doi.org/${id}` : `https://arxiv.org/abs/${id}`;
+    const url = issueURL("suggest-paper.yml", { identifier: raw.trim(), data: fd.data, dataset: fd.dataset, author: fd.author, notes: fd.notes }, `Suggest: ${kind === "doi" ? "doi:" : "arXiv:"}${id}`);
     const cli = `python scripts/suggest.py ${id} --note "${(fd.data || "").replace(/"/g, "'")}"`;
-    result.replaceChildren(h("div.notice.ok", {},
-      h("p", {}, h("b", {}, `${kind === "doi" ? "DOI" : "arXiv"} ${id}`), " is not in Q-Vault or the intake queue yet."),
-      h("p", {}, "The button opens a pre-filled suggestion on GitHub. Submitting it there lets the suggestion bot look the paper up and add it to the intake batch, the same as ", h("code", {}, "scripts/suggest.py"), "."),
+    return h("div.notice.ok", {},
+      h("p", {}, h("b", {}, `${kind === "doi" ? "DOI" : "arXiv"} ${id}`), " is not in Q-Vault or the intake queue yet. ",
+        h("a", { href: look, target: "_blank", rel: "noopener" }, "Check the paper first"), " to make sure it is the one you mean and reports coherence or loss data."),
+      h("p", {}, "The button opens a pre-filled suggestion on GitHub in a new tab. Nothing is sent until you press Submit there. The suggestion bot then looks the paper up and adds it to the intake batch, the same as ", h("code", {}, "scripts/suggest.py"), "."),
       h("div.actions", {},
         h("a.button", { href: url, target: "_blank", rel: "noopener" }, "Submit on GitHub"),
         QV_CONFIG.googleFormURL ? h("a.button.secondary", { href: QV_CONFIG.googleFormURL, target: "_blank", rel: "noopener" }, "No GitHub account? Use the Google Form") : null),
-      h("details", {}, h("summary", {}, "Command-line equivalent"), h("pre.code", {}, cli))));
+      h("details", {}, h("summary", {}, "Command-line equivalent"), h("pre.code", {}, cli)));
   };
   main.append(h("h1", {}, "Suggest a paper"),
     h("p.muted", {}, "Point Q-Vault at a paper with superconducting qubit or resonator coherence or loss data. The check below runs on your computer against the current bibliography and intake queue."),
@@ -541,8 +583,8 @@ const TASK_HELP = {
   newer_arxiv: ["A newer arXiv version exists than the one the numbers were read from.", "anyone", "Compare the values in the newer version and supersede any that changed."],
   full_text: ["Only the abstract was read. Read the full text.", "anyone", "Follow the curate guide."],
   qualitative: ["The record has no numbers yet.", "anyone", "Add the paper's values in the editor."],
-  fabrication: ["A device has no fabrication or qubit design record.", "anyone", "Add the blocks from the paper's methods (schema guide, Qubit design and fabrication)."],
-  setup: ["The cryostat wiring of a measured device is not recorded.", "newcomers welcome", "Copy the wiring figure part by part into a setups entry (schema guide, Measurement setups)."],
+  fabrication: ["A device has no fabrication or qubit design record.", "anyone", "Add the blocks from the paper's methods. The editor starts you with a template."],
+  setup: ["The cryostat wiring of a measured device is not recorded.", "newcomers welcome", "Copy the wiring figure part by part into a setups entry. The editor starts you with a template."],
   digitize: ["A figure holds data that is not in Q-Vault yet.", "anyone with a digitizer", "Digitize the figure into a series (scripts/digitize)."],
   human_verify: ["No person has checked this paper's numbers yet.", "a person, not an AI", "Compare every value with the paper, then set human_verified in a review."],
   new_source: ["An accepted paper waits for its record.", "anyone", "Start a record from the intake queue."],
@@ -578,7 +620,7 @@ route("tasks", (main, _args, params) => {
         ["task", "Task", r => h("span.term", { title: (TASK_HELP[r.task] || [""])[0] }, r.task)],
         ["detail", "Detail", r => (r.blocked ? h("span.muted", {}, r.detail) : r.detail || (r.task === "human_verify" ? "Check every value against the paper" : ""))],
         ["", "", r => r.blocked ? h("span.muted", {}, "not possible from open sources")
-          : QV.sourceMap[r.citekey] ? h("a", { href: `#/edit/${r.citekey}` }, "edit") : QV.candidates.some(c => c.key === r.citekey) ? h("a", { href: `#/edit?new=${r.citekey}` }, "start record") : ""]]));
+          : QV.sourceMap[r.citekey] ? h("a", { href: `#/edit/${r.citekey}${["setup", "fabrication"].includes(r.task) ? "?add=" + r.task : ""}` }, r.task === "setup" ? "add setup" : r.task === "fabrication" ? "add fabrication" : "edit") : QV.candidates.some(c => c.key === r.citekey) ? h("a", { href: `#/edit?new=${r.citekey}` }, "start record") : ""]]));
   } else if (tab === "intake") {
     main.append(h("p", {}, "Papers accepted from suggestions and waiting for their numbers. ", h("a", { href: ghURL("pulls?q=is%3Apr+is%3Aopen+Intake+batch"), target: "_blank", rel: "noopener" }, "Suggestions not yet accepted"), " sit in the open Intake batch pull request."),
       table(QV.candidates.map(c => ({ key: c.key, title: plainBib(c.fields.title), year: c.fields.year || "", id: bibIds(c.fields).doi || bibIds(c.fields).aid, note: c.fields.qv_suggestion_note || "" })), [
@@ -640,7 +682,11 @@ const COLUMN_HELP = [
   ["status", "current, or superseded when a later reading of the paper corrected it. Superseded values are kept for the record."],
   ["data_location, source_version", "Where in the paper the number is, and in which exact version (arXiv vN, or VoR for the published version)."],
   ["tier", "How the number was obtained: A raw data refit, B full text, C read off a figure, D abstract only."],
-  ["base_metal, substrate", "The device's metal and substrate as the paper describes them, free text. To group, use fab_base_film_material and fab_substrate_material, or the Base metal and Substrate filters in Explore."],
+  ["base_metal, substrate", "The device's metal and substrate as the paper describes them, free text."],
+  ["metal_group, substrate_group", "The same, grouped for filtering and statistics: the metal's element (Nb for 'Nb (Ta-capped)') and the substrate material (silicon, sapphire ...). Explore's Base metal and Substrate filters use these."],
+  ["architecture, base_metal_phase, junction_stack, junction_method, n_devices, freq_GHz_min, freq_GHz_max, device_notes", "The device entry as the paper describes it: 2D or 3D, metal phase, junction stack and method, how many devices the entry covers, its frequency range, and notes."],
+  ["labels", "For a value that summarises some sub-devices of an entry, which ones."],
+  ["series_id, kind, method, label, x, x_unit, x_si, x_variable", "Table and curve points (series CSV): the series, whether it is a sweep or one point per device, read from a table or digitized, the point's device label, and its x value."],
   ["fab_*", "The device's fabrication record: substrate, base film, patterning, junction, treatments after patterning and packaging, one column per field."],
   ["qubit_*", "The qubit design record: tunability, junction configuration, capacitor geometry, readout and so on."],
   ["temperature_mK, freq_GHz, photon_number, power_dBm, flux_Phi0, n_pulses, days_after_fab", "Measurement conditions the paper states for the value, empty when it does not."],
@@ -712,7 +758,7 @@ route("help", (main, _args, params) => {
     h("p", {}, "The site is a folder of static files with no server behind it. Therefore the same folder works from a web host, from a downloaded zip, or straight from a clone after ", h("code", {}, "python scripts/build.py"), " by opening ", h("code", {}, "web/index.html"), ". Only the Check button needs the internet, to fetch Python once, and GitHub runs the same check on every pull request anyway."),
     h("p.muted", {}, `This copy was built from commit ${QV.bundle.commit || "unknown"} on ${QV.bundle.built}.`));
   const topic = params.get("topic");
-  if (topic) document.getElementById(topic)?.scrollIntoView();
+  if (topic) requestAnimationFrame(() => document.getElementById(topic)?.scrollIntoView());
 });
 
 route("notfound", main => main.append(h("h1", {}, "Page not found"), h("p", {}, h("a", { href: "#/" }, "Go to the start page"))));

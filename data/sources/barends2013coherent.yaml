@@ -137,6 +137,51 @@ measurements:
   labels: [S8W8]
   notes: About 30 frequency regions per GHz with reduced T1 (below 8 us) in the swap spectroscopy from 4 to 6 GHz of the
     S,W = 8,8 um qubit. These are regions of short T1, not individually resolved splittings
+- device: D1
+  quantity: f01
+  value: 6
+  unit: GHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (device and measurement paragraph)
+  notes: Ground to excited transition frequencies around 6 GHz when unbiased.
+- device: D1
+  quantity: anharmonicity
+  value: 230
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (device and measurement paragraph)
+  notes: Nonlinearities around 230 MHz, printed as a magnitude.
+- device: D1
+  quantity: EJ_EC
+  value: 95
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (device and measurement paragraph)
+- device: D1
+  quantity: f_readout
+  value: 6.4
+  unit: GHz
+  statistic: min
+  data_location: Main text (device and measurement paragraph)
+  notes: Readout resonator frequencies 6.4 to 6.7 GHz. The loaded Q is 1e4.
+- device: D1
+  quantity: f_readout
+  value: 6.7
+  unit: GHz
+  statistic: max
+  data_location: Main text (device and measurement paragraph)
+  notes: Upper end of the 6.4 to 6.7 GHz readout range.
+- device: D1
+  quantity: g_qr
+  value: 40
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (device and measurement paragraph)
+  notes: Resonator-qubit coupling strength of approximately 40 MHz.
 series:
 - id: S1
   device: D1

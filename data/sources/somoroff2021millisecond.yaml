@@ -141,6 +141,73 @@ measurements:
   statistic: max
   data_location: Main text and Fig. 4(b) caption
   notes: Upper end of the same range
+- device: D1
+  quantity: f01
+  value: 163
+  unit: MHz
+  statistic: single
+  data_location: Main text (device paragraph)
+  conditions: {flux_Phi0: 0.5}
+  notes: omega01/2pi at half flux quantum.
+- device: D1
+  quantity: EC
+  value: 1.08
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplementary Note 1, Eq. (S1)
+  notes: From a fit of two-tone spectroscopy versus flux with the fluxonium Hamiltonian.
+- device: D1
+  quantity: EL
+  value: 0.64
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplementary Note 1, Eq. (S1)
+  notes: From a fit of two-tone spectroscopy versus flux with the fluxonium Hamiltonian.
+- device: D1
+  quantity: EJ
+  value: 5.57
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplementary Note 1, Eq. (S1)
+  notes: From a fit of two-tone spectroscopy versus flux with the fluxonium Hamiltonian.
+- device: D1
+  quantity: f_readout
+  value: 7.54
+  unit: GHz
+  statistic: single
+  data_location: Supplementary Note 2A
+  notes: Fundamental mode of the 3D copper readout cavity.
+- device: D1
+  quantity: g_qr
+  value: 40
+  unit: MHz
+  statistic: single
+  data_location: Supplementary Note 2A
+  notes: Qubit to cavity coupling strength g/2pi.
+- device: D1
+  quantity: kappa
+  value: 20.2
+  unit: MHz
+  statistic: single
+  data_location: Supplementary Note 2A
+  notes: Cavity linewidth from transmission measurements.
+- device: D1
+  quantity: chi
+  value: 1.3
+  unit: MHz
+  statistic: single
+  data_location: Main text, Supplementary Note 2A
+  conditions: {flux_Phi0: 0.5}
+  notes: The dispersive shift chi01/2pi the qubit induces on the cavity, calibrated from the angle between the 0 and 1
+    blobs (chi01/kappa = 0.064). The paper does not say whether it is half or the whole 0-1 resonator shift.
+- device: D1
+  quantity: T_eff
+  value: 25
+  unit: mK
+  statistic: single
+  data_location: Main text, Supplementary Note 2A
+  notes: Qubit temperature from a fit of the equilibrium populations of 0 and 1 in single-shot histograms. The readout
+    cavity mode temperature is about 45 mK.
 series:
 - id: S1
   device: D1

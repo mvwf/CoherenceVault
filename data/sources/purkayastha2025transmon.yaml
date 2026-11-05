@@ -248,6 +248,41 @@ measurements:
   data_location: Section III
   labels: [A]
   notes: Upper end of the same estimated range
+- device: D1
+  quantity: f_readout
+  value: 8.182
+  unit: GHz
+  statistic: single
+  data_location: Section II
+  labels: [A]
+  notes: Bare readout resonator frequency of qubit A.
+- device: D1
+  quantity: f_readout
+  value: 7.706
+  unit: GHz
+  statistic: single
+  data_location: Section II
+  labels: [B]
+  notes: Bare readout resonator frequency of qubit B. Both qubits share the design except for this frequency
+    (Supplement S6).
+- device: D1
+  quantity: EC
+  value: 380
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Section II
+  notes: Designed charging energy Ec/h = e^2/2C of both qubits. The paper notes that the measured anharmonicity can be
+    considerably lower than this design value.
+- device: D1
+  quantity: anharmonicity
+  value: 192
+  unit: MHz
+  statistic: single
+  data_location: Section II, Fig. 1(d) inset
+  labels: [A]
+  notes: From the two-photon f02/2 line next to f01 in the Fig. 1(d) inset, printed as a magnitude. The paper says it
+    is tunable with the gate voltage.
 pending_figures:
 - figure: Fig. 3a
   what: T1 of Qubit A vs side gate voltage
@@ -263,3 +298,11 @@ pending_figures:
   what: Repeated T1 of Qubit A over time at 3.481 GHz
 - figure: Supplement Fig. S6c-d
   what: T1, T2* and T2E of Qubit B vs qubit frequency
+resources:
+- id: R1
+  kind: raw_data
+  availability: open
+  url: https://doi.org/10.5281/zenodo.16732149
+  license: not_stated
+  description: Data and code beyond what the main text and supplement show, on Zenodo.
+  data_location: Section IX, Data availability

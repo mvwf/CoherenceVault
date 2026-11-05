@@ -215,14 +215,14 @@ def parameter_rows(key: str, s: dict) -> list[dict]:
         if x.get("status", "current") != "current" or x.get("kind") != "per_device":
             continue
         for p in series_points(key, x):
-            if not p.get("qualifier"):
+            if p.get("qualifier") in (None, "", "~"):
                 lb = p.get("label")
                 lb = str(int(lb)) if isinstance(lb, float) and lb.is_integer() else str(lb)
                 put(x["device"], lb, x["quantity"], p.get("value"), x["unit"], x.get("statistic", "single"),
                     f"{x['id']} {x.get('data_location', '')}")
     devs = {d["id"]: d for d in s.get("devices") or []}
     for m in s.get("measurements") or []:
-        if m.get("status", "current") != "current" or m.get("qualifier"):
+        if m.get("status", "current") != "current" or m.get("qualifier") in ("<", ">"):
             continue
         d = devs.get(m.get("device")) or {}
         labs = [str(x) for x in m.get("labels") or []]

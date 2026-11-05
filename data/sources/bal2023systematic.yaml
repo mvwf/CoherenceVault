@@ -126,3 +126,17 @@ measurements:
   unit: us
   statistic: best
   data_location: Abstract
+  source_version: arXiv:2304.13257v3
+  status: superseded
+  notes: Tagged best, but the source means the largest single measurement. Replaced by the max_single entry below.
+- device: D1
+  quantity: T1
+  value: 600
+  unit: us
+  statistic: max_single
+  qualifier: '~'
+  data_location: Abstract, Fig. 4b and 4c
+  notes: 'Abstract: "maximum values up to 600 us". Fig. 4b shows T1 measured repeatedly over 70 h on one Geometry B
+    qubit (mean 323 us), and Fig. 4c the single decay curve with T1 = 586 us. The text reports several individual
+    measurements above 550 us.'
+  source_version: VoR

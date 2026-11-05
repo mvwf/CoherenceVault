@@ -4,7 +4,7 @@ institution: University of Maryland
 key_variable: Fluxonium design
 curation:
   source_read: arXiv abstract
-  source_version: arXiv:1810.11006
+  source_version: arXiv:1810.11006v1
   tier: D
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -81,3 +81,16 @@ measurements:
   qualifier: '>'
   data_location: Abstract
   notes: One device
+  source_version: arXiv:1810.11006v1
+  status: superseded
+- device: D1
+  quantity: T2
+  value: 400
+  unit: us
+  statistic: best
+  qualifier: '>'
+  data_location: Abstract, Sec. III (Experiment)
+  notes: 'One device (device I). The VoR abstract says T2 > 400 us where arXiv v1 said T2 > 300 us. Sec. III says
+    the second longest, T2 > 300 us, is device C. Protocol not named in the abstract, the main text measures with
+    echo pulses.'
+  source_version: VoR

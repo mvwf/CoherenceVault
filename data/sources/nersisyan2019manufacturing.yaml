@@ -4,7 +4,7 @@ institution: Rigetti
 key_variable: Substrate HMDS, etch profile and junction contact
 curation:
   source_read: arXiv full text (ar5iv)
-  source_version: arXiv:1901.08042
+  source_version: arXiv:1901.08042v1
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -205,3 +205,16 @@ measurements:
   statistic: best
   uncertainty: 19
   data_location: Main text
+  status: superseded
+  notes: Assigned to the wrong device. The two 114 us qubits sit on a medium-overlay device of the Qd2 to Qd4 group,
+    not the bandage group. Replaced by the D2 entry below.
+- device: D2
+  quantity: T1
+  value: 114
+  unit: us
+  statistic: best
+  uncertainty: 19
+  data_location: Sec. II C (Optimizing metal-metal interface)
+  notes: 'Two qubits on one medium-overlay device "each have T1 = 114 +- 19 us". That device averages T1 = 86 +- 33 us
+    and the medium-overlay group averages 70 +- 22 us, which is the D2 group (Qd2 to Qd4, HMDS, tapered etch).'
+  source_version: arXiv:1901.08042v1

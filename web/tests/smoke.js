@@ -12,7 +12,9 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   "#/simulate?kind=s21&value=1000000&freq=5", "#/fabrication", "#/fabrication?f=fab_junction_method&v=overlap",
   "#/paper/vandamme2024advanced", "#/setups", "#/paper/joshi2026beta", "#/parameters", "#/parameters?kind=qubits",
   "#/paper/deng2022titanium", "#/levels", "#/levels?kind=fluxonium&EJ=3&EC=0.84&EL=1&flux=0.5&src=nguyen2018high|D1|A",
-  "#/fablab", "#/fablab?key=place2020new&dev=D1&step=8", "#/fablab?jj=manhattan"];
+  "#/fablab", "#/fablab?key=place2020new&dev=D1&step=8", "#/fablab?jj=manhattan",
+  "#/compare", "#/compare?pins=bal2023systematic~D1,place2020new~D1,deng2022titanium~D1&q=T1",
+  "#/compare?pins=bal2023systematic~D1,bland2025transmons~D1&q=Q&scope=all&style=ecdf&convert=1&diff=1&details=1"];
 
 (async () => {
   const browser = await chromium.launch();
@@ -26,6 +28,20 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
     if (failed) errors.push(`${r}: ${failed}`);
     console.log(`ok ${r}`);
   }
+  // The compare tray: a pin on a paper page shows the tray button, and the Compare page draws the pinned device.
+  await page.goto(base + "#/compare?pins=");
+  await page.evaluate(() => { QV.tray = []; saveTray(); });
+  await page.goto(base + "#/paper/place2020new");
+  await page.waitForTimeout(300);
+  await page.click("button.pin >> nth=0");
+  const pill = await page.evaluate(() => !document.getElementById("tray-pill").hidden && document.getElementById("tray-pill").innerText);
+  await page.goto(base + "#/compare");
+  await page.waitForTimeout(400);
+  const cards = await page.evaluate(() => document.querySelectorAll(".tray-card").length);
+  const dots = await page.evaluate(() => document.querySelectorAll(".compare-overlay circle.dot").length);
+  if (!pill || cards !== 1 || dots < 1) errors.push(`compare tray: pill ${pill}, ${cards} cards, ${dots} dots`);
+  else console.log(`ok compare tray (${pill}, ${dots} points)`);
+
   // The theme switch: Arena is the default, the button cycles all five themes, and ?theme= picks one.
   await page.goto(base + "#/");
   await page.waitForTimeout(300);

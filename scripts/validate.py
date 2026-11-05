@@ -115,6 +115,8 @@ def typed_ok(a: dict, v) -> bool:
         return isinstance(v, str) and v.strip() != ""
     if t == "list":
         return isinstance(v, list) and bool(v) and all(x in a.get("values", []) for x in v)
+    if t == "text_list":
+        return isinstance(v, list) and bool(v) and all(isinstance(x, str) and x.strip() for x in v)
     return v in a.get("values", [])
 
 
@@ -158,6 +160,51 @@ def check_fabrication(stem: str, d: dict, vocab: dict, E) -> None:
     for name in secs:
         if name in f:
             check_fields(secs[name], f[name], f"{tag} {name}", lambda m: E(stem, m))
+
+
+def check_setups(stem: str, s: dict, devs: dict, vocab: dict, E) -> None:
+    """The record's `setups` list: cryostat wiring, each line a list of parts in signal order."""
+    setups = s.get("setups")
+    if not isinstance(setups, list) or not setups:
+        E(stem, "setups: must be a non-empty list")
+        return
+    part_spec = {**vocab["setup_part_fields"],
+                 "stage": {"type": "enum", "values": list(vocab["setup_stages"])},
+                 "part": {"type": "enum", "values": list(vocab["setup_parts"])}}
+    ids = set()
+    for i, w in enumerate(setups):
+        tag = f"setup {w.get('id', i) if isinstance(w, dict) else i}"
+        check_fields(vocab["setup_fields"], w, tag, lambda m: E(stem, m), skip=("lines",))
+        if not isinstance(w, dict):
+            continue
+        check_located(w, tag, lambda m: E(stem, m))
+        if not w.get("id") or w.get("id") in ids:
+            E(stem, f"{tag}: needs a unique id (W1, W2, ...)")
+        ids.add(w.get("id"))
+        for d in w.get("devices") or []:
+            if d not in devs:
+                E(stem, f"{tag}: unknown device '{d}'")
+        if not w.get("devices"):
+            E(stem, f"{tag}: needs devices, the device ids measured in this setup")
+        lines = w.get("lines")
+        if not isinstance(lines, list) or not lines:
+            E(stem, f"{tag}: needs lines, each with a role and its parts")
+            continue
+        for j, ln in enumerate(lines):
+            lt = f"{tag} line {j}"
+            check_fields(vocab["setup_line_fields"], ln, lt, lambda m: E(stem, m), skip=("parts",))
+            if not isinstance(ln, dict):
+                continue
+            if "role" not in ln:
+                E(stem, f"{lt}: needs a role")
+            parts = ln.get("parts")
+            if not isinstance(parts, list) or not parts:
+                E(stem, f"{lt}: needs parts, listed in signal order")
+                continue
+            for k, pt in enumerate(parts):
+                check_fields(part_spec, pt, f"{lt} part {k}", lambda m: E(stem, m))
+                if isinstance(pt, dict) and not ("stage" in pt and "part" in pt):
+                    E(stem, f"{lt} part {k}: needs stage and part")
 
 
 def check_series(stem: str, s: dict, devs: dict, vocab: dict, E, W) -> None:
@@ -378,6 +425,8 @@ def main() -> int:
             elif lbs is not None:
                 d["labels"] = [str(x) for x in lbs]
 
+        if "setups" in s:
+            check_setups(stem, s, devs, vocab, E)
         if not s.get("measurements") and not s.get("series"):
             W(stem, "no measurements (qualitative source)")
         peak = defaultdict(lambda: defaultdict(float))

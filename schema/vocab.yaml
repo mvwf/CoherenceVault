@@ -153,6 +153,10 @@ qubit_fields:
   readout:            {type: enum, values: [planar_resonator, 3d_cavity, other], meaning: What the qubit is read out through}
   purcell_filter:     {type: boolean, meaning: Readout through a Purcell filter}
   regime:             {type: text, meaning: Operating regime in the source's words, for example offset-charge sensitive, EJ/EC 16 to 28}
+  pad_length_um:      {type: number, meaning: Length of each capacitor pad or arm along the junction axis, as designed}
+  pad_width_um:       {type: number, meaning: Width of each capacitor pad or arm across the junction axis, as designed}
+  pad_gap_um:         {type: number, meaning: Gap between the two pads, or between pad and ground for a single pad}
+  n_array_junctions:  {type: number, meaning: Number of junctions in the superinductance array}
   details:            {type: text, meaning: Other design facts in the source's words}
 
 # Fabrication. An optional `fabrication` mapping on any device, made of the sections below plus
@@ -211,3 +215,60 @@ fabrication_fields:
   source_version: {type: text, meaning: Version read when it differs from curation.source_version}
   facility:       {type: text, meaning: Cleanroom or foundry that made the device}
   notes:          {type: text}
+
+# Measurement setup. An optional `setups` list on a record, one entry per cryostat wiring the source
+# describes (usually a wiring figure in the supplement). Each line lists its parts in signal order: from
+# room temperature down to the sample for input lines, from the sample up for output lines. The website
+# draws a cryostat diagram from this. Sums such as the total attenuation of a line are drawn, never stored.
+setup_stages:
+  room_temperature: Outside the cryostat, only when the source draws it inside the wiring figure
+  50K: First pulse-tube stage (40 to 70 K)
+  4K: Second pulse-tube stage, where the HEMT usually sits
+  still: Still plate, about 1 K
+  cold_plate: Cold plate or intermediate plate, about 100 mK
+  mxc: Mixing-chamber plate
+  sample: Inside the sample shield, next to the device
+  not_stated: The source names the part but not the stage it sits on
+setup_fields:
+  id:                  {type: text, meaning: Setup id, W1, W2, ... (required)}
+  devices:             {type: text_list, meaning: Device ids measured in this setup (required)}
+  fridge:              {type: text, meaning: Cryostat make and model as the source gives it}
+  base_temperature_mK: {type: number, meaning: Stated base or mixing-chamber temperature}
+  shielding:           {type: list, values: [mu_metal, cryoperm, magnetic_shield, superconducting_shield, ir_shield, light_tight, other], meaning: Shields around the sample, magnetic_shield when the material is not given}
+  data_location:       {type: text, meaning: Where in the source the wiring is drawn or described (required)}
+  source_version:      {type: text, meaning: Version read when it differs from curation.source_version}
+  details:             {type: text}
+  notes:               {type: text}
+setup_line_fields:
+  role:     {type: enum, values: [input, drive, readout_input, output, flux, pump, other], meaning: input when one line carries both drive and readout}
+  label:    {type: text, meaning: The line's name in the figure, for example IN or XY}
+  count:    {type: number, meaning: Number of identical lines of this kind}
+  stated_attenuation_dB: {type: number, meaning: Total attenuation of the line as the source states it, often the only number given}
+  details:  {type: text}
+setup_parts:
+  attenuator:          Fixed cryogenic attenuator (give dB)
+  lowpass_filter:      Low-pass filter, including radiation-drain filters (give cutoff_GHz when stated)
+  highpass_filter:     High-pass filter
+  bandpass_filter:     Band-pass filter
+  ir_filter:           Eccosorb or other infrared absorbing filter
+  dc_block:            DC block
+  bias_tee:            Bias tee
+  directional_coupler: Directional coupler (give dB)
+  isolator:            Isolator
+  circulator:          Circulator
+  switch:              Microwave switch
+  jpa:                 Josephson parametric amplifier or converter (JPA, JPC, IMPA, SNAIL)
+  twpa:                Travelling-wave parametric amplifier
+  hemt:                HEMT amplifier
+  amplifier:           Other amplifier (give details)
+  other:               Anything else, say what in details
+setup_part_fields:
+  stage:      {type: enum, meaning: Where the part sits, one of setup_stages (required)}
+  part:       {type: enum, meaning: What the part is, one of setup_parts (required)}
+  dB:         {type: number, meaning: Stated attenuation or coupling in dB (positive)}
+  cutoff_GHz: {type: number, meaning: Stated cutoff of a filter}
+  gain_dB:    {type: number, meaning: Stated gain of an amplifier}
+  count:      {type: number, meaning: Identical parts in a row, for example 2 isolators}
+  model:      {type: text, meaning: Maker and model as the source gives it}
+  optional:   {type: boolean, meaning: Present only for some measurements, say which in details}
+  details:    {type: text}

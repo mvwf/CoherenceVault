@@ -21,6 +21,9 @@ databases:
       devices:
         description: One row per device entry, with its qubit design (qubit_*) and fabrication (fab_*) as recorded from the paper.
         facets: [type, fab_substrate_material, fab_base_film_deposition, fab_junction_method, qubit_tunability]
+      setup_parts:
+        description: One row per part of each recorded cryostat wiring line, in signal order (position), with its stage.
+        facets: [role, stage, part, fridge]
       sources:
         description: One row per paper, with bibliographic and provenance fields.
         facets: [qv_status, tier, qv_vor_checked, human_verified]
@@ -74,6 +77,15 @@ databases:
           FROM measurements_flat
           WHERE quantity = 'T1' AND status = 'current' AND fab_data_location IS NOT NULL
           GROUP BY citekey, device_id ORDER BY best_T1_us DESC
+      input_attenuation:
+        title: Attenuation on each input line, the listed attenuators and the paper's own total
+        sql: |-
+          SELECT citekey, setup_id, devices, line_label, role, SUM(CASE WHEN part = 'attenuator' AND optional IS NULL THEN dB END) AS listed_dB,
+                 MAX(stated_attenuation_dB) AS stated_dB, fridge
+          FROM setup_parts
+          WHERE role != 'output'
+          GROUP BY citekey, setup_id, line
+          ORDER BY citekey, setup_id
       qubit_types:
         title: Qubit types and design choices, one row per qubit entry
         sql: |-

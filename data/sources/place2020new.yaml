@@ -218,6 +218,37 @@ devices:
   - label: 'Si1'
     physical: 'Si1'
     attributes: {geometry: double_pad, purcell_filter: true, al_coated_enclosure: true, mylar_shielding: true, piranha_clean: false, substrate_etch: false, enclosure_lid_removed: false, thin_al_layer: false}
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  shielding: [superconducting_shield, mu_metal, ir_shield]
+  details: 'Methods: "the setup used to measure a majority of the devices", which ones is not stated. Base temperature
+    about 9 to 20 mK (the 9 above is the low end). Qubit and PCB wrapped in aluminized Mylar inside an aluminum can
+    lined with Eccosorb CR or Stycast, inside a mu-metal can, both wrapped in Mylar. Measured in reflection, so input
+    and output meet at a circulator above the device. Cavity and qubit drives are combined at room temperature into
+    one input line. Stages are read from the figure, where parts sit between dashed plate lines (300 K, 4 K, 700 mK,
+    15 mK). Each part is assigned to the colder plate below it, except the HEMT, which the Methods places at 4 K.'
+  data_location: Methods (Measurement setup), Supplementary Figure 6
+  lines:
+  - role: input
+    label: Cavity and qubit drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: circulator, model: Raditek RADC-4-8-cryo-0.01-4K-S23-1WR-ss-Cu-b, details: Routes the input to
+        the device and the reflected signal to the output line}
+    - {stage: sample, part: ir_filter, model: Eccosorb CR110 epoxy, details: On the device port shared by input and output}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: isolator, count: 2, model: Quinstar QCI-075900XM00}
+    - {stage: still, part: highpass_filter, cutoff_GHz: 6, details: Drawn between the 4 K and 700 mK plates}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNC4_8C}
+    details: The reflected signal leaves through the circulator on the input line. Superconducting wires run between
+      the isolators and the HEMT (Methods).
 measurements:
 - device: D1
   quantity: T1

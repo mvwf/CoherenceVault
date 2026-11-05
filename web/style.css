@@ -332,3 +332,59 @@ ul.bars li > a:hover, ul.bars li > a:focus-visible { background: var(--panel); }
   dl.fab-dl { grid-template-columns: 1fr; gap: 0; }
   dl.fab-dl dd { margin-bottom: 4px; }
 }
+
+/* Drawn diagrams (diagrams.js): cryostat wiring, design and junction sketches. Ink and fills use the theme tokens. */
+.setup-cards { display: grid; gap: 16px; margin-bottom: 8px; }
+.setup-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+.setup-card header h3 { margin: 0 0 2px; }
+.setup-body { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 760px) { .setup-body { grid-template-columns: 1fr; } }
+.cryostat-wrap { overflow-x: auto; }
+svg.cryostat { width: 100%; max-width: 460px; height: auto; display: block; }
+.cry-plate { stroke: var(--border-strong); stroke-width: 2; }
+.cry-plate.unknown { stroke-dasharray: 5 4; }
+.cry-stage { fill: var(--muted); font-size: 11px; }
+.cry-shield { fill: var(--panel); stroke: var(--border-strong); stroke-dasharray: 4 3; }
+.cry-wire { stroke: var(--text); stroke-width: 1.5; }
+.cry-arrow { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.cry-line { fill: var(--text); font-size: 12px; font-weight: 600; }
+.cry-box { fill: var(--surface); stroke: var(--text); stroke-width: 1.2; }
+.cry-box.filt { fill: var(--panel); }
+.cry-amp { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.cry-glyph { fill: none; stroke: var(--text); stroke-width: 1.2; }
+.cry-text { fill: var(--text); font-size: 10.5px; }
+.cry-part.optional .cry-box, .cry-part.optional .cry-amp { stroke-dasharray: 3 2; }
+.cry-part.optional text { fill: var(--muted); }
+.cry-chip { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
+.cry-chip-text { fill: var(--text); font-size: 11px; }
+.cry-sum { fill: var(--muted); font-size: 11px; }
+details.parts h5 { margin: 10px 0 2px; }
+details.parts ol { margin: 0; padding-left: 20px; }
+.setup-gallery, .design-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.setup-thumb, .design-thumb { display: block; color: inherit; text-decoration: none; padding: 12px; }
+.setup-thumb:hover, .design-thumb:hover { border-color: var(--accent); }
+.setup-thumb p, .design-thumb p { margin: 4px 0 0; }
+.sketches { display: flex; flex-wrap: wrap; gap: 16px; margin: 4px 0 6px; }
+.sketches figure { margin: 0; }
+svg.sketch { width: 280px; max-width: 100%; height: auto; display: block; }
+.design-thumb svg.sketch { width: 100%; }
+svg.jj-sketch { width: 150px; height: auto; display: block; }
+.sk-ground { fill: var(--panel); stroke: var(--border); }
+.sk-metal { fill: var(--surface); stroke: var(--text); stroke-width: 1.2; }
+.sk-metal.top { fill-opacity: 0.6; }
+.sk-ring { fill: none; stroke: var(--text); stroke-width: 10; stroke-opacity: 0.85; }
+.sk-cavity { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.sk-unknown { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+.sk-note { fill: var(--muted); font-size: 10.5px; }
+.sk-wire { fill: none; stroke: var(--text); stroke-width: 1.4; }
+.sk-loop { fill: none; stroke: var(--text); stroke-width: 1.4; }
+.sk-jj-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+.sk-jj-x { stroke: var(--accent); stroke-width: 1.4; }
+.sk-jj-small { fill: var(--accent-soft); stroke: var(--accent); }
+.sk-junction-wide { fill: var(--accent); fill-opacity: 0.35; stroke: var(--accent); }
+.sk-filter { fill: var(--panel); stroke: var(--text); }
+.jj-l1 { fill: var(--surface); stroke: var(--text); }
+.jj-l2 { fill: var(--surface); stroke: var(--text); fill-opacity: 0.7; }
+.jj-l2.gate { fill: var(--panel); stroke-dasharray: 3 2; }
+.jj-ov { fill: var(--accent); stroke: var(--accent); }
+.jj-bridge { fill: none; stroke: var(--muted); stroke-dasharray: 2 2; }

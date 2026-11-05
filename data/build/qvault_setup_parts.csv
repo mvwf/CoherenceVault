@@ -1,0 +1,52 @@
+citekey,setup_id,devices,fridge,base_temperature_mK,shielding,line,role,line_label,line_count,stated_attenuation_dB,position,stage,part,dB,cutoff_GHz,gain_dB,count,model,optional,details,data_location,source_version
+bal2023systematic,W1,D1,,,magnetic_shield; ir_shield,1,input,,,52,1,mxc,switch,,,,,,,Cryogenic switch on the mixing stage selects the qubit,Supplementary Methods (Qubit Measurement Setup and Method),VoR
+bal2023systematic,W1,D1,,,magnetic_shield; ir_shield,1,input,,,52,2,sample,ir_filter,,,,,Eccosorb,,,Supplementary Methods (Qubit Measurement Setup and Method),VoR
+bal2023systematic,W1,D1,,,magnetic_shield; ir_shield,2,output,,,,1,sample,ir_filter,,,,,Eccosorb,,,Supplementary Methods (Qubit Measurement Setup and Method),VoR
+bal2023systematic,W1,D1,,,magnetic_shield; ir_shield,2,output,,,,2,mxc,switch,,,,,,,,Supplementary Methods (Qubit Measurement Setup and Method),VoR
+bal2023systematic,W1,D1,,,magnetic_shield; ir_shield,2,output,,,,3,not_stated,isolator,,,,3,,,60 dB isolation in total,Supplementary Methods (Qubit Measurement Setup and Method),VoR
+bal2023systematic,W1,D1,,,magnetic_shield; ir_shield,2,output,,,,4,4K,hemt,,,,,,,On the 3K stage,Supplementary Methods (Qubit Measurement Setup and Method),VoR
+bal2023systematic,W2,D1,,10,superconducting_shield; cryoperm; ir_shield,1,input,,,76,1,not_stated,lowpass_filter,,7.65,,,,,,Supplementary Methods (Qubit Measurement Setup and Method),VoR
+bal2023systematic,W2,D1,,10,superconducting_shield; cryoperm; ir_shield,2,output,,,,1,4K,hemt,,,,,,,,Supplementary Methods (Qubit Measurement Setup and Method),VoR
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,1,50K,attenuator,0,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,2,4K,attenuator,10,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,3,still,attenuator,20,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,4,cold_plate,attenuator,0,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,5,mxc,attenuator,10,,,,Quantum Microwave QMC-CRYOATT,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,6,mxc,attenuator,10,,,,XMA 4880-5523-10-CRYO,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,7,mxc,attenuator,10,,,,Quantum Microwave QMC-CRYOATT,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,8,mxc,attenuator,6,,,,Quantum Microwave QMC-CRYOATT,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,9,mxc,lowpass_filter,,12,,,K&L 6L250-12000/T26000,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,10,mxc,lowpass_filter,,,,,Quantum Microwave HERD-1MF,,High-energy radiation-drain filter,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,11,sample,ir_filter,,,,,Quantum Microwave QMC-CRYOIRF-002,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,2,output,OUT,,,1,sample,ir_filter,,,,,Quantum Microwave QMC-CRYOIRF-002,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,2,output,OUT,,,2,mxc,lowpass_filter,,12,,,K&L 6L250-12000/T26000,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,2,output,OUT,,,3,mxc,highpass_filter,,6.35,,,Mini-Circuits VHF-6010+,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,2,output,OUT,,,4,mxc,isolator,,,,2,Low Noise Factory LNF-ISC4_8A,,22 dB isolation each,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,2,output,OUT,,,5,mxc,twpa,,,,,MIT Lincoln Laboratory,1,"Used for some qubit measurements, in its own magnetic shield","Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,2,output,OUT,,,6,mxc,isolator,,,,2,Low Noise Factory LNF-ISC4_8A,1,Follow the TWPA when it is installed,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,2,output,OUT,,,7,4K,hemt,,,,,Low Noise Factory LNC4_8F,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,,1,50K,attenuator,0,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,,2,4K,attenuator,10,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,,3,still,attenuator,20,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,,4,cold_plate,attenuator,0,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,,5,mxc,attenuator,10,,,,Quantum Microwave QMC-CRYOATT,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,,6,mxc,attenuator,10,,,,XMA 4880-5523-10-CRYO,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,,7,mxc,attenuator,10,,,,Quantum Microwave QMC-CRYOATT,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,,8,mxc,attenuator,6,,,,Quantum Microwave QMC-CRYOATT,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,,9,mxc,lowpass_filter,,12,,,K&L 6L250-12000/T26000,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,,10,sample,ir_filter,,,,,Quantum Microwave QMC-CRYOIRF-002,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,2,output,OUT,,,1,sample,ir_filter,,,,,Quantum Microwave QMC-CRYOIRF-002,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,2,output,OUT,,,2,mxc,lowpass_filter,,12,,,K&L 6L250-12000/T26000,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,2,output,OUT,,,3,mxc,highpass_filter,,6.35,,,Mini-Circuits VHF-6010+,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,2,output,OUT,,,4,mxc,isolator,,,,2,Low Noise Factory LNF-ISC4_8A,,22 dB isolation each,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+joshi2026beta,W2,D2 D3 D4,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,2,output,OUT,,,5,4K,hemt,,,,,Low Noise Factory LNC4_8F,,,"Supplement Section S3, Figure S2",arXiv:2603.13174v2
+place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,1,input,Cavity and qubit drive,,,1,4K,attenuator,20,,,,,,,"Methods (Measurement setup), Supplementary Figure 6",VoR
+place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,1,input,Cavity and qubit drive,,,2,still,attenuator,20,,,,,,,"Methods (Measurement setup), Supplementary Figure 6",VoR
+place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,1,input,Cavity and qubit drive,,,3,mxc,attenuator,20,,,,,,,"Methods (Measurement setup), Supplementary Figure 6",VoR
+place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,1,input,Cavity and qubit drive,,,4,mxc,lowpass_filter,,12,,,K&L,,,"Methods (Measurement setup), Supplementary Figure 6",VoR
+place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,1,input,Cavity and qubit drive,,,5,mxc,circulator,,,,,Raditek RADC-4-8-cryo-0.01-4K-S23-1WR-ss-Cu-b,,Routes the input to the device and the reflected signal to the output line,"Methods (Measurement setup), Supplementary Figure 6",VoR
+place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,1,input,Cavity and qubit drive,,,6,sample,ir_filter,,,,,Eccosorb CR110 epoxy,,On the device port shared by input and output,"Methods (Measurement setup), Supplementary Figure 6",VoR
+place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,2,output,Output,,,1,mxc,lowpass_filter,,12,,,K&L,,,"Methods (Measurement setup), Supplementary Figure 6",VoR
+place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,2,output,Output,,,2,mxc,isolator,,,,2,Quinstar QCI-075900XM00,,,"Methods (Measurement setup), Supplementary Figure 6",VoR
+place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,2,output,Output,,,3,still,highpass_filter,,6,,,,,Drawn between the 4 K and 700 mK plates,"Methods (Measurement setup), Supplementary Figure 6",VoR
+place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,2,output,Output,,,4,4K,hemt,,,,,Low Noise Factory LNF-LNC4_8C,,,"Methods (Measurement setup), Supplementary Figure 6",VoR

@@ -3,7 +3,27 @@
 Prepared 2026-10-29 at the end of a claude.ai session with Mattias Fitzpatrick. This file says what
 exists, what is trustworthy, what is not yet, and what to do first. Read it together with `CLAUDE.md`.
 
-## Work in progress (updated 2026-11-04)
+## Work in progress (updated 2026-11-05)
+
+**Audit, circuit parameters and design files.** Added on 2026-11-05 (branch `data/integrity-params`).
+`scripts/audit.py` runs with every build and writes `data/build/qvault_audit.csv`. It compares stored numbers with
+each other and with the physics that links them (Q and 2 pi f T1, Qi against the TLS fit values and a refit of every
+Qi versus photon number sweep, f01 against EJ and EC, chi against g, detuning and alpha, T1 against a stated Purcell
+limit). A curator either fixes a record or explains the finding in `logs/audit_reviewed.csv`. The schema gained the
+circuit parameter quantities (f01, anharmonicity, EJ, EC, EL, f_readout, kappa, kappa_ext, kappa_int, chi, two_chi,
+g_qr, g_qq, zz, T1_purcell, T_eff, P_excited and more), a `resources` list for layout files, code and data links,
+and the measurement keys `n` and `per_device_statistic`. `data/build/qvault_parameters.csv` shows every qubit's and
+resonator's parameters and coherence side by side, and the website has a Parameters page.
+
+The parameter pass (`docs/PARAMS_PASS.md`, log `logs/params_pass.csv`) read all 51 records. What is left:
+
+* acharya2024quantum. The per-qubit parameters are heat maps (Supplementary Figs. S2, S3, S6, S7) or the Zenodo
+  release linked as resource R1.
+* wang2021transmon. Table 1 (EJ/h and frequencies per qubit) is rotated in the PDF and was not transcribed.
+* stehli2020coherent. The audit's chi check is open. Table I chi01 is 5 to 14 times what its own g, detuning and
+  alpha give, so someone should check the definition or the published version.
+* Several papers state chi without saying whether it is half or the full g-e shift. Their notes say so, and
+  the audit compares them when g, detuning and alpha are stored.
 
 **Fabrication backfill.** Finished on 2026-11-04 (PR #32, branch `backfill/fabrication`). All 47 records
 were read again for their methods: 44 are complete and 3 are partial because the paper describes no process

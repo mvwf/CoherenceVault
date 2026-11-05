@@ -332,6 +332,63 @@ measurements:
   source_version: VoR
   conditions: {temperature_mK: 10}
   notes: Stated as T2*.
+- device: D1
+  quantity: g_qr
+  value: 50
+  unit: MHz
+  statistic: typical
+  data_location: Fig. 4 caption
+  notes: Design coupling strength between readout resonator and transmon, 50 MHz x 2pi. The caption says the measured
+    values are close to the design.
+- device: D1
+  quantity: T1_purcell
+  value: 2
+  unit: ms
+  statistic: bound
+  qualifier: '>'
+  data_location: Fig. 4 caption
+  notes: The Purcell limit of the transmon design is over 2 ms.
+- device: D2
+  quantity: g_qr
+  value: 50
+  unit: MHz
+  statistic: typical
+  data_location: Fig. 4 caption
+  notes: Design coupling strength between readout resonator and transmon, 50 MHz x 2pi. The caption says the measured
+    values are close to the design.
+- device: D2
+  quantity: T1_purcell
+  value: 2
+  unit: ms
+  statistic: bound
+  qualifier: '>'
+  data_location: Fig. 4 caption
+  notes: The Purcell limit of the transmon design is over 2 ms.
+- device: D3
+  quantity: g_qr
+  value: 50
+  unit: MHz
+  statistic: typical
+  data_location: Fig. 4 caption
+  notes: Design coupling strength between readout resonator and transmon, 50 MHz x 2pi. The caption says the measured
+    values are close to the design.
+- device: D3
+  quantity: T1_purcell
+  value: 2
+  unit: ms
+  statistic: bound
+  qualifier: '>'
+  data_location: Fig. 4 caption
+  notes: The Purcell limit of the transmon design is over 2 ms.
+- device: D1
+  quantity: EC
+  value: 260
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Discussion (flip-chip paragraph)
+  notes: Charging energy Ec/2pi of about 260 MHz, which the paper gives for the flip-chip variant and says equals that
+    of the Table 1 qubits.
 series:
 - id: S1
   device: D1

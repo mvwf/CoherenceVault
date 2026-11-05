@@ -336,6 +336,50 @@ measurements:
   conditions: {freq_GHz: 9.796, power_dBm: -138}
   notes: Loss tangent of the NbN resonator on Si as the paper states it, taken as 1/Qint (total resonator loss, not a
     separated bulk value).
+- device: D1
+  quantity: f01
+  value: 6.61
+  unit: GHz
+  statistic: single
+  data_location: Results (qubit spectrum and readout paragraphs)
+  conditions: {flux_Phi0: 0.5}
+  notes: Minimum qubit frequency at the flux-insensitive point.
+- device: D1
+  quantity: EJ
+  value: 140
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Results (qubit spectrum and readout paragraphs)
+  notes: Josephson energy EJ/h of the larger junctions from the spectrum fit, with small-junction area ratio 0.358.
+- device: D1
+  quantity: EC
+  value: 0.244
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Results (qubit spectrum and readout paragraphs)
+  notes: EC/h = (e^2/2C_Sigma)/h from the spectrum fit.
+- device: D1
+  quantity: C_sigma
+  value: 79.6
+  unit: fF
+  statistic: single
+  data_location: Results (qubit spectrum and readout paragraphs)
+  notes: Total qubit capacitance, a shunt capacitance of 52.8 fF plus a total junction capacitance of 26.8 fF.
+- device: D1
+  quantity: f_readout
+  value: 9.796
+  unit: GHz
+  statistic: single
+  data_location: Results (qubit spectrum and readout paragraphs)
+  conditions: {flux_Phi0: 0.5}
+  notes: Fundamental frequency of the readout resonator at the qubit flux bias 0.5, loaded Q 1.405e4.
+- device: D1
+  quantity: kappa
+  value: 0.697
+  unit: MHz
+  statistic: single
+  data_location: Results (qubit spectrum and readout paragraphs), Fig. 2b
+  notes: Readout resonator linewidth from a Lorentzian fit of the power spectrum.
 pending_figures:
 - {figure: Fig. 3b, what: 100 T1 values of the qubit over 33 h}
 - {figure: Fig. 4c, what: Histogram of 100 Ramsey T2* values}

@@ -447,9 +447,9 @@ def check_circuit(key, rec, F) -> None:
                       f"{tag}: f01 {f01} GHz vs sqrt(8 EJ EC) - EC = {pred:.3f} GHz from EJ {ej} GHz and EC {ec} MHz "
                       "(check the EC convention and whether f01 is at the sweet spot)", r["sources"])
         if transmon and al and ec and (ej is None or ej / (ec / 1e3) > 20):
-            if not 0.7 <= -al / ec <= 1.5:
+            if not 0.7 <= abs(al) / ec <= 1.5:     # many papers print |alpha|, so compare magnitudes
                 F.add(key, did, "anharmonicity_ec", "warn",
-                      f"{tag}: anharmonicity {al} MHz vs -EC {-ec} MHz (a transmon has alpha close to -EC, check sign and convention)",
+                      f"{tag}: |anharmonicity| {abs(al)} MHz vs EC {ec} MHz (a transmon has |alpha| close to EC, check the EC convention)",
                       r["sources"])
         if g.get("EJ_EC_x") and ej and ec:
             if abs(g["EJ_EC_x"] / (ej / (ec / 1e3)) - 1) > 0.05:

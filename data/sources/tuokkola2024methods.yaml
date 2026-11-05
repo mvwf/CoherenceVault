@@ -371,6 +371,41 @@ measurements:
   source_version: arXiv:2407.18778v3
   labels: [QS2]
   conditions: {freq_GHz: 2.694}
+- device: D1
+  quantity: f01
+  value: 2.89
+  unit: GHz
+  statistic: single
+  data_location: Table 1, Results
+  notes: Qubit Q2 (fixed frequency) during the first cooldown. In the second cooldown its frequency was 28 MHz lower.
+- device: D1
+  quantity: kappa
+  value: 2.63
+  unit: MHz
+  statistic: single
+  data_location: Results (second cooldown)
+  notes: Linewidth of the readout resonator of qubit Q2, measured in the second cooldown.
+- device: D1
+  quantity: two_chi
+  value: 1.24
+  unit: MHz
+  statistic: single
+  data_location: Results (second cooldown)
+  notes: Dispersive shift printed as 2chi/2pi for qubit Q2.
+- device: D2
+  quantity: f_readout
+  value: 5.85
+  unit: GHz
+  statistic: min
+  data_location: Results
+  notes: The four readout resonators have fundamental modes from 5.85 to 6.23 GHz.
+- device: D2
+  quantity: f_readout
+  value: 6.23
+  unit: GHz
+  statistic: max
+  data_location: Results
+  notes: Upper end of the four readout resonator frequencies.
 series:
 - id: S1
   device: D2
@@ -417,6 +452,21 @@ series:
   data_location: Table 1 (Q in units of 1e6)
   source_version: VoR
   notes: Table 1 also gives Q = 9.1e6 for Q2, although its first-cooldown T1 is marked unreliable, so it is not stored.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 4.047]
+  - [Q3, 4.593]
+  - [Q4, 3.295]
+  method: table
+  data_location: Table 1
+  notes: First cooldown. Q1 and Q3 are flux tunable and were measured at their maximum frequency (sweet spot), Q4 is
+    fixed frequency.
 pending_figures:
 - {figure: Fig. 3a, what: Distribution of T2 echo of Q2 in the first cooldown}
 - {figure: Fig. 3b, what: Distribution of T1 of Q2 in the second cooldown}
@@ -544,5 +594,12 @@ resources:
   availability: open
   url: https://doi.org/10.5281/zenodo.12819934
   license: not_stated
-  description: Data supporting the findings of the paper on Zenodo.
+  description: Data and the GDS file of the sample on Zenodo (ref. 28 of the paper).
   data_location: Data availability statement
+- id: R2
+  kind: layout
+  availability: open
+  url: https://doi.org/10.5281/zenodo.12819934
+  license: not_stated
+  description: GDS layout design file of the four-qubit sample, in the same Zenodo record as the data.
+  data_location: Methods (sample description) and ref. 28

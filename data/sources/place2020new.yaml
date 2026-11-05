@@ -339,6 +339,29 @@ measurements:
   uncertainty: 1
   data_location: Main text
   labels: [Nb2]
+- device: D1
+  quantity: f_readout
+  value: 6.8
+  unit: GHz
+  statistic: min
+  data_location: Methods (Measurement setup)
+  notes: Readout resonators range from 6.8 to 7.3 GHz.
+- device: D1
+  quantity: f_readout
+  value: 7.3
+  unit: GHz
+  statistic: max
+  data_location: Methods (Measurement setup)
+  notes: Upper end of the readout resonator range.
+- device: D1
+  quantity: kappa
+  value: 380
+  unit: kHz
+  statistic: single
+  uncertainty: 2
+  data_location: Supplementary Information (Cavity and Purcell Filter)
+  labels: ['18']
+  notes: Cavity linewidth of Device 18. All devices on sapphire share the resonator to Purcell filter coupling design.
 series:
 - id: S1
   device: D1
@@ -645,3 +668,14 @@ pending_figures:
 - {figure: Fig. 2d, what: T2CPMG of Device 11 vs number of CPMG gates}
 - {figure: Supplementary Fig. 11, what: T2CPMG vs number of pulses for Device 11c and the noise spectral density derived
     from it}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: The data are available on request.
+  data_location: Data availability statement
+- id: R2
+  kind: analysis_code
+  availability: on_request
+  description: Codes available on reasonable request.
+  data_location: Code availability statement

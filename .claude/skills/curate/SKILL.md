@@ -29,6 +29,10 @@ batch), in which every number can be traced to a location in a specific version 
 
 ## 3. Read the best available version
 
+Use open sources only (`CLAUDE.md` rule 7). Prefer, in order: the published version when it is openly
+licensed (Creative Commons), then the latest arXiv full text, then the abstract. Never read a paywalled
+published version or a copy of one. Check which version a PDF is (journal layout and DOI, or the arXiv
+stamp with its vN) before recording `source_version`. Record exactly which one in `curation.source_read` and
 Prefer, in order: the published version (publisher HTML, PMC, or accepted manuscript), then the latest
 arXiv full text, then the abstract. Look in the lab paper library first with
 `python scripts/library.py path <citekey>`, which lists the files with their checked version (see

@@ -22,6 +22,11 @@ then `docs/QVAULT_DESIGN.md` for the full design. The schema is in `schema/schem
 5. **Tiers are honest.** A = raw data refit, B = full text, C = digitized figure, D = abstract only.
    If you only saw the abstract, the tier is D even if the numbers look complete.
 6. **`human_verified: true` is set only by a person**, never by Claude.
+7. **Open sources only.** Read the arXiv version, or the published version only when it is openly licensed
+   (Creative Commons, for example Nature Communications, npj, PRX, PRX Quantum). Never use a paywalled
+   published version, a copy of one found elsewhere, or anything behind institutional access. Set
+   `qv_vor_checked = {yes}` only when an openly licensed published version was read and every number in the
+   record was confirmed against it. Write notes and details in your own words, never quoting the paper.
 7. **Prefer the published version.** When a DOI exists, read the published version (publisher page,
    PMC, or the authors' accepted manuscript) and set `qv_vor_checked = {yes}` in the `.bib` entry once
    every number in the record has been confirmed against it. The lab paper library holds the PDFs

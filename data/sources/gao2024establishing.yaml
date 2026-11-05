@@ -3,8 +3,8 @@ citekey: gao2024establishing
 institution: USTC
 key_variable: 105-qubit processor (Zuchongzhi 3.0)
 curation:
-  source_read: Published full text (APS)
-  source_version: VoR
+  source_read: arXiv v1 full text including the supplement
+  source_version: arXiv:2412.11924v1
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -48,30 +48,32 @@ measurements:
   value: 72
   unit: us
   statistic: mean
-  data_location: Main text
+  data_location: Main text (introduction of Zuchongzhi 3.0)
 - device: D1
   quantity: T2CPMG
   value: 58
   unit: us
   statistic: mean
-  data_location: Main text
+  data_location: Main text (introduction of Zuchongzhi 3.0)
 - device: D1
   quantity: F1Q
   value: 99.9
   unit: percent
   statistic: mean
-  data_location: Main text
+  data_location: Abstract, main text, Fig. 2a
   notes: Simultaneous Pauli error 0.10%
 - device: D1
   quantity: F2Q
   value: 99.62
   unit: percent
   statistic: mean
-  data_location: Main text
+  data_location: Abstract, main text, Fig. 2b
   notes: Pauli error 0.38%, iSWAP-like
 - device: D1
   quantity: readout_error
-  value: 0.87
+  value: 0.82
   unit: percent
   statistic: mean
-  data_location: Fig. 2c
+  data_location: Main text (average over 83 qubits), abstract (readout fidelity 99.18%)
+  notes: The Fig. 2c caption gives an average readout error of 8.67 per mille for the same 83 qubits, a different
+    number in the same version.

@@ -63,7 +63,8 @@ function designSection(key, rec, s) {
     const parts = [head];
     const isQubit = QUBIT_TYPES().includes(d.type), jMethod = d.fabrication?.junction?.method;
     if (isQubit || jMethod)
-      parts.push(h("div.sketches", {}, isQubit ? h("figure", {}, deviceSketch(d), h("figcaption.small.muted", {}, "Design sketch, not to scale")) : null,
+      parts.push(h("div.sketches", {}, isQubit ? h("figure", {}, deviceSketch(d), h("figcaption.small.muted", {}, "Layout sketch, not to scale")) : null,
+        isQubit ? h("figure", {}, circuitSketch(d), h("figcaption.small.muted", {}, "Circuit, from the recorded type and design fields")) : null,
         jMethod ? h("figure", {}, junctionSketch(jMethod), h("figcaption.small.muted", {}, "Junction style, top view")) : null));
     if (d.qubit) parts.push(h("section", {}, h("h4", {}, "Qubit design"), fabList(d.qubit, QV.vocab.qubit_fields), whereLine(s, d.qubit, cur)));
     const f = d.fabrication;

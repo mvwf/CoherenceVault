@@ -30,7 +30,9 @@ batch), in which every number can be traced to a location in a specific version 
 ## 3. Read the best available version
 
 Prefer, in order: the published version (publisher HTML, PMC, or accepted manuscript), then the latest
-arXiv full text, then the abstract. Look for a local copy first with
+arXiv full text, then the abstract. Look in the lab paper library first with
+`python scripts/library.py path <citekey>`, which lists the files with their checked version (see
+`docs/PAPER_LIBRARY.md`). Otherwise try `python scripts/library.py fetch-oa <citekey>` for open copies, or
 `python scripts/import_zotero.py pdf <citekey>`, which lists every Zotero PDF of the work, including
 supplements and both preprint and published copies. Check which version a PDF is (journal layout and
 DOI, or the arXiv stamp with its vN) before recording `source_version`. Record exactly which one in `curation.source_read` and

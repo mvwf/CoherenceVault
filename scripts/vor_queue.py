@@ -28,8 +28,17 @@ ORDER = ["sync_bib", "confirm_pub", "confirm_arxiv", "check_vor", "newer_arxiv",
 QUBIT_TYPES = load_vocab()["qubit_device_types"]
 
 
+def library_vor() -> set[str]:
+    """Citekeys whose version of record is in the paper library (logs/library_manifest.csv, scripts/library.py)."""
+    path = LOG_DIR / "library_manifest.csv"
+    if not path.exists():
+        return set()
+    return {r["citekey"] for r in csv.DictReader(open(path, newline="")) if r["kind"] == "vor"}
+
+
 def main() -> None:
     sources = load_sources()
+    vor_in_library = library_vor()
     _, bib = read_bib()
     rows = []
     for e in bib:
@@ -41,7 +50,8 @@ def main() -> None:
         if f.get("qv_status") == "preprint_with_publication_hint":
             rows.append((k, "confirm_pub", f.get("qv_publication_hint", "")))
         if f.get("qv_status") == "published" and f.get("qv_vor_checked") != "yes":
-            rows.append((k, "check_vor", f"numbers from {f.get('qv_extracted_from')}"))
+            lib = "VoR is in the paper library" if k in vor_in_library else "VoR not in the paper library yet (Zotero)"
+            rows.append((k, "check_vor", f"numbers from {f.get('qv_extracted_from')}; {lib}"))
         m_read = re.search(r"v(\d+)$", f.get("qv_extracted_from", ""))
         m_last = re.search(r"v(\d+)$", f.get("qv_arxiv_latest", ""))
         if m_last and (not m_read or int(m_last.group(1)) > int(m_read.group(1))) and "VoR" not in f.get("qv_extracted_from", ""):

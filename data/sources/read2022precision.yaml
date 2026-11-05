@@ -15,23 +15,19 @@ devices:
   substrate: sapphire (EFG and HEMEX)
   notes: Dielectric dipper in 3D cavity
   fabrication:
-    data_location: Fig. 1 caption, Sec. III, Fig. 3 caption, Appendix D (Sample preparation)
-    source_version: VoR
+    data_location: Fig. 1 caption, Sec. III (choice of samples), Figs. 3 and 4
+    source_version: arXiv:2206.14334v2
     substrate:
       material: sapphire
-      orientation: c-plane
-      preparation: [solvent_clean]
-      details: Bare sapphire samples, no film or lithography. All cut from double-side-polished c-plane wafers with a
-        LatticeGear FlexScribe to 6 mm x 45 mm, cleaned with isopropanol and blown dry with nitrogen, dimensions checked by
-        wafer micrometer and Zeta-20 optical profilometer. Grade and thickness differ between samples, 100 um and 460 um EFG
-        sapphire (Kyocera, cut from sheets grown by the same EFG method as substrates of refs. 2 and 3) and 440 um HEMEX
-        sapphire (GT Advanced Technologies, now Crystal Systems, HEM boule screened by the manufacturer for low optical
-        absorption and wavefront aberration).
+      details: Bare sapphire samples, no film or lithography. Two EFG samples of different thickness (100 um and 460 um,
+        same length and width), cut from wafers grown by the same edge-defined film-fed growth method as the substrates of
+        earlier transmon studies, and one 440 um HEMEX sample cut from a heat-exchanger-method boule that the manufacturer
+        screened for low optical absorption and wavefront aberration.
     packaging:
       enclosure: Lambda/4 coaxial stub cavity with the sample inserted into its waveguide to position z by a piezoelectric
         positioner, mounted to the base of a dilution refrigerator
       enclosure_material: al
-      details: Cavity machined from 4N aluminum and etched (ref. 25).
+      details: Cavity machined from 4N aluminum and etched (ref. 24).
 measurements:
 - device: D1
   quantity: tan_delta
@@ -69,26 +65,26 @@ measurements:
   unit: '1'
   statistic: fit_parameter
   uncertainty: 8.0e-09
-  data_location: Abstract, Table II
-  notes: Bulk EFG sapphire, printed as 63(8) x 10^-9. Supersedes the arXiv v1 value 6.2e-8 +- 7e-9.
-  source_version: VoR
+  data_location: Sec. III, Table II
+  notes: Bulk EFG sapphire, printed as 63(8) x 10^-9. The v2 abstract still prints the v1 value.
+  source_version: arXiv:2206.14334v2
 - device: D1
   quantity: tan_delta
   value: 1.9e-08
   unit: '1'
   statistic: bound
   qualifier: <
-  data_location: Abstract, Table II
-  notes: Bulk HEMEX sapphire, printed as less than 19(6) x 10^-9 (the 6 is the stated uncertainty of the bound).
-    Supersedes the arXiv v1 bound 1.5e-8.
-  source_version: VoR
+  data_location: Sec. III, Table II
+  notes: Bulk HEMEX sapphire, printed as less than 19(6) x 10^-9 (the 6 is the stated uncertainty of the bound). The
+    v2 abstract still prints the v1 bound.
+  source_version: arXiv:2206.14334v2
 - device: D1
   quantity: tan_delta
   value: 1.5e-03
   unit: '1'
   statistic: fit_parameter
   uncertainty: 3.0e-04
-  data_location: Abstract, Table II
-  notes: Substrate-air interface of EFG sapphire, printed as 15(3) x 10^-4, assuming a 3 nm surface thickness.
-    Supersedes the arXiv v1 value 1.2e-3 +- 2e-4.
-  source_version: VoR
+  data_location: Sec. III, Table II
+  notes: Substrate-air interface of EFG sapphire, printed as 15(3) x 10^-4, assuming a 3 nm surface thickness. The v2
+    abstract still prints the v1 value.
+  source_version: arXiv:2206.14334v2

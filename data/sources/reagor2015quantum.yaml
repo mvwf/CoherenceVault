@@ -3,8 +3,8 @@ citekey: reagor2015quantum
 institution: Yale University
 key_variable: Coaxial lambda/4 Al cavity memory
 curation:
-  source_read: Published full text (Yale)
-  source_version: VoR
+  source_read: arXiv v2 full text including the supplemental materials
+  source_version: arXiv:1508.05882v2
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -18,10 +18,10 @@ devices:
   n_devices: 1
   notes: Coaxial lambda/4 memory
   fabrication:
-    data_location: Sec. II A (Design of the cavity memory), Fig. 1
+    data_location: Main text (cavity memory design), Fig. 1, Supplemental materials (Design considerations for waveguide below cutoff)
     base_film:
       material: Al
-      details: Bulk cavity. High-purity (4N) aluminum, citing ref. 21 for the material. The inner and outer conductors of
+      details: Bulk cavity. High-purity (4N) aluminum, citing ref. 15 for the material. The inner and outer conductors of
         the coaxial lambda/4 line are formed from one continuous piece of aluminum, shorted at one end, with a circular
         waveguide section of radius 5 mm beyond the open end and a light-tight seal at length L of about 10/|beta|. No
         machining, etching or annealing recipe is stated.
@@ -41,16 +41,16 @@ devices:
     junction_config: single_junction
     capacitor_geometry: 3d_antenna
     readout: 3d_cavity
-    details: Dipole antenna pads about 2 mm long and 50 um wide, on a sapphire chip inserted through a small hole into the
-      memory cavity, also coupled to a second, strongly overcoupled readout cavity at 9.8 GHz. Read out through a JPC.
-    data_location: Sec. III A (Transmon fabrication and properties), Fig. 2
+    details: Dipole antenna pads about 2 mm long and 50 um wide, on a sapphire chip inserted through a 1.5 mm hole into the
+      memory cavity, also coupled to a second readout cavity (9.777 GHz, Supplemental Table I). Read out through a JPC.
+    data_location: Main text, Fig. 1b and 2, Supplemental materials (Qubit fabrication), Table I
   fabrication:
-    data_location: Sec. III A (Transmon fabrication and properties), Fig. 2
+    data_location: Main text, Fig. 1b and 2, Supplemental materials (Qubit fabrication), Table I
     substrate:
       material: sapphire
       thickness_um: 430
       preparation: [other]
-      details: Sapphire surface cleaned with Ar/O2 ion etching before deposition.
+      details: Sapphire surface cleaned with ion etching, an Ar/O2 descum at 250 V for 30 s, before deposition.
     base_film:
       material: Al
       details: Antenna and junction deposited together by double-angle evaporation (+-28 degrees), 20 nm and 60 nm. The
@@ -79,38 +79,39 @@ measurements:
   unit: ms
   statistic: single
   uncertainty: 0.06
-  data_location: Table I
+  data_location: Fig. 3b caption
 - device: D1
   quantity: T2R
   value: 0.72
   unit: ms
   statistic: single
   uncertainty: 0.03
-  data_location: Table I
+  data_location: Main text (single-photon coherence), Fig. 3c caption
 - device: D1
   quantity: Qi_SP
   value: 70000000.0
   unit: '1'
   statistic: reported
-  qualifier: '~'
-  data_location: Main text
-  notes: Bare cavity
+  data_location: Main text, Fig. 1d
+  notes: Bare cavity without a qubit. The supplement gives single-photon Qint of 5 to 7e7 for these resonators.
 - device: D1
   quantity: Qi_HP
   value: 200000000.0
   unit: '1'
   statistic: reported
-  data_location: Main text
-  notes: Bare cavity
+  data_location: Supplemental materials (Linear resonator measurements)
+  notes: Bare cavity at millions of photons
 - device: D2
   quantity: T1
-  value: 15
+  value: 6.1
   unit: us
-  statistic: single
-  data_location: Table I
+  statistic: time_avg
+  uncertainty: 0.5
+  data_location: Supplemental materials (Error analysis)
+  notes: Gaussian variation over the 24 h of the dephasing experiment, 94 measurements. The uncertainty is that spread.
 - device: D2
   quantity: T2
   value: 10
   unit: us
-  statistic: single
-  data_location: Table I
+  statistic: reported
+  data_location: Main text (transmon coherence)

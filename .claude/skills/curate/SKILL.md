@@ -29,11 +29,10 @@ batch), in which every number can be traced to a location in a specific version 
 
 ## 3. Read the best available version
 
-Prefer, in order: the published version (publisher HTML, PMC, or accepted manuscript), then the latest
-arXiv full text, then the abstract. Look for a local copy first with
-`python scripts/import_zotero.py pdf <citekey>`, which lists every Zotero PDF of the work, including
-supplements and both preprint and published copies. Check which version a PDF is (journal layout and
-DOI, or the arXiv stamp with its vN) before recording `source_version`. Record exactly which one in `curation.source_read` and
+Use open sources only (`CLAUDE.md` rule 7). Prefer, in order: the published version when it is openly
+licensed (Creative Commons), then the latest arXiv full text, then the abstract. Never read a paywalled
+published version or a copy of one. Check which version a PDF is (journal layout and DOI, or the arXiv
+stamp with its vN) before recording `source_version`. Record exactly which one in `curation.source_read` and
 `curation.source_version`, and set the tier (B full text, C digitized figure, D abstract only).
 
 ## 4. Extract

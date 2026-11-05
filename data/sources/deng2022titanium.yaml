@@ -3,8 +3,8 @@ citekey: deng2022titanium
 institution: Alibaba Quantum Laboratory
 key_variable: TiN on sapphire base layer
 curation:
-  source_read: arXiv PDF
-  source_version: arXiv:2205.03528 (latest as of 2026-10-29)
+  source_read: Full text of the arXiv:2205.03528v1 (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: arXiv:2205.03528v1
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -284,6 +284,7 @@ pending_figures:
 - {figure: Fig. 3 inset, what: Histogram of about 100 repeated T1 values of D7-1}
 setups:
 - id: W1
+  source_version: arXiv:2205.03528 (latest as of 2026-10-29)
   devices: [D1]
   shielding: [mu_metal, other, light_tight]
   data_location: Appendix (Measurement), Fig. 6

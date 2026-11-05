@@ -3,8 +3,8 @@ citekey: rigetti2012superconducting
 institution: IBM T. J. Watson Research Center (with Syracuse University)
 key_variable: Single-junction transmon in Cu waveguide cavity
 curation:
-  source_read: arXiv abstract
-  source_version: arXiv:1202.5533
+  source_read: Full text of the arXiv:1202.5533v1 (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: arXiv:1202.5533v1
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -59,6 +59,7 @@ devices:
   notes: Sister device in the same cavity design with a qubit from the same wafer, but with an over-coupled feedline.
     Measured to test the role of cold internal dissipation and under-coupling. Its frequency is not stated.
   fabrication:
+    source_version: arXiv:1202.5533
     data_location: Main text p. 4, with p. 3 for the shared wafer process
     substrate:
       material: sapphire
@@ -74,6 +75,7 @@ devices:
       enclosure_material: cu
 setups:
 - id: W1
+  source_version: arXiv:1202.5533
   devices: [D1, D2]
   fridge: BlueFors cryogen-free dilution refrigerator
   base_temperature_mK: 8

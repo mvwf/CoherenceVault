@@ -3,8 +3,8 @@ citekey: kreikebaum2019improving
 institution: LBNL / UC Berkeley
 key_variable: Wafer-scale junction process (development, ashing, dynamic oxidation)
 curation:
-  source_read: arXiv abstract
-  source_version: arXiv:1909.09165
+  source_read: Full text of the arXiv:1909.09165v2 (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: arXiv:1909.09165v2
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -123,6 +123,7 @@ devices:
     Table S1 also gives each qubit's room-temperature probing frequency estimate (average 5.803 GHz) and its offset at
     8 mK (average -2.62 +/- 0.50 percent).
   qubit:
+    source_version: arXiv:1909.09165
     tunability: fixed_frequency
     readout: planar_resonator
     purcell_filter: true
@@ -188,6 +189,7 @@ devices:
     readout bus and the control lines terminated in 50 Ohm on the package. Table S1 gives a probing estimate average of
     5.651 GHz and an offset at 14 mK of 0.38 +/- 0.40 percent.
   qubit:
+    source_version: arXiv:1909.09165
     tunability: fixed_frequency
     readout: planar_resonator
     purcell_filter: true

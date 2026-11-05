@@ -3,8 +3,8 @@ citekey: lozano2022manufacturing
 institution: imec
 key_variable: Seedless alpha-Ta on Si wafers
 curation:
-  source_read: arXiv abstract
-  source_version: arXiv:2211.16437
+  source_read: Full text of the arXiv:2211.16437v2 (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: arXiv:2211.16437v2
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -279,6 +279,7 @@ series:
     0.29e-6 (HF) for the 400, 450 and 500 C films.
 setups:
 - id: W1
+  source_version: arXiv:2211.16437
   devices: [D1, D2]
   base_temperature_mK: 10
   shielding: [cryoperm]

@@ -3,8 +3,8 @@ citekey: olszewski2025low
 institution: Cornell University (with Syracuse University, CU Boulder, NIST, LPS and NY Creates)
 key_variable: Nb from a dual-use spintronics chamber, acid-free post-processing
 curation:
-  source_read: Abstract (alphaXiv)
-  source_version: arXiv:2503.13285
+  source_read: Full text of the arXiv:2503.13285v2 (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: arXiv:2503.13285v2
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -72,6 +72,7 @@ devices:
     notes: Corresponding authors at Cornell, co-authors at Syracuse, CU Boulder and NIST, LPS and NY Creates.
 setups:
 - id: W1
+  source_version: arXiv:2503.13285
   devices: [D1]
   fridge: Meehl, Bluefors LD with bottom loader
   base_temperature_mK: 17
@@ -103,6 +104,7 @@ setups:
     - {stage: room_temperature, part: dc_block}
     - {stage: room_temperature, part: amplifier, gain_dB: 38}
 - id: W2
+  source_version: arXiv:2503.13285
   devices: [D1]
   fridge: NIST, FormFactor JDry-250
   base_temperature_mK: 11
@@ -142,6 +144,7 @@ setups:
     - {stage: room_temperature, part: dc_block}
     - {stage: mxc, part: directional_coupler}
 - id: W3
+  source_version: arXiv:2503.13285
   devices: [D1]
   fridge: SU, HPD Model 106 Shasta adiabatic demagnetization refrigerator
   base_temperature_mK: 100
@@ -166,6 +169,7 @@ setups:
     - {stage: 4K, part: hemt}
     - {stage: room_temperature, part: amplifier}
 - id: W4
+  source_version: arXiv:2503.13285
   devices: [D1]
   fridge: McMahon, Bluefors LD
   base_temperature_mK: 48
@@ -195,6 +199,7 @@ setups:
     - {stage: room_temperature, part: dc_block}
     - {stage: room_temperature, part: amplifier, gain_dB: 38}
 - id: W5
+  source_version: arXiv:2503.13285
   devices: [D1]
   fridge: McMahon2, Bluefors LD250
   base_temperature_mK: 19
@@ -223,6 +228,7 @@ setups:
     - {stage: room_temperature, part: dc_block}
     - {stage: room_temperature, part: amplifier, model: Mini-Circuits, gain_dB: 38}
 - id: W6
+  source_version: arXiv:2503.13285
   devices: [D1]
   fridge: Fatemi, Bluefors LD
   base_temperature_mK: 10

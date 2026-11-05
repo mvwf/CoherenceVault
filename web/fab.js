@@ -52,6 +52,7 @@ function designSection(key, rec, s) {
       parts.push(h("div.sketches", {}, isQubit ? h("figure.sketch-fig", {}, deviceSketch(d, { key }),
           h("figcaption.small.muted", {}, `Drawn from the record in the style of an optical micrograph: ${niceMaterial(d.fabrication?.base_film?.material || d.base_metal) || "film not stated"} on ${niceMaterial(d.fabrication?.substrate?.material || d.substrate) || "substrate not stated"}. Not to scale. Hover over, tap or tab to a part to see what it is.`)) : null,
         jMethod ? h("figure", {}, junctionSketch(jMethod), h("figcaption.small.muted", {}, "Junction style, SEM-style top view")) : null));
+    if (d.fabrication) parts.push(h("p.small", {}, h("a.chip", { href: `#/fablab?${new URLSearchParams({ key, dev: d.id })}` }, "Walk through this process in the Fab Lab")));
     if (d.qubit) parts.push(h("section", {}, h("h4", {}, "Qubit design"), fabList(d.qubit, QV.vocab.qubit_fields), whereLine(s, d.qubit, cur)));
     const f = d.fabrication;
     if (f) {
@@ -149,6 +150,7 @@ route("fabrication", (main, _args, params) => {
 
   main.append(
     h("h1", {}, "Qubits and fabrication"),
+    h("p", {}, h("a.button", { href: "#/fablab" }, "Open the Fab Lab"), " ", h("span.muted", {}, "how chips and Josephson junctions are made, step by step, and how junction resistance sets EJ and the qubit frequency")),
     h("p.lede", {}, "Which qubits people measure, what they make them from, and how. Every process step on this page comes from the paper's methods, with its location, in the same way as the numbers."),
     h("div.coverage.panel", {},
       h("p", {}, h("b", {}, withFab.length), ` of ${devs.length} device entries in `, h("b", {}, papersOf(withFab)), ` of ${QV.sources.length} papers have a fabrication record, and `,

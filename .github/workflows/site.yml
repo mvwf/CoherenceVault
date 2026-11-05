@@ -34,6 +34,8 @@ jobs:
         run: for f in web/*.js; do node --check "$f"; done
       - name: Qubit levels solver agrees with scqubits
         run: node web/tests/levels.test.js
+      - name: Fab Lab physics against CODATA values
+        run: node web/tests/fab.test.js
       - name: Smoke-test every page in a headless browser
         run: |
           cd web/tests && npm install --no-save playwright@1.48.2 && npx playwright install --with-deps chromium

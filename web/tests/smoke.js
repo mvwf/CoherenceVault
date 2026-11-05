@@ -11,7 +11,8 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   "#/figures", "#/figures?quantity=T1", "#/simulate", "#/simulate?kind=ramsey&value=150", "#/simulate?kind=echo&value=200",
   "#/simulate?kind=s21&value=1000000&freq=5", "#/fabrication", "#/fabrication?f=fab_junction_method&v=overlap",
   "#/paper/vandamme2024advanced", "#/setups", "#/paper/joshi2026beta", "#/parameters", "#/parameters?kind=qubits",
-  "#/paper/deng2022titanium", "#/levels", "#/levels?kind=fluxonium&EJ=3&EC=0.84&EL=1&flux=0.5&src=nguyen2018high|D1|A"];
+  "#/paper/deng2022titanium", "#/levels", "#/levels?kind=fluxonium&EJ=3&EC=0.84&EL=1&flux=0.5&src=nguyen2018high|D1|A",
+  "#/fablab", "#/fablab?key=place2020new&dev=D1&step=8", "#/fablab?jj=manhattan"];
 
 (async () => {
   const browser = await chromium.launch();

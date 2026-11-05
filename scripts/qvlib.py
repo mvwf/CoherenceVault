@@ -229,7 +229,8 @@ def parameter_rows(key: str, s: dict) -> list[dict]:
         has_labels = bool(d.get("labels") or d.get("sub_devices"))
         if len(labs) == 1:
             lab = labs[0]
-        elif not labs and not has_labels and d.get("n_devices", 1) == 1:
+        elif not labs and ((not has_labels and d.get("n_devices", 1) == 1) or (has_labels and d.get("n_devices") == 1)):
+            # one physical device: its labels are cooldowns or variants, and an unlabelled value describes it
             lab = ""
         else:
             continue

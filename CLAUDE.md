@@ -27,6 +27,11 @@ then `docs/QVAULT_DESIGN.md` for the full design. The schema is in `schema/schem
    published version, a copy of one found elsewhere, or anything behind institutional access. Set
    `qv_vor_checked = {yes}` only when an openly licensed published version was read and every number in the
    record was confirmed against it. Write notes and details in your own words, never quoting the paper.
+7. **Prefer the published version.** When a DOI exists, read the published version (publisher page,
+   PMC, or the authors' accepted manuscript) and set `qv_vor_checked = {yes}` in the `.bib` entry once
+   every number in the record has been confirmed against it. The lab paper library holds the PDFs
+   (`python scripts/library.py path <citekey>`). **Never commit a PDF, never publish one on the website,
+   and never download through institutional access from a script.** See `docs/PAPER_LIBRARY.md`.
 
 ## Citekeys
 

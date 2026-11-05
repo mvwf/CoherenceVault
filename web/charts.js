@@ -158,11 +158,11 @@ function downloadSVG(node, name, { title = "", footer = "" } = {}) {
   const legend = [...node.querySelectorAll(".legend span")].map(s => ({ label: s.textContent, color: getComputedStyle(s.querySelector("i") || s).backgroundColor }));
   const out = document.createElementNS(SVGNS, "svg");
   out.setAttribute("xmlns", SVGNS);
-  out.setAttribute("viewBox", `0 0 ${w} ${hgt + 70}`);
+  out.setAttribute("viewBox", `0 0 ${w} ${hgt + 86}`);
   out.setAttribute("width", w);
-  out.setAttribute("height", hgt + 70);
+  out.setAttribute("height", hgt + 86);
   const ink = getComputedStyle(document.body).color, bg = getComputedStyle(document.body).backgroundColor;
-  out.append(svgEl("rect", { x: 0, y: 0, width: w, height: hgt + 70, fill: bg }));
+  out.append(svgEl("rect", { x: 0, y: 0, width: w, height: hgt + 86, fill: bg }));
   out.append(svgEl("text", { x: 8, y: 20, "font-size": 15, "font-weight": 700, fill: ink, "font-family": "sans-serif" }, title));
   const g = svgEl("g", { transform: "translate(0,28)" });
   g.append(...copy.childNodes);
@@ -173,6 +173,9 @@ function downloadSVG(node, name, { title = "", footer = "" } = {}) {
     out.append(svgEl("text", { x: x + 14, y: hgt + 46, "font-size": 12, fill: ink, "font-family": "sans-serif" }, l.label));
     x += 24 + l.label.length * 7;
   });
-  out.append(svgEl("text", { x: 8, y: hgt + 64, "font-size": 10, fill: ink, opacity: 0.7, "font-family": "sans-serif" }, footer));
+  // The source line wraps onto a second line, so a long link is not cut off at the edge.
+  const per = Math.floor((w - 16) / 5.4);
+  [footer.slice(0, per), footer.slice(per, 2 * per)].filter(Boolean).forEach((line, i) =>
+    out.append(svgEl("text", { x: 8, y: hgt + 64 + i * 13, "font-size": 10, fill: ink, opacity: 0.7, "font-family": "sans-serif" }, line)));
   download(name, new XMLSerializer().serializeToString(out), "image/svg+xml");
 }

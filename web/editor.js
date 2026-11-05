@@ -122,6 +122,7 @@ route("edit", (main, [key], params) => {
   };
 
   let lastChecked = null;   // the text that last passed Check
+  let lastChanges = [];     // stored values that text changes or removes
   const check = async () => {
     checkOut.replaceChildren(h("p.muted", {}, "Starting..."));
     const status = msg => checkOut.replaceChildren(h("p.muted", {}, msg));
@@ -132,7 +133,7 @@ route("edit", (main, [key], params) => {
       const mine = lines.filter(l => l.includes(`[${k}]`) || (!l.startsWith("WARN") && !l.startsWith("ERROR")) || !k);
       const errs = lines.filter(l => l.startsWith("ERROR")), warns = lines.filter(l => l.startsWith("WARN") && l.includes(`[${k}]`));
       // A changed stored value passes the validator but breaks the never-overwrite rule, so it is amber, not green.
-      const changed = res.summary?.changes?.length;
+      const changed = !res.code && res.summary?.changes?.length;
       checkOut.replaceChildren(
         h(`div.notice.${res.code ? "error" : changed ? "warn" : "ok"}`, {},
           h("p", {}, h("b", {}, res.code ? `${errs.length} error${errs.length === 1 ? "" : "s"}. ` : changed ? "validate.py passed, but stored values changed. " : "validate.py passed. "),
@@ -143,6 +144,7 @@ route("edit", (main, [key], params) => {
           h("pre.code", {}, (errs.length ? errs : mine).concat(warns.filter(w => !mine.includes(w))).join("\n") || res.out)));
       checkOut.scrollIntoView({ block: "nearest", behavior: "smooth" });
       if (!res.code) lastChecked = ta.value;
+      lastChanges = res.code ? [] : (res.summary?.changes || []);
       return !res.code;
     } catch (err) {
       checkOut.replaceChildren(h("div.notice.error", {}, `The check could not run in this browser (${err.message || err}). Send the record anyway: GitHub runs the same check and replies on the submission.`));
@@ -158,10 +160,16 @@ route("edit", (main, [key], params) => {
       const ok = await check();
       if (ok === false) { toast("Check found errors. Fix them before sending."); return; }
     }
+    // Changing a stored number needs a reason, which goes to the reviewer with the list of changes.
+    if (lastChanges.length && !whatChanged.value.trim()) {
+      checkOut.prepend(h("div.notice.error", {}, h("b", {}, "Not sent. "), "This record changes stored values. Either keep the old values with status: superseded, or say why in What did you change? and send again."));
+      whatChanged.focus();
+      return;
+    }
     const fields = {
       record: "```yaml\n" + ta.value.trimEnd() + "\n```",
       bibtex: bibStatus(k) === "none" && bibTa.value.trim() ? "```bibtex\n" + bibTa.value.trim() + "\n```" : "",
-      changes: whatChanged.value.trim() || (existing ? "" : "New record"),
+      changes: [whatChanged.value.trim() || (existing ? "" : "New record"), ...lastChanges.map(c => `- ${c}`)].filter(Boolean).join("\n"),
     };
     let url = issueURL("submit-record.yml", fields, `Record: ${k}`);
     if (url.length > MAX_URL) {
@@ -208,5 +216,9 @@ route("edit", (main, [key], params) => {
         h("details", {}, h("summary", {}, "Command-line equivalent"),
           h("pre.code", {}, `python scripts/submit_record.py apply ${currentKey() || "<citekey>"}.yaml\npython scripts/validate.py && python scripts/build.py && python scripts/vor_queue.py\ngit switch -c curate/${currentKey() || "<citekey>"} && git add -A && git commit && gh pr create`)))));
   if (draftGet(draftKey) && draftGet(draftKey) !== original) toast("Restored your unsent draft");
+  else if (tpl) {
+    checkOut.replaceChildren(h("div.notice.warn", {}, h("b", {}, "A commented template was added at the end of the record. "), "Fill it in from the paper, then remove the # signs."));
+    requestAnimationFrame(() => { ta.scrollTop = ta.scrollHeight; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); });
+  }
   update();
 });

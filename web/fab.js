@@ -42,8 +42,19 @@ function designSection(key, rec, s) {
   const recorded = devs.filter(d => d.qubit || d.fabrication).length;
   // A device whose fabrication block repeats an earlier device's (apart from where it is described) says so in one line.
   const fabKey = d => d.fabrication ? JSON.stringify({ ...d.fabrication, data_location: "", source_version: "", notes: "" }) : "";
+  // Leaf fields of a fabrication block, as "section field" -> value, to tell how two devices' processes differ.
+  const leaves = f => Object.entries(f || {}).flatMap(([k, v]) => (v && typeof v === "object" && !Array.isArray(v)
+    ? Object.entries(v).map(([k2, v2]) => [`${k} ${k2}`, JSON.stringify(v2)]) : [[k, JSON.stringify(v)]]))
+    .filter(([k]) => !["data_location", "source_version", "notes"].includes(k));
+  const diffFrom = (a, b) => {
+    const A = Object.fromEntries(leaves(a)), B = Object.fromEntries(leaves(b));
+    return [...new Set([...Object.keys(A), ...Object.keys(B)])].filter(k => A[k] !== B[k]);
+  };
   const cards = devs.map((d, i) => {
     const same = d.fabrication && devs.slice(0, i).find(e => fabKey(e) === fabKey(d));
+    // A device whose process differs from an earlier one in a few fields shows only those fields.
+    const near = !same && d.fabrication && devs.slice(0, i).map(e => ({ e, diff: e.fabrication ? diffFrom(e.fabrication, d.fabrication) : null }))
+      .filter(x => x.diff && x.diff.length <= 3).sort((a, b) => a.diff.length - b.diff.length)[0];
     const head = h("header", {}, h("h3", {}, `${d.id} · ${words(d.type)}`),
       h("p.small.muted", {}, [d.base_metal, d.substrate, d.junction_stack].filter(Boolean).join(" · ")));
     if (!d.qubit && !d.fabrication)
@@ -57,6 +68,14 @@ function designSection(key, rec, s) {
     if (d.qubit) parts.push(h("section", {}, h("h4", {}, "Qubit design"), fabList(d.qubit, QV.vocab.qubit_fields), whereLine(s, d.qubit, cur)));
     const f = d.fabrication;
     if (f && same) parts.push(h("section", {}, h("h4", {}, "Fabrication"), h("p", {}, `Same process as ${same.id}, see above.`)));
+    else if (f && near) {
+      const val = path => { const [s, k] = path.split(" "); const v = k ? f[s]?.[k] : f[s]; return v == null ? "not stated" : fabValue(v); };
+      parts.push(h("section", {}, h("h4", {}, "Fabrication"),
+        h("p", {}, `Same process as ${near.e.id}, except:`),
+        h("dl.fab-dl", {}, near.diff.flatMap(path => [h("dt", {}, path.split(" ").map(fieldLabel).join(", ")), h("dd", {}, val(path))])),
+        f.details || f.notes ? h("p.small.fab-details", {}, f.details || f.notes) : null,
+        whereLine(s, f, cur)));
+    }
     else if (f) {
       const secs = FAB_SECTIONS.filter(([k]) => f[k]);
       parts.push(h("section", {}, h("h4", {}, "Fabrication"),

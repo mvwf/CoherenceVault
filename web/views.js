@@ -210,7 +210,7 @@ route("explore", (main, _args, params) => {
       const xOf = (r, i) => (cats ? cats.indexOf(r[state.x] || "not stated") + ((i * 0.618) % 1 - 0.5) * 0.5 : Number(r.year));
       const stats = {};
       rows.forEach(r => { stats[r.statistic] = (stats[r.statistic] || 0) + 1; });
-      const chart = h("div");
+      const chart = h("div.chart-scroll");
       chart.append(scatter(rows.map((r, i) => ({
         x: xOf(r, i), y: Number(r.value_si) * (isTime ? 1e6 : 1), group: r[state.color] || "not stated", hollow: r.tier === "D",
         tip: `<b>${esc(sourceLabel(r.citekey))}</b> ${esc(r.device_id)}<br>${esc(r.quantity)} = ${esc(r.qualifier)}${esc(fmt(r.value))} ${esc(r.unit === "1" ? "" : r.unit)} (${esc(r.statistic)})<br>${esc(r.base_metal)} on ${esc(r.substrate)}<br>Tier ${esc(r.tier)}, ${esc(r.data_location)}`,
@@ -233,7 +233,7 @@ route("explore", (main, _args, params) => {
           ? h("p.note.small", {}, h("b", {}, "This plot mixes qubits with resonators or cavities. "), "Their T1 is a photon lifetime, often much longer. Set Device type to compare like with like.")
           : "",
         Object.keys(stats).length > 1 && !state.statistic
-          ? h("p.note.small", {}, h("b", {}, "This plot mixes kinds of value: "), Object.entries(stats).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} (${n})`).join(", "),
+          ? h("p.note.small", {}, h("b", {}, "This plot mixes kinds of value: "), Object.entries(stats).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${statLabel(k)} (${n})`).join(", "),
             ". A best value and a median are not comparable. Pick one in the Statistic filter to compare like with like.")
           : "",
         chart,
@@ -280,7 +280,7 @@ function valueCell(r) {
 
 // Under a plot grouped along x: how many values and papers each group has, and their median.
 function groupSummary(rows, field, cats, isTime) {
-  const fmtV = v => (isTime ? fmtTime(v) : fmt(v));
+  const fmtV = v => (isTime ? fmtTime(v, 3) : fmt(v, 2));
   const items = cats.map(c => {
     const vs = rows.filter(r => (r[field] || "not stated") === c).map(r => Number(r.value_si)).filter(Number.isFinite).sort((a, b) => a - b);
     const papers = new Set(rows.filter(r => (r[field] || "not stated") === c).map(r => r.citekey)).size;

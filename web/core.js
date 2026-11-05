@@ -40,10 +40,11 @@ const substrateMaterial = r => SUBSTRATE_WORDS[r.fab_substrate_material] || subs
 const METAL_COLORS = { Ta: "var(--series-1)", Nb: "var(--series-2)", Al: "var(--series-3)" };
 
 // A time in seconds in the unit a physicist would use for it: µs below 1 ms, ms below 1 s, else s.
-function fmtTime(si) {
+function fmtTime(si, sig = 0) {
   const x = Number(si);
   if (si === "" || si == null || !Number.isFinite(x)) return "";
-  return x < 1e-3 ? `${fmt(x * 1e6)} µs` : x < 1 ? `${fmt(x * 1e3)} ms` : `${fmt(x)} s`;
+  const f = v => (sig ? String(+v.toPrecision(sig)) : fmt(v));
+  return x < 1e-3 ? `${f(x * 1e6)} µs` : x < 1 ? `${f(x * 1e3)} ms` : `${f(x)} s`;
 }
 
 function fmt(v, digits = 3) {
@@ -346,6 +347,7 @@ function render() {
   const { name, args, params } = parseHash();
   document.querySelectorAll("nav a[data-route]").forEach(a => a.setAttribute("aria-current", a.dataset.route === name ? "page" : "false"));
   main.replaceChildren();
+  document.querySelector("header.top")?.classList.remove("menu-open");   // a new page folds the phone menu
   const view = QV.routes[name] || QV.routes.notfound;
   try {
     view(main, args, params);

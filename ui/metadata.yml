@@ -31,10 +31,17 @@ databases:
       best_t1_by_metal:
         title: Longest T1 per base metal (transmons, current values)
         sql: |-
-          SELECT base_metal, MAX(value_si) * 1e6 AS max_T1_us, COUNT(DISTINCT citekey) AS papers
+          SELECT metal_group, MAX(value_si) * 1e6 AS max_T1_us, COUNT(DISTINCT citekey) AS papers
           FROM measurements_flat
           WHERE quantity = 'T1' AND type = 'transmon' AND status = 'current'
-          GROUP BY base_metal ORDER BY max_T1_us DESC
+          GROUP BY metal_group ORDER BY max_T1_us DESC
+      median_t1_by_substrate:
+        title: Median T1 per substrate material, one statistic at a time (transmons, mean values)
+        sql: |-
+          SELECT substrate_group, statistic, COUNT(*) AS n, COUNT(DISTINCT citekey) AS papers, MEDIAN(value_si) * 1e6 AS median_T1_us
+          FROM measurements_flat
+          WHERE quantity = 'T1' AND type = 'transmon' AND status = 'current' AND statistic = 'mean'
+          GROUP BY substrate_group, statistic ORDER BY median_T1_us DESC
       t1_vs_year:
         title: Headline T1 by year, all device types
         sql: |-

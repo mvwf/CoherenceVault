@@ -448,3 +448,9 @@ th button.sort:hover .sort-mark { color: var(--accent); }
 @media (max-width: 760px) { header.top.menu-open { background: var(--bg); backdrop-filter: none; } }
 main select { max-width: 100%; min-width: 0; }
 @media (max-width: 640px) { main label { max-width: 100%; min-width: 0; white-space: normal; } main label select { width: 100%; } }
+/* Usability round 3 */
+nav.toc { display: block; overflow: visible; white-space: normal; }
+nav.toc a { white-space: nowrap; }
+dl.glossary, dl.rules { grid-template-columns: minmax(120px, 32%) 1fr; }
+dl.glossary dt code { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .chart-scroll { overflow-x: auto; } .chart-scroll > * { min-width: 560px; } }

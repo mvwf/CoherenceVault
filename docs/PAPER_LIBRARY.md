@@ -12,20 +12,20 @@ This page says how the library works and which rules keep it on the right side o
 * **The manifest** is `logs/library_manifest.csv`, and it is committed. It lists every file with its kind,
   version, SHA-256 hash, page count, the DOI or arXiv stamp found inside it, its license and where it came
   from. It holds no text from the papers.
-* **The tool** is `scripts/library.py` (`ingest`, `add`, `fetch-oa`, `check`, `status`, `path`).
+* **The tool** is `scripts/library.py` (`fetch-oa`, `add`, `check`, `status`, `path`).
 
 ## Adding papers
 
-1. **Open-access copies**, which anyone may download, are fetched by
-   `python scripts/library.py fetch-oa [citekeys]`. It downloads the latest arXiv version, and the published
+Only open sources go in: arXiv versions, and published versions under a Creative Commons license
+(`CLAUDE.md` rule 7). A paywalled published version is never added, read or used, even when someone has
+access to it.
+
+1. `python scripts/library.py fetch-oa [citekeys]` downloads the latest arXiv version, and the published
    version only when OpenAlex lists a copy under a Creative Commons license. It sends no email address or
    login anywhere.
-2. **Paywalled published versions** are added by a person who has access, through Zotero. In Zotero, with
-   Dartmouth access, let Zotero fetch the PDFs of the Q-Vault collection. Then right-click the collection, choose
-   Export Collection, select BibTeX and tick **Export Files**. Copy the exported folder to the lab share
-   and run `python scripts/library.py ingest <folder>/<name>.bib --dry-run`, then again without `--dry-run`.
-   Each PDF is matched to a record by DOI, arXiv ID or title, and classified by what it contains.
-3. **One file by hand:** `python scripts/library.py add <citekey> <pdf> [--kind vor_supplement --version VoR]`.
+2. One open file by hand, for example an openly licensed supplement:
+   `python scripts/library.py add <citekey> <pdf> --kind vor_supplement --version VoR --license cc-by`.
+   A published or accepted version without `--license cc-...` is refused.
 
 ## How the version is checked
 
@@ -42,20 +42,17 @@ same file can confirm it is the same one by its hash.
 
 ## Copyright rules
 
-These rules keep the library to what the university's licenses and copyright law allow. They are not legal
-advice. For anything outside them, ask the Dartmouth Library's copyright and scholarly communication staff.
+These rules keep Q-Vault to open material. They are not legal advice. For anything outside them, ask the
+Dartmouth Library's copyright and scholarly communication staff.
 
-1. **Never commit a PDF, figure image or page render to the repository.** The repository and the website
-   are public. `.gitignore` excludes PDFs, and CI fails if one is ever committed.
-2. **Never put paper content on the website.** The website shows numbers, process facts, locations and
-   links to the DOI and arXiv. Its figures and diagrams are drawn from the stored numbers, never copied.
-3. **Paywalled PDFs come only through a person's own access, at a person's pace** (Zotero, a browser).
-   Scripts never download through the university proxy or a subscription. Systematic bulk downloading
-   is what publisher licenses most often forbid, and it can get the university's access suspended.
-4. **The library is for the lab.** Members of the licensed institution may read it. Do not share its paywalled
-   files with collaborators at other institutions. Send them the DOI instead, since they have their own access.
-5. **Facts and short locations are fine to store.** A coherence time, a film thickness, a process step, a
-   table or figure number. Do not store long verbatim passages, keep notes to a sentence of the paper's
-   words at most.
-6. **Open licenses are recorded.** `fetch-oa` records the license of a published copy (for example `cc-by`).
-   Only a CC-BY figure could ever be shown with attribution, and nothing does so today.
+1. **Open sources only.** Content comes from arXiv versions and Creative Commons published versions. A
+   published version without an open license is not read, so its facts never enter Q-Vault. Such a record
+   keeps `qv_vor_checked = {no}`, and the to-do list says it cannot be checked from open sources.
+2. **Never commit a PDF, figure image or page render to the repository.** The website is public.
+   `.gitignore` excludes PDFs, and CI fails if one is ever committed.
+3. **Never put paper content on the website.** It shows numbers, process facts, locations and links to the
+   DOI and arXiv. Its figures and diagrams are drawn from the stored numbers, never copied.
+4. **Facts in your own words.** A coherence time, a film thickness, a process step, a table or figure
+   number. Notes and details are written in your own words and never quote the paper.
+5. **Licenses are recorded.** `fetch-oa` records the license of each published copy (for example `cc-by`).
+   Scripts never download through institutional access.

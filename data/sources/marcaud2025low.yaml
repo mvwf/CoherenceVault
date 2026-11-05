@@ -1,11 +1,11 @@
 # Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
 citekey: marcaud2025low
-institution: null
+institution: AWS Center for Quantum Computing (with NIST and Brookhaven National Laboratory)
 key_variable: Room-temperature alpha-Ta growth on Nb seed
 curation:
   source_read: Abstract (preprint listing)
   source_version: arXiv:2501.09885
-  tier: D
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -14,7 +14,13 @@ devices:
   type: resonator_cpw
   base_metal: Ta (Nb seed)
   base_metal_phase: alpha
-  substrate: Si
+  substrate: Si (001), >20 kOhm cm
+  architecture: 2D
+  labels: [w3, w30]
+  notes: Resonators from the room-temperature (RT) Ta film on a 5 nm Nb seed. Lambda/4 CPW resonators, 4.5 to 6.5 GHz,
+    twelve per 10 mm chip, with trace and gap both 3 um (label w3) or both 30 um (label w30). Each resonator was measured
+    at least 70 times and 15 to 70 fits per resonator were kept. Table 2 gives Tc 4.45 K, RRR 2.6 and sheet kinetic
+    inductance 360 fH/sq, which Q-Vault has no quantity for. STEM shows about 80 degree sidewalls and 62 nm overetch.
   fabrication:
     data_location: Methods (Fabrication, Device design and measurements), Introduction, Supplementary Fig. S2
     source_version: VoR
@@ -51,5 +57,179 @@ devices:
         acetone, IPA, oxygen plasma and a final BOE 10:1 before packaging.
     notes: No package or sample holder is described. Chips are 10 mm x 10 mm with 12 side-coupled quarter-wave CPW resonators
       and two design splits, w = 3 um and 30 um. Facility not named (authors at the AWS Center for Quantum Computing).
-measurements: []
-notes: Qualitative source. No numeric values in the version read. Re-extract from full text.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: Si (001), >20 kOhm cm
+  labels: [w3, w30]
+  notes: Comparison resonators of the same design from the high-temperature (HT) Ta film, sputtered at 350 C without a
+    seed layer. Table 2 gives Tc 4.30 K, RRR 20.4 and sheet kinetic inductance 25 fH/sq. STEM shows about 55 degree
+    sidewalls, 87 nm overetch and a 5 nm amorphous Ta-Si interlayer.
+  fabrication:
+    data_location: Methods (Fabrication), Supplementary Fig. S2
+    source_version: VoR
+    substrate:
+      material: si
+      orientation: (001)
+      grade: high resistivity
+      resistivity_kohm_cm: 20
+      wafer_diameter_mm: 101.6
+      preparation: [boe]
+      details: 4 inch wafers (101.6 mm is the unit conversion), resistivity stated as > 20 kOhm cm. BOE 10:1 before
+        deposition to remove the native oxide.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      deposition_temp_C: 350
+      thickness_nm: 100
+      base_pressure_torr: 1.5e-9
+      vendor_or_tool: Angstrom Engineering magnetron DC sputtering system
+      details: Substrate at 350 C measured at its surface, no seed layer. Same targets, rate and base pressure as the RT
+        film (under 2e-7 Pa, 1.5e-9 Torr is the unit conversion).
+    patterning:
+      lithography: laser_direct_write
+      etch: other
+      details: Same process as D1, Heidelberg MLA150 direct write on SPR955, then Ar milling followed by chlorine ICP-RIE.
+    post_treatment:
+      steps: [oxygen_plasma, residue_remover, solvent_clean, oxygen_plasma, boe]
+      details: Same as D1, oxygen plasma and EKC after etch, then acetone, IPA, oxygen plasma and BOE 10:1 before packaging.
+    notes: The paper says the HT and RT resonators share design, process and measurement apart from the sputtering step.
+setups:
+- id: W1
+  devices: [D1, D2]
+  data_location: Methods (Device design and measurements)
+  source_version: VoR
+  details: Conventional VNA setup following McRae et al. (ref. 41). Only the 75 dB total input attenuation, a cryogenic
+    low-noise amplifier and a room-temperature amplifier are stated, and no fridge, stage or shielding is given.
+  lines:
+  - role: input
+    stated_attenuation_dB: 75
+    parts:
+    - {stage: not_stated, part: attenuator, details: Only the 75 dB total is given}
+  - role: output
+    parts:
+    - {stage: not_stated, part: amplifier, details: Cryogenic low-noise amplifier of unstated type}
+    - {stage: room_temperature, part: amplifier}
+measurements:
+- device: D2
+  quantity: tan_delta
+  value: 2.4e-7
+  unit: '1'
+  statistic: median
+  data_location: Table 1, Fig. 1
+  source_version: VoR
+  labels: [w30]
+  conditions:
+    photon_number: 1
+  notes: Median single-photon loss delta_1ph = 1/Q at about one photon (1 +/- 0.5), over all kept fits of all resonators of this split. Table 1 also gives iqr 1.7 and std 1.4 (x 1e-7).
+- device: D2
+  quantity: tan_delta
+  value: 1.2e-7
+  unit: '1'
+  statistic: median
+  data_location: Table 1, Fig. 1
+  source_version: VoR
+  labels: [w30]
+  conditions:
+    photon_number: 1
+  notes: Median TLS loss at one photon, delta_1ph minus the high-power loss, which the paper notes underestimates the full TLS loss. Table 1 also gives iqr 0.4 and std 0.4 (x 1e-7).
+- device: D1
+  quantity: tan_delta
+  value: 1.6e-7
+  unit: '1'
+  statistic: median
+  data_location: Table 1, Fig. 1
+  source_version: VoR
+  labels: [w30]
+  conditions:
+    photon_number: 1
+  notes: Median single-photon loss delta_1ph = 1/Q at about one photon (1 +/- 0.5), over all kept fits of all resonators of this split. Table 1 also gives iqr 1.2 and std 0.9 (x 1e-7).
+- device: D1
+  quantity: tan_delta
+  value: 1.0e-7
+  unit: '1'
+  statistic: median
+  data_location: Table 1, Fig. 1
+  source_version: VoR
+  labels: [w30]
+  conditions:
+    photon_number: 1
+  notes: Median TLS loss at one photon, delta_1ph minus the high-power loss, which the paper notes underestimates the full TLS loss. Table 1 also gives iqr 0.4 and std 0.2 (x 1e-7).
+- device: D2
+  quantity: tan_delta
+  value: 2.9e-7
+  unit: '1'
+  statistic: median
+  data_location: Table 1, Fig. 1
+  source_version: VoR
+  labels: [w3]
+  conditions:
+    photon_number: 1
+  notes: Median single-photon loss delta_1ph = 1/Q at about one photon (1 +/- 0.5), over all kept fits of all resonators of this split. Table 1 also gives iqr 1.3 and std 1.0 (x 1e-7).
+- device: D2
+  quantity: tan_delta
+  value: 2.5e-7
+  unit: '1'
+  statistic: median
+  data_location: Table 1, Fig. 1
+  source_version: VoR
+  labels: [w3]
+  conditions:
+    photon_number: 1
+  notes: Median TLS loss at one photon, delta_1ph minus the high-power loss, which the paper notes underestimates the full TLS loss. Table 1 also gives iqr 1.2 and std 1.0 (x 1e-7).
+- device: D1
+  quantity: tan_delta
+  value: 4.1e-7
+  unit: '1'
+  statistic: median
+  data_location: Table 1, Fig. 1
+  source_version: VoR
+  labels: [w3]
+  conditions:
+    photon_number: 1
+  notes: Median single-photon loss delta_1ph = 1/Q at about one photon (1 +/- 0.5), over all kept fits of all resonators of this split. Table 1 also gives iqr 1.7 and std 1.2 (x 1e-7).
+- device: D1
+  quantity: tan_delta
+  value: 3.7e-7
+  unit: '1'
+  statistic: median
+  data_location: Table 1, Fig. 1
+  source_version: VoR
+  labels: [w3]
+  conditions:
+    photon_number: 1
+  notes: Median TLS loss at one photon, delta_1ph minus the high-power loss, which the paper notes underestimates the full TLS loss. Table 1 also gives iqr 1.7 and std 1.2 (x 1e-7).
+- device: D2
+  quantity: Qi_SP
+  value: 3.4e+6
+  unit: '1'
+  statistic: median
+  data_location: Supplementary Table S1
+  source_version: VoR
+  labels: [w3]
+  conditions:
+    photon_number: 1
+    freq_GHz: 5.3
+  notes: Median single-photon Q of the HT Ta 3 um resonators as listed in the literature comparison table.
+- device: D1
+  quantity: Qi_SP
+  value: 2.4e+6
+  unit: '1'
+  statistic: median
+  data_location: Supplementary Table S1
+  source_version: VoR
+  labels: [w3]
+  conditions:
+    photon_number: 1
+    freq_GHz: 4.6
+  notes: Median single-photon Q of the RT Ta 3 um resonators as listed in the literature comparison table.
+pending_figures:
+- figure: Fig. 1a-d
+  what: High-power, single-photon and TLS loss of every resonator fit vs resonance frequency for the four film and width splits
+- figure: Supplementary Fig. S4
+  what: Loss minus high-power loss vs power for representative resonators of the four splits
+- figure: Supplementary Fig. S5
+  what: Cumulative distributions of single-photon and TLS loss for the four splits

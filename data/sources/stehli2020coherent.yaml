@@ -5,7 +5,7 @@ key_variable: Subtractive overlap junction process
 curation:
   source_read: arXiv abstract
   source_version: arXiv:2006.16862
-  tier: D
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -13,7 +13,23 @@ devices:
 - id: D1
   type: transmon
   architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
   junction_method: subtractive overlap
+  freq_GHz_min: 3.161
+  freq_GHz_max: 3.95
+  n_devices: 4
+  notes: One chip with two conventional (q1, q2) and two concentric (q3, q4) transmons, parameters in Table I. Readout
+    resonators at 6.457 to 6.632 GHz, anharmonicities -257 to -300 MHz. Which resonator belongs to which qubit was found
+    on a dummy chip with varnish for two pairs and from anharmonicity for the rest (Supplement). The paper's T2 column
+    in Table II is the spin-echo time. Measurement durations 17.6 to 69.6 h per qubit with 1382 to 7013 converged fits
+    (Table S3).
+  sub_devices:
+  - {label: q1, attributes: {geometry: conventional, mode_freq_GHz: 3.548}}
+  - {label: q2, attributes: {geometry: conventional, mode_freq_GHz: 3.95}}
+  - {label: q3, attributes: {geometry: concentric, mode_freq_GHz: 3.161}}
+  - {label: q4, attributes: {geometry: concentric, mode_freq_GHz: 3.324}}
   qubit:
     readout: planar_resonator
     details: Four transmons on one chip, two conventional (q1, q2) and two concentric (q3, q4, ref. 33), in a coplanar
@@ -91,7 +107,9 @@ measurements:
   statistic: time_avg
   qualifier: '>'
   data_location: Abstract
-  notes: Best device
+  source_version: arXiv:2006.16862v2
+  labels: [q4]
+  notes: Best device, average over the long-term measurement. Table II gives the median as 21.8 us
 - device: D1
   quantity: T2
   value: 20
@@ -99,7 +117,43 @@ measurements:
   statistic: time_avg
   qualifier: '>'
   data_location: Abstract
-  notes: Best device
+  source_version: arXiv:2006.16862v2
+  labels: [q4]
+  notes: Best device, the abstract does not say which coherence time. Table II gives medians of 24.1 us (Ramsey) and
+    33.3 us (echo)
+- device: D1
+  quantity: T1
+  value: 22.0
+  unit: us
+  statistic: single
+  uncertainty: 0.9
+  data_location: Fig. 3 caption
+  source_version: arXiv:2006.16862v2
+  labels: [q4]
+  notes: One typical interleaved trace of q4, 1e3 averages per point
+  conditions: {freq_GHz: 3.324}
+- device: D1
+  quantity: T2R
+  value: 30.1
+  unit: us
+  statistic: single
+  uncertainty: 3.7
+  data_location: Fig. 3 caption
+  source_version: arXiv:2006.16862v2
+  labels: [q4]
+  notes: Same trace, Ramsey with about 50 kHz detuning
+  conditions: {freq_GHz: 3.324}
+- device: D1
+  quantity: T2E
+  value: 42.3
+  unit: us
+  statistic: single
+  uncertainty: 2.9
+  data_location: Fig. 3 caption
+  source_version: arXiv:2006.16862v2
+  labels: [q4]
+  notes: Same trace, spin echo
+  conditions: {freq_GHz: 3.324}
 - device: D2
   quantity: RA
   value: 0.47
@@ -110,7 +164,9 @@ measurements:
   source_version: arXiv:2006.16862v2
   notes: Room temperature, across 36 test contacts of varied size measured right after fabrication. The text gives Rn A =
     (0.47 +/- 0.10) Ohm um2 and the Fig. 2 caption speaks of the mean. The supplementary material gives (0.474 +/- 0.099)
-    with the unit printed as kOhm mm2, and (0.482 +/- 0.108) after about 6 months.
+    with the unit printed as kOhm mm2, and (0.482 +/- 0.108) after about 6 months, and the Fig. 2 axis is also labelled
+    kOhm mm2. The v2 PDF itself is inconsistent, so the unit is unresolved (checked on page renders). The aged value is
+    not stored because only the kOhm mm2 version is printed.
 - device: D2
   quantity: Rn_change
   value: 1.6
@@ -130,3 +186,82 @@ measurements:
   data_location: Supplementary material (Normal state JJ resistance and aging)
   source_version: arXiv:2006.16862v2
   notes: The supplement says the contacts have large resistance (> 4 kOhm), so 2-point error is negligible.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: median
+  columns: [label, value]
+  points:
+  - [q1, 11.3]
+  - [q2, 8.7]
+  - [q3, 9.0]
+  - [q4, 21.8]
+  method: table
+  data_location: Table II
+  source_version: arXiv:2006.16862v2
+  notes: Median over time of each qubit (interleaved long-term measurement), fits with error above 50 percent or with
+    unphysical T2 dropped
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: median
+  columns: [label, value]
+  points:
+  - [q1, 4.9]
+  - [q2, 7.7]
+  - [q3, 9.9]
+  - [q4, 24.1]
+  method: table
+  data_location: Table II
+  source_version: arXiv:2006.16862v2
+  notes: Median Ramsey time over time of each qubit
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: median
+  columns: [label, value]
+  points:
+  - [q1, 16.3]
+  - [q2, 12.5]
+  - [q3, 15.3]
+  - [q4, 33.3]
+  method: table
+  data_location: Table II
+  source_version: arXiv:2006.16862v2
+  notes: Median spin-echo time over time of each qubit (the paper's column T2)
+pending_figures:
+- {figure: Fig. 4, what: Box plots of T1, T2R and T2 echo over time for q1 to q4}
+- {figure: Fig. S1, what: Full distributions of T1, T2R and T2 echo for q1 to q4}
+- {figure: Fig. 2, what: Histogram of junction Rn A before and after 6 months aging (36 and 33 junctions)}
+setups:
+- id: W1
+  devices: [D1]
+  data_location: Supplementary material (Microwave setup), Fig. S2a
+  source_version: arXiv:2006.16862v2
+  details: The figure labels the stages 300 K, 4 K, 50 mK and 20 mK. The 50 mK stage is recorded as cold_plate and the
+    20 mK stage as mixing chamber. Fridge make and base temperature not stated. The qubits are read out in reflection
+    from their quarter-wave resonators through one feedline that ends in a short to ground, so the input and output
+    share the sample port through a circulator. The output high-pass filter and HEMT are drawn in the 4 K section.
+  lines:
+  - role: input
+    label: in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 3.4}
+    - {stage: mxc, part: circulator, details: Routes the input to the sample and the reflected signal to the output}
+  - role: output
+    label: out
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: 4K, part: highpass_filter, cutoff_GHz: 3.4}
+    - {stage: 4K, part: hemt, gain_dB: 40}

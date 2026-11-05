@@ -67,6 +67,40 @@ devices:
       details: Copper, aluminum and mu-metal shields from the inside out with light-tight feedthroughs. 2D samples in a package
         with the bottom stage hollowed under the die. 3D transmons in rectangular Al cavities. In-house IR filters on the
         input lines.
+  sub_devices:
+  - {label: D1-1, attributes: {geometry: interdigital 2d, mode_freq_GHz: 4.43, p_MS: 8.67e-4}}
+  - {label: D1-2, attributes: {geometry: interdigital 2d, mode_freq_GHz: 4.04, p_MS: 13.49e-4}}
+  - {label: D1-3, attributes: {geometry: interdigital 2d, mode_freq_GHz: 4.47, p_MS: 21.27e-4}}
+  - {label: D1-4, attributes: {geometry: interdigital 2d, mode_freq_GHz: 4.35, p_MS: 33.19e-4}}
+  - {label: D2-1, attributes: {geometry: interdigital 2d, mode_freq_GHz: 3.83, p_MS: 8.67e-4}}
+  - {label: D2-2, attributes: {geometry: interdigital 2d, mode_freq_GHz: 3.94, p_MS: 13.49e-4}}
+  - {label: D2-3, attributes: {geometry: interdigital 2d, mode_freq_GHz: 3.90, p_MS: 21.27e-4}}
+  - {label: D2-4, attributes: {geometry: interdigital 2d, mode_freq_GHz: 3.81, p_MS: 33.19e-4}}
+  - {label: D3-1, attributes: {geometry: interdigital 2d, mode_freq_GHz: 4.21, p_MS: 2.12e-4}}
+  - {label: D3-2, attributes: {geometry: interdigital 2d, mode_freq_GHz: 3.80, p_MS: 2.97e-4}}
+  - {label: D3-3, attributes: {geometry: interdigital 2d, mode_freq_GHz: 4.02, p_MS: 4.03e-4}}
+  - {label: D3-4, attributes: {geometry: interdigital 2d, mode_freq_GHz: 4.34, p_MS: 5.50e-4}}
+  - {label: D4-1, attributes: {geometry: interdigital 2d, mode_freq_GHz: 4.82, p_MS: 2.12e-4}}
+  - {label: D4-3, attributes: {geometry: interdigital 2d, mode_freq_GHz: 4.65, p_MS: 4.03e-4}}
+  - {label: D4-4, attributes: {geometry: interdigital 2d, mode_freq_GHz: 3.70, p_MS: 5.50e-4}}
+  - {label: D5-1, attributes: {geometry: interdigital 2d, mode_freq_GHz: 4.11, p_MS: 3.11e-4}}
+  - {label: D5-2, attributes: {geometry: dumbbell 2d, mode_freq_GHz: 4.32, p_MS: 0.82e-4}}
+  - {label: D6-1, attributes: {geometry: dumbbell 2d, mode_freq_GHz: 4.06, p_MS: 0.51e-4}}
+  - {label: D6-2, attributes: {geometry: dumbbell 2d, mode_freq_GHz: 3.78, p_MS: 0.84e-4}}
+  - {label: D6-3, attributes: {geometry: dumbbell 2d, mode_freq_GHz: 4.45, p_MS: 0.82e-4}}
+  - {label: D7-1, attributes: {geometry: dumbbell 2d, mode_freq_GHz: 4.24, p_MS: 0.51e-4}}
+  - {label: D7-2, attributes: {geometry: dumbbell 2d, mode_freq_GHz: 4.10, p_MS: 0.84e-4}}
+  - {label: D7-3, attributes: {geometry: dumbbell 2d, mode_freq_GHz: 4.31, p_MS: 0.82e-4}}
+  - {label: D8-1, attributes: {geometry: dumbbell 3d, mode_freq_GHz: 5.32, p_MS: 0.33e-4}}
+  - {label: D8-2, attributes: {geometry: dumbbell 3d, mode_freq_GHz: 5.38, p_MS: 0.33e-4}}
+  - {label: D8-3, attributes: {geometry: dumbbell 3d, mode_freq_GHz: 5.65, p_MS: 0.33e-4}}
+  - {label: D8-4, attributes: {geometry: dumbbell 3d, mode_freq_GHz: 5.23, p_MS: 0.33e-4}}
+  - {label: D8-5, attributes: {geometry: dumbbell 3d, mode_freq_GHz: 5.22, p_MS: 0.33e-4}}
+  - {label: D8-6, attributes: {geometry: dumbbell 3d, mode_freq_GHz: 5.43, p_MS: 0.33e-4}}
+  - {label: D9-1, attributes: {geometry: dumbbell 3d, mode_freq_GHz: 4.55, p_MS: 0.33e-4}}
+  - {label: D9-2, attributes: {geometry: dumbbell 3d, mode_freq_GHz: 4.70, p_MS: 0.33e-4}}
+  - {label: D9-3, attributes: {geometry: dumbbell 3d, mode_freq_GHz: 4.70, p_MS: 0.33e-4}}
+  - {label: D9-4, attributes: {geometry: dumbbell 3d, mode_freq_GHz: 4.85, p_MS: 0.33e-4}}
 measurements:
 - device: D1
   quantity: T1
@@ -74,25 +108,218 @@ measurements:
   unit: us
   statistic: time_avg
   uncertainty: 68.6
-  data_location: Table I, D7-1
-  notes: Best device
+  data_location: Table I, D7-1, and main text
+  notes: Best device, average of about 100 repeated T1 measurements, uncertainty is the standard deviation. Table I T1
+    values are as measured, before the Purcell correction applied to Q
+  labels: [D7-1]
+  conditions: {freq_GHz: 4.24}
 - device: D1
   quantity: Q
   value: 7770000.0
   unit: '1'
   statistic: time_avg
+  uncertainty: 1830000.0
   data_location: Table I, D7-1
+  notes: Purcell limit from the readout cavity removed before converting to Q, uncertainty is the standard deviation
+  labels: [D7-1]
+  conditions: {freq_GHz: 4.24}
 - device: D1
   quantity: Q
   value: 10310000.0
   unit: '1'
   statistic: max_single
   data_location: Table I, D8-2
+  notes: Largest Q in Table I, a dumbbell 3D transmon measured in a single round, with the Purcell limit (0.5 ms) removed
+  labels: [D8-2]
+  conditions: {freq_GHz: 5.38}
+- device: D1
+  quantity: T1
+  value: 316.8
+  unit: us
+  statistic: single
+  uncertainty: 13.6
+  data_location: Fig. 3 and Appendix (Qubit Parameters and Data Processing)
+  notes: One typical T1 fit of device D7-1, uncertainty is the fit error
+  labels: [D7-1]
+  conditions: {freq_GHz: 4.24}
 - device: D1
   quantity: tan_delta
   value: 0.00089
   unit: '1'
   statistic: bound
   qualifier: <
-  data_location: Main text
-  notes: Substrate-metal interface, 1 nm layer
+  data_location: Abstract, main text and Fig. 4b
+  notes: Substrate-metal interface, 1 nm layer with relative permittivity 10.15, from the fit including the junction
+    region. The paper treats the fitted value as an upper limit because SA and MA losses are absorbed into it
+- device: D1
+  quantity: tan_delta
+  value: 0.0035
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Abstract, main text and Fig. 4b
+  notes: Overall interface loss tangent of the Josephson junction region (1 nm SM and 5.5 nm MA layers from TEM),
+    relative fit error about 5 percent (Appendix)
+- device: D1
+  quantity: tan_delta
+  value: 0.00083
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Main text and Fig. 4a
+  notes: Substrate-metal interface loss tangent from the alternative fit with a phenomenological PSM-independent Q0 of
+    about 7.1e6
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [D1-1, 36.8, 5.7]
+  - [D1-2, 29.8, 4.3]
+  - [D1-3, 22.2, 2.8]
+  - [D1-4, 13.3, 3.5]
+  - [D2-1, 42.7, 3.6]
+  - [D2-2, 29.0, 4.6]
+  - [D2-3, 27.7, 2.6]
+  - [D2-4, 14.2, 2.2]
+  - [D3-1, 116.3, 9.8]
+  - [D3-2, 109.1, 9.3]
+  - [D3-3, 71.3, 17.7]
+  - [D3-4, 53.6, 3.8]
+  - [D4-1, 82.0, 23.8]
+  - [D4-3, 77.9, 5.8]
+  - [D4-4, 81.5, 11.1]
+  - [D5-1, 191.5, 14.4]
+  - [D5-2, 181.5, 18.1]
+  - [D6-1, 185.6, 14.2]
+  - [D6-2, 245.4, 33.8]
+  - [D6-3, 182.5, 15.9]
+  - [D7-1, 291.7, 68.6]
+  - [D7-2, 212.4, 30.0]
+  - [D7-3, 186.1, 27.5]
+  method: table
+  data_location: Table I
+  notes: Average of about 100 repeated measurements per 2D qubit, err is the standard deviation. Measured T1 before
+    any Purcell correction
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [D8-1, 197.2]
+  - [D8-2, 186.8]
+  - [D8-3, 148.5]
+  - [D8-4, 179.4]
+  - [D8-5, 196.5]
+  - [D8-6, 114.9]
+  - [D9-1, 203.8]
+  - [D9-2, 236.0]
+  - [D9-3, 218.5]
+  - [D9-4, 179.0]
+  method: table
+  data_location: Table I
+  notes: Dumbbell 3D transmons in Al cavities, stable values from single-round measurements
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [D1-1, 1.04e+6, 0.16e+6]
+  - [D1-2, 0.76e+6, 0.11e+6]
+  - [D1-3, 0.62e+6, 0.08e+6]
+  - [D1-4, 0.36e+6, 0.10e+6]
+  - [D2-1, 1.03e+6, 0.09e+6]
+  - [D2-2, 0.72e+6, 0.11e+6]
+  - [D2-3, 0.68e+6, 0.06e+6]
+  - [D2-4, 0.34e+6, 0.05e+6]
+  - [D3-1, 3.12e+6, 0.27e+6]
+  - [D3-2, 2.64e+6, 0.23e+6]
+  - [D3-3, 1.81e+6, 0.45e+6]
+  - [D3-4, 1.47e+6, 0.11e+6]
+  - [D4-1, 2.52e+6, 0.74e+6]
+  - [D4-3, 2.31e+6, 0.17e+6]
+  - [D4-4, 1.91e+6, 0.26e+6]
+  - [D5-1, 3.08e+6, 0.37e+6]
+  - [D5-2, 4.92e+6, 0.49e+6]
+  - [D6-1, 4.73e+6, 0.36e+6]
+  - [D6-2, 5.83e+6, 0.80e+6]
+  - [D6-3, 5.10e+6, 0.44e+6]
+  - [D7-1, 7.77e+6, 1.83e+6]
+  - [D7-2, 5.47e+6, 0.77e+6]
+  - [D7-3, 5.04e+6, 0.74e+6]
+  method: table
+  data_location: Table I
+  notes: Q after removing the readout-cavity Purcell limit from each T1, err is the standard deviation
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [D8-1, 8.82e+6]
+  - [D8-2, 10.31e+6]
+  - [D8-3, 7.13e+6]
+  - [D8-4, 6.52e+6]
+  - [D8-5, 7.26e+6]
+  - [D8-6, 4.25e+6]
+  - [D9-1, 6.23e+6]
+  - [D9-2, 7.63e+6]
+  - [D9-3, 6.70e+6]
+  - [D9-4, 5.66e+6]
+  method: table
+  data_location: Table I
+  notes: Dumbbell 3D transmons, single-round values with the Purcell limit removed
+pending_figures:
+- {figure: Fig. 1e, what: Simulated PSM vs gap and finger width of the interdigital capacitor}
+- {figure: Fig. 3 inset, what: Histogram of about 100 repeated T1 values of D7-1}
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [mu_metal, other, light_tight]
+  data_location: Appendix (Measurement), Fig. 6
+  details: Dilution refrigerator, make and base temperature not stated, stage lines at 300 K, 4 K, 1 K, 100 mK and 10 mK.
+    Parts drawn between two stage lines are put on the upper stage (1 K as still, 100 mK as cold plate, below the 10 mK
+    line as mixing chamber). Copper, aluminium and mu-metal shields from the inside out with light-tight feedthroughs.
+    Attenuators by XMA, filters F-30-8000-R by RLC, IR filters made in house. Fig. 6 is the 2D setup. For the 3D
+    transmons the XY and readout tones are combined by a power splitter at 300 K and share one input line, otherwise
+    the same.
+  lines:
+  - role: drive
+    label: XY
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: still, part: lowpass_filter, cutoff_GHz: 8, model: RLC F-30-8000-R}
+    - {stage: still, part: attenuator, dB: 10, model: XMA}
+    - {stage: cold_plate, part: attenuator, dB: 10, model: XMA}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8, model: RLC F-30-8000-R}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA}
+    - {stage: mxc, part: ir_filter, model: in-house}
+    - {stage: mxc, part: attenuator, dB: 3, model: XMA}
+  - role: readout_input
+    label: Readout
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: still, part: lowpass_filter, cutoff_GHz: 8, model: RLC F-30-8000-R}
+    - {stage: still, part: attenuator, dB: 10, model: XMA}
+    - {stage: cold_plate, part: attenuator, dB: 10, model: XMA}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8, model: RLC F-30-8000-R}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA}
+    - {stage: mxc, part: ir_filter, model: in-house}
+    - {stage: mxc, part: attenuator, dB: 3, model: XMA}
+  - role: output
+    label: ADC
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8, model: RLC F-30-8000-R}
+    - {stage: mxc, part: isolator, count: 2, model: Low Noise Factory LNF-ISISC4_8A, details: One 2-stage isolator drawn as two}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNC4_8C}
+    - {stage: room_temperature, part: amplifier, model: Low Noise Factory LNR4_8C}

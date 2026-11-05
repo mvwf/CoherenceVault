@@ -29,6 +29,23 @@ devices:
       enclosure: The coaxial lambda/4 cavity itself, driven by a pin coupler through a hole in the side wall, with the
         seam placed after the evanescent waveguide section
       enclosure_material: al
+- id: D3
+  type: cavity_3d
+  base_metal: Al (4N)
+  freq_GHz_min: 4.25
+  freq_GHz_max: 4.25
+  notes: Empty coaxial lambda/4 resonators of the same design as D1, measured with a VNA in a shunt (hanger-like)
+    configuration without a transmon or sapphire chip. One of them is the resonator of Fig. 1d. The paper states the
+    second resonator has the same design but does not give its exact frequency, so the range is the D1 design value.
+    Qext above 1e9 for this geometry.
+  fabrication:
+    data_location: Main text (high-Q coaxial resonator), Supplemental materials (Linear resonator measurements)
+    base_film:
+      material: Al
+      details: Bulk cavity machined from high-purity (4N) aluminum, same geometry as the memory. No recipe stated.
+    packaging:
+      enclosure: The coaxial lambda/4 cavity itself
+      enclosure_material: al
 - id: D2
   type: transmon
   architecture: 3D
@@ -79,14 +96,20 @@ measurements:
   unit: ms
   statistic: single
   uncertainty: 0.06
-  data_location: Fig. 3b caption
+  data_location: Main text (quantum memory characterization), Fig. 3b caption
+  notes: Decay of the Fock state |1> prepared in the memory with the transmon coupled. The arXiv PDF prints the main
+    figure captions as Sup. Fig. 1 to 4. Uncertainty from bootstrapping (Supplement, Error analysis)
+  conditions: {freq_GHz: 4.25, temperature_mK: 15}
 - device: D1
   quantity: T2R
   value: 0.72
   unit: ms
   statistic: single
   uncertainty: 0.03
-  data_location: Main text (single-photon coherence), Fig. 3c caption
+  data_location: Main text (quantum memory characterization), Fig. 3c caption
+  notes: Ramsey-like decay of a superposition of Fock states |0> and |1>, read out by a final displacement. The paper
+    gives the corresponding pure dephasing time as 0.98 +/- 0.05 ms
+  conditions: {freq_GHz: 4.25, temperature_mK: 15}
 - device: D1
   quantity: Qi_SP
   value: 70000000.0
@@ -94,6 +117,7 @@ measurements:
   statistic: reported
   data_location: Main text, Fig. 1d
   notes: Bare cavity without a qubit. The supplement gives single-photon Qint of 5 to 7e7 for these resonators.
+  status: superseded
 - device: D1
   quantity: Qi_HP
   value: 200000000.0
@@ -101,6 +125,56 @@ measurements:
   statistic: reported
   data_location: Supplemental materials (Linear resonator measurements)
   notes: Bare cavity at millions of photons
+  status: superseded
+- device: D1
+  quantity: Q
+  value: 35000000.0
+  unit: '1'
+  statistic: single
+  uncertainty: 1000000.0
+  data_location: Main text (qubit integration), Fig. 2b caption
+  notes: From the decay rate kappa/2pi = 120 +/- 5 Hz of a coherent state with mean photon number 3, read out through
+    the vacuum population with a photon-number-selective qubit pulse. External coupling about 1 Hz, so internal loss
+    dominates
+  conditions: {freq_GHz: 4.25, photon_number: 3, temperature_mK: 15}
+- device: D1
+  quantity: T1
+  value: 2
+  unit: ms
+  statistic: fit_parameter
+  data_location: Main text (qubit integration), Fig. 4a
+  notes: Intrinsic resonator lifetime 1/kappa0 from the linear fit of memory decay rate against qubit decay rate over
+    20 to 180 mK, with the qubit-induced part removed. No uncertainty given
+- device: D3
+  quantity: Qi_SP
+  value: 70000000.0
+  unit: '1'
+  statistic: single
+  data_location: Main text (high-Q coaxial resonator), Fig. 1d
+  notes: Single-photon quality factor of one empty resonator from its linear response, circle fit. Moved here from D1
+    because the paper measured it without a qubit
+  conditions: {photon_number: 1, temperature_mK: 15}
+- device: D3
+  quantity: Qi_SP
+  value: 50000000.0
+  unit: '1'
+  statistic: min
+  data_location: Supplemental materials (Linear resonator measurements)
+  notes: Lower end of the single-photon Qint range of the empty resonators
+- device: D3
+  quantity: Qi_SP
+  value: 70000000.0
+  unit: '1'
+  statistic: max
+  data_location: Supplemental materials (Linear resonator measurements)
+  notes: Upper end of the single-photon Qint range of the empty resonators
+- device: D3
+  quantity: Qi_HP
+  value: 200000000.0
+  unit: '1'
+  statistic: reported
+  data_location: Supplemental materials (Linear resonator measurements)
+  notes: Empty resonators at millions of circulating photons, the paper calls it a lifetime of 7 ms. Moved here from D1
 - device: D2
   quantity: T1
   value: 6.1
@@ -109,9 +183,65 @@ measurements:
   uncertainty: 0.5
   data_location: Supplemental materials (Error analysis)
   notes: Gaussian variation over the 24 h of the dephasing experiment, 94 measurements. The uncertainty is that spread.
+  conditions: {freq_GHz: 7.906, temperature_mK: 15}
 - device: D2
   quantity: T2
   value: 10
   unit: us
   statistic: reported
-  data_location: Main text (transmon coherence)
+  data_location: Main text (qubit integration)
+  notes: Transmon coherence time, protocol not stated
+  conditions: {freq_GHz: 7.906, temperature_mK: 15}
+pending_figures:
+- {figure: Fig. 4a, what: Memory decay rate vs transmon decay rate across 20 to 180 mK with simulation line}
+- {figure: Fig. 4b, what: Memory dephasing rate vs transmon excited-state population}
+- {figure: Sup. Fig. S3, what: Relative decay rates of qubit, coupled memory and empty resonator vs temperature up to 200 mK}
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 15
+  shielding: [cryoperm, light_tight]
+  data_location: Supplemental materials (Measurement setup), Sup. Fig. S1
+  details: Dilution refrigerator at about 15 mK, make not stated. The package sits in a light-tight Amuneal A4K
+    (Cryoperm in the figure) magnetic shield on the 15 mK stage, and the JPC with its hybrid sits in a second one.
+    Stainless steel coax carries the inputs. Two input lines (memory drive, and qubit drive combined with the readout
+    tone) are drawn identically. The output and pump paths are drawn below the 15 mK plate and are assigned to the
+    mixing chamber stage. The empty resonators (D3) were measured with a VNA, setup not described.
+  lines:
+  - role: drive
+    label: storage-in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: sample, part: ir_filter, model: eccosorb}
+  - role: input
+    label: qubit-in and readout-in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: sample, part: ir_filter, model: eccosorb}
+  - role: pump
+    label: JPC pump
+    details: The text gives 20 dB at 4 K and 23 dB at 15 mK, drawn as 20 dB plus a 3 dB part. The pump enters the sum
+      port of the hybrid coupler on the JPC
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: eccosorb}
+    - {stage: mxc, part: attenuator, dB: 3}
+  - role: output
+    label: signal-out
+    details: The signal leaves the readout cavity, passes the circulators into the difference port of the hybrid on the
+      JPC, is reflected with 18 dB gain at 4 MHz bandwidth, and returns through one circulator. Superconducting coax runs
+      to the HEMT
+    parts:
+    - {stage: sample, part: ir_filter, model: eccosorb}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: jpa, gain_dB: 18, model: JPC with hybrid coupler}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: Room-temperature amplification before heterodyne demodulation}

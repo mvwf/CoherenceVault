@@ -30,7 +30,7 @@ devices:
       sapphire. Operated at half flux quantum.
     data_location: Main text and Fig. 1
   fabrication:
-    data_location: Supplementary Note 8 (fabrication procedure)
+    data_location: Supplementary Note 8 (fabrication procedure), Supplementary Note 2A and Figure 7 for the package
     substrate:
       material: sapphire
       thickness_um: 430
@@ -60,6 +60,9 @@ devices:
     packaging:
       enclosure: 3D copper cavity
       enclosure_material: cu
+      magnetic_shield: true
+      details: Cavity resonance 7.54 GHz, linewidth 20.2 MHz, qubit-cavity coupling 40 MHz (Supplementary Note 2A). The
+        cavity sits inside a Cryoperm shield with a superconducting flux coil (Supplementary Figure 7).
 measurements:
 - device: D1
   quantity: T1
@@ -67,9 +70,9 @@ measurements:
   unit: ms
   statistic: time_avg
   uncertainty: 0.03
-  data_location: Main text
-  notes: 12 h average
-  conditions: {flux_Phi0: sweet_spot}
+  data_location: Main text and Fig. 2(c) caption
+  notes: Fit to the relaxation curve averaged over the 48 loops of about 12 h. Fridge at 8 mK (Supplementary Note 2C)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.163, temperature_mK: 8}
 - device: D1
   quantity: T2R
   value: 1.48
@@ -78,22 +81,36 @@ measurements:
   uncertainty: 0.13
   data_location: Main text
   conditions: {flux_Phi0: sweet_spot}
+  status: superseded
+  notes: The paper calls this the highest recorded single Ramsey fit of the 12 h loop, so the statistic is max_single
+- device: D1
+  quantity: T2R
+  value: 1.48
+  unit: ms
+  statistic: max_single
+  uncertainty: 0.13
+  data_location: Abstract, main text and Fig. 2(a)
+  notes: Highest single Ramsey T2* among the 48 fits of the interleaved 12 h loop. Fridge at 8 mK (Supplementary Note 2C)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.163, temperature_mK: 8}
 - device: D1
   quantity: T2R
   value: 1.16
   unit: ms
   statistic: time_avg
   uncertainty: 0.05
-  data_location: Main text
-  notes: 12 h average
-  conditions: {flux_Phi0: sweet_spot}
+  data_location: Main text and Fig. 2(b) caption
+  notes: Fit to the Ramsey fringes averaged over the 48 loops of about 12 h. Fridge at 8 mK (Supplementary Note 2C)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.163, temperature_mK: 8}
 - device: D1
   quantity: F1Q
   value: 99.991
   unit: percent
   statistic: mean
-  data_location: Main text
-  notes: Randomized benchmarking
+  uncertainty: 0.001
+  data_location: Main text and Fig. 3(a) caption
+  notes: Randomized benchmarking, average physical gate fidelity from the Clifford error divided by 1.833 gates per
+    Clifford, printed as 0.99991(1). Gates are 80 ns Gaussian-edged square pulses (Supplementary Note 3)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.163}
 - device: D1
   quantity: x_qp
   value: 6.0e-10
@@ -278,3 +295,39 @@ series:
 pending_figures:
 - {figure: Fig. 4(a), what: T1 of the 0-1 transition vs external flux near half flux, two scans 24 h apart}
 - {figure: Fig. 4(b), what: T1 of the 0-2 transition vs external flux with dielectric and quasiparticle limits}
+- {figure: Supplementary Figure 4, what: T1 of the 1-2 transition vs external flux with dielectric loss limits, one scan taken twice}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 8
+  shielding: [cryoperm]
+  data_location: Supplementary Note 9B and Supplementary Figure 7
+  details: Dilution refrigerator, make not stated, base temperature about 8 mK. The figure draws each input attenuator
+    and filter group just below a plate line, and those parts are assigned to that plate (4K, cold plate at 100 mK,
+    mixing chamber at 10 mK). The caption gives 60 dB of commercial attenuation on the input. The output HEMT is drawn
+    between the 4 K and 800 mK lines and the text puts it at 4 K. The device sits in a Cryoperm shield with a
+    superconducting coil for flux bias, fed by a twisted pair. Readout is in transmission through the 3D cavity, and
+    a separate cavity port drives the qubit (main text). Room-temperature electronics are in Supplementary Figure 6.
+  lines:
+  - role: input
+    label: In
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: 4K, part: ir_filter, model: home-made Eccosorb CR110}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: cold_plate, part: ir_filter, model: home-made Eccosorb CR110}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: home-made Eccosorb CR110}
+    - {stage: mxc, part: lowpass_filter, model: home-made cryogenic filter, details: Last element before the cavity input port}
+  - role: output
+    label: Out
+    parts:
+    - {stage: mxc, part: circulator, count: 2, model: Low Noise Factory 4-12 GHz, details: "Drawn as isolators labelled 4-12 GHz isolation, the caption calls them circulators"}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: K&L}
+    - {stage: 4K, part: hemt}
+  - role: flux
+    label: SC coil
+    parts:
+    - {stage: sample, part: other, details: "Superconducting coil inside the Cryoperm shield, fed by a twisted pair"}

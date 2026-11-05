@@ -67,7 +67,6 @@ weides2011coherence,newer_arxiv,"read arXiv:1111.5083, latest v3"
 yan2015flux,newer_arxiv,"read arXiv:1508.06299, latest v4"
 barends2013coherent,full_text,abstract only
 carroll2021dynamics,full_text,abstract only
-chang2013improved,full_text,abstract only
 ding2023high,full_text,abstract only
 gingras2025improving,full_text,abstract only
 kim2021enhanced,full_text,abstract only
@@ -75,7 +74,6 @@ klimov2018fluctuations,full_text,abstract only
 lozano2022manufacturing,full_text,abstract only
 marcaud2025low,full_text,abstract only
 nguyen2018high,full_text,abstract only
-stehli2020coherent,full_text,abstract only
 tuokkola2024methods,full_text,abstract only
 wang2021hexagonal,full_text,abstract only
 yan2015flux,full_text,abstract only
@@ -88,26 +86,23 @@ carroll2021dynamics,fabrication,record qubit design and fabrication for D1
 ding2023high,fabrication,record qubit design and fabrication for D1
 gustavsson2016suppressing,fabrication,record qubit design and fabrication for D1
 rigetti2012superconducting,fabrication,record qubit design and fabrication for D2
+weides2011coherence,fabrication,record qubit design and fabrication for D2
 barends2013coherent,setup,record the cryostat wiring for D1
 biznarova2023mitigation,setup,record the cryostat wiring for D1
 bland2025transmons,setup,record the cryostat wiring for D1
-chang2013improved,setup,record the cryostat wiring for D1
-deng2022titanium,setup,record the cryostat wiring for D1
+chang2013improved,setup,"record the cryostat wiring for D1, D2"
 dial2015bulk,setup,record the cryostat wiring for D1
 ding2023high,setup,record the cryostat wiring for D1
-gao2024establishing,setup,record the cryostat wiring for D1
 gingras2025improving,setup,record the cryostat wiring for D1
 gustavsson2016suppressing,setup,record the cryostat wiring for D1
 hertzberg2020laser,setup,"record the cryostat wiring for D1, D2"
 kim2021enhanced,setup,"record the cryostat wiring for D1, D2"
 kreikebaum2019improving,setup,"record the cryostat wiring for D1, D2"
-mahuli2025improving,setup,"record the cryostat wiring for D1, D2"
 mamin2021merged,setup,"record the cryostat wiring for D1, D2, D3, D4"
 nguyen2018high,setup,record the cryostat wiring for D1
 paik2011observation,setup,record the cryostat wiring for D1
-reagor2015quantum,setup,"record the cryostat wiring for D1, D2"
-somoroff2021millisecond,setup,record the cryostat wiring for D1
-stehli2020coherent,setup,"record the cryostat wiring for D1, D2"
+reagor2015quantum,setup,record the cryostat wiring for D3
+stehli2020coherent,setup,record the cryostat wiring for D2
 tuokkola2024methods,setup,record the cryostat wiring for D1
 urade2023microwave,setup,record the cryostat wiring for D1
 vandamme2024advanced,setup,"record the cryostat wiring for D1, D2"
@@ -115,7 +110,7 @@ verjauw2022path,setup,"record the cryostat wiring for D1, D2, D3"
 wang2015surface,setup,record the cryostat wiring for D1
 wang2021hexagonal,setup,record the cryostat wiring for D1
 wang2021transmon,setup,record the cryostat wiring for D1
-weides2011coherence,setup,record the cryostat wiring for D1
+weides2011coherence,setup,record the cryostat wiring for D2
 yan2015flux,setup,record the cryostat wiring for D1
 yang2026real,setup,record the cryostat wiring for D1
 acharya2024quantum,digitize,"Supplementary Fig. S3: Heat maps of per-qubit operating frequency, T1, T2CPMG and single-qubit gate error on the 105-qubit processor, with the value printed on each qubit"
@@ -136,6 +131,9 @@ burnett2019decoherence,digitize,"Fig. 4(a)-(c): T1 vs iteration for qubit A in c
 burnett2019decoherence,digitize,"Fig. 5(b): Interleaved T1, T2* and Tphi vs iteration for qubit A, cooldown 3"
 burnett2019decoherence,digitize,"Fig. 5(c): Histogram of T2* for qubit A, cooldown 3"
 burnett2019decoherence,digitize,Fig. 5(g): Histogram of Tphi with the 0.8 ms limit from integrated frequency noise
+chang2013improved,digitize,Fig. 1d: T1 vs capacitor finger width for Al and TiN qubits
+chang2013improved,digitize,Fig. 2: Histograms of T1 and T2* of sample B over 18 h
+chang2013improved,digitize,Fig. 3: Fractional frequency shift of the TiN readout resonator vs temperature (6.57 and 13.14 GHz)
 crowley2023disentangling,digitize,Fig. 2(a): Qint vs photon number and temperature for one resonator (power and temperature sweep)
 crowley2023disentangling,digitize,Fig. 4: QTLS(n=1) vs surface participation ratio for all devices
 crowley2023disentangling,digitize,"Fig. 22: Fitted TLS and quasiparticle parameters (D, beta1, beta2, A_QP, Tc, Qother) vs SPR"
@@ -144,11 +142,16 @@ crowley2023disentangling,digitize,"Fig. 3(c): Histogram of surface loss tangents
 crowley2023disentangling,digitize,Fig. 26: QTLS0 vs SPR split by etch type
 crowley2023disentangling,digitize,Fig. 27: Qother vs SPR split by surface treatment
 crowley2023disentangling,digitize,"Fig. 32: Ring-down Qtot of four low-SPR resonators, coherent vs incoherent averaging"
+deng2022titanium,digitize,Fig. 1e: Simulated PSM vs gap and finger width of the interdigital capacitor
+deng2022titanium,digitize,Fig. 3 inset: Histogram of about 100 repeated T1 values of D7-1
 ganjam2023surpassing,digitize,Fig. 2a: Internal Q against photon number for the D1
 ganjam2023surpassing,digitize,Fig. 2b: Extracted surface
 ganjam2023surpassing,digitize,Fig. 4b: Measured 90th-percentile Qint of Al- and Ta-based transmons against predicted ranges (qubits 4.5 to 6.7 GHz)
 ganjam2023surpassing,digitize,Fig. 4a: Representative T1 decay curves of an Al-based and a Ta-based transmon
 ganjam2023surpassing,digitize,Supplementary Fig. S10: Histograms of temporal fluctuations of transmon T1 and T2
+gao2024establishing,digitize,Supplement Fig. S2b: Map of T1 at the idle frequency for all 105 qubits
+gao2024establishing,digitize,Supplement Fig. S4: Parameter distributions of the 83-qubit subset
+gao2024establishing,digitize,Fig. 2: Maps of single-qubit
 hertzberg2020laser,digitize,Fig. 1b: Qubit frequency against room-temperature Rn for the 31 qubits with a power-law fit
 hertzberg2020laser,digitize,Fig. 1c: Qubit frequency histograms before and after laser-anneal tuning
 hertzberg2020laser,digitize,Fig. 2b: Rn against anneal number for 20 junctions approaching their targets at three laser powers
@@ -164,6 +167,11 @@ kono2023mechanically,digitize,Fig. 1g: T1 of the four qubits over time with 5 h 
 kono2023mechanically,digitize,Supplementary Fig. S3: T1
 kreikebaum2019improving,digitize,"Fig. 3: Wafer 35 maps of Ic and of sigma/mean in a 1x1 cm window for single junctions, 6:1 and 8:1 SQUIDs"
 kreikebaum2019improving,digitize,"Fig. 2: Wafer maps of inferred Ic deviation for 6:1 SQUIDs on wafers 18, 28 and 35"
+mahuli2025improving,digitize,Fig. 1: TLS loss vs power for three untreated and three treated resonators at 5.3 to 5.45 GHz
+mahuli2025improving,digitize,Fig. 2(a): T1 vs frequency for untreated
+mahuli2025improving,digitize,Fig. 2(b): Q vs frequency for untreated
+mahuli2025improving,digitize,Fig. SI-2: Q vs frequency per qubit design with Purcell limits
+mahuli2025improving,digitize,Fig. SI-4: Treated transmon Q vs frequency shift after treatment
 milul2023superconducting,digitize,Fig. 5: Cat-state decoherence rate vs cat size S
 milul2023superconducting,digitize,Fig. 2: Bare-cavity classical ring-down traces before and after degradation
 nersisyan2019manufacturing,digitize,Fig. 2a: Single-photon Qi of each resonator on devices Rd1 to Rd8 (individual points with device spread)
@@ -193,11 +201,18 @@ read2022precision,digitize,Fig. 3: Cavity internal loss against photon number wi
 read2022precision,digitize,Fig. 4a: Cavity internal loss against bulk participation (position sweep) for the three samples
 read2022precision,digitize,Fig. 9: Cavity loss against mixing-chamber temperature with each sample withdrawn and inserted
 read2022precision,digitize,Fig. 10: Position sweep of a second 460 um EFG control sample from another wafer
+reagor2015quantum,digitize,Fig. 4a: Memory decay rate vs transmon decay rate across 20 to 180 mK with simulation line
+reagor2015quantum,digitize,Fig. 4b: Memory dephasing rate vs transmon excited-state population
+reagor2015quantum,digitize,Sup. Fig. S3: Relative decay rates of qubit
 romanenko2018three,digitize,Fig. 2: Intrinsic Q vs accelerating field for all cavities at 1.4 to 1.5 K
 romanenko2018three,digitize,Fig. 3: Photon population decays of the 5 GHz cavity before and after the 450 C treatment
 romanenko2018three,digitize,Fig. 4: Intrinsic Q vs temperature for all cavities with TLS model fits
 somoroff2021millisecond,digitize,Fig. 4(a): T1 of the 0-1 transition vs external flux near half flux
 somoroff2021millisecond,digitize,Fig. 4(b): T1 of the 0-2 transition vs external flux with dielectric and quasiparticle limits
+somoroff2021millisecond,digitize,Supplementary Figure 4: T1 of the 1-2 transition vs external flux with dielectric loss limits
+stehli2020coherent,digitize,Fig. 4: Box plots of T1
+stehli2020coherent,digitize,Fig. S1: Full distributions of T1
+stehli2020coherent,digitize,Fig. 2: Histogram of junction Rn A before and after 6 months aging (36 and 33 junctions)
 vandamme2024advanced,digitize,Fig. 2a: Wafer map of time-averaged T1 (mean and standard deviation printed) of the best qubit on each measured die
 vandamme2024advanced,digitize,Fig. 2b: Time-averaged T1 against radius from the wafer centre
 vandamme2024advanced,digitize,Fig. 2c: T1 and Hahn-echo T2 time traces over 60 h for the best qubit on die (1
@@ -208,6 +223,7 @@ vandamme2024advanced,digitize,Fig. 4a: RSD of JJ normal resistance (across wafer
 vandamme2024advanced,digitize,Fig. 4b: JJ normal resistance against estimated area 5 and 146 days after fabrication
 vanschijndel2024cryogenic,digitize,Fig. 5a: Qi vs average photon number for a Ta on Si(111) and a Ta on sapphire resonator
 vanschijndel2024cryogenic,digitize,Fig. 5b: Average
+weides2011coherence,digitize,Fig. 2: Qubit spectroscopy vs flux with avoided crossings from TLS
 yang2026real,digitize,Fig. 2(d): interleaved T1 and T2E over 54 h (dataset 1
 yang2026real,digitize,Fig. 4(a): T1 over 54 h from interleaved T1 and AC Stark sequences (dataset 7
 yang2026real,digitize,Fig. S3: T1 and T2E over time for all nine datasets (qubits 1 to 5)

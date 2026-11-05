@@ -34,6 +34,14 @@ pages and `#/setups`), together with a design sketch of every qubit and a juncti
 joshi2026beta, place2020new and bal2023systematic. The remaining records are the `setup` task in
 `logs/vor_queue.csv`. A backfill of them can follow `docs/FABRICATION_BACKFILL.md` with its own log.
 
+**Paper library.** Added on 2026-11-04 (branch `feature/paper-library`). The PDFs curators read live in
+`/mnt/jumbo/fitzlab/papers/qvault/<citekey>/`, outside git, with a committed manifest
+(`logs/library_manifest.csv`) that records each file's version, hash and license. `scripts/library.py fetch-oa`
+filled it with every open copy (51 arXiv versions, 22 published versions). The other 27 published versions
+need to come from Zotero:
+export the collection with files and run `scripts/library.py ingest` (see `docs/PAPER_LIBRARY.md`). Once
+they are in, the `check_vor` tasks can be worked through against `vor.pdf`.
+
 **Next after the backfill.** Run a literature search for Josephson junction papers (oxidation, aging,
 variability, critical-current noise, junction TLS) into `bib/candidates.bib`, and curate them as
 `josephson_junction` devices.

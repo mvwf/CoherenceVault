@@ -25,7 +25,9 @@ the pilot. Your batch of citekeys is in your task prompt.
 ## What to do for each citekey
 
 1. Open `data/sources/<citekey>.yaml` and the entry in `bib/qvault.bib` (DOI, arXiv ID, which version the record was read from).
-2. Get the full text, methods and supplement. Prefer the published version when it is open access (Nature
+2. Get the full text, methods and supplement. Look in the lab paper library first:
+   `<python> scripts/library.py path <citekey>` lists its PDFs with their checked version, and the `vor` file is
+   the published version. Read them where they are, and never copy them into the repo. Otherwise prefer the published version when it is open access (Nature
    Communications, npj, PRX, PRX Quantum, PR Applied open-access papers, Communications Materials, APL open
    access, Science Advances...). Otherwise use the latest arXiv version (`https://arxiv.org/pdf/<id>` gives the
    latest; `https://export.arxiv.org/api/query?id_list=<id>` tells you which vN that is). Several agents share

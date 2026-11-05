@@ -24,7 +24,9 @@ then `docs/QVAULT_DESIGN.md` for the full design. The schema is in `schema/schem
 6. **`human_verified: true` is set only by a person**, never by Claude.
 7. **Prefer the published version.** When a DOI exists, read the published version (publisher page,
    PMC, or the authors' accepted manuscript) and set `qv_vor_checked = {yes}` in the `.bib` entry once
-   every number in the record has been confirmed against it.
+   every number in the record has been confirmed against it. The lab paper library holds the PDFs
+   (`python scripts/library.py path <citekey>`). **Never commit a PDF, never publish one on the website,
+   and never download through institutional access from a script.** See `docs/PAPER_LIBRARY.md`.
 
 ## Citekeys
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Q-Vault paper library: the PDFs curators read, kept outside git, and a committed manifest of them.
+"""The Q-Vault paper library: open copies of the papers curators read, kept outside git, and a manifest of them.
 
 The PDFs live in the lab folder (default /mnt/jumbo/fitzlab/papers/qvault, or $QVAULT_LIBRARY), one folder
 per citekey. They are never committed and never published on the website (docs/PAPER_LIBRARY.md says why).
@@ -7,15 +7,15 @@ What the repo keeps is logs/library_manifest.csv: for every file its citekey, ki
 count, the DOI or arXiv stamp found inside it, its license and where it came from. A curator who reads a
 file can then say exactly which version a number came from, and anyone can check that they hold the same file.
 
+Only open sources go in (CLAUDE.md rule 7): arXiv versions, and published versions under a Creative Commons
+license. A published PDF without such a license is refused.
+
 Commands:
-  ingest <export.bib>   Add the PDFs of a Zotero export (Export Collection with "Export Files" ticked, or a
-                        BibTeX export whose file fields point at local PDFs). Each entry is matched to a
-                        Q-Vault citekey by DOI, arXiv ID or title, and each PDF is classified by what it
-                        contains (see classify). Use --dry-run first.
-  add <citekey> <pdf>   Add one PDF by hand, with --kind and --version when the classifier cannot tell.
-  fetch-oa [keys]       Download open copies only: the latest arXiv version, and the published version when
-                        OpenAlex lists an open-access copy under a Creative Commons license. No institutional
-                        access is used, and no email address is sent anywhere.
+  fetch-oa [keys]       Download open copies: the latest arXiv version, and the published version when OpenAlex
+                        lists a copy under a Creative Commons license. No institutional access is used, and no
+                        email address is sent anywhere.
+  add <citekey> <pdf>   Add one open PDF by hand (for example an openly licensed supplement), with --kind,
+                        --version and, for a published file, --license (cc-by, ...).
   check                 Re-hash every file and re-check the DOI inside it against bib/qvault.bib.
   status                One line per record: what the library holds and whether the version of record is there.
   path <citekey>        Print the library files of a record, for a curator or an agent to read.
@@ -37,7 +37,6 @@ import time
 import urllib.request
 from pathlib import Path
 
-from import_zotero import group_zotero, load_qv, match, read_zotero
 from qvlib import BIB_PATH, LOG_DIR, read_bib
 
 LIBRARY = Path(os.environ.get("QVAULT_LIBRARY", "/mnt/jumbo/fitzlab/papers/qvault"))
@@ -162,50 +161,13 @@ def add_file(rows: list[dict], citekey: str, src: Path, info: dict, origin: str,
     return f"{citekey}: {src.name} -> {name} ({info['kind']} {info['version']}){flag}"
 
 
-def zotero_files(entry_file_field: str, bib_dir: Path) -> list[Path]:
-    """PDF paths of a Zotero 'file' field. Relative paths (Export Files) resolve against the export folder."""
-    out = []
-    for att in re.split(r"(?<!\\);", entry_file_field or ""):
-        parts = att.strip().rsplit(":", 1)
-        if len(parts) != 2 or parts[1] != "application/pdf":
-            continue
-        p = parts[0].split(":", 1)[-1].replace("\\;", ";").replace("\\:", ":")
-        path = Path(p) if p.startswith("/") else bib_dir / p
-        if not path.exists() and (bib_dir / "files").exists():
-            path = next((bib_dir / "files").rglob(Path(p).name), path)
-        out.append(path)
-    return out
-
-
-def cmd_ingest(a) -> int:
-    bib = Path(a.export)
-    zot = read_zotero(bib)
-    raw = {m.group(1): m.group(0) for m in re.finditer(r"@\w+\s*\{\s*([^,\s]+)\s*,.*?\n\}", bib.read_text(errors="replace"), re.S)}
-    qv = [q for q in load_qv() if q["where"] == "qvault"]
-    dois, rows, n = bib_dois(), read_manifest(), 0
-    for g in group_zotero(zot):
-        key, _ = match(g, qv)
-        if not key:
-            continue
-        for e in g:
-            ff = re.search(r"\bfile\s*=\s*\{(.*?)\}\s*,?\s*\n", raw.get(e["zkey"], ""), re.S)
-            for p in zotero_files(ff.group(1) if ff else "", bib.parent):
-                if not p.exists():
-                    print(f"{key}: missing file {p}")
-                    continue
-                print(add_file(rows, key, p, classify(p, dois.get(key, "")), "zotero", dry=a.dry_run))
-                n += 1
-    if not a.dry_run:
-        write_manifest(rows)
-    print(f"{n} PDFs matched to Q-Vault records{' (dry run, nothing copied)' if a.dry_run else ''}")
-    return 0
-
-
 def cmd_add(a) -> int:
     rows, dois = read_manifest(), bib_dois()
     if a.citekey not in dois:
         sys.exit(f"{a.citekey} is not in bib/qvault.bib")
     info = classify(Path(a.pdf), dois[a.citekey])
+    if (a.kind or info["kind"]) in ("vor", "vor_supplement", "aam") and not str(a.license or "").lower().startswith("cc"):
+        sys.exit(f"{a.citekey}: a published or accepted version goes in only with an open license, pass --license cc-...")
     if a.kind:
         info.update(kind=a.kind, version=a.version or info["version"], check=f"kind set by hand: {a.note}" if a.note else "kind set by hand")
     print(add_file(rows, a.citekey, Path(a.pdf), info, a.origin, a.license or "", force=a.force))
@@ -259,15 +221,15 @@ def cmd_fetch_oa(a) -> int:
             loc = next((l for l in [w.get("best_oa_location")] + (w.get("locations") or []) if l and l.get("pdf_url")
                         and l.get("version") == "publishedVersion" and str(l.get("license") or "").startswith("cc")), None)
             if not loc:
-                print(f"{k}: no CC-licensed published PDF listed, use Zotero with your access")
+                print(f"{k}: no openly licensed published version, arXiv only")
                 continue
             try:
                 p = get(loc["pdf_url"], tmp / f"{k}_vor.pdf")
             except Exception as e:                            # noqa: BLE001
-                print(f"{k}: published PDF download failed ({e}), use Zotero")
+                print(f"{k}: published PDF download failed ({e})")
                 continue
             if not p.read_bytes().startswith(b"%PDF"):
-                print(f"{k}: the publisher returned a web page, not a PDF, use Zotero")
+                print(f"{k}: the publisher returned a web page, not a PDF")
                 continue
             try:
                 print(add_file(rows, k, p, classify(p, doi), f"open access via OpenAlex ({loc['pdf_url']})", loc["license"]))
@@ -321,7 +283,6 @@ def cmd_path(a) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("ingest"); s.add_argument("export"); s.add_argument("--dry-run", action="store_true")
     s = sub.add_parser("add"); s.add_argument("citekey"); s.add_argument("pdf")
     s.add_argument("--kind", choices=KINDS); s.add_argument("--version", help="VoR or arXiv:XXXX.XXXXXvN")
     s.add_argument("--origin", default="added by hand"); s.add_argument("--license"); s.add_argument("--note", default="")
@@ -330,7 +291,7 @@ def main() -> int:
     sub.add_parser("check"); sub.add_parser("status")
     s = sub.add_parser("path"); s.add_argument("citekey")
     a = ap.parse_args()
-    return {"ingest": cmd_ingest, "add": cmd_add, "fetch-oa": cmd_fetch_oa, "check": cmd_check,
+    return {"add": cmd_add, "fetch-oa": cmd_fetch_oa, "check": cmd_check,
             "status": cmd_status, "path": cmd_path}[a.cmd](a)
 
 

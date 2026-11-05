@@ -50,7 +50,8 @@ def main() -> None:
         if f.get("qv_status") == "preprint_with_publication_hint":
             rows.append((k, "confirm_pub", f.get("qv_publication_hint", "")))
         if f.get("qv_status") == "published" and f.get("qv_vor_checked") != "yes":
-            lib = "VoR is in the paper library" if k in vor_in_library else "VoR not in the paper library yet (Zotero)"
+            lib = ("openly licensed VoR is in the paper library" if k in vor_in_library
+                   else "no openly licensed VoR, so it cannot be checked from open sources")
             rows.append((k, "check_vor", f"numbers from {f.get('qv_extracted_from')}; {lib}"))
         m_read = re.search(r"v(\d+)$", f.get("qv_extracted_from", ""))
         m_last = re.search(r"v(\d+)$", f.get("qv_arxiv_latest", ""))

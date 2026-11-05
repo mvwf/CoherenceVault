@@ -13,6 +13,9 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - name: No paper files in the repository (they belong in the lab paper library)
+        run: |
+          if git ls-files | grep -i -E '\.pdf$'; then echo "PDFs must not be committed, see docs/PAPER_LIBRARY.md"; exit 1; fi
       - name: Validate records, vocabulary, bibliography and physics checks
         run: python scripts/validate.py
       - name: Rebuild flat views and fail if the committed CSVs are stale

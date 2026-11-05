@@ -26,7 +26,9 @@ then `docs/QVAULT_DESIGN.md` for the full design. The schema is in `schema/schem
    (Creative Commons, for example Nature Communications, npj, PRX, PRX Quantum). Never use a paywalled
    published version, a copy of one found elsewhere, or anything behind institutional access. Set
    `qv_vor_checked = {yes}` only when an openly licensed published version was read and every number in the
-   record was confirmed against it. Write notes and details in your own words, never quoting the paper.
+   record was confirmed against it. The lab paper library holds the open
+   copies (`python scripts/library.py path <citekey>`). **Never commit a PDF or publish one on the website.**
+   Write notes and details in your own words, never quoting the paper. See `docs/PAPER_LIBRARY.md`.
 
 ## Citekeys
 

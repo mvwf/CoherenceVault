@@ -5,7 +5,7 @@ key_variable: Sapphire grade (dielectric dipper)
 curation:
   source_read: arXiv abstract
   source_version: arXiv:2206.14334v1
-  tier: D
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -28,6 +28,25 @@ devices:
         positioner, mounted to the base of a dilution refrigerator
       enclosure_material: al
       details: Cavity machined from 4N aluminum and etched (ref. 24).
+  sub_devices:
+  - {label: EFG-100, notes: 100 um thick EFG sapphire sample}
+  - {label: EFG-460, notes: 460 um thick EFG sapphire sample}
+  - {label: HEMEX-440, notes: 440 um thick HEMEX sapphire sample}
+- id: D2
+  type: cavity_3d
+  architecture: 3D
+  base_metal: Al
+  notes: The lambda/4 coaxial stub cavity that hosts the samples, fundamental mode near 4.55 GHz with the sample withdrawn
+    (Fig. 1b), weakly coupled (Qext about 2e8, App. A). The paper calls its internal Q about 1e8. Table VIII gives Mattis-Bardeen
+    fits of the cavity walls (Tc 1.13 to 1.19 K, London depth 90 to 135 nm), which Q-Vault has no quantity for.
+  fabrication:
+    data_location: Fig. 1a caption
+    base_film:
+      material: Al
+      details: Bulk cavity machined from 4N (99.99%) aluminum and chemically etched following ref. 24. Not a film.
+    packaging:
+      enclosure: Lambda/4 coaxial stub cavity with a waveguide through which the sample is inserted by a piezoelectric positioner
+      enclosure_material: al
 measurements:
 - device: D1
   quantity: tan_delta
@@ -65,8 +84,10 @@ measurements:
   unit: '1'
   statistic: fit_parameter
   uncertainty: 8.0e-09
-  data_location: Sec. III, Table II
-  notes: Bulk EFG sapphire, printed as 63(8) x 10^-9. The v2 abstract still prints the v1 value.
+  data_location: Abstract, Sec. III B, Table II and Table VII
+  conditions: {photon_number: 1.0e+5, temperature_mK: 20}
+  notes: Bulk EFG sapphire, printed as 63(8) x 10^-9, from the intersection of the constraint lines of the 100 um and
+    460 um samples. Appendix H bounds the purely dielectric part to 6.1e-8 to 6.3e-8 allowing for magnetic bulk loss.
   source_version: arXiv:2206.14334v2
 - device: D1
   quantity: tan_delta
@@ -74,9 +95,10 @@ measurements:
   unit: '1'
   statistic: bound
   qualifier: <
-  data_location: Sec. III, Table II
-  notes: Bulk HEMEX sapphire, printed as less than 19(6) x 10^-9 (the 6 is the stated uncertainty of the bound). The
-    v2 abstract still prints the v1 bound.
+  data_location: Abstract, Sec. III B, Table II
+  conditions: {photon_number: 1.0e+5, temperature_mK: 20}
+  notes: Bulk HEMEX sapphire, printed as less than 19(6) x 10^-9 (the 6 is the stated uncertainty of the bound). A single
+    sample, so bulk and surface loss are only bounded.
   source_version: arXiv:2206.14334v2
 - device: D1
   quantity: tan_delta
@@ -84,7 +106,113 @@ measurements:
   unit: '1'
   statistic: fit_parameter
   uncertainty: 3.0e-04
-  data_location: Sec. III, Table II
-  notes: Substrate-air interface of EFG sapphire, printed as 15(3) x 10^-4, assuming a 3 nm surface thickness. The v2
-    abstract still prints the v1 value.
+  data_location: Abstract, Sec. III B, Table II and Table VII
+  conditions: {photon_number: 1.0e+5, temperature_mK: 20}
+  notes: Substrate-air interface of EFG sapphire, printed as 15(3) x 10^-4, assuming a 3 nm surface thickness.
   source_version: arXiv:2206.14334v2
+- device: D1
+  quantity: tan_delta
+  value: 1.1e-03
+  unit: '1'
+  statistic: bound
+  qualifier: <
+  data_location: Sec. III B, Table II
+  source_version: arXiv:2206.14334v2
+  conditions: {photon_number: 1.0e+5, temperature_mK: 20}
+  labels: [HEMEX-440]
+  notes: Substrate-air interface of HEMEX sapphire, printed as less than 11(4) x 10^-4 (the 4 is the stated uncertainty of
+    the bound), 3 nm surface thickness assumed.
+- device: D2
+  quantity: tan_delta
+  value: 3.3e-02
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 9.0e-03
+  data_location: Table VII
+  source_version: arXiv:2206.14334v2
+  conditions: {photon_number: 1.0e+5, temperature_mK: 20}
+  notes: Metal-air interface loss factor of the etched aluminum cavity walls, printed as 33(9) x 10^-3, from the joint fit
+    of the three position sweeps (3 nm interface assumed). Table VII also gives a conductor loss factor 2(5) x 10^-5 and
+    surface resistance 4(9) x 10^-8 Ohm at 4.55 GHz.
+- device: D2
+  quantity: T1
+  value: 2479.6
+  unit: us
+  statistic: single
+  uncertainty: 0.4
+  data_location: Fig. 1c
+  source_version: arXiv:2206.14334v2
+  notes: Example energy ringdown of the cavity mode with the sample withdrawn. The caption does not say which sample was
+    loaded.
+- device: D2
+  quantity: T1
+  value: 1812.4
+  unit: us
+  statistic: single
+  uncertainty: 0.7
+  data_location: Fig. 1c
+  source_version: arXiv:2206.14334v2
+  notes: The same example ringdown with the sample inserted, the extra loss coming from the dielectric.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err]
+  points:
+  - [EFG-100, 1.70e-7, 1.3e-8]
+  - [EFG-460, 8.8e-8, 6.0e-9]
+  - [HEMEX-440, 1.9e-8, 6.0e-9]
+  method: table
+  data_location: Table VII
+  source_version: arXiv:2206.14334v2
+  conditions: {photon_number: 1.0e+5, temperature_mK: 20}
+  notes: Effective substrate loss factor q_sub of each sample (bulk and substrate-air loss weighted by participation, Eq.
+    4), printed as 170(13), 88(6) and 19(6) x 10^-9, from the joint fit of the position sweeps in Fig. 4a.
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 20
+  data_location: Appendix J, Fig. 13
+  source_version: arXiv:2206.14334v2
+  details: Cavity at 20 mK (Fig. 13 caption, Fig. 4 caption) read out by heterodyne detection with switched room-temperature
+    amplifier and attenuator banks. A cryogenic switch at 20 mK selects the cavity or open, short, load and 20 dB
+    calibration standards for VNA calibration. The figure draws only a 4 K and a 20 mK region, so parts in the cold
+    region are assigned to mxc. Isolators are drawn as circulators terminated in 50 Ohm. Low-power data use the TWPA
+    (App. E 1). No shielding is described. The TWPA hangs off the switch ports in the drawing, so the order of the switch,
+    TWPA and isolators on the output line is approximate.
+  lines:
+  - role: input
+    label: input
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: K&L}
+    - {stage: mxc, part: ir_filter, details: Eccosorb low-pass filter}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: circulator}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: switch, details: Selects the cavity or calibration standards}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Couples in the TWPA pump}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+pending_figures:
+- {figure: Fig. 3, what: Cavity internal loss against photon number with each sample withdrawn and inserted}
+- {figure: Fig. 4a, what: Cavity internal loss against bulk participation (position sweep) for the three samples}
+- {figure: Fig. 9, what: Cavity loss against mixing-chamber temperature with each sample withdrawn and inserted}
+- {figure: Fig. 10, what: Position sweep of a second 460 um EFG control sample from another wafer}

@@ -77,6 +77,11 @@ devices:
         inside with Berkeley black, wrapped in 1/64 in lead foil, inside a Cryoperm can.
     notes: The four hairpin memories were made with the tantalum process on annealed HEMEX sapphire. Substrate thickness of
       the memory chips is not stated (tripole devices were 430 to 650 um, Supplementary Table S5).
+  sub_devices:
+  - {label: QM1}
+  - {label: QM2}
+  - {label: QM3}
+  - {label: QM4}
 - id: D2
   type: resonator_stripline
   architecture: 3D coaxial tunnel
@@ -129,31 +134,482 @@ devices:
     notes: The main text describes the tripole stripline of Fig. 2a as Ta on HEMEX sapphire annealed at 1200 C in O2. The
       record does not say which Table S1 device D2 is. Annealed HEMEX Ta tripoles are BF22 TSL1 to TSL4, on 650 um
       substrates (Table S5). Al-based devices in the paper were e-beam evaporated and patterned by liftoff instead.
+- id: D3
+  type: resonator_stripline
+  architecture: 3D coaxial tunnel
+  base_metal: Al or Ta (per sub-device)
+  substrate: c-plane sapphire, EFG, HEM or HEMEX, annealed or not (per sub-device)
+  n_devices: 22
+  notes: The loss-characterization devices of Supplementary Table S1, 18 tripole striplines (TSL) and 4 adjacent
+    striplines (ASL), each a multimode stripline in the coaxial tunnel package. Labels are the table's device IDs with
+    hyphens for spaces. Sapphire growth, anneal and film per row are in sub-device notes because the vocabulary has no
+    attributes for them. Al devices were e-beam evaporated and patterned by liftoff, Ta devices sputtered at 800 C and
+    dry etched (Methods). The D2 entry above is one Ta on annealed HEMEX tripole whose table row is not identified.
+  fabrication:
+    data_location: Methods (Device fabrication, Device packaging), Supplementary Table S1
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      preparation: [piranha]
+      details: Piranha 2:1 for 20 min and DI rinse, then for annealed rows a 1200 C anneal in O2 for 1 h (Methods). Growth
+        method (EFG, HEM, HEMEX) and anneal differ by row.
+    base_film:
+      details: Ta rows - about 150 nm alpha-Ta, DC magnetron sputtered at 800 C. Al rows - e-beam evaporated in a Plassys
+        UMS300 after the same Ar ion clean as the junctions, patterned by e-beam lithography and liftoff. The film differs by
+        row, so material and deposition are left out here.
+    post_treatment:
+      details: Ta rows get the post-etch solvent sonication, 20 min piranha and 20 min 10:1 BOE of the Ta process. Al rows
+        are lifted off in NMP at 90 C.
+    packaging:
+      enclosure: Cylindrical coaxial tunnel package of etched 5N5 aluminum, about 34 mm long and 5 mm in diameter
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+  sub_devices:
+  - {label: AM22-TSL1, notes: 'HEM sapphire, annealed no, Al film, tripole stripline'}
+  - {label: AM22-TSL2, notes: 'HEM sapphire, annealed no, Al film, tripole stripline'}
+  - {label: AM22-TSL3, notes: 'HEM sapphire, annealed no, Al film, tripole stripline'}
+  - {label: DZ22-TSL3, notes: 'HEM sapphire, annealed yes, Al film, tripole stripline'}
+  - {label: DZ22-TSL4, notes: 'HEM sapphire, annealed yes, Al film, tripole stripline'}
+  - {label: A23Al-TSL2, notes: 'HEMEX sapphire, annealed yes, Al film, tripole stripline'}
+  - {label: A23Al-TSL3, notes: 'HEMEX sapphire, annealed yes, Al film, tripole stripline'}
+  - {label: EF21-TSL1, notes: 'EFG sapphire, annealed no, Ta film, tripole stripline'}
+  - {label: EF21-TSL2, notes: 'EFG sapphire, annealed no, Ta film, tripole stripline'}
+  - {label: EF21-TSL3, notes: 'EFG sapphire, annealed no, Ta film, tripole stripline'}
+  - {label: EF21-TSL4, notes: 'EFG sapphire, annealed no, Ta film, tripole stripline'}
+  - {label: EC21-ASL1, notes: 'EFG sapphire, annealed yes, Ta film, adjacent stripline'}
+  - {label: EC21-ASL2, notes: 'EFG sapphire, annealed yes, Ta film, adjacent stripline'}
+  - {label: EC21-ASL3, notes: 'EFG sapphire, annealed yes, Ta film, adjacent stripline'}
+  - {label: EC21-ASL4, notes: 'EFG sapphire, annealed yes, Ta film, adjacent stripline'}
+  - {label: R22-TSL1, notes: 'HEM sapphire, annealed yes, Ta film, tripole stripline'}
+  - {label: R22-TSL3, notes: 'HEM sapphire, annealed yes, Ta film, tripole stripline'}
+  - {label: R22-TSL4, notes: 'HEM sapphire, annealed yes, Ta film, tripole stripline'}
+  - {label: BF22-TSL1, notes: 'HEMEX sapphire, annealed yes, Ta film, tripole stripline'}
+  - {label: BF22-TSL2, notes: 'HEMEX sapphire, annealed yes, Ta film, tripole stripline'}
+  - {label: BF22-TSL3, notes: 'HEMEX sapphire, annealed yes, Ta film, tripole stripline'}
+  - {label: BF22-TSL4, notes: 'HEMEX sapphire, annealed yes, Ta film, tripole stripline'}
 measurements:
 - device: D1
   quantity: T1
   value: 1.44
   unit: ms
   statistic: best
-  data_location: Main text (QM3)
+  data_location: Fig. 6a caption (QM3), Abstract
+  conditions: {temperature_mK: 20}
   notes: Fock-state T1; range 1.05-1.44 ms
 - device: D1
   quantity: T1
   value: 1.05
   unit: ms
   statistic: min
-  data_location: Main text (QM1)
+  data_location: Fig. 6a caption (QM1), Abstract
+  conditions: {temperature_mK: 20}
 - device: D1
   quantity: T2R
   value: 2.68
   unit: ms
   statistic: best
-  data_location: Main text (QM3)
-  notes: Single-photon Ramsey; range 2.0-2.68 ms
+  data_location: Fig. 6b caption (QM3), Abstract
+  conditions: {temperature_mK: 20}
+  notes: Single-photon Ramsey; range 2.0-2.68 ms. The text says these T2 values bound the pure dephasing time above 24 ms.
 - device: D2
   quantity: Qi_SP
   value: 30000000.0
   unit: '1'
   statistic: reported
   qualifier: '~'
-  data_location: Main text
+  data_location: Results (Extracting intrinsic loss factors) and Fig. 2a
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: D2 mode of a Ta tripole stripline on annealed HEMEX sapphire, stated as around 3e7 at single-photon power.
+- device: D2
+  quantity: Qc
+  value: 2.2e+6
+  unit: '1'
+  statistic: single
+  data_location: Fig. 2a caption
+  notes: Coupling Q of the D2 mode of the same device. The D1 and C modes of that device have Qc 6.3e6 and 2.0e6.
+- device: D2
+  quantity: tan_delta
+  value: 2.6e-8
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 2.0e-9
+  data_location: Results (Extracting intrinsic loss factors) and Fig. 2b
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Single-photon bulk loss factor of the annealed HEMEX substrate from the three modes of this device.
+- device: D2
+  quantity: tan_delta
+  value: 3.4e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 3.0e-5
+  data_location: Results (Extracting intrinsic loss factors) and Fig. 2b
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Single-photon surface loss factor Gamma_surf of the same device, a participation-weighted sum of SA, MS and MA
+    losses with 3 nm, eps_r 10 interface layers.
+- device: D3
+  quantity: tan_delta
+  value: 1.83e-3
+  unit: '1'
+  statistic: mean
+  uncertainty: 2.7e-4
+  data_location: Supplementary Table S3, Fig. 2d
+  conditions: {photon_number: 1}
+  labels: [AM22-TSL1, AM22-TSL2, AM22-TSL3]
+  notes: Average single-photon surface loss factor (Gamma_surf) for the Al (Unannealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Q-Vault reads the table, the paper does not list them.
+- device: D3
+  quantity: tan_delta
+  value: 1.05e-3
+  unit: '1'
+  statistic: mean
+  uncertainty: 2.9e-4
+  data_location: Supplementary Table S3, Fig. 2d
+  conditions: {photon_number: 1}
+  labels: [DZ22-TSL3, DZ22-TSL4, A23Al-TSL2, A23Al-TSL3]
+  notes: Average single-photon surface loss factor (Gamma_surf) for the Al (Annealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Q-Vault reads the table, the paper does not list them.
+- device: D3
+  quantity: tan_delta
+  value: 2.53e-4
+  unit: '1'
+  statistic: mean
+  uncertainty: 4.0e-5
+  data_location: Supplementary Table S3, Fig. 2d
+  conditions: {photon_number: 1}
+  labels: [EF21-TSL1, EF21-TSL2, EF21-TSL3, EF21-TSL4]
+  notes: Average single-photon surface loss factor (Gamma_surf) for the Ta (Unannealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Q-Vault reads the table, the paper does not list them.
+- device: D3
+  quantity: tan_delta
+  value: 4.15e-4
+  unit: '1'
+  statistic: mean
+  uncertainty: 1.4e-4
+  data_location: Supplementary Table S3, Fig. 2d
+  conditions: {photon_number: 1}
+  labels: [EC21-ASL1, EC21-ASL2, EC21-ASL3, EC21-ASL4, R22-TSL1, R22-TSL3, R22-TSL4, BF22-TSL1, BF22-TSL2, BF22-TSL3, BF22-TSL4]
+  notes: Average single-photon surface loss factor (Gamma_surf) for the Ta (Annealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Q-Vault reads the table, the paper does not list them.
+- device: D3
+  quantity: tan_delta
+  value: 2.66e-7
+  unit: '1'
+  statistic: mean
+  uncertainty: 6.9e-8
+  data_location: Supplementary Table S3, Fig. 2e
+  conditions: {photon_number: 1}
+  labels: [EF21-TSL1, EF21-TSL2, EF21-TSL3, EF21-TSL4]
+  notes: Average single-photon bulk loss factor (Gamma_bulk) for the EFG (Unannealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Q-Vault reads the table, the paper does not list them.
+- device: D3
+  quantity: tan_delta
+  value: 3.64e-8
+  unit: '1'
+  statistic: mean
+  uncertainty: 2.5e-8
+  data_location: Supplementary Table S3, Fig. 2e
+  conditions: {photon_number: 1}
+  labels: [EC21-ASL1, EC21-ASL2, EC21-ASL3, EC21-ASL4]
+  notes: Average single-photon bulk loss factor (Gamma_bulk) for the EFG (Annealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Q-Vault reads the table, the paper does not list them.
+- device: D3
+  quantity: tan_delta
+  value: 7.46e-8
+  unit: '1'
+  statistic: mean
+  uncertainty: 1.3e-8
+  data_location: Supplementary Table S3, Fig. 2e
+  conditions: {photon_number: 1}
+  labels: [AM22-TSL1, AM22-TSL2, AM22-TSL3]
+  notes: Average single-photon bulk loss factor (Gamma_bulk) for the HEM (Unannealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Q-Vault reads the table, the paper does not list them.
+- device: D3
+  quantity: tan_delta
+  value: 4.31e-8
+  unit: '1'
+  statistic: mean
+  uncertainty: 1.9e-8
+  data_location: Supplementary Table S3, Fig. 2e
+  conditions: {photon_number: 1}
+  labels: [DZ22-TSL3, DZ22-TSL4, R22-TSL1, R22-TSL3, R22-TSL4]
+  notes: Average single-photon bulk loss factor (Gamma_bulk) for the HEM (Annealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Q-Vault reads the table, the paper does not list them.
+- device: D3
+  quantity: tan_delta
+  value: 2.8e-8
+  unit: '1'
+  statistic: mean
+  uncertainty: 9.0e-9
+  data_location: Supplementary Table S3, Fig. 2e
+  conditions: {photon_number: 1}
+  labels: [A23Al-TSL2, A23Al-TSL3, BF22-TSL1, BF22-TSL2, BF22-TSL3, BF22-TSL4]
+  notes: Average single-photon bulk loss factor (Gamma_bulk) for the HEMEX (Annealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Q-Vault reads the table, the paper does not list them.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: 'ms'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [QM1, 1.05]
+  - [QM2, 1.09]
+  - [QM3, 1.44]
+  - [QM4, 1.14]
+  method: table
+  data_location: Fig. 6a caption
+  conditions: {temperature_mK: 20}
+  notes: Fock-state T1 of each hairpin quantum memory from an exponential fit, Fock 1 prepared with SNAP gates.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: 'ms'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [QM1, 2.02]
+  - [QM2, 2.0]
+  - [QM3, 2.68]
+  - [QM4, 2.14]
+  method: table
+  data_location: Fig. 6b caption
+  conditions: {temperature_mK: 20}
+  notes: Ramsey T2 of each memory in the Fock 0-1 manifold, from a decaying sinusoid fit.
+- id: S3
+  device: D3
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [AM22-TSL1, 5.5e+5]
+  - [AM22-TSL2, 4.1e+5]
+  - [AM22-TSL3, 3.9e+5]
+  - [DZ22-TSL3, 5.6e+5]
+  - [DZ22-TSL4, 8.2e+5]
+  - [A23Al-TSL2, 1.53e+6]
+  - [A23Al-TSL3, 8.8e+5]
+  - [EF21-TSL1, 2.41e+6]
+  - [EF21-TSL2, 1.91e+6]
+  - [EF21-TSL3, 1.58e+6]
+  - [EF21-TSL4, 1.63e+6]
+  - [EC21-ASL1, 2.67e+6]
+  - [EC21-ASL2, 3.41e+6]
+  - [EC21-ASL3, 3.19e+6]
+  - [EC21-ASL4, 2.14e+6]
+  - [R22-TSL1, 1.59e+6]
+  - [R22-TSL3, 2.04e+6]
+  - [R22-TSL4, 1.78e+6]
+  - [BF22-TSL1, 1.24e+6]
+  - [BF22-TSL2, 2.53e+6]
+  - [BF22-TSL3, 2.38e+6]
+  - [BF22-TSL4, 2.44e+6]
+  method: table
+  data_location: Supplementary Table S1
+  conditions: {photon_number: 1}
+  notes: Single-photon internal Q of the D1 mode of each device, printed in units of 1e6. For the adjacent striplines (ASL) the table puts the ASL differential-mode Q in this column (footnote 1).
+- id: S4
+  device: D3
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [AM22-TSL1, 8.95e+6]
+  - [AM22-TSL2, 8.79e+6]
+  - [AM22-TSL3, 7.13e+6]
+  - [DZ22-TSL3, 9.25e+6]
+  - [DZ22-TSL4, 5.41e+6]
+  - [A23Al-TSL2, 1.033e+7]
+  - [A23Al-TSL3, 7.56e+6]
+  - [EF21-TSL1, 6.24e+6]
+  - [EF21-TSL2, 6.22e+6]
+  - [EF21-TSL3, 3.66e+6]
+  - [EF21-TSL4, 3.65e+6]
+  - [R22-TSL1, 2.404e+7]
+  - [R22-TSL3, 2.601e+7]
+  - [R22-TSL4, 1.966e+7]
+  - [BF22-TSL1, 1.957e+7]
+  - [BF22-TSL2, 2.74e+7]
+  - [BF22-TSL3, 4.123e+7]
+  - [BF22-TSL4, 2.947e+7]
+  method: table
+  data_location: Supplementary Table S1
+  conditions: {photon_number: 1}
+  notes: Single-photon internal Q of the D2 mode of each device, printed in units of 1e6. The ASL rows have no D2 mode.
+- id: S5
+  device: D3
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [AM22-TSL1, 9.0e+6]
+  - [AM22-TSL2, 4.3e+6]
+  - [AM22-TSL3, 6.41e+6]
+  - [DZ22-TSL3, 3.13e+6]
+  - [DZ22-TSL4, 6.81e+6]
+  - [A23Al-TSL2, 1.221e+7]
+  - [A23Al-TSL3, 1.017e+7]
+  - [EF21-TSL1, 1.021e+7]
+  - [EF21-TSL2, 9.93e+6]
+  - [EF21-TSL3, 8.1e+5]
+  - [EF21-TSL4, 4.8e+5]
+  - [EC21-ASL1, 5.04e+6]
+  - [EC21-ASL2, 1.099e+7]
+  - [EC21-ASL3, 1.016e+7]
+  - [EC21-ASL4, 1.538e+7]
+  - [R22-TSL1, 2.42e+7]
+  - [R22-TSL3, 7.06e+6]
+  - [R22-TSL4, 1.369e+7]
+  - [BF22-TSL1, 1.425e+7]
+  - [BF22-TSL2, 1.496e+7]
+  - [BF22-TSL3, 1.08e+7]
+  - [BF22-TSL4, 1.654e+7]
+  method: table
+  data_location: Supplementary Table S1
+  conditions: {photon_number: 1}
+  notes: Single-photon internal Q of the C mode of each device, printed in units of 1e6.
+- id: S6
+  device: D3
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err]
+  points:
+  - [AM22-TSL1, 1.45e-3, 1.0e-4]
+  - [AM22-TSL2, 1.97e-3, 3.2e-4]
+  - [AM22-TSL3, 2.08e-3, 6.3e-4]
+  - [DZ22-TSL3, 1.42e-3, 3.5e-4]
+  - [DZ22-TSL4, 8.58e-4, 5.0e-5]
+  - [A23Al-TSL2, 6.83e-4, 4.0e-5]
+  - [A23Al-TSL3, 1.23e-3, 5.0e-5]
+  - [EF21-TSL1, 1.96e-4, 2.0e-5]
+  - [EF21-TSL2, 2.89e-4, 1.0e-5]
+  - [EF21-TSL3, 2.72e-4, 2.0e-5]
+  - [EF21-TSL4, 2.54e-4, 3.0e-5]
+  - [EC21-ASL1, 1.76e-4, 4.0e-5]
+  - [EC21-ASL2, 3.42e-4, 2.0e-5]
+  - [EC21-ASL3, 4.4e-4, 2.0e-5]
+  - [EC21-ASL4, 6.77e-4, 2.0e-5]
+  - [R22-TSL1, 5.0e-4, 1.0e-4]
+  - [R22-TSL3, 3.87e-4, 2.0e-5]
+  - [R22-TSL4, 4.35e-4, 6.0e-5]
+  - [BF22-TSL1, 6.44e-4, 7.0e-5]
+  - [BF22-TSL2, 3.07e-4, 1.0e-5]
+  - [BF22-TSL3, 3.4e-4, 3.0e-5]
+  - [BF22-TSL4, 3.22e-4, 1.0e-5]
+  method: table
+  data_location: Supplementary Table S1
+  conditions: {photon_number: 1}
+  notes: Single-photon surface loss factor Gamma_surf of each device, printed in units of 1e-4. The arXiv v2 supplement printed the EF21 TSL loss factors again in the four EC21 ASL rows. The published supplement corrects them, and these points follow the published table.
+- id: S7
+  device: D3
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err]
+  points:
+  - [AM22-TSL1, 7.96e-8, 5.0e-9]
+  - [AM22-TSL2, 5.65e-8, 1.5e-8]
+  - [AM22-TSL3, 8.78e-8, 3.0e-8]
+  - [DZ22-TSL3, 7.42e-8, 1.7e-8]
+  - [DZ22-TSL4, 2.08e-7, 4.0e-9]
+  - [A23Al-TSL2, 4.14e-8, 1.8e-8]
+  - [A23Al-TSL3, 2.57e-8, 7.0e-9]
+  - [EF21-TSL1, 1.98e-7, 7.0e-9]
+  - [EF21-TSL2, 1.95e-7, 1.2e-8]
+  - [EF21-TSL3, 3.37e-7, 2.0e-9]
+  - [EF21-TSL4, 3.34e-7, 2.0e-8]
+  - [EC21-ASL1, 2.85e-7, 7.0e-9]
+  - [EC21-ASL2, 7.16e-8, 7.0e-9]
+  - [EC21-ASL3, 2.22e-8, 1.0e-8]
+  - [EC21-ASL4, 1.62e-8, 8.0e-9]
+  - [R22-TSL1, 2.78e-8, 5.0e-9]
+  - [R22-TSL3, 2.83e-8, 2.0e-9]
+  - [R22-TSL4, 4.23e-8, 3.0e-9]
+  - [BF22-TSL1, 3.3e-8, 5.0e-9]
+  - [BF22-TSL2, 2.95e-8, 1.0e-9]
+  - [BF22-TSL3, 1.25e-8, 2.0e-9]
+  - [BF22-TSL4, 2.56e-8, 2.0e-9]
+  method: table
+  data_location: Supplementary Table S1
+  conditions: {photon_number: 1}
+  notes: Single-photon bulk loss factor Gamma_bulk of each device, printed in units of 1e-8. EC21 ASL rows follow the published table (arXiv v2 repeated the EF21 values there).
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  shielding: [ir_shield, light_tight, superconducting_shield, cryoperm]
+  data_location: Methods (Measurement setup), Supplementary Fig. S1
+  details: Packages on the mixing chamber at 20 mK inside a light-tight gold-plated copper shield coated with Berkeley black,
+    wrapped in 1/64 in lead foil, inside a Cryoperm can (Methods; Fig. S1 labels the outer can MuMetal). Methods give
+    20 dB at 4 K and 50 to 60 dB at the mixing chamber depending on the line, 20 dB of it reflective through a directional
+    coupler. The coupled port of the directional coupler goes back up a separate line (A8) with 20 dB at 4 K. Eccosorb
+    filters sit on the input and output just inside the shield. Two circulators with 50 Ohm loads route the output to the
+    SPA in reflection. Qubits and memories are driven and read through one combined line, measured with an Innovative
+    Integration X6-1000M controller.
+  lines:
+  - role: input
+    label: Qubit/RO/Storage In (A7)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: ir_filter, details: Eccosorb CR-110}
+    - {stage: sample, part: ir_filter, details: Eccosorb CR-110}
+  - role: output
+    label: Qubit RO (A4)
+    parts:
+    - {stage: sample, part: ir_filter, details: Eccosorb CR-110}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: circulator, details: One port terminated in 50 Ohm}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa, details: SNAIL parametric amplifier used in reflection}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: MITEQ LNA-40-04001200-15-10P}
+  - role: pump
+    label: SPA Pump (B5)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 3}
+- id: W2
+  devices: [D2, D3]
+  base_temperature_mK: 20
+  shielding: [ir_shield, light_tight, superconducting_shield, cryoperm]
+  data_location: Methods (Measurement setup), Supplementary Fig. S1
+  details: Same fridge and shields as W1. Resonators measured with an Agilent E5071C VNA. The coupled port of the input
+    directional coupler returns up line B8 with 20 dB at 4 K. No parametric amplifier on this output.
+  lines:
+  - role: input
+    label: Resonator In (B7)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb CR-110}
+    - {stage: sample, part: ir_filter, details: Eccosorb CR-110}
+  - role: output
+    label: Resonator Out (A1)
+    parts:
+    - {stage: sample, part: ir_filter, details: Eccosorb CR-110}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: circulator, count: 2, details: Each with one port terminated in 50 Ohm}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: MITEQ LNA}
+pending_figures:
+- {figure: Fig. 2a, what: Internal Q against photon number for the D1, D2 and C modes of one Ta on annealed HEMEX tripole}
+- {figure: Fig. 2b, what: Extracted surface, bulk and seam loss factors against photon number}
+- {figure: Fig. 4b, what: Measured 90th-percentile Qint of Al- and Ta-based transmons against predicted ranges (qubits 4.5 to 6.7 GHz)}
+- {figure: Fig. 4a, what: Representative T1 decay curves of an Al-based and a Ta-based transmon}
+- {figure: Supplementary Fig. S10, what: Histograms of temporal fluctuations of transmon T1 and T2, tripole D1-mode Q and memory T1 and T2}

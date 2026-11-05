@@ -176,6 +176,127 @@ devices:
       ir_shielding: true
       details: One superconducting and two Cryoperm cans, and an internal copper can coated with a blackbody absorber.
     notes: The acknowledgements credit process development at the Fab-1 facility at Rigetti Computing.
+- id: D4
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si (>=10 kOhm cm)
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 3.8
+  freq_GHz_max: 4.2
+  n_devices: 20
+  notes: All 20 qubit test devices of Table I (Qd1 to Qd20), eight transmons each, as sub-devices. D1, D2 and D3 above
+    are groups of these rows (Qd1, Qd2 to Qd4, Qd12 to Qd15). Each row is a chip; its value is the mean T1 over the
+    chip's qubits with the standard deviation over qubits. Process flags per row are in sub-device notes, because the
+    vocabulary has no attribute for HMDS, etch profile or junction contact type.
+  qubit:
+    readout: planar_resonator
+    details: Same qubit test design as D1 to D3, eight transmons per 5.3 x 5.3 mm2 chip, each capacitively coupled to a
+      CPW resonator, resonators inductively coupled to two feedlines.
+    data_location: Supplementary Section I, Fig. S1b, Table I caption
+  fabrication:
+    data_location: Main text Sec. I and II, Fig. 1, Table I, Supplementary Section II
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      details: Kern clean (ref. 27) and 2 min BOE 5:1 for every row. HMDS rows add 10 min HMDS at 120 C. Substrate treatment
+        differs by row, see sub-device notes.
+    base_film:
+      material: Nb
+      deposition: other
+      thickness_nm: 200
+      details: PVD at 350 W, 99.999% Nb. The kind of PVD is not stated.
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Optical lithography (AZ3318D 1.5 um for the anisotropic etch, AZ9260 7.3 um otherwise), SF6 RIE 3 to 5.5 min,
+        10 to 200 mTorr, 100 to 150 W. Etch profile (tapered or anisotropic) differs by row.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: MMA and PMMA bilayer, +/-40 deg evaporation of 30 nm and 50 nm Al. Contact to Nb by an Al overlay of three
+        sizes (with 160 V, 10 mA in situ ion mill) or by a 250 nm Al bandage after 4 min ion mill at 200 V or 400 V and
+        30 mA. Contact type differs by row.
+    post_treatment:
+      steps: [oxygen_ash, boe]
+      details: Resist strip, 2 min oxygen ash at 150 W and 12 mTorr, second BOE dip, before the junction step.
+    packaging:
+      enclosure: Sample holder holding three 5.3 x 5.3 mm2 samples, anchored to the dilution refrigerator bottom plate
+      magnetic_shield: true
+      ir_shielding: true
+  sub_devices:
+  - {label: Qd1, notes: 'control clean and BOE, tapered etch, medium Al overlay (8000 um2)'}
+  - {label: Qd16, notes: 'control clean and BOE, tapered etch, Al bandage after 400 V ion mill'}
+  - {label: Qd17, notes: 'control clean and BOE, tapered etch, Al bandage after 400 V ion mill'}
+  - {label: Qd18, notes: 'control clean and BOE, tapered etch, Al bandage after 400 V ion mill'}
+  - {label: Qd19, notes: 'control clean and BOE, tapered etch, Al bandage after 200 V ion mill'}
+  - {label: Qd20, notes: 'control clean and BOE, tapered etch, Al bandage after 200 V ion mill'}
+  - {label: Qd2, notes: 'HMDS passivation, tapered etch, medium Al overlay (8000 um2)'}
+  - {label: Qd3, notes: 'HMDS passivation, tapered etch, medium Al overlay (8000 um2)'}
+  - {label: Qd4, notes: 'HMDS passivation, tapered etch, medium Al overlay (8000 um2)'}
+  - {label: Qd8, notes: 'HMDS passivation, tapered etch, small Al overlay (5500 um2)'}
+  - {label: Qd9, notes: 'HMDS passivation, tapered etch, small Al overlay (5500 um2)'}
+  - {label: Qd10, notes: 'HMDS passivation, tapered etch, large Al overlay (11000 um2)'}
+  - {label: Qd11, notes: 'HMDS passivation, tapered etch, Al bandage after 400 V ion mill'}
+  - {label: Qd12, notes: 'HMDS passivation, tapered etch, Al bandage after 200 V ion mill'}
+  - {label: Qd13, notes: 'HMDS passivation, tapered etch, Al bandage after 200 V ion mill'}
+  - {label: Qd14, notes: 'HMDS passivation, tapered etch, Al bandage after 200 V ion mill'}
+  - {label: Qd15, notes: 'HMDS passivation, tapered etch, Al bandage after 200 V ion mill'}
+  - {label: Qd5, notes: 'HMDS passivation, anisotropic etch, medium Al overlay (8000 um2)'}
+  - {label: Qd6, notes: 'HMDS passivation, anisotropic etch, medium Al overlay (8000 um2)'}
+  - {label: Qd7, notes: 'HMDS passivation, anisotropic etch, medium Al overlay (8000 um2)'}
+- id: D5
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si (>=10 kOhm cm)
+  freq_GHz_min: 5.2
+  freq_GHz_max: 5.6
+  n_devices: 13
+  notes: The 13 resonator test devices of Table I (Rd1 to Rd13), eight CPW resonators each capacitively coupled to two
+    feedlines. Each row is a chip; its value is the mean single-photon Qi over the chip's resonators with the standard
+    deviation over resonators. Rd1 and Rd11 had only four resonators characterized. Process flags per row are in
+    sub-device notes.
+  fabrication:
+    data_location: Main text Sec. I and II, Fig. 1, Table I, Supplementary Section II
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      details: Kern clean (ref. 27) and 2 min BOE 5:1. Then per row either nothing more (control), Ar ion mill for 2 min at
+        600 V and 118 mA, or 10 min HMDS at 120 C, see sub-device notes.
+    base_film:
+      material: Nb
+      deposition: other
+      thickness_nm: 200
+      details: PVD at 350 W, 99.999% Nb. The kind of PVD is not stated.
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Optical lithography (AZ3318D 1.5 um for the anisotropic etch, AZ9260 7.3 um for tapered and isotropic), SF6
+        RIE 3 to 5.5 min, 10 to 200 mTorr, 100 to 150 W. The isotropic profile removes about 400 nm of Si. Profile differs
+        by row.
+    post_treatment:
+      steps: [oxygen_ash, boe]
+      details: Resist strip, 2 min oxygen ash at 150 W and 12 mTorr, second BOE dip.
+    packaging:
+      enclosure: Sample holder holding three 5.3 x 5.3 mm2 samples, anchored to the dilution refrigerator bottom plate
+      magnetic_shield: true
+      ir_shielding: true
+  sub_devices:
+  - {label: Rd1, notes: 'Ar ion mill, tapered etch'}
+  - {label: Rd2, notes: 'Ar ion mill, tapered etch'}
+  - {label: Rd9, notes: 'control clean and BOE, isotropic etch'}
+  - {label: Rd10, notes: 'control clean and BOE, isotropic etch'}
+  - {label: Rd3, notes: 'control clean and BOE, tapered etch'}
+  - {label: Rd4, notes: 'control clean and BOE, tapered etch'}
+  - {label: Rd5, notes: 'control clean and BOE, tapered etch'}
+  - {label: Rd6, notes: 'HMDS passivation, tapered etch'}
+  - {label: Rd7, notes: 'HMDS passivation, tapered etch'}
+  - {label: Rd8, notes: 'HMDS passivation, tapered etch'}
+  - {label: Rd11, notes: 'HMDS passivation, anisotropic etch'}
+  - {label: Rd12, notes: 'HMDS passivation, anisotropic etch'}
+  - {label: Rd13, notes: 'HMDS passivation, anisotropic etch'}
 measurements:
 - device: D1
   quantity: T1
@@ -183,21 +304,24 @@ measurements:
   unit: us
   statistic: mean
   uncertainty: 9
-  data_location: Main text
+  data_location: Sec. II A (Optimizing metal-substrate interface) and Fig. 2b
+  notes: Eight qubits of the control group Qd1. Table I lists Qd1 as 40 +/- 10 us.
 - device: D2
   quantity: T1
   value: 70
   unit: us
   statistic: mean
   uncertainty: 22
-  data_location: Main text
+  data_location: Sec. II A (Optimizing metal-substrate interface) and Fig. 2b
+  notes: 24 qubits of the HMDS group Qd2 to Qd4, mean over qubits with the standard deviation over qubits.
 - device: D3
   quantity: T1
   value: 76
   unit: us
   statistic: mean
   uncertainty: 13
-  data_location: Main text
+  data_location: Abstract and Sec. II C (Optimizing metal-metal interface), Fig. 4d
+  notes: 24 qubits with HMDS, tapered etch and a bandage layer after a 200 V ion mill (Qd12 to Qd15).
 - device: D3
   quantity: T1
   value: 114
@@ -218,3 +342,180 @@ measurements:
   notes: 'Two qubits on one medium-overlay device each have T1 = 114 +- 19 us. That device averages T1 = 86 +- 33 us
     and the medium-overlay group averages 70 +- 22 us, which is the D2 group (Qd2 to Qd4, HMDS, tapered etch).'
   source_version: arXiv:1901.08042v1
+- device: D5
+  quantity: Qi_SP
+  value: 6.9e+5
+  unit: '1'
+  statistic: mean
+  uncertainty: 3.1e+5
+  data_location: Sec. II A and Fig. 2a
+  labels: [Rd3, Rd4, Rd5]
+  conditions: {photon_number: 1}
+  notes: Control substrate, tapered etch. Mean over individual resonators with the standard deviation over resonators.
+- device: D5
+  quantity: Qi_SP
+  value: 1.5e+5
+  unit: '1'
+  statistic: mean
+  uncertainty: 3.0e+4
+  data_location: Sec. II A and Fig. 2a
+  labels: [Rd1, Rd2]
+  conditions: {photon_number: 1}
+  notes: Ar ion mill before Nb deposition, tapered etch. Mean over individual resonators (Rd1 had only four), so it differs from the mean of the two device rows.
+- device: D5
+  quantity: Qi_SP
+  value: 1.06e+6
+  unit: '1'
+  statistic: mean
+  uncertainty: 2.5e+5
+  data_location: Sec. II A and Fig. 2a, Sec. II B and Fig. 3a
+  labels: [Rd6, Rd7, Rd8]
+  conditions: {photon_number: 1}
+  notes: HMDS, tapered etch.
+- device: D5
+  quantity: Qi_SP
+  value: 7.4e+5
+  unit: '1'
+  statistic: mean
+  uncertainty: 1.9e+5
+  data_location: Sec. II A and Fig. S2a
+  labels: [Rd9, Rd10]
+  conditions: {photon_number: 1}
+  notes: Control substrate with isotropic etch into Si (about 400 nm removed).
+- device: D5
+  quantity: Qi_SP
+  value: 3.8e+5
+  unit: '1'
+  statistic: mean
+  uncertainty: 1.3e+5
+  data_location: Sec. II B and Fig. 3a
+  labels: [Rd11, Rd12, Rd13]
+  conditions: {photon_number: 1}
+  notes: HMDS, anisotropic etch. Mean over individual resonators (Rd11 had only four).
+- device: D4
+  quantity: T1
+  value: 30
+  unit: 'us'
+  statistic: mean
+  uncertainty: 11
+  data_location: Sec. II B and Fig. 3b
+  labels: [Qd5, Qd6, Qd7]
+  notes: HMDS, anisotropic etch, medium overlay.
+- device: D4
+  quantity: T1
+  value: 45
+  unit: 'us'
+  statistic: mean
+  uncertainty: 13
+  data_location: Sec. II C and Fig. 4c
+  labels: [Qd8, Qd9]
+  notes: HMDS, tapered etch, small Al overlay.
+- device: D4
+  quantity: T1
+  value: 65
+  unit: 'us'
+  statistic: mean
+  uncertainty: 20
+  data_location: Sec. II C and Fig. 4c
+  labels: [Qd10]
+  notes: HMDS, tapered etch, large Al overlay. The text gives this group value, Table I gives the row as 64 +/- 23 us.
+- device: D4
+  quantity: T1
+  value: 50
+  unit: 'us'
+  statistic: mean
+  uncertainty: 15
+  data_location: Sec. II C and Fig. 4d
+  labels: [Qd11]
+  notes: HMDS, tapered etch, bandage after a 400 V ion mill (Fig. 4d shows Qd11 as the only 400 V HMDS row). Table I gives the row as 52 +/- 16 us.
+series:
+- id: S1
+  device: D4
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: mean
+  columns: [label, value, err]
+  points:
+  - [Qd1, 40, 10]
+  - [Qd16, 33, 10]
+  - [Qd17, 37, 13]
+  - [Qd18, 39, 4]
+  - [Qd19, 45, 15]
+  - [Qd20, 52, 10]
+  - [Qd2, 86, 30]
+  - [Qd3, 58, 10]
+  - [Qd4, 68, 14]
+  - [Qd8, 39, 9]
+  - [Qd9, 48, 14]
+  - [Qd10, 64, 23]
+  - [Qd11, 52, 16]
+  - [Qd12, 75, 16]
+  - [Qd13, 71, 9]
+  - [Qd14, 76, 17]
+  - [Qd15, 80, 14]
+  - [Qd5, 38, 5]
+  - [Qd6, 36, 9]
+  - [Qd7, 19, 7]
+  method: table
+  data_location: Table I
+  notes: Each point is the mean T1 over the qubits of one chip (usually eight, four for Qd18 because of experimental limits and six for Qd5 because of junction yield) with
+    the standard deviation over qubits as err. Qubits measured for typically 10 to 15 h each.
+- id: S2
+  device: D5
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: mean
+  columns: [label, value, err]
+  points:
+  - [Rd1, 1.5e+5, 3.0e+4]
+  - [Rd2, 2.4e+5, 5.0e+4]
+  - [Rd9, 6.6e+5, 1.5e+5]
+  - [Rd10, 8.1e+5, 2.1e+5]
+  - [Rd3, 4.4e+5, 2.3e+5]
+  - [Rd4, 8.6e+5, 2.5e+5]
+  - [Rd5, 7.7e+5, 3.1e+5]
+  - [Rd6, 8.4e+5, 1.8e+5]
+  - [Rd7, 1.18e+6, 2.6e+5]
+  - [Rd8, 1.17e+6, 1.8e+5]
+  - [Rd11, 5.6e+5, 1.4e+5]
+  - [Rd12, 2.9e+5, 7.0e+4]
+  - [Rd13, 3.7e+5, 8.0e+4]
+  method: table
+  data_location: Table I
+  conditions: {photon_number: 1}
+  notes: Table I gives Qi in units of 1e6. Each point is the mean single-photon Qi over the resonators of one chip (eight,
+    four for Rd1 and Rd11) with the standard deviation over resonators as err.
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4, D5]
+  base_temperature_mK: 10
+  shielding: [superconducting_shield, cryoperm, ir_shield]
+  data_location: Supplementary Section I (Device design and measurement setup)
+  details: Three chips per holder on the bottom plate of a dilution refrigerator. One superconducting and two Cryoperm
+    cans, plus an inner copper can coated with blackbody absorber against stray infrared. Resonators measured with a VNA
+    (input line attenuation calibrated at base temperature, power set to single-photon level), qubits with an Ettus
+    USRP X300. The input attenuators are bulk SMA parts on several stages, but their values and stages are not given.
+  lines:
+  - role: input
+    label: input
+    stated_attenuation_dB: 76
+    parts:
+    - {stage: not_stated, part: attenuator, details: 'Series of bulk SMA attenuators on different temperature stages, values not given'}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 7.65}
+    details: Total 76 dB at DC, measured at room temperature.
+  - role: output
+    label: output
+    parts:
+    - {stage: not_stated, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: Series of room-temperature amplifiers}
+pending_figures:
+- {figure: Fig. 2a, what: Single-photon Qi of each resonator on devices Rd1 to Rd8 (individual points with device spread)}
+- {figure: Fig. 2b, what: T1 of each qubit on devices Qd1 to Qd4}
+- {figure: Fig. 3a, what: Single-photon Qi of each resonator on the anisotropic devices Rd11 to Rd13}
+- {figure: Fig. 3b, what: T1 of each qubit on devices Qd5 to Qd7}
+- {figure: Fig. 4c, what: T1 of each qubit on the overlay devices Qd2 to Qd4 and Qd8 to Qd10}
+- {figure: Fig. 4d, what: T1 of each qubit on the bandage devices Qd11 to Qd15}
+- {figure: Fig. S2, what: Single-photon Qi on Rd9 and Rd10, and qubit T1 on Qd16 to Qd20}

@@ -543,6 +543,36 @@ svg.jj-sketch { width: 220px; max-width: 100%; height: auto; display: block; bor
 table.lv-compare { border-collapse: collapse; margin: 6px 0; font-variant-numeric: tabular-nums; }
 table.lv-compare th, table.lv-compare td { padding: 4px 14px 4px 0; text-align: left; border-bottom: 1px solid var(--border); }
 
+/* Fab Lab (fablab.js) */
+.fl-pick { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 6px 0 10px; }
+.fl-pick select { max-width: 100%; }
+.fl-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 8px 0 12px; counter-reset: none; }
+.fl-steps button { background: var(--surface); color: var(--muted); border: 1px solid var(--border); font-size: 12.5px; font-weight: 500; padding: 5px 10px; gap: 6px; }
+.fl-steps button span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--panel); font-size: 11px; font-weight: 700; }
+.fl-steps button.done { color: var(--text); border-color: var(--border-strong); }
+.fl-steps button.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.fl-steps button.on span { background: var(--accent-text); color: var(--accent); }
+.fl-stage { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .fl-stage { grid-template-columns: 1fr; } }
+.fl-canvas { padding: 8px; }
+svg.fl-section { width: 100%; height: auto; display: block; border-radius: 9px; font-family: var(--rx-body, system-ui); }
+.fl-card h3 { margin-top: 0; } .fl-card h4 { margin: 12px 0 4px; font-size: 13px; color: var(--muted); }
+.fl-lbl { fill: #eaf0ff; font-size: 12px; paint-order: stroke; stroke: rgba(7,10,22,0.8); stroke-width: 3px; }
+.fl-lbl.small { font-size: 10.5px; } .fl-lbl.jj { fill: var(--rx-gold, #f5b73c); font-weight: 700; } .fl-lbl.warn { fill: #ff8a9b; font-weight: 600; }
+.fl-lbl.dark { fill: #2b2210; stroke: none; }
+.fl-arrow { stroke: var(--rx-teal, #2fe0d0); stroke-width: 2; stroke-dasharray: 5 4; marker-end: none; }
+.fl-beam { stroke: var(--rx-teal, #2fe0d0); stroke-width: 2.4; stroke-dasharray: 7 5; fill: none; }
+.fl-o2 { fill: var(--rx-rose, #ff4d9d); opacity: 0.8; }
+.fl-jj { fill: var(--rx-gold, #f5b73c); fill-opacity: 0.35; stroke: var(--rx-gold, #f5b73c); stroke-width: 1.6; filter: drop-shadow(0 0 4px rgba(245,183,60,0.8)); }
+.fl-bond { fill: none; stroke: #e9c46a; stroke-width: 1.6; }
+.fl-methods { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); max-width: 640px; margin: 4px 0 8px; }
+.fl-methods button { white-space: normal; }
+.fl-jjbox .fl-canvas svg.fl-section { max-width: 760px; margin: 0 auto; }
+.fl-flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 12px 0; }
+.fl-link { display: flex; flex-direction: column; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px; min-width: 128px; position: relative; }
+.fl-link + .fl-link::before { content: "→"; position: absolute; left: -9px; top: 50%; transform: translate(-50%, -50%); color: var(--accent); font-weight: 700; }
+.fl-link span { font-size: 12px; color: var(--muted); } .fl-link b { font-size: 1.15rem; font-variant-numeric: tabular-nums; } .fl-link small { color: var(--muted); font-size: 11px; }
+
 /* consistency audit findings (params.js) */
 .badge.sev-error { background: var(--err); border-color: var(--err-border); }
 .badge.sev-warn { background: var(--warn); border-color: var(--warn-border); }

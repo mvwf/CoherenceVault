@@ -1,0 +1,171 @@
+// Q-Vault website, #/levels: energy levels of transmon and fluxonium qubits, computed in the browser by levels-engine.js
+// with the Hamiltonians and conventions of scqubits (and checked against it by web/tests/levels.test.js). A device from
+// the parameter sheet can be loaded, so the model can be compared with the values the paper states. Everything this
+// page computes is a model value, labelled as such, and never stored.
+"use strict";
+
+const LV_TRANSMON_TYPES = ["transmon", "xmon", "merged_element_transmon", "gatemon"];
+const lvNum = v => (v === "" || v == null ? null : Number(v));
+
+// Devices of the parameter sheet that carry enough for a model: EJ and EC (or EJ/EC and EC) for a transmon, and EJ,
+// EC and EL for a fluxonium. EJ = (EJ/EC) x EC is a model input here, never a stored value.
+function levelSources() {
+  const out = [];
+  (QV.params || []).forEach(r => {
+    const ej = lvNum(r.EJ_GHz), ec = r.EC_MHz !== "" ? lvNum(r.EC_MHz) / 1e3 : null, el = lvNum(r.EL_GHz), ratio = lvNum(r.EJ_EC_x);
+    const tag = `${sourceLabel(r.citekey)} · ${r.device_id}${r.label ? " " + r.label : ""}`;
+    if (r.type === "fluxonium" && ej && ec && el)
+      out.push({ kind: "fluxonium", r, EJ: ej, EC: ec, EL: el, text: `${tag} (EJ ${fmt(ej)}, EC ${fmt(ec)}, EL ${fmt(el)} GHz)` });
+    else if (LV_TRANSMON_TYPES.includes(r.type) && ec && (ej || ratio))
+      out.push({ kind: "transmon", r, EJ: ej || ratio * ec, EC: ec, fromRatio: !ej, text: `${tag} (EJ ${fmt(ej || ratio * ec)}${ej ? "" : " from EJ/EC"}, EC ${fmt(ec)} GHz)` });
+  });
+  return out;
+}
+
+// The stored values of a parameter-sheet row next to the model, as table rows.
+function modelVsStored(model, r) {
+  const rows = [["f01", model.f01, lvNum(r?.f01_GHz), "GHz"], ["anharmonicity", model.anharmonicity * 1e3, lvNum(r?.anharmonicity_MHz), "MHz"]];
+  return h("table.lv-compare", {}, h("thead", {}, h("tr", {}, h("th", {}, ""), h("th", {}, "Model"), h("th", {}, "Paper"), h("th", {}, "Difference"))),
+    h("tbody", {}, rows.map(([name, m, s, u]) => {
+      // Many papers print |alpha|, so the comparison uses magnitudes for the anharmonicity.
+      const sv = s == null ? null : name === "anharmonicity" ? Math.sign(m) * Math.abs(s) : s;
+      return h("tr", {}, h("th", {}, name), h("td", {}, `${fmt(m, 4)} ${u}`), h("td", {}, sv == null ? "not stored" : `${fmt(s, 4)} ${u}`),
+        h("td", {}, sv == null ? "" : `${((m / sv - 1) * 100).toFixed(1)} %`));
+    })));
+}
+
+route("levels", (main, _args, params) => {
+  const sources = levelSources();
+  const st = {
+    kind: params.get("kind") === "fluxonium" ? "fluxonium" : "transmon",
+    EJ: +params.get("EJ") || 15, EC: +params.get("EC") || 0.25, ng: params.has("ng") ? +params.get("ng") : 0.5,
+    EL: +params.get("EL") || 0.8, flux: params.has("flux") ? +params.get("flux") : 0.5, src: params.get("src") || "",
+  };
+  if (st.kind === "fluxonium" && !params.get("EJ")) { st.EJ = 6; st.EC = 1.2; }
+  let source = sources.find(s => `${s.r.citekey}|${s.r.device_id}|${s.r.label}` === st.src) || null;
+
+  const controls = h("div.lv-controls.filters");
+  const out = h("div.lv-out");
+  const slider = (key, label, min, max, step, unit, help) => {
+    const num = h("input", { type: "number", min, max, step, value: st[key], "aria-label": label });
+    const rng = h("input", { type: "range", min, max, step, value: st[key], "aria-label": label });
+    const set = v => { st[key] = +v; num.value = v; rng.value = v; source = null; st.src = ""; update(); };
+    rng.addEventListener("input", () => set(rng.value));
+    num.addEventListener("change", () => set(num.value));
+    return h("label.lv-slider", { title: help }, h("span", {}, `${label}${unit ? " (" + unit + ")" : ""}`), rng, num);
+  };
+  const drawControls = () => {
+    const pick = h("select", { "aria-label": "Load a device from Q-Vault" },
+      h("option", { value: "" }, sources.length ? `Load one of ${sources.length} devices from Q-Vault` : "No device has enough parameters yet"),
+      sources.map(s => h("option", { value: `${s.r.citekey}|${s.r.device_id}|${s.r.label}`, selected: source === s }, `${s.kind === "fluxonium" ? "Fluxonium" : "Transmon"}: ${s.text}`)));
+    pick.addEventListener("change", () => {
+      source = sources.find(s => `${s.r.citekey}|${s.r.device_id}|${s.r.label}` === pick.value) || null;
+      if (source) Object.assign(st, { kind: source.kind, EJ: source.EJ, EC: source.EC, EL: source.EL || st.EL, src: pick.value,
+        ng: source.kind === "transmon" ? 0.5 : st.ng, flux: 0.5 });
+      drawControls(); update();
+    });
+    const kinds = h("div.segmented", { role: "radiogroup", "aria-label": "Qubit type" }, ["transmon", "fluxonium"].map(k =>
+      h("button", { type: "button", role: "radio", "aria-checked": String(st.kind === k), onclick: () => {
+        if (st.kind === k) return;
+        Object.assign(st, k === "fluxonium" ? { kind: k, EJ: 6, EC: 1.2, EL: 0.8, flux: 0.5 } : { kind: k, EJ: 15, EC: 0.25, ng: 0.5 });
+        source = null; st.src = ""; drawControls(); update();
+      } }, k === "transmon" ? "Transmon" : "Fluxonium")));
+    controls.replaceChildren(...[kinds, pick,
+      slider("EJ", "EJ", 0.1, st.kind === "fluxonium" ? 20 : 80, 0.01, "GHz", "Josephson energy EJ/h"),
+      slider("EC", "EC", 0.02, st.kind === "fluxonium" ? 3 : 2, 0.001, "GHz", "Charging energy EC/h = e²/2Ch"),
+      st.kind === "fluxonium" ? slider("EL", "EL", 0.02, 3, 0.001, "GHz", "Inductive energy EL/h of the superinductance")
+        : slider("ng", "ng", 0, 1, 0.01, "", "Offset charge in units of 2e"),
+      st.kind === "fluxonium" ? slider("flux", "Φext / Φ0", 0, 1, 0.005, "", "External flux through the loop") : null].filter(Boolean));
+  };
+
+  const levelColors = ["var(--series-1)", "var(--series-2)", "var(--series-3)", "var(--rx-indigo, #8b7dff)", "var(--series-other)"];
+  const tile = (v, label, title) => h("div", { title }, h("b", {}, v), h("span", {}, label));
+
+  function update() {
+    setParams({ kind: st.kind, EJ: +st.EJ.toFixed(4), EC: +st.EC.toFixed(4), ...(st.kind === "transmon" ? { ng: st.ng } : { EL: +st.EL.toFixed(4), flux: st.flux }), src: st.src });
+    const parts = [];
+    if (st.kind === "transmon") {
+      const s = QVLevels.transmonSummary(st.EJ, st.EC);
+      const E = QVLevels.transmonLevels(st.EJ, st.EC, st.ng, 5);
+      parts.push(h("div.stats", {},
+        tile(`${fmt(E[1] - E[0], 4)} GHz`, `f01 at ng = ${fmt(st.ng)}`, "Lowest transition at the chosen offset charge"),
+        tile(`${fmt((E[2] - E[1] - (E[1] - E[0])) * 1e3, 4)} MHz`, "anharmonicity α = f12 − f01"),
+        tile(fmt(st.EJ / st.EC, 4), "EJ / EC", "Above about 20 the qubit is a transmon, below it a Cooper-pair box"),
+        tile(`${fmt(s.chargeDispersion01 * 1e3, 3)} MHz`, "charge dispersion of f01", "How far f01 moves as ng goes from 0 to 0.5. It falls exponentially with √(8EJ/EC)"),
+        tile(`${fmt(s.f01_approx, 4)} GHz`, "√(8EJEC) − EC", "The transmon approximation of f01 (Koch et al. 2007), for comparison")));
+      // Levels against offset charge.
+      const ngs = Array.from({ length: 101 }, (_, i) => i / 100);
+      const sweep = ngs.map(ng => QVLevels.transmonLevels(st.EJ, st.EC, ng, 5));
+      const ref = Math.min(...sweep.map(x => x[0]));
+      parts.push(h("div.lv-charts", {},
+        h("figure.panel.lv-chart", {}, h("figcaption", {}, h("b", {}, "Levels against offset charge"), h("br"), h("small.muted", {}, "Flat bands mean the qubit ignores charge noise. Drag EJ/EC down to see the Cooper-pair box.")),
+          plot({ xlabel: "offset charge ng (2e)", ylabel: "energy E − E0,min (GHz)", height: 300, aspect: 600, legend: true,
+            layers: [0, 1, 2, 3, 4].map(i => ({ type: "line", color: levelColors[i], label: `level ${i}`, points: ngs.map((ng, j) => ({ x: ng, y: sweep[j][i] - ref })) }))
+              .concat([{ type: "dots", color: "var(--rx-gold, #f5b73c)", r: 4, label: "chosen ng", points: E.map(y => ({ x: st.ng, y: y - ref, tip: `level at ng = ${fmt(st.ng)}: ${fmt(y - ref, 4)} GHz` })) }]) })),
+        regimeChart()));
+    } else {
+      const E = QVLevels.fluxoniumLevels(st.EJ, st.EC, st.EL, st.flux, 5);
+      parts.push(h("div.stats", {},
+        tile(`${fmt((E[1] - E[0]) * 1e3, 4)} MHz`, `f01 at Φext = ${fmt(st.flux)} Φ0`),
+        tile(`${fmt(E[2] - E[1], 4)} GHz`, "f12"),
+        tile(`${fmt((E[2] - E[1]) / (E[1] - E[0]), 3)}`, "f12 / f01", "A fluxonium at half flux is far more anharmonic than a transmon"),
+        tile(fmt(st.EJ / st.EC, 3), "EJ / EC"), tile(fmt(st.EJ / st.EL, 3), "EJ / EL", "Roughly how many wells of the cosine fit under the parabola")));
+      const fl = Array.from({ length: 61 }, (_, i) => i / 60);
+      const sweep = fl.map(f => QVLevels.fluxoniumLevels(st.EJ, st.EC, st.EL, f, 5));
+      const phis = Array.from({ length: 241 }, (_, i) => -3 * Math.PI + i * 6 * Math.PI / 240);
+      const V = phis.map(p => QVLevels.fluxoniumPotential(st.EJ, st.EL, st.flux, p));
+      const vmin = Math.min(...V);
+      const levelLines = E.map((e, i) => {
+        // Each level drawn across the region where the potential lies below it (the classically allowed region).
+        const inside = phis.filter((p, j) => V[j] <= e);
+        return { type: "line", color: levelColors[i], label: `level ${i}`, points: inside.length ? [{ x: Math.min(...inside), y: e - vmin }, { x: Math.max(...inside), y: e - vmin }] : [] };
+      });
+      parts.push(h("div.lv-charts", {},
+        h("figure.panel.lv-chart", {}, h("figcaption", {}, h("b", {}, "Levels against external flux"), h("br"), h("small.muted", {}, "At half a flux quantum the two lowest levels sit in neighbouring wells, so f01 is small and first-order insensitive to flux.")),
+          plot({ xlabel: "external flux Φext / Φ0", ylabel: "energy E − E0 (GHz)", height: 300, aspect: 600, legend: true,
+            layers: [1, 2, 3, 4].map(i => ({ type: "line", color: levelColors[i], label: `E${i} − E0`, points: fl.map((f, j) => ({ x: f, y: sweep[j][i] - sweep[j][0] })) })) })),
+        h("figure.panel.lv-chart", {}, h("figcaption", {}, h("b", {}, "Potential and levels"), h("br"), h("small.muted", {}, `V(φ) = EL φ²/2 − EJ cos(φ − 2π Φext/Φ0) at Φext = ${fmt(st.flux)} Φ0, with each level drawn where V lies below it.`)),
+          plot({ xlabel: "phase φ (rad)", ylabel: "energy (GHz)", height: 300, aspect: 600, legend: false,
+            layers: [{ type: "line", color: "var(--muted)", points: phis.map((p, j) => ({ x: p, y: V[j] - vmin })) }, ...levelLines] }))));
+    }
+    if (source) {
+      const model = st.kind === "transmon" ? QVLevels.transmonSummary(st.EJ, st.EC) : QVLevels.fluxoniumSummary(st.EJ, st.EC, st.EL, 0.5);
+      parts.push(h("div.panel.lv-source", {},
+        h("h3", {}, `Model against the paper: `, paperLink(source.r.citekey), ` ${source.r.device_id} ${source.r.label || ""}`),
+        h("p.small.muted", {}, st.kind === "transmon" ? `Model at the charge sweet spot (ng = 0.5).${source.fromRatio ? " EJ is EJ/EC times EC, both stored, used here only as a model input." : ""}` : "Model at half a flux quantum, where the stored f01 of a fluxonium is usually measured."),
+        modelVsStored(model, source.r),
+        h("p.small.muted", {}, `Stored values: ${source.r.sources}. A difference of a few percent is normal: the paper's EJ and EC may be design values, fits of another model, or measured at another bias.`)));
+    }
+    out.replaceChildren(...parts);
+  }
+
+  // Anharmonicity against EJ/EC for the chosen EC, with the Q-Vault transmons that store EJ/EC (or EJ and EC) and alpha.
+  function regimeChart() {
+    const xs = Array.from({ length: 80 }, (_, i) => Math.pow(10, Math.log10(5) + i * (Math.log10(1000) - Math.log10(5)) / 79));
+    const curve = xs.map(x => { const E = QVLevels.transmonLevels(x * st.EC, st.EC, 0.5, 3); return { x, y: ((E[2] - E[1]) - (E[1] - E[0])) / st.EC }; });
+    const disp = xs.map(x => ({ x, y: QVLevels.transmonSummary(x * st.EC, st.EC).chargeDispersion01 / st.EC }));
+    const data = (QV.params || []).filter(r => LV_TRANSMON_TYPES.includes(r.type) && r.anharmonicity_MHz !== "" && r.EC_MHz !== "" && (r.EJ_EC_x !== "" || r.EJ_GHz !== ""))
+      .map(r => {
+        const ec = +r.EC_MHz / 1e3, x = r.EJ_EC_x !== "" ? +r.EJ_EC_x : +r.EJ_GHz / ec;
+        return { x, y: -Math.abs(+r.anharmonicity_MHz / 1e3) / ec, group: "Q-Vault", onclick: () => go(`paper/${r.citekey}`),
+          tip: `<b>${esc(sourceLabel(r.citekey))} ${esc(r.device_id)} ${esc(r.label)}</b><br>EJ/EC ${esc(fmt(x))}, EC ${esc(fmt(ec * 1e3))} MHz<br>|α| ${esc(fmt(Math.abs(+r.anharmonicity_MHz)))} MHz, α/EC ${esc(fmt(-Math.abs(+r.anharmonicity_MHz / 1e3) / ec))}<br><span class="muted">Click to open the paper</span>` };
+      });
+    return h("figure.panel.lv-chart", {}, h("figcaption", {}, h("b", {}, "Anharmonicity against EJ/EC"), h("br"),
+      h("small.muted", {}, `From EJ/EC = 5 up, α/EC (line, at the sweet spot) tends to −1 deep in the transmon regime, and the charge dispersion (dashed, /EC) falls exponentially. Dots are Q-Vault transmons that store α, EC and EJ/EC (${data.length} so far). The gold dot is your choice.`)),
+      plot({ xlabel: "EJ / EC", ylabel: "α / EC   ·   dispersion / EC", logx: true, height: 300, aspect: 600, legend: true,
+        layers: [{ type: "line", color: "var(--series-1)", label: "α / EC", points: curve },
+          { type: "line", color: "var(--series-2)", dash: "5 4", label: "charge dispersion / EC", points: disp.filter(p => p.y > 1e-4) },
+          { type: "dots", color: "var(--series-3)", label: "Q-Vault transmons", r: 5, points: data },
+          { type: "dots", color: "var(--rx-gold, #f5b73c)", label: "your EJ/EC", r: 6, points: [{ x: st.EJ / st.EC, y: (() => { const E = QVLevels.transmonLevels(st.EJ, st.EC, 0.5, 3); return ((E[2] - E[1]) - (E[1] - E[0])) / st.EC; })(), tip: `EJ/EC ${fmt(st.EJ / st.EC)}` }] }] }));
+  }
+
+  main.append(
+    h("h1", {}, "Qubit energy levels"),
+    h("p.lede", {}, "How the levels of a transmon or a fluxonium follow from EJ, EC and EL, and why a large EJ/EC protects a transmon from charge noise at the cost of anharmonicity. Load a device to compare the model with what the paper states."),
+    h("p.small.muted", {}, "Computed in your browser with the Hamiltonians of ", h("a", { href: "https://scqubits.readthedocs.io", target: "_blank", rel: "noopener" }, "scqubits"),
+      ": the transmon in the charge basis (H = 4EC(n − ng)² − EJ cos φ) and the fluxonium on a phase grid (H = 4EC n² + EL φ²/2 − EJ cos(φ − 2πΦext/Φ0)). A test checks every release against scqubits itself (agreement better than 10⁻⁷). Model values are never stored. For scqubits in Python, see the student lab ",
+      h("a", { href: ghURL("tree/main/labs"), target: "_blank", rel: "noopener" }, "04_qubit_levels"), "."),
+    controls, out);
+  drawControls();
+  update();
+});

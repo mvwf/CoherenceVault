@@ -10,6 +10,7 @@ These are the programs that check, build and grow the database. Most people neve
 |---|---|
 | [`validate.py`](validate.py) | Checks every record: required fields, allowed words, units, matching bibliography entries, and physics sanity such as T2 ≤ 2T1 |
 | [`audit.py`](audit.py) | Consistency leads beyond the schema: Q against 2πfT1 per sub-device, low- against high-power Qi and the TLS fit values, a TLS-model refit of every Qi vs photon number sweep, stated medians against their tables, implausible values. `build.py` runs it and writes `data/build/qvault_audit.csv`. Reviewed findings go in `logs/audit_reviewed.csv` |
+| [`scqubits_reference.py`](scqubits_reference.py) | Reference spectra from [scqubits](https://scqubits.readthedocs.io) for the website's qubit levels solver (`web/tests/levels_reference.json`). Needs `pip install scqubits`. Run it when `web/levels-engine.js` changes |
 | [`build.py`](build.py) | Flattens all records into the tables in `data/build/` and the SQLite database |
 | [`vor_queue.py`](vor_queue.py) | Writes the to-do list `logs/vor_queue.csv` |
 | [`qvlib.py`](qvlib.py) | Shared code for the scripts above (reading records, unit conversion) |

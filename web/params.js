@@ -41,8 +41,42 @@ function paramTable(rows, { showPaper = true, limit = 50 } = {}) {
     ...(showPaper ? [["citekey", "Paper", paperCell]] : []),
     ["device_id", "Device"], ["label", "Qubit or resonator", r => r.label || h("span.muted", {}, "whole device")],
     ...cols.map(c => [c, paramHead(c), r => r[c] === "" ? "" : fmt(Number(r[c]), 4)]),
-    ["sources", "Where", r => h("small.muted", {}, r.sources)]],
+    ["sources", "Where", r => h("small.muted", {}, r.sources)], ["", "", r => levelsLink(r)]],
   { limit, onRow: showPaper ? r => go(`paper/${r.citekey}`) : null });
+}
+
+// Everything the sheet holds for one qubit or resonator, for a chart tooltip: the paper, the device, every stored
+// parameter (the plotted ones first and highlighted), where the numbers are, and a model prediction when the stored
+// EJ, EC (and EL) allow one. The model is computed here (levels-engine.js, checked against scqubits) and never stored.
+function paramTip(r, plotted = []) {
+  const s = QV.sourceMap[r.citekey] || {};
+  const cols = [...plotted, ...paramCols().filter(c => !plotted.includes(c))].filter(c => r[c] !== "" && r[c] != null);
+  const rows = cols.map(c => `<tr${plotted.includes(c) ? ' class="tip-hl"' : ""}><th>${esc(paramHead(c))}</th><td>${esc(fmt(Number(r[c]), 4))}</td></tr>`).join("");
+  let model = "";
+  const ej = r.EJ_GHz !== "" ? +r.EJ_GHz : null, ec = r.EC_MHz !== "" ? +r.EC_MHz / 1e3 : null, ratio = r.EJ_EC_x !== "" ? +r.EJ_EC_x : null;
+  if (window.QVLevels && r.type === "fluxonium" && ej && ec && r.EL_GHz !== "") {
+    const m = QVLevels.fluxoniumSummary(ej, ec, +r.EL_GHz, 0.5);
+    model = `Model at Φext = Φ0/2: f01 ${fmt(m.f01 * 1e3, 4)} MHz, f12 ${fmt(m.f12, 4)} GHz`;
+  } else if (window.QVLevels && ["transmon", "xmon", "merged_element_transmon", "gatemon"].includes(r.type) && ec && (ej || ratio)) {
+    const m = QVLevels.transmonSummary(ej || ratio * ec, ec);
+    model = `Model from ${ej ? "EJ, EC" : "EJ/EC, EC"}: f01 ${fmt(m.f01, 4)} GHz, α ${fmt(m.anharmonicity * 1e3, 4)} MHz, charge dispersion ${fmt(m.chargeDispersion01 * 1e3, 2)} MHz`;
+  }
+  return `<b>${esc(sourceLabel(r.citekey))} · ${esc(r.device_id)}${r.label ? " · " + esc(r.label) : ""}</b>` +
+    `<br><span class="tip-muted">${esc((s.title || "").slice(0, 110))}${(s.title || "").length > 110 ? "…" : ""}${s.journal ? " · " + esc(s.journal) : ""}${s.year ? " " + esc(s.year) : ""}</span>` +
+    `<br>${esc(words(r.type || ""))}${r.base_metal ? " · " + esc(r.base_metal) : ""}${r.substrate ? " on " + esc(r.substrate) : ""}` +
+    `<table class="tip-table">${rows}</table>` +
+    (model ? `<span class="tip-model">${esc(model)}</span><br><span class="tip-muted">computed with the scqubits Hamiltonian, not stored</span><br>` : "") +
+    `<span class="tip-muted">From ${esc(r.sources)}</span><br><span class="tip-muted">Click to open the paper</span>`;
+}
+
+// A link to the levels explorer for a sheet row with enough parameters for a model.
+function levelsLink(r) {
+  const ec = r.EC_MHz !== "" ? +r.EC_MHz / 1e3 : null, ej = r.EJ_GHz !== "" ? +r.EJ_GHz : (r.EJ_EC_x !== "" && ec ? +r.EJ_EC_x * ec : null);
+  const flux = r.type === "fluxonium";
+  if (!ec || !ej || (flux && r.EL_GHz === "") || (!flux && !["transmon", "xmon", "merged_element_transmon", "gatemon"].includes(r.type))) return "";
+  const q = new URLSearchParams({ kind: flux ? "fluxonium" : "transmon", EJ: +ej.toFixed(4), EC: +ec.toFixed(4), ...(flux ? { EL: r.EL_GHz, flux: 0.5 } : { ng: 0.5 }),
+    src: `${r.citekey}|${r.device_id}|${r.label}` });
+  return h("a.chip", { href: `#/levels?${q}`, title: "Explore the energy levels of this qubit", onclick: e => e.stopPropagation() }, "Levels");
 }
 
 function resourceTable(rows, { showPaper = true } = {}) {
@@ -101,7 +135,7 @@ route("parameters", (main, _args, params) => {
   const drawChart = () => {
     const pts = shown.filter(r => r[xs] !== "" && r[ys] !== "").map(r => ({
       x: Math.abs(Number(r[xs])), y: Math.abs(Number(r[ys])), group: metalGroup(r.base_metal),
-      tip: `${sourceLabel(r.citekey)} ${r.device_id} ${r.label}: ${paramHead(xs)} ${fmt(Number(r[xs]))}, ${paramHead(ys)} ${fmt(Number(r[ys]))}`,
+      tip: paramTip(r, [xs, ys]),
       onclick: () => go(`paper/${r.citekey}`) }));
     const spread = c => { const v = shown.map(r => Math.abs(Number(r[c]))).filter(v => v > 0); return v.length && Math.max(...v) / Math.min(...v) > 30; };
     chartBox.replaceChildren(pts.length >= 2

@@ -32,6 +32,8 @@ jobs:
         run: python scripts/build.py && python scripts/vor_queue.py
       - name: Check the website code
         run: for f in web/*.js; do node --check "$f"; done
+      - name: Qubit levels solver agrees with scqubits
+        run: node web/tests/levels.test.js
       - name: Smoke-test every page in a headless browser
         run: |
           cd web/tests && npm install --no-save playwright@1.48.2 && npx playwright install --with-deps chromium

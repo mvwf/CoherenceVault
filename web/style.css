@@ -178,7 +178,7 @@ small, .small { font-size: 12.5px; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 750; font-size: 1.08rem; letter-spacing: -0.01em; text-decoration: none; color: var(--text); }
 .logo { width: 28px; height: 28px; flex: none; }
 nav { display: flex; gap: 2px; flex: 1; overflow-x: auto; scrollbar-width: none; }
-nav a { white-space: nowrap; padding: 6px 8px; border-radius: 8px; text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
+nav a { white-space: nowrap; padding: 6px 7px; border-radius: 8px; text-decoration: none; color: var(--muted); font-size: 13.5px; font-weight: 500; }
 nav a:hover { background: var(--panel); color: var(--text); }
 nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
 .theme { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--muted); border-radius: 999px; cursor: pointer; flex: none; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
@@ -516,6 +516,32 @@ svg.sketch { width: 100%; height: auto; display: block; border-radius: 9px; font
 .sem-unknown { fill: none; stroke: #c3c8cd; stroke-dasharray: 4 3; }
 .sem-label { fill: #e6eaee; font: 7px var(--rx-pixel); }
 svg.jj-sketch { width: 220px; max-width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--rx-border-hi); }
+
+/* rich chart tooltips (params.js) */
+.chart .tooltip { max-width: 380px; }
+.tooltip .tip-table { border-collapse: collapse; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.tooltip .tip-table th, .tooltip .tip-table td { background: none; border: 0; position: static; text-transform: none; letter-spacing: normal; font-size: inherit; white-space: nowrap; }
+.tooltip .tip-table th { text-align: left; font-weight: 500; color: var(--muted); padding: 0 12px 0 0; }
+.tooltip .tip-table td { padding: 0; }
+.tooltip .tip-table tr.tip-hl th, .tooltip .tip-table tr.tip-hl td { color: var(--accent); font-weight: 700; }
+.tooltip .tip-model { color: var(--accent); font-weight: 600; }
+.tooltip .tip-muted { color: var(--muted); }
+
+/* qubit levels explorer (levels.js) */
+.lv-controls { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin: 14px 0 6px; }
+.lv-controls > select { grid-column: span 2; min-width: 0; }
+@media (max-width: 560px) { .lv-controls > select { grid-column: auto; } }
+.lv-slider { display: grid; grid-template-columns: 1fr 86px; gap: 2px 8px; align-items: center; font-size: 13px; }
+.lv-slider span { grid-column: 1 / -1; color: var(--muted); }
+.lv-slider input[type=range] { width: 100%; accent-color: var(--accent); }
+.lv-out .stats { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); max-width: none; }
+.lv-charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 16px; margin: 16px 0; }
+.lv-chart { margin: 0; padding: 14px 16px 6px; min-width: 0; }
+.lv-chart figcaption { margin-bottom: 4px; }
+.lv-source { padding: 14px 18px; margin: 8px 0 16px; }
+.lv-source h3 { margin: 0 0 4px; }
+table.lv-compare { border-collapse: collapse; margin: 6px 0; font-variant-numeric: tabular-nums; }
+table.lv-compare th, table.lv-compare td { padding: 4px 14px 4px 0; text-align: left; border-bottom: 1px solid var(--border); }
 
 /* consistency audit findings (params.js) */
 .badge.sev-error { background: var(--err); border-color: var(--err-border); }

@@ -302,14 +302,13 @@ route("fablab", (main, _args, params) => {
   // Q-Vault junction values: resistance, spreads (with the predicted frequency spread) and aging.
   const JQ = ["Rn", "RA", "Ic", "Jc", "Rn_RSD", "Ic_RSD", "RA_RSD", "freq_RSD", "Rn_change"];
   const jm = QV.meas.filter(m => JQ.includes(m.quantity));
-  const spreadRows = [];
-  const byDev = {};
-  jm.forEach(m => { (byDev[`${m.citekey}|${m.device_id}`] ||= []).push(m); });
-  Object.entries(byDev).forEach(([k, ms]) => {
-    const rn = ms.filter(m => ["Rn_RSD", "Ic_RSD"].includes(m.quantity)), fq = ms.filter(m => m.quantity === "freq_RSD");
-    rn.forEach(r => spreadRows.push({ citekey: r.citekey, device_id: r.device_id, q: r.quantity, v: +r.value, pred: QVFab.freqSpreadFromRnSpread(+r.value),
-      meas: fq.length ? fq.map(f => fmt(f.value)).join(", ") : "", notes: r.notes || "" }));
-  });
+  // A paper often stores the junction spread on its junction device and the frequency spread on its qubit device, so
+  // every frequency spread the same paper states is listed with its own context, rather than paired by guesswork.
+  const freqByPaper = {};
+  jm.filter(m => m.quantity === "freq_RSD").forEach(m => (freqByPaper[m.citekey] ||= []).push(m));
+  const spreadRows = jm.filter(m => ["Rn_RSD", "Ic_RSD"].includes(m.quantity)).map(r => ({
+    citekey: r.citekey, device_id: r.device_id, q: r.quantity, v: +r.value, pred: QVFab.freqSpreadFromRnSpread(+r.value),
+    stated: freqByPaper[r.citekey] || [], notes: r.notes || "" }));
 
   main.append(
     h("h1", {}, "Fab Lab"),
@@ -324,7 +323,9 @@ route("fablab", (main, _args, params) => {
     h("h3", {}, "Spread: Rn scatter becomes frequency scatter"),
     h("p.small", {}, "Since f01 ∝ √EJ ∝ 1/√Rn, a relative spread s in Rn or Ic gives about s/2 in f01. Papers in Q-Vault that report junction spreads, with the predicted frequency spread and, where stated, the measured one:"),
     spreadRows.length ? table(spreadRows, [["citekey", "Paper", r => paperLink(r.citekey)], ["device_id", "Device"], ["q", "Quantity"],
-      ["v", "Spread (%)", r => fmt(r.v)], ["pred", "Predicted f01 spread (%)", r => fmt(r.pred)], ["meas", "Stated f01 spread (%)", r => r.meas || h("span.muted", {}, "not stated")],
+      ["v", "Spread (%)", r => fmt(r.v)], ["pred", "Predicted f01 spread (%)", r => fmt(r.pred)],
+      ["stated", "f01 spreads the paper states (%)", r => r.stated.length ? h("ul.fl-stated", {}, r.stated.map(f => h("li", {}, h("b", {}, fmt(f.value)), " ", h("small.muted", {}, `${f.device_id}: ${(f.notes || f.data_location || "").slice(0, 90)}`))))
+        : h("span.muted", {}, "not stated")],
       ["notes", "Notes", r => h("small", {}, r.notes)]], { limit: 20 }) : h("p.muted", {}, "No junction spreads recorded yet."),
     h("h3", {}, "Every junction value in Q-Vault"),
     table(jm.map(m => ({ ...m, method: (QV.devices.find(d => d.citekey === m.citekey && d.device_id === m.device_id) || {}).fab_junction_method || "" })), [

@@ -3,8 +3,8 @@ citekey: acharya2024quantum
 institution: Google Quantum AI
 key_variable: Surface code below threshold (Willow)
 curation:
-  source_read: arXiv PDF
-  source_version: arXiv:2408.13687
+  source_read: Full text of the openly licensed published version (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: VoR
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -36,19 +36,44 @@ devices:
       participation ratio engineering and circuit parameter optimization, a larger capacitor feature size (about 30 um
       to about 150 um) and incremental cleanliness improvements from moving to the dedicated facility. The authors state
       in the peer review file that they cannot share all device improvements.
+- id: D2
+  type: transmon
+  architecture: processor
+  n_devices: 72
+  notes: The 72-qubit Willow processor used for the distance-5 code, the real-time decoding, the drift study and the
+    repetition code. The paper says it performs similarly to the 105-qubit processor and gives no separate fabrication
+    information, so its design and process are those of D1 as far as the paper says.
+setups:
+- id: W1
+  devices: [D1, D2]
+  data_location: Supplementary Information Section I.B (Device Benchmarking)
+  source_version: VoR
+  details: No wiring figure. The SI says the measurement chain is similar to the one of its ref. 3 (Google Quantum AI,
+    Nature 2023 surface code paper), with Lumped Element Snake Amplifiers replacing the earlier impedance-matched
+    parametric amplifiers. No stages, attenuations or fridge are given.
+  lines:
+  - role: output
+    parts:
+    - {stage: not_stated, part: jpa, model: Lumped Element Snake Amplifier (LESA)}
 measurements:
 - device: D1
   quantity: T1
   value: 68
   unit: us
   statistic: mean
-  data_location: Main text
+  uncertainty: 13
+  data_location: Main text, Supplementary Table S5 for the spread
+  notes: Mean operating T1 over the 105-qubit processor. The uncertainty is the standard deviation over qubits from
+    Supplementary Table S5 of the published version, which repeats the same mean.
 - device: D1
   quantity: T2CPMG
   value: 89
   unit: us
   statistic: mean
-  data_location: Main text
+  uncertainty: 28
+  data_location: Main text, Supplementary Table S5 for the spread
+  notes: Mean CPMG dephasing time at the operating frequency over the 105-qubit processor. The uncertainty is the
+    standard deviation over qubits from Supplementary Table S5 of the published version. The pulse number is not stated.
 - device: D1
   quantity: QEC_Lambda
   value: 2.14
@@ -56,3 +81,88 @@ measurements:
   statistic: reported
   uncertainty: 0.02
   data_location: Abstract
+  notes: Distance-7 surface code memory, neural network decoder, Lambda from a linear fit of ln(eps_d) vs d over
+    distances 3, 5 and 7 (main text, Fig. 1c,d).
+- device: D1
+  quantity: QEC_Lambda
+  value: 2.04
+  unit: '1'
+  statistic: reported
+  uncertainty: 0.02
+  data_location: Main text (A surface code memory below threshold)
+  source_version: VoR
+  notes: Same distance-7 data decoded with the ensembled matching synthesis decoder.
+- device: D2
+  quantity: T1
+  value: 73
+  unit: us
+  statistic: mean
+  uncertainty: 18
+  data_location: Supplementary Table S4
+  source_version: VoR
+  notes: Mean T1 over the 72-qubit processor, the uncertainty is the standard deviation over qubits.
+- device: D2
+  quantity: T2CPMG
+  value: 80
+  unit: us
+  statistic: mean
+  uncertainty: 28
+  data_location: Supplementary Table S4
+  source_version: VoR
+  notes: Mean CPMG dephasing time over the 72-qubit processor, the uncertainty is the standard deviation over qubits.
+    The pulse number is not stated.
+- device: D2
+  quantity: QEC_Lambda
+  value: 2.0
+  unit: '1'
+  statistic: reported
+  uncertainty: 0.1
+  data_location: Main text (Real-time decoding), Fig. 4d
+  source_version: VoR
+  notes: Distance-5 surface code on the 72-qubit processor decoded in real time with a device-data-independent prior.
+- device: D2
+  quantity: QEC_Lambda
+  value: 2.18
+  unit: '1'
+  statistic: reported
+  uncertainty: 0.09
+  data_location: Main text (Real-time decoding), Fig. 4d
+  source_version: VoR
+  notes: The same real-time experiment decoded offline with the neural network decoder.
+- device: D2
+  quantity: QEC_Lambda
+  value: 2.18
+  unit: '1'
+  statistic: mean
+  uncertainty: 0.07
+  data_location: Main text (Logical error sensitivity), Fig. 2e
+  source_version: VoR
+  notes: Average over repeated distance-3 vs distance-5 runs in the drift study, neural network decoder. The uncertainty
+    is the standard deviation over runs.
+- device: D2
+  quantity: QEC_Lambda
+  value: 2.31
+  unit: '1'
+  statistic: best
+  uncertainty: 0.02
+  data_location: Main text (Logical error sensitivity), Fig. 2e
+  source_version: VoR
+  notes: Best run of the same drift study.
+- device: D2
+  quantity: QEC_Lambda
+  value: 8.4
+  unit: '1'
+  statistic: reported
+  uncertainty: 0.1
+  data_location: Main text (A repetition code memory in the ultralow-error regime), Fig. 3a
+  source_version: VoR
+  notes: Repetition code, average of bit-flip and phase-flip codes, from a fit of logical error per cycle vs distance
+    between d = 5 and d = 11 subsampled from distance-29 data. Not a surface code value.
+pending_figures:
+- figure: Supplementary Fig. S3
+  what: Heat maps of per-qubit operating frequency, T1, T2CPMG and single-qubit gate error on the 105-qubit processor,
+    with the value printed on each qubit
+- figure: Supplementary Fig. S2
+  what: The same per-qubit heat maps (T1, T2CPMG, gate error) for the 72-qubit processor
+- figure: Fig. 1b
+  what: Cumulative distributions of single-qubit, CZ, idle and readout error probabilities on the 105-qubit processor

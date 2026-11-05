@@ -1,11 +1,11 @@
 # Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
 citekey: chang2013improved
-institution: IBM (verify)
+institution: IBM T.J. Watson Research Center and NIST Boulder
 key_variable: TiN shunt capacitors
 curation:
   source_read: arXiv abstract
   source_version: arXiv:1303.4071v1
-  tier: D
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -16,6 +16,17 @@ devices:
   base_metal: TiN (capacitor)
   junction_stack: Al/AlOx/Al
   junction_method: shadow evaporation
+  freq_GHz_min: 2.954
+  freq_GHz_max: 3.31
+  n_devices: 4
+  notes: Samples A to D of Table I with TiN interdigitated capacitors. Table I also gives capacitance (120 to 163 fF) and
+    junction critical current (17 to 19.5 nA). Sample D had poorly thermalized feed lines, which the authors blame for
+    its short T2*. Coherence traces were repeated over 18 h (Fig. 2).
+  sub_devices:
+  - {label: A, attributes: {geometry: 'TiN IDC, 30 um pitch', mode_freq_GHz: 2.989}}
+  - {label: B, attributes: {geometry: 'TiN IDC, 30 um pitch', mode_freq_GHz: 2.954}}
+  - {label: C, attributes: {geometry: 'TiN IDC, 5 um pitch', mode_freq_GHz: 3.235}}
+  - {label: D, attributes: {geometry: 'TiN IDC, 5 um pitch', mode_freq_GHz: 3.31}}
   qubit:
     capacitor_geometry: interdigitated
     readout: planar_resonator
@@ -66,6 +77,33 @@ devices:
       details: Measured using appropriate microwave shielding methods (ref. 17), not described further.
     notes: Portions of this work were completed in the IBM T.J. Watson Microelectronics Research Laboratory
       (Acknowledgments). The paper does not say which facility made which layer.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al (capacitor, lift-off with the junction)
+  substrate: Si, 1 kOhm cm
+  junction_stack: Al/AlOx/Al
+  junction_method: shadow evaporation
+  notes: Comparison transmons whose interdigitated capacitors are lift-off Al deposited together with the junction,
+    with several finger widths (Fig. 1d). Footnote 22 says their Si had lower resistivity (1 kOhm cm) and their coupling
+    capacitors a 2 um pitch instead of 5 um. Qubit frequencies of all qubits were within 3 to 5 GHz (Fig. 1 caption).
+  qubit:
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    data_location: Main text p. 1 and 2, Fig. 1d caption, footnote 22
+  fabrication:
+    data_location: Main text p. 1 and 2, footnote 22
+    substrate:
+      material: si
+      resistivity_kohm_cm: 1
+    base_film:
+      material: Al
+      details: Capacitor made by lift-off in the same evaporation as the junction. Deposition details not given.
+    patterning:
+      etch: liftoff
+    junction:
+      method: double_angle
+      details: Shadow evaporation (ref. 16).
 measurements:
 - device: D1
   quantity: T1
@@ -95,3 +133,71 @@ measurements:
   notes: 'The abstract gives relaxation and dephasing times of up to about 60 us. Table I lists the dephasing time as T2* (58 us for
     sample A, 56 us for sample B) and Fig. 2b shows Ramsey fringes.'
   source_version: arXiv:1303.4071v1
+- device: D1
+  quantity: Q
+  value: 1.0e+6
+  unit: '1'
+  statistic: best
+  qualifier: '~'
+  data_location: Main text p. 2
+  notes: The paper says the best T1 of almost 60 us corresponds to Q of about 1e6
+- device: D1
+  quantity: Q
+  value: 5.0e+5
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 2
+  labels: [C, D]
+  notes: Qubit Q of about 0.5e6 for the 5 um pitch samples C and D
+- device: D2
+  quantity: T1
+  value: 18
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 1
+  notes: Lift-off Al capacitor qubits, the text gives T1 and T2 of about 18 us
+- device: D2
+  quantity: T2
+  value: 18
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 1
+  notes: Protocol not stated for the Al comparison qubits
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [A, 53]
+  - [B, 55]
+  - [C, 26]
+  - [D, 26]
+  method: table
+  data_location: Table I
+  notes: The table does not say whether these are single fits or averages over the 18 h runs
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [A, 58]
+  - [B, 56]
+  - [C, 21]
+  - [D, 2]
+  method: table
+  data_location: Table I
+  notes: Ramsey T2*. The entry for D is printed as 2 with an asterisk, and the caption blames poorly thermalized feed lines
+pending_figures:
+- {figure: Fig. 1d, what: T1 vs capacitor finger width for Al and TiN qubits}
+- {figure: Fig. 2, what: Histograms of T1 and T2* of sample B over 18 h}
+- {figure: Fig. 3, what: Fractional frequency shift of the TiN readout resonator vs temperature (6.57 and 13.14 GHz)}

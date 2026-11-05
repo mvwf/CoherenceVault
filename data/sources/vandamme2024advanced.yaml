@@ -3,8 +3,8 @@ citekey: vandamme2024advanced
 institution: imec
 key_variable: 300 mm CMOS pilot line, all-optical lithography
 curation:
-  source_read: arXiv full text via INSPIRE
-  source_version: arXiv:2403.01312
+  source_read: Full text of the openly licensed published version (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: VoR
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -20,9 +20,17 @@ devices:
   n_devices: 400
   notes: 393 of 400 functional
   qubit:
+    tunability: mixed
+    readout: planar_resonator
     details: Sub-die D1 holds five transmon qubits and sub-die D2 ten. One magnetic-flux-tunable qubit on a D2 sub-die is
-      used for TLS spectroscopy.
-    data_location: Main text, Sections II and IV
+      used for TLS spectroscopy. Design table (arXiv v2 Supplementary Table I) - D1 qubits i1 to i4 have planar capacitors
+      of width and gap 13, 24, 48 and 90 um (designed qubit frequencies 2.90 to 3.94 GHz, EC/h about 202 to 206 MHz) and
+      i5 (90 um) is a symmetric-SQUID tunable qubit. D2 qubits x1 to x9 share a 20 um width, 13 um gap capacitor with
+      junction critical dimensions 119 to 220 nm (designed 3.08 to 5.77 GHz, EC/h 231 MHz) and x10 is SQUID tunable.
+      Each qubit couples to a CPW readout resonator (designed 6.0 to 7.8 GHz) on a common feedline. The four D1 capacitor
+      designs span a sixfold range of calculated interface participation (Methods, Extended Data Fig. 4).
+    data_location: Main text (Design and fabrication; Coherence limitations), Methods (Interface participation ratio
+      calculation); design values from arXiv v2 Supplementary Table I and Supplementary Fig. 1
     source_version: arXiv:2403.01312v2
   fabrication:
     data_location: Main text Section II and Fig. 1e, Supplementary Fig. 1 caption
@@ -104,40 +112,90 @@ measurements:
   value: 75
   unit: us
   statistic: median
-  data_location: Main text
+  data_location: Main text (Qubit coherence) and Fig. 2a
+  conditions: {temperature_mK: 10}
   notes: Time-averaged, best qubit per die
 - device: D1
   quantity: T1
   value: 113
   unit: us
   statistic: best
-  data_location: Main text
-  notes: Time-averaged
+  data_location: Main text (Qubit coherence) and Fig. 2a
+  conditions: {temperature_mK: 10}
+  notes: Time-averaged, measured near the wafer centre
 - device: D1
   quantity: T1
   value: 161
   unit: us
   statistic: max_single
-  data_location: Main text
+  data_location: Main text (Qubit coherence) and Fig. 2c inset
+  conditions: {temperature_mK: 10}
+  notes: Best qubit on die (1,0), repeated over 60 h
 - device: D1
   quantity: T2E
   value: 245
   unit: us
   statistic: single
-  data_location: Main text
+  data_location: Main text (Qubit coherence) and Fig. 2c inset
+  conditions: {temperature_mK: 10}
+  notes: Best qubit on die (1,0), repeated over 60 h
 - device: D1
   quantity: yield
   value: 98.25
   unit: percent
   statistic: reported
-  data_location: Main text
+  data_location: Main text (Qubit coherence) and Conclusion
+  notes: 393 of 400 qubits functional and fully characterized. arXiv v2 gave 394 of 400 (98.5%).
 - device: D1
   quantity: Rn_RSD
   value: 8
   unit: percent
   statistic: reported
   data_location: Methods
-  notes: Across wafer; ~4% within die
+  status: superseded
+  notes: Across wafer; ~4% within die. Superseded in the full pass because the value belongs to the JJ test structures
+    (D2), not the qubits, and the paper states it as approximate. Replaced by the D2 entry below.
+  source_version: arXiv:2403.01312
+- device: D2
+  quantity: Rn_RSD
+  value: 8
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Methods (RSD analysis of JJ resistance) and Fig. 4a
+  source_version: VoR
+  notes: Plateau of the Rn spread at large junction areas, across the wafer. Attributed mainly to barrier oxidation
+    uniformity.
+- device: D2
+  quantity: Rn_RSD
+  value: 4
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Methods (RSD analysis of JJ resistance) and Fig. 4a
+  source_version: VoR
+  notes: Same plateau on a single die (0,2).
+- device: D2
+  quantity: RA
+  value: 532
+  unit: Ohm um2
+  statistic: fit_parameter
+  uncertainty: 11.2
+  data_location: Fig. 4b legend
+  source_version: VoR
+  conditions: {days_after_fab: 5}
+  notes: Fit of Rn against estimated area for the subgroup of 216 test structures, with one free parameter RA and a 32 Ohm
+    contact resistance included (Methods).
+- device: D2
+  quantity: RA
+  value: 513
+  unit: Ohm um2
+  statistic: fit_parameter
+  uncertainty: 10.7
+  data_location: Fig. 4b legend
+  source_version: VoR
+  conditions: {days_after_fab: 146}
+  notes: Same 216 test structures remeasured, wafer stored under protective resist at room temperature.
 - device: D2
   quantity: RA_RSD
   value: 4.47
@@ -210,6 +268,114 @@ measurements:
   data_location: Main text Section IV and Supplementary Fig. 4
   source_version: arXiv:2403.01312v2
   notes: Estimated density of TLS seen by the flux-tunable qubit in swap spectroscopy
+- device: D1
+  quantity: TLS_density
+  value: 34.4
+  unit: 1/GHz
+  statistic: reported
+  data_location: Methods (TLS density estimation) and Extended Data Fig. 1
+  source_version: VoR
+  notes: Peaks counted with scipy find_peaks (prominence 0.15) in frequency slices of the Fig. 3b map, averaged over all
+    time stamps. The paper notes the count depends on the peak-finding settings. Swap spectroscopy over 500 MHz for 13 h.
+- device: D1
+  quantity: T1
+  value: 42
+  unit: us
+  statistic: min
+  data_location: Main text (Qubit coherence) and Fig. 2a
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Lowest time-averaged T1 of the best qubit per die, near the wafer edge. Time averages are over about 20 h on
+    average.
+- device: D1
+  quantity: T1
+  value: 112.8
+  unit: us
+  statistic: time_avg
+  data_location: Fig. 2c (histogram Gaussian fit)
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Gaussian-fit mean over 60 h for the best qubit on die (1,0), fitted standard deviation 17.1 us (temporal
+    spread, not an uncertainty).
+- device: D1
+  quantity: T2E
+  value: 167.1
+  unit: us
+  statistic: time_avg
+  data_location: Fig. 2c (histogram Gaussian fit)
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Same qubit as the T1 time average. The Hahn-echo time jumps after about 45 h. This is the Gaussian mean of the
+    higher, later part (fitted standard deviation 21.7 us).
+- device: D1
+  quantity: T2E
+  value: 92.7
+  unit: us
+  statistic: time_avg
+  data_location: Fig. 2c (histogram Gaussian fit)
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Gaussian mean of the lower, earlier part of the same Hahn-echo trace (fitted standard deviation 12.1 us).
+- device: D1
+  quantity: Q
+  value: 1.7e+6
+  unit: '1'
+  statistic: mean
+  data_location: Main text (Coherence limitations and interface defects) and Fig. 3a
+  source_version: VoR
+  notes: Measured average Q of one of the four D1 capacitor designs. The text lists the four averages (1.7, 1.1, 0.84
+    and 0.42 million) without naming the design of each.
+- device: D1
+  quantity: Q
+  value: 1.1e+6
+  unit: '1'
+  statistic: mean
+  data_location: Main text (Coherence limitations and interface defects) and Fig. 3a
+  source_version: VoR
+  notes: Measured average Q of another of the four D1 capacitor designs, see the 1.7 million entry.
+- device: D1
+  quantity: Q
+  value: 8.4e+5
+  unit: '1'
+  statistic: mean
+  data_location: Main text (Coherence limitations and interface defects) and Fig. 3a
+  source_version: VoR
+  notes: Measured average Q of another of the four D1 capacitor designs, see the 1.7 million entry.
+- device: D1
+  quantity: Q
+  value: 4.2e+5
+  unit: '1'
+  statistic: mean
+  data_location: Main text (Coherence limitations and interface defects) and Fig. 3a
+  source_version: VoR
+  notes: Measured average Q of another of the four D1 capacitor designs, see the 1.7 million entry.
+- device: D1
+  quantity: tan_delta
+  value: 1.79e-3
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.23e-3
+  data_location: Methods (Interface participation ratio calculation)
+  source_version: VoR
+  notes: Effective total interface loss tangent from the linear loss model (1/Q against summed SA, SM and MA participation,
+    Eq. 1), assuming 5 nm MA and SM and 3 nm SA interface layers.
+- device: D1
+  quantity: tan_delta
+  value: 1.67e-7
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 1.69e-7
+  data_location: Main text (Coherence limitations and interface defects) and Fig. 3a
+  source_version: VoR
+  notes: Intercept delta_0 of the same linear loss model at zero interface participation. It lumps every loss channel
+    that is not at the capacitor interfaces, including the junction, so it is an inverse Q rather than a material loss
+    tangent. The paper converts it to a T1 limit of roughly 0.3 ms at 3 GHz (lower error 0.15 ms, no upper bound).
 pending_figures:
+- {figure: Fig. 2a, what: Wafer map of time-averaged T1 (mean and standard deviation printed) of the best qubit on each measured die}
+- {figure: Fig. 2b, what: Time-averaged T1 against radius from the wafer centre}
+- {figure: Fig. 2c, what: T1 and Hahn-echo T2 time traces over 60 h for the best qubit on die (1,0)}
+- {figure: Fig. 3a, what: Qubit loss 1/Q against total interface participation for the four D1 capacitor designs}
+- {figure: Fig. 4c, what: Wafer map of area-scaled qubit frequency (mean and standard deviation printed) for sub-dies D2}
+- {figure: Fig. 4d, what: Area-scaled qubit frequencies against cool-down time after fabrication over 151 days}
 - {figure: Fig. 4a, what: RSD of JJ normal resistance (across wafer and one die) and of qubit frequency against estimated JJ area}
 - {figure: Fig. 4b, what: JJ normal resistance against estimated area 5 and 146 days after fabrication, with the relative change per area}

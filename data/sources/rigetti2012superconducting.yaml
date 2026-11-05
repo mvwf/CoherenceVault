@@ -1,11 +1,11 @@
 # Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
 citekey: rigetti2012superconducting
-institution: IBM (verify)
+institution: IBM T. J. Watson Research Center (with Syracuse University)
 key_variable: Single-junction transmon in Cu waveguide cavity
 curation:
-  source_read: arXiv abstract
-  source_version: arXiv:1202.5533
-  tier: D
+  source_read: Full text of the arXiv:1202.5533v1 (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: arXiv:1202.5533v1
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -13,6 +13,12 @@ devices:
 - id: D1
   type: transmon
   architecture: 3D (Cu cavity)
+  substrate: c-plane sapphire, 330 um
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  notes: Main device, with the copper cavity under-coupled to the input and output lines so that the cavity walls
+    dominate its loss. EJ/h = 10.3946 GHz, C_sigma = 91 fF from measurement, qubit near 4.2 GHz, g/2pi = 153 MHz, chi =
+    390 kHz. The Purcell limit on T1 is estimated at about 400 us. The paper does not name the pad metal.
   qubit:
     junction_config: single_junction
     capacitor_geometry: double_pad
@@ -44,16 +50,101 @@ devices:
       ir_shielding: true
       details: Cavity closed with brass screws, wrapped with Eccosorb foam and aluminized mylar against stray radiation,
         placed inside a cryoperm magnetic shield and thermalized to the mixing chamber.
+- id: D2
+  type: transmon
+  architecture: 3D (Cu cavity)
+  substrate: c-plane sapphire, 330 um
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  notes: Sister device in the same cavity design with a qubit from the same wafer, but with an over-coupled feedline.
+    Measured to test the role of cold internal dissipation and under-coupling. Its frequency is not stated.
+  fabrication:
+    source_version: arXiv:1202.5533
+    data_location: Main text p. 4, with p. 3 for the shared wafer process
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 330
+      details: Qubit made on the same wafer as D1 (3 inch wafer process, 3.2 mm x 6.7 mm chips).
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      details: Shadow evaporated Al/AlOx/Al junction, same wafer as D1.
+    packaging:
+      enclosure: Bulk OFHC copper cavity of the same design as D1, with an over-coupled feedline
+      enclosure_material: cu
+setups:
+- id: W1
+  source_version: arXiv:1202.5533
+  devices: [D1, D2]
+  fridge: BlueFors cryogen-free dilution refrigerator
+  base_temperature_mK: 8
+  shielding: [cryoperm, ir_shield]
+  data_location: Fig. 1e and main text p. 3
+  details: The caption labels the setup panel (c) by mistake, the figure labels it e. Plate lines in the figure are
+    50 K, 2.8 K, 0.08 K and 0.01 K, and each attenuator is drawn on a plate line. The 2.8 K plate is entered as 4K,
+    0.08 K as cold_plate and 0.01 K as mxc. The cavity is wrapped in Eccosorb foam and aluminized Mylar inside a
+    cryoperm shield. The output runs on NbTi/NbTi superconducting coax from 10 mK to 2.8 K, heat sunk at both ends and
+    at 80 mK. The signal is amplified again at room temperature and mixed down to 10 MHz. Whether D2 used the same
+    wiring is not stated.
+  lines:
+  - role: input
+    label: input
+    parts:
+    - {stage: 50K, part: attenuator, dB: 1}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L, details: Heat sunk to 10 mK with a copper wire wrap}
+    - {stage: mxc, part: isolator, count: 2, model: Pamtech, details: Double-junction magnetically shielded isolators heat
+        sunk through copper plates}
+    - {stage: 4K, part: hemt, model: Caltech, details: 6 to 18 GHz with 10 to 15 K noise temperature}
+    - {stage: 50K, part: attenuator, dB: 1}
 measurements:
 - device: D1
   quantity: T1
   value: 70
   unit: us
   statistic: reported
-  data_location: Abstract
+  data_location: Abstract, main text p. 3 and Fig. 2b
+  conditions:
+    temperature_mK: 8
+    freq_GHz: 4.2
+  notes: Qubit near 4.2 GHz (stated as approximate), base temperature 8 mK.
 - device: D1
   quantity: T2R
   value: 95
   unit: us
   statistic: reported
-  data_location: Abstract
+  data_location: Abstract, main text p. 3 and Fig. 2a
+  conditions:
+    temperature_mK: 8
+    freq_GHz: 4.2
+  notes: Ramsey T2*, the paper also states it as a coherence quality factor Q2 of about 2.5 million.
+- device: D1
+  quantity: Q
+  value: 1.8e+6
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 1
+  conditions:
+    freq_GHz: 4.2
+  notes: Quality factor for dissipation Q1 as the paper states it for this device.
+- device: D2
+  quantity: T1
+  value: 45
+  unit: us
+  statistic: reported
+  data_location: Main text p. 4
+  notes: Sister device with an over-coupled feedline
+- device: D2
+  quantity: T2R
+  value: 18
+  unit: us
+  statistic: reported
+  data_location: Main text p. 4
+  notes: Ramsey T2* of the sister device, about ten times the pure dephasing rate of D1 according to the paper.

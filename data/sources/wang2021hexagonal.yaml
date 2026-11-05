@@ -5,7 +5,7 @@ key_variable: hBN parallel-plate capacitor dielectric
 curation:
   source_read: arXiv abstract
   source_version: arXiv:2109.00015v2
-  tier: D
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -15,7 +15,21 @@ devices:
   architecture: 2D
   base_metal: NbSe2 (capacitor)
   junction_stack: Al/AlOx/Al
-  notes: NbSe2-hBN-NbSe2 parallel-plate capacitor; hBN loss tangent ~mid 1e-6
+  substrate: Si (highly resistive)
+  freq_GHz_min: 3.47
+  freq_GHz_max: 3.99
+  n_devices: 5
+  notes: NbSe2-hBN-NbSe2 parallel-plate capacitor; hBN loss tangent ~mid 1e-6. Five PPC-shunted transmons of Table 1,
+    three fixed-frequency (NT) and two flux-tunable (T), on chips that also carry a conventional Al Xmon (D2). The
+    main text names the best fixed-frequency device NT-PPCQ4 once, but Fig. 4 and Table 1 call it NT-PPCQ3, which is
+    used here. The PPC is about 250 times smaller than the Xmon capacitor. Time series of 12 h (NT) and 10 h (T) are in
+    Fig. S4.
+  sub_devices:
+  - {label: NT-PPCQ1, attributes: {mode_freq_GHz: 3.61, geometry: 'PPC, hBN 30 nm, overlap 97.0 um2, hBN participation 76.8%'}}
+  - {label: NT-PPCQ2, attributes: {mode_freq_GHz: 3.5, geometry: 'PPC, hBN 10 nm, overlap 174.9 um2, hBN participation 91.0%'}}
+  - {label: NT-PPCQ3, attributes: {mode_freq_GHz: 3.99, geometry: 'PPC, hBN 21 nm, overlap 75.3 um2, hBN participation 82.7%'}}
+  - {label: T-PPCQ1, attributes: {mode_freq_GHz: 3.82, geometry: 'PPC, hBN 24 nm, overlap 68.0 um2, hBN participation 81.0%'}}
+  - {label: T-PPCQ2, attributes: {mode_freq_GHz: 3.47, geometry: 'PPC, hBN 21 nm, overlap 78.5 um2, hBN participation 82.8%'}}
   qubit:
     tunability: mixed
     capacitor_geometry: parallel_plate
@@ -50,6 +64,91 @@ devices:
       assembly in an argon-filled dry box, transferred onto the pre-patterned Al chip, then bridged to the Al meander
       inductor, ground plane and junction electrode by in-situ ion mill and Al deposition. hBN thickness from AFM (Table 1).
       The fabrication involves a series of thermal cycling and nanofabrication steps (main text). No packaging stated.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: Si (highly resistive)
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 3.69
+  freq_GHz_max: 3.8
+  n_devices: 2
+  notes: Conventional Al Xmon reference qubits with lateral capacitors on the same chips as the PPC transmons, one
+    fixed-frequency (NT-Xmon) and one flux-tunable (T-Xmon), Table 1.
+  labels: [NT-Xmon, T-Xmon]
+  qubit:
+    tunability: mixed
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    data_location: Main text and Fig. 3A, Table 1
+  fabrication:
+    data_location: Supplementary Information Section 1 (Device Fabrication)
+    substrate:
+      material: si
+      grade: highly resistive
+    base_film:
+      material: Al
+      thickness_nm: 250
+      details: Standard photolithography for the qubit chips, details of the Al process in ref. 1 of the supplement.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      details: Double-angle shadow evaporation of Al.
+- id: D3
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al circuit with NbSe2 capacitor plates
+  substrate: Si (highly resistive)
+  notes: Lumped LC resonators whose capacitor is a NbSe2-hBN-NbSe2 parallel-plate stack, inductively coupled to a common
+    feedline and measured in S21 with a VNA. Eleven were measured in total according to the main text. PPC-4.18,
+    PPC-6.82 and PPC-10.0 are the three of Fig. 2B-D, labelled by frequency in GHz, with hBN participation 59 to 67%.
+    The other labels are the device IDs of Supplement Table S1, which lists nine rows although the text says eight.
+  sub_devices:
+  - {label: PPC-4.18, attributes: {mode_freq_GHz: 4.18}}
+  - {label: PPC-6.82, attributes: {mode_freq_GHz: 6.82}}
+  - {label: PPC-10.0, attributes: {mode_freq_GHz: 10.0}}
+  - {label: V4-F6-L, attributes: {geometry: 'hBN 30 nm, overlap 77.7 um2, hBN participation 57.0%'}}
+  - {label: V4-F6-R, attributes: {geometry: 'hBN 21 nm, overlap 91.0 um2, hBN participation 69.0%'}}
+  - {label: V3-E4, attributes: {geometry: 'hBN 10 nm, overlap 28.1 um2, hBN participation 64.2%'}}
+  - {label: V4-1A, attributes: {geometry: 'hBN 22 nm, overlap 74.0 um2, hBN participation 64.0%'}}
+  - {label: V4-B5, attributes: {geometry: 'hBN 26 nm, overlap 140.0 um2, hBN participation 74.6%'}}
+  - {label: V4-B3, attributes: {geometry: 'hBN 31 nm, overlap 51.4 um2, hBN participation 44.4%'}}
+  - {label: V3-A2, attributes: {geometry: 'hBN 10 nm, overlap 7.9 um2, hBN participation 36.5%'}}
+  - {label: V4-5B, attributes: {geometry: 'hBN 35 nm, overlap 28.4 um2, hBN participation 32.6%'}}
+  - {label: V4-17A-2, attributes: {geometry: 'hBN 28 nm, overlap 40 um2, hBN participation 46.2%'}}
+  fabrication:
+    data_location: Main text and Supplementary Information Section 1 (Device Fabrication)
+    substrate:
+      material: si
+      grade: highly resistive
+    base_film:
+      material: Al
+      thickness_nm: 250
+    patterning:
+      lithography: laser_direct_write
+      details: Maskless direct-write lithography (Heidelberg MLA150). Etch not stated.
+    notes: NbSe2-hBN-NbSe2 stacks exfoliated and assembled by dry polymer transfer in an argon dry box, placed on the
+      pre-patterned Al chip and bridged to the Al meander inductor and ground by in-situ ion mill and Al deposition.
+- id: D4
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: Si (highly resistive)
+  notes: Al LC resonators with interdigitated capacitors (80 x 80 um), one covered by an hBN flake of about 500 nm (hBN
+    participation about 13%) with no fabrication after the transfer, and an uncovered control on the same chip at the
+    same nominal 4.63 GHz.
+  labels: [hBN-Al-IDC, Al-IDC]
+  fabrication:
+    data_location: Main text and Supplementary Information Section 1 (Device Fabrication)
+    substrate:
+      material: si
+      grade: highly resistive
+    base_film:
+      material: Al
+      thickness_nm: 250
+    patterning:
+      lithography: laser_direct_write
+      details: Maskless direct-write lithography (Heidelberg MLA150). The hBN flake is dry-transferred onto the IDC.
 measurements:
 - device: D1
   quantity: T1
@@ -59,3 +158,322 @@ measurements:
   qualifier: '~'
   data_location: Abstract
   notes: Abstract says coherence time up to 25 us; proposal Sec. K states T1 up to 25 us
+  status: superseded
+- device: D1
+  quantity: T1
+  value: 24.4
+  unit: us
+  statistic: max_single
+  data_location: Main text, Fig. 4A and Table 1
+  labels: [NT-PPCQ3]
+  notes: Best single T1 of the best fixed-frequency PPC transmon. The abstract's 25 us coherence time matches the T2*
+    below rather than this T1
+  conditions: {freq_GHz: 3.99}
+- device: D1
+  quantity: T2R
+  value: 25.1
+  unit: us
+  statistic: max_single
+  data_location: Abstract, main text, Fig. 4B and Table 1
+  labels: [NT-PPCQ3]
+  notes: Best single Ramsey T2*
+  conditions: {freq_GHz: 3.99}
+- device: D1
+  quantity: T1
+  value: 17.9
+  unit: us
+  statistic: time_avg
+  uncertainty: 3.03
+  data_location: Main text, Fig. 4A and Table 1
+  labels: [NT-PPCQ3]
+  notes: Mean of 64 measurements over 12 h, uncertainty is the standard deviation from Table 1
+  conditions: {freq_GHz: 3.99}
+- device: D1
+  quantity: T2R
+  value: 17.2
+  unit: us
+  statistic: time_avg
+  uncertainty: 3.55
+  data_location: Main text, Fig. 4B and Table 1
+  labels: [NT-PPCQ3]
+  notes: Mean of 64 Ramsey measurements over 12 h, uncertainty is the standard deviation from Table 1
+  conditions: {freq_GHz: 3.99}
+- device: D2
+  quantity: T1
+  value: 51.6
+  unit: us
+  statistic: max_single
+  data_location: Main text and Table 1
+  labels: [NT-Xmon]
+  conditions: {freq_GHz: 3.69}
+- device: D2
+  quantity: T1
+  value: 49.0
+  unit: us
+  statistic: time_avg
+  uncertainty: 1.7
+  data_location: Main text and Table 1
+  labels: [NT-Xmon]
+  conditions: {freq_GHz: 3.69}
+- device: D2
+  quantity: T2R
+  value: 73.6
+  unit: us
+  statistic: max_single
+  data_location: Main text and Table 1
+  labels: [NT-Xmon]
+  conditions: {freq_GHz: 3.69}
+- device: D2
+  quantity: T2R
+  value: 38.2
+  unit: us
+  statistic: time_avg
+  uncertainty: 13.8
+  data_location: Main text and Table 1
+  labels: [NT-Xmon]
+  conditions: {freq_GHz: 3.69}
+- device: D3
+  quantity: Qi_SP
+  value: 3.4e+5
+  unit: '1'
+  statistic: best
+  qualifier: '~'
+  data_location: Main text and Fig. 2C
+  labels: [PPC-6.82]
+  notes: Highest single-photon Qi of the PPC resonators, average of the first five points below one photon
+  conditions: {freq_GHz: 6.82}
+- device: D3
+  quantity: tan_delta
+  value: 5.0e-6
+  unit: '1'
+  statistic: bound
+  qualifier: <
+  data_location: Abstract and main text
+  labels: [PPC-6.82]
+  notes: Worst-case upper bound on the hBN loss tangent at single-photon level, all loss assigned to hBN (participation
+    divided out). The abstract summarizes the bounds as mid 1e-6
+- device: D4
+  quantity: Qi_SP
+  value: 6.0e+5
+  unit: '1'
+  statistic: single
+  qualifier: '~'
+  data_location: Main text and Fig. 2A
+  labels: [hBN-Al-IDC]
+  notes: hBN-covered IDC resonator at the single-photon level. The uncovered control is similar or slightly lower
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: max_single
+  columns: [label, value]
+  points:
+  - [NT-PPCQ1, 22.4]
+  - [NT-PPCQ2, 4.6]
+  - [NT-PPCQ3, 24.4]
+  - [T-PPCQ1, 16.1]
+  - [T-PPCQ2, 3.65]
+  method: table
+  data_location: Table 1 (T1 best)
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [NT-PPCQ1, 14.9, 2.84]
+  - [NT-PPCQ2, 2.0, 0.84]
+  - [NT-PPCQ3, 17.9, 3.03]
+  - [T-PPCQ1, 12.1, 1.7]
+  - [T-PPCQ2, 1.94, 0.46]
+  method: table
+  data_location: Table 1 (T1 mean and standard deviation)
+  notes: Means over 12 h (fixed-frequency) or 10 h (tunable) of repeated measurements (Fig. S4)
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: max_single
+  columns: [label, value]
+  points:
+  - [NT-PPCQ1, 21.2]
+  - [NT-PPCQ2, 4.3]
+  - [NT-PPCQ3, 25.1]
+  - [T-PPCQ1, 17.1]
+  - [T-PPCQ2, 5.5]
+  method: table
+  data_location: Table 1 (T2* best)
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [NT-PPCQ1, 9.1, 5.12]
+  - [NT-PPCQ2, 2.7, 0.67]
+  - [NT-PPCQ3, 17.2, 3.55]
+  - [T-PPCQ1, 8.34, 2.61]
+  - [T-PPCQ2, 2.67, 0.76]
+  method: table
+  data_location: Table 1 (T2* mean and standard deviation)
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [NT-PPCQ1, 3.382e+5]
+  - [NT-PPCQ2, 4.34e+4]
+  - [NT-PPCQ3, 4.486e+5]
+  - [T-PPCQ1, 2.906e+5]
+  - [T-PPCQ2, 4.23e+4]
+  method: table
+  data_location: Table 1 (mean Q, printed in units of 1e3)
+  notes: Mean qubit Q, treating the qubit as a harmonic oscillator
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [NT-Xmon, 49.0, 1.7]
+  - [T-Xmon, 45.5, 3.44]
+  method: table
+  data_location: Table 1 (T1 mean and standard deviation)
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: max_single
+  columns: [label, value]
+  points:
+  - [NT-Xmon, 51.6]
+  - [T-Xmon, 52.9]
+  method: table
+  data_location: Table 1 (T1 best)
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [NT-Xmon, 38.2, 13.8]
+  - [T-Xmon, 4.93, 0.16]
+  method: table
+  data_location: Table 1 (T2* mean and standard deviation)
+- id: S9
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: max_single
+  columns: [label, value]
+  points:
+  - [NT-Xmon, 73.6]
+  - [T-Xmon, 5.36]
+  method: table
+  data_location: Table 1 (T2* best)
+- id: S10
+  device: D3
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: single
+  columns: [label, value, qualifier]
+  points:
+  - [PPC-4.18, 2.3e+5, '~']
+  - [PPC-6.82, 3.4e+5, '~']
+  - [PPC-10.0, 1.9e+5, '~']
+  method: text
+  data_location: Main text and Fig. 2B-D
+  notes: Average of the first five points below the single-photon level
+- id: S11
+  device: D3
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: bound
+  columns: [label, value, qualifier]
+  points:
+  - [PPC-4.18, 6.7e-6, '<']
+  - [PPC-6.82, 5.0e-6, '<']
+  - [PPC-10.0, 7.8e-6, '<']
+  method: text
+  data_location: Main text (hBN loss tangent paragraph)
+  notes: Worst-case upper bounds on the hBN loss tangent, all loss assigned to hBN
+- id: S12
+  device: D3
+  kind: per_device
+  quantity: Qi_LP
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [V4-F6-L, 1.478e+5]
+  - [V4-F6-R, 1.052e+5]
+  - [V3-E4, 8.13e+4]
+  - [V4-1A, 1.765e+5]
+  - [V4-B5, 2.563e+5]
+  - [V4-B3, 3.233e+5]
+  - [V3-A2, 1.718e+5]
+  - [V4-5B, 8.81e+4]
+  - [V4-17A-2, 7.37e+4]
+  method: table
+  data_location: Supplement Table S1 (Qi printed in units of 1e3)
+  notes: The table does not state the power, the main text compares PPC resonators at the single-photon level. The
+    table's T1 column is computed from Qi by the authors and is not stored
+pending_figures:
+- {figure: Fig. 2A-D, what: Qi vs drive power for the hBN-covered and control IDC resonators and three PPC resonators}
+- {figure: Fig. 4D, what: T1 vs qubit frequency of the tunable T-PPCQ1}
+- {figure: Fig. S3, what: Qi of 16 PPCs vs hBN thickness, PPC area and hBN participation}
+- {figure: Fig. S4, what: T1 and T2* time series of the five PPC transmons over 10 to 12 h}
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4]
+  fridge: Bluefors XLD-1000
+  base_temperature_mK: 10
+  data_location: Supplement Section 3 and Fig. S2
+  details: Base temperature about 10 mK. Attenuators by XMA. Parts drawn below a plate line are put on that plate. The
+    input reaches the device bank through a NbTi/NbTi cable. The TWPA pump enters the output line through a 20 dB
+    coupler, and an isolator (drawn as a circulator) sits between the samples and the TWPA against pump back-action.
+    Resonators and qubits were measured in the same setup.
+  lines:
+  - role: input
+    label: input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: still, part: attenuator, dB: 10, model: XMA}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+  - role: pump
+    label: pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: still, part: attenuator, dB: 10, model: XMA}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: circulator, details: Isolates the samples from the TWPA pump}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 2}
+    - {stage: 4K, part: hemt, model: LNF, details: The text puts it on the 3 K stage}
+    - {stage: room_temperature, part: amplifier, model: MITEQ}

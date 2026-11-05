@@ -1,19 +1,28 @@
 # Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
 citekey: olszewski2025low
-institution: Cornell University (verify)
+institution: Cornell University (with Syracuse University, CU Boulder, NIST, LPS and NY Creates)
 key_variable: Nb from a dual-use spintronics chamber, acid-free post-processing
 curation:
-  source_read: Abstract (alphaXiv)
-  source_version: arXiv:2503.13285
-  tier: D
+  source_read: Full text of the arXiv:2503.13285v2 (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: arXiv:2503.13285v2
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
 devices:
 - id: D1
   type: resonator_cpw
+  architecture: 2D
   base_metal: Nb
-  substrate: Si
+  substrate: Si (100), float zone, >= 10 kOhm cm
+  notes: CPW resonators with a 3 um gap, eight per chip by design, 60 nm Nb. Labels are the rows of Table S1, joined as
+    chamber procedure, substrate preparation, resist strip bath and post-fabrication acid, with N for no acid and Aged
+    for the post-BOE chips re-measured after 4 and 6 weeks in air. DP1 and DP2 are the two sputter chamber procedures,
+    and LPS marks the e-beam evaporated control films (Appendix A4), whose Table S1 preparation column reads BOE and
+    Anneal. Each row pools one to five chips (Nc) and 2 to 33 resonators (Np). Measured in six cryostats (Meehl, NIST,
+    SU, McMahon, McMahon2, Fatemi). Table S2 gives film Tc and RRR per substrate preparation, which Q-Vault has no
+    quantity for.
+  labels: [DP1-BOE-1165-N, DP1-Anneal-1165-N, DP1-Thermal-1165-N, DP1-BOE-1165-HF, DP1-Anneal-1165-HF, DP1-Thermal-1165-HF, DP1-BOE-AZ-N, DP2-BOE-AZ-N, DP1-BOE-AZ-HF, DP2-BOE-AZ-HF, DP1-BOE-AZ-BOE, DP2-BOE-AZ-BOE, DP1-BOE-AZ-Aged, DP2-BOE-AZ-Aged, LPS-BOE-AZ-N, LPS-Anneal-AZ-N]
   fabrication:
     data_location: Section II (Chamber Hygiene and Fabrication), Appendix A (Device Fabrication, A1 to A5), Appendix D1
       (Fridge setups)
@@ -61,6 +70,194 @@ devices:
         shielding and filtering, Eccosorb filters on the lines, Berkeley-black-coated copper shim around the packages in
         some setups. Package not otherwise described.
     notes: Corresponding authors at Cornell, co-authors at Syracuse, CU Boulder and NIST, LPS and NY Creates.
+setups:
+- id: W1
+  source_version: arXiv:2503.13285
+  devices: [D1]
+  fridge: Meehl, Bluefors LD with bottom loader
+  base_temperature_mK: 17
+  shielding: [ir_shield]
+  data_location: Appendix D1, Fig. S8a, Table S5
+  details: Plate bands in the figure are 50 K, 4 K, 0.7 K and 10 mK, entered as 50K, 4K, still and mxc, and parts in
+    the bottom loader next to the sample as sample. The text adds about 7 dB of cable loss inside the cryostat and says
+    Eccosorb filters sit on both sides of the probe-fridge interface on each line. The packages are enclosed in copper
+    shim coated with Berkeley black. Copper Mountain M5180 VNA.
+  lines:
+  - role: input
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: room_temperature, part: attenuator, details: Programmable attenuator 5 to 60 dB}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: sample, part: ir_filter, count: 2, details: Eccosorb on both sides of the probe-fridge interface}
+    - {stage: sample, part: attenuator, dB: 20}
+  - role: output
+    parts:
+    - {stage: sample, part: ir_filter, count: 2, details: Eccosorb on both sides of the probe-fridge interface}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: 4K, part: hemt, gain_dB: 37}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, gain_dB: 38}
+- id: W2
+  source_version: arXiv:2503.13285
+  devices: [D1]
+  fridge: NIST, FormFactor JDry-250
+  base_temperature_mK: 11
+  shielding: [mu_metal]
+  data_location: Appendix D1, Fig. S8b, Table S5
+  details: Plate bands in the figure are 50 K, 10 K, 4 K, about 50 mK and 10 mK. The 10 K parts are entered as
+    not_stated, the about 50 mK band as cold_plate and 10 mK as mxc. A Radiall SP6T cryogenic switch selects one of up to
+    six samples, mounted on the 10 mK cold finger inside mu-metal shields. Circulators allow all four S-parameters to be
+    measured. The TWPA works in reflection and its pump enters through a directional coupler, and the order of the
+    circulator, isolator and coupler around it is read from the drawing and approximate.
+  lines:
+  - role: input
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: not_stated, part: attenuator, dB: 20, details: Drawn on the 10 K plate}
+    - {stage: cold_plate, part: attenuator, dB: 30}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: ir_filter, model: XMA 2482-5001CL, details: Strong IR filter adding 5 to 10 dB}
+    - {stage: mxc, part: ir_filter, details: Second IR filter drawn before the switch}
+    - {stage: mxc, part: switch, model: Radiall SP6T Ramses SMA 18 GHz}
+  - role: output
+    parts:
+    - {stage: mxc, part: switch, model: Radiall SP6T Ramses SMA 18 GHz}
+    - {stage: mxc, part: ir_filter, model: XMA 2482-5002CL, details: Moderate IR filter}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: twpa, model: MIT Lincoln Laboratory, details: Used in reflection inside a mu-metal shield}
+    - {stage: cold_plate, part: isolator}
+    - {stage: not_stated, part: hemt, model: Low Noise Factory, details: Drawn on the 10 K plate}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, model: MITEQ AFS4 LNA}
+  - role: pump
+    label: TWPA Pump
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: mxc, part: directional_coupler}
+- id: W3
+  source_version: arXiv:2503.13285
+  devices: [D1]
+  fridge: SU, HPD Model 106 Shasta adiabatic demagnetization refrigerator
+  base_temperature_mK: 100
+  shielding: [mu_metal]
+  data_location: Appendix D1, Fig. S8c, Table S5
+  details: Plate bands in the figure are 50 K, 3 K and 100 mK. The 3 K plate is entered as 4K and the 100 mK plate as
+    mxc, parts inside the copper and mu-metal shield as sample. The input has 50 dB of room-temperature attenuation
+    and 43 dB of cryogenic attenuation. An isolator between the sample and the Eccosorb filter was tried and gave
+    similar results, so it was removed for most measurements.
+  lines:
+  - role: input
+    stated_attenuation_dB: 43
+    parts:
+    - {stage: 50K, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: sample, part: attenuator, dB: 20}
+  - role: output
+    parts:
+    - {stage: sample, part: isolator, optional: true, details: Used only in some cooldowns}
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+    - {stage: 4K, part: switch, model: Radiall}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+- id: W4
+  source_version: arXiv:2503.13285
+  devices: [D1]
+  fridge: McMahon, Bluefors LD
+  base_temperature_mK: 48
+  shielding: [cryoperm, ir_shield]
+  data_location: Appendix D1, Fig. S8d, Table S5
+  details: Plate bands are 50 K, 4 K, 0.7 K and 50 mK, entered as 50K, 4K, still and mxc, parts inside the package
+    shield as sample. The shield is copper, aluminum and CryoPerm with Berkeley black coating. About 7 dB of cable loss
+    inside the cryostat is stated besides the attenuators.
+  lines:
+  - role: input
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: room_temperature, part: attenuator, details: Programmable attenuator 5 to 60 dB}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+  - role: output
+    parts:
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: 4K, part: hemt, gain_dB: 37}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, gain_dB: 38}
+- id: W5
+  source_version: arXiv:2503.13285
+  devices: [D1]
+  fridge: McMahon2, Bluefors LD250
+  base_temperature_mK: 19
+  shielding: [ir_shield]
+  data_location: Appendix D1, Fig. S8e, Table S5
+  details: Plate bands are 50 K, 4 K, 0.7 K and 19 mK, entered as 50K, 4K, still and mxc. The shield is copper and
+    aluminum with Berkeley black coating. The text puts an LNF circulator on the input for isolation, while the figure
+    draws the circulator and isolator on the output, which is what is entered here. About 7 dB of line loss is stated
+    besides the attenuators.
+  lines:
+  - role: input
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: room_temperature, part: attenuator, details: Programmable attenuator 5 to 60 dB}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: output
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: circulator, model: Low Noise Factory}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: 4K, part: hemt, model: Low Noise Factory, gain_dB: 37}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, model: Mini-Circuits, gain_dB: 38}
+- id: W6
+  source_version: arXiv:2503.13285
+  devices: [D1]
+  fridge: Fatemi, Bluefors LD
+  base_temperature_mK: 10
+  shielding: [cryoperm, ir_shield]
+  data_location: Appendix D1, Fig. S8f, Table S5
+  details: Plate bands are 50 K, 4 K, 0.7 K and 7 mK (the text and Table S5 give a 10 mK base), entered as 50K, 4K,
+    still and mxc, parts inside the package shield as sample. The shield is copper, aluminum and CryoPerm with Berkeley
+    black coating. About 7 dB of line loss is stated besides the attenuators.
+  lines:
+  - role: input
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: room_temperature, part: attenuator, details: Programmable attenuator 5 to 60 dB}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+  - role: output
+    parts:
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: switch}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: 4K, part: hemt, model: Low Noise Factory, gain_dB: 37}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, model: Mini-Circuits, gain_dB: 38}
 measurements:
 - device: D1
   quantity: Qi_LP
@@ -69,3 +266,90 @@ measurements:
   statistic: reported
   qualifier: '~'
   data_location: Abstract
+  notes: Low-power internal quality factor near one million for the 3 um gap CPW resonators, as the abstract states it.
+- device: D1
+  quantity: tan_delta
+  value: 8.3e-7
+  unit: '1'
+  statistic: median
+  data_location: Section III B, Fig. 3
+  labels: [DP1-BOE-AZ-HF, DP2-BOE-AZ-HF]
+  notes: Median low-power loss over three chips with the AZ strip bath and a 60 s 2% HF dip. The paper defines the loss
+    as 1/Qi, averaged below one photon, and writes it as a loss tangent. It is pooled over resonators, so it need not
+    equal the median of the two Table S1 row medians.
+- device: D1
+  quantity: tan_delta
+  value: 4.8e-7
+  unit: '1'
+  statistic: median
+  data_location: Section III B, Fig. 3 and Fig. 4
+  labels: [DP1-BOE-AZ-BOE, DP2-BOE-AZ-BOE]
+  notes: Median low-power loss with the AZ strip bath and a 20 min 10:1 BOE, DP1 and DP2 combined, the best group of
+    the paper. Pooled over resonators.
+- device: D1
+  quantity: tan_delta
+  value: 1.27e-6
+  unit: '1'
+  statistic: median
+  data_location: Section III B, Fig. 3
+  labels: [DP1-BOE-AZ-Aged, DP2-BOE-AZ-Aged]
+  notes: The two post-BOE chips re-measured after 4 and 6 weeks in air in their packages. Pooled over resonators.
+- device: D1
+  quantity: tan_delta
+  value: 1.52e-6
+  unit: '1'
+  statistic: median
+  data_location: Section III B, Fig. 3 and Fig. 4
+  labels: [DP1-BOE-AZ-N, DP2-BOE-AZ-N]
+  notes: Median low-power loss with the AZ strip bath and no acid treatment, DP1 and DP2 combined. Pooled over
+    resonators.
+- device: D1
+  quantity: tan_delta
+  value: 1.37e-6
+  unit: '1'
+  statistic: median
+  data_location: Fig. 4 caption
+  labels: [DP1-BOE-1165-HF, DP1-Anneal-1165-HF, DP1-Thermal-1165-HF]
+  notes: Median low-power loss of DP1 chips with the 1165 strip bath and a post-fabrication HF dip, BOE, Anneal and
+    Thermal substrates combined. Pooled over resonators.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: median
+  columns: [label, value]
+  points:
+  - [DP1-BOE-1165-N, 2.97e-5]
+  - [DP1-Anneal-1165-N, 3.11e-5]
+  - [DP1-Thermal-1165-N, 3.21e-5]
+  - [DP1-BOE-1165-HF, 1.56e-6]
+  - [DP1-Anneal-1165-HF, 1.57e-6]
+  - [DP1-Thermal-1165-HF, 1.20e-6]
+  - [DP1-BOE-AZ-N, 1.45e-6]
+  - [DP2-BOE-AZ-N, 1.76e-6]
+  - [DP1-BOE-AZ-HF, 8.41e-7]
+  - [DP2-BOE-AZ-HF, 7.62e-7]
+  - [DP1-BOE-AZ-BOE, 5.01e-7]
+  - [DP2-BOE-AZ-BOE, 4.76e-7]
+  - [DP1-BOE-AZ-Aged, 1.64e-6]
+  - [DP2-BOE-AZ-Aged, 1.18e-6]
+  - [LPS-BOE-AZ-N, 1.06e-6]
+  - [LPS-Anneal-AZ-N, 1.20e-6]
+  method: table
+  data_location: Supplement Table S1
+  notes: Median low-power loss (1/Qi averaged below one photon) of each group of chips, printed in units of 10^-6.
+    Table S1 also gives the interquartile range and the standard deviation of each group, which have no column here.
+    The 1165 rows without acid match the main-text medians of 3.0, 3.1 and 3.2 x 10^-5.
+pending_figures:
+- figure: Fig. 2c
+  what: Loss vs average photon number for three resonators, one per substrate preparation
+- figure: Fig. 2d
+  what: Box plots of low-power loss per chip for the 1165 samples with post-HF, with median high-power loss per chip
+- figure: Fig. 3
+  what: Low-power loss of every resonator for the AZ strip bath with no acid, post-HF and post-BOE, and the aged chips
+- figure: Fig. S9
+  what: Low- and high-power loss of a Ta reference resonator measured in all six cryostats
+- figure: Fig. S10
+  what: High-power loss vs temperature for three DP1 resonators (BOE, Anneal, Thermal) with Mattis-Bardeen fits

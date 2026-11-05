@@ -1,11 +1,11 @@
 # Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
 citekey: tuokkola2024methods
-institution: Aalto University / VTT (from search results, verify)
+institution: Aalto University (QCD Labs) and VTT Technical Research Centre of Finland
 key_variable: Design, fabrication and setup for high coherence
 curation:
-  source_read: arXiv abstract
-  source_version: arXiv:2407.18778v1
-  tier: D
+  source_read: Full text of the openly licensed published version (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: VoR
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -16,6 +16,9 @@ devices:
   freq_GHz_min: 2.9
   freq_GHz_max: 2.9
   n_devices: 1
+  notes: Fixed-frequency qubit Q2, 2.890 GHz in the first cooldown and 28 MHz lower in the second. Its readout resonator
+    has a 2.63 MHz linewidth and 2 chi/2pi of 1.24 MHz (second cooldown). The other three qubits of the chip are device
+    D2.
   qubit:
     tunability: fixed_frequency
     junction_config: single_junction
@@ -90,6 +93,163 @@ devices:
       details: Chip suspended by its four corners in a cavity and clamped by the PCB. The aluminium enclosure rejects stray
         microwave and infrared photons. Air-bridges are aluminium wire bonds. Exposed to ambient air for 7 days before
         cooldown. Fridge has a tin-plated copper shield at 10 mK and an Amumetal shield inside the OVC.
+- id: D2
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 3.295
+  freq_GHz_max: 4.593
+  n_devices: 3
+  notes: Qubits Q1, Q3 and Q4 on the same chip as Q2 (first cooldown, Table 1). Q1 and Q3 use a SQUID and were measured at
+    their sweet spots (maximum frequencies 4.05 and 4.59 GHz), Q4 is fixed at 3.29 GHz. The paper attributes the short
+    times of Q3 to Al left on the resist inside its SQUID loop after liftoff.
+  qubit:
+    tunability: mixed
+    readout: planar_resonator
+    purcell_filter: true
+    details: The four qubit and resonator pairs differ only in junction size and resonator length. Readout resonators at
+      5.85 to 6.23 GHz share a Purcell filter. Q3 and Q4 share a drive line.
+    data_location: Results (first paragraphs), Fig. 2 caption
+    source_version: VoR
+  fabrication:
+    data_location: Methods (Fabrication, Setup for qubit measurements), Supplementary Table 2, Acknowledgements
+    source_version: VoR
+    facility: OtaNano-Micronova Nanofabrication Centre (Aalto University)
+    substrate:
+      material: si
+      orientation: (100)
+      grade: high-resistivity intrinsic, Siegert Wafer
+      resistivity_kohm_cm: 10
+      thickness_um: 675
+      preparation: [rca, hf_dip, in_situ_bake]
+      anneal_C: 300
+      details: Pre-cleaning follows ref. 31, an RCA solvent clean, then 1 min in 1:100 dilute HF, rapid transfer to the
+        sputtering tool and a 300 C bake under vacuum. Wafer stated as 6-inch, 675 um thick, resistivity > 10 kOhm cm.
+    base_film:
+      material: Nb
+      deposition: sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 200
+      vendor_or_tool: Eclipse Mark IV sputtering system
+      details: Sputtered near room temperature at 2600 W from a 99.998% purity target. Protected with AZ 5214E and diced into
+        25 mm x 30 mm coupons.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: AZ 5214E (1.4 um) exposed on a Heidelberg MLA150 maskless aligner at 405 nm and 130 mJ/cm2, developed in AZ
+        726MIF. Oxford Instruments Plasmalab 80 Plus, chamber cleaned with CF4 and O2, 10 s O2 descum, then CF4 chemical dry
+        etch at 50 mTorr, 20 sccm, 30 W, about 10 min total with a re-load to finish, then 2 min O2 ash in vacuum. Resist
+        removed in Remover PG at 80 C overnight, sonication in Remover PG, acetone, IPA, then 2 min plasma ash. Etch depth
+        250 nm, so the Si is etched by 50 nm. The recipe adapts ref. 16 (CF4 chosen for reproducibility).
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB700S2-III
+      uhv: true
+      ion_clean: true
+      bandage: true
+      oxidation: Static oxidation at 1.2 mbar for 5 min
+      details: Before resist, 10 min in 0.5% HF and 5 min DIW rinse, carried to the spin coater under DIW. MMA EL11 (about
+        500 nm) and PMMA 950 A4 (about 400 nm), Raith EBPG5200 at 100 kV, 1000 uC/cm2 with 400 uC/cm2 undercut regions, mask
+        similar to ref. 16. Load-lock pumped 14 h to below 1e-7 mbar, ozone ash at 10 mbar for 1 min. Ti gettering before each
+        Al step to below 5e-8 mbar, Al at 0.2 nm/s, 40 nm bottom layer at 45 deg tilt, oxidation, then 30 nm plus 30 nm top
+        layer at two planetary angles. Ar milling (400 V, 60 mA, 2 min at each of two angles) removes Nb oxide, then 30/60/60
+        nm Al leads connect the junction to the Nb pads. Final oxidation at 20 mbar for 10 min in the load-lock.
+    post_treatment:
+      steps: [solvent_clean, other, anneal]
+      details: Protective AZ 5214E and pre-dicing two-thirds deep on a DISCO DFD6561 before liftoff. Liftoff in Remover PG at
+        80 C for 3 h with sonication in Remover PG, acetone and IPA. Then a YES III vapor prime oven applies an HMDS monolayer
+        (other), which also anneals the sample at 150 C for 20 min under vacuum and nitrogen. Manually cleaved into chips.
+    packaging:
+      enclosure: QCage.24 sample holder (QDevil) inside a light-tight superconducting aluminium enclosure and QCage Magnetic
+        Shielding
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Chip suspended by its four corners in a cavity and clamped by the PCB. The aluminium enclosure rejects stray
+        microwave and infrared photons. Air-bridges are aluminium wire bonds. Exposed to ambient air for 7 days before
+        cooldown. Fridge has a tin-plated copper shield at 10 mK and an Amumetal shield inside the OVC.
+  sub_devices:
+  - {label: Q1, attributes: {mode_freq_GHz: 4.047}, notes: flux-tunable SQUID qubit at its sweet spot}
+  - {label: Q3, attributes: {mode_freq_GHz: 4.593}, notes: flux-tunable SQUID qubit at its sweet spot}
+  - {label: Q4, attributes: {mode_freq_GHz: 3.295}, notes: fixed-frequency qubit}
+- id: D3
+  type: transmon
+  architecture: 3D
+  freq_GHz_min: 2.694
+  freq_GHz_max: 2.9755
+  n_devices: 2
+  notes: Two extra qubits QS1 and QS2 of identical design made to show reproducibility, each in an aluminium 3D cavity (C20
+    at 5.55 GHz and C16 at 6.32 GHz), measured in reflection. Anharmonicities -226 and -230 MHz.
+  qubit:
+    readout: 3d_cavity
+    details: Design shown in Supplementary Fig. S1 and deposited on Zenodo.
+    data_location: Supplementary Note S1
+    source_version: arXiv:2407.18778v3
+  fabrication:
+    data_location: Methods (Fabrication), Supplementary Note S1
+    source_version: arXiv:2407.18778v3
+    facility: OtaNano-Micronova Nanofabrication Centre (Aalto University)
+    substrate:
+      material: si
+      orientation: (100)
+      grade: high-resistivity intrinsic, Siegert Wafer
+      resistivity_kohm_cm: 10
+      thickness_um: 675
+      preparation: [rca, hf_dip, in_situ_bake]
+      anneal_C: 300
+      details: Pre-cleaning follows ref. 31, an RCA solvent clean, then 1 min in 1:100 dilute HF, rapid transfer to the
+        sputtering tool and a 300 C bake under vacuum. Wafer stated as 6-inch, 675 um thick, resistivity > 10 kOhm cm.
+    base_film:
+      material: Nb
+      deposition: sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 200
+      vendor_or_tool: Eclipse Mark IV sputtering system
+      details: Sputtered near room temperature at 2600 W from a 99.998% purity target. Protected with AZ 5214E and diced into
+        25 mm x 30 mm coupons.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: AZ 5214E (1.4 um) exposed on a Heidelberg MLA150 maskless aligner at 405 nm and 130 mJ/cm2, developed in AZ
+        726MIF. Oxford Instruments Plasmalab 80 Plus, chamber cleaned with CF4 and O2, 10 s O2 descum, then CF4 chemical dry
+        etch at 50 mTorr, 20 sccm, 30 W, about 10 min total with a re-load to finish, then 2 min O2 ash in vacuum. Resist
+        removed in Remover PG at 80 C overnight, sonication in Remover PG, acetone, IPA, then 2 min plasma ash. Etch depth
+        250 nm, so the Si is etched by 50 nm. The recipe adapts ref. 16 (CF4 chosen for reproducibility).
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB700S2-III
+      uhv: true
+      ion_clean: true
+      bandage: true
+      oxidation: Static oxidation at 1.5 mbar for 5 min
+      details: Before resist, 5 min in 0.5% HF and 5 min DIW rinse, carried to the spin coater under DIW. MMA EL11 (about
+        500 nm) and PMMA 950 A4 (about 400 nm), Raith EBPG5200 at 100 kV, 1000 uC/cm2 with 400 uC/cm2 undercut regions, mask
+        similar to ref. 16. Load-lock pumped 14 h to below 1e-7 mbar, ozone ash at 10 mbar for 1 min. Ti gettering before each
+        Al step to below 5e-8 mbar, Al at 0.2 nm/s, 40 nm bottom layer at 45 deg tilt, oxidation, then 30 nm plus 30 nm top
+        layer at two planetary angles. Ar milling (400 V, 60 mA, 2 min at each of two angles) removes Nb oxide, then 30/60/60
+        nm Al leads connect the junction to the Nb pads. Final oxidation at 20 mbar for 10 min in the load-lock.
+    post_treatment:
+      steps: [solvent_clean, other, anneal]
+      details: Protective AZ 5214E and pre-dicing two-thirds deep on a DISCO DFD6561 before liftoff. Liftoff in Remover PG at
+        80 C for 3 h with sonication in Remover PG, acetone and IPA. Then a YES III vapor prime oven applies an HMDS monolayer
+        (other), which also anneals the sample at 150 C for 20 min under vacuum and nitrogen. Manually cleaved into chips.
+    packaging:
+      enclosure: 3D cavities C20 and C16 machined from 1050 aluminium alloy
+      enclosure_material: al
+      magnetic_shield: true
+      details: Custom four-layer shield, from inside out gold-plated copper, aluminium 1050 and two mu-metal (Hymu80) layers,
+        each 1.5 mm thick.
+    notes: Same recipe as the main sample except a 5 min instead of 10 min HF etch before the e-beam resist and a 1.5 mbar
+      instead of 1.2 mbar junction oxidation.
+  sub_devices:
+  - {label: QS1, attributes: {mode_freq_GHz: 2.9755}, notes: in cavity C20}
+  - {label: QS2, attributes: {mode_freq_GHz: 2.694}, notes: in cavity C16}
 measurements:
 - device: D1
   quantity: T1
@@ -97,6 +257,8 @@ measurements:
   unit: us
   statistic: median
   data_location: Abstract
+  notes: Second cooldown, T1 fits with relative uncertainty above 5% excluded, runs with and without TWPA pump combined
+    (Fig. 3b).
 - device: D1
   quantity: T1
   value: 666
@@ -104,12 +266,26 @@ measurements:
   statistic: best
   uncertainty: 33
   data_location: Abstract
+  status: superseded
+  source_version: arXiv:2407.18778v1
+- device: D1
+  quantity: T1
+  value: 666
+  unit: us
+  statistic: max_single
+  uncertainty: 33
+  data_location: Abstract, Results, Fig. 3e
+  source_version: VoR
+  notes: Longest single T1, second cooldown with the TWPA pumped. The paper notes this trace deviates from an exponential,
+    likely from charge-noise frequency shifts.
 - device: D1
   quantity: T2E
   value: 541
   unit: us
   statistic: median
   data_location: Abstract
+  conditions: {freq_GHz: 2.89}
+  notes: First cooldown, TWPA unpumped (Fig. 3a). Table 1 lists 549 us for the same median.
 - device: D1
   quantity: T2E
   value: 1057
@@ -117,3 +293,248 @@ measurements:
   statistic: best
   uncertainty: 138
   data_location: Abstract
+  status: superseded
+  source_version: arXiv:2407.18778v1
+- device: D1
+  quantity: T2E
+  value: 1057
+  unit: us
+  statistic: max_single
+  uncertainty: 138
+  data_location: Abstract, Results, Fig. 3d
+  source_version: VoR
+  conditions: {freq_GHz: 2.89}
+  notes: Longest single echo time, first cooldown
+- device: D1
+  quantity: T2E
+  value: 549
+  unit: us
+  statistic: median
+  data_location: Table 1 (Q2)
+  source_version: VoR
+  conditions: {freq_GHz: 2.89}
+  notes: First cooldown. The abstract and text give 541 us for this median, Table 1 prints 549 us.
+- device: D1
+  quantity: T2E
+  value: 391
+  unit: us
+  statistic: median
+  data_location: Results, Fig. 3c
+  source_version: VoR
+  notes: Second cooldown, echo fits with relative uncertainty above 10% excluded
+- device: D1
+  quantity: T2E
+  value: 806
+  unit: us
+  statistic: max_single
+  uncertainty: 78
+  data_location: Results, Fig. 3f
+  source_version: VoR
+  notes: Longest single echo time in the second cooldown, TWPA unpumped
+- device: D3
+  quantity: T1
+  value: 270
+  unit: us
+  statistic: median
+  data_location: Supplementary Note S1
+  source_version: arXiv:2407.18778v3
+  labels: [QS1]
+  conditions: {freq_GHz: 2.9755}
+  notes: Median over repeated measurements of one qubit
+- device: D3
+  quantity: T1
+  value: 521
+  unit: us
+  statistic: max_single
+  uncertainty: 27
+  data_location: Supplementary Note S1, Supplementary Fig. S4
+  source_version: arXiv:2407.18778v3
+  labels: [QS1]
+  conditions: {freq_GHz: 2.9755}
+- device: D3
+  quantity: T1
+  value: 288
+  unit: us
+  statistic: median
+  data_location: Supplementary Note S1
+  source_version: arXiv:2407.18778v3
+  labels: [QS2]
+  conditions: {freq_GHz: 2.694}
+  notes: Median over repeated measurements of one qubit
+- device: D3
+  quantity: T1
+  value: 496
+  unit: us
+  statistic: max_single
+  uncertainty: 26
+  data_location: Supplementary Note S1, Supplementary Fig. S4
+  source_version: arXiv:2407.18778v3
+  labels: [QS2]
+  conditions: {freq_GHz: 2.694}
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: median
+  columns: [label, value]
+  points:
+  - [Q1, 195]
+  - [Q3, 44]
+  - [Q4, 154]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  notes: Median over repeated measurements of each qubit, first cooldown, flux-tunable qubits at their sweet spots.
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: median
+  columns: [label, value]
+  points:
+  - [Q1, 237]
+  - [Q3, 32]
+  - [Q4, 114]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  notes: Median over repeated measurements of each qubit, first cooldown.
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: median
+  columns: [label, value]
+  points:
+  - [Q1, 5.0e+6]
+  - [Q3, 1.3e+6]
+  - [Q4, 3.2e+6]
+  method: table
+  data_location: Table 1 (Q in units of 1e6)
+  source_version: VoR
+  notes: Table 1 also gives Q = 9.1e6 for Q2, although its first-cooldown T1 is marked unreliable, so it is not stored.
+pending_figures:
+- {figure: Fig. 3a, what: Distribution of T2 echo of Q2 in the first cooldown}
+- {figure: Fig. 3b, what: Distribution of T1 of Q2 in the second cooldown}
+- {figure: Fig. 3c, what: Distribution of T2 echo of Q2 in the second cooldown}
+- {figure: Supplementary Fig. 3, what: T1 and T2 echo of Q2 with and without TWPA pump}
+- {figure: Supplementary Fig. S4, what: T1 distributions of the 3D-cavity qubits QS1 and QS2}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Bluefors XLD400sl
+  base_temperature_mK: 10
+  shielding: [superconducting_shield, magnetic_shield, light_tight, other]
+  data_location: Methods (Setup for qubit measurements), Fig. 4, Extended Data Table III
+  source_version: VoR
+  details: QCage.24 holder with QCage magnetic shielding inside a light-tight superconducting aluminium enclosure, a
+    tin-plated copper shield at 10 mK (other) and an Amumetal shield inside the OVC. Base about 10 mK. Part models are from
+    Extended Data Table III of arXiv v3 (the published Supplementary Table 3 was not read). In the first cooldown the TWPA
+    was not pumped. For the second cooldown the MXC 10 dB attenuator on the drive line was removed and the first MXC 10 dB
+    attenuator on the pump line was replaced by an Eccosorb filter. Control by an RFSoC ZCU216 with QICK, locked to a Rb
+    standard. Input lines are 0.86 mm CuNi coax, output lines NbTi from MXC to 4 K.
+  lines:
+  - role: readout_input
+    label: RO in
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 10, model: Mini-Circuits BW-S10-2W263+}
+    - {stage: room_temperature, part: bandpass_filter, model: Mini-Circuits VBFZ-6260-S+, details: 5.6 to 7 GHz passband}
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 6.54, model: Mini-Circuits VLF-5850+}
+    - {stage: 50K, part: attenuator, dB: 0}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8.4, model: RLC F-30-8000-R}
+    - {stage: mxc, part: ir_filter, model: Kawashima 3.5mm Filter Connector L9.6}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA 2082-6418-20-CRYO}
+  - role: drive
+    label: Drive
+    parts:
+    - {stage: room_temperature, part: bandpass_filter, model: Mini-Circuits VBFZ-3590+, details: 3 to 4.3 GHz passband}
+    - {stage: 50K, part: attenuator, dB: 0}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 10, optional: true, details: Removed for the second cooldown}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8.4, model: RLC F-30-8000-R}
+    - {stage: mxc, part: ir_filter, model: Kawashima 3.5mm Filter Connector L9.6}
+  - role: output
+    label: RO out
+    parts:
+    - {stage: mxc, part: isolator, count: 2, model: Low Noise Factory LNF-ISISC4_8A, details: 4 to 8 GHz}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8.4, model: RLC F-30-8000-R}
+    - {stage: mxc, part: circulator, model: Low Noise Factory LNF-CIC4_12A, details: Drawn between the low-pass filter and the TWPA}
+    - {stage: mxc, part: twpa, model: VTT, details: 'Three-wave-mixing Josephson TWPA flux-biased by a coil, unpumped in the first cooldown'}
+    - {stage: mxc, part: isolator, count: 2, model: Low Noise Factory LNF-ISISC4_12A, details: 4 to 12 GHz}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8.4, model: RLC F-30-8000-R}
+    - {stage: mxc, part: attenuator, dB: 0}
+    - {stage: cold_plate, part: attenuator, dB: 0}
+    - {stage: still, part: attenuator, dB: 0}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNC4_8F}
+    - {stage: 4K, part: attenuator, dB: 0}
+    - {stage: 50K, part: attenuator, dB: 0}
+    - {stage: room_temperature, part: hemt, model: Low Noise Factory LNF-LNR4_8F}
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 6.54, model: Mini-Circuits VLF-5850+}
+    - {stage: room_temperature, part: bandpass_filter, model: Mini-Circuits VBFZ-6260-S+}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 50K, part: attenuator, dB: 0}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 10, optional: true, details: Replaced by an Eccosorb filter for the second cooldown}
+    - {stage: mxc, part: highpass_filter, model: Mini-Circuits VHF-8400+}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: flux
+    label: V
+    count: 2
+    parts:
+    - {stage: 4K, part: lowpass_filter, model: Aivon Therma uD25 RC filter, details: 1 kHz 3 dB point}
+    details: DC lines from SIM928 voltage sources to the sample coil and the TWPA coil.
+- id: W2
+  devices: [D3]
+  fridge: Bluefors XLD400sl
+  shielding: [magnetic_shield, other]
+  data_location: Supplementary Note S1, Supplementary Fig. S3, Supplementary Table S1
+  source_version: arXiv:2407.18778v3
+  details: Same fridge and electronics as W1. Readout and drive are combined at room temperature by a Mini-Circuits
+    ZUDC20-02183-S+ directional coupler and the cavity is measured in reflection through a circulator. Four-layer shield of
+    gold-plated Cu, Al 1050 and two mu-metal layers (other plus magnetic_shield).
+  lines:
+  - role: input
+    label: RO in and Drive
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 10, details: On RO in only}
+    - {stage: room_temperature, part: highpass_filter, model: Mini-Circuits VHF-3100+, details: On RO in only}
+    - {stage: room_temperature, part: amplifier, model: Mini-Circuits ZX60-123LN-S+, details: On the drive branch only}
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 3.8, model: Mini-Circuits VLF-3400+, details: On the drive branch only}
+    - {stage: room_temperature, part: directional_coupler, model: Mini-Circuits ZUDC20-02183-S+}
+    - {stage: 50K, part: attenuator, dB: 0}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator, model: Low Noise Factory LNF-CIC4_8A}
+    - {stage: mxc, part: ir_filter, model: Kawashima 3.5mm Filter Connector L5}
+  - role: output
+    label: RO out
+    parts:
+    - {stage: mxc, part: circulator, model: Low Noise Factory LNF-CIC4_8A, details: 'The same circulator as the input, drawn once'}
+    - {stage: mxc, part: isolator, details: 4 to 8 GHz}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 0}
+    - {stage: cold_plate, part: attenuator, dB: 0}
+    - {stage: still, part: attenuator, dB: 0}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNC4_8F}
+    - {stage: 4K, part: attenuator, dB: 0}
+    - {stage: 50K, part: attenuator, dB: 0}
+    - {stage: room_temperature, part: hemt, model: Low Noise Factory LNF-LNR4_8F}
+    - {stage: room_temperature, part: highpass_filter, model: Mini-Circuits VHF-4400+}

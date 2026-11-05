@@ -3,9 +3,9 @@ citekey: yan2015flux
 institution: MIT
 key_variable: Capacitively shunted flux qubit
 curation:
-  source_read: arXiv abstract
-  source_version: arXiv:1508.06299
-  tier: D
+  source_read: Full text of the openly licensed published version (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: VoR
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -67,6 +67,32 @@ devices:
       wirebonded: true
       details: Chips diced to 2.5 x 5 mm2. Aluminium wirebonds for signal and ground, and across the CPW ground planes to
         suppress slotline modes. Superconducting can surrounded by a Cryoperm-10 cylinder. Enclosure is gold-plated copper.
+  notes: 22 C-shunt flux qubits from five fabrication runs, two qubits per chip. Labels Q1 to Q22 are the rows of
+    Supplementary Table 1; qubits A, B and C of the main text are Q21, Q22 and Q5. Sub-device frequencies are the measured
+    qubit frequency at the flux-insensitive point (last column of that table).
+  sub_devices:
+  - {label: Q1, attributes: {geometry: 'IDC, gap 40 um', mode_freq_GHz: 4.4}}
+  - {label: Q2, attributes: {geometry: 'IDC, gap 40 um', mode_freq_GHz: 4.9}}
+  - {label: Q3, attributes: {geometry: 'IDC, gap 20 um', mode_freq_GHz: 1.8}}
+  - {label: Q4, attributes: {geometry: 'IDC, gap 20 um', mode_freq_GHz: 0.7}}
+  - {label: Q5, attributes: {geometry: 'IDC, gap 40 um', mode_freq_GHz: 0.8}, notes: qubit C of the main text}
+  - {label: Q6, attributes: {geometry: 'IDC, gap 40 um', mode_freq_GHz: 2.5}}
+  - {label: Q7, attributes: {geometry: 'IDC, gap 40 um', mode_freq_GHz: 3.5}}
+  - {label: Q8, attributes: {geometry: 'IDC, gap 20 um', mode_freq_GHz: 5.4}}
+  - {label: Q9, attributes: {geometry: 'IDC, gap 20 um', mode_freq_GHz: 3.9}}
+  - {label: Q10, attributes: {geometry: 'IDC, gap 20 um', mode_freq_GHz: 3.7}}
+  - {label: Q11, attributes: {geometry: 'IDC, gap 40 um', mode_freq_GHz: 3.3}}
+  - {label: Q12, attributes: {geometry: 'IDC, gap 40 um', mode_freq_GHz: 4.1}}
+  - {label: Q13, attributes: {geometry: 'IDC, gap 20 um', mode_freq_GHz: 3.2}}
+  - {label: Q14, attributes: {geometry: 'IDC-R, gap 10 um', mode_freq_GHz: 4.2}}
+  - {label: Q15, attributes: {geometry: 'IDC-R, gap 10 um', mode_freq_GHz: 4.2}}
+  - {label: Q16, attributes: {geometry: 'IDC-R, gap 30 um', mode_freq_GHz: 4.2}}
+  - {label: Q17, attributes: {geometry: 'IDC-R, gap 30 um', mode_freq_GHz: 4.2}}
+  - {label: Q18, attributes: {geometry: 'SQR, gap 40 um', mode_freq_GHz: 4.7}}
+  - {label: Q19, attributes: {geometry: 'SQR, gap 40 um', mode_freq_GHz: 5.1}}
+  - {label: Q20, attributes: {geometry: 'SQR, gap 40 um', mode_freq_GHz: 4.0}}
+  - {label: Q21, attributes: {geometry: 'SQR, gap 40 um', mode_freq_GHz: 4.4}, notes: qubit A of the main text}
+  - {label: Q22, attributes: {geometry: 'SQR, gap 40 um', mode_freq_GHz: 4.7}, notes: qubit B of the main text}
 measurements:
 - device: D1
   quantity: T1
@@ -75,7 +101,70 @@ measurements:
   statistic: best
   qualifier: '>'
   data_location: Abstract
+  conditions: {flux_Phi0: sweet_spot}
   notes: At flux-insensitive point
+- device: D1
+  quantity: T1
+  value: 55
+  unit: us
+  statistic: single
+  data_location: Results (C-shunt flux qubit), Fig. 2c, Fig. 4a (set 1)
+  source_version: VoR
+  labels: [Q22]
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 4.7, temperature_mK: 20}
+  notes: Qubit B. Repeated sets over 10 h show T1 from 20 to 60 us across 4.7 to 6.5 GHz; set 1 is a pure exponential
+    with 55 us, set 2 is non-exponential (exponential fit 42 us).
+- device: D1
+  quantity: T1
+  value: 44
+  unit: us
+  statistic: single
+  data_location: Results (C-shunt flux qubit), Fig. 2c
+  source_version: VoR
+  labels: [Q21]
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 4.36, temperature_mK: 20}
+  notes: Qubit A.
+- device: D1
+  quantity: T1
+  value: 0.49
+  unit: us
+  statistic: single
+  data_location: Fig. 4c
+  source_version: VoR
+  labels: [Q5]
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.82, temperature_mK: 20}
+  notes: Qubit C (Csh 9 fF, Ip 275 nA), flux-noise limited, purely exponential decay.
+- device: D1
+  quantity: T2E
+  value: 40
+  unit: us
+  statistic: single
+  qualifier: '~'
+  data_location: Introduction and Fig. 6b (Np = 1)
+  source_version: VoR
+  labels: [Q22]
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 20}
+  notes: Hahn echo of the highest-coherence devices, limited by shot noise of residual thermal photons (mean residual photon
+    number 0.006, effective temperature 80 mK). CPMG with up to about 100 pulses stays near the same value.
+- device: D1
+  quantity: x_qp
+  value: 4.0e-7
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Results (T1 relaxation and noise modelling), Supplementary Note 8
+  source_version: VoR
+  labels: [Q22]
+  notes: Quasiparticle density per superconducting electron used to reproduce the single-quasiparticle relaxation time
+    T1qp = 23 us of qubit B. The set 2 fit gives mean quasiparticle number 0.26 and residual T1R = 60 us.
+- device: D1
+  quantity: n_qp
+  value: 0.26
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Fig. 4a inset
+  source_version: VoR
+  labels: [Q22]
+  notes: Mean quasiparticle number from the Eq. 3 fit to the non-exponential set 2 decay of qubit B.
 - device: D1
   quantity: T2DD
   value: 85
@@ -83,3 +172,133 @@ measurements:
   statistic: best
   qualifier: '~'
   data_location: Abstract
+  status: superseded
+  notes: The sequence is CPMG (Results, Fig. 6b), so the quantity is T2CPMG. Replaced in the full pass by the entry below.
+  source_version: arXiv:1508.06299
+- device: D1
+  quantity: T2CPMG
+  value: 85
+  unit: us
+  statistic: best
+  qualifier: '~'
+  data_location: Abstract, Results (Pure dephasing), Fig. 6b
+  source_version: VoR
+  labels: [Q22]
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 20}
+  notes: Qubit B with no added noise and more than 1000 pi pulses, about 2 T1.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 4.0]
+  - [Q2, 2.6]
+  - [Q3, 1.6]
+  - [Q4, 0.5]
+  - [Q5, 0.5]
+  - [Q6, 1.9]
+  - [Q7, 4.0]
+  - [Q8, 7.0]
+  - [Q9, 5.0]
+  - [Q10, 5.0]
+  - [Q11, 2.3]
+  - [Q12, 3.5]
+  - [Q13, 12]
+  - [Q14, 23]
+  - [Q15, 22]
+  - [Q16, 24]
+  - [Q17, 22]
+  - [Q18, 35]
+  - [Q19, 44]
+  - [Q20, 42]
+  - [Q21, 44]
+  - [Q22, 55]
+  method: table
+  data_location: Supplementary Table 1 (T1 meas)
+  source_version: VoR
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Measured T1 of each qubit at its flux-insensitive point. The table's simulated T1 values (flux, charge, Purcell
+    and net) are not stored.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Jc
+  unit: uA/um2
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 6.7]
+  - [Q2, 6.7]
+  - [Q3, 6.6]
+  - [Q4, 6.6]
+  - [Q5, 6.6]
+  - [Q6, 6.6]
+  - [Q7, 5.9]
+  - [Q8, 5.9]
+  - [Q9, 5.9]
+  - [Q10, 5.9]
+  - [Q11, 5.9]
+  - [Q12, 5.9]
+  - [Q13, 3.0]
+  - [Q14, 2.4]
+  - [Q15, 2.4]
+  - [Q16, 2.4]
+  - [Q17, 2.4]
+  - [Q18, 2.9]
+  - [Q19, 2.9]
+  - [Q20, 2.4]
+  - [Q21, 2.4]
+  - [Q22, 2.4]
+  method: table
+  data_location: Supplementary Table 1
+  source_version: VoR
+  notes: Junction critical current density, one of the two measured (not design) columns of the table.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Leiden Cryogenics CF-450
+  base_temperature_mK: 15
+  shielding: [superconducting_shield, cryoperm]
+  data_location: Supplementary Note 2 and Supplementary Fig. 2c
+  source_version: VoR
+  details: Base temperature 15 mK in the supplement, while the main-text Fig. 1 caption says experiments ran at 20 mK.
+    Copper package inside an aluminium box, superconducting can and Cryoperm-10 cylinder. Flux bias from a small coil under
+    the package lid driven through twisted pairs and an RC low-pass filter (about 100 kHz). Microwave switches at the mixing
+    chamber select the device on both sides. Readout, drive and an engineered photon-noise tone are combined at room
+    temperature. Isolators give about 15 to 20 dB isolation each.
+  lines:
+  - role: input
+    label: Input
+    stated_attenuation_dB: 49
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: still, part: attenuator, dB: 6, model: XMA}
+    - {stage: mxc, part: attenuator, dB: 23, model: XMA}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 4, model: RLC F-18948}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4, model: RLC L-3615}
+    - {stage: mxc, part: switch}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: switch}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 4, model: RLC F-18948}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4, model: RLC L-3615}
+    - {stage: mxc, part: isolator, count: 3, model: Quinstar/Pamtech CWJ1019KS414}
+    - {stage: not_stated, part: dc_block, details: Drawn between the still and 3 K plates just before the amplifier}
+    - {stage: 4K, part: amplifier, gain_dB: 30, model: JPL/Caltech cryogenic amplifier, details: '1 to 12 GHz cryogenic preamplifier on the 3 K stage, type not named'}
+    - {stage: room_temperature, part: amplifier, gain_dB: 43, model: MITEQ AMF-5D-00101200-23-10P}
+  - role: flux
+    label: coil bias
+    parts:
+    - {stage: not_stated, part: lowpass_filter, details: RC filter with about 100 kHz cutoff on twisted pairs}
+pending_figures:
+- {figure: Fig. 3a, what: T1 against qubit frequency for qubit C with noise-model curves}
+- {figure: Fig. 3c, what: T1 against qubit frequency for qubit B from 4.7 to 8 GHz}
+- {figure: Fig. 3d, what: Measured against simulated T1 for all 22 qubits}
+- {figure: Fig. 4b, what: Histograms of T1 from repeated traces for qubit B sets 1 and 2}
+- {figure: Fig. 6b, what: T2CPMG of qubit B against number of pi pulses from 1 to above 1000}
+- {figure: Fig. 5f, what: Echo pure-dephasing rate against added photon number}

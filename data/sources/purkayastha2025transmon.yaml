@@ -20,6 +20,11 @@ devices:
   freq_GHz_min: 3.5
   freq_GHz_max: 6.6
   n_devices: 2
+  labels: [A, B]
+  notes: Qubit A (main text) and Qubit B (Supplement S6) on the same chip, designed alike except for the readout
+    resonator frequency. Data are from the second of two cooldowns over four months. Over two years 20 such devices
+    were measured, all showed qubit-resonator signatures in spectroscopy and seven showed measurable coherence
+    (Section VIII).
   qubit:
     tunability: gate_tunable
     junction_config: nanowire_junction
@@ -75,6 +80,75 @@ devices:
       details: Copper ground plane below the chip. The dilution refrigerator (Oxford Triton DR200, base 20 mK) has no
         mu-metal shielding. Eccosorb and low-pass filters on the input, output and gate lines.
     notes: Readout resonators fabricated under identical conditions without nanowires were measured separately (S4).
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: Si (>5 kOhm cm)
+  n_devices: 8
+  notes: Supplement S4. Lambda/4 readout resonators made like the qubit chip but without nanowires, measured to
+    separate the NbTiN-on-Si loss from the junction loss. Fig. S2 shows Qi vs photon number for eight resonators
+    between 7.058 and 8.866 GHz, rising with power, which the authors attribute to surface TLS. No number is printed.
+  fabrication:
+    data_location: Supplement S2 and S4
+    facility: Nanoscale Fabrication and Characterization Facility (NFCF) at PINSE and Western Pennsylvania Quantum
+      Information Core (WPQIC), University of Pittsburgh
+    substrate:
+      material: si
+      grade: high resistivity
+      resistivity_kohm_cm: 5
+      preparation: [piranha, boe]
+      details: Acid cleaned (Piranha + BOE). Resistivity stated as > 5 kOhm cm.
+    base_film:
+      material: NbTiN
+      deposition: dc_sputter
+      deposition_temp_C: 600
+      thickness_nm: 120
+      vendor_or_tool: AJA DC magnetron sputtering chamber
+    patterning:
+      lithography: other
+      etch: dry_chlorine
+      details: Optical lithography (tool not stated) and ICP-RIE chlorine etch, the same steps as the qubit chip.
+    notes: S4 says these resonators were made under identical conditions to the qubit chips, without the nanowire step.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Oxford Triton DR200
+  base_temperature_mK: 20
+  data_location: Supplement S3, Fig. S1
+  details: Stages read from Fig. S1, whose plate lines are 300 K, 50 K, 4 K, 800 mK, 100 mK and 50 mK. A part drawn
+    just below a plate line is assigned to that plate, which matches the text placing the HEMT at 4 K and the isolator
+    and filters at the mixing chamber. The 800 mK plate is taken as the still, 100 mK as the cold plate and 50 mK as
+    the mixing chamber. The chip sits on a copper PCB in a copper octobox, and the fridge has no mu-metal shielding.
+    Input and output switch between the time-domain electronics and a VNA at room temperature. D2 is assumed to share
+    the setup because the paper names a single fridge for all measurements.
+  lines:
+  - role: input
+    label: Input Lines
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: K&L}
+    - {stage: mxc, part: ir_filter, details: Homemade Eccosorb filter}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Homemade Eccosorb filter}
+  - role: output
+    label: Output Lines
+    parts:
+    - {stage: mxc, part: ir_filter, count: 2, details: Eccosorb filters}
+    - {stage: mxc, part: isolator, count: 2, details: Drawn as a dual-junction isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, details: Room-temperature microwave amplifier}
+  - role: other
+    label: Gate Lines
+    details: DC gate bias from a TU Delft IVVI DAC with a 5 V/V battery-driven amplifier, through Calmont coaxial cables.
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1, details: Homemade copper tube filter filled with CR-124 Eccosorb
+        with 2 dB attenuation}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.08, model: Mini-Circuits VLFX-80}
 measurements:
 - device: D1
   quantity: T1
@@ -82,21 +156,110 @@ measurements:
   unit: us
   statistic: best
   uncertainty: 0.7
-  data_location: Main text
-  notes: Qubit A at 3.494 GHz
+  data_location: Section V, Fig. 3a inset
+  labels: [A]
+  conditions:
+    freq_GHz: 3.494
+  notes: Qubit A at 3.494 GHz, near the lowest frequency studied. The uncertainty is the fit standard deviation.
 - device: D1
   quantity: T2E
   value: 1.8
   unit: us
   statistic: best
   uncertainty: 0.1
-  data_location: Main text
-  notes: Qubit A at 6.616 GHz
+  data_location: Section V, Fig. 3d
+  labels: [A]
+  conditions:
+    freq_GHz: 6.616
+  notes: Qubit A at 6.616 GHz (Vg = 1.32 V)
 - device: D1
   quantity: T2R
   value: 1.4
   unit: us
   statistic: single
   uncertainty: 0.1
-  data_location: Main text
-  notes: Qubit A at 6.616 GHz
+  data_location: Section V, Fig. 3c
+  labels: [A]
+  conditions:
+    freq_GHz: 6.616
+  notes: Qubit A at 6.616 GHz. The Ramsey trace beats, and this is the first of two decay times from a fit to two
+    sinusoids with separate exponential envelopes.
+- device: D1
+  quantity: T2R
+  value: 1.3
+  unit: us
+  statistic: single
+  uncertainty: 0.2
+  data_location: Section V, Fig. 3c
+  labels: [A]
+  conditions:
+    freq_GHz: 6.616
+  notes: Second decay time of the same two-component Ramsey fit. The beating is attributed to a nearby low-frequency
+    two-level fluctuator.
+- device: D1
+  quantity: T1
+  value: 4.12
+  unit: us
+  statistic: single
+  data_location: Section V
+  labels: [A]
+  conditions:
+    freq_GHz: 6.616
+  notes: T1 of Qubit A at the frequency where the T2R and T2E above were measured. No uncertainty given.
+- device: D1
+  quantity: T1
+  value: 23.6
+  unit: us
+  statistic: time_avg
+  uncertainty: 0.5
+  data_location: Supplement Fig. S4b
+  labels: [A]
+  conditions:
+    freq_GHz: 3.481
+  notes: Average of repeated T1 measurements of Qubit A over time. The caption says the error bars are the fit standard
+    deviations, and it is not stated whether the 0.5 us is the spread or the error of the mean.
+- device: D1
+  quantity: T1
+  value: 4.2
+  unit: us
+  statistic: single
+  uncertainty: 0.2
+  data_location: Supplement Fig. S6b
+  labels: [B]
+  conditions:
+    freq_GHz: 4.21
+  notes: Qubit B, single exponential fit
+- device: D1
+  quantity: Ic
+  value: 9
+  unit: nA
+  statistic: min
+  qualifier: '~'
+  data_location: Section III
+  labels: [A]
+  notes: Critical current of the Qubit A nanowire junction as estimated by the authors from the measured f01, lower
+    end of the gate-tuned range 9 to 35 nA
+- device: D1
+  quantity: Ic
+  value: 35
+  unit: nA
+  statistic: max
+  qualifier: '~'
+  data_location: Section III
+  labels: [A]
+  notes: Upper end of the same estimated range
+pending_figures:
+- figure: Fig. 3a
+  what: T1 of Qubit A vs side gate voltage
+- figure: Fig. 3b
+  what: T1 of Qubit A vs qubit frequency for several gate sweeps
+- figure: Fig. 3e
+  what: T2*, the two beat components and T2E of Qubit A vs qubit frequency
+- figure: Fig. 4
+  what: T1 vs qubit frequency for Qubits A and B with constant-Q reference lines
+- figure: Supplement Fig. S2
+  what: Qi vs photon number for eight NbTiN-on-Si readout resonators without nanowires (7.058 to 8.866 GHz)
+- figure: Supplement Fig. S4b
+  what: Repeated T1 of Qubit A over time at 3.481 GHz
+- figure: Supplement Fig. S6c-d
+  what: T1, T2* and T2E of Qubit B vs qubit frequency

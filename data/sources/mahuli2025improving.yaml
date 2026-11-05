@@ -3,8 +3,8 @@ citekey: mahuli2025improving
 institution: AWS Center for Quantum Computing
 key_variable: In situ ALE + ALD surface treatment
 curation:
-  source_read: arXiv HTML
-  source_version: arXiv:2506.17474v1
+  source_read: Full text of the arXiv:2506.17474v2 (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: arXiv:2506.17474v2
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -17,9 +17,12 @@ devices:
   substrate: Si (high resistivity, >20 kOhm cm)
   junction_stack: Al/AlOx/Al
   junction_method: double-angle evaporation after vapor HF
-  freq_GHz_min: 3.0
-  freq_GHz_max: 3.0
-  notes: Untreated reference chips, tunable transmons
+  freq_GHz_min: 2.2
+  freq_GHz_max: 4.4
+  notes: Untreated reference chips, tunable transmons. Five chips of four transmons were measured before treatment, plus
+    six more untreated chips and one chip before and after a 300 C anneal only. The paper gives the measured range as
+    2.2 to 4.4 GHz (main text and SI Section I), the SI table lists 2.3 to 4.9 GHz per design and Methods C says 2.5 to
+    5 GHz. Its T1 values are quoted at a reference f01 of 3 GHz.
   qubit:
     tunability: flux_tunable
     capacitor_geometry: single_pad
@@ -80,10 +83,12 @@ devices:
   substrate: Si (high resistivity, >20 kOhm cm)
   junction_stack: Al/AlOx/Al
   junction_method: double-angle evaporation after vapor HF
-  freq_GHz_min: 3.0
-  freq_GHz_max: 3.0
+  freq_GHz_min: 2.2
+  freq_GHz_max: 4.4
   n_devices: 20
-  notes: ALE (50 cycles TMA/HF-pyridine) + ALD (~1 nm Al2O3) at 300 C
+  notes: ALE (50 cycles TMA/HF-pyridine) + ALD (~1 nm Al2O3) at 300 C. Five chips of four transmons, measured before
+    (D1) and after treatment over 2.2 to 4.4 GHz. Treatment raised f01 by 500 to 800 MHz (SI Section III). Anharmonicity
+    about 220 MHz, unchanged by treatment (Methods C).
   qubit:
     tunability: flux_tunable
     capacitor_geometry: single_pad
@@ -138,6 +143,40 @@ devices:
       enclosure: PCB
       wirebonded: true
       details: Dilution refrigerator at 10 mK base temperature, 75 dB input attenuation.
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: Si (high resistivity, >20 kOhm cm)
+  freq_GHz_min: 5.2
+  freq_GHz_max: 6.2
+  notes: Quarter-wave CPW resonators, 30 um trace and 30 um gap, 12 per chip, inductively coupled to a feedline. Untreated
+    and ALE+ALD treated chips compared. The paper gives no Qi values in the text, only the TLS loss vs power of three
+    representative pairs (Fig. 1), and says single-photon loss roughly halves after treatment. Quality factors come
+    from three resonators on two devices per condition, fitted with PC-DCM (Methods C).
+  fabrication:
+    data_location: Main text Section II.A and Methods A and B
+    source_version: arXiv:2506.17474v2
+    substrate:
+      material: si
+      resistivity_kohm_cm: 20
+      preparation: [oxygen_plasma, boe]
+      details: Same flow as the transmons. 10 min remote O2 plasma at the start, a 10 s direct O2 plasma and 15 s 10:1 BOE
+        before the Al deposition.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 100
+      base_pressure_torr: 1.0e-9
+      vendor_or_tool: Angstrom e-beam evaporator
+      details: 10 A/s.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+    post_treatment:
+      steps: [other, encapsulation]
+      details: Treated chips got the same in situ ALE (50 cycles) and ALD (10 cycles, about 1 nm Al2O3) at 300 C as the
+        transmons. Untreated chips are the control. ALE is recorded as other.
 measurements:
 - device: D1
   quantity: T1
@@ -145,45 +184,91 @@ measurements:
   unit: us
   statistic: median
   uncertainty: 10
-  data_location: Main text
-  notes: At f01 ~3 GHz
+  data_location: Main text Section II.B
+  notes: Median T1 implied by the median Q at f01 of 3 GHz, as the paper states it. Inversion recovery, each operating
+    point measured for at least 3 h
+  conditions: {freq_GHz: 3.0, temperature_mK: 10}
 - device: D1
   quantity: T1
   value: 142
   unit: us
   statistic: p90
-  data_location: Main text
+  data_location: Main text Section II.B
+  notes: 90th percentile, stated for f01 of 3 GHz
+  conditions: {freq_GHz: 3.0, temperature_mK: 10}
 - device: D1
   quantity: Q
   value: 1910000.0
   unit: '1'
   statistic: median
   uncertainty: 180000.0
-  data_location: Main text
+  data_location: Main text Section II.B and Fig. 2(c)
+  notes: Median of the empirical PDF of Q = 2 pi f01 T1 before treatment
+  conditions: {temperature_mK: 10}
+- device: D1
+  quantity: Q
+  value: 2670000.0
+  unit: '1'
+  statistic: p90
+  data_location: Main text Section II.B and Fig. 2(c)
+  source_version: arXiv:2506.17474v2
+  notes: 90th percentile of the empirical CDF of Q before treatment
+  conditions: {temperature_mK: 10}
 - device: D2
   quantity: T1
   value: 196
   unit: us
   statistic: median
   uncertainty: 22
-  data_location: Main text
-  notes: At f01 ~3 GHz
+  data_location: Abstract and main text Section II.B
+  notes: Median T1 implied by the median Q at f01 of 3 GHz, as the paper states it
+  conditions: {freq_GHz: 3.0, temperature_mK: 10}
 - device: D2
   quantity: T1
   value: 313
   unit: us
   statistic: p90
-  data_location: Main text
+  data_location: Main text Section II.B
+  notes: 90th percentile, stated for f01 of 3 GHz
+  conditions: {freq_GHz: 3.0, temperature_mK: 10}
 - device: D2
   quantity: Q
   value: 3690000.0
   unit: '1'
   statistic: median
   uncertainty: 420000.0
-  data_location: Main text
+  data_location: Abstract, main text Section II.B and Fig. 2(c)
+  notes: Median of the empirical PDF of Q after ALE+ALD
+  conditions: {temperature_mK: 10}
 - device: D2
   quantity: Q
   value: 5900000.0
   unit: '1'
   statistic: p90
-  data_location: Main text
+  data_location: Main text Section II.B and Fig. 2(c)
+  notes: 90th percentile of the empirical CDF of Q after ALE+ALD
+  conditions: {temperature_mK: 10}
+pending_figures:
+- {figure: Fig. 1, what: TLS loss vs power for three untreated and three treated resonators at 5.3 to 5.45 GHz}
+- {figure: Fig. 2(a), what: T1 vs frequency for untreated, treated and annealed-only transmons}
+- {figure: Fig. 2(b), what: Q vs frequency for untreated, treated and annealed-only transmons}
+- {figure: Fig. SI-2, what: Q vs frequency per qubit design with Purcell limits}
+- {figure: Fig. SI-4, what: Treated transmon Q vs frequency shift after treatment}
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  base_temperature_mK: 10
+  data_location: Methods C (Resonator and Transmon Measurement)
+  source_version: arXiv:2506.17474v2
+  details: Dilution refrigerator, make not stated. Resonators measured in S21 with a VNA, transmons in the same setup.
+    The paper refers to an earlier work for packaging and the transmon cryogenic setup and gives no figure. Stage of the
+    input attenuators not stated.
+  lines:
+  - role: input
+    stated_attenuation_dB: 75
+    parts:
+    - {stage: not_stated, part: attenuator, details: The paper gives only the 75 dB total input attenuation}
+  - role: output
+    parts:
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: Room-temperature amplifier}

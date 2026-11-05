@@ -3,8 +3,8 @@ citekey: burnett2019decoherence
 institution: Chalmers University of Technology
 key_variable: Long-term fluctuations of T1 and T2*
 curation:
-  source_read: arXiv full text (ar5iv)
-  source_version: arXiv:1901.04417
+  source_read: Full text of the openly licensed published version (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: VoR
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -18,7 +18,11 @@ devices:
   freq_GHz_min: 4.437
   freq_GHz_max: 4.437
   n_devices: 1
-  notes: Qubit A
+  notes: Qubit A. Sub-devices are the cooldowns (C2, C5, C6) of Fig. 4, the same physical qubit.
+  sub_devices:
+  - {label: C2, physical: Qubit A, cooldown: 2, notes: Setup 1}
+  - {label: C5, physical: Qubit A, cooldown: 5, notes: Setup 2}
+  - {label: C6, physical: Qubit A, cooldown: 6, notes: Setup 2}
   qubit:
     tunability: fixed_frequency
     junction_config: single_junction
@@ -127,23 +131,111 @@ measurements:
   unit: us
   statistic: mean
   data_location: Abstract
-  notes: Abstract does not say which qubit; verify
+  source_version: VoR
+  conditions: {freq_GHz: 4.437}
+  notes: Confirmed in the VoR abstract, which does not name the qubit or data set. The paper says most of its analysis
+    is on qubit A, so the earlier read put it on D1. Mean over multi-day repeated measurements.
 - device: D1
   quantity: T2R
   value: 95
   unit: us
   statistic: mean
   data_location: Abstract
-  notes: Abstract does not say which qubit; verify
+  source_version: VoR
+  conditions: {freq_GHz: 4.437}
+  notes: Confirmed in the VoR abstract, which does not name the qubit. T2 here is free-induction decay from detuned
+    Ramsey fringes (Introduction and Fig. 5), and only qubit A has Ramsey data.
 - device: D1
   quantity: Q
   value: 1290000.0
   unit: '1'
   statistic: mean
-  data_location: Main text
+  data_location: Results (discussion of Fig. 1)
+  source_version: VoR
+  conditions: {freq_GHz: 4.437}
+  notes: The paper's Q = 2 pi f01 T1 from the mean T1 of the 65 h simultaneous run (cooldown 6).
+- device: D1
+  quantity: T1
+  value: 46.18
+  unit: us
+  statistic: mean
+  uncertainty: 10.24
+  data_location: Fig. 1(b) (printed Gaussian fit parameters)
+  source_version: VoR
+  conditions: {freq_GHz: 4.437}
+  labels: [C6]
+  notes: Centre and width (sigma, stored as uncertainty) of a Gaussian fit to the histogram of 2000 consecutive T1 values
+    over about 65 h, cooldown 6. Fig. 4(f) prints 46.68 us for qubit A in cooldown 6.
 - device: D2
   quantity: Q
   value: 1670000.0
   unit: '1'
   statistic: mean
-  data_location: Main text
+  data_location: Results (discussion of Fig. 1)
+  source_version: VoR
+  conditions: {freq_GHz: 3.759}
+  notes: The paper's Q = 2 pi f01 T1 from the mean T1 of the 65 h simultaneous run (cooldown 6).
+- device: D2
+  quantity: T1
+  value: 70.72
+  unit: us
+  statistic: mean
+  uncertainty: 14.31
+  data_location: Fig. 1(b) (printed Gaussian fit parameters)
+  source_version: VoR
+  conditions: {freq_GHz: 3.759}
+  notes: Centre and width (sigma, stored as uncertainty) of a Gaussian fit to the histogram of 2000 consecutive T1 values
+    over about 65 h, cooldown 6, measured simultaneously with qubit A.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: mean
+  columns: [label, value, err]
+  points:
+  - [C2, 57.95, 12.26]
+  - [C5, 44.49, 11.7]
+  - [C6, 46.68, 10.24]
+  method: text
+  data_location: Fig. 4(d)-(f) (printed Gaussian fit parameters)
+  source_version: VoR
+  conditions: {freq_GHz: 4.437}
+  notes: Qubit A T1 per cooldown, centre of a Gaussian fit to the histogram of about 2000 consecutive T1 values, err is
+    the fitted sigma (spread, not an error of the mean). Cooldown 2 used setup 1, cooldowns 5 and 6 setup 2. Table 2
+    gives the white-noise level and two Lorentzian switching rates and amplitudes per cooldown, which Q-Vault has no
+    quantities for.
+pending_figures:
+- {figure: Fig. 4(a)-(c), what: 'T1 vs iteration for qubit A in cooldowns 2, 5 and 6 (about 2000 points each)'}
+- {figure: Fig. 5(b), what: 'Interleaved T1, T2* and Tphi vs iteration for qubit A, cooldown 3'}
+- {figure: Fig. 5(c), what: 'Histogram of T2* for qubit A, cooldown 3'}
+- {figure: Fig. 5(g), what: Histogram of Tphi with the 0.8 ms limit from integrated frequency noise}
+setups:
+- id: W1
+  devices: [D1, D2]
+  shielding: [superconducting_shield, cryoperm, ir_shield]
+  data_location: Methods (Experimental details), Fig. 6(a)
+  source_version: VoR
+  details: Fig. 6(a) is a simplified schematic with plates at 50 K, 3 K, 900 mK, 100 mK and 10 mK, assigned to 50K, 4K,
+    still, cold_plate and mxc. Fridge model not stated. Sample in a superconducting enclosure inside an absorber-lined
+    radiation shield and a Cryoperm layer, inside another absorber-lined shield and a superconducting shield around the
+    whole mixing chamber, with everything inside the Cryoperm non-magnetic. Two setups were used across cooldowns.
+    Setup 1 lacked one absorber coating that setup 2 had, otherwise the wiring is the same.
+  lines:
+  - role: input
+    label: Input
+    parts:
+    - {stage: 50K, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 6}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 21}
+    - {stage: mxc, part: bandpass_filter}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: bandpass_filter}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}

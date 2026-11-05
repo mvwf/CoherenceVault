@@ -66,6 +66,44 @@ devices:
         acetone and methanol.
     packaging:
       enclosure: rectangular waveguide cavity (3D cQED)
+  notes: Sub-devices are the individual qubits of Supplementary Table S1, labelled by design and a running number where a
+    design has several. p_MS is the metal-substrate participation the authors computed for a 3 nm, permittivity 10 layer,
+    leaving out the region within 1 um of the junction (their starred total). Design C variants are named by g = w in um.
+  sub_devices:
+  - label: A-1
+    attributes: {geometry: design A, p_MS: 9.9e-5}
+  - label: A-2
+    attributes: {geometry: design A, p_MS: 9.9e-5}
+  - label: A-3
+    attributes: {geometry: design A, p_MS: 9.9e-5}
+  - label: B-1
+    attributes: {geometry: design B, p_MS: 1.64e-4}
+  - label: B-2
+    attributes: {geometry: design B, p_MS: 1.64e-4}
+  - label: B-3
+    attributes: {geometry: design B, p_MS: 1.64e-4}
+  - label: C30
+    attributes: {geometry: design C30, p_MS: 3.41e-4}
+  - label: C20-1
+    attributes: {geometry: design C20, p_MS: 4.05e-4}
+  - label: C20-2
+    attributes: {geometry: design C20, p_MS: 4.05e-4}
+  - label: C15-1
+    attributes: {geometry: design C15, p_MS: 4.59e-4}
+  - label: C15-2
+    attributes: {geometry: design C15, p_MS: 4.59e-4}
+  - label: C15-3
+    attributes: {geometry: design C15, p_MS: 4.59e-4}
+  - label: C10
+    attributes: {geometry: design C10, p_MS: 5.69e-4}
+  - label: C6
+    attributes: {geometry: design C6, p_MS: 7.67e-4}
+  - label: C3
+    attributes: {geometry: design C3, p_MS: 1.24e-3}
+  - label: C1.5
+    attributes: {geometry: design C1.5, p_MS: 2.14e-3}
+  - label: D
+    attributes: {geometry: design D, p_MS: 2.40e-4}
 measurements:
 - device: D1
   quantity: tan_delta
@@ -75,3 +113,69 @@ measurements:
   uncertainty: 0.0001
   data_location: Main text (participation analysis of Fig. 3)
   notes: Combination tan_MS + 1.2 tan_SA + 0.1 tan_MA, 3 nm layers, eps 10
+- device: D1
+  quantity: tan_delta
+  value: 2.6e-3
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Supplementary Section III, main text Fig. 3
+  notes: Metal-substrate loss tangent if that interface alone caused the loss, from the linear fit of 1/T1 against p_MS. The
+    authors treat it as an upper bound for that interface. 3 nm layers with permittivity 10.
+- device: D1
+  quantity: tan_delta
+  value: 2.2e-3
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Supplementary Section III, Fig. S4a
+  notes: Substrate-air loss tangent if that interface alone caused the loss, an upper bound. 3 nm layers with permittivity 10.
+- device: D1
+  quantity: tan_delta
+  value: 2.1e-2
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Supplementary Section III, Fig. S4b
+  notes: Metal-air loss tangent if that interface alone caused the loss, an upper bound. 3 nm layers with permittivity 10.
+- device: D1
+  quantity: Gamma1
+  value: 3
+  unit: 1/ms
+  statistic: fit_parameter
+  uncertainty: 1
+  data_location: Main text p. 3 (Fig. 3b fit), Supplementary Section III
+  notes: Residual geometry-independent relaxation rate, the intercept of the 1/T1 vs p_MS fit with the near-junction region
+    excluded. The fits against p_SA and p_MA give 3 +/- 1 and 4 +/- 1 per ms. The authors attribute it to quasiparticles and
+    vortex loss.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [A-1, 75, 6]
+  - [A-2, 66, 7]
+  - [A-3, 95, 8]
+  - [B-1, 34, 4]
+  - [B-2, 45, 5]
+  - [B-3, 43, 3]
+  - [C30, 31, 3]
+  - [C20-1, 25, 2.5]
+  - [C20-2, 26, 2.5]
+  - [C15-1, 25, 2]
+  - [C15-2, 16, 2]
+  - [C15-3, 18, 2]
+  - [C10, 19, 1.5]
+  - [C6, 11, 1]
+  - [C3, 7.5, 0.6]
+  - [C1.5, 5, 1]
+  - [D, 39, 4]
+  method: table
+  data_location: Supplementary Table S1
+  notes: T1 of each qubit, the error is one standard deviation of its fluctuation over time. Qubits near 6 GHz in 3D
+    cavities near 9 GHz. Measured with a small cooling magnetic field so that the quasiparticle decay time was below 1 ms.
+

@@ -3,8 +3,8 @@ citekey: biznarova2023mitigation
 institution: Chalmers University of Technology
 key_variable: Al film thickness and Si surface preparation
 curation:
-  source_read: arXiv PDF
-  source_version: arXiv:2310.06797v1
+  source_read: Full text of the openly licensed published version (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: VoR
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -19,7 +19,9 @@ devices:
   junction_method: patch-integrated cross-type, shadow evaporation
   freq_GHz_min: 2.8
   freq_GHz_max: 5.0
-  n_devices: 38
+  n_devices: 42
+  notes: The published version reports 42 qubits on 9 wafers, 40 of them analysed (Q22 and Q38 excluded), with Al
+    films of 150, 300 and 500 nm. arXiv v1 had 38 qubits. Labels Q1 to Q42 are the paper's qubit names.
   qubit:
     junction_config: single_junction
     capacitor_geometry: xmon
@@ -73,6 +75,85 @@ devices:
       magnetic_shield: true
       details: The copper tail is enclosed by a copper can coated inside with Stycast mixed with carbon and silicon carbide,
         inside a Cryoperm magnetic shield. Bluefors LD250, about 10 mK.
+  sub_devices:
+  - {label: Q1, attributes: {film_thickness_nm: 150, mode_freq_GHz: 4.711}, notes: 'wafer group marker cross, Purcell time Tp 64 us'}
+  - {label: Q2, attributes: {film_thickness_nm: 150, mode_freq_GHz: 4.662}, notes: 'wafer group marker cross, Purcell time Tp 155 us'}
+  - {label: Q3, attributes: {film_thickness_nm: 150, mode_freq_GHz: 4.923}, notes: 'wafer group marker cross, Purcell time Tp 95 us'}
+  - {label: Q4, attributes: {film_thickness_nm: 150, mode_freq_GHz: 4.721}, notes: 'wafer group marker cross, Purcell time Tp 155 us'}
+  - {label: Q5, attributes: {film_thickness_nm: 150, mode_freq_GHz: 4.634}, notes: 'wafer group marker cross, Purcell time Tp 151 us'}
+  - {label: Q6, attributes: {film_thickness_nm: 150, mode_freq_GHz: 4.449}, notes: 'wafer group marker cross, Purcell time Tp 118 us'}
+  - {label: Q7, attributes: {film_thickness_nm: 150, mode_freq_GHz: 3.65}, notes: 'wafer group marker down triangle, Purcell time Tp 255 us'}
+  - {label: Q8, attributes: {film_thickness_nm: 150, mode_freq_GHz: 4.689}, notes: 'wafer group marker dot, Purcell time Tp 223 us'}
+  - {label: Q9, attributes: {film_thickness_nm: 150, mode_freq_GHz: 4.388}, notes: 'wafer group marker dot, Purcell time Tp 370 us'}
+  - {label: Q10, attributes: {film_thickness_nm: 150, mode_freq_GHz: 4.251}, notes: 'wafer group marker dot, Purcell time Tp 436 us'}
+  - {label: Q11, attributes: {film_thickness_nm: 150, mode_freq_GHz: 4.126}, notes: 'wafer group marker dot, Purcell time Tp 192 us'}
+  - {label: Q12, attributes: {film_thickness_nm: 150, mode_freq_GHz: 3.939}, notes: 'wafer group marker dot, Purcell time Tp 384 us'}
+  - {label: Q13, attributes: {film_thickness_nm: 150, mode_freq_GHz: 3.742}, notes: 'wafer group marker dot, Purcell time Tp 512 us'}
+  - {label: Q14, attributes: {film_thickness_nm: 300, mode_freq_GHz: 4.51}, notes: 'wafer group marker square, Purcell time Tp 127 us'}
+  - {label: Q15, attributes: {film_thickness_nm: 300, mode_freq_GHz: 4.221}, notes: 'wafer group marker square, Purcell time Tp 421 us'}
+  - {label: Q16, attributes: {film_thickness_nm: 300, mode_freq_GHz: 3.883}, notes: 'wafer group marker square, Purcell time Tp 545 us'}
+  - {label: Q17, attributes: {film_thickness_nm: 300, mode_freq_GHz: 4.027}, notes: 'wafer group marker square, Purcell time Tp 247 us'}
+  - {label: Q18, attributes: {film_thickness_nm: 300, mode_freq_GHz: 3.692}, notes: 'wafer group marker square, Purcell time Tp 716 us'}
+  - {label: Q19, attributes: {film_thickness_nm: 300, mode_freq_GHz: 4.899}, notes: 'wafer group marker up triangle, Purcell time Tp 94 us'}
+  - {label: Q20, attributes: {film_thickness_nm: 300, mode_freq_GHz: 4.49}, notes: 'wafer group marker up triangle, Purcell time Tp 202 us'}
+  - {label: Q21, attributes: {film_thickness_nm: 300, mode_freq_GHz: 4.283}, notes: 'wafer group marker up triangle, Purcell time Tp 245 us'}
+  - {label: Q22, attributes: {film_thickness_nm: 500, mode_freq_GHz: 4.729}, notes: 'no wafer marker, excluded from the Fig. 1 analysis, Purcell time Tp 108 us'}
+  - {label: Q23, attributes: {film_thickness_nm: 500, mode_freq_GHz: 4.421}, notes: 'wafer group marker diamond, Purcell time Tp 211 us'}
+  - {label: Q24, attributes: {film_thickness_nm: 500, mode_freq_GHz: 4.176}, notes: 'wafer group marker diamond, Purcell time Tp 285 us'}
+  - {label: Q25, attributes: {film_thickness_nm: 500, mode_freq_GHz: 2.873}, notes: 'wafer group marker star, Purcell time Tp 1678 us'}
+  - {label: Q26, attributes: {film_thickness_nm: 500, mode_freq_GHz: 3.164}, notes: 'wafer group marker star, Purcell time Tp 1360 us'}
+  - {label: Q27, attributes: {film_thickness_nm: 500, mode_freq_GHz: 3.016}, notes: 'wafer group marker star, Purcell time Tp 1141 us'}
+  - {label: Q28, attributes: {film_thickness_nm: 500, mode_freq_GHz: 3.206}, notes: 'wafer group marker star, Purcell time Tp 766 us'}
+  - {label: Q29, attributes: {film_thickness_nm: 500, mode_freq_GHz: 3.49}, notes: 'wafer group marker star, Purcell time Tp 739 us'}
+  - {label: Q30, attributes: {film_thickness_nm: 500, mode_freq_GHz: 2.776}, notes: 'wafer group marker star, Purcell time Tp 1909 us'}
+  - {label: Q31, attributes: {film_thickness_nm: 500, mode_freq_GHz: 3.895}, notes: 'wafer group marker star, Purcell time Tp 505 us'}
+  - {label: Q32, attributes: {film_thickness_nm: 500, mode_freq_GHz: 4.641}, notes: 'wafer group marker plus, Purcell time Tp 73 us'}
+  - {label: Q33, attributes: {film_thickness_nm: 500, mode_freq_GHz: 4.81}, notes: 'wafer group marker plus, Purcell time Tp 120 us'}
+  - {label: Q34, attributes: {film_thickness_nm: 500, mode_freq_GHz: 4.672}, notes: 'wafer group marker plus, Purcell time Tp 236 us'}
+  - {label: Q35, attributes: {film_thickness_nm: 500, mode_freq_GHz: 4.798}, notes: 'wafer group marker plus, Purcell time Tp 140 us'}
+  - {label: Q36, attributes: {film_thickness_nm: 500, mode_freq_GHz: 4.75}, notes: 'wafer group marker plus, Purcell time Tp 85 us'}
+  - {label: Q37, attributes: {film_thickness_nm: 500, mode_freq_GHz: 4.83}, notes: 'wafer group marker plus, Purcell time Tp 138 us'}
+  - {label: Q38, attributes: {film_thickness_nm: 500, mode_freq_GHz: 5.025}, notes: 'no wafer marker, excluded from the Fig. 1 analysis, Purcell time Tp 61 us'}
+  - {label: Q39, attributes: {film_thickness_nm: 500, mode_freq_GHz: 3.056}, notes: 'wafer group marker left triangle, coherence collected for less than 24 h, Purcell time Tp 1682 us'}
+  - {label: Q40, attributes: {film_thickness_nm: 500, mode_freq_GHz: 3.327}, notes: 'wafer group marker left triangle, coherence collected for less than 24 h, Purcell time Tp 1727 us'}
+  - {label: Q41, attributes: {film_thickness_nm: 500, mode_freq_GHz: 3.564}, notes: 'wafer group marker left triangle, Purcell time Tp 1263 us'}
+  - {label: Q42, attributes: {film_thickness_nm: 500, mode_freq_GHz: 3.827}, notes: 'wafer group marker left triangle, coherence collected for less than 24 h, Purcell time Tp 985 us'}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: Si (>=10 kOhm cm), HF-stripped, H-terminated
+  n_devices: 50
+  notes: Bare quarter-wave CPW resonators (w = 20 um, g = 10 um, capacitively coupled to the transmission line) at 4 to 8
+    GHz on 150, 300 and 500 nm Al films, measured versus power and fit to an interacting-TLS model. The fit gives F delta_TLS
+    (TLS filling times intrinsic TLS loss) and a power-independent loss delta_0 per resonator (Fig. 2b, Supplementary Fig. 1b).
+    The fitted saturation exponent beta is mostly 0.15 to 0.4.
+  fabrication:
+    data_location: Methods (Device design and fabrication), Acknowledgements
+    source_version: VoR
+    facility: Myfab Chalmers
+    substrate:
+      material: si
+      grade: high-resistivity intrinsic
+      resistivity_kohm_cm: 10
+      preparation: [hf_dip, in_situ_bake]
+      anneal_C: 300
+      details: Native oxide stripped in 2% aqueous HF and rinsed in DI water to leave an H-terminated surface. Loaded
+        immediately into the Plassys load-lock, heated to 300 C for 10 min and cooled to room temperature.
+    base_film:
+      material: Al
+      vendor_or_tool: Plassys MEB 550s evaporator
+      details: Al evaporated at 1 nm/s with the evaporation chamber at about 3e-8 mbar, no crucible liner (Al melted in the
+        water-cooled copper pocket), then the top surface oxidized in situ in the load-lock in a static oxidation step.
+        Resonators were made on 150, 300 and 500 nm films.
+    patterning:
+      etch: wet
+      details: One optical lithography step defines all circuitry except the junctions, with a PMMA A2 plus S1805 resist stack
+        (PMMA protects the Al from the TMAH in MF319 developer). PMMA ashed in oxygen plasma, then wet etch in aluminum
+        etchant type A (phosphoric, nitric and acetic acids).
+    post_treatment:
+      details: For qubit chips the optical resist is removed in the junction liftoff (heated Remover 1165, acetone, IPA). How
+        resist was stripped on bare resonator chips is not stated, so no steps are listed.
 measurements:
 - device: D1
   quantity: T1
@@ -80,21 +161,29 @@ measurements:
   unit: us
   statistic: time_avg
   uncertainty: 83
-  data_location: Main text
+  data_location: Abstract, Results (Qubit coherence), Fig. 1c, Supplementary Table 1 (Q27)
+  labels: [Q27]
+  conditions: {temperature_mK: 10, freq_GHz: 3.016}
   notes: Best qubit, 160 measurements over 48 h; uncertainty is s.d.
 - device: D1
   quantity: T1
   value: 501
   unit: us
   statistic: max_single
-  data_location: Main text
+  uncertainty: 20
+  data_location: Abstract, Results (Qubit coherence), Fig. 1e
+  labels: [Q27]
+  conditions: {temperature_mK: 10, freq_GHz: 3.016}
+  notes: Longest single T1 fit of qubit Q27. Fit uncertainty from Fig. 1e.
 - device: D1
   quantity: T2E
   value: 307
   unit: us
   statistic: time_avg
   uncertainty: 114
-  data_location: Main text
+  data_location: Results (Qubit coherence), Supplementary Table 1 (Q27)
+  labels: [Q27]
+  conditions: {temperature_mK: 10, freq_GHz: 3.016}
   notes: Best qubit
 - device: D1
   quantity: Q
@@ -103,9 +192,308 @@ measurements:
   statistic: mean
   data_location: Main text
   notes: 300-500 nm films; 2.1e6 for 150 nm films
+  status: superseded
+  source_version: arXiv:2310.06797v1
+- device: D1
+  quantity: Q
+  value: 3.7e+6
+  unit: '1'
+  statistic: mean
+  data_location: Results (Qubit coherence)
+  source_version: VoR
+  labels: [Q15, Q16, Q18, Q21, Q25, Q26, Q27, Q28, Q29, Q30, Q31, Q34, Q39, Q40, Q41, Q42]
+  conditions: {temperature_mK: 10}
+  notes: Mean time-averaged Q of qubits on 300 and 500 nm films with T1 at most 0.5 Tp (weakly Purcell limited), relative
+    SD 18%. arXiv v1 gave 3.5e6 for this subset from fewer qubits. Labels are the qubits meeting the stated criterion in
+    Supplementary Table 1.
+- device: D1
+  quantity: Q
+  value: 2.1e+6
+  unit: '1'
+  statistic: mean
+  data_location: Results (Qubit coherence)
+  source_version: VoR
+  labels: [Q2, Q3, Q4, Q5, Q7, Q8, Q9, Q10, Q11, Q12, Q13]
+  conditions: {temperature_mK: 10}
+  notes: Mean time-averaged Q of qubits on 150 nm films with T1 at most 0.5 Tp, relative SD 22%.
+- device: D1
+  quantity: Q
+  value: 2.1e+6
+  unit: '1'
+  statistic: mean
+  data_location: Results (Qubit coherence)
+  source_version: VoR
+  labels: [Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13]
+  conditions: {temperature_mK: 10}
+  notes: Mean time-averaged Q of all analysed qubits on 150 nm films, relative SD 23%.
+- device: D1
+  quantity: Q
+  value: 3.3e+6
+  unit: '1'
+  statistic: mean
+  data_location: Results (Qubit coherence)
+  source_version: VoR
+  labels: [Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q23, Q24, Q25, Q26, Q27, Q28, Q29, Q30, Q31, Q32, Q33, Q34, Q35, Q36, Q37, Q39, Q40, Q41, Q42]
+  conditions: {temperature_mK: 10}
+  notes: Mean time-averaged Q of all analysed qubits on 300 and 500 nm films, relative SD 26%.
+- device: D1
+  quantity: Q
+  value: 3.9e+6
+  unit: '1'
+  statistic: mean
+  data_location: Results (Qubit coherence)
+  source_version: VoR
+  labels: [Q18, Q25, Q26, Q27, Q28, Q29, Q30, Q39, Q40, Q41, Q42]
+  conditions: {temperature_mK: 10}
+  notes: Mean time-averaged Q of qubits on 300 and 500 nm films with T1 at most 0.25 Tp, relative SD 16%. The paper puts
+    this at about 200 us T1 for a 3 GHz qubit.
 - device: D1
   quantity: Q
   value: 5100000.0
   unit: '1'
   statistic: best
-  data_location: Main text
+  data_location: Discussion, Supplementary Table 1 (Q27)
+  labels: [Q27]
+  conditions: {temperature_mK: 10, freq_GHz: 3.016}
+  notes: Time-averaged Q of the best qubit Q27
+- device: D1
+  quantity: T2E
+  value: 158
+  unit: us
+  statistic: time_avg
+  uncertainty: 58
+  data_location: Supplementary Table 1 (Q22)
+  source_version: VoR
+  labels: [Q22]
+  conditions: {temperature_mK: 10, freq_GHz: 4.729}
+  notes: Echo time above twice the time-averaged T1 (64 +/- 18 us). The paper flags Q22 as possibly inaccurate, probably
+    from parameter drift during the measurement, and excludes it. Kept out of series S2 because of the T2 <= 2 T1 check.
+- device: D2
+  quantity: tan_delta
+  value: 1.0e-6
+  unit: '1'
+  statistic: mean
+  data_location: Results (Resonator loss), Fig. 2b
+  source_version: VoR
+  notes: Average F delta_TLS (TLS filling times intrinsic TLS loss, a participation-weighted TLS loss) for resonators on
+    150 nm films, from fits of Qi versus photon number.
+- device: D2
+  quantity: tan_delta
+  value: 8.0e-7
+  unit: '1'
+  statistic: mean
+  data_location: Results (Resonator loss)
+  source_version: VoR
+  notes: Average F delta_TLS for resonators on 300 nm films.
+- device: D2
+  quantity: tan_delta
+  value: 5.0e-7
+  unit: '1'
+  statistic: mean
+  data_location: Results (Resonator loss), Fig. 2b
+  source_version: VoR
+  notes: Average F delta_TLS for resonators on 500 nm films.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 51, 9]
+  - [Q2, 58, 14]
+  - [Q3, 39, 6]
+  - [Q4, 70, 11]
+  - [Q5, 62, 18]
+  - [Q6, 98, 27]
+  - [Q7, 124, 33]
+  - [Q8, 62, 13]
+  - [Q9, 82, 17]
+  - [Q10, 92, 28]
+  - [Q11, 89, 25]
+  - [Q12, 99, 28]
+  - [Q13, 81, 30]
+  - [Q14, 92, 28]
+  - [Q15, 113, 23]
+  - [Q16, 160, 39]
+  - [Q17, 133, 18]
+  - [Q18, 157, 40]
+  - [Q19, 67, 15]
+  - [Q20, 133, 25]
+  - [Q21, 106, 17]
+  - [Q22, 64, 18]
+  - [Q23, 135, 33]
+  - [Q24, 156, 43]
+  - [Q25, 248, 109]
+  - [Q26, 159, 44]
+  - [Q27, 270, 83]
+  - [Q28, 152, 31]
+  - [Q29, 168, 31]
+  - [Q30, 196, 39]
+  - [Q31, 155, 52]
+  - [Q32, 60, 19]
+  - [Q33, 79, 14]
+  - [Q34, 84, 22]
+  - [Q35, 83, 21]
+  - [Q36, 46, 13]
+  - [Q37, 112, 30]
+  - [Q38, 77, 13]
+  - [Q39, 215, 42]
+  - [Q40, 168, 43]
+  - [Q41, 205, 55]
+  - [Q42, 168, 46]
+  method: table
+  data_location: Supplementary Table 1 (T1)
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Arithmetic mean over at least 24 h of repeated measurements (shorter for Q39, Q40, Q42). err is one standard
+    deviation. Q22 and Q38 are excluded from the paper's analysis.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 79, 17]
+  - [Q2, 100, 25]
+  - [Q3, 66, 11]
+  - [Q4, 110, 30]
+  - [Q5, 101, 37]
+  - [Q6, 135, 46]
+  - [Q14, 106, 26]
+  - [Q15, 135, 22]
+  - [Q16, 175, 30]
+  - [Q17, 101, 14]
+  - [Q18, 228, 71]
+  - [Q19, 61, 15]
+  - [Q20, 116, 21]
+  - [Q21, 146, 24]
+  - [Q23, 159, 56]
+  - [Q24, 165, 54]
+  - [Q25, 216, 90]
+  - [Q26, 9, 1]
+  - [Q27, 307, 114]
+  - [Q28, 196, 33]
+  - [Q29, 248, 48]
+  - [Q30, 177, 39]
+  - [Q31, 252, 80]
+  - [Q32, 90, 30]
+  - [Q33, 99, 19]
+  - [Q34, 143, 50]
+  - [Q35, 110, 27]
+  - [Q36, 75, 23]
+  - [Q37, 151, 39]
+  - [Q38, 122, 26]
+  - [Q39, 10, 2]
+  - [Q40, 73, 9]
+  - [Q41, 257, 59]
+  - [Q42, 327, 96]
+  method: table
+  data_location: Supplementary Table 1 (T2 echo)
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Mean and one standard deviation. Qubits with a dash have no echo data. Q22 (158 +/- 58 us) is stored as a separate
+    measurement because it exceeds twice its T1.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [Q1, 1.5e+6]
+  - [Q2, 1.7e+6]
+  - [Q3, 1.2e+6]
+  - [Q4, 2.1e+6]
+  - [Q5, 1.8e+6]
+  - [Q6, 2.7e+6]
+  - [Q7, 2.8e+6]
+  - [Q8, 1.8e+6]
+  - [Q9, 2.3e+6]
+  - [Q10, 2.5e+6]
+  - [Q11, 2.3e+6]
+  - [Q12, 2.5e+6]
+  - [Q13, 1.9e+6]
+  - [Q14, 2.6e+6]
+  - [Q15, 3.0e+6]
+  - [Q16, 3.9e+6]
+  - [Q17, 3.4e+6]
+  - [Q18, 3.6e+6]
+  - [Q19, 2.1e+6]
+  - [Q20, 3.8e+6]
+  - [Q21, 2.9e+6]
+  - [Q22, 1.9e+6]
+  - [Q23, 3.8e+6]
+  - [Q24, 4.1e+6]
+  - [Q25, 4.5e+6]
+  - [Q26, 3.2e+6]
+  - [Q27, 5.1e+6]
+  - [Q28, 3.1e+6]
+  - [Q29, 3.7e+6]
+  - [Q30, 3.4e+6]
+  - [Q31, 3.8e+6]
+  - [Q32, 1.7e+6]
+  - [Q33, 2.4e+6]
+  - [Q34, 2.5e+6]
+  - [Q35, 2.5e+6]
+  - [Q36, 1.4e+6]
+  - [Q37, 3.4e+6]
+  - [Q38, 2.4e+6]
+  - [Q39, 4.1e+6]
+  - [Q40, 3.5e+6]
+  - [Q41, 4.6e+6]
+  - [Q42, 4.0e+6]
+  method: table
+  data_location: Supplementary Table 1 (Q in units of 1e6)
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+pending_figures:
+- {figure: Fig. 1b, what: Time-averaged qubit Q versus T1/Tp for 40 qubits on 150, 300 and 500 nm films}
+- {figure: Fig. 1d, what: 160 T1 measurements of qubit Q27 over 48 h}
+- {figure: Fig. 2a, what: Qi versus photon number for two 4.45 GHz resonators on 150 and 500 nm films}
+- {figure: Fig. 2b, what: F delta_TLS versus resonator frequency for 50 resonators on three film thicknesses}
+- {figure: Supplementary Fig. 1b, what: Power-independent loss delta_0 versus resonator frequency for three film thicknesses}
+- {figure: Supplementary Fig. 2, what: delta_0 versus frequency for 500 nm resonators in Cu box, with wirebonds, and in an Al box}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Bluefors LD250
+  base_temperature_mK: 10
+  shielding: [cryoperm, light_tight, ir_shield]
+  data_location: Methods (Measurement setup), Fig. 6
+  source_version: VoR
+  details: Light-tight copper sample box on a copper tail at the mixing chamber, inside a copper can coated inside with
+    Stycast loaded with carbon and SiC (listed as ir_shield), inside a Cryoperm shield. Stages read from the nested shields
+    of Fig. 6 (300 K, 50 K, 4 K, 0.8 K, 0.1 K, 0.01 K), with 0.8 K taken as the still and 0.1 K as the cold plate. Each
+    isolator box in the figure shows two isolator symbols. Input attenuation was calibrated from an ac-Stark shift.
+    Resonators were measured with an R&S ZNB8 VNA, with up to 20 dB extra attenuation at room temperature for single-photon
+    powers. Qubits were measured with a Presto-16 platform or with SGS100A sources, M3202A AWGs and an M3102A digitizer.
+  lines:
+  - role: input
+    label: input
+    parts:
+    - {stage: 50K, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 6}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: switch}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: switch}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: cold_plate, part: isolator, count: 2, details: Each drawn as a double isolator}
+    - {stage: cold_plate, part: highpass_filter, cutoff_GHz: 3}
+    - {stage: 4K, part: amplifier, gain_dB: 45, details: 'Cryogenic amplifier at 4 K, type not named'}
+    - {stage: room_temperature, part: amplifier, gain_dB: 26}
+    - {stage: room_temperature, part: attenuator, dB: 1}
+    - {stage: room_temperature, part: amplifier, gain_dB: 26}

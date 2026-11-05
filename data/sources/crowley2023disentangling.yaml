@@ -186,14 +186,45 @@ measurements:
   value: 15000000.0
   unit: '1'
   statistic: best
-  data_location: Main text
+  data_location: Abstract; Sec. III (Fig. 4)
+  conditions: {photon_number: 1}
   notes: Range 5-15e6 for largest devices. Confirmed in the VoR abstract (QTLS(n=1) of the largest devices)
+- device: D1
+  quantity: Qi_SP
+  value: 5.0e+6
+  unit: '1'
+  statistic: min
+  data_location: Abstract; Sec. III (Fig. 4)
+  conditions: {photon_number: 1}
+  notes: Lower end of the stated 5 to 15 million range of QTLS(n=1) for the largest (lowest SPR) devices at base
+    temperature. Pairs with the best value above.
 - device: D1
   quantity: Qi_HP
   value: 200000000.0
   unit: '1'
   statistic: best
-  data_location: Main text
+  data_location: Sec. I and Sec. II
+- device: D1
+  quantity: Qi_HP
+  value: 1.0e+7
+  unit: '1'
+  statistic: min
+  data_location: Sec. II
+  notes: Lower end of the stated high-power Qint range (1e7 to 2e8) across devices.
+- device: D1
+  quantity: Qi_LP
+  value: 1.0e+5
+  unit: '1'
+  statistic: min
+  data_location: Sec. II
+  notes: Stated low-power Qint range across devices is 1e5 to 1e7. Photon number for low power not given there.
+- device: D1
+  quantity: Qi_LP
+  value: 1.0e+7
+  unit: '1'
+  statistic: max
+  data_location: Sec. II
+  notes: Upper end of the stated low-power Qint range across devices (1e5 to 1e7).
 - device: D1
   quantity: tan_delta
   value: 0.00066
@@ -349,6 +380,49 @@ measurements:
   uncertainty: 0.1e-7
   data_location: Table II (right column)
   notes: Bulk sapphire, from QTLS,0 fitted to base temperature power sweeps only (the paper says this underestimates surface loss). Model 3 nm interface, eps = 10, two-component SPR fit (surface + bulk)
+- device: D1
+  quantity: tan_delta
+  value: 5.0e-3
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 1.0e-3
+  data_location: Sec. III (Eq. 7 model)
+  notes: Intrinsic loss tangent of the tantalum oxide from the three-component surface model of Eq. (7), which
+    assumes hydrocarbon loss only on native surfaces. Rescaled by pMA/pMS it is (6 +/- 1)e-4.
+- device: D1
+  quantity: tan_delta
+  value: 5.9e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.6e-4
+  data_location: Sec. III (Eq. 7 model)
+  notes: Hydrocarbon-related loss tangent rescaled by pMA/pMS for a 3 nm interface, from the Eq. (7) model.
+- device: D1
+  quantity: tan_delta
+  value: 4.0e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 1.0e-4
+  data_location: Sec. III (Eq. 7 model)
+  notes: Combined metal-substrate plus rescaled substrate-air loss tangent (tan dMS + (pSA/pMS) tan dSA) from the
+    Eq. (7) model.
+- device: D1
+  quantity: Q_TLS0
+  value: 6.97e+5
+  unit: '1'
+  statistic: single
+  uncertainty: 0.36e+5
+  data_location: Appendix J 5
+  notes: One resonator on a film given a rapid thermal anneal (800 C, 30 s ramp, 30 s hold) before BOE, SPR 2.6e-3.
+- device: D1
+  quantity: Q_TLS0
+  value: 6.0e+5
+  unit: '1'
+  statistic: mean
+  uncertainty: 0.4e+5
+  data_location: Appendix J 5
+  notes: Mean of three BOE-treated control resonators without the anneal, SPR 2.6e-3. Not a mean over the whole
+    Fig. 3(b) series, so no labels are given.
 series:
 - id: S1
   device: D1
@@ -530,5 +604,44 @@ series:
 pending_figures:
 - {figure: Fig. 2(a), what: Qint vs photon number and temperature for one resonator (power and temperature sweep)}
 - {figure: Fig. 4, what: QTLS(n=1) vs surface participation ratio for all devices}
-- {figure: Fig. 22, what: Fitted TLS and quasiparticle parameters (D, beta1, beta2, A_QP, Tc, Qother) vs SPR}
+- {figure: Fig. 22, what: 'Fitted TLS and quasiparticle parameters (D, beta1, beta2, A_QP, Tc, Qother) vs SPR'}
 - {figure: Fig. 31, what: Qint vs temperature and power for 18 resonators described in Table III}
+- {figure: Fig. 3(c), what: 'Histogram of surface loss tangents of native, BOE and long BOE CPW devices'}
+- {figure: Fig. 26, what: QTLS0 vs SPR split by etch type}
+- {figure: Fig. 27, what: Qother vs SPR split by surface treatment}
+- {figure: Fig. 32, what: 'Ring-down Qtot of four low-SPR resonators, coherent vs incoherent averaging'}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors XLD
+  base_temperature_mK: 17
+  shielding: [magnetic_shield]
+  data_location: Appendix A 3, Fig. 6
+  details: Base temperature is given as approximately 17 mK. Four input and four output lines with the same layout.
+    Attenuator values differ from line to line, so Fig. 6 gives ranges, which are kept here in each part's details
+    instead of dB. Input attenuation from XMA 2082-604X-dB-CRYO parts above the mixing chamber and Quantum Microwave
+    QMC-CRYOATTF-06 and -03 at the mixing chamber, 60 to 85 dB of discrete attenuation, total input attenuation 86.7 to
+    108.7 dB at the resonator frequencies including cables and filters. The magnetic shield is either a QDevil QCan or
+    a custom mu-metal can, each with its own Eccosorb filter (the custom one cuts off near 8 GHz). Output has NbTi
+    cable between the isolators and the HEMT. Room-temperature amplifiers give about 50 dB more gain. Keysight PNA-X
+    N5241A, 201 points, 30 Hz IF bandwidth, 1 min to 3 h per resonator.
+  lines:
+  - role: input
+    label: Input
+    parts:
+    - {stage: 50K, part: attenuator, details: 0 to 10 dB depending on the line}
+    - {stage: 4K, part: attenuator, details: 15 to 25 dB depending on the line}
+    - {stage: cold_plate, part: attenuator, details: '0 to 10 dB depending on the line, plate drawn at 100 mK'}
+    - {stage: mxc, part: attenuator, details: 0 to 30 dB depending on the line}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L Microwave 6L250-00089}
+    - {stage: mxc, part: attenuator, details: 0 to 24 dB depending on the line}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter inside the magnetic shield}
+  - role: output
+    label: Output
+    parts:
+    - {stage: sample, part: ir_filter, details: 'Eccosorb filter inside the magnetic shield, same part as the input'}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L Microwave 6L250-00089}
+    - {stage: mxc, part: isolator, count: 2, model: QuinStar QCI-075900XM00}
+    - {stage: mxc, part: twpa, optional: true, model: MIT Lincoln Laboratory, details: 'Used for several devices, in its
+        own magnetic shield after the second isolator, pumped through a separate input line'}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNC4_8F}

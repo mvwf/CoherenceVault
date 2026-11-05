@@ -3,8 +3,8 @@ citekey: weides2011coherence
 institution: NIST Boulder
 key_variable: Epitaxial tunnel barrier
 curation:
-  source_read: arXiv full text (ar5iv)
-  source_version: arXiv:1111.5083
+  source_read: Full text of the arXiv:1111.5083v3 (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: arXiv:1111.5083v3
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -64,23 +64,122 @@ devices:
       details: Cu block with Al lid (enclosure_material other). Magnetically shielded with a light-tight cryoperm cover
         coated with microwave absorbing material, bolted to the mixing stage (ref. 19). Bond wires to a printed-circuit
         board.
+- id: D2
+  type: material_probe
+  architecture: 2D
+  substrate: c-plane sapphire
+  notes: Separate resonators used to find the single-photon loss tangent of each capacitive element of the qubit (Table
+    I). Notch-type LC resonators with 6.0 nm Al2O3 parallel-plate capacitors of 100 um2 for the barrier oxide, CPW
+    resonators covered with thick SiNx for the wiring dielectric, and Re/Ti CPW resonators patterned first, like the
+    qubit S1 layer. Device counts and frequencies not given.
 measurements:
 - device: D1
   quantity: T1
   value: 0.73
   unit: us
   statistic: single
-  data_location: Main text
+  data_location: Main text p. 3 and Fig. 3 caption
   notes: Sweet spot
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 7.3, temperature_mK: 25}
 - device: D1
   quantity: T2E
   value: 1.36
   unit: us
   statistic: single
-  data_location: Main text
+  data_location: Abstract, main text p. 3 and Fig. 3 caption
+  notes: Echo T2 at the sweet spot
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 7.3, temperature_mK: 25}
 - device: D1
   quantity: T2R
   value: 0.92
   unit: us
   statistic: single
-  data_location: Main text
+  data_location: Main text p. 3
+  notes: Ensemble dephasing time T2* at the sweet spot, given as approximate
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 7.3, temperature_mK: 25}
+- device: D1
+  quantity: T1
+  value: 0.86
+  unit: us
+  statistic: single
+  data_location: Main text p. 3 and Fig. 3 legend
+  source_version: arXiv:1111.5083v3
+  notes: Detuned by 800 MHz from the sweet spot (Fig. 3 legend gives 6.5 GHz). The authors attribute the change to
+    stochastic effects
+  conditions: {freq_GHz: 6.5, temperature_mK: 25}
+- device: D1
+  quantity: T1
+  value: 0.72
+  unit: us
+  statistic: min
+  data_location: Abstract
+  source_version: arXiv:1111.5083v3
+  notes: Lower end of the T1 range 0.72 to 0.86 us given in the abstract
+- device: D1
+  quantity: T1
+  value: 0.86
+  unit: us
+  statistic: max
+  data_location: Abstract
+  source_version: arXiv:1111.5083v3
+  notes: Upper end of the T1 range given in the abstract
+- device: D1
+  quantity: tan_delta
+  value: 3.0e-5
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 3
+  source_version: arXiv:1111.5083v3
+  notes: Effective qubit loss tangent the authors derive from T1 = 0.73 us at 7.3 GHz. Their weighted estimate from the
+    element losses of Table I is 5.7e-5, an upper bound
+- device: D1
+  quantity: RA
+  value: 6500
+  unit: Ohm um2
+  statistic: reported
+  data_location: Main text p. 3
+  source_version: arXiv:1111.5083v3
+  notes: Printed as 6.5 kOhm um2, given with EJ/EC = 720 at the sweet spot. The paper says these epitaxial junctions
+    typically have a room-temperature RA (drawn area) of about 2 to 4 kOhm um2
+- device: D2
+  quantity: tan_delta
+  value: 6.0e-5
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 2 and Table I
+  source_version: arXiv:1111.5083v3
+  notes: Al2O3 barrier material, from LC resonators with 6.0 nm Al2O3 parallel-plate capacitors, single photon
+- device: D2
+  quantity: tan_delta
+  value: 1.0e-3
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 2 and Table I
+  source_version: arXiv:1111.5083v3
+  notes: SiNx wiring dielectric, from the participation of thick films covering half-wave CPW resonators
+- device: D2
+  quantity: tan_delta
+  value: 4.0e-5
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 2 and Table I
+  source_version: arXiv:1111.5083v3
+  notes: Internal single-photon loss of Re/Ti CPW resonators patterned first and exposed to later processing.
+    Resonators patterned last showed no such increase
+pending_figures:
+- {figure: Fig. 2, what: Qubit spectroscopy vs flux with avoided crossings from TLS}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 25
+  shielding: [cryoperm, light_tight]
+  data_location: Main text p. 2
+  source_version: arXiv:1111.5083v3
+  details: Dilution refrigerator at 25 mK, homodyne detection. The chip sits in a Cu block with an Al lid inside a light-tight
+    Cryoperm cover coated with microwave absorber, bolted to the mixing stage. No wiring figure, and the input lines are
+    not described.
+  lines:
+  - role: output
+    parts:
+    - {stage: 4K, part: hemt}

@@ -3,8 +3,8 @@ citekey: hertzberg2020laser
 institution: IBM Quantum
 key_variable: Laser annealing of junctions
 curation:
-  source_read: arXiv PDF
-  source_version: arXiv:2009.00781v3
+  source_read: Full text of the openly licensed published version (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: VoR
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -82,15 +82,26 @@ measurements:
   value: 2.3
   unit: percent
   statistic: reported
-  data_location: Main text
-  notes: As fabricated, sigma 132.3 MHz
+  data_location: Results (Frequency precision from transmon fabrication) and Fig. 1c
+  notes: As fabricated, sigma 132.3 MHz relative to the median, 31 qubits measured by Ramsey fringes to better than
+    100 kHz. Initial median frequency 5.7025 GHz (Fig. 1c caption).
 - device: D1
   quantity: freq_RSD
   value: 0.25
   unit: percent
   statistic: reported
-  data_location: Main text
-  notes: After laser anneal, sigma 14.0 MHz
+  data_location: Results (Tuning using selective laser anneal) and Fig. 1c
+  notes: After laser anneal, sigma 14.0 MHz about the two group medians 5.430 and 5.7046 GHz. Two qubits were remeasured
+    by continuous-wave spectroscopy with only 2 MHz precision after a fridge wiring change.
+- device: D1
+  quantity: freq_RSD
+  value: 0.25
+  unit: percent
+  statistic: reported
+  data_location: Results (Frequency precision from transmon fabrication) and Fig. 1b inset
+  source_version: VoR
+  notes: Not a tuned spread. This is the residual scatter (14.5 MHz) of the as-fabricated frequencies about the
+    power-law fit of frequency against Rn, i.e. the precision of predicting frequency from room-temperature Rn.
 - device: D2
   quantity: Rn_RSD
   value: 4.6
@@ -124,3 +135,7 @@ measurements:
   data_location: Results (Tuning using selective laser anneal)
   source_version: VoR
   notes: After laser anneal, group of 15 junctions
+pending_figures:
+- {figure: Fig. 1b, what: Qubit frequency against room-temperature Rn for the 31 qubits with a power-law fit, and residual histogram}
+- {figure: Fig. 1c, what: Qubit frequency histograms before and after laser-anneal tuning}
+- {figure: Fig. 2b, what: Rn against anneal number for 20 junctions approaching their targets at three laser powers}

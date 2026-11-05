@@ -25,11 +25,15 @@ devices:
     Supplementary Table 1. A letter marks another thermal cycle of the same physical device. base_metal_etch
     is set only where the table marks the optimized wet etch.
   qubit:
+    junction_config: single_junction
     readout: planar_resonator
     details: Readout resonator capacitively coupled to a stepped-impedance Purcell filter (Device 2a and later). Double-pad
-      devices 1 to 6 have a 60 um pad gap, devices 7 to 12 and 15 to 18 a 70 um gap. Some devices use a single-pad
-      geometry, see the sub-device attribute geometry.
-    data_location: Supplementary Note 1 and Methods (Measurement setup)
+      devices 1 to 6 have a 60 um pad gap, devices 7 to 12 and 15 to 18 a 70 um gap and a smaller charging energy. Some
+      devices use a single-pad geometry, see the sub-device attribute geometry. Readout resonators lie between 6.8 and
+      7.3 GHz. The filter has two repeats of a 26 Ohm, 5.5 mm section and a 127 Ohm, 8 mm section. A simulation of the
+      70 um gap geometry gives a substrate-metal participation of 1.6e-4 for a 3 nm, permittivity 10 layer, leaving out
+      the region within 1 um of the junction. Leads to the junction are about 2 um wide.
+    data_location: Supplementary Note 1, Supplementary Fig. 5 caption, Fig. 1a and Methods (Measurement setup)
   fabrication:
     data_location: Methods (Tantalum deposition and lithography, Tantalum etch, Sapphire preparation, Device packaging)
     substrate:
@@ -38,8 +42,9 @@ devices:
       grade: Crystec GmbH, double-side polished
       thickness_um: 530
       preparation: [piranha, oxygen_plasma]
-      details: Piranha dip and oxygen plasma (Technics PE-IIA) by the deposition company just before sputtering. Devices
-        9 to 14 and 17 also got a 150 C sulfuric acid etch (sub-device attribute substrate_etch).
+      details: Piranha dip and oxygen plasma (Technics PE-IIA) by the deposition company just before sputtering, for devices
+        1 to 8, 15, 16 and 18. Devices 9 to 14 and 17 instead got a 150 C sulfuric acid etch in a quartz beaker followed by
+        a piranha clean, and were then shipped and sputtered with no further cleaning (sub-device attribute substrate_etch).
     base_film:
       material: Ta
       phase: alpha
@@ -48,6 +53,9 @@ devices:
       thickness_nm: 200
       seed_layer: none
       vendor_or_tool: Star Cryoelectronics
+      details: Film Tc from a four-probe measurement is 4.38 K (Fig. 1d), which the authors take as the alpha phase. STEM shows
+        columnar single-crystal grains of about 5 to 50 nm grown along [110] and epitaxial on the sapphire, with an
+        amorphous oxide of about 2 to 3 nm (Fig. 3, Supplementary Note 3).
     patterning:
       lithography: laser_direct_write
       details: Piranha, 140 C bake, AZ 1518, Heidelberg DWL 66+ (2 mm head), AZ 300MIF, hard bake, O2 descum. Devices 1 to 6
@@ -74,7 +82,8 @@ devices:
       magnetic_shield: true
       ir_shielding: true
       wirebonded: true
-      details: Wrapped in aluminized Mylar, hung in an Al cylinder lined with Eccosorb CR or Stycast inside a mu-metal can,
+      details: Single-pad devices sit near the chip center, away from the PCB copper traces, while double-pad devices are
+        about 2 mm from them. Wrapped in aluminized Mylar, hung in an Al cylinder lined with Eccosorb CR or Stycast inside a mu-metal can,
         base temperature about 9 to 20 mK. Al coating and Mylar from device 2b on.
     notes: The final process. Earlier devices differ, see Supplementary Table 1 and the sub-device attributes.
   sub_devices:
@@ -259,12 +268,40 @@ measurements:
   data_location: Main text, Device 18
   notes: Single-exponential fit
   labels: ['18']
+  status: superseded
+  source_version: VoR
+- device: D1
+  quantity: T1
+  value: 0.36
+  unit: ms
+  statistic: max_single
+  uncertainty: 0.01
+  data_location: Main text (Results) and Fig. 1c caption, Device 18
+  notes: The paper calls this its highest single T1 measurement, one single-exponential fit. The time-averaged T1 of
+    the same device is in series S1. Measured with the mixing chamber between 9 and 20 mK.
+  labels: ['18']
+- device: D1
+  quantity: T1
+  value: 0.15
+  unit: ms
+  statistic: min
+  data_location: Main text (Results), Fig. 2b
+  notes: Low end of the time-averaged T1 range over the eight devices of Fig. 2b.
+  labels: ['11a', '11b', '11c', '12', '13a', '13b', '14', '15', '16', '17', '18']
+- device: D1
+  quantity: T1
+  value: 0.30
+  unit: ms
+  statistic: max
+  data_location: Main text (Results), Fig. 2b
+  notes: High end of the time-averaged T1 range over the eight devices of Fig. 2b.
+  labels: ['11a', '11b', '11c', '12', '13a', '13b', '14', '15', '16', '17', '18']
 - device: D1
   quantity: T1
   value: 0.23
   unit: ms
   statistic: mean
-  data_location: Fig. 2b
+  data_location: Main text (Results), Fig. 2b
   notes: Mean of time-averaged T1 across 8 devices
   labels: ['11a', '11b', '11c', '12', '13a', '13b', '14', '15', '16', '17', '18']
 - device: D1
@@ -273,8 +310,17 @@ measurements:
   unit: ms
   statistic: time_avg
   uncertainty: 0.03
-  data_location: Main text
+  data_location: Main text (Results)
   notes: Best device
+  labels: ['18']
+- device: D1
+  quantity: T2E
+  value: 249
+  unit: us
+  statistic: single
+  uncertainty: 4
+  data_location: Fig. 2c caption
+  notes: One echo trace of Device 18 fit with a stretched exponential.
   labels: ['18']
 - device: D1
   quantity: T2CPMG
@@ -282,7 +328,7 @@ measurements:
   unit: ms
   statistic: time_avg
   uncertainty: 0.11
-  data_location: Main text
+  data_location: Main text (Results), Fig. 2a
   notes: Best device
   labels: ['18']
 - device: D2
@@ -597,4 +643,5 @@ pending_figures:
 - {figure: Fig. 2a, what: T1 and T2CPMG of Device 18 over time}
 - {figure: Fig. 2b, what: T1 time-series box plots for Devices 11 to 18 (median and quartiles)}
 - {figure: Fig. 2d, what: T2CPMG of Device 11 vs number of CPMG gates}
-- {figure: Supplementary Fig. 11, what: Noise spectral density from dynamical decoupling}
+- {figure: Supplementary Fig. 11, what: T2CPMG vs number of pulses for Device 11c and the noise spectral density derived
+    from it}

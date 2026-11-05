@@ -40,6 +40,15 @@ joshi2026beta, place2020new and bal2023systematic. The remaining records are the
 7): `scripts/library.py fetch-oa` stored the latest arXiv version of all 51 records and the 22 published versions
 under a Creative Commons license. The other published versions are not openly licensed and are not used.
 
+**Full curation pass.** Done on 2026-11-05 (branch `pass/full`, procedure `docs/FULL_PASS.md`, log
+`logs/full_pass.csv`). All 51 records were read once more from open sources only: 22 from their openly licensed
+published version, 26 from arXiv because the published version is not open, and 3 that have no published
+version. Current values went from 207 to 475, tables from 32 to 160, setups from 5 to 48, and no record is
+abstract-only any more. Every supersession is in `logs/version_log.csv`. Each record's `curation.source_version`
+now names the version every current value was checked in, and older entries carry their own `source_version`.
+What is left: 202 figures to digitize (`digitize` tasks), 17 records whose papers describe no wiring, the
+reviewer flags in the `flags` column of `logs/full_pass.csv`, and human verification.
+
 **Next after the backfill.** Run a literature search for Josephson junction papers (oxidation, aging,
 variability, critical-current noise, junction TLS) into `bib/candidates.bib`, and curate them as
 `josephson_junction` devices.

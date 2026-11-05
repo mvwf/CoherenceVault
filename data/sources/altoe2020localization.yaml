@@ -1,10 +1,10 @@
 # Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
 citekey: altoe2020localization
-institution: LBNL (verify)
+institution: Lawrence Berkeley National Laboratory and UC Berkeley
 key_variable: Nb surface oxide removal
 curation:
-  source_read: arXiv PDF
-  source_version: arXiv:2012.07604v1
+  source_read: Full text of the openly licensed published version (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: VoR
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -118,8 +118,10 @@ measurements:
   unit: '1'
   statistic: median
   data_location: Sec. III (Analysis of standard resonator)
+  conditions: {temperature_mK: 100}
   notes: Median single-photon Qint of the 20 resonators on the two unetched test chips (QTLS = 1.30e6). Table I
-    gives the combined single-photon loss as 1.07 ppm. Supersedes the arXiv v1 value 0.94e6.
+    gives the combined single-photon loss as 1.07 ppm. Supersedes the arXiv v1 value 0.94e6. Most measurements are
+    at 100 mK (Appendix H), and Fig. 6 compares chips at 100 mK.
   source_version: VoR
 - device: D2
   quantity: Qi_SP
@@ -136,6 +138,7 @@ measurements:
   statistic: median
   qualifier: '>'
   data_location: Abstract
+  conditions: {temperature_mK: 100}
   notes: The VoR abstract gives the median as above 5e6 and no longer prints the arXiv v1 test-chip median of 5.3e6.
   source_version: VoR
 - device: D2
@@ -143,4 +146,58 @@ measurements:
   value: 6000000.0
   unit: '1'
   statistic: best
-  data_location: Main text
+  data_location: Abstract; Sec. IV; Sec. V
+  conditions: {temperature_mK: 100}
+  notes: Confirmed in the VoR. The abstract says individual devices approach 6e6, Sec. IV says the best etched
+    resonators exceed 6e6, and Sec. V gives about 6e6 with a resonator lifetime near 0.92 ms.
+  source_version: VoR
+- device: D2
+  quantity: T1
+  value: 0.92
+  unit: ms
+  statistic: best
+  qualifier: '~'
+  data_location: Sec. V
+  notes: Resonator photon lifetime the paper gives for its best Qint of about 6e6.
+  source_version: VoR
+pending_figures:
+- {figure: Fig. 6(d), what: 'Single-photon TLS and high-power loss per resonator for every chip, with NbOx thickness'}
+- {figure: Fig. 7(b), what: Loss components and Q vs BOE etch time}
+- {figure: Fig. 7(c), what: TLS and high-power loss vs NbOx thickness with linear fits}
+- {figure: Fig. 19, what: 'Repeated Qint of resonators R1 to R10 on the 1200 s etched chip, ten cycles over 13.5 h'}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: HPD Rainer 103 ADR
+  base_temperature_mK: 65
+  shielding: [cryoperm, superconducting_shield, ir_shield]
+  data_location: Appendix H, Fig. 18(c)
+  source_version: VoR
+  details: Reflection measurement through a circulator, most data at 100 mK. The ADR plates are drawn at 3 K, 500 mK
+    and 100 mK. Parts on the 3 K plate are put at 4K, parts inside the 100 mK plate at mxc, and the attenuator drawn
+    between the 3 K and 500 mK lines is put at not_stated. The sample sits in a Cryoperm shield at 2.7 K and nested Sn
+    shields at 500 mK and 100 mK lined with infrared absorber. The input line has 20 dB of attenuation with
+    thermalization at each stage (the text does not split it per stage) and about 100 dB in total inside the fridge
+    measured at room temperature, plus a programmable RCDAT-8000-60 attenuator outside. Two circulators give 36 dB
+    isolation in total. A MITEQ AFS4-00100800-14-10P-4 at room temperature adds 36 dB. Rohde and Schwarz ZVM network
+    analyzer. Shielding otherwise follows Kreikebaum et al. (ref. 67).
+  lines:
+  - role: input
+    label: In
+    parts:
+    - {stage: 4K, part: attenuator}
+    - {stage: not_stated, part: attenuator}
+    - {stage: mxc, part: ir_filter, count: 2, details: Homemade absorptive filters}
+    - {stage: mxc, part: attenuator}
+    - {stage: mxc, part: highpass_filter, model: Mini-Circuits VHF-3100+}
+    - {stage: mxc, part: circulator, details: Separates the reflected signal}
+  - role: output
+    label: Out
+    parts:
+    - {stage: mxc, part: circulator, details: The same circulator as on the input}
+    - {stage: mxc, part: lowpass_filter, model: K&L, details: LPF1 in the figure. The text gives K&L 10 and 12 GHz filters without saying which is which}
+    - {stage: mxc, part: isolator, details: Drawn as a one-way element}
+    - {stage: mxc, part: circulator, details: Terminated circulator}
+    - {stage: mxc, part: lowpass_filter, model: K&L, details: LPF2 in the figure}
+    - {stage: mxc, part: ir_filter, details: Homemade absorptive filter}
+    - {stage: 4K, part: hemt, gain_dB: 40, model: Low Noise Factory LNC4-8A, details: At 2.7 K}

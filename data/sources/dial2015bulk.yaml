@@ -3,8 +3,8 @@ citekey: dial2015bulk
 institution: IBM
 key_variable: Sapphire grade (EFG vs HEM) and geometry
 curation:
-  source_read: arXiv full text (ar5iv)
-  source_version: arXiv:1509.03859
+  source_read: Full text of the arXiv:1509.03859v1 (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: arXiv:1509.03859v1
   tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
@@ -47,13 +47,40 @@ measurements:
   unit: '1'
   statistic: fit_parameter
   qualifier: '~'
-  data_location: Main text
-  notes: Bulk EFG sapphire
+  data_location: Main text p. 3
+  source_version: arXiv:1509.03859v1
+  notes: Bulk EFG sapphire. The paper infers it from the fixed background loss and the wafer-to-wafer spread, as a
+    loss tangent of about 3e-7 for the substrate.
 - device: D1
   quantity: Q
   value: 3000000.0
   unit: '1'
   statistic: fit_parameter
   qualifier: '~'
-  data_location: Main text
-  notes: Background Q in EFG fit
+  data_location: Main text p. 2, Fig. 3(a)
+  source_version: arXiv:1509.03859v1
+  notes: Fixed background Q from the two-component fit (surface loss plus background) to the EFG qubits, with the
+    substrate-vacuum sensitivity fit giving r = 1.6e-11 /m as printed.
+- device: D1
+  quantity: T1
+  value: 151.6
+  unit: us
+  statistic: time_avg
+  data_location: Fig. 2(b) (printed histogram statistics)
+  source_version: arXiv:1509.03859v1
+  notes: Mean of repeated T1 over several hours for one Extended Hero qubit on HEM sapphire. The histogram also prints
+    a median of 149.6 us. The paper reports such hours-long means for every qubit in Fig. 3.
+- device: D1
+  quantity: T1
+  value: 162
+  unit: us
+  statistic: single
+  data_location: Fig. 2(a) (printed fit value)
+  source_version: arXiv:1509.03859v1
+  notes: One T1 trace of the same Extended Hero qubit on HEM sapphire.
+pending_figures:
+- {figure: Fig. 3(a), what: 'Q vs inverse substrate-vacuum sensitivity for qubits on EFG and HEM wafers, four designs'}
+- {figure: Fig. 3(b), what: 'Q vs inverse substrate-vacuum sensitivity for acetic-acid liftoff qubits on EFG and HEM'}
+- {figure: Fig. 3(c), what: Q vs inverse substrate-metal sensitivity (same qubits as 3a)}
+- {figure: Fig. 3(d), what: Q vs inverse substrate-metal sensitivity (same qubits as 3b)}
+- {figure: Fig. 2(b), what: Histogram of T1 over several hours for one Extended Hero qubit on HEM}

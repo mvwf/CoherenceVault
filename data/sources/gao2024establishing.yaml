@@ -48,27 +48,53 @@ measurements:
   value: 72
   unit: us
   statistic: mean
-  data_location: Main text (introduction of Zuchongzhi 3.0)
+  data_location: Main text (Zuchongzhi 3.0 quantum processor)
+  notes: Rounded value in the text. Table S1 gives the mean over the 83-qubit subset at the idle frequencies as 71.6 us
+    (standard deviation 13.8 us)
 - device: D1
   quantity: T2CPMG
   value: 58
   unit: us
   statistic: mean
-  data_location: Main text (introduction of Zuchongzhi 3.0)
+  data_location: Main text (Zuchongzhi 3.0 quantum processor)
+  notes: Rounded value in the text. Table S1 gives the mean over the 83-qubit subset at the idle frequencies as 57.8 us
+    (standard deviation 15.3 us). Pulse number not stated
+- device: D1
+  quantity: T1
+  value: 73.4
+  unit: us
+  statistic: median
+  data_location: Supplement Table S1
+  notes: Median over the 83-qubit subset at the idle frequencies (mean idle frequency 4.914 GHz)
+- device: D1
+  quantity: T2CPMG
+  value: 56.5
+  unit: us
+  statistic: median
+  data_location: Supplement Table S1
+  notes: Median over the 83-qubit subset at the idle frequencies. Pulse number not stated
+- device: D1
+  quantity: T1
+  value: 69.0
+  unit: us
+  statistic: mean
+  data_location: Supplement Fig. S2b
+  notes: Average T1 at the idle frequency over all 105 qubits, printed under the map (average f01 4.93 GHz in Fig. S2a)
 - device: D1
   quantity: F1Q
   value: 99.9
   unit: percent
   statistic: mean
   data_location: Abstract, main text, Fig. 2a
-  notes: Simultaneous Pauli error 0.10%
+  notes: Simultaneous Pauli error 0.10% in the text. Fig. 2a and Table S1 give the simultaneous XEB Pauli error over the
+    83 qubits as 0.97 per mille on average (median 0.88), with 28 ns gates
 - device: D1
   quantity: F2Q
   value: 99.62
   unit: percent
   statistic: mean
   data_location: Abstract, main text, Fig. 2b
-  notes: Pauli error 0.38%, iSWAP-like
+  notes: Pauli error 0.38%, iSWAP-like. Fig. 2b and Table S1 give 3.75 per mille on average (median 3.27), 45 ns gates
 - device: D1
   quantity: readout_error
   value: 0.82
@@ -77,3 +103,81 @@ measurements:
   data_location: Main text (average over 83 qubits), abstract (readout fidelity 99.18%)
   notes: The Fig. 2c caption gives an average readout error of 8.67 per mille for the same 83 qubits, a different
     number in the same version.
+- device: D1
+  quantity: readout_error
+  value: 0.867
+  unit: percent
+  statistic: mean
+  data_location: Fig. 2c caption, Supplement Table S1
+  notes: Printed as 8.67 per mille, average simultaneous readout error over the 83 qubits with active reset and 0-2
+    readout at a 400 us sampling interval. Table S1 splits it into 4.97 per mille for |0> and 12.37 per mille for |1>.
+    The main text and abstract give 0.82 percent instead
+pending_figures:
+- {figure: Supplement Fig. S2b, what: Map of T1 at the idle frequency for all 105 qubits, values printed on the map}
+- {figure: Supplement Fig. S4, what: Parameter distributions of the 83-qubit subset}
+- {figure: Fig. 2, what: Maps of single-qubit, two-qubit and readout errors for the 83 qubits, values printed on the maps}
+setups:
+- id: W1
+  devices: [D1]
+  data_location: Supplement Section I.B and Fig. S1
+  details: Dilution refrigerator with a modular high-density cable system, 2 x 12 semi-rigid cable modules above the mixing
+    chamber and flexible phase-stable cables with modular filters on it. 504 cables installed, 332 used. XY and Z control
+    are combined at room temperature, so one line carries both. Fridge make and base temperature not stated. Attenuator
+    values are read from the colour legend of Fig. S1 (0, 3, 10 and 20 dB). Parts drawn below the MC plate are put on
+    the mixing chamber stage. A bandpass filter before the room-temperature amplifier blocks the TWPA pump. Control and
+    readout follow Zuchongzhi 2.0 with a TWPA in place of the earlier near-quantum-limited amplifier.
+  lines:
+  - role: other
+    label: XY and Z control
+    parts:
+    - {stage: room_temperature, part: other, details: Adder combining Z pulses and XY microwaves}
+    - {stage: 50K, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 0}
+    - {stage: mxc, part: attenuator, dB: 0}
+    - {stage: mxc, part: ir_filter}
+  - role: readout_input
+    label: Readout in
+    parts:
+    - {stage: 50K, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+  - role: output
+    label: Readout out
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: directional_coupler, details: Couples the TWPA pump in}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 0}
+    - {stage: cold_plate, part: attenuator, dB: 0}
+    - {stage: still, part: attenuator, dB: 0}
+    - {stage: 4K, part: hemt}
+    - {stage: 4K, part: attenuator, dB: 0}
+    - {stage: 50K, part: attenuator, dB: 0}
+    - {stage: not_stated, part: bandpass_filter, details: Blocks the TWPA pump just before the room-temperature amplifier}
+    - {stage: room_temperature, part: amplifier}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 50K, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 0}
+    - {stage: cold_plate, part: attenuator, dB: 0}
+    - {stage: mxc, part: attenuator, dB: 0}
+    - {stage: mxc, part: lowpass_filter}
+  - role: flux
+    label: Z control
+    details: A separate Z line, drawn on the right of the figure
+    parts:
+    - {stage: 50K, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 0}
+    - {stage: mxc, part: attenuator, dB: 0}
+    - {stage: mxc, part: lowpass_filter}

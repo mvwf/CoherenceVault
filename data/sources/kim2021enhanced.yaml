@@ -3,20 +3,37 @@ citekey: kim2021enhanced
 institution: NICT
 key_variable: All-nitride epitaxial junction on Si
 curation:
-  source_read: arXiv abstract
-  source_version: arXiv:2103.07711v1
-  tier: D
+  source_read: Full text of the openly licensed published version (full pass, 2026-11-05, see logs/full_pass.csv)
+  source_version: VoR
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
 devices:
 - id: D1
-  type: other
+  type: flux_qubit
+  architecture: 2D
   base_metal: NbN
   substrate: Si with TiN buffer
   junction_stack: NbN/AlN/NbN
   junction_method: epitaxial
-  notes: Qubit design not stated in abstract
+  n_devices: 1
+  notes: One all-nitride capacitively shunted flux qubit, measured at its flux-insensitive point (Phi/Phi0 = 0.5) where
+    its frequency is lowest, 6.61 GHz. The type was corrected from other to flux_qubit after the full read.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    regime: Capacitively shunted flux qubit, EJ/h 140 GHz, EC/h 0.244 GHz, small-junction area ratio alpha 0.358 from the
+      spectrum fit
+    details: Three circular NbN/AlN/NbN junctions in the loop (two of 1.07 um and one of 0.645 um diameter after
+      fabrication, designed 1.08 and 0.70 um). The small junction is shunted by two rectangular NbN pads (CS estimated 52.8
+      fF, total 79.6 fF, junction capacitance 26.8 fF). Dispersive readout through a 6.0 mm half-wave NbN CPW resonator (10
+      um centre, 6 um gap, 9.796 GHz), vacuum Rabi splitting 120 MHz, coupling about 90 MHz, Purcell limit on T1 about
+      300 us.
+    data_location: Results (All-nitride C-shunt flux qubit, Spectroscopy), Methods (Device parameters), Fig. 1
+    source_version: VoR
   fabrication:
     data_location: Methods (Fabrication of all-nitride superconducting qubit, Device parameters, Experimental setup), Fig. 1
     source_version: VoR
@@ -59,10 +76,7 @@ devices:
       magnetic_shield: true
       details: Gold-plated copper holder covered by a three-layer shield, one aluminum-based superconducting and two
         mu-metal shields.
-    notes: Device is a capacitively shunted flux qubit with three NbN/AlN/NbN junctions (two of 1.07 um and one of 0.645 um
-      diameter after fabrication, designed 1.08 um and 0.70 um), shunt capacitance from two rectangular NbN pads, read out
-      through a lambda/2 NbN CPW resonator (6.0 mm, 10 um center, 6 um gap). No qubit block because the device type is
-      other.
+    notes: Device is a capacitively shunted flux qubit with three NbN/AlN/NbN junctions, see the qubit block.
 - id: D2
   type: josephson_junction
   architecture: 2D
@@ -109,6 +123,49 @@ devices:
       details: The SiO2 isolation layer is removed by etching with buffered hydrogen fluoride (BHF) just before measurement.
         Jc of test junctions did not change after the BHF etch.
     notes: Same wafer and process as D1.
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbN
+  substrate: Si with TiN buffer
+  n_devices: 1
+  notes: The half-wave NbN/TiN CPW readout resonator of the qubit (6.0 mm, 10 um centre, 6 um gap), measured at the qubit
+    flux bias 0.5. Loaded Q 1.405e4 from a Lorentzian fit (linewidth 0.697 MHz), insertion loss 0.461 dB.
+  fabrication:
+    data_location: Methods (Fabrication of all-nitride superconducting qubit, Device parameters, Experimental setup)
+    source_version: VoR
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 20
+      details: High-resistivity Si, stated as greater than 20 kOhm cm. Orientation from the Fig. 1e cross-section.
+    base_film:
+      material: NbN
+      deposition: dc_sputter
+      thickness_nm: 150
+      seed_layer: TiN (50 nm buffer)
+      details: Epitaxial NbN/AlN/NbN trilayer grown on the TiN buffer by dc-magnetron sputtering. Methods writes the stack as
+        NbN (200 nm)/AlN (about 1.8 nm)/NbN (150 nm), and the Fig. 1e cross-section shows the 150 nm NbN as the lower
+        (base) layer on TiN and the 200 nm NbN on top. The resonator and capacitor patterns are made in the lower NbN and
+        TiN. The 300 nm NbTiN wiring layer is also dc-magnetron sputtered. Methods cites refs. 27 and 37 for the process.
+    patterning:
+      lithography: stepper_optical
+      etch: dry_fluorine
+      details: Conventional photolithography with an i-line stepper (Canon FPA-3030i5+) and reactive ion etching with CF4
+        or CHF3. First the junctions are formed by etching the upper NbN and AlN, then the resonator and capacitor by etching
+        the lower NbN and TiN. A SiO2 isolation layer is deposited, planarized by CMP, contact holes opened, and the 300 nm
+        NbTiN wiring layer (chosen for its lower gap, Tc 14 to 14.5 K, to trap quasiparticles) is sputtered and patterned.
+    post_treatment:
+      steps: [boe]
+      details: The SiO2 isolation layer is removed by etching with buffered hydrogen fluoride (BHF) just before measurement.
+        Jc of test junctions did not change after the BHF etch.
+    packaging:
+      enclosure: Sample holder made of gold-plated copper, anchored to the mixing chamber
+      enclosure_material: other
+      magnetic_shield: true
+      details: Gold-plated copper holder covered by a three-layer shield, one aluminum-based superconducting and two
+        mu-metal shields.
+    notes: The readout resonator of the qubit chip, patterned in the lower NbN and TiN layers.
 measurements:
 - device: D1
   quantity: T1
@@ -116,12 +173,130 @@ measurements:
   unit: us
   statistic: reported
   data_location: Abstract
+  status: superseded
+  source_version: arXiv:2103.07711v1
 - device: D1
   quantity: T2E
   value: 21.5
   unit: us
   statistic: reported
   data_location: Abstract
+  status: superseded
+  source_version: arXiv:2103.07711v1
+- device: D1
+  quantity: T1
+  value: 16.3
+  unit: us
+  statistic: time_avg
+  data_location: Abstract, Results (Energy relaxation time), Fig. 3c
+  source_version: VoR
+  conditions: {temperature_mK: 10, freq_GHz: 6.61, flux_Phi0: 0.5}
+  notes: Centre of a Gaussian fit to 100 T1 values taken over 33 h, standard deviation 1.73 us.
+- device: D1
+  quantity: T2E
+  value: 21.5
+  unit: us
+  statistic: time_avg
+  data_location: Abstract, Results (Phase relaxation times), Fig. 4d
+  source_version: VoR
+  conditions: {temperature_mK: 10, freq_GHz: 6.61, flux_Phi0: 0.5}
+  notes: Centre of a Gaussian fit to 100 spin-echo values repeated with the T1 runs.
+- device: D1
+  quantity: T1
+  value: 18.25
+  unit: us
+  statistic: single
+  uncertainty: 0.91
+  data_location: Results (Energy relaxation time), Fig. 3a
+  source_version: VoR
+  conditions: {temperature_mK: 10, freq_GHz: 6.61, flux_Phi0: 0.5}
+  notes: Single exponential fit shown in Fig. 3a
+- device: D1
+  quantity: T2E
+  value: 23.2
+  unit: us
+  statistic: single
+  uncertainty: 5.21
+  data_location: Results (Phase relaxation times), Fig. 4b
+  source_version: VoR
+  conditions: {temperature_mK: 10, freq_GHz: 6.61, flux_Phi0: 0.5}
+- device: D1
+  quantity: T2R
+  value: 3.33
+  unit: us
+  statistic: single
+  uncertainty: 0.30
+  data_location: Results (Phase relaxation times), Fig. 4a
+  source_version: VoR
+  conditions: {temperature_mK: 10, freq_GHz: 6.61, flux_Phi0: 0.5}
+  notes: Ramsey with 5 MHz detuning
+- device: D1
+  quantity: T2R
+  value: 3.25
+  unit: us
+  statistic: time_avg
+  data_location: Results (Phase relaxation times), Fig. 4c
+  source_version: VoR
+  conditions: {temperature_mK: 10, freq_GHz: 6.61, flux_Phi0: 0.5}
+  notes: Centre of a Gaussian fit to 100 Ramsey values, standard deviation 0.44 us
+- device: D1
+  quantity: T1
+  value: 8
+  unit: us
+  statistic: min
+  data_location: Results (Energy relaxation time), Fig. 3b
+  source_version: VoR
+  conditions: {temperature_mK: 10, freq_GHz: 6.61, flux_Phi0: 0.5}
+  notes: Range of 100 T1 values over 33 h
+- device: D1
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: max
+  data_location: Results (Energy relaxation time), Fig. 3b
+  source_version: VoR
+  conditions: {temperature_mK: 10, freq_GHz: 6.61, flux_Phi0: 0.5}
+  notes: Range of 100 T1 values over 33 h
+- device: D1
+  quantity: T2R
+  value: 1.2
+  unit: us
+  statistic: min
+  data_location: Results (Phase relaxation times)
+  source_version: VoR
+  conditions: {temperature_mK: 10, freq_GHz: 6.61, flux_Phi0: 0.5}
+- device: D1
+  quantity: T2R
+  value: 4.4
+  unit: us
+  statistic: max
+  data_location: Results (Phase relaxation times)
+  source_version: VoR
+  conditions: {temperature_mK: 10, freq_GHz: 6.61, flux_Phi0: 0.5}
+- device: D1
+  quantity: T2E
+  value: 14
+  unit: us
+  statistic: min
+  data_location: Results (Phase relaxation times)
+  source_version: VoR
+  conditions: {temperature_mK: 10, freq_GHz: 6.61, flux_Phi0: 0.5}
+- device: D1
+  quantity: T2E
+  value: 41
+  unit: us
+  statistic: max
+  data_location: Results (Phase relaxation times)
+  source_version: VoR
+  conditions: {temperature_mK: 10, freq_GHz: 6.61, flux_Phi0: 0.5}
+- device: D1
+  quantity: Jc
+  value: 38.6
+  unit: A/cm2
+  statistic: fit_parameter
+  data_location: Results (Spectroscopy of qubit)
+  source_version: VoR
+  notes: Critical current density of the two larger qubit junctions that corresponds to the fitted EJ/h of 140 GHz.
 - device: D2
   quantity: Jc
   value: 40
@@ -141,3 +316,27 @@ measurements:
   source_version: VoR
   conditions: {temperature_mK: 4200}
   notes: Upper end of the stated range 40-48 A/cm2, test JJs at 4.2 K.
+- device: D3
+  quantity: Qi_SP
+  value: 2.72e+5
+  unit: '1'
+  statistic: single
+  data_location: Results (Spectroscopy of resonator), Fig. 2b
+  source_version: VoR
+  conditions: {temperature_mK: 10, freq_GHz: 9.796, power_dBm: -138, photon_number: 1, flux_Phi0: 0.5}
+  notes: Internal Q from the loaded Q and the measured insertion loss. The paper says -138 dBm corresponds to about one
+    photon.
+- device: D3
+  quantity: tan_delta
+  value: 3.68e-6
+  unit: '1'
+  statistic: reported
+  data_location: Results (Spectroscopy of resonator)
+  source_version: VoR
+  conditions: {freq_GHz: 9.796, power_dBm: -138}
+  notes: Loss tangent of the NbN resonator on Si as the paper states it, taken as 1/Qint (total resonator loss, not a
+    separated bulk value).
+pending_figures:
+- {figure: Fig. 3b, what: 100 T1 values of the qubit over 33 h}
+- {figure: Fig. 4c, what: Histogram of 100 Ramsey T2* values}
+- {figure: Fig. 4d, what: Histogram of 100 spin-echo T2 values}

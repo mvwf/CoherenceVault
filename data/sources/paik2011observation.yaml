@@ -44,25 +44,160 @@ devices:
       details: Four different cavities (A, B, C, D, Table I). Qubit mounted at the center of the cavity.
     notes: The paper gives no fabrication process beyond an aluminum transmon with a dipole antenna on c-plane sapphire
       and a single small aluminum Josephson junction.
+  sub_devices:
+  - {label: J1, physical: J1, cooldown: 1, attributes: {mode_freq_GHz: 6.808}, notes: 'Single junction, in cavity D'}
+  - {label: J1a, physical: J1, cooldown: 2, attributes: {mode_freq_GHz: 6.769}, notes: 'Single junction, J1 again after cycling to room temperature, cavity D'}
+  - {label: J2, attributes: {mode_freq_GHz: 7.772}, notes: 'Single junction, in cavity C'}
+  - {label: J3, attributes: {mode_freq_GHz: 7.058}, notes: 'Single junction, in cavity B'}
+  - {label: S, physical: S, cooldown: 1, attributes: {mode_freq_GHz: 7.625}, notes: 'SQUID, in cavity D'}
+  - {label: Sa, physical: S, cooldown: 2, attributes: {mode_freq_GHz: 7.43}, notes: 'SQUID, S again after cycling to room temperature, in cavity A'}
+- id: D2
+  type: cavity_3d
+  architecture: 3D rectangular waveguide cavity
+  base_metal: Al (alloy 6061 T6)
+  freq_GHz_min: 7.9835
+  freq_GHz_max: 8.06169
+  n_devices: 4
+  notes: Cavities A to D that host the qubits, TE101 mode near 8 GHz, mode volume about 3 cm3. Bare cavity frequencies from
+    Table I.
+  fabrication:
+    data_location: Main text p. 2 and Fig. 1b caption
+    packaging:
+      enclosure: Rectangular waveguide cavity machined in two halves from aluminum alloy 6061 T6
+      enclosure_material: al
 measurements:
 - device: D1
   quantity: T1
   value: 60
   unit: us
   statistic: best
-  data_location: Table
+  data_location: Table I (J1), Fig. 2a, Abstract
+  labels: [J1]
+  conditions: {temperature_mK: 10}
   notes: Range 20-60 us
 - device: D1
   quantity: T2R
   value: 20
   unit: us
   statistic: best
-  data_location: Table
+  data_location: Table I (J1a)
+  labels: [J1a]
+  conditions: {temperature_mK: 10}
   notes: Range 6-20 us
 - device: D1
   quantity: T2E
   value: 25
   unit: us
   statistic: best
-  data_location: Table
+  data_location: Table I (J1), Fig. 2b
+  labels: [J1]
+  conditions: {temperature_mK: 10}
   notes: Range 8-25 us
+- device: D1
+  quantity: Q
+  value: 2.0e+6
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 1
+  source_version: arXiv:1105.4652v4
+  conditions: {temperature_mK: 10}
+  notes: Stated dissipation quality factor omega01 T1; elsewhere the text gives 1 to 2 million for T1 of 25 to 50 us.
+- device: D1
+  quantity: x_qp
+  value: 5.0e-7
+  unit: '1'
+  statistic: bound
+  qualifier: <
+  data_location: Main text p. 3, Fig. 3
+  source_version: arXiv:1105.4652v4
+  notes: Upper bound on the normalized quasiparticle density implied by the low-temperature T1 (fewer than one quasiparticle
+    per cubic micron). The temperature dependence above about 130 mK fits a quasiparticle model with gap 194 ueV.
+- device: D2
+  quantity: Qi_SP
+  value: 2.0e+6
+  unit: '1'
+  statistic: min
+  data_location: Main text p. 2
+  source_version: arXiv:1105.4652v4
+  notes: Reproducible cavity quality factors of 2 to 5 million in the quantum regime (mean photon number below 1), with no
+    TLS-like power dependence. The text cites ref. 17 for these cavities.
+- device: D2
+  quantity: Qi_SP
+  value: 5.0e+6
+  unit: '1'
+  statistic: max
+  data_location: Main text p. 2
+  source_version: arXiv:1105.4652v4
+  notes: Upper end of the same range.
+- device: D2
+  quantity: T1
+  value: 50
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 2
+  source_version: arXiv:1105.4652v4
+  notes: Photon storage times above 50 us (data not shown).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [J1, 60]
+  - [J1a, 50]
+  - [J2, 25]
+  - [J3, 42]
+  - [S, 35]
+  - [Sa, 20]
+  method: table
+  data_location: Table I
+  source_version: arXiv:1105.4652v4
+  conditions: {temperature_mK: 10}
+  notes: Relaxation time of each qubit and cooldown.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [J1, 18]
+  - [J1a, 20]
+  - [J2, 15]
+  - [J3, 12]
+  - [S, 7.3]
+  - [Sa, 6]
+  method: table
+  data_location: Table I
+  source_version: arXiv:1105.4652v4
+  conditions: {temperature_mK: 10}
+  notes: Ramsey coherence time.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [J1, 25]
+  - [J1a, 24]
+  - [J2, 21]
+  - [J3, 12]
+  - [S, 11]
+  - [Sa, 8]
+  method: table
+  data_location: Table I
+  source_version: arXiv:1105.4652v4
+  conditions: {temperature_mK: 10}
+  notes: Spin-echo coherence time.
+pending_figures:
+- {figure: Fig. 2c, what: Qubit frequency of J1 from repeated Ramsey measurements over 23 h}
+- {figure: Fig. 3, what: T1, T2 and echo time and frequency shift against temperature up to 200 mK}
+- {figure: Fig. 1c, what: Cavity D transmission against power and frequency with qubit J1}

@@ -283,6 +283,13 @@ kreikebaum2019improving,W2,D4,Oxford DR200,14,cryoperm; other,1,input,readout bu
 kreikebaum2019improving,W2,D4,Oxford DR200,14,cryoperm; other,1,input,readout bus,,80,2,not_stated,ir_filter,,,,,Eccosorb,,,Supplementary material S2,arXiv:1909.09165v2
 kreikebaum2019improving,W2,D4,Oxford DR200,14,cryoperm; other,2,output,readout out,,,1,not_stated,isolator,,,,,,,About 80 dB of isolation in total,Supplementary material S2,arXiv:1909.09165v2
 kreikebaum2019improving,W2,D4,Oxford DR200,14,cryoperm; other,2,output,readout out,,,2,not_stated,hemt,,,,,,,,Supplementary material S2,arXiv:1909.09165v2
+lozano2022manufacturing,W1,D1 D2,,10,cryoperm,1,input,input,,,1,4K,attenuator,20,,,,,,,Methods (Resonator measurement setup),arXiv:2211.16437
+lozano2022manufacturing,W1,D1 D2,,10,cryoperm,1,input,input,,,2,cold_plate,attenuator,20,,,,,,0.1 K stage,Methods (Resonator measurement setup),arXiv:2211.16437
+lozano2022manufacturing,W1,D1 D2,,10,cryoperm,1,input,input,,,3,mxc,attenuator,20,,,,,,,Methods (Resonator measurement setup),arXiv:2211.16437
+lozano2022manufacturing,W1,D1 D2,,10,cryoperm,2,output,output,,,1,not_stated,isolator,,,,2,LNF-ISC4_8A,,,Methods (Resonator measurement setup),arXiv:2211.16437
+lozano2022manufacturing,W1,D1 D2,,10,cryoperm,2,output,output,,,2,not_stated,bandpass_filter,,,,,KBF-4/8-2S,,4 to 8 GHz,Methods (Resonator measurement setup),arXiv:2211.16437
+lozano2022manufacturing,W1,D1 D2,,10,cryoperm,2,output,output,,,3,4K,hemt,,,,,LNF-LNC4_8C,,,Methods (Resonator measurement setup),arXiv:2211.16437
+lozano2022manufacturing,W1,D1 D2,,10,cryoperm,2,output,output,,,4,room_temperature,amplifier,,,,,LNA-30-04000800-07-10P,,,Methods (Resonator measurement setup),arXiv:2211.16437
 mahuli2025improving,W1,D1 D2 D3,,10,,1,input,,,75,1,not_stated,attenuator,,,,,,,The paper gives only the 75 dB total input attenuation,Methods C (Resonator and Transmon Measurement),arXiv:2506.17474v2
 mahuli2025improving,W1,D1 D2 D3,,10,,2,output,,,,1,4K,hemt,,,,,,,,Methods C (Resonator and Transmon Measurement),arXiv:2506.17474v2
 mahuli2025improving,W1,D1 D2 D3,,10,,2,output,,,,2,room_temperature,amplifier,,,,,,,Room-temperature amplifier,Methods C (Resonator and Transmon Measurement),arXiv:2506.17474v2
@@ -626,7 +633,36 @@ wang2021hexagonal,W1,D1 D2 D3 D4,Bluefors XLD-1000,10,,3,output,output,,,4,mxc,l
 wang2021hexagonal,W1,D1 D2 D3 D4,Bluefors XLD-1000,10,,3,output,output,,,5,mxc,highpass_filter,,2,,,,,,Supplement Section 3 and Fig. S2,arXiv:2109.00015v2
 wang2021hexagonal,W1,D1 D2 D3 D4,Bluefors XLD-1000,10,,3,output,output,,,6,4K,hemt,,,,,LNF,,The text puts it on the 3 K stage,Supplement Section 3 and Fig. S2,arXiv:2109.00015v2
 wang2021hexagonal,W1,D1 D2 D3 D4,Bluefors XLD-1000,10,,3,output,output,,,7,room_temperature,amplifier,,,,,MITEQ,,,Supplement Section 3 and Fig. S2,arXiv:2109.00015v2
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,1,input,Input,,78,1,50K,attenuator,6,,,,,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,1,input,Input,,78,2,4K,attenuator,6,,,,,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,1,input,Input,,78,3,still,attenuator,6,,,,,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,1,input,Input,,78,4,cold_plate,attenuator,20,,,,,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,1,input,Input,,78,5,mxc,attenuator,20,,,,,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,1,input,Input,,78,6,mxc,attenuator,20,,,,,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,1,input,Input,,78,7,mxc,lowpass_filter,,8,,,,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,1,input,Input,,78,8,mxc,ir_filter,,,,,,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,2,output,Output,,,1,mxc,ir_filter,,,,,,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,2,output,Output,,,2,mxc,lowpass_filter,,8,,,,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,2,output,Output,,,3,mxc,attenuator,0,,,,,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,2,output,Output,,,4,mxc,circulator,,,,3,,,"4 to 8 GHz cryogenic circulators, called isolators in the text","Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,2,output,Output,,,5,mxc,attenuator,0,,,,,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,2,output,Output,,,6,4K,hemt,,,,,,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
+wang2021transmon,W1,D1 D2 D3 D4,,10,cryoperm; ir_shield,2,output,Output,,,7,room_temperature,amplifier,,,,,HWF112-30,,,"Supplementary Methods (Measurement setup), Supplementary Fig. 1",VoR
 weides2011coherence,W1,D1,,25,cryoperm; light_tight,1,output,,,,1,4K,hemt,,,,,,,,Main text p. 2,arXiv:1111.5083v3
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,1,input,Input,,49,1,4K,attenuator,20,,,,XMA,,,Supplementary Note 2 and Supplementary Fig. 2c,VoR
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,1,input,Input,,49,2,still,attenuator,6,,,,XMA,,,Supplementary Note 2 and Supplementary Fig. 2c,VoR
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,1,input,Input,,49,3,mxc,attenuator,23,,,,XMA,,,Supplementary Note 2 and Supplementary Fig. 2c,VoR
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,1,input,Input,,49,4,mxc,highpass_filter,,4,,,RLC F-18948,,,Supplementary Note 2 and Supplementary Fig. 2c,VoR
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,1,input,Input,,49,5,mxc,lowpass_filter,,12.4,,,RLC L-3615,,,Supplementary Note 2 and Supplementary Fig. 2c,VoR
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,1,input,Input,,49,6,mxc,switch,,,,,,,,Supplementary Note 2 and Supplementary Fig. 2c,VoR
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,2,output,Output,,,1,mxc,switch,,,,,,,,Supplementary Note 2 and Supplementary Fig. 2c,VoR
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,2,output,Output,,,2,mxc,highpass_filter,,4,,,RLC F-18948,,,Supplementary Note 2 and Supplementary Fig. 2c,VoR
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,2,output,Output,,,3,mxc,lowpass_filter,,12.4,,,RLC L-3615,,,Supplementary Note 2 and Supplementary Fig. 2c,VoR
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,2,output,Output,,,4,mxc,isolator,,,,3,Quinstar/Pamtech CWJ1019KS414,,,Supplementary Note 2 and Supplementary Fig. 2c,VoR
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,2,output,Output,,,5,not_stated,dc_block,,,,,,,Drawn between the still and 3 K plates just before the amplifier,Supplementary Note 2 and Supplementary Fig. 2c,VoR
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,2,output,Output,,,6,4K,amplifier,,,30,,JPL/Caltech cryogenic amplifier,,"1 to 12 GHz cryogenic preamplifier on the 3 K stage, type not named",Supplementary Note 2 and Supplementary Fig. 2c,VoR
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,2,output,Output,,,7,room_temperature,amplifier,,,43,,MITEQ AMF-5D-00101200-23-10P,,,Supplementary Note 2 and Supplementary Fig. 2c,VoR
+yan2015flux,W1,D1,Leiden Cryogenics CF-450,15,superconducting_shield; cryoperm,3,flux,coil bias,,,1,not_stated,lowpass_filter,,,,,,,RC filter with about 100 kHz cutoff on twisted pairs,Supplementary Note 2 and Supplementary Fig. 2c,VoR
 yang2026real,W1,D1,BlueFors XLD400,,,1,drive,qubit drive,,,1,room_temperature,amplifier,,,,,Mini-Circuits ZVE-3W-83+,,,"Appendix A 1, Fig. S1",arXiv:2610.34485v1
 yang2026real,W1,D1,BlueFors XLD400,,,1,drive,qubit drive,,,2,4K,attenuator,10,,,,,,,"Appendix A 1, Fig. S1",arXiv:2610.34485v1
 yang2026real,W1,D1,BlueFors XLD400,,,1,drive,qubit drive,,,3,still,attenuator,20,,,,,,,"Appendix A 1, Fig. S1",arXiv:2610.34485v1

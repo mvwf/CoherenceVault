@@ -5,50 +5,304 @@ key_variable: Seedless alpha-Ta on Si wafers
 curation:
   source_read: arXiv abstract
   source_version: arXiv:2211.16437
-  tier: D
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
 devices:
 - id: D1
   type: resonator_cpw
+  architecture: 2D
   base_metal: Ta
   base_metal_phase: alpha
-  substrate: Si
+  substrate: Si (100), high resistivity, 300 mm
+  freq_GHz_min: 4
+  freq_GHz_max: 8
+  n_devices: 6
+  notes: Six reference chips (as fabricated, no HF), one per film temperature and sample holder, eight hanger CPW
+    resonators per chip (10 um centre trace, 4.5 um gap, 4 to 8 GHz).
   fabrication:
-    data_location: Sec. 2 (Characterization of alpha-tantalum films), Sec. 3 (Resonator microwave characterization), Sec. 4
-      (Resonator interface characterization)
-    source_version: VoR
-    facility: 300 mm fabrication facility
+    data_location: Methods (Resonator fabrication), Results (Characterization of alpha tantalum films, Resonator measurement)
+    source_version: arXiv:2211.16437v2
+    facility: imec 300 mm fabrication facility
     substrate:
       material: si
+      orientation: (100)
+      resistivity_kohm_cm: 3
+      thickness_um: 775
       wafer_diameter_mm: 300
       preparation: [hf_dip]
-      details: Pristine 300 mm Si wafers, HF-cleaned before Ta deposition. The paper notes negligible oxide growth between the
-        HF clean and the metal deposition.
+      details: High-resistivity (above 3 kOhm cm) wafers dipped 30 s in 2% HF to remove the native oxide before loading. EDS
+        shows no oxygen at the Ta-Si interface.
     base_film:
       material: Ta
       phase: alpha
       deposition: sputter
       thickness_nm: 100
       seed_layer: none
-      details: Nominal 100 nm, polycrystalline alpha-Ta sputtered directly on Si at 400 C, 450 C and 500 C (ref. 49).
-        Chips from all three films are lumped in this device entry, so deposition_temp_C is left out.
+      details: PVD sputtered with the substrate at 400 C, 450 C or 500 C (one film each, chips of all three are in this
+        entry). Polycrystalline alpha phase by XRD, no beta peaks. The 400 C film has a 2.8 nm native oxide as deposited,
+        room-temperature resistivity 14.66 uOhm cm and Tc about 2.9 K. A 4 to 5 nm Si-Ta intermixed layer forms at the
+        interface.
     patterning:
-      etch: other
-      details: Industry-standard 300 mm processes with subtractive dry etching similar to ref. 54 (the etch chemistry is not
-        stated). A SiO2 hard mask protects the top metal surface during the post-etch oxygen plasma clean. Gap 4.5 um, center
-        trace 10 um.
+      lithography: ebeam
+      etch: dry_chlorine
+      details: C and SiO2 hard mask patterned by e-beam lithography, Cl2/CH2F2 reactive ion etch. After patterning the top
+        Ta oxide is 3.7 nm and the sidewall oxide about 6 nm (400 C film), and the substrate-air SiO2 about 2.5 nm.
     post_treatment:
-      steps: [oxygen_ash]
-      details: Oxygen plasma after the metal etch to clean post-etch residues (side walls exposed, top under the SiO2 hard
-        mask), then a second oxygen plasma on individual chips after the protective dicing resist is removed. Reference chips
-        stop here. HF-treated chips (three of the six) then get 60 s in 5.5% HF, the treatment of Verjauw et al. (ref. 36), no
-        more than 12 h before packaging and cooldown, stored in N2 meanwhile. The HF step differs between chips of this
-        entry and is left out of steps.
+      steps: [solvent_clean, oxygen_plasma]
+      details: After dicing under protective resist, 5 min sonication each in 50 C acetone and room-temperature IPA, then
+        2 min O2 plasma. Reference chips get no further treatment.
     packaging:
+      enclosure: Aluminium sample holders A (chips glued) and B (chips pressed, optimized against residual magnetic field)
+      enclosure_material: al
+      magnetic_shield: true
       wirebonded: true
-      details: Measured at 10 mK in a dilution refrigerator. No package details stated.
-    notes: All authors are at imec, but the paper names the facility only as a 300 mm fabrication facility.
-measurements: []
-notes: Qualitative source. No numeric values in the version read. Re-extract from full text.
+      details: Non-magnetic connectors, Cryoperm shield, holders on the mixing chamber plate.
+  sub_devices:
+  - {label: 400C-A, attributes: {surface_treatment: native, packaging: sample holder A}, notes: 'Ta film sputtered at 400 C, reference chip in sample holder A'}
+  - {label: 400C-B, attributes: {surface_treatment: native, packaging: sample holder B}, notes: 'Ta film sputtered at 400 C, reference chip in sample holder B'}
+  - {label: 450C-A, attributes: {surface_treatment: native, packaging: sample holder A}, notes: 'Ta film sputtered at 450 C, reference chip in sample holder A'}
+  - {label: 450C-B, attributes: {surface_treatment: native, packaging: sample holder B}, notes: 'Ta film sputtered at 450 C, reference chip in sample holder B'}
+  - {label: 500C-A, attributes: {surface_treatment: native, packaging: sample holder A}, notes: 'Ta film sputtered at 500 C, reference chip in sample holder A'}
+  - {label: 500C-B, attributes: {surface_treatment: native, packaging: sample holder B}, notes: 'Ta film sputtered at 500 C, reference chip in sample holder B'}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: Si (100), high resistivity, 300 mm
+  freq_GHz_min: 4
+  freq_GHz_max: 8
+  n_devices: 6
+  notes: Six HF-treated chips, same design and films as D1. XPS shows the HF step cuts the Ta oxide by 15 to 18% and removes
+    the substrate-air SiO2.
+  fabrication:
+    data_location: Methods (Resonator fabrication), Results (Characterization of alpha tantalum films, Resonator measurement)
+    source_version: arXiv:2211.16437v2
+    facility: imec 300 mm fabrication facility
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 3
+      thickness_um: 775
+      wafer_diameter_mm: 300
+      preparation: [hf_dip]
+      details: High-resistivity (above 3 kOhm cm) wafers dipped 30 s in 2% HF to remove the native oxide before loading. EDS
+        shows no oxygen at the Ta-Si interface.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      thickness_nm: 100
+      seed_layer: none
+      details: PVD sputtered with the substrate at 400 C, 450 C or 500 C (one film each, chips of all three are in this
+        entry). Polycrystalline alpha phase by XRD, no beta peaks. The 400 C film has a 2.8 nm native oxide as deposited,
+        room-temperature resistivity 14.66 uOhm cm and Tc about 2.9 K. A 4 to 5 nm Si-Ta intermixed layer forms at the
+        interface.
+    patterning:
+      lithography: ebeam
+      etch: dry_chlorine
+      details: C and SiO2 hard mask patterned by e-beam lithography, Cl2/CH2F2 reactive ion etch. After patterning the top
+        Ta oxide is 3.7 nm and the sidewall oxide about 6 nm (400 C film), and the substrate-air SiO2 about 2.5 nm.
+    post_treatment:
+      steps: [solvent_clean, oxygen_plasma, hf_dip]
+      details: After dicing under protective resist, 5 min sonication each in 50 C acetone and room-temperature IPA, then
+        2 min O2 plasma. HF-treated chips then get 60 s in 10 vol% HF (the Verjauw et al. treatment) no more than 12 h before
+        cooldown, kept in N2 apart from mounting and bonding.
+    packaging:
+      enclosure: Aluminium sample holders A (chips glued) and B (chips pressed, optimized against residual magnetic field)
+      enclosure_material: al
+      magnetic_shield: true
+      wirebonded: true
+      details: Non-magnetic connectors, Cryoperm shield, holders on the mixing chamber plate.
+  sub_devices:
+  - {label: 400C-A, attributes: {packaging: sample holder A}, notes: 'Ta film sputtered at 400 C, HF-treated chip in sample holder A'}
+  - {label: 400C-B, attributes: {packaging: sample holder B}, notes: 'Ta film sputtered at 400 C, HF-treated chip in sample holder B'}
+  - {label: 450C-A, attributes: {packaging: sample holder A}, notes: 'Ta film sputtered at 450 C, HF-treated chip in sample holder A'}
+  - {label: 450C-B, attributes: {packaging: sample holder B}, notes: 'Ta film sputtered at 450 C, HF-treated chip in sample holder B'}
+  - {label: 500C-A, attributes: {packaging: sample holder A}, notes: 'Ta film sputtered at 500 C, HF-treated chip in sample holder A'}
+  - {label: 500C-B, attributes: {packaging: sample holder B}, notes: 'Ta film sputtered at 500 C, HF-treated chip in sample holder B'}
+measurements:
+- device: D1
+  quantity: Qi_LP
+  value: 4.0e+5
+  unit: '1'
+  statistic: min
+  data_location: Results (Resonator measurement), Fig. 3b
+  conditions: {temperature_mK: 10}
+  notes: Lowest chip-mean low-power Qi of the six reference chips. Holder B chips are higher.
+- device: D1
+  quantity: Qi_LP
+  value: 8.0e+5
+  unit: '1'
+  statistic: max
+  data_location: Results (Resonator measurement), Fig. 3b
+  conditions: {temperature_mK: 10}
+  notes: Highest chip-mean low-power Qi of the reference chips.
+- device: D1
+  quantity: Qi_HP
+  value: 8.0e+5
+  unit: '1'
+  statistic: min
+  data_location: Results (Resonator measurement), Fig. 3c
+  labels: [400C-A, 450C-A, 500C-A]
+  conditions: {temperature_mK: 10}
+  notes: Chip-mean high-power Qi range of reference chips in holder A, lower end.
+- device: D1
+  quantity: Qi_HP
+  value: 2.0e+6
+  unit: '1'
+  statistic: max
+  data_location: Results (Resonator measurement), Fig. 3c
+  labels: [400C-A, 450C-A, 500C-A]
+  conditions: {temperature_mK: 10}
+  notes: Upper end of the same holder A range.
+- device: D1
+  quantity: Qi_HP
+  value: 2.4e+7
+  unit: '1'
+  statistic: min
+  data_location: Results (Resonator measurement), Fig. 3c
+  labels: [400C-B, 450C-B, 500C-B]
+  conditions: {temperature_mK: 10}
+  notes: Chip-mean high-power Qi range of reference chips in holder B (better magnetic shielding), lower end.
+- device: D1
+  quantity: Qi_HP
+  value: 2.8e+7
+  unit: '1'
+  statistic: max
+  data_location: Results (Resonator measurement), Fig. 3c
+  labels: [400C-B, 450C-B, 500C-B]
+  conditions: {temperature_mK: 10}
+  notes: Upper end of the same holder B range.
+- device: D2
+  quantity: Qi_LP
+  value: 1.0e+6
+  unit: '1'
+  statistic: min
+  data_location: Results (Resonator measurement), Fig. 3b
+  conditions: {temperature_mK: 10}
+  notes: Lowest chip-mean low-power Qi of the six HF-treated chips.
+- device: D2
+  quantity: Qi_LP
+  value: 2.5e+6
+  unit: '1'
+  statistic: max
+  data_location: Results (Resonator measurement), Fig. 3b
+  conditions: {temperature_mK: 10}
+  notes: Highest chip-mean low-power Qi of the HF-treated chips, holder B chips show a larger spread.
+- device: D2
+  quantity: Qi_LP
+  value: 4.4e+6
+  unit: '1'
+  statistic: max_single
+  data_location: Discussion
+  conditions: {temperature_mK: 10}
+  notes: Best single-resonator low-power Qi of the work, on an HF-treated chip.
+- device: D2
+  quantity: Qi_HP
+  value: 1.6e+6
+  unit: '1'
+  statistic: min
+  data_location: Results (Resonator measurement), Fig. 3c
+  labels: [400C-A, 450C-A, 500C-A]
+  conditions: {temperature_mK: 10}
+  notes: Chip-mean high-power Qi range of HF-treated chips in holder A, lower end.
+- device: D2
+  quantity: Qi_HP
+  value: 1.8e+6
+  unit: '1'
+  statistic: max
+  data_location: Results (Resonator measurement), Fig. 3c
+  labels: [400C-A, 450C-A, 500C-A]
+  conditions: {temperature_mK: 10}
+  notes: Upper end of the same holder A range.
+- device: D2
+  quantity: Qi_HP
+  value: 1.8e+7
+  unit: '1'
+  statistic: min
+  data_location: Results (Resonator measurement), Fig. 3c
+  labels: [400C-B, 450C-B, 500C-B]
+  conditions: {temperature_mK: 10}
+  notes: Chip-mean high-power Qi range of HF-treated chips in holder B, lower end.
+- device: D2
+  quantity: Qi_HP
+  value: 3.4e+7
+  unit: '1'
+  statistic: max
+  data_location: Results (Resonator measurement), Fig. 3c
+  labels: [400C-B, 450C-B, 500C-B]
+  conditions: {temperature_mK: 10}
+  notes: Upper end of the same holder B range.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err]
+  points:
+  - [400C-A, 1.06e-6, 0.48e-6]
+  - [400C-B, 1.04e-6, 0.34e-6]
+  - [450C-A, 1.06e-6, 0.23e-6]
+  - [450C-B, 1.13e-6, 0.3e-6]
+  - [500C-A, 1.14e-6, 0.21e-6]
+  - [500C-B, 1.13e-6, 0.2e-6]
+  method: table
+  data_location: Table 1
+  conditions: {temperature_mK: 10}
+  notes: Weighted mean over the chip's resonators of the TLS loss F tan(delta0) from the power-dependence fit (Eq. 1),
+    printed in units of 1e-6. Simulated totals in the same table are 0.93, 0.93 and 0.98e-6 (reference) and 0.27, 0.27 and
+    0.29e-6 (HF) for the 400, 450 and 500 C films.
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err]
+  points:
+  - [400C-A, 0.4e-6, 0.09e-6]
+  - [400C-B, 0.44e-6, 0.15e-6]
+  - [450C-A, 0.4e-6, 0.14e-6]
+  - [450C-B, 0.28e-6, 0.1e-6]
+  - [500C-A, 0.35e-6, 0.09e-6]
+  - [500C-B, 0.36e-6, 0.07e-6]
+  method: table
+  data_location: Table 1
+  conditions: {temperature_mK: 10}
+  notes: Weighted mean over the chip's resonators of the TLS loss F tan(delta0) from the power-dependence fit (Eq. 1),
+    printed in units of 1e-6. Simulated totals in the same table are 0.93, 0.93 and 0.98e-6 (reference) and 0.27, 0.27 and
+    0.29e-6 (HF) for the 400, 450 and 500 C films.
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 10
+  shielding: [cryoperm]
+  data_location: Methods (Resonator measurement setup)
+  details: Standard dilution-refrigerator setup. The two output isolators give about 40 dB reverse isolation in total.
+    Their stage and the band-pass filter stage are not stated.
+  lines:
+  - role: input
+    label: input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20, details: 0.1 K stage}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    label: output
+    parts:
+    - {stage: not_stated, part: isolator, count: 2, model: LNF-ISC4_8A}
+    - {stage: not_stated, part: bandpass_filter, model: KBF-4/8-2S, details: 4 to 8 GHz}
+    - {stage: 4K, part: hemt, model: LNF-LNC4_8C}
+    - {stage: room_temperature, part: amplifier, model: LNA-30-04000800-07-10P}
+pending_figures:
+- {figure: Fig. 3a, what: Qi against mean photon number for reference and HF-treated 450 C chips in holder B with TLS fits}
+- {figure: Fig. 3b, what: Box plots of per-resonator low-power Qi for every chip}
+- {figure: Fig. 3c, what: Box plots of per-resonator high-power Qi for every chip}
+- {figure: Fig. 4a, what: Box plots of per-resonator F tan(delta0) for every chip}
+- {figure: Supplementary Fig. S4, what: Qi against photon number for all chips and both holders}
+- {figure: Supplementary Fig. S5, what: TLS fit parameters b, critical photon number and power-independent loss per chip}

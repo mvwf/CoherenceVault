@@ -5,7 +5,7 @@ key_variable: Fluorine-based wet etches before and after junction fabrication
 curation:
   source_read: arXiv abstract
   source_version: arXiv:2507.08089v1
-  tier: D
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -15,7 +15,9 @@ devices:
   architecture: 2D
   base_metal: Al
   substrate: Si
-  notes: Best-performing process
+  n_devices: 48
+  notes: Best-performing process, Process E of Table I (pad etch, pre-JJ Ar ion mill, no straps). 42 of 48 qubits included in
+    the T1 dataset.
   qubit:
     tunability: fixed_frequency
     junction_config: single_junction
@@ -76,16 +78,422 @@ devices:
       wirebonded: true
       details: Thermally anchored to the mixing chamber stage of a dilution refrigerator at 10 to 15 mK. Four
         functionally equivalent refrigerators were used.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  n_devices: 60
+  notes: Process POR of Table I (the process of record, no pre-JJ wet treatment, pre-JJ Ar ion mill, no straps). 59/60 qubits included in the T1 dataset.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: single_pad
+    readout: planar_resonator
+    details: Six uncoupled, single-ended transmons per chip with a large island-to-ground gap (130 um on all sides except
+      30 um where the JJ sits). Each has a dedicated readout resonator coupled to a common feedline in a hanger geometry.
+      Target Jc about 1 uA/um2 with JJ lengths of 100 to 150 nm and a fixed 200 nm overlap, giving qubit frequencies of
+      3 to 3.5 GHz.
+    data_location: Sections II and III, Fig. 3a caption
+  fabrication:
+    data_location: Section II (Qubit fabrication), Fig. 2, Section III, Appendices A and B
+    substrate:
+      material: si
+      orientation: (100)
+      grade: Undoped float-zone, prime grade, double-side polished
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 50
+      preparation: [piranha, hf_dip]
+      details: Resistivity stated as > 10 kOhm cm. 50:50 H2SO4:H2O2 piranha for 15 min, then a 2 min dip in 1:49 HF:H2O
+        to remove the native oxide.
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 250
+      details: Deposited at ultra-high vacuum in an MBE system.
+    patterning:
+      lithography: other
+      etch: wet
+      details: Optical lithography (tool not stated) with Merck AZ1512, wet etch in Transene Aluminum Etchant Type A,
+        stripped in room-temperature acetone. Ti/Pt (20 nm/100 nm) e-beam alignment marks by liftoff in Remover 1165.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550SL3
+      ion_clean: true
+      bandage: false
+      oxidation: Static oxidation in a separate chamber with pure semiconductor-grade oxygen to a dose for the target Jc,
+        then a controlled capping oxidation after the counter-electrode
+      details: Process POR of Table I. No pre-JJ wet treatment. In vacuo Ar ion mill (175 V grid, 50 mA, 75 s) before the junction deposition, no straps. Junction resist stack, Ge Dolan mask, 30 nm and 160 nm Al with static oxidation and capping oxidation as in D1. Liftoff in acetone at 50 C.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Photolithography-defined Al air-bridges come last. Wafers are diced under a protective resist coating,
+        removed with acetone and IPA before packaging.
+    packaging:
+      enclosure: Two-port microwave package machined from 6061 Al, signals routed via Au-patterned alumina interposers
+      enclosure_material: al
+      wirebonded: true
+      details: Thermally anchored to the mixing chamber stage of a dilution refrigerator at 10 to 15 mK. Four
+        functionally equivalent refrigerators were used.
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  n_devices: 12
+  notes: Process A of Table I (1% HF treatment, no Ar ion mill, large straps). 9/12 qubits included in the T1 dataset.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: single_pad
+    readout: planar_resonator
+    details: Six uncoupled, single-ended transmons per chip with a large island-to-ground gap (130 um on all sides except
+      30 um where the JJ sits). Each has a dedicated readout resonator coupled to a common feedline in a hanger geometry.
+      Target Jc about 1 uA/um2 with JJ lengths of 100 to 150 nm and a fixed 200 nm overlap, giving qubit frequencies of
+      3 to 3.5 GHz.
+    data_location: Sections II and III, Fig. 3a caption
+  fabrication:
+    data_location: Section II (Qubit fabrication), Fig. 2, Section III, Appendices A and B
+    substrate:
+      material: si
+      orientation: (100)
+      grade: Undoped float-zone, prime grade, double-side polished
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 50
+      preparation: [piranha, hf_dip]
+      details: Resistivity stated as > 10 kOhm cm. 50:50 H2SO4:H2O2 piranha for 15 min, then a 2 min dip in 1:49 HF:H2O
+        to remove the native oxide.
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 250
+      details: Deposited at ultra-high vacuum in an MBE system.
+    patterning:
+      lithography: other
+      etch: wet
+      details: Optical lithography (tool not stated) with Merck AZ1512, wet etch in Transene Aluminum Etchant Type A,
+        stripped in room-temperature acetone. Ti/Pt (20 nm/100 nm) e-beam alignment marks by liftoff in Remover 1165.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550SL3
+      ion_clean: false
+      bandage: true
+      oxidation: Static oxidation in a separate chamber with pure semiconductor-grade oxygen to a dose for the target Jc,
+        then a controlled capping oxidation after the counter-electrode
+      details: Process A of Table I. Pre-JJ dip in 1:100 HF:H2O for 60 s with agitation, which removes the exposed base Al, so large 14 x 14 um Al straps (300 nm, normal-incidence e-beam evaporation after an in vacuo Ar mill, liftoff in heated acetone) connect the junction. No pre-JJ ion mill. Junction resist stack, Ge Dolan mask, 30 nm and 160 nm Al with static oxidation and capping oxidation as in D1. Liftoff in acetone at 50 C.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Photolithography-defined Al air-bridges come last. Wafers are diced under a protective resist coating,
+        removed with acetone and IPA before packaging.
+    packaging:
+      enclosure: Two-port microwave package machined from 6061 Al, signals routed via Au-patterned alumina interposers
+      enclosure_material: al
+      wirebonded: true
+      details: Thermally anchored to the mixing chamber stage of a dilution refrigerator at 10 to 15 mK. Four
+        functionally equivalent refrigerators were used.
+- id: D4
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  n_devices: 18
+  notes: Process B of Table I (1% HF treatment, pre-JJ Ar ion mill, large straps). 16/18 qubits included in the T1 dataset.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: single_pad
+    readout: planar_resonator
+    details: Six uncoupled, single-ended transmons per chip with a large island-to-ground gap (130 um on all sides except
+      30 um where the JJ sits). Each has a dedicated readout resonator coupled to a common feedline in a hanger geometry.
+      Target Jc about 1 uA/um2 with JJ lengths of 100 to 150 nm and a fixed 200 nm overlap, giving qubit frequencies of
+      3 to 3.5 GHz.
+    data_location: Sections II and III, Fig. 3a caption
+  fabrication:
+    data_location: Section II (Qubit fabrication), Fig. 2, Section III, Appendices A and B
+    substrate:
+      material: si
+      orientation: (100)
+      grade: Undoped float-zone, prime grade, double-side polished
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 50
+      preparation: [piranha, hf_dip]
+      details: Resistivity stated as > 10 kOhm cm. 50:50 H2SO4:H2O2 piranha for 15 min, then a 2 min dip in 1:49 HF:H2O
+        to remove the native oxide.
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 250
+      details: Deposited at ultra-high vacuum in an MBE system.
+    patterning:
+      lithography: other
+      etch: wet
+      details: Optical lithography (tool not stated) with Merck AZ1512, wet etch in Transene Aluminum Etchant Type A,
+        stripped in room-temperature acetone. Ti/Pt (20 nm/100 nm) e-beam alignment marks by liftoff in Remover 1165.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550SL3
+      ion_clean: true
+      bandage: true
+      oxidation: Static oxidation in a separate chamber with pure semiconductor-grade oxygen to a dose for the target Jc,
+        then a controlled capping oxidation after the counter-electrode
+      details: Process B of Table I. Pre-JJ dip in 1:100 HF:H2O for 60 s, then in vacuo Ar ion mill before the junction deposition, plus large 14 x 14 um Al straps (300 nm, after an Ar mill). Junction resist stack, Ge Dolan mask, 30 nm and 160 nm Al with static oxidation and capping oxidation as in D1. Liftoff in acetone at 50 C.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Photolithography-defined Al air-bridges come last. Wafers are diced under a protective resist coating,
+        removed with acetone and IPA before packaging.
+    packaging:
+      enclosure: Two-port microwave package machined from 6061 Al, signals routed via Au-patterned alumina interposers
+      enclosure_material: al
+      wirebonded: true
+      details: Thermally anchored to the mixing chamber stage of a dilution refrigerator at 10 to 15 mK. Four
+        functionally equivalent refrigerators were used.
+- id: D5
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  n_devices: 30
+  notes: Process C of Table I (Pad etch, no Ar ion mill, straps). 28/30 qubits included in the T1 dataset.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: single_pad
+    readout: planar_resonator
+    details: Six uncoupled, single-ended transmons per chip with a large island-to-ground gap (130 um on all sides except
+      30 um where the JJ sits). Each has a dedicated readout resonator coupled to a common feedline in a hanger geometry.
+      Target Jc about 1 uA/um2 with JJ lengths of 100 to 150 nm and a fixed 200 nm overlap, giving qubit frequencies of
+      3 to 3.5 GHz.
+    data_location: Sections II and III, Fig. 3a caption
+  fabrication:
+    data_location: Section II (Qubit fabrication), Fig. 2, Section III, Appendices A and B
+    substrate:
+      material: si
+      orientation: (100)
+      grade: Undoped float-zone, prime grade, double-side polished
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 50
+      preparation: [piranha, hf_dip]
+      details: Resistivity stated as > 10 kOhm cm. 50:50 H2SO4:H2O2 piranha for 15 min, then a 2 min dip in 1:49 HF:H2O
+        to remove the native oxide.
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 250
+      details: Deposited at ultra-high vacuum in an MBE system.
+    patterning:
+      lithography: other
+      etch: wet
+      details: Optical lithography (tool not stated) with Merck AZ1512, wet etch in Transene Aluminum Etchant Type A,
+        stripped in room-temperature acetone. Ti/Pt (20 nm/100 nm) e-beam alignment marks by liftoff in Remover 1165.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550SL3
+      ion_clean: false
+      bandage: true
+      oxidation: Static oxidation in a separate chamber with pure semiconductor-grade oxygen to a dose for the target Jc,
+        then a controlled capping oxidation after the counter-electrode
+      details: Process C of Table I. Pre-JJ pad etch (Transene Silox Vapox III) for 10 s, no pre-JJ ion mill, Al straps (300 nm after an Ar mill; Fig. B.1b shows the large 14 x 14 um strap for this combination). Junction resist stack, Ge Dolan mask, 30 nm and 160 nm Al with static oxidation and capping oxidation as in D1. Liftoff in acetone at 50 C.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Photolithography-defined Al air-bridges come last. Wafers are diced under a protective resist coating,
+        removed with acetone and IPA before packaging.
+    packaging:
+      enclosure: Two-port microwave package machined from 6061 Al, signals routed via Au-patterned alumina interposers
+      enclosure_material: al
+      wirebonded: true
+      details: Thermally anchored to the mixing chamber stage of a dilution refrigerator at 10 to 15 mK. Four
+        functionally equivalent refrigerators were used.
+- id: D6
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  n_devices: 36
+  notes: Process D of Table I (Pad etch, pre-JJ Ar ion mill, straps). 28/36 qubits included in the T1 dataset.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: single_pad
+    readout: planar_resonator
+    details: Six uncoupled, single-ended transmons per chip with a large island-to-ground gap (130 um on all sides except
+      30 um where the JJ sits). Each has a dedicated readout resonator coupled to a common feedline in a hanger geometry.
+      Target Jc about 1 uA/um2 with JJ lengths of 100 to 150 nm and a fixed 200 nm overlap, giving qubit frequencies of
+      3 to 3.5 GHz.
+    data_location: Sections II and III, Fig. 3a caption
+  fabrication:
+    data_location: Section II (Qubit fabrication), Fig. 2, Section III, Appendices A and B
+    substrate:
+      material: si
+      orientation: (100)
+      grade: Undoped float-zone, prime grade, double-side polished
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 50
+      preparation: [piranha, hf_dip]
+      details: Resistivity stated as > 10 kOhm cm. 50:50 H2SO4:H2O2 piranha for 15 min, then a 2 min dip in 1:49 HF:H2O
+        to remove the native oxide.
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 250
+      details: Deposited at ultra-high vacuum in an MBE system.
+    patterning:
+      lithography: other
+      etch: wet
+      details: Optical lithography (tool not stated) with Merck AZ1512, wet etch in Transene Aluminum Etchant Type A,
+        stripped in room-temperature acetone. Ti/Pt (20 nm/100 nm) e-beam alignment marks by liftoff in Remover 1165.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550SL3
+      ion_clean: true
+      bandage: true
+      oxidation: Static oxidation in a separate chamber with pure semiconductor-grade oxygen to a dose for the target Jc,
+        then a controlled capping oxidation after the counter-electrode
+      details: Process D of Table I. Pre-JJ pad etch for 10 s, in vacuo Ar ion mill, then Al straps (300 nm after an Ar mill; Fig. B.1d shows the standard 6 x 14 um strap for this combination). Junction resist stack, Ge Dolan mask, 30 nm and 160 nm Al with static oxidation and capping oxidation as in D1. Liftoff in acetone at 50 C.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Photolithography-defined Al air-bridges come last. Wafers are diced under a protective resist coating,
+        removed with acetone and IPA before packaging.
+    packaging:
+      enclosure: Two-port microwave package machined from 6061 Al, signals routed via Au-patterned alumina interposers
+      enclosure_material: al
+      wirebonded: true
+      details: Thermally anchored to the mixing chamber stage of a dilution refrigerator at 10 to 15 mK. Four
+        functionally equivalent refrigerators were used.
 measurements:
 - device: D1
   quantity: T1
   value: 334
   unit: us
   statistic: median
-  data_location: Abstract
+  data_location: Abstract, Table I (Process E), Sec. IV A
+  notes: 42 of 48 qubits included, quartile range +89 / -86 us.
 - device: D1
   quantity: Q
   value: 6600000.0
   unit: '1'
   statistic: median
-  data_location: Abstract
+  data_location: Abstract, Table I (Process E), Sec. IV A
+  notes: Q = omega_q T1 per qubit, quartile range +1.6 / -1.5 (1e6). Coefficient of variation of Q 30.7%.
+- device: D1
+  quantity: T2E
+  value: 271
+  unit: us
+  statistic: median
+  data_location: Table I (Process E)
+  notes: Median Hahn-echo time with a virtual-Z rotation, quartile range +53 / -39 us.
+- device: D2
+  quantity: Q
+  value: 3.3e+6
+  unit: '1'
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +0.4 / -0.8 (1e6). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+- device: D2
+  quantity: T1
+  value: 157
+  unit: us
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +24 / -40 (us). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+- device: D2
+  quantity: T2E
+  value: 190
+  unit: us
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +54 / -27 (us). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+- device: D3
+  quantity: Q
+  value: 4.2e+6
+  unit: '1'
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +2.8 / -0.8 (1e6). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+- device: D3
+  quantity: T1
+  value: 209
+  unit: us
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +126 / -44 (us). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+- device: D4
+  quantity: Q
+  value: 5.0e+6
+  unit: '1'
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +0.7 / -1.0 (1e6). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+- device: D4
+  quantity: T1
+  value: 232
+  unit: us
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +54 / -43 (us). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+- device: D4
+  quantity: T2E
+  value: 283
+  unit: us
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +2 / -17 (us). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+- device: D5
+  quantity: Q
+  value: 5.1e+6
+  unit: '1'
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +1.6 / -1.7 (1e6). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+- device: D5
+  quantity: T1
+  value: 283
+  unit: us
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +94 / -103 (us). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+- device: D5
+  quantity: T2E
+  value: 199
+  unit: us
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +32 / -38 (us). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+- device: D6
+  quantity: Q
+  value: 5.3e+6
+  unit: '1'
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +2.8 / -2.4 (1e6). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+- device: D6
+  quantity: T1
+  value: 262
+  unit: us
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +97 / -130 (us). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+- device: D6
+  quantity: T2E
+  value: 254
+  unit: us
+  statistic: median
+  data_location: Table I
+  notes: Median over the process, quartile range +67 / -105 (us). Qubit-average values, each from at least 25 round-robin repetitions over 5 to 20 h.
+pending_figures:
+- {figure: Fig. 4a, what: Box plot of per-qubit Q for each of the six processes (182 qubits)}
+- {figure: Fig. 4b, what: Qubit-average T2E against T1 for the POR process and Process E with error bars}
+- {figure: Fig. 3c, what: T1 and T2E of one Process D qubit over about 19 h}

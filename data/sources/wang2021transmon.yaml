@@ -74,35 +74,547 @@ devices:
       details: Eccosorb absorber against infrared radiation and Cryoperm shielding against flux noise. IR filters and 8 GHz
         low-pass filters on the lines.
     notes: Fabrication facility not named. Affiliation is the Beijing Academy of Quantum Information Sciences.
+  sub_devices:
+  - {label: Ta-1-Q1, attributes: {mode_freq_GHz: 4.45, piranha_clean: false}}
+  - {label: Ta-1-Q2, attributes: {mode_freq_GHz: 4.559, piranha_clean: false}}
+  - {label: Ta-1-Q3, attributes: {mode_freq_GHz: 4.412, piranha_clean: false}}
+  - {label: Ta-1-Q4, attributes: {mode_freq_GHz: 4.418, piranha_clean: false}}
+  - {label: Ta-1-Q5, attributes: {mode_freq_GHz: 4.502, piranha_clean: false}}
+  - {label: Ta-2-Q1, attributes: {mode_freq_GHz: 4.688, piranha_clean: true}}
+  - {label: Ta-2-Q2, attributes: {mode_freq_GHz: 4.659, piranha_clean: true}}
+  - {label: Ta-2-Q3, attributes: {mode_freq_GHz: 4.608, piranha_clean: true}}
+  - {label: Ta-2-Q4, attributes: {mode_freq_GHz: 4.681, piranha_clean: true}}
+  - {label: Ta-2-Q5, attributes: {mode_freq_GHz: 4.735, piranha_clean: true}}
+  - {label: Ta-3-Q1, attributes: {mode_freq_GHz: 4.294, piranha_clean: true}}
+  - {label: Ta-3-p2, attributes: {mode_freq_GHz: 4.304, piranha_clean: true}, notes: 'table position, qubit number not stated'}
+  - {label: Ta-3-p3, attributes: {mode_freq_GHz: 4.264, piranha_clean: true}, notes: 'table position, qubit number not stated'}
+  - {label: Ta-3-p4, attributes: {mode_freq_GHz: 4.422, piranha_clean: true}, notes: 'table position, qubit number not stated'}
+  - {label: Ta-4-Q1, attributes: {mode_freq_GHz: 3.894, piranha_clean: true}}
+  - {label: Ta-4-Q2, attributes: {mode_freq_GHz: 3.913, piranha_clean: true}}
+  - {label: Ta-4-Q3, attributes: {mode_freq_GHz: 3.918, piranha_clean: true}}
+  - {label: Ta-4-Q4, attributes: {mode_freq_GHz: 3.864, piranha_clean: true}}
+  - {label: Ta-4-Q5, attributes: {mode_freq_GHz: 3.89, piranha_clean: true}}
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan bridge, e-beam lithography
+  freq_GHz_min: 3.894
+  freq_GHz_max: 5.515
+  n_devices: 8
+  notes: Control chips Nb-1 (five qubits) and Nb-2 (three of five measured) of Table 1, same design and process as the Ta
+    chips except the base film. Labels p1 to p3 on Nb-2 are table positions because the paper does not say which two
+    transmons were not measured.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    details: Same five-transmon 7 mm chip design as D1.
+    data_location: Methods (Sample design and fabrication), Fig. 4 caption
+    source_version: VoR
+  fabrication:
+    data_location: Methods (Sample design and fabrication), Table 2
+    source_version: VoR
+    substrate:
+      material: sapphire
+      preparation: [anneal, in_situ_bake]
+      details: Chemically cleaned and annealed up to 1100 C, degassed at 200 C for 2 h in the load lock (Discussion).
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      details: About 120 nm, DC magnetron sputtered.
+    patterning:
+      lithography: laser_direct_write
+      details: Heidelberg DWL66+ UV lithography with S1813, then ICP or RIE dry etch (which one for the Nb chips is not stated).
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: AdNaNoTek JEB-4
+      ion_clean: true
+    packaging:
+      enclosure: Copper sample box on a copper cold finger at the mixing chamber plate
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+  sub_devices:
+  - {label: Nb-1-Q1, attributes: {mode_freq_GHz: 5.253}}
+  - {label: Nb-1-Q2, attributes: {mode_freq_GHz: 5.203}}
+  - {label: Nb-1-Q3, attributes: {mode_freq_GHz: 5.214}}
+  - {label: Nb-1-Q4, attributes: {mode_freq_GHz: 5.202}}
+  - {label: Nb-1-Q5, attributes: {mode_freq_GHz: 5.515}}
+  - {label: Nb-2-p1, attributes: {mode_freq_GHz: 3.91}, notes: 'table position, qubit number not stated'}
+  - {label: Nb-2-p2, attributes: {mode_freq_GHz: 3.894}, notes: 'table position, qubit number not stated'}
+  - {label: Nb-2-p3, attributes: {mode_freq_GHz: 3.894}, notes: 'table position, qubit number not stated'}
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan bridge, e-beam lithography
+  freq_GHz_min: 4.181
+  freq_GHz_max: 4.562
+  n_devices: 9
+  notes: Control chips Al-1 (five qubits) and Al-2 (four of five measured) of Table 1. Labels p1 to p4 on Al-2 are table
+    positions.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    details: Same five-transmon 7 mm chip design as D1.
+    data_location: Methods (Sample design and fabrication), Fig. 4 caption
+    source_version: VoR
+  fabrication:
+    data_location: Methods (Sample design and fabrication), Discussion
+    source_version: VoR
+    substrate:
+      material: sapphire
+      preparation: [anneal, in_situ_bake]
+      details: Chemically cleaned and annealed up to 1100 C, degassed at 200 C for 2 h in the load lock (Discussion).
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: About 120 nm by e-beam evaporation, surface oxide grown in the load lock after evaporation (Discussion).
+    patterning:
+      lithography: laser_direct_write
+      details: Heidelberg DWL66+ UV lithography with S1813, then ICP or RIE dry etch (which one for the Al chips is not stated).
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: AdNaNoTek JEB-4
+      ion_clean: true
+    packaging:
+      enclosure: Copper sample box on a copper cold finger at the mixing chamber plate
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+  sub_devices:
+  - {label: Al-1-Q1, attributes: {mode_freq_GHz: 4.562}}
+  - {label: Al-1-Q2, attributes: {mode_freq_GHz: 4.542}}
+  - {label: Al-1-Q3, attributes: {mode_freq_GHz: 4.523}}
+  - {label: Al-1-Q4, attributes: {mode_freq_GHz: 4.546}}
+  - {label: Al-1-Q5, attributes: {mode_freq_GHz: 4.549}}
+  - {label: Al-2-p1, attributes: {mode_freq_GHz: 4.364}, notes: 'table position, qubit number not stated'}
+  - {label: Al-2-p2, attributes: {mode_freq_GHz: 4.339}, notes: 'table position, qubit number not stated'}
+  - {label: Al-2-p3, attributes: {mode_freq_GHz: 4.181}, notes: 'table position, qubit number not stated'}
+  - {label: Al-2-p4, attributes: {mode_freq_GHz: 4.299}, notes: 'table position, qubit number not stated'}
+- id: D4
+  type: transmon
+  architecture: flip-chip
+  base_metal: Ta
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  notes: Ta transmon with an extra Ta pad on a second substrate about 5 um above the qubit pads, joined by indium bumps,
+    built to raise the metal-air participation. Total capacitance matched to the Table 1 design, EC/2pi about 260 MHz.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: parallel_plate
+    details: Vacuum-gap (about 5 um) flip-chip shunt. Supplementary Table 2 gives simulated participations.
+    data_location: Discussion, Fig. 3, Supplementary Discussion
+    source_version: VoR
 measurements:
 - device: D1
   quantity: T1
   value: 503
   unit: us
   statistic: best
-  data_location: Chip Ta-4, Q3
+  data_location: Fig. 1 caption and Results (chip Ta-4, Q3)
+  labels: [Ta-4-Q3]
+  conditions: {temperature_mK: 10}
+  notes: Best single fit within 14 h of repeated measurement.
 - device: D1
   quantity: T1
   value: 401
   unit: us
   statistic: time_avg
-  data_location: Chip Ta-4, Q3
+  data_location: Fig. 1 caption, Results and Table 1 (chip Ta-4, Q3)
+  labels: [Ta-4-Q3]
+  conditions: {temperature_mK: 10}
 - device: D1
   quantity: T2R
   value: 305
   unit: us
   statistic: best
-  data_location: Chip Ta-2
+  data_location: Table 1 (chip Ta-2, Q4)
+  labels: [Ta-2-Q4]
+  conditions: {temperature_mK: 10}
+  notes: Single measurement.
 - device: D1
   quantity: T2E
   value: 463
   unit: us
   statistic: best
   data_location: Chip Ta-4
+  status: superseded
+  notes: Rounded, the paper prints 462.9 us. Replaced in the full pass by the entry below.
+- device: D1
+  quantity: T2E
+  value: 462.9
+  unit: us
+  statistic: single
+  data_location: Table 1 (chip Ta-4, Q2)
+  source_version: VoR
+  labels: [Ta-4-Q2]
+  conditions: {temperature_mK: 10}
+  notes: Largest echo time in Table 1, a single measurement.
 - device: D1
   quantity: T2CPMG
   value: 557
   unit: us
   statistic: single
-  data_location: Chip Ta-2, Q1
-  notes: Two pi pulses
+  data_location: Results and Supplementary Fig. 4 (chip Ta-2, Q1)
+  labels: [Ta-2-Q1]
+  conditions: {temperature_mK: 10, n_pulses: 2}
+  notes: Two pi pulses about y between the pi/2 pulses. The same qubit has a Hahn-echo time of 386 us in that figure.
+- device: D1
+  quantity: T1
+  value: 359
+  unit: us
+  statistic: time_avg
+  data_location: Results, Fig. 1 caption (chip Ta-2, Q1)
+  source_version: VoR
+  labels: [Ta-2-Q1]
+  conditions: {temperature_mK: 10}
+  notes: Average over 12 h.
+- device: D1
+  quantity: T1
+  value: 431
+  unit: us
+  statistic: max_single
+  data_location: Results, Fig. 1 caption (chip Ta-2, Q1)
+  source_version: VoR
+  labels: [Ta-2-Q1]
+  conditions: {temperature_mK: 10}
+- device: D1
+  quantity: T1
+  value: 356
+  unit: us
+  statistic: time_avg
+  data_location: Results, Fig. 1 caption (chip Ta-3, Q1)
+  source_version: VoR
+  labels: [Ta-3-Q1]
+  conditions: {temperature_mK: 10}
+  notes: Average over 4 h. Table 1 lists this qubit as 341 us and footnote d calls it a time average, which does not match.
+- device: D1
+  quantity: T1
+  value: 383
+  unit: us
+  statistic: max_single
+  data_location: Results, Fig. 1 caption (chip Ta-3, Q1)
+  source_version: VoR
+  labels: [Ta-3-Q1]
+  conditions: {temperature_mK: 10}
+- device: D4
+  quantity: T1
+  value: 50
+  unit: us
+  statistic: single
+  data_location: Discussion
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+- device: D4
+  quantity: T2R
+  value: 75
+  unit: us
+  statistic: single
+  data_location: Discussion
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Stated as T2*.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: 'us'
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Ta-1-Q1, 158.3]
+  - [Ta-1-Q2, 109.2]
+  - [Ta-1-Q3, 136.3]
+  - [Ta-1-Q4, 120.9]
+  - [Ta-1-Q5, 131.2]
+  - [Ta-2-Q1, 359]
+  - [Ta-2-Q2, 158]
+  - [Ta-2-Q3, 102.7]
+  - [Ta-2-Q4, 347]
+  - [Ta-2-Q5, 158]
+  - [Ta-3-Q1, 341]
+  - [Ta-3-p2, 225]
+  - [Ta-3-p3, 372]
+  - [Ta-3-p4, 337]
+  - [Ta-4-Q1, 329.1]
+  - [Ta-4-Q2, 476]
+  - [Ta-4-Q3, 401]
+  - [Ta-4-Q4, 312.8]
+  - [Ta-4-Q5, 316.8]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: T1 of each qubit. Single measurements except the time averages for Ta-4 Q3, Ta-3 Q1 and Ta-2 Q1 (footnote d), so the statistic is reported.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: 'us'
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Ta-1-Q1, 75.5]
+  - [Ta-1-Q2, 62.3]
+  - [Ta-1-Q3, 42]
+  - [Ta-1-Q4, 52.1]
+  - [Ta-1-Q5, 65.2]
+  - [Ta-2-Q1, 45]
+  - [Ta-2-Q2, 117]
+  - [Ta-2-Q3, 161]
+  - [Ta-2-Q4, 305]
+  - [Ta-2-Q5, 207]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Ramsey T2* of each qubit (single measurements). Ta-3 and Ta-4 are left blank in the table because of beating in the Ramsey fringes.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: 'us'
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Ta-1-Q1, 194.2]
+  - [Ta-1-Q2, 131.3]
+  - [Ta-1-Q3, 176]
+  - [Ta-1-Q4, 173.8]
+  - [Ta-1-Q5, 168.9]
+  - [Ta-2-Q1, 386]
+  - [Ta-2-Q2, 317]
+  - [Ta-2-Q3, 205]
+  - [Ta-2-Q4, 431]
+  - [Ta-2-Q5, 316]
+  - [Ta-3-Q1, 412]
+  - [Ta-3-p2, 306]
+  - [Ta-3-p3, 336]
+  - [Ta-3-p4, 182]
+  - [Ta-4-Q1, 400.3]
+  - [Ta-4-Q2, 462.9]
+  - [Ta-4-Q3, 153.7]
+  - [Ta-4-Q4, 404]
+  - [Ta-4-Q5, 402.5]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Hahn-echo T2 of each qubit (single measurements, one pi pulse). Only the Ta chips have echo values. Ta-2 Q2 has T2E 317 us against T1 158 us, slightly above 2 T1, as printed; the two are separate single measurements.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Ta-1-Q1, 4.43000000e+6]
+  - [Ta-1-Q2, 3.13000000e+6]
+  - [Ta-1-Q3, 3.78000000e+6]
+  - [Ta-1-Q4, 3.36000000e+6]
+  - [Ta-1-Q5, 3.71000000e+6]
+  - [Ta-2-Q1, 1.057000000e+7]
+  - [Ta-2-Q2, 4.625000000e+6]
+  - [Ta-2-Q3, 2.97000000e+6]
+  - [Ta-2-Q4, 1.02000000e+7]
+  - [Ta-2-Q5, 4.7000000e+6]
+  - [Ta-3-Q1, 9.2000000e+6]
+  - [Ta-3-p2, 6.08000000e+6]
+  - [Ta-3-p3, 9.97000000e+6]
+  - [Ta-3-p4, 9.36000000e+6]
+  - [Ta-4-Q1, 8.05000000e+6]
+  - [Ta-4-Q2, 1.17000000e+7]
+  - [Ta-4-Q3, 9.87000000e+6]
+  - [Ta-4-Q4, 7.59000000e+6]
+  - [Ta-4-Q5, 7.74000000e+6]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Qubit quality factor of each qubit as printed in units of 1e6.
+- id: N1
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: 'us'
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Nb-1-Q1, 26.5]
+  - [Nb-1-Q2, 24.9]
+  - [Nb-1-Q3, 21.6]
+  - [Nb-1-Q4, 26.5]
+  - [Nb-1-Q5, 19.2]
+  - [Nb-2-p1, 29.8]
+  - [Nb-2-p2, 29.2]
+  - [Nb-2-p3, 33.1]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: T1 of each qubit. Single measurements except the time averages for Ta-4 Q3, Ta-3 Q1 and Ta-2 Q1 (footnote d), so the statistic is reported.
+- id: N2
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: 'us'
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Nb-1-Q1, 4.6]
+  - [Nb-1-Q2, 14.1]
+  - [Nb-1-Q3, 6.6]
+  - [Nb-1-Q4, 13.8]
+  - [Nb-1-Q5, 0.8]
+  - [Nb-2-p1, 0.8]
+  - [Nb-2-p2, 10.5]
+  - [Nb-2-p3, 9.5]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Ramsey T2* of each qubit (single measurements). Ta-3 and Ta-4 are left blank in the table because of beating in the Ramsey fringes.
+- id: N4
+  device: D2
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Nb-1-Q1, 8.7000000e+5]
+  - [Nb-1-Q2, 8.1000000e+5]
+  - [Nb-1-Q3, 7.1000000e+5]
+  - [Nb-1-Q4, 8.7000000e+5]
+  - [Nb-1-Q5, 6.7000000e+5]
+  - [Nb-2-p1, 7.3000000e+5]
+  - [Nb-2-p2, 7.1000000e+5]
+  - [Nb-2-p3, 8.1000000e+5]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Qubit quality factor of each qubit as printed in units of 1e6.
+- id: A1
+  device: D3
+  kind: per_device
+  quantity: T1
+  unit: 'us'
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Al-1-Q1, 92.6]
+  - [Al-1-Q2, 78.8]
+  - [Al-1-Q3, 21.2]
+  - [Al-1-Q4, 58.3]
+  - [Al-1-Q5, 43.6]
+  - [Al-2-p1, 35.3]
+  - [Al-2-p2, 25.8]
+  - [Al-2-p3, 107.8]
+  - [Al-2-p4, 63.6]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: T1 of each qubit. Single measurements except the time averages for Ta-4 Q3, Ta-3 Q1 and Ta-2 Q1 (footnote d), so the statistic is reported.
+- id: A2
+  device: D3
+  kind: per_device
+  quantity: T2R
+  unit: 'us'
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Al-1-Q1, 2.2]
+  - [Al-1-Q2, 1.8]
+  - [Al-1-Q3, 2.7]
+  - [Al-1-Q4, 3.0]
+  - [Al-1-Q5, 4.7]
+  - [Al-2-p1, 10.8]
+  - [Al-2-p2, 12.4]
+  - [Al-2-p3, 11.3]
+  - [Al-2-p4, 10.9]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Ramsey T2* of each qubit (single measurements). Ta-3 and Ta-4 are left blank in the table because of beating in the Ramsey fringes.
+- id: A4
+  device: D3
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Al-1-Q1, 2.65000000e+6]
+  - [Al-1-Q2, 2.25000000e+6]
+  - [Al-1-Q3, 6.000000e+5]
+  - [Al-1-Q4, 1.67000000e+6]
+  - [Al-1-Q5, 1.25000000e+6]
+  - [Al-2-p1, 9.7000000e+5]
+  - [Al-2-p2, 7.000000e+5]
+  - [Al-2-p3, 2.83000000e+6]
+  - [Al-2-p4, 1.72000000e+6]
+  method: table
+  data_location: Table 1
+  source_version: VoR
+  conditions: {temperature_mK: 10}
+  notes: Qubit quality factor of each qubit as printed in units of 1e6.
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4]
+  base_temperature_mK: 10
+  shielding: [cryoperm, ir_shield]
+  data_location: Supplementary Methods (Measurement setup), Supplementary Fig. 1
+  source_version: VoR
+  details: Copper sample box on a copper cold finger at the 10 mK mixing-chamber plate, Eccosorb absorber and a Cryoperm
+    shield. The drawing labels the second stage 3K; it is mapped to 4K and the 100 mK plate to cold_plate. The last 20 dB
+    attenuator, low-pass and IR filters on the input and the IR filter, low-pass and 0 dB part on the output are drawn
+    below the mixing-chamber line, next to the sample; they are assigned to mxc. Qubit and cavity drives from a Tektronix
+    AWG 70000 are combined at room temperature. Output read out through an IQ mixer and a 1 GS/s digitizer.
+  lines:
+  - role: input
+    label: Input
+    stated_attenuation_dB: 78
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 6}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: ir_filter}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: attenuator, dB: 0}
+    - {stage: mxc, part: circulator, count: 3, details: '4 to 8 GHz cryogenic circulators, called isolators in the text'}
+    - {stage: mxc, part: attenuator, dB: 0}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: HWF112-30}
+pending_figures:
+- {figure: Fig. 1, what: Repeated T1 traces and histograms for Ta-4 Q3, Ta-3 Q1 and Ta-2 Q1 over 14, 4 and 12 h}
+- {figure: Fig. 5, what: T1, T2* and T2 echo of each qubit of a 56-qubit Ta chip with histograms}

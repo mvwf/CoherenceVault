@@ -27,9 +27,7 @@ urade2023microwave,check_vor,"numbers from arXiv:2306.15258v2; no openly license
 vanschijndel2024cryogenic,check_vor,"numbers from arXiv:2405.12417; no openly licensed VoR, so it cannot be checked from open sources"
 wang2015surface,check_vor,"numbers from arXiv:1509.01854v2; no openly licensed VoR, so it cannot be checked from open sources"
 wang2021hexagonal,check_vor,"numbers from arXiv:2109.00015v2; no openly licensed VoR, so it cannot be checked from open sources"
-wang2021transmon,check_vor,numbers from arXiv:2105.09890 (latest as of 2026-10-29); openly licensed VoR is in the paper library
 weides2011coherence,check_vor,"numbers from arXiv:1111.5083; no openly licensed VoR, so it cannot be checked from open sources"
-yan2015flux,check_vor,numbers from arXiv:1508.06299; openly licensed VoR is in the paper library
 acharya2024quantum,newer_arxiv,"read arXiv:2408.13687, latest v1"
 barends2013coherent,newer_arxiv,"read arXiv:1304.2322, latest v1"
 burnett2019decoherence,newer_arxiv,"read arXiv:1901.04417, latest v2"
@@ -58,36 +56,31 @@ verjauw2022path,newer_arxiv,"read arXiv:2202.10303 (latest as of 2026-10-29), la
 wang2021transmon,newer_arxiv,"read arXiv:2105.09890 (latest as of 2026-10-29), latest v1"
 weides2011coherence,newer_arxiv,"read arXiv:1111.5083, latest v3"
 yan2015flux,newer_arxiv,"read arXiv:1508.06299, latest v4"
-gingras2025improving,full_text,abstract only
-lozano2022manufacturing,full_text,abstract only
-yan2015flux,full_text,abstract only
 klimov2018fluctuations,qualitative,no numeric values
-lozano2022manufacturing,qualitative,no numeric values
 acharya2024quantum,fabrication,record qubit design and fabrication for D2
 carroll2021dynamics,fabrication,record qubit design and fabrication for D1
 ding2023high,fabrication,"record qubit design and fabrication for D1, D2"
 gustavsson2016suppressing,fabrication,"record qubit design and fabrication for D1, D2"
 rigetti2012superconducting,fabrication,record qubit design and fabrication for D2
+wang2021transmon,fabrication,record qubit design and fabrication for D4
 weides2011coherence,fabrication,record qubit design and fabrication for D2
 barends2013coherent,setup,record the cryostat wiring for D1
 carroll2021dynamics,setup,record the cryostat wiring for D1
 chang2013improved,setup,"record the cryostat wiring for D1, D2"
 dial2015bulk,setup,record the cryostat wiring for D1
-gingras2025improving,setup,record the cryostat wiring for D1
+gingras2025improving,setup,"record the cryostat wiring for D1, D2, D3, D4, D5, D6"
 gustavsson2016suppressing,setup,"record the cryostat wiring for D1, D2"
 hertzberg2020laser,setup,"record the cryostat wiring for D1, D2"
 kim2021enhanced,setup,"record the cryostat wiring for D1, D2, D3"
 kreikebaum2019improving,setup,"record the cryostat wiring for D1, D2"
 mamin2021merged,setup,"record the cryostat wiring for D1, D2, D3, D4"
-paik2011observation,setup,record the cryostat wiring for D1
+paik2011observation,setup,"record the cryostat wiring for D1, D2"
 reagor2015quantum,setup,record the cryostat wiring for D3
 stehli2020coherent,setup,record the cryostat wiring for D2
 vandamme2024advanced,setup,"record the cryostat wiring for D1, D2"
 verjauw2022path,setup,"record the cryostat wiring for D2, D3, D4"
 wang2015surface,setup,record the cryostat wiring for D1
-wang2021transmon,setup,record the cryostat wiring for D1
 weides2011coherence,setup,record the cryostat wiring for D2
-yan2015flux,setup,record the cryostat wiring for D1
 acharya2024quantum,digitize,"Supplementary Fig. S3: Heat maps of per-qubit operating frequency, T1, T2CPMG and single-qubit gate error on the 105-qubit processor, with the value printed on each qubit"
 acharya2024quantum,digitize,"Supplementary Fig. S2: The same per-qubit heat maps (T1, T2CPMG, gate error) for the 72-qubit processor"
 acharya2024quantum,digitize,"Fig. 1b: Cumulative distributions of single-qubit, CZ, idle and readout error probabilities on the 105-qubit processor"
@@ -157,6 +150,9 @@ ganjam2023surpassing,digitize,Supplementary Fig. S10: Histograms of temporal flu
 gao2024establishing,digitize,Supplement Fig. S2b: Map of T1 at the idle frequency for all 105 qubits
 gao2024establishing,digitize,Supplement Fig. S4: Parameter distributions of the 83-qubit subset
 gao2024establishing,digitize,Fig. 2: Maps of single-qubit
+gingras2025improving,digitize,Fig. 4a: Box plot of per-qubit Q for each of the six processes (182 qubits)
+gingras2025improving,digitize,Fig. 4b: Qubit-average T2E against T1 for the POR process and Process E with error bars
+gingras2025improving,digitize,Fig. 3c: T1 and T2E of one Process D qubit over about 19 h
 gustavsson2016suppressing,digitize,Fig. 2C: Average quasiparticle number versus number of pump pulses (device A)
 gustavsson2016suppressing,digitize,Fig. 2D: Decay time per quasiparticle versus number of pump pulses (device A)
 gustavsson2016suppressing,digitize,Supplementary Fig. S1: T1 of device A versus refrigerator temperature
@@ -183,6 +179,12 @@ kono2023mechanically,digitize,Fig. 1g: T1 of the four qubits over time with 5 h 
 kono2023mechanically,digitize,Supplementary Fig. S3: T1
 kreikebaum2019improving,digitize,"Fig. 3: Wafer 35 maps of Ic and of sigma/mean in a 1x1 cm window for single junctions, 6:1 and 8:1 SQUIDs"
 kreikebaum2019improving,digitize,"Fig. 2: Wafer maps of inferred Ic deviation for 6:1 SQUIDs on wafers 18, 28 and 35"
+lozano2022manufacturing,digitize,Fig. 3a: Qi against mean photon number for reference and HF-treated 450 C chips in holder B with TLS fits
+lozano2022manufacturing,digitize,Fig. 3b: Box plots of per-resonator low-power Qi for every chip
+lozano2022manufacturing,digitize,Fig. 3c: Box plots of per-resonator high-power Qi for every chip
+lozano2022manufacturing,digitize,Fig. 4a: Box plots of per-resonator F tan(delta0) for every chip
+lozano2022manufacturing,digitize,Supplementary Fig. S4: Qi against photon number for all chips and both holders
+lozano2022manufacturing,digitize,Supplementary Fig. S5: TLS fit parameters b
 mahuli2025improving,digitize,Fig. 1: TLS loss vs power for three untreated and three treated resonators at 5.3 to 5.45 GHz
 mahuli2025improving,digitize,Fig. 2(a): T1 vs frequency for untreated
 mahuli2025improving,digitize,Fig. 2(b): Q vs frequency for untreated
@@ -210,6 +212,9 @@ olszewski2025low,digitize,"Fig. 2d: Box plots of low-power loss per chip for the
 olszewski2025low,digitize,"Fig. 3: Low-power loss of every resonator for the AZ strip bath with no acid, post-HF and post-BOE, and the aged chips"
 olszewski2025low,digitize,Fig. S9: Low- and high-power loss of a Ta reference resonator measured in all six cryostats
 olszewski2025low,digitize,"Fig. S10: High-power loss vs temperature for three DP1 resonators (BOE, Anneal, Thermal) with Mattis-Bardeen fits"
+paik2011observation,digitize,Fig. 2c: Qubit frequency of J1 from repeated Ramsey measurements over 23 h
+paik2011observation,digitize,Fig. 3: T1
+paik2011observation,digitize,Fig. 1c: Cavity D transmission against power and frequency with qubit J1
 place2020new,digitize,Fig. 2a: T1 and T2CPMG of Device 18 over time
 place2020new,digitize,Fig. 2b: T1 time-series box plots for Devices 11 to 18 (median and quartiles)
 place2020new,digitize,Fig. 2d: T2CPMG of Device 11 vs number of CPMG gates
@@ -265,7 +270,15 @@ wang2021hexagonal,digitize,Fig. 2A-D: Qi vs drive power for the hBN-covered and 
 wang2021hexagonal,digitize,Fig. 4D: T1 vs qubit frequency of the tunable T-PPCQ1
 wang2021hexagonal,digitize,Fig. S3: Qi of 16 PPCs vs hBN thickness
 wang2021hexagonal,digitize,Fig. S4: T1 and T2* time series of the five PPC transmons over 10 to 12 h
+wang2021transmon,digitize,Fig. 1: Repeated T1 traces and histograms for Ta-4 Q3
+wang2021transmon,digitize,Fig. 5: T1
 weides2011coherence,digitize,Fig. 2: Qubit spectroscopy vs flux with avoided crossings from TLS
+yan2015flux,digitize,Fig. 3a: T1 against qubit frequency for qubit C with noise-model curves
+yan2015flux,digitize,Fig. 3c: T1 against qubit frequency for qubit B from 4.7 to 8 GHz
+yan2015flux,digitize,Fig. 3d: Measured against simulated T1 for all 22 qubits
+yan2015flux,digitize,Fig. 4b: Histograms of T1 from repeated traces for qubit B sets 1 and 2
+yan2015flux,digitize,Fig. 6b: T2CPMG of qubit B against number of pi pulses from 1 to above 1000
+yan2015flux,digitize,Fig. 5f: Echo pure-dephasing rate against added photon number
 yang2026real,digitize,Fig. 2(d): interleaved T1 and T2E over 54 h (dataset 1
 yang2026real,digitize,Fig. 4(a): T1 over 54 h from interleaved T1 and AC Stark sequences (dataset 7
 yang2026real,digitize,Fig. S3: T1 and T2E over time for all nine datasets (qubits 1 to 5)

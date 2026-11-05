@@ -1,4 +1,5 @@
 citekey,setup_id,devices,fridge,base_temperature_mK,shielding,line,role,line_label,line_count,stated_attenuation_dB,position,stage,part,dB,cutoff_GHz,gain_dB,count,model,optional,details,data_location,source_version
+acharya2024quantum,W1,D1 D2,,,,1,output,,,,1,not_stated,jpa,,,,,Lumped Element Snake Amplifier (LESA),,,Supplementary Information Section I.B (Device Benchmarking),VoR
 bal2023systematic,W1,D1 D2 D3 D4 D5,,,mu_metal; ir_shield,1,input,,,52,1,4K,attenuator,20,,,,,,,"Fig. 1c, main text (Qubit results), Supplementary Methods (Qubit Measurement Setup and Method)",VoR
 bal2023systematic,W1,D1 D2 D3 D4 D5,,,mu_metal; ir_shield,1,input,,,52,2,still,attenuator,6,,,,,,,"Fig. 1c, main text (Qubit results), Supplementary Methods (Qubit Measurement Setup and Method)",VoR
 bal2023systematic,W1,D1 D2 D3 D4 D5,,,mu_metal; ir_shield,1,input,,,52,3,cold_plate,attenuator,6,,,,,,,"Fig. 1c, main text (Qubit results), Supplementary Methods (Qubit Measurement Setup and Method)",VoR
@@ -72,6 +73,89 @@ kono2023mechanically,W1,D1,BlueFors BF-LD250,10,superconducting_shield; magnetic
 kono2023mechanically,W1,D1,BlueFors BF-LD250,10,superconducting_shield; magnetic_shield; other,3,output,Readout out,,,7,mxc,ir_filter,,,,,,,Eccosorb filter,"Methods (Cryogenic wiring and room temperature measurement setup), Fig. 8, Fig. 9",VoR
 kono2023mechanically,W1,D1,BlueFors BF-LD250,10,superconducting_shield; magnetic_shield; other,3,output,Readout out,,,8,4K,dc_block,,,,,,,,"Methods (Cryogenic wiring and room temperature measurement setup), Fig. 8, Fig. 9",VoR
 kono2023mechanically,W1,D1,BlueFors BF-LD250,10,superconducting_shield; magnetic_shield; other,3,output,Readout out,,,9,4K,hemt,,,,,,,,"Methods (Cryogenic wiring and room temperature measurement setup), Fig. 8, Fig. 9",VoR
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,1,input,,,60,1,room_temperature,attenuator,,,,,,,Programmable attenuator 5 to 60 dB,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,1,input,,,60,2,room_temperature,dc_block,,,,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,1,input,,,60,3,4K,attenuator,10,,,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,1,input,,,60,4,still,attenuator,20,,,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,1,input,,,60,5,mxc,attenuator,10,,,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,1,input,,,60,6,mxc,lowpass_filter,,12,,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,1,input,,,60,7,sample,ir_filter,,,,2,,,Eccosorb on both sides of the probe-fridge interface,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,1,input,,,60,8,sample,attenuator,20,,,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,2,output,,,,1,sample,ir_filter,,,,2,,,Eccosorb on both sides of the probe-fridge interface,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,2,output,,,,2,mxc,isolator,,,,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,2,output,,,,3,mxc,circulator,,,,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,2,output,,,,4,mxc,lowpass_filter,,12,,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,2,output,,,,5,4K,hemt,,,37,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,2,output,,,,6,room_temperature,dc_block,,,,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W1,D1,"Meehl, Bluefors LD with bottom loader",17,ir_shield,2,output,,,,7,room_temperature,amplifier,,,38,,,,,"Appendix D1, Fig. S8a, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,1,input,,,60,1,room_temperature,dc_block,,,,,,,,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,1,input,,,60,2,not_stated,attenuator,20,,,,,,Drawn on the 10 K plate,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,1,input,,,60,3,cold_plate,attenuator,30,,,,,,,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,1,input,,,60,4,cold_plate,attenuator,10,,,,,,,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,1,input,,,60,5,mxc,circulator,,,,,,,,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,1,input,,,60,6,mxc,ir_filter,,,,,XMA 2482-5001CL,,Strong IR filter adding 5 to 10 dB,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,1,input,,,60,7,mxc,ir_filter,,,,,,,Second IR filter drawn before the switch,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,1,input,,,60,8,mxc,switch,,,,,Radiall SP6T Ramses SMA 18 GHz,,,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,2,output,,,,1,mxc,switch,,,,,Radiall SP6T Ramses SMA 18 GHz,,,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,2,output,,,,2,mxc,ir_filter,,,,,XMA 2482-5002CL,,Moderate IR filter,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,2,output,,,,3,mxc,circulator,,,,,,,,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,2,output,,,,4,mxc,isolator,,,,,,,,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,2,output,,,,5,mxc,twpa,,,,,MIT Lincoln Laboratory,,Used in reflection inside a mu-metal shield,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,2,output,,,,6,cold_plate,isolator,,,,,,,,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,2,output,,,,7,not_stated,hemt,,,,,Low Noise Factory,,Drawn on the 10 K plate,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,2,output,,,,8,room_temperature,dc_block,,,,,,,,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,2,output,,,,9,room_temperature,amplifier,,,,,MITEQ AFS4 LNA,,,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,3,pump,TWPA Pump,,,1,room_temperature,dc_block,,,,,,,,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W2,D1,"NIST, FormFactor JDry-250",11,mu_metal,3,pump,TWPA Pump,,,2,mxc,directional_coupler,,,,,,,,"Appendix D1, Fig. S8b, Table S5",arXiv:2503.13285
+olszewski2025low,W3,D1,"SU, HPD Model 106 Shasta adiabatic demagnetization refrigerator",100,mu_metal,1,input,,,43,1,50K,attenuator,3,,,,,,,"Appendix D1, Fig. S8c, Table S5",arXiv:2503.13285
+olszewski2025low,W3,D1,"SU, HPD Model 106 Shasta adiabatic demagnetization refrigerator",100,mu_metal,1,input,,,43,2,4K,attenuator,20,,,,,,,"Appendix D1, Fig. S8c, Table S5",arXiv:2503.13285
+olszewski2025low,W3,D1,"SU, HPD Model 106 Shasta adiabatic demagnetization refrigerator",100,mu_metal,1,input,,,43,3,sample,attenuator,20,,,,,,,"Appendix D1, Fig. S8c, Table S5",arXiv:2503.13285
+olszewski2025low,W3,D1,"SU, HPD Model 106 Shasta adiabatic demagnetization refrigerator",100,mu_metal,2,output,,,,1,sample,isolator,,,,,,1,Used only in some cooldowns,"Appendix D1, Fig. S8c, Table S5",arXiv:2503.13285
+olszewski2025low,W3,D1,"SU, HPD Model 106 Shasta adiabatic demagnetization refrigerator",100,mu_metal,2,output,,,,2,sample,ir_filter,,,,,,,Eccosorb,"Appendix D1, Fig. S8c, Table S5",arXiv:2503.13285
+olszewski2025low,W3,D1,"SU, HPD Model 106 Shasta adiabatic demagnetization refrigerator",100,mu_metal,2,output,,,,3,4K,switch,,,,,Radiall,,,"Appendix D1, Fig. S8c, Table S5",arXiv:2503.13285
+olszewski2025low,W3,D1,"SU, HPD Model 106 Shasta adiabatic demagnetization refrigerator",100,mu_metal,2,output,,,,4,4K,hemt,,,,,,,,"Appendix D1, Fig. S8c, Table S5",arXiv:2503.13285
+olszewski2025low,W3,D1,"SU, HPD Model 106 Shasta adiabatic demagnetization refrigerator",100,mu_metal,2,output,,,,5,room_temperature,amplifier,,,,,,,,"Appendix D1, Fig. S8c, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,1,input,,,60,1,room_temperature,attenuator,,,,,,,Programmable attenuator 5 to 60 dB,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,1,input,,,60,2,room_temperature,dc_block,,,,,,,,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,1,input,,,60,3,4K,attenuator,20,,,,,,,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,1,input,,,60,4,still,attenuator,20,,,,,,,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,1,input,,,60,5,mxc,attenuator,20,,,,,,,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,1,input,,,60,6,mxc,lowpass_filter,,12,,,,,,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,1,input,,,60,7,sample,ir_filter,,,,,,,Eccosorb,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,2,output,,,,1,sample,ir_filter,,,,,,,Eccosorb,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,2,output,,,,2,mxc,isolator,,,,,,,,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,2,output,,,,3,mxc,circulator,,,,,,,,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,2,output,,,,4,mxc,lowpass_filter,,12,,,,,,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,2,output,,,,5,4K,hemt,,,37,,,,,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,2,output,,,,6,room_temperature,dc_block,,,,,,,,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W4,D1,"McMahon, Bluefors LD",48,cryoperm; ir_shield,2,output,,,,7,room_temperature,amplifier,,,38,,,,,"Appendix D1, Fig. S8d, Table S5",arXiv:2503.13285
+olszewski2025low,W5,D1,"McMahon2, Bluefors LD250",19,ir_shield,1,input,,,60,1,room_temperature,attenuator,,,,,,,Programmable attenuator 5 to 60 dB,"Appendix D1, Fig. S8e, Table S5",arXiv:2503.13285
+olszewski2025low,W5,D1,"McMahon2, Bluefors LD250",19,ir_shield,1,input,,,60,2,room_temperature,dc_block,,,,,,,,"Appendix D1, Fig. S8e, Table S5",arXiv:2503.13285
+olszewski2025low,W5,D1,"McMahon2, Bluefors LD250",19,ir_shield,1,input,,,60,3,4K,attenuator,20,,,,,,,"Appendix D1, Fig. S8e, Table S5",arXiv:2503.13285
+olszewski2025low,W5,D1,"McMahon2, Bluefors LD250",19,ir_shield,1,input,,,60,4,still,attenuator,20,,,,,,,"Appendix D1, Fig. S8e, Table S5",arXiv:2503.13285
+olszewski2025low,W5,D1,"McMahon2, Bluefors LD250",19,ir_shield,1,input,,,60,5,mxc,attenuator,20,,,,,,,"Appendix D1, Fig. S8e, Table S5",arXiv:2503.13285
+olszewski2025low,W5,D1,"McMahon2, Bluefors LD250",19,ir_shield,1,input,,,60,6,mxc,ir_filter,,,,,,,Eccosorb,"Appendix D1, Fig. S8e, Table S5",arXiv:2503.13285
+olszewski2025low,W5,D1,"McMahon2, Bluefors LD250",19,ir_shield,2,output,,,,1,mxc,isolator,,,,,,,,"Appendix D1, Fig. S8e, Table S5",arXiv:2503.13285
+olszewski2025low,W5,D1,"McMahon2, Bluefors LD250",19,ir_shield,2,output,,,,2,mxc,circulator,,,,,Low Noise Factory,,,"Appendix D1, Fig. S8e, Table S5",arXiv:2503.13285
+olszewski2025low,W5,D1,"McMahon2, Bluefors LD250",19,ir_shield,2,output,,,,3,mxc,ir_filter,,,,,,,Eccosorb,"Appendix D1, Fig. S8e, Table S5",arXiv:2503.13285
+olszewski2025low,W5,D1,"McMahon2, Bluefors LD250",19,ir_shield,2,output,,,,4,4K,hemt,,,37,,Low Noise Factory,,,"Appendix D1, Fig. S8e, Table S5",arXiv:2503.13285
+olszewski2025low,W5,D1,"McMahon2, Bluefors LD250",19,ir_shield,2,output,,,,5,room_temperature,dc_block,,,,,,,,"Appendix D1, Fig. S8e, Table S5",arXiv:2503.13285
+olszewski2025low,W5,D1,"McMahon2, Bluefors LD250",19,ir_shield,2,output,,,,6,room_temperature,amplifier,,,38,,Mini-Circuits,,,"Appendix D1, Fig. S8e, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,1,input,,,60,1,room_temperature,attenuator,,,,,,,Programmable attenuator 5 to 60 dB,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,1,input,,,60,2,room_temperature,dc_block,,,,,,,,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,1,input,,,60,3,4K,attenuator,20,,,,,,,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,1,input,,,60,4,still,attenuator,20,,,,,,,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,1,input,,,60,5,mxc,attenuator,20,,,,,,,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,1,input,,,60,6,mxc,lowpass_filter,,12,,,,,,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,1,input,,,60,7,mxc,ir_filter,,,,,,,Eccosorb,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,1,input,,,60,8,sample,ir_filter,,,,,,,Eccosorb,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,2,output,,,,1,sample,ir_filter,,,,,,,Eccosorb,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,2,output,,,,2,mxc,switch,,,,,,,,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,2,output,,,,3,mxc,isolator,,,,,,,,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,2,output,,,,4,mxc,lowpass_filter,,12,,,,,,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,2,output,,,,5,4K,hemt,,,37,,Low Noise Factory,,,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,2,output,,,,6,room_temperature,dc_block,,,,,,,,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
+olszewski2025low,W6,D1,"Fatemi, Bluefors LD",10,cryoperm; ir_shield,2,output,,,,7,room_temperature,amplifier,,,38,,Mini-Circuits,,,"Appendix D1, Fig. S8f, Table S5",arXiv:2503.13285
 place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,1,input,Cavity and qubit drive,,,1,4K,attenuator,20,,,,,,,"Methods (Measurement setup), Supplementary Figure 6",VoR
 place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,1,input,Cavity and qubit drive,,,2,still,attenuator,20,,,,,,,"Methods (Measurement setup), Supplementary Figure 6",VoR
 place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,1,input,Cavity and qubit drive,,,3,mxc,attenuator,20,,,,,,,"Methods (Measurement setup), Supplementary Figure 6",VoR
@@ -82,6 +166,28 @@ place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,2,output,
 place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,2,output,Output,,,2,mxc,isolator,,,,2,Quinstar QCI-075900XM00,,,"Methods (Measurement setup), Supplementary Figure 6",VoR
 place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,2,output,Output,,,3,still,highpass_filter,,6,,,,,Drawn between the 4 K and 700 mK plates,"Methods (Measurement setup), Supplementary Figure 6",VoR
 place2020new,W1,D1 D2 D3,,,superconducting_shield; mu_metal; ir_shield,2,output,Output,,,4,4K,hemt,,,,,Low Noise Factory LNF-LNC4_8C,,,"Methods (Measurement setup), Supplementary Figure 6",VoR
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,1,input,Input Lines,,60,1,room_temperature,dc_block,,,,,,,,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,1,input,Input Lines,,60,2,4K,attenuator,20,,,,,,,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,1,input,Input Lines,,60,3,cold_plate,attenuator,20,,,,,,,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,1,input,Input Lines,,60,4,mxc,lowpass_filter,,,,,K&L,,,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,1,input,Input Lines,,60,5,mxc,ir_filter,,,,,,,Homemade Eccosorb filter,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,1,input,Input Lines,,60,6,mxc,attenuator,20,,,,,,,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,1,input,Input Lines,,60,7,mxc,ir_filter,,,,,,,Homemade Eccosorb filter,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,2,output,Output Lines,,,1,mxc,ir_filter,,,,2,,,Eccosorb filters,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,2,output,Output Lines,,,2,mxc,isolator,,,,2,,,Drawn as a dual-junction isolator,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,2,output,Output Lines,,,3,4K,hemt,,,,,,,,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,2,output,Output Lines,,,4,room_temperature,dc_block,,,,,,,,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,2,output,Output Lines,,,5,room_temperature,amplifier,,,,,,,Room-temperature microwave amplifier,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,3,other,Gate Lines,,,1,mxc,lowpass_filter,,1,,,,,Homemade copper tube filter filled with CR-124 Eccosorb with 2 dB attenuation,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+purkayastha2025transmon,W1,D1 D2,Oxford Triton DR200,20,,3,other,Gate Lines,,,2,mxc,lowpass_filter,,0.08,,,Mini-Circuits VLFX-80,,,"Supplement S3, Fig. S1",arXiv:2508.04007v1
+rigetti2012superconducting,W1,D1 D2,BlueFors cryogen-free dilution refrigerator,8,cryoperm; ir_shield,1,input,input,,,1,50K,attenuator,1,,,,,,,Fig. 1e and main text p. 3,arXiv:1202.5533
+rigetti2012superconducting,W1,D1 D2,BlueFors cryogen-free dilution refrigerator,8,cryoperm; ir_shield,1,input,input,,,2,4K,attenuator,20,,,,,,,Fig. 1e and main text p. 3,arXiv:1202.5533
+rigetti2012superconducting,W1,D1 D2,BlueFors cryogen-free dilution refrigerator,8,cryoperm; ir_shield,1,input,input,,,3,cold_plate,attenuator,20,,,,,,,Fig. 1e and main text p. 3,arXiv:1202.5533
+rigetti2012superconducting,W1,D1 D2,BlueFors cryogen-free dilution refrigerator,8,cryoperm; ir_shield,1,input,input,,,4,mxc,attenuator,20,,,,,,,Fig. 1e and main text p. 3,arXiv:1202.5533
+rigetti2012superconducting,W1,D1 D2,BlueFors cryogen-free dilution refrigerator,8,cryoperm; ir_shield,2,output,output,,,1,mxc,lowpass_filter,,12,,,K&L,,Heat sunk to 10 mK with a copper wire wrap,Fig. 1e and main text p. 3,arXiv:1202.5533
+rigetti2012superconducting,W1,D1 D2,BlueFors cryogen-free dilution refrigerator,8,cryoperm; ir_shield,2,output,output,,,2,mxc,isolator,,,,2,Pamtech,,Double-junction magnetically shielded isolators heat sunk through copper plates,Fig. 1e and main text p. 3,arXiv:1202.5533
+rigetti2012superconducting,W1,D1 D2,BlueFors cryogen-free dilution refrigerator,8,cryoperm; ir_shield,2,output,output,,,3,4K,hemt,,,,,Caltech,,6 to 18 GHz with 10 to 15 K noise temperature,Fig. 1e and main text p. 3,arXiv:1202.5533
+rigetti2012superconducting,W1,D1 D2,BlueFors cryogen-free dilution refrigerator,8,cryoperm; ir_shield,2,output,output,,,4,50K,attenuator,1,,,,,,,Fig. 1e and main text p. 3,arXiv:1202.5533
 romanenko2018three,W1,D1,,,magnetic_shield,1,input,,,,1,4K,attenuator,20,,,,,,,"Fig. 1c, Sec. II (Experimental approach)",VoR
 romanenko2018three,W1,D1,,,magnetic_shield,1,input,,,,2,still,attenuator,6,,,,,,,"Fig. 1c, Sec. II (Experimental approach)",VoR
 romanenko2018three,W1,D1,,,magnetic_shield,1,input,,,,3,still,attenuator,6,,,,,,,"Fig. 1c, Sec. II (Experimental approach)",VoR

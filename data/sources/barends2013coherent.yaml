@@ -1,11 +1,11 @@
 # Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
 citekey: barends2013coherent
-institution: UC Santa Barbara (verify)
+institution: UC Santa Barbara
 key_variable: Xmon design
 curation:
   source_read: arXiv abstract
   source_version: arXiv:1304.2322
-  tier: D
+  tier: B
   curated_by: Claude (seed batch, claude.ai session)
   curated_date: '2026-10-29'
   human_verified: false
@@ -13,6 +13,21 @@ devices:
 - id: D1
   type: transmon
   architecture: 2D (Xmon)
+  base_metal: Al (MBE)
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan bridge double-angle shadow evaporation
+  n_devices: 6
+  notes: Six Xmons on two chips, three per chip, with different capacitor centre line S, gap W and arm length L at about
+    the same capacitance (Table I). Labels give S and W in um. Which of the six gave the Fig. 2 traces is not stated.
+    Measured with complete control wiring on multiqubit chips.
+  sub_devices:
+  - {label: S8W4, attributes: {geometry: 'S 8 um, W 4 um, L 130 um, f10 max 6.094 GHz'}}
+  - {label: S16W8, attributes: {geometry: 'S 16 um, W 8 um, L 130 um, f10 max 6.158 GHz'}}
+  - {label: S24W12, attributes: {geometry: 'S 24 um, W 12 um, L 130 um, f10 max 6.071 GHz'}}
+  - {label: S8W8, attributes: {geometry: 'S 8 um, W 8 um, L 165 um, f10 max 6.080 GHz'}}
+  - {label: S16W16, attributes: {geometry: 'S 16 um, W 16 um, L 165 um, f10 max 5.883 GHz'}}
+  - {label: S24W24, attributes: {geometry: 'S 24 um, W 24 um, L 165 um, f10 max 5.846 GHz'}}
   qubit:
     tunability: flux_tunable
     junction_config: symmetric_squid
@@ -71,3 +86,75 @@ measurements:
   unit: us
   statistic: best
   data_location: Abstract
+  status: superseded
+  notes: The full text shows this is one decay trace at 5.408 GHz (Fig. 2a), so the statistic is max_single
+- device: D1
+  quantity: T1
+  value: 44.0
+  unit: us
+  statistic: max_single
+  data_location: Abstract, main text and Fig. 2a
+  source_version: arXiv:1304.2322v1
+  notes: Largest of three decay traces taken within 4 MHz near 5.4 GHz (40.4, 44.0 and 33.5 us). Base temperature 30 mK
+  conditions: {freq_GHz: 5.408, temperature_mK: 30}
+- device: D1
+  quantity: T1
+  value: 18
+  unit: us
+  statistic: single
+  data_location: Main text and Fig. 2b caption
+  source_version: arXiv:1304.2322v1
+  notes: T1 at the flux-insensitive point during the dephasing measurements
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 30}
+- device: D1
+  quantity: T2R
+  value: 15
+  unit: us
+  statistic: single
+  data_location: Main text and Fig. 2b
+  source_version: arXiv:1304.2322v1
+  notes: Ramsey T2* at the flux-insensitive point, envelope measured by phase tomography
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 30}
+- device: D1
+  quantity: T2E
+  value: 20
+  unit: us
+  statistic: single
+  data_location: Main text and Fig. 2b
+  source_version: arXiv:1304.2322v1
+  notes: Spin echo at the flux-insensitive point, envelope measured by phase tomography. Delays limited to 14 us by the
+    electronics
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 30}
+- device: D1
+  quantity: TLS_density
+  value: 30
+  unit: 1/GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text and Fig. 3b
+  source_version: arXiv:1304.2322v1
+  labels: [S8W8]
+  notes: About 30 frequency regions per GHz with reduced T1 (below 8 us) in the swap spectroscopy from 4 to 6 GHz of the
+    S,W = 8,8 um qubit. These are regions of short T1, not individually resolved splittings
+series:
+- id: S1
+  device: D1
+  kind: sweep
+  quantity: T1
+  unit: us
+  statistic: single
+  x: {variable: freq, unit: GHz}
+  columns: [x, value]
+  points:
+  - [5.406, 33.5]
+  - [5.408, 44.0]
+  - [5.41, 40.4]
+  method: text
+  data_location: Fig. 2a legend
+  source_version: arXiv:1304.2322v1
+  notes: Three decay traces at nearby frequencies, values printed in the legend
+  conditions: {temperature_mK: 30}
+pending_figures:
+- {figure: Fig. 3c, what: Relaxation rate vs frequency from 5.25 to 5.75 GHz for the S,W = 8,8 um qubit}
+- {figure: Fig. 4, what: T1 vs frequency from 4 to 6 GHz for the six qubit geometries}
+- {figure: Supplementary Fig. S3, what: Relaxation rate vs frequency for the six qubits}

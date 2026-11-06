@@ -14,7 +14,10 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   "#/paper/deng2022titanium", "#/levels", "#/levels?kind=fluxonium&EJ=3&EC=0.84&EL=1&flux=0.5&src=nguyen2018high|D1|A",
   "#/fablab", "#/fablab?key=place2020new&dev=D1&step=8", "#/fablab?jj=manhattan",
   "#/compare", "#/compare?pins=bal2023systematic~D1,place2020new~D1,deng2022titanium~D1&q=T1",
-  "#/compare?pins=bal2023systematic~D1,bland2025transmons~D1&q=Q&scope=all&style=ecdf&convert=1&diff=1&details=1"];
+  "#/compare?pins=bal2023systematic~D1,bland2025transmons~D1&q=Q&scope=all&style=ecdf&convert=1&diff=1&details=1",
+  "#/analyze", "#/analyze?q=T1&v=piranha_clean&conf=1", "#/analyze?cv=film_thickness_nm&cq=T1", "#/analyze?tab=groups",
+  "#/analyze?tab=groups&q=Q&by=fab_substrate_preparation&weight=paper&showNS=1", "#/analyze?tab=groups&src=best&by=year",
+  "#/analyze?tab=setups", "#/analyze?tab=setups&cell=hemt|4K&find=LNF&x=count&y=T_eff_mK"];
 
 (async () => {
   const browser = await chromium.launch();

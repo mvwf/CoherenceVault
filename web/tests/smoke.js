@@ -17,7 +17,7 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   "#/compare?pins=bal2023systematic~D1,bland2025transmons~D1&q=Q&scope=all&style=ecdf&convert=1&diff=1&details=1",
   "#/analyze", "#/analyze?q=T1&v=piranha_clean&conf=1", "#/analyze?cv=film_thickness_nm&cq=T1", "#/analyze?tab=groups",
   "#/analyze?tab=groups&q=Q&by=fab_substrate_preparation&weight=paper&showNS=1", "#/analyze?tab=groups&src=best&by=year",
-  "#/analyze?tab=setups", "#/analyze?tab=setups&cell=hemt|4K&find=LNF&x=count&y=T_eff_mK", "#/parameters?sel=1", "#/search", "#/search?q=tantalum%20sapphire", "#/search?q=zzzz", "#/tour/nope", "#/setups?find=HEMT"];
+  "#/analyze?tab=setups", "#/analyze?tab=setups&cell=hemt|4K&find=LNF&x=count&y=T_eff_mK", "#/parameters?sel=1", "#/search", "#/search?q=tantalum%20sapphire", "#/search?q=zzzz", "#/tour/nope", "#/setups?find=HEMT", "#/fablab?key=wang2021transmon&dev=D1&step=8"];
 
 (async () => {
   const browser = await chromium.launch();
@@ -138,6 +138,23 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   if (pinnedN !== 1 || restored[0] !== 2 || restored[1] || !restored[2]) errors.push(`menu pin ${pinnedN}, shared selection ${restored}`);
   else console.log("ok Add to Compare from a point, and a shared link restores its selection");
   await page.evaluate(() => { QVSel.clear(); QV.tray = []; saveTray(); });
+
+  // Fab Lab 3D: the model draws (or says why it cannot), the cross-section through the junction shows both electrodes and
+  // the barrier, and "step by step" follows the process steps.
+  await page.goto(base + "#/fablab?key=place2020new&dev=D1");
+  await page.waitForTimeout(1500);
+  await page.click(".f3 .chip >> text=Junction");
+  await page.click(".f3 .chip >> text=Cut along x");
+  await page.waitForTimeout(400);
+  const f3 = await page.evaluate(() => ({ drawn: !!document.querySelector(".f3-canvas canvas") || !!document.querySelector(".f3-canvas .notice"),
+    layers: [...new Set([...document.querySelectorAll(".f3-section .legend span")].map(s => s.innerText))] }));
+  await page.click(".f3 .chip >> text=Build it step by step");
+  await page.click(".fl-steps li:nth-child(6) button");
+  await page.waitForTimeout(300);
+  const at6 = await page.evaluate(() => document.querySelector(".f3-legend h4").innerText + " | " + [...document.querySelectorAll(".f3-legend li b")].map(b => b.innerText).join(", "));
+  if (!f3.drawn || !["Bottom electrode (first Al)", "Top electrode (second Al)", "Tunnel barrier: the junction (AlOx)"].every(n => f3.layers.includes(n)) || !/Junction resist/.test(at6))
+    errors.push(`fab lab 3D: drawn ${f3.drawn}, section ${f3.layers}, step 6 ${at6}`);
+  else console.log(`ok Fab Lab 3D: cross-section through the junction shows ${f3.layers.length} layers, step 6 shows ${at6.split("|")[1].trim()}`);
 
   // The theme switch: Arena is the default, the button cycles all five themes, and ?theme= picks one.
   await page.goto(base + "#/");

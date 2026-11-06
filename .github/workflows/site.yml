@@ -36,6 +36,8 @@ jobs:
         run: node web/tests/levels.test.js
       - name: Fab Lab physics against CODATA values
         run: node web/tests/fab.test.js
+      - name: Fab Lab 3D chip model
+        run: node web/tests/fab3d.test.js
       - name: Compare page arithmetic
         run: node web/tests/compare.test.js
       - name: Analyze page arithmetic

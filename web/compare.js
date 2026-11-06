@@ -452,8 +452,8 @@ route("compare", (main, _args, params) => {
     parts.push(h("h2", {}, "Overlay"), overlaySection(pins, st, redraw));
     if (pins.length) {
       const toggles = h("div.chips", {},
-        h("label.chip", {}, h("input", { type: "checkbox", checked: state.diff, onchange: e => { state.diff = e.target.checked; draw(); } }), " Only rows that differ"),
-        h("label.chip", {}, h("input", { type: "checkbox", checked: state.details, onchange: e => { state.details = e.target.checked; draw(); } }), " Include the free-text details"));
+        h("label.chip.check", {}, h("input", { type: "checkbox", checked: state.diff, onchange: e => { state.diff = e.target.checked; draw(); } }), " Only rows that differ"),
+        h("label.chip.check", {}, h("input", { type: "checkbox", checked: state.details, onchange: e => { state.details = e.target.checked; draw(); } }), " Include the free-text details"));
       parts.push(
         h("h2", {}, "Circuit parameters"), paramCompare(pins),
         h("h2", {}, "Headline values"), headlineCompare(pins),

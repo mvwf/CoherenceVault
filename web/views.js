@@ -63,6 +63,7 @@ route("home", main => {
     h("section.cards", {},
       card("explore", "Explore the data", "Filter every value by quantity, device, material and tier, plot it, and download what you see.", "#/explore"),
       card("explore", "Compare devices side by side", "Pin devices from any paper and overlay their T1, Q or other values on one axis, then compare their parameters, fabrication and wiring field by field.", "#/compare"),
+      card("explore", "Analyze fabrication, devices and setups", "What an etch, a clean or an enclosure did inside one paper, a quantity across papers grouped by how devices were made, and every fridge's wiring and components.", "#/analyze"),
       card("figure", "See the figures", "Every table and curve Q-Vault holds, replotted, with a link to where it appears in the paper.", "#/figures"),
       card("chip", "Qubits and fabrication", "Which qubits people measure, what they are made of, and every recorded process step from substrate to package.", "#/fabrication"),
       card("chip", "Fab Lab: how chips and junctions are made", "Walk through a chip's fabrication step by step from a real paper, shadow-evaporate a junction, and turn its room-temperature resistance into EJ and a qubit frequency.", "#/fablab"),

@@ -185,6 +185,9 @@ route("fablab", (main, _args, params) => {
     jjlitho: "fab_junction_lithography", dep1: "fab_junction_deposition", dep2: "fab_junction_method", post: "fab_post_treatment_steps", package: "fab_packaging_enclosure_material" };
 
   const procBox = h("div.fl-proc");
+  // The 3D model and cross-section follow the chosen device, and in "step by step" mode the chosen step.
+  let viewerDev = null;
+  const viewer = fab3dViewer({ onStep: i => { step = i; drawProc(); procBox.scrollIntoView({ behavior: "smooth", block: "start" }); } });
   const method = () => cur?.d.fabrication?.junction?.method === "manhattan" ? "manhattan" : cur?.d.fabrication?.junction?.method === "overlap" ? "overlap" : "dolan";
   const recordLines = s => {
     const f = cur?.d.fabrication || {};
@@ -198,6 +201,8 @@ route("fablab", (main, _args, params) => {
   };
   function drawProc() {
     const s = FL_STEPS[step];
+    if (cur && viewerDev !== cur) { viewerDev = cur; viewer.setDevice(cur.d, `${sourceLabel(cur.key)} · ${cur.d.id}`); }
+    viewer.setStep(step);
     setParams({ key: cur?.key, dev: cur?.d.id, step: step || "", jj: parseHash().params.get("jj") || "" });
     const pick = h("select", { "aria-label": "Paper and device" }, withFab.map(x => h("option", { value: `${x.key}|${x.d.id}`, selected: x === cur }, `${sourceLabel(x.key)} · ${x.d.id} · ${words(x.d.type)}${x.d.base_metal ? " · " + x.d.base_metal : ""}`)));
     pick.addEventListener("change", () => { cur = withFab.find(x => `${x.key}|${x.d.id}` === pick.value); drawProc(); });
@@ -315,6 +320,10 @@ route("fablab", (main, _args, params) => {
     h("p.lede", {}, "How a superconducting qubit chip is made, how a Josephson junction is shadow-evaporated, and how the resistance measured at room temperature sets the qubit frequency. Every step is filled in from what the papers in Q-Vault record."),
     h("h2", { id: "process" }, "How a chip is made"),
     procBox,
+    h("h2", { id: "chip3d" }, "The chip in 3D and in cross-section"),
+    h("p", {}, "The device chosen above as a 3D model of the region around one qubit: the ground plane with its etched gaps, the feedline and a readout resonator, the qubit's capacitor pads, and the Josephson junction between them, with every layer in the order it is deposited. Drag to turn it, scroll or pinch to zoom, shift-drag to pan. Choose a cut to open it, and the cross-section below shows the same model along that line. ",
+      h("b", {}, "Build it step by step"), " shows the chip as it is after the step chosen above, resists and lift-off included."),
+    viewer.el,
     h("h2", { id: "junctions" }, "How Josephson junctions are made"),
     jjBox,
     h("h2", { id: "resistance" }, "From room-temperature resistance to EJ and the qubit frequency"),

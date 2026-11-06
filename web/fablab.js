@@ -198,7 +198,7 @@ route("fablab", (main, _args, params) => {
   };
   function drawProc() {
     const s = FL_STEPS[step];
-    setParams({ key: cur?.key, dev: cur?.d.id, step: step || "" });
+    setParams({ key: cur?.key, dev: cur?.d.id, step: step || "", jj: parseHash().params.get("jj") || "" });
     const pick = h("select", { "aria-label": "Paper and device" }, withFab.map(x => h("option", { value: `${x.key}|${x.d.id}`, selected: x === cur }, `${sourceLabel(x.key)} · ${x.d.id} · ${words(x.d.type)}${x.d.base_metal ? " · " + x.d.base_metal : ""}`)));
     pick.addEventListener("change", () => { cur = withFab.find(x => `${x.key}|${x.d.id}` === pick.value); drawProc(); });
     const strip = h("ol.fl-steps", {}, FL_STEPS.map((x, i) => h("li", {}, h("button", { type: "button", class: i === step ? "on" : i < step ? "done" : "", "aria-current": i === step ? "step" : null,
@@ -240,7 +240,7 @@ route("fablab", (main, _args, params) => {
     if (jst.method === "dolan") (byMethod.double_angle || new Set()).forEach(k => users.includes(k) || users.push(k));
     jjBox.replaceChildren(
       h("div.segmented.fl-methods", { role: "radiogroup", "aria-label": "Junction method" }, Object.entries(FL_METHODS).map(([k, m]) =>
-        h("button", { type: "button", role: "radio", "aria-checked": String(jst.method === k), onclick: () => { jst.method = k; drawJJ(); drawChain(); } }, m.name))),
+        h("button", { type: "button", role: "radio", "aria-checked": String(jst.method === k), onclick: () => { jst.method = k; setParams({ ...Object.fromEntries(parseHash().params), jj: k }); drawJJ(); drawChain(); } }, m.name))),
       h("p", {}, FL_METHODS[jst.method].text),
       h("div.filters.lv-controls", {}, ...(jst.method === "dolan"
         ? [jjSlider("h", "Bottom resist height h", 0.2, 1.2, 0.01, "µm"), jjSlider("theta", "Evaporation angle θ", 0, 60, 0.5, "°"), jjSlider("b", "Bridge width b", 0.05, 0.5, 0.005, "µm"), jjSlider("w1", "Line width", 0.05, 1, 0.005, "µm")]

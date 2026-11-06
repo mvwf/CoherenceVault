@@ -66,7 +66,7 @@ function paramTip(r, plotted = []) {
     `<br>${esc(words(r.type || ""))}${r.base_metal ? " · " + esc(r.base_metal) : ""}${r.substrate ? " on " + esc(r.substrate) : ""}` +
     `<table class="tip-table">${rows}</table>` +
     (model ? `<span class="tip-model">${esc(model)}</span><br><span class="tip-muted">computed with the scqubits Hamiltonian, not stored</span><br>` : "") +
-    `<span class="tip-muted">From ${esc(r.sources)}</span><br><span class="tip-muted">Click to open the paper</span>`;
+    `<span class="tip-muted">From ${esc(r.sources)}</span><br><span class="tip-muted">Click for its paper, Compare and Select</span>`;
 }
 
 // A link to the levels explorer for a sheet row with enough parameters for a model.
@@ -144,9 +144,9 @@ route("parameters", (main, _args, params) => {
     chartBox.replaceChildren(pts.length >= 2
       ? scatter(pts, { xlabel: paramHead(xs) + (PARAM_LABELS[xs][0].match(/α|χ/) ? ", magnitude" : ""), ylabel: paramHead(ys), logx: spread(xs), logy: spread(ys) })
       : h("p.muted", {}, "Fewer than two rows hold both values."),
-      h("p.small.muted", {}, `${pts.length} qubits or resonators. Signed values (α, χ) are plotted as magnitudes. Click a point to open its paper.`));
+      h("p.small.muted", {}, `${pts.length} qubits or resonators. Signed values (α, χ) are plotted as magnitudes. Click a point for its paper, Compare and Select.`));
   };
-  const pick = (val, set) => h("select", { onchange: e => { set(e.target.value); drawChart(); } },
+  const pick = (val, set) => h("select", { onchange: e => { set(e.target.value); setParams({ x: xs, y: ys, kind: kind === "all" ? "" : kind, sel: onlySel ? "1" : "" }); drawChart(); } },
     numeric.map(c => h("option", { value: c, selected: c === val }, `${paramHead(c)}, ${PARAM_LABELS[c][2]}`)));
 
   const papers = new Set(rows.map(r => r.citekey)).size;

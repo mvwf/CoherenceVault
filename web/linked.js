@@ -49,6 +49,32 @@ function drawSelectionBar() {
       h("button.selbar-clear", { type: "button", title: "Clear the selection (Esc)", onclick: () => QVSel.clear() }, "Clear ×")));
 }
 
+// A link to the current view: the address already holds each page's filters, and the selection is added as qvsel.
+function viewLink() {
+  const url = new URL(location.href);
+  const [path, query] = (url.hash || "#/").split("?");
+  const q = new URLSearchParams(query || "");
+  q.delete("qvsel");
+  if (QVSel.size()) q.set("qvsel", QVSel.keys().join(","));
+  url.hash = `${path}${[...q].length ? "?" + q : ""}`;
+  return url.toString();
+}
+document.querySelector(".share")?.addEventListener("click", async () => {
+  const sel = QVSel.size();
+  toast((await copyText(viewLink())) ? `Link copied${sel ? `, with the ${sel} selected device${sel === 1 ? "" : "s"}` : ""}. It opens this view for anyone.` : "Copy failed, copy the address bar instead");
+});
+// A link with qvsel restores that selection and then drops it from the address. This runs before the page draws.
+function absorbSelectionLink() {
+  const [path, query] = location.hash.split("?");
+  const q = new URLSearchParams(query || "");
+  if (!q.has("qvsel")) return;
+  QVSel.replace(q.get("qvsel").split(",").filter(Boolean));
+  q.delete("qvsel");
+  history.replaceState(null, "", `${path}${[...q].length ? "?" + q : ""}`);
+}
+absorbSelectionLink();
+window.addEventListener("hashchange", absorbSelectionLink);
+
 QVSel.onChange(drawSelectionBar);
 window.addEventListener("hashchange", () => setTimeout(() => { drawSelectionBar(); QVSel.paint(); }, 0));
 window.addEventListener("load", drawSelectionBar);

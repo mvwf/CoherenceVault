@@ -17,7 +17,7 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   "#/compare?pins=bal2023systematic~D1,bland2025transmons~D1&q=Q&scope=all&style=ecdf&convert=1&diff=1&details=1",
   "#/analyze", "#/analyze?q=T1&v=piranha_clean&conf=1", "#/analyze?cv=film_thickness_nm&cq=T1", "#/analyze?tab=groups",
   "#/analyze?tab=groups&q=Q&by=fab_substrate_preparation&weight=paper&showNS=1", "#/analyze?tab=groups&src=best&by=year",
-  "#/analyze?tab=setups", "#/analyze?tab=setups&cell=hemt|4K&find=LNF&x=count&y=T_eff_mK", "#/parameters?sel=1", "#/search", "#/search?q=tantalum%20sapphire", "#/search?q=zzzz"];
+  "#/analyze?tab=setups", "#/analyze?tab=setups&cell=hemt|4K&find=LNF&x=count&y=T_eff_mK", "#/parameters?sel=1", "#/search", "#/search?q=tantalum%20sapphire", "#/search?q=zzzz", "#/tour/nope", "#/setups?find=HEMT"];
 
 (async () => {
   const browser = await chromium.launch();
@@ -100,6 +100,44 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   if (!(foldedN >= 3 && opened && menuOpen)) errors.push(`phone: ${foldedN} folded, section link unfolds ${opened}, menu opens ${menuOpen}`);
   else console.log(`ok phone: ${foldedN} sections folded, a section link unfolds its section, the menu button opens the menu`);
   await phone.close();
+
+  // Guided tours: walk every step of every tour, and each step's target must be on the page.
+  for (const t of await page.evaluate(() => TOURS.map(t => ({ id: t.id, n: t.steps.length })))) {
+    await page.goto(base + `#/tour/${t.id}`);
+    for (let i = 0; i < t.n; i++) {
+      await page.waitForTimeout(700);
+      const ok = await page.evaluate(() => [!!document.querySelector(".tour-target"), document.querySelector(".tour-panel h3")?.innerText]);
+      if (!ok[0]) errors.push(`tour ${t.id} step ${i + 1} (${ok[1]}): target not found`);
+      if (i < t.n - 1) await page.click(".tour-panel button >> text=Next");
+    }
+    await page.click(".tour-panel button >> text=Finish");
+    if (!errors.some(e => e.startsWith(`tour ${t.id} `))) console.log(`ok tour ${t.id}: ${t.n} steps, every target found`);
+  }
+
+  // Clicking a chart point opens the same action menu everywhere; Add to Compare pins; a shared link restores a selection.
+  await page.goto(base + "#/compare?pins=");
+  await page.evaluate(() => { QV.tray = []; saveTray(); QVSel.clear(); });
+  for (const r of ["#/parameters", "#/analyze?tab=groups", "#/compare?pins=place2020new~D1&q=T1"]) {
+    await page.goto(base + r);
+    await page.waitForTimeout(500);
+    await page.click(r.includes("analyze") ? ".hstrip-dot >> nth=3" : ".chart circle.dot.link >> nth=2", { force: true });
+    const items = await page.evaluate(() => [...document.querySelectorAll(".pt-menu .pt-item")].map(b => b.innerText));
+    if (items.length < 3 || items[0] !== "Open the paper") errors.push(`point menu on ${r}: ${items}`);
+    else console.log(`ok point menu on ${r}: ${items.join(" | ")}`);
+    await page.keyboard.press("Escape");
+  }
+  await page.goto(base + "#/parameters");
+  await page.waitForTimeout(400);
+  await page.evaluate(() => { QV.tray = []; saveTray(); });
+  await page.click(".chart circle.dot.link >> nth=2", { force: true });
+  await page.click(".pt-menu .pt-item >> text=Add to Compare");
+  const pinnedN = await page.evaluate(() => QV.tray.length);
+  await page.goto(base + "#/explore?qvsel=place2020new~D1,wang2021transmon~D1");
+  await page.waitForTimeout(400);
+  const restored = await page.evaluate(() => [QVSel.size(), location.hash.includes("qvsel"), viewLink().includes("qvsel=place2020new")]);
+  if (pinnedN !== 1 || restored[0] !== 2 || restored[1] || !restored[2]) errors.push(`menu pin ${pinnedN}, shared selection ${restored}`);
+  else console.log("ok Add to Compare from a point, and a shared link restores its selection");
+  await page.evaluate(() => { QVSel.clear(); QV.tray = []; saveTray(); });
 
   // The theme switch: Arena is the default, the button cycles all five themes, and ?theme= picks one.
   await page.goto(base + "#/");

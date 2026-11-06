@@ -148,7 +148,7 @@ route("levels", (main, _args, params) => {
       .map(r => {
         const ec = +r.EC_MHz / 1e3, x = r.EJ_EC_x !== "" ? +r.EJ_EC_x : +r.EJ_GHz / ec;
         return { x, y: -Math.abs(+r.anharmonicity_MHz / 1e3) / ec, group: "Q-Vault", onclick: () => go(`paper/${r.citekey}`), sel: selKey(r.citekey, r.device_id),
-          tip: `<b>${esc(sourceLabel(r.citekey))} ${esc(r.device_id)} ${esc(r.label)}</b><br>EJ/EC ${esc(fmt(x))}, EC ${esc(fmt(ec * 1e3))} MHz<br>|α| ${esc(fmt(Math.abs(+r.anharmonicity_MHz)))} MHz, α/EC ${esc(fmt(-Math.abs(+r.anharmonicity_MHz / 1e3) / ec))}<br><span class="muted">Click to open the paper</span>` };
+          tip: `<b>${esc(sourceLabel(r.citekey))} ${esc(r.device_id)} ${esc(r.label)}</b><br>EJ/EC ${esc(fmt(x))}, EC ${esc(fmt(ec * 1e3))} MHz<br>|α| ${esc(fmt(Math.abs(+r.anharmonicity_MHz)))} MHz, α/EC ${esc(fmt(-Math.abs(+r.anharmonicity_MHz / 1e3) / ec))}<br><span class="muted">Click for options</span>` };
       });
     return h("figure.panel.lv-chart", {}, h("figcaption", {}, h("b", {}, "Anharmonicity against EJ/EC"), h("br"),
       h("small.muted", {}, `From EJ/EC = 5 up, α/EC (line, at the sweet spot) tends to −1 deep in the transmon regime, and the charge dispersion (dashed, /EC) falls exponentially. Dots are Q-Vault transmons that store α, EC and EJ/EC (${data.length} so far). The gold dot is your choice.`)),

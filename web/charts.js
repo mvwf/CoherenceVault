@@ -121,7 +121,54 @@ function linkPoint(el, key) {
   el.addEventListener("focus", () => QVSel.setHover(key));
   el.addEventListener("blur", () => QVSel.setHover(null));
 }
-const SELECT_HINT = "Drag a box over points to select their devices in every chart (shift adds). Shift-click a point to add or remove it.";
+const SELECT_HINT = "Click a point for its paper, Compare and Select. Drag a box to select many (shift adds).";
+
+// ------------------------------------------------------------------ point actions
+// Every chart point that belongs to a device answers a click the same way: a small menu to open the paper, add the
+// device to Compare, or select it (linked views). Shift-click selects directly and a drag selects a box.
+let pointMenuEl = null;
+function closePointMenu() { pointMenuEl?.remove(); pointMenuEl = null; }
+function pointMenu(ev, key, anchor) {
+  closePointMenu();
+  const pn = QVCompare.parsePin(key);
+  if (!pn) return;
+  const d = QV.devices.find(x => x.citekey === pn.citekey && x.device_id === pn.device) || {};
+  const item = (label, fn, attrs = {}) => h("button.pt-item", { type: "button", role: "menuitem", ...attrs, onclick: e => { e.stopPropagation(); fn(); closePointMenu(); } }, label);
+  const pinned = QV.tray.includes(key), selected = QVSel.has(key);
+  const menu = h("div.pt-menu", { role: "menu", "aria-label": `Actions for ${pn.citekey} ${pn.device}` },
+    h("div.pt-head", {}, h("b", {}, `${sourceLabel(pn.citekey)} · ${pn.device}`),
+      h("small", {}, [words(d.type || ""), d.base_metal, d.substrate && "on " + niceMaterial(d.substrate)].filter(Boolean).join(" · "))),
+    item("Open the paper", () => go(`paper/${pn.citekey}`)),
+    item(pinned ? "Remove from Compare" : "Add to Compare", () => { togglePin(pn.citekey, pn.device); toast(pinned ? "Removed from Compare" : "Added to Compare"); }),
+    item(selected ? "Unselect" : "Select in every chart", () => QVSel.toggle([key])),
+    QV.params.some(r => r.citekey === pn.citekey && r.device_id === pn.device) ? item("Its circuit parameters", () => { QVSel.add([key]); go("parameters", { sel: 1 }); }) : null);
+  document.body.append(menu);
+  const r = anchor?.getBoundingClientRect?.();
+  const x = ev?.clientX || (r ? r.right : 100), y = ev?.clientY || (r ? r.bottom : 100);
+  const w = menu.offsetWidth, hgt = menu.offsetHeight;
+  menu.style.left = `${Math.max(8, Math.min(x + 6, innerWidth - w - 8))}px`;
+  menu.style.top = `${y + hgt + 12 > innerHeight ? Math.max(8, y - hgt - 6) : y + 6}px`;
+  pointMenuEl = menu;
+  menu.querySelector(".pt-item")?.focus({ preventScroll: true });
+  menu.addEventListener("keydown", e => {
+    const items = [...menu.querySelectorAll(".pt-item")], i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    if (e.key === "Escape" || e.key === "Tab") { e.preventDefault(); closePointMenu(); anchor?.focus?.(); }
+  });
+}
+document.addEventListener("pointerdown", e => { if (pointMenuEl && !pointMenuEl.contains(e.target)) closePointMenu(); });
+window.addEventListener("scroll", closePointMenu, { passive: true });
+window.addEventListener("hashchange", closePointMenu);
+// Click handling of one chart point with a device: modifier-click selects, a plain click opens the menu.
+function pointClick(el, key) {
+  el.addEventListener("click", e => {
+    e.stopPropagation();
+    if (e.shiftKey || e.metaKey || e.ctrlKey) { QVSel.toggle([key]); return; }
+    pointMenu(e.clientX || e.clientY ? e : null, key, el);
+  });
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pointMenu(null, key, el); } });
+}
 
 // plot({layers, xlabel, ylabel, logx, logy, height, legend, xticks})
 //   layer: {type: "dots" | "line", points: [{x, y, err?, tip?, onclick?}], color, label, dash, hollow, r}
@@ -194,11 +241,8 @@ function plot({ layers, xlabel = "", ylabel = "", logx = false, logy = false, he
         c.addEventListener("blur", () => { tip.hidden = true; });
       }
       if (p.sel) { linkPoint(c, p.sel); selItems.push({ x: X(p.x), y: Y(p.y), key: p.sel }); }
-      if (p.onclick || p.sel) c.addEventListener("click", e => {
-        if (p.sel && (e.shiftKey || e.metaKey || e.ctrlKey)) { QVSel.toggle([p.sel]); return; }
-        p.onclick?.(e);
-      });
-      if (p.onclick) c.addEventListener("keydown", e => { if (e.key === "Enter") p.onclick(); });
+      if (p.sel) { pointClick(c, p.sel); c.classList.add("link"); c.setAttribute("tabindex", "0"); }
+      else if (p.onclick) { c.addEventListener("click", p.onclick); c.addEventListener("keydown", e => { if (e.key === "Enter") p.onclick(); }); }
       svg.append(c);
     }
   }

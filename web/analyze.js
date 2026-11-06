@@ -27,11 +27,6 @@ const withUnit = (q, v) => `${fmt(v, 3)}${qUnit(q) ? " " + qUnit(q) : ""}`;
 const put = (box, ...kids) => box.append(...kids.flat().filter(k => k != null && k !== false && k !== ""));
 const STRATA_COLORS = [1, 2, 3, 4, 5, 6].map(i => `var(--series-${i})`);
 
-// A link that opens the Compare page with the current tray plus this device.
-function compareHref(key, dev) {
-  return `#/compare?pins=${[...new Set([...QV.tray, QVCompare.pinId(key, dev)])].slice(-CMP_MAX).join(",")}`;
-}
-const tipLinks = (key, dev) => `<br><a href="#/paper/${encodeURIComponent(key)}">Open the paper</a> · <a href="${compareHref(key, dev)}">Compare this device</a>`;
 
 // ------------------------------------------------------------------ a horizontal strip chart
 // rows: [{label, sub, points: [{v, color, tip, label, hollow}], stats: {median, q1, q3}, faded}]. One row per group, a
@@ -81,7 +76,16 @@ function hStrip(rows, { xlabel = "", log = null, labelW = 240 } = {}) {
       const c = svgEl("circle", { cx: X(p.v), cy: y + QVCompare.jitter(j, 7), r: 3.6, class: `hstrip-dot${p.hollow ? " hollow" : ""}`,
         style: p.hollow ? `stroke:${p.color};fill:var(--surface)` : `fill:${p.color}` });
       if (p.tip) bind(c, p.tip, p.label || "");
-      if (p.sel) { linkPoint(c, p.sel); items.push({ x: X(p.v), y: Number(c.getAttribute("cy")), key: p.sel }); }
+      if (p.sel) {
+        linkPoint(c, p.sel);
+        items.push({ x: X(p.v), y: Number(c.getAttribute("cy")), key: p.sel });
+        // The same click as every other chart: the action menu (this listener runs before the tooltip's own).
+        c.addEventListener("click", e => {
+          e.stopImmediatePropagation(); e.preventDefault();
+          if (e.shiftKey || e.metaKey || e.ctrlKey) QVSel.toggle([p.sel]); else pointMenu(e.clientX || e.clientY ? e : null, p.sel, c);
+        }, true);
+        c.addEventListener("keydown", e => { if (e.key === "Enter") { e.stopImmediatePropagation(); pointMenu(null, p.sel, c); } }, true);
+      }
       else if (p.selMany) items.push(...p.selMany.map(k => ({ x: X(p.v), y: Number(c.getAttribute("cy")), key: k })));
       g.append(c);
     });
@@ -93,7 +97,7 @@ function hStrip(rows, { xlabel = "", log = null, labelW = 240 } = {}) {
   if (items.length) {
     enableBrush(svg, items, { x0: labelW - 8, x1: W, y0: top, y1: H - bottom });
     QVSel.paint(host);
-    host.append(h("p.small.muted.select-hint", {}, "Drag a box over dots or click a group's name to select those devices in every chart (shift adds)."));
+    host.append(h("p.small.muted.select-hint", {}, "Click a dot for its paper, Compare and Select. Drag a box or click a group's name to select many (shift adds)."));
   }
   return host;
 }
@@ -158,7 +162,7 @@ function effectDetail(e) {
       stats: ef.byLevel[l], points: pts.map(p => ({ v: qVal(q, p.value_si), color: colorOf(p), label: p.label, sel: selKey(p.citekey, p.device_id),
         tip: `<b>${esc(sourceLabel(p.citekey))} · ${esc(p.device_id)}${p.label ? " · " + esc(p.label) : ""}</b><br>${esc(q)} = ${esc(withUnit(q, qVal(q, p.value_si)))}${p.statistic ? ` (${esc(words(p.statistic))})` : ""}` +
           `<table class="tip-table">${Object.keys(EFFECT_VARS).filter(k => p[k] !== "").map(k => `<tr${k === variable ? ' class="tip-hl"' : ""}><th>${esc(EFFECT_VARS[k][0])}</th><td>${esc(levelText(k, p[k]))}</td></tr>`).join("")}` +
-          `${p.p_MS ? `<tr><th>p_MS</th><td>${esc(fmt(p.p_MS, 3))}</td></tr>` : ""}</table><span class="tip-muted">${esc(p.data_location)}</span>${tipLinks(p.citekey, p.device_id)}` })) };
+          `${p.p_MS ? `<tr><th>p_MS</th><td>${esc(fmt(p.p_MS, 3))}</td></tr>` : ""}</table><span class="tip-muted">${esc(p.data_location)}</span><br><span class="tip-muted">Click for options</span>` })) };
   });
   return h("article.panel.effect-detail", {},
     h("h3", {}, `${EFFECT_VARS[variable][0]} in ${sourceLabel(e.key)}: ${q} of ${e.sid}`),
@@ -229,7 +233,7 @@ function effectsTab(box, state, redraw) {
       onclick: () => go(`paper/${p.citekey}`), sel: selKey(p.citekey, p.device_id) }));
     return [{ type: "dots", color, points: pp, label: `${sourceLabel(pts[0].citekey)} ${q} (${pts[0].series_id})` }];
   });
-  put(box, h("h2", {}, "Against a design variable"),
+  put(box, h("h2", { id: "design-variable" }, "Against a design variable"),
     h("p", {}, "Inside one paper, a quantity against a design number the paper states for each device. Surface participation p_MS is the classic one: if loss sits in the metal-substrate interface, Q falls as p_MS rises."),
     h("div.compare-controls", {},
       h("div.chips", {}, Object.entries(CONTINUOUS_VARS).map(([k, label]) => h("button.chip", { type: "button", "aria-pressed": k === cv ? "true" : "false", onclick: () => { state.cv = k; redraw(); } }, label))),
@@ -237,7 +241,7 @@ function effectsTab(box, state, redraw) {
         qsIn.map(k => h("option", { value: k, selected: k === cq }, `${k} (${qCount[k]} table${qCount[k] === 1 ? "" : "s"})`)))) : null),
     layers.length ? plot({ layers, xlabel: CONTINUOUS_VARS[cv], ylabel: `${cq}${qUnit(cq) ? ` (${qUnit(cq)})` : ""}`,
       logx: cv === "p_MS", logy: true, height: 340, aspect: 900 }) : h("p.muted", {}, "No table states this variable for three or more devices with a coherence value."),
-    layers.length ? h("p.small.muted", {}, "One colour per stored table. Hover over a point for the device, click to open the paper.") : null);
+    layers.length ? h("p.small.muted", {}, "One colour per stored table. Hover over a point for the device, click it for its paper, Compare and Select.") : null);
 }
 
 // ------------------------------------------------------------------ Groups tab
@@ -293,10 +297,10 @@ function groupsTab(box, state, redraw) {
     faded: g.papers.length < 2, stats: g.stats,
     points: state.weight === "paper"
       ? g.values.map(x => ({ v: x.v, color: "var(--series-1)", label: x.paper, selMany: g.rows.filter(r => r.paper === x.paper).map(r => selKey(r.paper, r.dev)),
-          tip: `<b>${esc(sourceLabel(x.paper))}</b><br>median of ${x.n} value${x.n === 1 ? "" : "s"} in this group: ${esc(withUnit(q, x.v))}<br><span class="tip-muted">computed here</span><br><a href="#/paper/${encodeURIComponent(x.paper)}">Open the paper</a>` }))
+          tip: `<b>${esc(sourceLabel(x.paper))}</b><br>median of ${x.n} value${x.n === 1 ? "" : "s"} in this group: ${esc(withUnit(q, x.v))}<br><span class="tip-muted">computed here</span>` }))
       : g.values.map(x => ({ v: x.v, color: QV.tray.includes(QVCompare.pinId(x.paper, x.dev)) ? "var(--series-2)" : "var(--series-1)", label: `${x.paper} ${x.label}`, sel: selKey(x.paper, x.dev),
           tip: `<b>${esc(sourceLabel(x.paper))} · ${esc(x.dev)}${x.label ? " · " + esc(x.label) : ""}</b><br>${esc(q)} = ${esc(withUnit(q, x.v))}${x.r.statistic ? ` (${esc(words(x.r.statistic))})` : ""}` +
-            `<br>${esc(GROUP_BY[by][0])}: ${esc(x.groups.join(", ") || "not stated")}<br><span class="tip-muted">${esc(x.r.data_location)}</span>${tipLinks(x.paper, x.dev)}` })),
+            `<br>${esc(GROUP_BY[by][0])}: ${esc(x.groups.join(", ") || "not stated")}<br><span class="tip-muted">${esc(x.r.data_location)}</span><br><span class="tip-muted">Click for options</span>` })),
   }));
   const opt = (name, entries, cur) => h("select", { onchange: e => { state[name] = e.target.value; redraw(); } }, entries.map(([k, label]) => h("option", { value: k, selected: k === cur }, label)));
   put(box, 
@@ -420,18 +424,18 @@ function setupsTab(box, state, redraw) {
 
   put(box, 
     h("p", {}, `${setups.length} recorded setups from ${new Set(setups.map(s => s.key)).size} papers, read across: where each kind of part sits, which models labs use, how much attenuation each input line has, and the wiring next to the coherence of the devices it measured.`),
-    h("h2", {}, "Parts by stage"),
+    h("h2", { id: "parts-by-stage" }, "Parts by stage"),
     h("p.small.muted", {}, "Number of setups with at least one such part at that stage. Click a number to list them with their models."),
     heat, cellList,
-    h("h2", {}, "Component catalogue"),
+    h("h2", { id: "catalogue" }, "Component catalogue"),
     h("p.small.muted", {}, `${Object.keys(models).length} models or part numbers the papers name. A shared model is a starting point for a new setup, and the list shows who used it.`),
     h("div.catalogue-find", {}, findBox),
     table(catalogue, [["model", "Model or part number", m => h("b", {}, m.model)], ["part", "Part"], ["stage", "Stage"], ["n", "Setups"],
       ["papers", "Used in", m => h("span", {}, m.papers.flatMap((k, i) => [i ? ", " : "", paperLink(k)]))]], { limit: 25 }),
-    h("h2", {}, "Attenuation budget of every input line"),
+    h("h2", { id: "budget" }, "Attenuation budget of every input line"),
     h("p.small.muted", {}, "The listed attenuators of each drive, readout or combined input line, by stage (the sum is computed here, not stored). A mark shows the total when the paper states one. Hover over a segment for its stage."),
     stageLegend, budget,
-    h("h2", {}, "Wiring and the devices it measured"),
+    h("h2", { id: "wiring-outcome" }, "Wiring and the devices it measured"),
     h("p", {}, "Each dot is a qubit measured in a setup, at the setup's ", xKind === "att" ? "largest attenuator sum on an input line" : "largest number of filters on an input line",
       ". Thermal photons from a poorly attenuated line raise the effective qubit temperature and dephase the qubit, so these are the outcomes to look at. Many other things differ between labs, so read a trend as a lead."),
     h("div.compare-controls", {},
@@ -440,7 +444,7 @@ function setupsTab(box, state, redraw) {
     pts.length >= 2 ? plot({ layers: [{ type: "dots", color: "var(--series-1)", points: pts }], xlabel: xKind === "att" ? "Σ attenuators on the input line (dB)" : "filters on the input line",
       ylabel: OUT[outcome], logy: outcome !== "P_excited_percent" && outcome !== "T_eff_mK", height: 320, aspect: 900, legend: false })
       : h("p.muted", {}, `Fewer than two qubits have both a recorded setup and a stored ${OUT[outcome].toLowerCase()}.`),
-    h("p.small.muted", {}, `${pts.length} qubits from ${new Set(pts.map(p => p.key)).size} papers with a recorded setup. Click a dot to open its paper.`),
+    h("p.small.muted", {}, `${pts.length} qubits from ${new Set(pts.map(p => p.key)).size} papers with a recorded setup. Click a dot for its paper, Compare and Select.`),
     h("h2", {}, "First amplifier of each output line"),
     h("p.small.muted", {}, "The amplifier closest to the sample sets the noise of the readout. Counted over recorded output lines."),
     barList(first, { unit: "" }));
@@ -462,6 +466,7 @@ route("analyze", (main, _args, params) => {
       onclick: () => { state.tab = k; draw(); } }, label)));
     body.replaceChildren();
     try {
+      body.append(HOWTO[state.tab]());
       ({ effects: effectsTab, groups: groupsTab, setups: setupsTab })[state.tab](body, state, draw);
     } catch (err) {
       console.error(err);

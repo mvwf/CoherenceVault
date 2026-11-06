@@ -96,6 +96,8 @@ function buildToc() {
     if (want !== hd.classList.contains("folded")) setFold(i, want);
   });
 
+  // Unfold whatever section holds an element (used by the guided tours).
+  buildToc.reveal = el => { if (sec) heads.forEach((hd, i) => { if (hd.contains(el) || members(i).some(m => m.contains(el))) setFold(i, false); }); };
   const links = heads.map((hd, i) => h("a", { href: `#${hd.id}`, "data-target": hd.id, onclick: e => {
     e.preventDefault();
     if (sec && hd.classList.contains("folded")) setFold(i, false);
@@ -127,6 +129,8 @@ function buildToc() {
   window.addEventListener("scroll", onScroll, { passive: true });
   spy();
 }
+
+window.buildToc = buildToc;
 
 // Rebuilt after every page draw and whenever a page redraws part of itself (filters, tabs).
 (function watch() {

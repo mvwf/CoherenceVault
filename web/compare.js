@@ -145,7 +145,7 @@ function overlaySection(pins, state, redraw) {
   const controls = h("div.compare-controls", {},
     h("label", {}, "Quantity ", h("select", { onchange: e => { state.q = e.target.value; redraw(); } },
       qs.map(k => h("option", { value: k, selected: k === q }, `${k}${counts[k] ? ` (${counts[k]} values)` : " (headline only)"}`)))),
-    chips("scope", [["pinned", "Pinned devices"], ["all", "Every paper", "Every paper's values in grey, the pinned devices in colour. Click a grey point to pin its device."]], state.scope),
+    chips("scope", [["pinned", "Pinned devices"], ["all", "Every paper", "Every paper's values in grey, the pinned devices in colour. Click a point to add its device to Compare."]], state.scope),
     chips("style", [["strip", "Strip", "One column per table or figure, every device a dot"], ["ecdf", "Cumulative", "Fraction of devices at or below each value"]], state.style),
     null);
 
@@ -168,7 +168,7 @@ function overlaySection(pins, state, redraw) {
   });
   const all = [...values.map(o => o.v), ...heads.map(o => o.v)];
   const logy = all.length > 1 && Math.min(...all) > 0 && Math.max(...all) / Math.min(...all) > 30;
-  const act = o => (state.scope === "all" && !isPinned(o.p.citekey, o.p.device_id) ? "Click to pin this device" : "Click to open the paper");
+  const act = () => "Click for its paper, Compare and Select";
   const click = o => () => (state.scope === "all" && !isPinned(o.p.citekey, o.p.device_id) ? (togglePin(o.p.citekey, o.p.device_id), redraw()) : go(`paper/${o.p.citekey}`));
 
   let chart;
@@ -209,7 +209,7 @@ function overlaySection(pins, state, redraw) {
         points: hs.map((o, i) => ({ x: x + QVCompare.jitter(i, 0.2), y: o.v,
           tip: `<b>${esc(pinLabel(o.m.citekey, o.m.device_id))}</b><br>${esc(q)} = ${esc(fmt(o.v, 4))}${unit ? " " + esc(unit) : ""}` +
             `<br>${esc(words(o.m.statistic || "value"))}${o.m.qualifier ? ", " + esc(words(o.m.qualifier)) : ""}${o.m.n ? `, n = ${esc(o.m.n)}` : ""}` +
-            `<br><span class="tip-muted">Headline value from ${esc(o.m.data_location)} · ${esc(o.m.source_version)}</span><br><span class="tip-muted">Click to open the paper</span>`,
+            `<br><span class="tip-muted">Headline value from ${esc(o.m.data_location)} · ${esc(o.m.source_version)}</span><br><span class="tip-muted">Click for options</span>`,
           onclick: () => go(`paper/${o.m.citekey}`), sel: selKey(o.m.citekey, o.m.device_id) })) });
     });
     chart = plot({ layers, xlabel: x <= 14 ? "device and table (S) or figure of the paper, colour as in the legend" : "tables and figures, pinned first, then sorted by median",
@@ -450,7 +450,7 @@ route("compare", (main, _args, params) => {
       h("p", {}, "Pin devices with the ", h("b", {}, "+ Compare"), " buttons on paper, parameter and figure pages, add them with the box above, or click a grey point in the chart below. Up to six devices. Your pins stay in this browser, and ", h("b", {}, "Copy link"), " shares a comparison."),
       sugg.length ? h("p", {}, "Or start from one of these:") : null,
       h("ul", {}, sugg.map(([text, pins, q]) => h("li", {}, h("a", { href: `#/compare?pins=${pins.join(",")}&q=${q}` }, text))))));
-    parts.push(h("h2", {}, "Overlay"), overlaySection(pins, st, redraw));
+    parts.push(h("h2", { id: "overlay" }, "Overlay"), overlaySection(pins, st, redraw));
     if (pins.length) {
       const toggles = h("div.chips", {},
         h("label.chip.check", {}, h("input", { type: "checkbox", checked: state.diff, onchange: e => { state.diff = e.target.checked; draw(); } }), " Only rows that differ"),
@@ -458,7 +458,7 @@ route("compare", (main, _args, params) => {
       parts.push(
         h("h2", {}, "Circuit parameters"), paramCompare(pins),
         h("h2", {}, "Headline values"), headlineCompare(pins),
-        h("div.section-head", {}, h("h2", {}, "Design and fabrication"), toggles),
+        h("div.section-head", {}, h("h2", { id: "design-fab" }, "Design and fabrication"), toggles),
         h("p.small.muted", {}, "Field by field, as each record states it. A highlighted row differs between the devices, a plain row agrees, and a faded row is stated for only one of them."),
         designCompare(pins, { onlyDiff: state.diff, details: state.details }),
         h("h2", {}, "Measurement setup"), setupCompare(pins, { onlyDiff: state.diff }));
@@ -468,6 +468,6 @@ route("compare", (main, _args, params) => {
 
   main.append(h("h1", {}, "Compare"),
     h("p.lede", {}, "Put devices from different papers side by side: their values on one axis, their circuit parameters, how they were made and how they were measured. Every number is a stored value with its source."),
-    body);
+    HOWTO.compare(), body);
   draw();
 });

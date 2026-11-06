@@ -566,7 +566,7 @@ function junctionSketch(method) {
 }
 
 // #/setups: every recorded cryostat wiring side by side, with what each paper measured in it.
-route("setups", main => {
+route("setups", (main, _args, params) => {
   const setups = [];
   QV.sources.forEach(src => (QV.record(src.citekey)?.setups || []).forEach(w => setups.push({ key: src.citekey, w })));
   const measured = new Set(QV.meas.map(m => `${m.citekey}/${m.device_id}`));
@@ -590,12 +590,12 @@ route("setups", main => {
   // The diagrams, a page at a time and filtered by what the setup holds (paper, fridge, part, model), so the page
   // stays short and quick on a phone.
   const PAGE = 12;
-  let shownN = PAGE, filter = "";
+  let shownN = PAGE, filter = (params.get("find") || "").toLowerCase().trim();
   const textOf = ({ key, w }) => `${key} ${sourceLabel(key)} ${w.id} ${w.fridge || ""} ${(w.shielding || []).join(" ")} ${(w.lines || []).flatMap(l => [l.label, l.role, ...(l.parts || []).flatMap(p => [p.part, p.model])]).join(" ")}`.toLowerCase();
   const grid = h("div.setup-gallery"), more = h("div.more");
   const gallery = h("div", {}, h("div.gallery-tools", {},
-    h("input", { type: "search", placeholder: "Filter diagrams: a paper, a fridge, a part or a model", "aria-label": "Filter the diagrams",
-      oninput: e => { filter = e.target.value.toLowerCase().trim(); shownN = PAGE; drawGallery(); } })), grid, more);
+    h("input", { type: "search", value: params.get("find") || "", placeholder: "Filter diagrams: a paper, a fridge, a part or a model", "aria-label": "Filter the diagrams",
+      oninput: e => { filter = e.target.value.toLowerCase().trim(); shownN = PAGE; setParams({ find: e.target.value.trim() }); drawGallery(); } })), grid, more);
   function drawGallery() {
     const list = setups.filter(x => !filter || filter.split(/\s+/).every(t => textOf(x).includes(t)));
     grid.replaceChildren(...list.slice(0, shownN).map(({ key, w }) => h("a.panel.setup-thumb", { href: `#/paper/${encodeURIComponent(key)}` },

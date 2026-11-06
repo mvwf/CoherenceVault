@@ -65,4 +65,33 @@ check("minimum drawn thickness", near(thick.z1 - thick.z0, 0.5), thick.z1 - thic
 const seg = F.cut(boxes, "x", jy, jx - 0.05, jx + 0.05);
 const ids = [...new Set(seg.map(s => s.layer.id))].sort().join(",");
 check("cut through the junction", ids === "al1,al2,barrier,substrate", ids);
+// The whole chip and its package.
+check("chip size from text", JSON.stringify(F.chipSize(["cleaned", "a 5.3 x 5.3 mm2 chip"])) === JSON.stringify({ a: 5.3, b: 5.3, text: "5.3 x 5.3 mm" }), F.chipSize(["a 5.3 x 5.3 mm2 chip"]));
+check("chip size: larger side first, 'by' and ×", F.chipSize(["20 by 10 mm Si chip"]).a === 20 && F.chipSize(["9 × 4 mm"]).b === 4, null);
+check("a volume is not a chip size", F.chipSize(["15.5 x 4.2 mm3 plus"]) === null, F.chipSize(["15.5 x 4.2 mm3 plus"]));
+check("package kind: PCB by default", F.packageKind({ readout: "planar_resonator", package: { enclosure: "PCB" } }) === "pcb", null);
+check("package kind: rectangular cavity", F.packageKind({ readout: "3d_cavity", package: { enclosure: "Rectangular waveguide cavity" } }) === "cavity", null);
+check("package kind: coaxial tunnel", F.packageKind({ package: { enclosure: "Cylindrical coaxial tunnel package" } }) === "coax", null);
+check("undescribed qubit in a cavity is drawn as a 3D transmon", F.layout({ package: { enclosure: "coaxial cavity" } }).geometry === "3d_antenna", null);
+
+const cm = F.layout({ geometry: "double_pad", film: { material: "Ta", thickness_nm: 200 } });
+const chip = F.chipLayout(cm, { chip: F.chipSize(["5.3 x 5.3 mm2 chip"]) });
+const CL = id => chip.layers.find(l => l.id === id);
+check("die is the stated size", near(chip.die.x1 - chip.die.x0, 5300) && near(chip.die.y1 - chip.die.y0, 5300) && chip.chipStated, chip.die);
+const contains = (o, r) => r.x0 >= o.x0 && r.x1 <= o.x1 && r.y0 >= o.y0 && r.y1 <= o.y1;
+check("die contains the qubit region", contains(chip.die, cm.region), null);
+check("two launchers at the chip edges", chip.launchers.length === 2 && chip.launchers.every(l => contains(chip.die, l.pad) && Math.min(Math.abs(l.pad.x0 - chip.die.x0), Math.abs(l.pad.x1 - chip.die.x1)) < 200), chip.launchers);
+check("chip metal does not overlap", disjoint([...CL("ground").rects, ...CL("lines").rects, ...CL("pads").rects]), null);
+check("ground plane fills the die outside the gaps", sumArea([...CL("ground").rects, ...CL("lines").rects, ...CL("pads").rects]) > 0.9 * F.area(chip.die), null);
+check("no unstated chip size claimed", F.chipLayout(cm, {}).chipNotes.length === 1 && !F.chipLayout(cm, {}).chipStated, null);
+
+const pcb = F.packageParts(chip, { package: { enclosure_material: "al", wirebonded: true }, substrateT: 530 });
+check("PCB package: chip top flush with the PCB", pcb.boxes.filter(b => b.layer.id === "pcb").every(b => b.z1 === 0 && b.z0 === -530), null);
+check("PCB package: the PCB leaves a pocket for the die", pcb.boxes.filter(b => b.layer.id === "pcb").every(b => !F.overlaps(b, chip.die)), null);
+check("PCB package: bonds land on the chip and on the PCB", pcb.wires.length > 10 && pcb.wires.every(w => { const [a, b] = [w.pts[0], w.pts[w.pts.length - 1]]; return F.inside(chip.die, a[0], a[1]) && !F.inside(chip.die, b[0], b[1]); }), null);
+const nobond = F.packageParts(chip, { package: { wirebonded: false } });
+check("no wirebonds when the paper says none", nobond.wires.length === 0 && nobond.notes.length === 1, null);
+const cav = F.packageParts(F.chipLayout(F.layout({ geometry: "3d_antenna" }), {}), { readout: "3d_cavity", substrateT: 430 });
+check("cavity: two halves meet at the chip surface", cav.kind === "cavity" && cav.boxes.filter(b => b.layer.id === "cavhi").every(b => b.z0 >= 0) && cav.boxes.filter(b => b.layer.id === "cavlo").every(b => b.z1 <= 0), null);
+
 process.exit(fails ? 1 : 0);

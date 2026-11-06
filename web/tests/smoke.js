@@ -155,6 +155,14 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   if (!f3.drawn || !["Bottom electrode (first Al)", "Top electrode (second Al)", "Tunnel barrier: the junction (AlOx)"].every(n => f3.layers.includes(n)) || !/Junction resist/.test(at6))
     errors.push(`fab lab 3D: drawn ${f3.drawn}, section ${f3.layers}, step 6 ${at6}`);
   else console.log(`ok Fab Lab 3D: cross-section through the junction shows ${f3.layers.length} layers, step 6 shows ${at6.split("|")[1].trim()}`);
+  // The package view (the default): a PCB sample box for a planar chip, a coaxial cavity for Reagor 2016, and the
+  // facts table of what the record states.
+  const pkgOf = async key => { await page.goto(base + `#/fablab?key=${key}&dev=D1`); await page.waitForTimeout(1500); await page.click(".f3 .chip >> text=Cut along x"); await page.waitForTimeout(300);
+    return page.evaluate(() => ({ facts: document.querySelector(".f3-facts summary")?.innerText || "", parts: [...document.querySelectorAll(".f3-section .legend span")].map(x => x.innerText) })); };
+  const pcbView = await pkgOf("place2020new"), coaxView = await pkgOf("reagor2015quantum");
+  if (!/PCB/.test(pcbView.facts) || !pcbView.parts.includes("Printed circuit board") || !pcbView.parts.includes("Substrate") || !/coaxial/.test(coaxView.facts) || !coaxView.parts.includes("Centre stub (λ/4)"))
+    errors.push(`fab lab package: ${JSON.stringify(pcbView)} ${JSON.stringify(coaxView)}`);
+  else console.log(`ok Fab Lab package view: ${pcbView.parts.length} parts in the PCB box section, coaxial cavity for reagor2015quantum`);
 
   // The theme switch: Arena is the default, the button cycles all five themes, and ?theme= picks one.
   await page.goto(base + "#/");

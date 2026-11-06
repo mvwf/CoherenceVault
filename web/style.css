@@ -872,3 +872,8 @@ details.howto li + li { margin-top: 4px; }
 .f3-seg.active, .f3-seg:focus { stroke: var(--text); stroke-width: 1.5; outline: none; }
 .f3-break { fill: none; stroke: var(--muted); stroke-width: 1.5; }
 @media (max-width: 900px) { .f3-main { grid-template-columns: 1fr; } .f3-canvas { height: 380px; } .f3-legend { max-height: none; } }
+.f3-facts { margin: 6px 0 10px; }
+.f3-facts summary { cursor: pointer; font-size: 13.5px; font-weight: 600; }
+.f3-facts-t { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 13px; }
+.f3-facts-t th, .f3-facts-t td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.f3-facts-t th { width: 170px; font-weight: 600; }

@@ -40,6 +40,8 @@ jobs:
         run: node web/tests/compare.test.js
       - name: Analyze page arithmetic
         run: node web/tests/analyze.test.js
+      - name: Site search ranking
+        run: node web/tests/search.test.js
       - name: Smoke-test every page in a headless browser
         run: |
           cd web/tests && npm install --no-save playwright@1.48.2 && npx playwright install --with-deps chromium

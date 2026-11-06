@@ -231,6 +231,7 @@ route("paper", (main, [key]) => {
     h("h1", {}, plainBib(f.title) || s.title),
     h("p", {}, shortAuthors(plainBib(f.author) || s.first_author), h("br"), h("i", {}, plainBib(f.journal || s.journal)), s.year ? ` (${s.year})` : ""),
     h("p.links", {}, links.flatMap((a, i) => (i ? [" · ", a] : [a]))),
+    paperSummary(key, rec, s),
     h("dl.facts", {},
       fact("Tier", h("span", {}, tierBadge(s.tier), " ", TIER_TEXT[s.tier] || "")),
       fact("Read from", cur.source_version || s.qv_extracted_from),
@@ -352,6 +353,53 @@ route("figures", (main, _args, params) => {
       Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(k => h("a.chip", { href: `#/figures?quantity=${encodeURIComponent(k)}`, "aria-current": k === q ? "true" : "false" }, `${k} (${counts[k]})`))),
     h("div.fig-grid", {}, shown.map(f => figureCard(f.key, f.sr, { showPaper: true }))));
 });
+
+// "At a glance" card at the top of a paper page: what was measured, on what, the best and typical coherence, what
+// the record holds, and where to go next. Every number is stored except the medians, which are labelled.
+function paperSummary(key, rec, s) {
+  const devs = rec.devices || [];
+  const pts = QV.points.filter(p => p.citekey === key && p.status === "current" && p.kind === "per_device");
+  const meas = QV.meas.filter(r => r.citekey === key);
+  const stat = q => {
+    const lower = q === "tan_delta";
+    const vs = [...pts.filter(p => p.quantity === q), ...meas.filter(m => m.quantity === q)].map(r => QVCompare.toDisplay(q, Number(r.value_si))).filter(v => v > 0);
+    if (!vs.length) return null;
+    const perQubit = pts.filter(p => p.quantity === q).map(p => QVCompare.toDisplay(q, Number(p.value_si))).filter(v => v > 0);
+    const unit = QVCompare.displayUnit(q);
+    const best = lower ? Math.min(...vs) : Math.max(...vs);
+    return h("div.glance-stat", {}, h("b", {}, `${fmt(best, 3)}${unit ? " " + unit : ""}`),
+      h("span", {}, `${q === "tan_delta" ? "lowest" : "highest"} ${q}`),
+      perQubit.length >= 3 ? h("small.muted", { title: "Median of the stored per-device values, computed here" }, `median ${fmt(QVCompare.median(perQubit), 3)} over ${perQubit.length}`) : null);
+  };
+  const stats = ["T1", "T2E", "T2R", "Q", "Qi_SP", "tan_delta"].map(stat).filter(Boolean).slice(0, 4);
+  const kinds = [...new Set(devs.map(d => words(d.type)))].join(", ");
+  const mats = [...new Set(devs.map(d => [d.base_metal, d.substrate && "on " + niceMaterial(d.substrate)].filter(Boolean).join(" ")).filter(Boolean))];
+  const junctions = [...new Set(devs.map(d => d.junction_stack || d.fabrication?.junction?.stack).filter(Boolean))];
+  const hasFab = devs.some(d => d.fabrication), hasDesign = devs.some(d => d.qubit), setups = (rec.setups || []).length;
+  const nParams = QV.params.filter(r => r.citekey === key).length, nSeries = (rec.series || []).length, nRes = QV.resources.filter(r => r.citekey === key).length;
+  const prow = QV.params.find(r => r.citekey === key && levelsLink(r));
+  const fabDev = devs.find(d => d.fabrication);
+  const have = (ok, text, anchor) => h(`li${ok ? ".yes" : ".no"}`, {}, ok && anchor ? h("a", { href: `#${anchor}`, onclick: e => { e.preventDefault(); document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth" }); } }, text) : text);
+  const sid = t => `s-${String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+  return h("section.glance.panel", { "aria-label": "At a glance" },
+    h("div.glance-main", {},
+      h("p.glance-what", {}, h("b", {}, `${devs.length} device${devs.length === 1 ? "" : "s"}`), kinds ? ` · ${kinds}` : "",
+        mats.length ? h("span", {}, h("br"), mats.slice(0, 3).join("; "), mats.length > 3 ? ` and ${mats.length - 3} more` : "") : "",
+        junctions.length ? h("span", {}, h("br"), `Junction ${junctions.join(", ")}`) : ""),
+      stats.length ? h("div.glance-stats", {}, stats) : h("p.muted", {}, "No coherence values stored yet.")),
+    h("div.glance-side", {},
+      h("ul.glance-have", {},
+        have(hasDesign || hasFab, hasFab ? "Fabrication recorded" : hasDesign ? "Design recorded" : "Fabrication not recorded", sid("Qubit design and fabrication")),
+        have(setups, setups ? `${setups} setup${setups === 1 ? "" : "s"} recorded` : "Setup not recorded", sid("Measurement setup")),
+        have(nParams, nParams ? `${nParams} circuit parameter row${nParams === 1 ? "" : "s"}` : "No circuit parameters", sid("Circuit parameters")),
+        have(nSeries, nSeries ? `${nSeries} table${nSeries === 1 ? "" : "s"} and figure${nSeries === 1 ? "" : "s"}` : "No tables or figures", sid("Figures and tables")),
+        nRes ? have(true, `${nRes} design file or data link${nRes === 1 ? "" : "s"}`, sid("Design files, code and data")) : null),
+      h("div.glance-actions", {},
+        devs.length ? h("a.button", { href: `#/compare?pins=${[...new Set([...QV.tray, ...devs.map(d => QVCompare.pinId(key, d.id))])].slice(-CMP_MAX).join(",")}`,
+          title: "Pin this paper's devices next to the ones already in the tray" }, devs.length > 1 ? "Compare these devices" : "Compare this device") : null,
+        fabDev ? h("a.button.secondary", { href: `#/fablab?${new URLSearchParams({ key, dev: fabDev.id })}` }, "Fab Lab") : null,
+        prow ? h("a.button.secondary", { href: levelsLink(prow).getAttribute("href") }, "Energy levels") : null)));
+}
 
 function shortAuthors(a) {
   const names = String(a).split(/\s+and\s+/);

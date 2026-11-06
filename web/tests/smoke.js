@@ -17,7 +17,7 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   "#/compare?pins=bal2023systematic~D1,bland2025transmons~D1&q=Q&scope=all&style=ecdf&convert=1&diff=1&details=1",
   "#/analyze", "#/analyze?q=T1&v=piranha_clean&conf=1", "#/analyze?cv=film_thickness_nm&cq=T1", "#/analyze?tab=groups",
   "#/analyze?tab=groups&q=Q&by=fab_substrate_preparation&weight=paper&showNS=1", "#/analyze?tab=groups&src=best&by=year",
-  "#/analyze?tab=setups", "#/analyze?tab=setups&cell=hemt|4K&find=LNF&x=count&y=T_eff_mK", "#/parameters?sel=1"];
+  "#/analyze?tab=setups", "#/analyze?tab=setups&cell=hemt|4K&find=LNF&x=count&y=T_eff_mK", "#/parameters?sel=1", "#/search", "#/search?q=tantalum%20sapphire", "#/search?q=zzzz"];
 
 (async () => {
   const browser = await chromium.launch();
@@ -66,6 +66,40 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   if (!(brushed[0] > 0 && brushed[1] && brushed[2] > 0 && elsewhere > 0 && picked > 0 && cleared[0] === 0 && cleared[1]))
     errors.push(`linked views: brushed ${brushed}, elsewhere ${elsewhere}, picked ${picked}, cleared ${cleared}`);
   else console.log(`ok linked views (${brushed[0]} devices brushed, ${elsewhere} dots lit on Analyze, group pick ${picked}, Escape clears)`);
+
+  // Getting around: a menu opens and lists its pages, "/" focuses the search, typing finds a paper and Enter opens
+  // the first result, long pages get an "on this page" bar, and on a phone the menu button and folded sections work.
+  await page.goto(base + "#/");
+  await page.waitForTimeout(300);
+  await page.click(".nav-btn >> text=Fabrication");
+  // The menu must be on top and visible, not just present: the point at the centre of its first link must be that link.
+  const menu = await page.evaluate(() => [...document.querySelectorAll('.nav-btn[aria-expanded="true"] + .nav-menu a')].filter(a => {
+    const r = a.getBoundingClientRect();
+    return r.height > 0 && a.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+  }).map(a => a.dataset.route).join(" "));
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("/");
+  await page.keyboard.type("place 2021");
+  await page.waitForSelector(".sr-item");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(400);
+  const landed = await page.evaluate(() => location.hash);
+  const toc = await page.evaluate(() => document.querySelectorAll("nav.toc a").length);
+  if (menu !== "fabrication fablab setups" || !/^#\/paper\/place2020new/.test(landed) || toc < 4) errors.push(`getting around: menu "${menu}", search went to ${landed}, ${toc} section links`);
+  else console.log(`ok menus, search (/ → "place 2021" → ${landed}), on-this-page bar with ${toc} sections`);
+  const phone = await browser.newPage({ viewport: { width: 390, height: 800 } });
+  phone.on("pageerror", e => errors.push(`phone ${phone.url()}: ${e.message}`));
+  await phone.goto(base + "#/fabrication");
+  await phone.waitForTimeout(500);
+  const foldedN = await phone.evaluate(() => document.querySelectorAll("h2.folded").length);
+  await phone.click("nav.toc a >> nth=2");
+  await phone.waitForTimeout(300);
+  const opened = await phone.evaluate(() => !document.querySelectorAll("main h2")[2].classList.contains("folded"));
+  await phone.click(".menu-toggle");
+  const menuOpen = await phone.evaluate(() => document.getElementById("main-nav").classList.contains("open") && document.querySelector('#main-nav a[data-route="analyze"]').offsetParent !== null);
+  if (!(foldedN >= 3 && opened && menuOpen)) errors.push(`phone: ${foldedN} folded, section link unfolds ${opened}, menu opens ${menuOpen}`);
+  else console.log(`ok phone: ${foldedN} sections folded, a section link unfolds its section, the menu button opens the menu`);
+  await phone.close();
 
   // The theme switch: Arena is the default, the button cycles all five themes, and ?theme= picks one.
   await page.goto(base + "#/");

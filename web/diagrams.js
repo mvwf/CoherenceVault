@@ -587,6 +587,23 @@ route("setups", main => {
       amps: amps.join(" → ") || "", shielding: (w.shielding || []).map(words).join(", "),
       t1: t1 ? `${t1.qualifier || ""}${fmt(t1.value)} ${t1.unit}` : solo.length < (w.devices || []).length ? "device in several setups" : "" };
   });
+  // The diagrams, a page at a time and filtered by what the setup holds (paper, fridge, part, model), so the page
+  // stays short and quick on a phone.
+  const PAGE = 12;
+  let shownN = PAGE, filter = "";
+  const textOf = ({ key, w }) => `${key} ${sourceLabel(key)} ${w.id} ${w.fridge || ""} ${(w.shielding || []).join(" ")} ${(w.lines || []).flatMap(l => [l.label, l.role, ...(l.parts || []).flatMap(p => [p.part, p.model])]).join(" ")}`.toLowerCase();
+  const grid = h("div.setup-gallery"), more = h("div.more");
+  const gallery = h("div", {}, h("div.gallery-tools", {},
+    h("input", { type: "search", placeholder: "Filter diagrams: a paper, a fridge, a part or a model", "aria-label": "Filter the diagrams",
+      oninput: e => { filter = e.target.value.toLowerCase().trim(); shownN = PAGE; drawGallery(); } })), grid, more);
+  function drawGallery() {
+    const list = setups.filter(x => !filter || filter.split(/\s+/).every(t => textOf(x).includes(t)));
+    grid.replaceChildren(...list.slice(0, shownN).map(({ key, w }) => h("a.panel.setup-thumb", { href: `#/paper/${encodeURIComponent(key)}` },
+      h("p", {}, h("b", {}, key), ` · ${w.id}`), cryostatDiagram(w, { interactive: false }))));
+    more.replaceChildren(h("span.muted", {}, `Showing ${Math.min(shownN, list.length)} of ${list.length} diagrams`),
+      list.length > shownN ? h("button.secondary", { type: "button", onclick: () => { shownN += PAGE; drawGallery(); } }, `Show ${Math.min(PAGE, list.length - shownN)} more`) : null,
+      list.length > shownN ? h("button.link", { type: "button", onclick: () => { shownN = list.length; drawGallery(); } }, "Show all") : null);
+  }
   main.append(
     h("h1", {}, "Measurement setups"),
     h("p.lede", {}, "How each paper wired its cryostat: attenuators, filters, isolators and amplifiers on every line, stage by stage. Each diagram is drawn from the record, not copied from the paper, so they compare directly."),
@@ -601,10 +618,10 @@ route("setups", main => {
       ["citekey", "Paper", r => h("span", {}, paperLink(r.citekey), h("br"), h("small.muted", {}, sourceLabel(r.citekey)))],
       ["setup", "Setup"], ["devices", "Devices"], ["fridge", "Fridge"], ["att", "Input attenuation"],
       ["isolators", "Isolators on output"], ["amps", "Amplifiers"], ["shielding", "Shielding"], ["t1", "Best T1 in it"]],
-      { onRow: r => go(`paper/${r.citekey}`) }) : h("p.muted", {}, "No setups recorded yet."),
+      { onRow: r => go(`paper/${r.citekey}`), limit: 15 }) : h("p.muted", {}, "No setups recorded yet."),
     h("p.small.muted", {}, "Σ sums the listed attenuators of a line, it is not stored. In SQL every part is a row of ",
       h("code", {}, "setup_parts"), "."),
     h("h2", {}, "Diagrams"),
-    h("div.setup-gallery", {}, setups.map(({ key, w }) => h("a.panel.setup-thumb", { href: `#/paper/${encodeURIComponent(key)}` },
-      h("p", {}, h("b", {}, key), ` · ${w.id}`), cryostatDiagram(w, { interactive: false })))));
+    gallery);
+  drawGallery();
 });

@@ -53,7 +53,8 @@ function updateTrayUI() {
   document.querySelectorAll("button.pin").forEach(syncPinButton);
   const n = QV.tray.length;
   const nav = document.querySelector('nav a[data-route="compare"]');
-  if (nav) nav.textContent = n ? `Compare (${n})` : "Compare";
+  const navLabel = nav?.querySelector("b") || nav;
+  if (navLabel) navLabel.textContent = n ? `Compare (${n})` : "Compare";
   let pill = document.getElementById("tray-pill");
   if (!pill) {
     pill = h("a.tray-pill", { id: "tray-pill", href: "#/compare" });

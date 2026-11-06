@@ -39,10 +39,94 @@ function tickText(v) {
 }
 function superscript(n) { return String(n).replace(/[-0-9]/g, c => "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(c)]); }
 
+// ------------------------------------------------------------------ linked selection
+// One selection of devices ("citekey~device", the same id as a compare pin) shared by every chart and table of the
+// site. Any element with data-sel takes part: it lights up when its device is selected, fades when other devices are,
+// and is outlined while the same device is hovered anywhere on the page. Kept in this browser tab only.
+const QVSel = (() => {
+  const KEY = "qvault-selection";
+  let set = new Set(), hover = null;
+  try { set = new Set(JSON.parse(sessionStorage.getItem(KEY) || "[]")); } catch { /* storage blocked: the selection lasts for this page */ }
+  const listeners = [];
+  function paint(root = document) {
+    const any = set.size > 0;
+    root.querySelectorAll("[data-sel]").forEach(el => {
+      const on = set.has(el.dataset.sel);
+      el.classList.toggle("sel-on", any && on);
+      el.classList.toggle("sel-off", any && !on);
+    });
+  }
+  function changed() {
+    try { sessionStorage.setItem(KEY, JSON.stringify([...set])); } catch { /* see above */ }
+    paint();
+    listeners.forEach(f => f());
+  }
+  function setHover(k) {
+    if (hover === k) return;
+    document.querySelectorAll(".hov").forEach(e => e.classList.remove("hov"));
+    hover = k;
+    if (k) document.querySelectorAll(`[data-sel="${CSS.escape(k)}"]`).forEach(e => e.classList.add("hov"));
+  }
+  return {
+    has: k => set.has(k), keys: () => [...set], size: () => set.size,
+    replace(keys) { set = new Set(keys); changed(); },
+    add(keys) { keys.forEach(k => set.add(k)); changed(); },
+    // Toggle a group of keys: remove them when all are selected, else add them.
+    toggle(keys) { if (keys.every(k => set.has(k))) keys.forEach(k => set.delete(k)); else keys.forEach(k => set.add(k)); changed(); },
+    remove(k) { set.delete(k); changed(); },
+    clear() { set.clear(); changed(); },
+    paint, setHover, onChange: f => listeners.push(f),
+  };
+})();
+const selKey = (citekey, device) => `${citekey}~${device}`;
+
+// Drag a box on an SVG chart to select the devices of the points inside it (shift adds to the selection). A drag over
+// empty space clears it. items: [{x, y, key}] in viewBox units, area: {x0, x1, y0, y1} the plotting area. Mouse and
+// pen only, so a finger still scrolls the page.
+function enableBrush(svg, items, area) {
+  svg.classList.add("brushable");
+  const toSvg = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  svg.addEventListener("pointerdown", e => {
+    if (e.pointerType === "touch" || e.button !== 0 || e.target.closest(".dot, .hstrip-dot, a, .hstrip-label")) return;
+    const a = toSvg(e);
+    if (a.x < area.x0 || a.x > area.x1 || a.y < area.y0 || a.y > area.y1) return;
+    e.preventDefault();
+    const rect = svgEl("rect", { class: "brush", x: a.x, y: a.y, width: 0, height: 0 });
+    svg.append(rect);
+    svg.setPointerCapture(e.pointerId);
+    let b = a;
+    const move = ev => {
+      b = toSvg(ev);
+      rect.setAttribute("x", Math.min(a.x, b.x)); rect.setAttribute("y", Math.min(a.y, b.y));
+      rect.setAttribute("width", Math.abs(b.x - a.x)); rect.setAttribute("height", Math.abs(b.y - a.y));
+    };
+    const up = ev => {
+      svg.removeEventListener("pointermove", move);
+      svg.removeEventListener("pointerup", up);
+      rect.remove();
+      if (Math.abs(b.x - a.x) < 4 && Math.abs(b.y - a.y) < 4) return;
+      const [x0, x1, y0, y1] = [Math.min(a.x, b.x), Math.max(a.x, b.x), Math.min(a.y, b.y), Math.max(a.y, b.y)];
+      const keys = [...new Set(items.filter(it => it.x >= x0 && it.x <= x1 && it.y >= y0 && it.y <= y1).map(it => it.key))];
+      if (ev.shiftKey) QVSel.add(keys); else QVSel.replace(keys);
+    };
+    svg.addEventListener("pointermove", move);
+    svg.addEventListener("pointerup", up);
+  });
+}
+// Hover and modifier-click on one selectable point.
+function linkPoint(el, key) {
+  el.dataset.sel = key;
+  el.addEventListener("mouseenter", () => QVSel.setHover(key));
+  el.addEventListener("mouseleave", () => QVSel.setHover(null));
+  el.addEventListener("focus", () => QVSel.setHover(key));
+  el.addEventListener("blur", () => QVSel.setHover(null));
+}
+const SELECT_HINT = "Drag a box over points to select their devices in every chart (shift adds). Shift-click a point to add or remove it.";
+
 // plot({layers, xlabel, ylabel, logx, logy, height, legend, xticks})
 //   layer: {type: "dots" | "line", points: [{x, y, err?, tip?, onclick?}], color, label, dash, hollow, r}
 //   xticks: optional [[x, text], ...] for a categorical axis.
-function plot({ layers, xlabel = "", ylabel = "", logx = false, logy = false, height = 300, legend = true, xticks = null, aspect = 720 }) {
+function plot({ layers, xlabel = "", ylabel = "", logx = false, logy = false, height = 300, legend = true, xticks = null, aspect = 720, selectHint = true }) {
   const box = h("figure.chart");
   layers = layers.map(l => ({ ...l, points: l.points.filter(p => Number.isFinite(p.x) && Number.isFinite(p.y) && (!logx || p.x > 0) && (!logy || p.y > 0)) }));
   const all = layers.flatMap(l => l.points);
@@ -79,6 +163,7 @@ function plot({ layers, xlabel = "", ylabel = "", logx = false, logy = false, he
   svg.append(svgEl("text", { x: 14, y: (H - m.b + m.t) / 2, class: "label", "text-anchor": "middle", transform: `rotate(-90 14 ${(H - m.b + m.t) / 2})` }, ylabel));
 
   const tip = h("div.tooltip", { hidden: true });
+  const selItems = [];
   for (const l of layers) {
     const color = l.color || "var(--series-1)";
     if (l.type === "line") {
@@ -108,11 +193,21 @@ function plot({ layers, xlabel = "", ylabel = "", logx = false, logy = false, he
         c.addEventListener("mouseleave", () => { tip.hidden = true; });
         c.addEventListener("blur", () => { tip.hidden = true; });
       }
-      if (p.onclick) { c.addEventListener("click", p.onclick); c.addEventListener("keydown", e => { if (e.key === "Enter") p.onclick(); }); }
+      if (p.sel) { linkPoint(c, p.sel); selItems.push({ x: X(p.x), y: Y(p.y), key: p.sel }); }
+      if (p.onclick || p.sel) c.addEventListener("click", e => {
+        if (p.sel && (e.shiftKey || e.metaKey || e.ctrlKey)) { QVSel.toggle([p.sel]); return; }
+        p.onclick?.(e);
+      });
+      if (p.onclick) c.addEventListener("keydown", e => { if (e.key === "Enter") p.onclick(); });
       svg.append(c);
     }
   }
   box.append(svg, tip);
+  if (selItems.length) {
+    enableBrush(svg, selItems, { x0: m.l, x1: W - m.r, y0: m.t, y1: H - m.b });
+    QVSel.paint(box);
+    if (aspect >= 700 && selectHint !== false) box.append(h("p.small.muted.select-hint", {}, SELECT_HINT));
+  }
   const named = layers.filter(l => l.label);
   if (legend && named.length > 1)
     box.append(h("div.legend", {}, named.map(l => h("span", {},

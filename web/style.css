@@ -683,3 +683,30 @@ table.heat thead th { text-transform: none; letter-spacing: 0; }
 @media (max-width: 640px) { .budget-row { grid-template-columns: 1fr 56px; } .budget-label { grid-column: 1 / -1; } }
 th .unit { text-transform: none; }
 .hstrip-median { stroke-linecap: round; filter: drop-shadow(0 0 1.5px var(--surface)); }
+
+/* ---------------------------------------------------------------- linked views (QVSel in charts.js, linked.js) */
+svg.brushable { cursor: crosshair; user-select: none; -webkit-user-select: none; }
+rect.brush { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 4 3; pointer-events: none; }
+.chart .dot.sel-off, .hstrip-dot.sel-off { opacity: .16 !important; }
+.chart .dot.sel-on, .hstrip-dot.sel-on { stroke: var(--text) !important; stroke-width: 2 !important; opacity: 1 !important; }
+.chart .dot.hov, .hstrip-dot.hov { stroke: var(--warn-border) !important; stroke-width: 3 !important; opacity: 1 !important; }
+tr.sel-on > td { background: var(--accent-soft); }
+tr.sel-on > td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+tr.hov > td { background: color-mix(in srgb, var(--warn-border) 14%, transparent); }
+.hstrip-pick { cursor: pointer; }
+.hstrip-pick:hover, .hstrip-pick:focus { fill: var(--accent); text-decoration: underline; outline: none; }
+.select-hint { margin: 2px 0 0; font-size: 11.5px; }
+.selbar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60; max-width: min(860px, calc(100vw - 24px)); width: max-content;
+  background: var(--surface); color: var(--text); border: 1px solid var(--accent); border-radius: 14px; box-shadow: var(--shadow), 0 8px 30px rgb(0 0 0 / .3); }
+.selbar[hidden] { display: none; }
+.selbar-row { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; padding: 9px 14px; font-size: 13.5px; }
+.selbar-row a, .selbar-row button.link { font-weight: 650; }
+.selbar-count { margin-right: 4px; }
+.selbar-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-right: 7px; vertical-align: -1px; }
+.selbar-clear { font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--text); cursor: pointer; }
+.selbar-list { max-height: 40vh; overflow: auto; border-bottom: 1px solid var(--border); padding: 8px 14px; }
+.selbar-list ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 13px; }
+.selbar-list li { display: flex; align-items: baseline; gap: 6px; }
+.selbar-x { margin-left: auto; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; }
+body.has-selbar .tray-pill { bottom: 78px; }
+body.has-selbar .foot { padding-bottom: 90px; }

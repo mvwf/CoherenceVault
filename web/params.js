@@ -42,7 +42,7 @@ function paramTable(rows, { showPaper = true, limit = 50 } = {}) {
     ["device_id", "Device"], ["label", "Qubit or resonator", r => r.label || h("span.muted", {}, "whole device")],
     ...cols.map(c => [c, paramHead(c), r => r[c] === "" ? "" : fmt(Number(r[c]), 4)]),
     ["sources", "Where", r => h("small.muted", {}, r.sources)], ["", "", r => h("span.row-actions", {}, levelsLink(r), pinButton(r.citekey, r.device_id))]],
-  { limit, onRow: showPaper ? r => go(`paper/${r.citekey}`) : null });
+  { limit, onRow: showPaper ? r => go(`paper/${r.citekey}`) : null, selKey: r => selKey(r.citekey, r.device_id) });
 }
 
 // Everything the sheet holds for one qubit or resonator, for a chart tooltip: the paper, the device, every stored
@@ -124,7 +124,10 @@ route("parameters", (main, _args, params) => {
   const cols = paramCols();
   const qubitTypes = QUBIT_TYPES();
   const kind = params.get("kind") || "all";
-  const shown = rows.filter(r => kind === "all" || (kind === "qubits" ? qubitTypes.includes(r.type) : !qubitTypes.includes(r.type)));
+  // With ?sel=1 the page shows only the devices selected in any chart (linked views, charts.js and linked.js).
+  const onlySel = params.get("sel") === "1" && QVSel.size() > 0;
+  const shown = rows.filter(r => (kind === "all" || (kind === "qubits" ? qubitTypes.includes(r.type) : !qubitTypes.includes(r.type)))
+    && (!onlySel || QVSel.has(selKey(r.citekey, r.device_id))));
   const filled = Object.fromEntries(cols.map(c => [c, rows.filter(r => r[c] !== "").length]));
   const numeric = cols.filter(c => filled[c] >= 3);
 
@@ -134,7 +137,7 @@ route("parameters", (main, _args, params) => {
   const chartBox = h("div");
   const drawChart = () => {
     const pts = shown.filter(r => r[xs] !== "" && r[ys] !== "").map(r => ({
-      x: Math.abs(Number(r[xs])), y: Math.abs(Number(r[ys])), group: metalGroup(r.base_metal),
+      x: Math.abs(Number(r[xs])), y: Math.abs(Number(r[ys])), group: metalGroup(r.base_metal), sel: selKey(r.citekey, r.device_id),
       tip: paramTip(r, [xs, ys]),
       onclick: () => go(`paper/${r.citekey}`) }));
     const spread = c => { const v = shown.map(r => Math.abs(Number(r[c]))).filter(v => v > 0); return v.length && Math.max(...v) / Math.min(...v) > 30; };
@@ -162,7 +165,9 @@ route("parameters", (main, _args, params) => {
     chartBox,
     h("h2", {}, "Every qubit and resonator"),
     h("div.chips", {}, ["all", "qubits", "resonators"].map(k =>
-      h("a.chip", { href: `#/parameters?kind=${k}`, "aria-current": k === kind ? "true" : "false" }, k === "all" ? "All" : k[0].toUpperCase() + k.slice(1)))),
+      h("a.chip", { href: `#/parameters?kind=${k}${onlySel ? "&sel=1" : ""}`, "aria-current": k === kind ? "true" : "false" }, k === "all" ? "All" : k[0].toUpperCase() + k.slice(1))),
+      QVSel.size() ? h("a.chip", { href: onlySel ? `#/parameters?kind=${kind}` : `#/parameters?kind=${kind}&sel=1`, "aria-current": onlySel ? "true" : "false",
+        title: "Only the devices selected in a chart" }, `Only the selection (${QVSel.size()} devices)`) : null),
     paramTable(shown),
     h("button.secondary", { onclick: () => download("qvault_parameters.csv", toCSV(shown)) }, "Download these rows (CSV)"),
 

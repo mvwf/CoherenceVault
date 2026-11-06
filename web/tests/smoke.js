@@ -17,7 +17,7 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   "#/compare?pins=bal2023systematic~D1,bland2025transmons~D1&q=Q&scope=all&style=ecdf&convert=1&diff=1&details=1",
   "#/analyze", "#/analyze?q=T1&v=piranha_clean&conf=1", "#/analyze?cv=film_thickness_nm&cq=T1", "#/analyze?tab=groups",
   "#/analyze?tab=groups&q=Q&by=fab_substrate_preparation&weight=paper&showNS=1", "#/analyze?tab=groups&src=best&by=year",
-  "#/analyze?tab=setups", "#/analyze?tab=setups&cell=hemt|4K&find=LNF&x=count&y=T_eff_mK"];
+  "#/analyze?tab=setups", "#/analyze?tab=setups&cell=hemt|4K&find=LNF&x=count&y=T_eff_mK", "#/parameters?sel=1"];
 
 (async () => {
   const browser = await chromium.launch();
@@ -44,6 +44,28 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   const dots = await page.evaluate(() => document.querySelectorAll(".compare-overlay circle.dot").length);
   if (!pill || cards !== 1 || dots < 1) errors.push(`compare tray: pill ${pill}, ${cards} cards, ${dots} dots`);
   else console.log(`ok compare tray (${pill}, ${dots} points)`);
+
+  // Linked views: a box dragged on the parameter scatter selects devices, the selection bar appears, the same devices
+  // light up on another page, a group name selects its devices, and Escape clears.
+  await page.goto(base + "#/parameters?x=f01_GHz&y=T1_us");
+  await page.waitForTimeout(400);
+  await page.evaluate(() => QVSel.clear());
+  const box = await page.locator(".chart svg.brushable").first().boundingBox();
+  await page.mouse.move(box.x + box.width * 0.12, box.y + box.height * 0.05);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.95, box.y + box.height * 0.8, { steps: 6 });
+  await page.mouse.up();
+  const brushed = await page.evaluate(() => [QVSel.size(), !document.getElementById("selbar").hidden, document.querySelectorAll(".chart .dot.sel-on").length]);
+  await page.goto(base + "#/analyze?tab=groups");
+  await page.waitForTimeout(400);
+  const elsewhere = await page.evaluate(() => document.querySelectorAll(".hstrip-dot.sel-on").length);
+  await page.click(".hstrip-pick >> nth=0");
+  const picked = await page.evaluate(() => QVSel.size());
+  await page.keyboard.press("Escape");
+  const cleared = await page.evaluate(() => [QVSel.size(), document.getElementById("selbar").hidden]);
+  if (!(brushed[0] > 0 && brushed[1] && brushed[2] > 0 && elsewhere > 0 && picked > 0 && cleared[0] === 0 && cleared[1]))
+    errors.push(`linked views: brushed ${brushed}, elsewhere ${elsewhere}, picked ${picked}, cleared ${cleared}`);
+  else console.log(`ok linked views (${brushed[0]} devices brushed, ${elsewhere} dots lit on Analyze, group pick ${picked}, Escape clears)`);
 
   // The theme switch: Arena is the default, the button cycles all five themes, and ?theme= picks one.
   await page.goto(base + "#/");

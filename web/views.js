@@ -11,7 +11,7 @@ function sourceLabel(key) {
 }
 
 // A sortable table. cols are [key, label, render?]. Rows beyond `limit` sit behind a "show all" button.
-function table(rows, cols, { limit = 200, onRow } = {}) {
+function table(rows, cols, { limit = 200, onRow, selKey } = {}) {
   let sortKey = null, dir = 1, shownN = limit;
   const wrap = h("div.table-wrap");
   const draw = () => {
@@ -29,9 +29,14 @@ function table(rows, cols, { limit = 200, onRow } = {}) {
         onclick: () => { dir = sortKey === k ? -dir : 1; sortKey = k; draw(); },
         "aria-sort": sortKey === k ? (dir > 0 ? "ascending" : "descending") : "none",
       }, label, sortKey === k ? (dir > 0 ? " ▲" : " ▼") : ""))));
-    const body = shown.map(r => h("tr", onRow ? { class: "clickable", onclick: e => { if (e.target.tagName !== "A") onRow(r); } } : {},
-      cols.map(([k, , fn]) => h("td", {}, fn ? fn(r) : r[k]))));
+    const body = shown.map(r => {
+      const tr = h("tr", onRow ? { class: "clickable", onclick: e => { if (e.target.tagName !== "A") onRow(r); } } : {},
+        cols.map(([k, , fn]) => h("td", {}, fn ? fn(r) : r[k])));
+      if (selKey) linkPoint(tr, selKey(r));   // the row lights up with its device in every chart
+      return tr;
+    });
     wrap.replaceChildren(h("table", {}, h("thead", {}, thead), h("tbody", {}, body)));
+    if (selKey) QVSel.paint(wrap);
     if (rs.length > shown.length)
       wrap.append(h("div.more", {}, h("span.muted", {}, `Showing ${shown.length} of ${rs.length}`),
         h("button.secondary", { onclick: () => { shownN += limit; draw(); } }, `Show ${Math.min(limit, rs.length - shown.length)} more`),
@@ -96,6 +101,7 @@ function bestT1Chart() {
   });
   return scatter(Object.values(best).map(r => ({
     x: Number(r.year), y: Number(r.value_si) * 1e6, group: r.base_metal || "", hollow: r.tier === "D",
+    sel: selKey(r.citekey, r.device_id),
     tip: `<b>${esc(sourceLabel(r.citekey))}</b><br>T1 = ${esc(r.qualifier)}${esc(fmt(r.value))} ${esc(r.unit)} (${esc(r.statistic)})<br>${esc(r.type)}, ${esc(r.base_metal)} on ${esc(r.substrate)}`,
     onclick: () => go(`paper/${r.citekey}`),
   })), { xlabel: "year", ylabel: "T1 (us)", height: 300 });
@@ -170,7 +176,7 @@ route("explore", (main, _args, params) => {
           h("label.inline", {}, "Colour by ", h("select", { onchange: e => { state.color = e.target.value; drawResults(); } },
             ["base_metal", "substrate", "type", "statistic", "tier"].map(c => h("option", { value: c, selected: c === state.color }, c))))),
         scatter(rows.map(r => ({
-          x: Number(r.year), y: Number(r.value_si) * (isTime ? 1e6 : 1), group: r[state.color] || "not stated", hollow: r.tier === "D",
+          x: Number(r.year), y: Number(r.value_si) * (isTime ? 1e6 : 1), group: r[state.color] || "not stated", hollow: r.tier === "D", sel: selKey(r.citekey, r.device_id),
           tip: `<b>${esc(sourceLabel(r.citekey))}</b> ${esc(r.device_id)}<br>${esc(r.quantity)} = ${esc(r.qualifier)}${esc(fmt(r.value))} ${esc(r.unit)} (${esc(r.statistic)})<br>${esc(r.base_metal)} on ${esc(r.substrate)}<br>Tier ${esc(r.tier)}, ${esc(r.data_location)}`,
           onclick: () => go(`paper/${r.citekey}`),
         })), { xlabel: "year", ylabel: isTime ? `${q} (us)` : q, logy: true }));
@@ -195,7 +201,7 @@ route("explore", (main, _args, params) => {
         ["tier", "Tier", r => tierBadge(r.tier)],
         ["data_location", "Where in the paper"],
         ["source_version", "Version"],
-      ].concat(state.all ? [["status", "Status"]] : []), { limit: 50, onRow: r => go(`paper/${r.citekey}`) }));
+      ].concat(state.all ? [["status", "Status"]] : []), { limit: 50, onRow: r => go(`paper/${r.citekey}`), selKey: r => selKey(r.citekey, r.device_id) }));
   };
   draw();
 });
@@ -297,7 +303,7 @@ function figureCard(key, sr, { showPaper = false } = {}) {
     const logx = Math.min(...xs) > 0 && Math.max(...xs) / Math.min(...xs) > 100;
     chart = plot({
       xlabel: `${xvar.replace(/_/g, " ") || "x"}${unitText(pts[0].x_unit)}`, ylabel: `${sr.quantity}${unitText(unit)}`, logx, logy, height: 300, aspect: 600,
-      layers: [{ type: "dots", color: "var(--series-1)", r: 3.5, points: pts.map(p => ({ x: Number(p.x), y: Number(p.value), err: Number(p.err) || 0,
+      layers: [{ type: "dots", color: "var(--series-1)", r: 3.5, points: pts.map(p => ({ x: Number(p.x), y: Number(p.value), err: Number(p.err) || 0, sel: selKey(p.citekey, p.device_id),
         tip: `${esc(p.label || p.device_id)}<br>${esc(xvar)} = ${esc(fmt(p.x))}${esc(unitText(p.x_unit))}<br>${esc(sr.quantity)} = ${esc(fmt(p.value))}${p.err ? " ± " + esc(fmt(p.err)) : ""}${esc(unitText(p.unit))}` })) }],
     });
   } else {
@@ -306,7 +312,7 @@ function figureCard(key, sr, { showPaper = false } = {}) {
     chart = plot({
       xlabel: "devices, sorted by value", ylabel: `${sr.quantity}${unitText(unit)}`, logy, height: 300, aspect: 600,
       xticks: sorted.length <= 12 ? sorted.map((p, i) => [i + 1, p.label || p.device_id]) : null,
-      layers: [{ type: "dots", color: "var(--series-1)", r: 4, points: sorted.map((p, i) => ({ x: i + 1, y: Number(p.value), err: Number(p.err) || 0,
+      layers: [{ type: "dots", color: "var(--series-1)", r: 4, points: sorted.map((p, i) => ({ x: i + 1, y: Number(p.value), err: Number(p.err) || 0, sel: selKey(p.citekey, p.device_id),
         tip: `${esc(p.label || p.device_id)}<br>${esc(sr.quantity)} = ${esc(fmt(p.value))}${p.err ? " ± " + esc(fmt(p.err)) : ""}${esc(unitText(p.unit))}` })) }],
     });
   }

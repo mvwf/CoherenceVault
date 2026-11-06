@@ -182,7 +182,7 @@ function overlaySection(pins, state, redraw) {
       layers.push({ type: "line", points: QVCompare.ecdfSteps(vs), color, dash: g.conv ? "4 3" : null, width: mine ? 2.4 : 1.2, opacity: mine ? 1 : 0.45 });
       const sorted = g.items.slice().sort((a, b) => a.v - b.v);
       layers.push({ type: "dots", color, label, r: mine ? 3.6 : 2.2, hollow: g.conv, opacity: mine ? 1 : 0.6,
-        points: sorted.map((o, i) => ({ x: o.v, y: (i + 1) / sorted.length, tip: pointTip(o, q, unit, act(o)), onclick: click(o) })) });
+        points: sorted.map((o, i) => ({ x: o.v, y: (i + 1) / sorted.length, tip: pointTip(o, q, unit, act(o)), onclick: click(o), sel: selKey(o.p.citekey, o.p.device_id) })) });
     });
     chart = plot({ layers, xlabel: ytext, ylabel: "fraction of devices at or below", logx: logy, height: 360, aspect: 900, legend: false });
   } else {
@@ -194,7 +194,7 @@ function overlaySection(pins, state, redraw) {
       ticks.push([x, `${g.dev} ${g.sid}`]);
       layers.push({ type: "dots", color, r: pinColor(g.key, g.dev) ? 4 : 2.6, hollow: g.conv, opacity: pinColor(g.key, g.dev) ? 1 : 0.6,
         points: g.items.map((o, i) => ({ x: x + QVCompare.jitter(i), y: o.v, err: Number(o.p.err_si) ? QVCompare.toDisplay(q, Number(o.p.err_si)) : 0,
-          tip: pointTip(o, q, unit, act(o)), onclick: click(o) })) });
+          tip: pointTip(o, q, unit, act(o)), onclick: click(o), sel: selKey(o.p.citekey, o.p.device_id) })) });
       const med = QVCompare.median(g.items.map(o => o.v));
       if (g.items.length > 2) layers.push({ type: "line", color, points: [{ x: x - 0.38, y: med }, { x: x + 0.38, y: med }] });
     });
@@ -209,7 +209,7 @@ function overlaySection(pins, state, redraw) {
           tip: `<b>${esc(pinLabel(o.m.citekey, o.m.device_id))}</b><br>${esc(q)} = ${esc(fmt(o.v, 4))}${unit ? " " + esc(unit) : ""}` +
             `<br>${esc(words(o.m.statistic || "value"))}${o.m.qualifier ? ", " + esc(words(o.m.qualifier)) : ""}${o.m.n ? `, n = ${esc(o.m.n)}` : ""}` +
             `<br><span class="tip-muted">Headline value from ${esc(o.m.data_location)} · ${esc(o.m.source_version)}</span><br><span class="tip-muted">Click to open the paper</span>`,
-          onclick: () => go(`paper/${o.m.citekey}`) })) });
+          onclick: () => go(`paper/${o.m.citekey}`), sel: selKey(o.m.citekey, o.m.device_id) })) });
     });
     chart = plot({ layers, xlabel: x <= 14 ? "device and table (S) or figure of the paper, colour as in the legend" : "tables and figures, pinned first, then sorted by median",
       ylabel: ytext, logy, height: 380, aspect: 900, legend: false, xticks: x <= 14 ? ticks : [] });
@@ -239,7 +239,7 @@ function overlaySection(pins, state, redraw) {
       const s = sp.slice().sort((a, b) => Number(a.x) - Number(b.x));
       const pts = s.map(p => ({ x: Number(p.x), y: QVCompare.toDisplay(q, Number(p.value_si)), err: Number(p.err_si) ? QVCompare.toDisplay(q, Number(p.err_si)) : 0,
         tip: `<b>${esc(pinLabel(p.citekey, p.device_id))}${p.label ? " · " + esc(p.label) : ""}</b><br>${esc(words(xv))} = ${esc(fmt(p.x))}${esc(unitText(p.x_unit))}<br>${esc(q)} = ${esc(fmt(QVCompare.toDisplay(q, Number(p.value_si)), 4))} ${esc(unit)}<br><span class="tip-muted">${esc(p.data_location)}</span>`,
-        onclick: () => go(`paper/${p.citekey}`) }));
+        onclick: () => go(`paper/${p.citekey}`), sel: selKey(p.citekey, p.device_id) }));
       return [{ type: "line", points: pts, color }, { type: "dots", points: pts, color, r: 2.6, label: `${pinLabel(sp[0].citekey, sp[0].device_id)} ${sp[0].series_id}` }];
     });
     box.append(h("h3", {}, `${q} against ${words(xv)}`),

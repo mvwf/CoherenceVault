@@ -54,6 +54,7 @@ function hStrip(rows, { xlabel = "", log = null, labelW = 240 } = {}) {
   }
   svg.append(svgEl("text", { x: (W + labelW) / 2, y: H - 6, class: "label", "text-anchor": "middle" }, xlabel));
   const bind = attachTip(host);
+  const items = [];
   rows.forEach((r, i) => {
     const y = top + i * rowH + rowH / 2;
     const g = svgEl("g", { opacity: r.faded ? 0.55 : 1 });
@@ -62,6 +63,17 @@ function hStrip(rows, { xlabel = "", log = null, labelW = 240 } = {}) {
     const lt = svgEl("text", { x: 4, y: y - 1, class: "hstrip-label" }, name);
     if (name !== r.label) lt.append(svgEl("title", {}, r.label));
     g.append(lt);
+    // Clicking a group's name selects its devices (shift adds), the same as a box around the row.
+    const rowKeys = [...new Set(r.points.flatMap(p => (p.sel ? [p.sel] : p.selMany || [])))];
+    if (rowKeys.length) {
+      lt.classList.add("hstrip-pick");
+      lt.setAttribute("tabindex", "0");
+      lt.setAttribute("role", "button");
+      lt.setAttribute("aria-label", `Select the ${rowKeys.length} devices of ${r.label}`);
+      const pick = e => (e.shiftKey ? QVSel.add(rowKeys) : QVSel.keys().length === rowKeys.length && rowKeys.every(QVSel.has) ? QVSel.clear() : QVSel.replace(rowKeys));
+      lt.addEventListener("click", pick);
+      lt.addEventListener("keydown", e => { if (e.key === "Enter") pick(e); });
+    }
     if (r.sub) g.append(svgEl("text", { x: 4, y: y + 11, class: "hstrip-sub" }, r.sub));
     const s = r.stats;
     if (s && s.n >= 3 && Number.isFinite(s.q1)) g.append(svgEl("rect", { x: X(s.q1), y: y - 9, width: Math.max(1, X(s.q3) - X(s.q1)), height: 18, rx: 3, class: "hstrip-box" }));
@@ -69,6 +81,8 @@ function hStrip(rows, { xlabel = "", log = null, labelW = 240 } = {}) {
       const c = svgEl("circle", { cx: X(p.v), cy: y + QVCompare.jitter(j, 7), r: 3.6, class: `hstrip-dot${p.hollow ? " hollow" : ""}`,
         style: p.hollow ? `stroke:${p.color};fill:var(--surface)` : `fill:${p.color}` });
       if (p.tip) bind(c, p.tip, p.label || "");
+      if (p.sel) { linkPoint(c, p.sel); items.push({ x: X(p.v), y: Number(c.getAttribute("cy")), key: p.sel }); }
+      else if (p.selMany) items.push(...p.selMany.map(k => ({ x: X(p.v), y: Number(c.getAttribute("cy")), key: k })));
       g.append(c);
     });
     // The median goes on top of the dots, so it stays visible in a dense group.
@@ -76,6 +90,11 @@ function hStrip(rows, { xlabel = "", log = null, labelW = 240 } = {}) {
     svg.append(g);
   });
   host.prepend(svg);
+  if (items.length) {
+    enableBrush(svg, items, { x0: labelW - 8, x1: W, y0: top, y1: H - bottom });
+    QVSel.paint(host);
+    host.append(h("p.small.muted.select-hint", {}, "Drag a box over dots or click a group's name to select those devices in every chart (shift adds)."));
+  }
   return host;
 }
 
@@ -136,7 +155,7 @@ function effectDetail(e) {
   const rows = ef.levels.map(l => {
     const pts = e.pts.filter(p => String(p[variable]) === l);
     return { label: `${levelText(variable, l)}${l === ef.baseline ? " (baseline)" : ""}`, sub: `${pts.length} device${pts.length === 1 ? "" : "s"}`,
-      stats: ef.byLevel[l], points: pts.map(p => ({ v: qVal(q, p.value_si), color: colorOf(p), label: p.label,
+      stats: ef.byLevel[l], points: pts.map(p => ({ v: qVal(q, p.value_si), color: colorOf(p), label: p.label, sel: selKey(p.citekey, p.device_id),
         tip: `<b>${esc(sourceLabel(p.citekey))} · ${esc(p.device_id)}${p.label ? " · " + esc(p.label) : ""}</b><br>${esc(q)} = ${esc(withUnit(q, qVal(q, p.value_si)))}${p.statistic ? ` (${esc(words(p.statistic))})` : ""}` +
           `<table class="tip-table">${Object.keys(EFFECT_VARS).filter(k => p[k] !== "").map(k => `<tr${k === variable ? ' class="tip-hl"' : ""}><th>${esc(EFFECT_VARS[k][0])}</th><td>${esc(levelText(k, p[k]))}</td></tr>`).join("")}` +
           `${p.p_MS ? `<tr><th>p_MS</th><td>${esc(fmt(p.p_MS, 3))}</td></tr>` : ""}</table><span class="tip-muted">${esc(p.data_location)}</span>${tipLinks(p.citekey, p.device_id)}` })) };
@@ -207,7 +226,7 @@ function effectsTab(box, state, redraw) {
     const q = pts[0].quantity, color = STRATA_COLORS[i % STRATA_COLORS.length];
     const pp = pts.filter(p => p[cv] !== "").map(p => ({ x: Number(p[cv]), y: qVal(q, p.value_si),
       tip: `<b>${esc(sourceLabel(p.citekey))} · ${esc(p.label || p.device_id)}</b><br>${esc(CONTINUOUS_VARS[cv])} = ${esc(fmt(p[cv], 3))}<br>${esc(q)} = ${esc(withUnit(q, qVal(q, p.value_si)))}<br><span class="tip-muted">${esc(p.data_location)}</span>`,
-      onclick: () => go(`paper/${p.citekey}`) }));
+      onclick: () => go(`paper/${p.citekey}`), sel: selKey(p.citekey, p.device_id) }));
     return [{ type: "dots", color, points: pp, label: `${sourceLabel(pts[0].citekey)} ${q} (${pts[0].series_id})` }];
   });
   put(box, h("h2", {}, "Against a design variable"),
@@ -273,9 +292,9 @@ function groupsTab(box, state, redraw) {
     label: g.group, sub: `${g.papers.length} paper${g.papers.length === 1 ? "" : "s"} · ${g.values.length} value${g.values.length === 1 ? "" : "s"}`,
     faded: g.papers.length < 2, stats: g.stats,
     points: state.weight === "paper"
-      ? g.values.map(x => ({ v: x.v, color: "var(--series-1)", label: x.paper,
+      ? g.values.map(x => ({ v: x.v, color: "var(--series-1)", label: x.paper, selMany: g.rows.filter(r => r.paper === x.paper).map(r => selKey(r.paper, r.dev)),
           tip: `<b>${esc(sourceLabel(x.paper))}</b><br>median of ${x.n} value${x.n === 1 ? "" : "s"} in this group: ${esc(withUnit(q, x.v))}<br><span class="tip-muted">computed here</span><br><a href="#/paper/${encodeURIComponent(x.paper)}">Open the paper</a>` }))
-      : g.values.map(x => ({ v: x.v, color: QV.tray.includes(QVCompare.pinId(x.paper, x.dev)) ? "var(--series-2)" : "var(--series-1)", label: `${x.paper} ${x.label}`,
+      : g.values.map(x => ({ v: x.v, color: QV.tray.includes(QVCompare.pinId(x.paper, x.dev)) ? "var(--series-2)" : "var(--series-1)", label: `${x.paper} ${x.label}`, sel: selKey(x.paper, x.dev),
           tip: `<b>${esc(sourceLabel(x.paper))} · ${esc(x.dev)}${x.label ? " · " + esc(x.label) : ""}</b><br>${esc(q)} = ${esc(withUnit(q, x.v))}${x.r.statistic ? ` (${esc(words(x.r.statistic))})` : ""}` +
             `<br>${esc(GROUP_BY[by][0])}: ${esc(x.groups.join(", ") || "not stated")}<br><span class="tip-muted">${esc(x.r.data_location)}</span>${tipLinks(x.paper, x.dev)}` })),
   }));
@@ -388,7 +407,7 @@ function setupsTab(box, state, redraw) {
     QV.params.filter(r => r.citekey === s.key && devs.includes(r.device_id) && r[outcome] !== "").forEach(r => pts.push({ key: s.key, x, y: Math.abs(Number(r[outcome])),
       tip: `<b>${esc(sourceLabel(s.key))} · ${esc(r.device_id)}${r.label ? " · " + esc(r.label) : ""}</b><br>${esc(OUT[outcome])} = ${esc(fmt(r[outcome], 4))}` +
         `<br>setup ${esc(s.w.id)}${s.w.fridge ? " · " + esc(s.w.fridge) : ""}<br>${xKind === "att" ? `Σ attenuators on the input line ${esc(fmt(att))} dB (computed)` : `${nFilters} filters on the input line`}` +
-        `<br><span class="tip-muted">value from ${esc(r.sources)}</span>`, onclick: () => go(`paper/${s.key}`) }));
+        `<br><span class="tip-muted">value from ${esc(r.sources)}</span>`, onclick: () => go(`paper/${s.key}`), sel: selKey(s.key, r.device_id) }));
   });
 
   // 5. The first amplifier of each output chain (parts are stored from the sample up).

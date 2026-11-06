@@ -109,9 +109,11 @@
   //        junction: {method, bandage, ion_clean, stack}}
   function layout(spec = {}) {
     const notes = [];
-    const geo = ["double_pad", "single_pad", "xmon", "3d_antenna"].includes(spec.geometry) ? spec.geometry : "double_pad";
+    // A qubit in a 3D cavity whose design is not recorded is drawn as the usual antenna-pad 3D transmon.
+    const inCavity = !spec.geometry && packageKind(spec) !== "pcb";
+    const geo = ["double_pad", "single_pad", "xmon", "3d_antenna"].includes(spec.geometry) ? spec.geometry : inCavity ? "3d_antenna" : "double_pad";
     if (spec.geometry && geo !== spec.geometry) notes.push(`The ${String(spec.geometry).replace(/_/g, " ")} design is drawn as a double pad.`);
-    if (!spec.geometry) notes.push("The capacitor design is not recorded, so a double-pad transmon is drawn.");
+    if (!spec.geometry) notes.push(inCavity ? "The capacitor design is not recorded; the qubit sits in a 3D cavity, so an antenna-pad 3D transmon is drawn." : "The capacitor design is not recorded, so a double-pad transmon is drawn.");
     const L = spec.padL || 300, W = spec.padW || 150, gap = spec.padGap || 60;
     const threeD = geo === "3d_antenna";
     const region = threeD ? R(0, 0, 2 * L + gap + 400, Math.max(W, 200) + 400) : R(0, 0, 1400, 1000);
@@ -198,6 +200,162 @@
       } };
   }
 
+  // ---------------------------------------------------------------- the whole chip and its package
+
+  // A chip size stated anywhere in the record's text ("5.3 x 5.3 mm2 chip", "a 20 x 10 mm Si chip"). Volumes (mm3)
+  // are not chip sizes. Returns {a, b, text} in mm with a >= b, or null.
+  function chipSize(texts) {
+    for (const t of texts || []) {
+      const m = String(t || "").match(/(\d+(?:\.\d+)?)\s*(?:x|×|by)\s*(\d+(?:\.\d+)?)\s*mm(?![³3])/i);
+      if (m) { const a = +m[1], b = +m[2]; if (a >= 1 && b >= 1 && a <= 50 && b <= 50) return { a: Math.max(a, b), b: Math.min(a, b), text: m[0] }; }
+    }
+    return null;
+  }
+
+  // The package kind from the record: a coaxial (tunnel) cavity, a rectangular 3D cavity, or a sample box with a PCB.
+  function packageKind(spec = {}) {
+    const enc = String(spec.package?.enclosure || "");
+    if (/coax|tunnel|lambda\s*\/\s*4|λ\/4|cylindr/i.test(enc)) return "coax";
+    if (spec.readout === "3d_cavity" || spec.geometry === "3d_antenna" || /cavity|waveguide/i.test(enc)) return "cavity";
+    return "pcb";
+  }
+
+  // The whole die around the region of layout(): the ground plane continues to the chip edges and the feedline runs
+  // out to a bond pad (launcher) at each end. A 3D-cavity chip is the bare die with the antenna pads. Only the finished
+  // chip, so every layer here has until = NEVER.
+  function chipLayout(model, spec = {}) {
+    const reg = model.region, threeD = model.geometry === "3d_antenna", notes = [];
+    const size = spec.chip || null;
+    let w = size ? size.a * 1000 : threeD ? 6000 : 5000, hh = size ? size.b * 1000 : threeD ? 2000 : 5000;
+    if (!size) notes.push(`The chip size is not stated, so a typical ${w / 1000} × ${hh / 1000} mm die is drawn.`);
+    const minW = reg.x1 - reg.x0 + (threeD ? 400 : 1000), minH = reg.y1 - reg.y0 + (threeD ? 400 : 1000);
+    if (w < minW || hh < minH) { w = Math.max(w, minW); hh = Math.max(hh, minH); notes.push("The drawn region is larger than the stated chip, so the die is drawn larger."); }
+    const cx = (reg.x0 + reg.x1) / 2, cy = (reg.y0 + reg.y1) / 2;
+    const die = R(cx - w / 2, cy - hh / 2, cx + w / 2, cy + hh / 2);
+    const L = id => model.layers.find(l => l.id === id);
+    const launchers = [], extraLines = [], holes = [];
+    if (!threeD) {
+      const fy = 930;
+      for (const side of [-1, 1]) {
+        const edge = side < 0 ? die.x0 : die.x1, inner = side < 0 ? reg.x0 : reg.x1;
+        const pad = R(edge - side * 150, fy - 100, edge - side * 400, fy + 100);
+        const feed = cpw([[edge - side * 400, fy], [inner, fy]], 10, 6);
+        extraLines.push(pad, ...feed.center);
+        holes.push(R(pad.x0 - 60, pad.y0 - 60, pad.x1 + 60, pad.y1 + 60), ...feed.holes);
+        launchers.push({ side, pad, y: fy });
+      }
+    }
+    const outside = threeD ? [] : subtract(die, [reg, ...holes]);
+    const keep = ["substrate", "ground", "lines", "pads", "surfox", "al1", "barrier", "al2", "bandage"];
+    const layers = model.layers.filter(l => l.until === NEVER && keep.includes(l.id)).map(l => {
+      if (l.id === "substrate") return { ...l, rects: [die] };
+      if (l.id === "ground") return { ...l, rects: [...l.rects, ...outside] };
+      if (l.id === "lines") return { ...l, rects: union([...l.rects, ...extraLines]), name: "Feedline, launchers and readout resonator" };
+      if (l.id === "surfox") return { ...l, rects: union([...l.rects, ...outside, ...extraLines]) };
+      return l;
+    });
+    return { ...model, layers, region: die, die, launchers, chipNotes: notes, chipStated: !!size, chipText: size?.text || null };
+  }
+
+  // Parts of the package around the chip, in micrometres with the chip's top surface at z = 0. Boxes, cylinders
+  // (axis x, y or z) and wires. Every dimension is illustrative except what the record states, which the page lists.
+  const METAL = { al: "#c3cad3", cu: "#c8794a", al_coated_cu: "#cdd3db", gold: "#d8b04a", other: "#a7adb7" };
+  function packageParts(chip, spec = {}) {
+    const pk = spec.package || {}, kind = packageKind(spec), T = spec.substrateT || 500, die = chip.die, notes = [];
+    const gold = /gold/i.test(pk.enclosure || "");
+    const matKey = gold ? "gold" : pk.enclosure_material || null;
+    const encMat = { al: "aluminium", cu: "copper", al_coated_cu: "Al-coated copper", other: "metal" }[pk.enclosure_material] || (gold ? "gold-plated copper" : "metal, not stated");
+    const part = (id, name, material, color, extra = {}) => ({ id, name, material, kind: "pkg", color, step: STEP.package, until: NEVER, ...extra });
+    const boxes = [], cyls = [], wires = [], parts = [];
+    const box = (p, r, z0, z1) => boxes.push({ layer: p, x0: r.x0, y0: r.y0, x1: r.x1, y1: r.y1, z0, z1 });
+    const cx = (die.x0 + die.x1) / 2, cy = (die.y0 + die.y1) / 2;
+    const metalColor = METAL[matKey] || METAL.other;
+    if (kind === "pcb") {
+      const pocket = R(die.x0 - 150, die.y0 - 150, die.x1 + 150, die.y1 + 150);
+      const out = R(pocket.x0 - 6000, pocket.y0 - 4500, pocket.x1 + 6000, pocket.y1 + 4500);
+      const base = part("base", "Sample box (base)", encMat, metalColor, { opacity: 1, lift: 0 });
+      const pcb = part("pcb", "Printed circuit board", "PCB laminate", "#3c7462", { opacity: 1, lift: 0 });
+      const cuG = part("pcbground", "PCB ground copper", "Cu, often gold-plated", "#d6a84c", { opacity: 1, lift: 0 });
+      const cuS = part("pcbtrace", "PCB signal traces", "Cu, often gold-plated", "#e8c46a", { opacity: 1, lift: 0 });
+      const lid = part("lid", "Lid", encMat, metalColor, { opacity: 0.22, lift: 9000 });
+      const conn = part("conn", "Coaxial connectors", "gold-plated brass", "#d8b04a", { opacity: 1, lift: 0 });
+      parts.push(base, pcb, cuG, cuS, conn, lid);
+      box(base, out, -T - 2500, -T);
+      subtract(out, [pocket]).forEach(r => box(pcb, r, -T, 0));
+      const traceHoles = [], traces = [];
+      for (const ln of chip.launchers) {
+        const x0 = ln.side < 0 ? pocket.x0 : pocket.x1, x1 = ln.side < 0 ? out.x0 + 600 : out.x1 - 600;
+        const t = cpw([[x0, ln.y], [x1, ln.y]], 300, 200);
+        traces.push(...t.center); traceHoles.push(...t.holes);
+        cyls.push({ layer: conn, axis: "x", c: [ln.side < 0 ? out.x0 - 1200 : out.x1 + 1200, ln.y, 900], r: 1100, len: 3000 });
+        cyls.push({ layer: conn, axis: "x", c: [ln.side < 0 ? out.x0 + 200 : out.x1 - 200, ln.y, 120], r: 120, len: 1400 });
+      }
+      subtract(out, [pocket, ...traceHoles]).forEach(r => box(cuG, r, 0, 35));
+      traces.forEach(r => box(cuS, r, 0, 35));
+      // The lid: a frame around the PCB and a roof, open above the chip so it can be seen through.
+      const wall = 1500;
+      for (const r of [R(out.x0, out.y0, out.x1, out.y0 + wall), R(out.x0, out.y1 - wall, out.x1, out.y1), R(out.x0, out.y0 + wall, out.x0 + wall, out.y1 - wall), R(out.x1 - wall, out.y0 + wall, out.x1, out.y1 - wall)]) box(lid, r, 35, 3000);
+      box(lid, out, 3000, 4500);
+      if (pk.wirebonded !== false) {
+        const bond = part("bonds", "Wirebonds", "Al wire, about 25 µm", "#eef2f6", { opacity: 1, lift: 0, statedText: pk.wirebonded ? "wirebonded (stated)" : "wirebonds not stated, drawn as typical" });
+        parts.push(bond);
+        const arc = (a, b) => { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.max(a[2], b[2]) + 300]; return [a, [a[0] + (m[0] - a[0]) * 0.3, a[1] + (m[1] - a[1]) * 0.3, m[2]], [b[0] + (m[0] - b[0]) * 0.3, b[1] + (m[1] - b[1]) * 0.3, m[2] - 60], b]; };
+        for (const ln of chip.launchers) for (const dy of [-50, 0, 50]) {
+          const px = (ln.pad.x0 + ln.pad.x1) / 2;
+          wires.push({ layer: bond, r: 12.5, pts: arc([px, ln.y + dy, 0.2], [ln.side < 0 ? pocket.x0 - 500 : pocket.x1 + 500, ln.y + dy * 2, 35]) });
+        }
+        // Ground bonds every 600 um around the edge, away from the launchers.
+        const edges = [["x", die.y0, -1], ["x", die.y1, 1], ["y", die.x0, -1], ["y", die.x1, 1]];
+        for (const [along, at, s] of edges) {
+          const lo = along === "x" ? die.x0 : die.y0, hi = along === "x" ? die.x1 : die.y1;
+          for (let u = lo + 300; u <= hi - 300; u += 600) {
+            if (along === "y" && chip.launchers.some(ln => Math.abs(u - ln.y) < 450)) continue;
+            const a = along === "x" ? [u, at - s * 120, 0.2] : [at - s * 120, u, 0.2];
+            const b = along === "x" ? [u, at + s * 450, 35] : [at + s * 450, u, 35];
+            wires.push({ layer: bond, r: 12.5, pts: arc(a, b) });
+          }
+        }
+      } else notes.push("The paper says the chip is not wirebonded, so no bonds are drawn.");
+      return { kind, parts, boxes, cyls, wires, notes, scope: out, zTop: 4500, zBot: -T - 2500 };
+    }
+    if (kind === "cavity") {
+      // A rectangular cavity machined in two halves split at the chip's surface. The chip spans the narrow width with
+      // its ends held in grooves in the walls.
+      const ix = Math.max(2600, (die.x1 - die.x0) / 2 - 900), iy = 12000, ih = 4000, wall = 3000;
+      const inner = R(cx - ix, cy - iy, cx + ix, cy + iy), out = R(inner.x0 - wall, inner.y0 - wall, inner.x1 + wall, inner.y1 + wall);
+      const lo = part("cavlo", "Cavity, lower half", encMat, metalColor, { opacity: 0.5, lift: 0 });
+      const hi = part("cavhi", "Cavity, upper half", encMat, metalColor, { opacity: 0.25, lift: 12000 });
+      const pin = part("pins", "Coupling pins and connectors", "gold-plated brass, PTFE", "#d8b04a", { opacity: 1, lift: 0 });
+      parts.push(lo, hi, pin);
+      const ring = (p, z0, z1) => subtract(out, [inner]).forEach(r => box(p, r, z0, z1));
+      box(lo, out, -ih - wall, -ih);
+      // The grooves: the lower walls stop at the chip's bottom where the die crosses them.
+      const groove = R(die.x0 - 50, die.y0 - 50, die.x1 + 50, die.y1 + 50);
+      subtract(out, [inner]).flatMap(r => subtract(r, [groove])).forEach(r => box(lo, r, -ih, 0));
+      subtract(out, [inner]).flatMap(r => intersect(r, [groove])).forEach(r => box(lo, r, -ih, -T));
+      ring(hi, 0, ih);
+      box(hi, out, ih, ih + wall);
+      for (const s of [-1, 1]) {
+        cyls.push({ layer: pin, axis: "y", c: [cx, cy + s * (iy + wall / 2 + 300), ih * 0.5], r: 250, len: wall + 1200 });
+        cyls.push({ layer: pin, axis: "y", c: [cx, cy + s * (iy + wall + 1500), ih * 0.5], r: 1100, len: 3000 });
+      }
+      return { kind, parts, boxes, cyls, wires, notes, scope: out, zTop: ih + wall, zBot: -ih - wall };
+    }
+    // Coaxial lambda/4 cavity: a bore with a centre stub, the chip in a tunnel that reaches into the bore.
+    const rb = 4000, xb = die.x1 + rb - 1500, rt = Math.max(1200, (die.y1 - die.y0) / 2 + 500);
+    const body = part("coaxbody", "Cavity body", encMat, metalColor, { opacity: 0.16, lift: 0 });
+    const bore = part("coaxbore", "Cavity bore (vacuum)", "vacuum", "#9fd3ff", { opacity: 0.12, lift: 0 });
+    const stub = part("stub", "Centre stub (λ/4)", encMat, metalColor, { opacity: 1, lift: 0 });
+    const tun = part("tunnel", "Tunnel holding the chip", "vacuum", "#9fd3ff", { opacity: 0.14, lift: 0 });
+    parts.push(body, bore, stub, tun);
+    const out = R(die.x0 - 2000, cy - rb - 3000, xb + rb + 3000, cy + rb + 3000);
+    box(body, out, -16000, 6000);
+    cyls.push({ layer: bore, axis: "z", c: [xb, cy, -6000], r: rb, len: 20000 });
+    cyls.push({ layer: stub, axis: "z", c: [xb, cy, -11000], r: 1000, len: 10000 });
+    cyls.push({ layer: tun, axis: "x", c: [(die.x0 - 2000 + xb) / 2, cy, -T / 2], r: rt, len: xb - die.x0 + 2000 });
+    return { kind, parts, boxes, cyls, wires, notes, scope: out, zTop: 6000, zBot: -16000 };
+  }
+
   // ---------------------------------------------------------------- stacking and cutting
 
   // Boxes of the layers present after `step` (all when step is null), each piece sitting on the highest surface below
@@ -232,7 +390,7 @@
     return out;
   }
 
-  const api = { STEP, R, area, overlaps, decompose, subtract, union, intersect, cpw, junction, layout, stack, cut, nativeOxide };
+  const api = { STEP, R, area, inside, overlaps, decompose, subtract, union, intersect, cpw, junction, layout, stack, cut, nativeOxide, chipSize, packageKind, chipLayout, packageParts };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QVFab3D = api;
 })(typeof window !== "undefined" ? window : globalThis);

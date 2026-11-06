@@ -127,9 +127,15 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
     await page.keyboard.press("Escape");
   }
   await page.goto(base + "#/parameters");
-  await page.waitForTimeout(400);
+  await page.waitForSelector(".chart circle.dot.link");
   await page.evaluate(() => { QV.tray = []; saveTray(); });
-  await page.click(".chart circle.dot.link >> nth=2", { force: true });
+  // The chart can still redraw just after it first appears (and a redraw closes the menu), so open the menu until it
+  // stays open. On a slow runner one fixed wait was not always enough.
+  for (let tries = 0; tries < 5; tries++) {
+    await page.waitForTimeout(300);
+    await page.click(".chart circle.dot.link >> nth=2", { force: true });
+    if (await page.waitForSelector(".pt-menu .pt-item >> text=Add to Compare", { timeout: 2000 }).then(() => true, () => false)) break;
+  }
   await page.click(".pt-menu .pt-item >> text=Add to Compare");
   const pinnedN = await page.evaluate(() => QV.tray.length);
   await page.goto(base + "#/explore?qvsel=place2020new~D1,wang2021transmon~D1");
@@ -155,6 +161,25 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   if (!f3.drawn || !["Bottom electrode (first Al)", "Top electrode (second Al)", "Tunnel barrier: the junction (AlOx)"].every(n => f3.layers.includes(n)) || !/Junction resist/.test(at6))
     errors.push(`fab lab 3D: drawn ${f3.drawn}, section ${f3.layers}, step 6 ${at6}`);
   else console.log(`ok Fab Lab 3D: cross-section through the junction shows ${f3.layers.length} layers, step 6 shows ${at6.split("|")[1].trim()}`);
+  // Turning the model: the turntable runs on load and stops at the first touch of a turn button; dragging changes the picture.
+  await page.goto(base + "#/fablab?key=place2020new&dev=D1");
+  await page.waitForTimeout(1500);
+  const spinOn = await page.evaluate(() => [...document.querySelectorAll(".f3-hud-btn")].find(b => b.textContent === "Auto-rotate")?.getAttribute("aria-pressed"));
+  await page.click(".f3-hud-btn >> text=Top");
+  const spinOff = await page.evaluate(() => [...document.querySelectorAll(".f3-hud-btn")].find(b => b.textContent === "Auto-rotate")?.getAttribute("aria-pressed"));
+  const hasGL = await page.evaluate(() => !!document.querySelector(".f3-canvas canvas"));
+  let turned = !hasGL;
+  if (hasGL) {
+    const cv = await page.$(".f3-canvas canvas"), bx = await cv.boundingBox();
+    await page.waitForTimeout(600);
+    const before = await cv.screenshot();
+    await page.mouse.move(bx.x + bx.width / 2, bx.y + bx.height / 2); await page.mouse.down();
+    for (let i = 1; i <= 10; i++) await page.mouse.move(bx.x + bx.width / 2 + i * 15, bx.y + bx.height / 2 + i * 4);
+    await page.mouse.up(); await page.waitForTimeout(600);
+    turned = !before.equals(await cv.screenshot());
+  }
+  if (spinOn !== "true" || spinOff !== "false" || !turned) errors.push(`fab lab turning: spin ${spinOn} -> ${spinOff}, drag turned ${turned}`);
+  else console.log(`ok Fab Lab 3D turns: turntable stops at a touch, dragging ${hasGL ? "turns the model" : "(no WebGL here)"}`);
   // The package view (the default): a PCB sample box for a planar chip, a coaxial cavity for Reagor 2016, and the
   // facts table of what the record states.
   const pkgOf = async key => { await page.goto(base + `#/fablab?key=${key}&dev=D1`); await page.waitForTimeout(1500); await page.click(".f3 .chip >> text=Cut along x"); await page.waitForTimeout(300);

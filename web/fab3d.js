@@ -48,6 +48,26 @@ function fab3dViewer({ onStep } = {}) {
   const section = h("div.f3-section");
   const controls = h("div.f3-controls");
   canvasBox.append(tip);
+
+  // Turning the model: the polar angle runs from straight above to straight below (so the substrate's underside can be
+  // seen), on-canvas buttons turn and tilt it or jump to a preset, and a slow turntable shows on load that it turns. The
+  // turntable stops at the first touch, never starts when the reader asks for reduced motion, and pauses off screen.
+  const PH = v => Math.max(0.03, Math.min(Math.PI - 0.03, v));
+  const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let spin = !reduced(), onScreen = true;
+  const hint = h("p.f3-hint", {}, "Drag to turn · scroll or pinch to zoom · shift-drag to pan");
+  const spinBtn = h("button.f3-hud-btn", { type: "button", title: "Turn the model slowly", "aria-pressed": String(spin), onclick: () => setSpin(!spin) }, "Auto-rotate");
+  function setSpin(v) { spin = v; spinBtn.setAttribute("aria-pressed", String(v)); needs = true; }
+  function touched() { if (spin) setSpin(false); hint.classList.add("gone"); }
+  const turn = (dth, dph) => { if (!cam) return; touched(); cam.goal.th += dth; cam.goal.ph = PH(cam.goal.ph + dph); needs = true; };
+  const preset = (ph, th) => { if (!cam) return; touched(); cam.goal.ph = ph; cam.goal.th = th ?? cam.goal.th; needs = true; };
+  const hb = (label, title, fn) => h("button.f3-hud-btn", { type: "button", title, "aria-label": title, onclick: fn }, label);
+  canvasBox.append(hint, h("div.f3-hud", { role: "toolbar", "aria-label": "Turn the model" },
+    hb("⟲", "Turn left 45°", () => turn(Math.PI / 4, 0)), hb("⟳", "Turn right 45°", () => turn(-Math.PI / 4, 0)),
+    hb("▲", "Tilt to look more from above", () => turn(0, -0.25)), hb("▼", "Tilt to look more from the side or below", () => turn(0, 0.25)),
+    hb("Top", "Look straight down", () => preset(0.03, -Math.PI / 2)), hb("Side", "Look from the side", () => preset(Math.PI / 2 - 0.02)),
+    hb("¾", "The default three-quarter view", () => preset(goalFor(st.view).ph, goalFor(st.view).th)),
+    hb("Under", "Look from below", () => preset(Math.PI - 0.35)), spinBtn));
   wrap.append(controls, h("div.f3-main", {}, canvasBox, legend), notes, facts, h("h3", {}, "Cross-section"), section);
 
   let THREE = null, renderer, scene, camera, group, meshes = [], plane, cam = null, needs = true;
@@ -70,7 +90,7 @@ function fab3dViewer({ onStep } = {}) {
   function initGL() {
     THREE = window.THREE;
     try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
-    catch (e) { canvasBox.append(h("p.notice", {}, "This browser cannot draw 3D (WebGL is off). The cross-section below still works.")); return false; }
+    catch (e) { hint.remove(); canvasBox.querySelector(".f3-hud")?.remove(); canvasBox.append(h("p.notice", {}, "This browser cannot draw 3D (WebGL is off). The cross-section below still works.")); return false; }
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.localClippingEnabled = true;
     canvasBox.prepend(renderer.domElement);
@@ -87,7 +107,10 @@ function fab3dViewer({ onStep } = {}) {
     new ResizeObserver(() => { const w = canvasBox.clientWidth, hgt = canvasBox.clientHeight; renderer.setSize(w, hgt, false); camera.aspect = w / Math.max(1, hgt); camera.updateProjectionMatrix(); needs = true; }).observe(canvasBox);
     controlsFor(renderer.domElement);
     // Draw only when something changed; place() asks for another frame while the camera is still easing.
-    const loop = () => { if (!wrap.isConnected) return; if (needs) { needs = false; place(); renderer.render(scene, camera); } requestAnimationFrame(loop); };
+    new IntersectionObserver(es => { onScreen = es.some(e => e.isIntersecting); if (onScreen) needs = true; }).observe(canvasBox);
+    const loop = () => { if (!wrap.isConnected) return;
+      if (spin && onScreen && cam && !document.hidden) { cam.goal.th += 0.0035; cam.th = cam.goal.th; needs = true; }
+      if (needs) { needs = false; place(); renderer.render(scene, camera); } requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
     return true;
   }
@@ -199,7 +222,7 @@ function fab3dViewer({ onStep } = {}) {
   function controlsFor(el) {
     const ptrs = new Map();
     let drag = null, pinch = null;
-    el.addEventListener("pointerdown", e => { el.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY, pan: e.shiftKey || e.button === 2, moved: false };
+    el.addEventListener("pointerdown", e => { touched(); el.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY, pan: e.shiftKey || e.button === 2, moved: false };
       if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } tip.hidden = true; });
     el.addEventListener("pointermove", e => {
       if (!ptrs.has(e.pointerId)) { hover(e); return; }
@@ -216,7 +239,7 @@ function fab3dViewer({ onStep } = {}) {
         cam.goal.ty += -dx * k * ry + dy * k * fy;
       } else {
         cam.goal.th -= dx * 0.006;
-        cam.goal.ph = Math.max(0.05, Math.min(1.55, cam.goal.ph - dy * 0.006));
+        cam.goal.ph = PH(cam.goal.ph - dy * 0.006);
       }
       Object.assign(cam, cam.goal, { goal: cam.goal });
       needs = true;
@@ -226,10 +249,10 @@ function fab3dViewer({ onStep } = {}) {
     el.addEventListener("pointercancel", up);
     el.addEventListener("pointerleave", () => { if (!drag) tip.hidden = true; });
     el.addEventListener("contextmenu", e => e.preventDefault());
-    el.addEventListener("wheel", e => { e.preventDefault(); cam.goal.r = Math.max(span() / 60, Math.min(span() * 6, cam.goal.r * Math.exp(e.deltaY * 0.0012))); needs = true; }, { passive: false });
+    el.addEventListener("wheel", e => { e.preventDefault(); touched(); cam.goal.r = Math.max(span() / 60, Math.min(span() * 6, cam.goal.r * Math.exp(e.deltaY * 0.0012))); needs = true; }, { passive: false });
     canvasBox.addEventListener("keydown", e => {
       const k = { ArrowLeft: ["th", 0.1], ArrowRight: ["th", -0.1], ArrowUp: ["ph", -0.08], ArrowDown: ["ph", 0.08] }[e.key];
-      if (k) { e.preventDefault(); cam.goal[k[0]] += k[1]; cam.goal.ph = Math.max(0.05, Math.min(1.55, cam.goal.ph)); needs = true; }
+      if (k) { e.preventDefault(); touched(); cam.goal[k[0]] += k[1]; cam.goal.ph = PH(cam.goal.ph); needs = true; }
       if (e.key === "+" || e.key === "=") { cam.goal.r *= 0.85; needs = true; }
       if (e.key === "-") { cam.goal.r /= 0.85; needs = true; }
     });
@@ -406,7 +429,7 @@ function fab3dViewer({ onStep } = {}) {
         isPkg() ? null : range("Height ×", 1, Math.log10(1000), 0.01, Math.log10(st.E), v => { st.E = 10 ** v; rebuild(); drawSection(); }, v => `×${fmt(10 ** v, 2)}`),
         range("Pull layers apart", 0, 1, 0.01, st.explode, v => { st.explode = v; rebuild(); }, v => `${Math.round(v * 100)} %`),
         st.cut !== "none" ? range(`Cut position (${axis === "x" ? "y" : "x"}, µm)`, lo, hi, (hi - lo) / 400, cutAt(), v => { st.at = v; rebuild(); drawSection(); }, v => fmt(v, 4)) : null,
-        h("button.link", { type: "button", onclick: () => { cam.goal = goalFor(st.view); needs = true; } }, "Reset the camera")));
+        h("button.link", { type: "button", onclick: () => { touched(); cam.goal = goalFor(st.view); needs = true; } }, "Reset the camera")));
   }
   function drawLegend() {
     const layers = isPkg() ? [...st.pkg.parts, ...st.chip.layers.filter(l => ["substrate", "ground", "lines", "pads"].includes(l.id))]

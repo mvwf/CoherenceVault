@@ -209,9 +209,17 @@ route("fablab", (main, _args, params) => {
     const strip = h("ol.fl-steps", {}, FL_STEPS.map((x, i) => h("li", {}, h("button", { type: "button", class: i === step ? "on" : i < step ? "done" : "", "aria-current": i === step ? "step" : null,
       onclick: () => { step = i; drawProc(); } }, h("span", {}, String(i + 1)), x.title))));
     const counts = TALLY_COL[s.id] ? tally(TALLY_COL[s.id]).slice(0, 6) : [];
+    // Previous / Next sit in a fixed row above the drawing, so they stay put while flipping through steps
+    // (the text card below changes length from step to step).
+    const go = (d, which) => { step = Math.min(FL_STEPS.length - 1, Math.max(0, step + d)); drawProc(); const b = procBox.querySelector(`.fl-nav [data-nav="${which}"]`); (b && !b.disabled ? b : procBox.querySelector(".fl-nav button:not([disabled])"))?.focus({ preventScroll: true }); };
+    const nav = h("div.fl-nav", {},
+      h("button.secondary", { type: "button", "data-nav": "prev", disabled: step === 0, onclick: () => go(-1, "prev") }, "← Previous"),
+      h("span.fl-nav-pos", { "aria-live": "polite" }, `Step ${step + 1} of ${FL_STEPS.length}`),
+      h("button", { type: "button", "data-nav": "next", disabled: step === FL_STEPS.length - 1, onclick: () => go(1, "next") }, "Next step →"));
     procBox.replaceChildren(
       h("div.fl-pick", {}, h("label", {}, "Process of ", pick), h("span.small.muted", {}, `${withFab.length} device entries record their process. `, cur ? paperLink(cur.key) : "")),
       strip,
+      nav,
       h("div.fl-stage", {},
         h("div.retro-panel.fl-canvas", {}, processSection(step, cur?.d, method())),
         h("div.fl-card", {},
@@ -219,10 +227,7 @@ route("fablab", (main, _args, params) => {
           h("p", {}, s.text),
           h("h4", {}, cur ? `In ${sourceLabel(cur.key)}, ${cur.d.id}` : "In this paper"),
           ...recordLines(s),
-          counts.length ? h("div", {}, h("h4", {}, "Across Q-Vault"), h("div.chips", {}, counts.map(([k, n]) => h("span.chip", {}, `${words(k)} · ${n}`)))) : null,
-          h("div.actions", {},
-            h("button.secondary", { type: "button", disabled: step === 0, onclick: () => { step--; drawProc(); } }, "← Previous"),
-            h("button", { type: "button", disabled: step === FL_STEPS.length - 1, onclick: () => { step++; drawProc(); } }, "Next step →")))),
+          counts.length ? h("div", {}, h("h4", {}, "Across Q-Vault"), h("div.chips", {}, counts.map(([k, n]) => h("span.chip", {}, `${words(k)} · ${n}`)))) : null)),
       h("p.small.muted", {}, "Schematic cross-section, not to scale. Colours of the film and substrate follow the record. Steps the paper does not describe still show the generic step."));
   }
 

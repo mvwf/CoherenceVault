@@ -877,3 +877,13 @@ details.howto li + li { margin-top: 4px; }
 .f3-facts-t { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 13px; }
 .f3-facts-t th, .f3-facts-t td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
 .f3-facts-t th { width: 170px; font-weight: 600; }
+.f3-hud { position: absolute; top: 8px; left: 8px; display: flex; flex-wrap: wrap; gap: 4px; max-width: calc(100% - 16px); z-index: 2; }
+.f3-hud-btn { font: inherit; font-size: 12.5px; line-height: 1; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 6px; cursor: pointer;
+  color: var(--text); background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1px solid var(--border-strong); }
+.f3-hud-btn:hover { border-color: var(--accent); }
+.f3-hud-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.f3-hud-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.f3-hint { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); margin: 0; padding: 5px 10px; border-radius: 6px; font-size: 12.5px; pointer-events: none;
+  color: var(--text); background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid var(--border); transition: opacity .6s; white-space: nowrap; }
+.f3-hint.gone { opacity: 0; }
+@media (max-width: 600px) { .f3-hud-btn { height: 34px; min-width: 34px; } .f3-hint { white-space: normal; text-align: center; width: max-content; max-width: 90%; } }

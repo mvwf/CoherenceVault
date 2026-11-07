@@ -2,6 +2,7 @@
 // Also runs the editor's Check button once, which loads Python and runs scripts/validate.py.
 //   cd web/tests && npm install --no-save playwright@1.48.2 && npx playwright install chromium && node smoke.js
 const path = require("path");
+const fs = require("fs");
 const { chromium } = require("playwright");
 
 const base = "file://" + path.resolve(__dirname, "..", "index.html");
@@ -17,7 +18,8 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   "#/compare?pins=bal2023systematic~D1,bland2025transmons~D1&q=Q&scope=all&style=ecdf&convert=1&diff=1&details=1",
   "#/analyze", "#/analyze?q=T1&v=piranha_clean&conf=1", "#/analyze?cv=film_thickness_nm&cq=T1", "#/analyze?tab=groups",
   "#/analyze?tab=groups&q=Q&by=fab_substrate_preparation&weight=paper&showNS=1", "#/analyze?tab=groups&src=best&by=year",
-  "#/analyze?tab=setups", "#/analyze?tab=setups&cell=hemt|4K&find=LNF&x=count&y=T_eff_mK", "#/parameters?sel=1", "#/search", "#/search?q=tantalum%20sapphire", "#/search?q=zzzz", "#/tour/nope", "#/setups?find=HEMT", "#/fablab?key=wang2021transmon&dev=D1&step=8"];
+  "#/analyze?tab=setups", "#/analyze?tab=setups&cell=hemt|4K&find=LNF&x=count&y=T_eff_mK", "#/parameters?sel=1", "#/search", "#/search?q=tantalum%20sapphire", "#/search?q=zzzz", "#/tour/nope", "#/setups?find=HEMT", "#/fablab?key=wang2021transmon&dev=D1&step=8",
+  "#/analyze?v=film_thickness_nm", "#/python"];
 
 (async () => {
   const browser = await chromium.launch();
@@ -212,6 +214,41 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
     if (!diff || Math.abs(parseFloat(diff)) > 10) errors.push(`simulate ${kind}: fit is off by ${diff}`);
     else console.log(`ok simulate ${kind} fit within ${diff}`);
   }
+
+  // Python exports: every comparison carries its interval and evidence, the effect detail and the Python page hand out
+  // a notebook and a script, and the script reads the site's CSV tables. With PY_EXPORT_DIR set (CI), the scripts and
+  // the page's own numbers are saved there for pyexport_check.py, which runs them and compares.
+  await page.goto(base + "#/analyze?v=film_thickness_nm");
+  await page.waitForSelector(".effect-detail .py-export");
+  const ev = await page.evaluate(() => allEffects().filter(e => !e.s || !EVIDENCE[e.s.evidence]).length);
+  const fileOf = async (sel, out) => {
+    const [d] = await Promise.all([page.waitForEvent("download"), page.click(sel)]);
+    const p = out || await d.path();
+    if (out) await d.saveAs(out);
+    return [d.suggestedFilename(), fs.readFileSync(p, "utf8")];
+  };
+  const outDir = process.env.PY_EXPORT_DIR;
+  if (outDir) fs.mkdirSync(outDir, { recursive: true });
+  const [nbName, nbText] = await fileOf(".effect-detail .py-export button:has-text('Notebook')");
+  let nbOk = false;
+  try { const nb = JSON.parse(nbText); nbOk = nb.nbformat === 4 && nb.cells.some(c => c.cell_type === "code" && c.source.join("").includes("def effect(")); } catch { /* reported below */ }
+  const [pyName, pyText] = await fileOf(".effect-detail .py-export button:has-text('Script')", outDir && path.join(outDir, "effect.py"));
+  if (ev || !nbOk || !nbName.endsWith(".ipynb") || !pyName.endsWith(".py") || !pyText.includes("qvault_series_points") || !/data\/csv\//.test(pyText))
+    errors.push(`python export: ${ev} comparisons without evidence, notebook ${nbName} ok=${nbOk}, script ${pyName}`);
+  else console.log(`ok Python export of a comparison (${nbName}, ${pyName})`);
+  await page.goto(base + "#/python");
+  await page.waitForSelector(".py-recipe .py-export");
+  const recipes = await page.locator(".py-recipe").count();
+  if (outDir) {
+    for (let i = 0; i < recipes; i++) await fileOf(`.py-recipe >> nth=${i} >> button:has-text('Script')`, path.join(outDir, `recipe${i}.py`));
+    await page.goto(base + "#/analyze");
+    await page.waitForSelector(".effect-detail");
+    fs.writeFileSync(path.join(outDir, "site_effects.json"), JSON.stringify(await page.evaluate(() => allEffects().map(e => ({
+      key: e.key, sid: e.sid, variable: e.variable, level: e.c.level, baseline: e.effect.baseline, ratio: e.c.ratio, control: e.c.control,
+      lo: e.s.ci ? e.s.ci.lo : null, hi: e.s.ci ? e.s.ci.hi : null, p: e.s.test ? e.s.test.p : null, evidence: e.s.evidence, nb: e.s.nBase, nc: e.s.nChanged })))));
+  }
+  if (recipes < 3) errors.push(`python page: ${recipes} recipes`);
+  else console.log(`ok Python page with ${recipes} ready-made notebooks${outDir ? `, saved to ${outDir}` : ""}`);
 
   await page.goto(base + "#/edit/place2020new");
   await page.click("text=Check (runs validate.py)");

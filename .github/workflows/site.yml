@@ -45,9 +45,17 @@ jobs:
       - name: Site search ranking
         run: node web/tests/search.test.js
       - name: Smoke-test every page in a headless browser
+        env:
+          PY_EXPORT_DIR: ${{ runner.temp }}/qvault-py
         run: |
           cd web/tests && npm install --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
           node smoke.js
+      - name: Python exports run and reproduce the Analyze page
+        env:
+          QVAULT_DATA: data/build
+        run: |
+          pip install pandas scipy matplotlib
+          python web/tests/pyexport_check.py "${{ runner.temp }}/qvault-py"
       - uses: actions/upload-artifact@v4
         with:
           name: qvault-website

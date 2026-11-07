@@ -565,7 +565,8 @@ route("download", main => {
     group("Logs and schema", files.filter(p => p.startsWith("logs/") || p.startsWith("schema/"))),
     h("section.notice", {}, h("h2", {}, "Use the data in code"),
       h("pre.code", {}, `import pandas as pd\nm = pd.read_csv("qvault_measurements.csv")\nm = m[m.status == "current"]\nm[(m.quantity == "T1") & (m.type == "transmon")].sort_values("value_si")`),
-      h("p", {}, "The student labs in ", h("a", { href: ghURL("tree/main/labs"), target: "_blank", rel: "noopener" }, "labs/"), " walk through this, from loading the tables to fitting T1 and resonator Q.")));
+      h("p", {}, "The ", h("a", { href: "#/python" }, "Python page"), " has ready-made scripts and notebooks that read these tables straight from this site, and every comparison on the ",
+        h("a", { href: "#/analyze" }, "Analyze page"), " exports as a notebook. The student labs in ", h("a", { href: ghURL("tree/main/labs"), target: "_blank", rel: "noopener" }, "labs/"), " walk through fitting T1 and resonator Q.")));
 });
 
 // ------------------------------------------------------------------ Maintainer tools

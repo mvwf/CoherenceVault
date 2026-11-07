@@ -19,6 +19,7 @@ const SEARCH_PAGES = [
   ["fablab", "Fab Lab", "How chips and Josephson junctions are made, from resistance to EJ", "junction dolan manhattan shadow evaporation resistance ambegaokar baratoff"],
   ["setups", "Setups", "Cryostat wiring of every paper, drawn the same way", "fridge wiring cryostat attenuation"],
   ["levels", "Levels", "Transmon and fluxonium energy levels from EJ, EC and EL", "scqubits spectrum anharmonicity charge dispersion"],
+  ["physics", "Physics of the data", "Loss tangent, dephasing, Purcell, TLS saturation, fluctuations and progress, with predict-first questions", "physics loss tangent quality factor T2 2T1 dephasing Tphi purcell readout TLS two-level systems photon number fluctuations doubling pattern correlation"],
   ["simulate", "Simulate", "Synthetic T1, Ramsey, echo and resonator data, with fits", "synthetic fit decay ramsey"],
   ["edit", "Add data", "Write a record and check it with the validator", "editor record contribute"],
   ["suggest", "Suggest a paper", "Propose a paper by DOI or arXiv ID", "doi arxiv propose"],

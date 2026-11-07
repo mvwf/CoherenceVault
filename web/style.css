@@ -561,6 +561,9 @@ table.lv-compare th, table.lv-compare td { padding: 4px 14px 4px 0; text-align: 
 .fl-steps button.done { color: var(--text); border-color: var(--border-strong); }
 .fl-steps button.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 .fl-steps button.on span { background: var(--accent-text); color: var(--accent); }
+.fl-nav { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.fl-nav button { min-width: 8.5em; justify-content: center; }
+.fl-nav-pos { min-width: 7em; text-align: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .fl-stage { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 @media (max-width: 860px) { .fl-stage { grid-template-columns: 1fr; } }
 .fl-canvas { padding: 8px; }

@@ -1,98 +1,199 @@
+<div align="center">
+
 # MARQUIS Q-Vault
 
-> ### [Open the Q-Vault website →](https://mvwf.github.io/MARQUIS_Q_VAULT/)
->
-> **https://mvwf.github.io/MARQUIS_Q_VAULT/**
->
-> [Explore and plot](https://mvwf.github.io/MARQUIS_Q_VAULT/#/explore) · [Figures](https://mvwf.github.io/MARQUIS_Q_VAULT/#/figures) · [Simulate](https://mvwf.github.io/MARQUIS_Q_VAULT/#/simulate) · [SQL](https://mvwf.github.io/MARQUIS_Q_VAULT/#/sql) · [Suggest a paper](https://mvwf.github.io/MARQUIS_Q_VAULT/#/suggest) · [Add data](https://mvwf.github.io/MARQUIS_Q_VAULT/#/edit) · [To-do](https://mvwf.github.io/MARQUIS_Q_VAULT/#/tasks) · [Download](https://mvwf.github.io/MARQUIS_Q_VAULT/#/download) · [Help](https://mvwf.github.io/MARQUIS_Q_VAULT/#/help)
->
-> No install and no login. The website shows the data on `main`, rebuilt after every merge.
+**Coherence data for superconducting qubits and resonators, with the source of every number.**
 
-Q-Vault is an open, curated collection of coherence data for superconducting qubits and resonators. It gathers T1, T2, quality factors and loss tangents from the literature, and records for each number how the device was made and how the number was measured. That context is what lets results from different labs, materials and years be compared fairly.
+### [Open the Q-Vault website →](https://mvwf.github.io/MARQUIS_Q_VAULT/)
 
-**Every number in Q-Vault points back to the exact page, table or figure it came from, so anyone can check it.**
+No install and no login. The site is rebuilt from `main` after every merge.
 
-Q-Vault is part of the NSF MARQUIS Quantum Leap Challenge Institute (RC2c, hosted at Dartmouth). This repository is the Year-1 version, built from published papers. Data from MARQUIS testbeds and groups will enter the same way later.
+[Explore](https://mvwf.github.io/MARQUIS_Q_VAULT/#/explore) ·
+[Compare](https://mvwf.github.io/MARQUIS_Q_VAULT/#/compare) ·
+[Analyze](https://mvwf.github.io/MARQUIS_Q_VAULT/#/analyze) ·
+[Fab Lab](https://mvwf.github.io/MARQUIS_Q_VAULT/#/fablab) ·
+[Levels](https://mvwf.github.io/MARQUIS_Q_VAULT/#/levels) ·
+[Python](https://mvwf.github.io/MARQUIS_Q_VAULT/#/python) ·
+[SQL](https://mvwf.github.io/MARQUIS_Q_VAULT/#/sql) ·
+[Suggest a paper](https://mvwf.github.io/MARQUIS_Q_VAULT/#/suggest)
 
-## What is in it today
+<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/"><img src="docs/images/home.webp" alt="The Q-Vault home page: the best qubit T1 of each paper plotted against year, coloured by base metal, with guided tours below" width="900"></a>
+
+</div>
+
+---
+
+Q-Vault collects T1, T2, quality factors and loss tangents from the superconducting-qubit literature. Each number comes with how the device was made, how it was measured, and **the exact page, table or figure it came from**. That context is what lets results from different labs, materials and years be compared fairly, and lets anyone check a number against its source.
+
+Q-Vault is part of the NSF **MARQUIS** Quantum Leap Challenge Institute (RC2c, hosted at Dartmouth). This is the Year-1 version, built from published papers. Data from MARQUIS testbeds and groups will enter the same way later.
+
+## What is in it
 
 | | |
-|---|---|
-| Papers | 49, from 2011 to 2026 |
-| Devices | 56 device families (transmons, fluxonium, flux qubits, gatemons, CPW and stripline resonators, 3D cavities), split into 141 individual chips or cooldowns where the paper reports them separately |
-| Numbers | 166 headline values (best, median or mean T1, T2, Q, loss tangent and others) |
-| Data points | 335 per-device or per-condition points, for example Qi vs photon number or T1 over 48 repeated measurements |
+|---:|:---|
+| **51** papers | from 2011 to 2026 |
+| **117** device entries | 64 transmon entries, plus fluxonium, flux qubits, a gatemon, CPW, stripline and lumped resonators, 3D cavities and junction test structures |
+| **697** chips, qubits and cooldowns | the individual devices behind those entries, each with what the paper varied (etch, surface treatment, film thickness, packaging and more) |
+| **644** headline values | 51 quantities: best, median or mean T1, T2, Q, loss tangent and others |
+| **3,053** data points | 213 stored tables and curves, for example T1 of each of 42 qubits, or Qi against photon number |
+| **435** circuit parameters | EJ, EC, χ, κ, g and more, per qubit |
+| **109** fabrication records | substrate, film, lithography, etch, junction, post-treatment and packaging, step by step |
+| **690** wiring parts | attenuators, filters, isolators and amplifiers of each paper's cryostat, stage by stage |
 
-None of these numbers has been checked by a person yet. Claude read them, and each one carries its source location, so a curator can verify them one by one (see [Can I trust a number?](#can-i-trust-a-number)).
+Every value is the number the paper printed. Anything the site computes, such as a median, a ratio or a fit, is labelled as analysis and never stored. Claude read the papers and no person has checked the values yet, so each one carries its source location for a curator to verify (see [Can I trust a number?](#can-i-trust-a-number)).
 
-## Look at the data without writing code
+## What you can do on the website
 
-- **[The Q-Vault website](https://mvwf.github.io/MARQUIS_Q_VAULT/).** Everything the command line does, in a browser. Explore and plot the data, browse every table and curve replotted, make and fit synthetic T1, T2 and S21 traces from stored values, run SQL, suggest a paper, write or correct a record and send it for review, and see the to-do list. It is rebuilt from `main` after every merge. It wears the retro look of the [QuBlitz Arena](https://github.com/mvwf/qublitz) by default, and the ◐ switch in the top bar cycles through Arena, Synthwave, Phosphor and the classic light and dark themes. The same site also opens offline from a clone, as [`web/index.html`](web/) after `python scripts/build.py`. See [`web/README.md`](web/README.md).
-- **Spreadsheets.** The folder [`data/build/`](data/build/) holds the whole database as CSV files, which GitHub shows as searchable tables. [`qvault_measurements.csv`](data/build/qvault_measurements.csv) has one row per number, together with its device and paper.
-- **One paper at a time.** Each paper has a readable text record in [`data/sources/`](data/sources/). For example, [`place2020new.yaml`](data/sources/place2020new.yaml) holds the tantalum transmons of Place et al. (2021), listing every device, every number and where each one appears in the paper.
-- **Point-and-click queries.** Lab members can run the database as a small website with ready-made questions, such as "best T1 by base metal" or "loss tangent by surface treatment". See [Run the query website](#run-the-query-website).
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## How a paper becomes data
+### Compare devices across papers
+Pin devices from any paper and see their values on one axis, against every other paper's tables. Their circuit parameters, fabrication and measurement setups sit side by side.
 
-```mermaid
-flowchart LR
-    A["Someone suggests a paper<br/>(GitHub form, Google Form<br/>or the weekly arXiv digest)"] --> B["A bot looks it up and<br/>adds it to the intake queue"]
-    B --> C["A curator reads the paper<br/>and records every number<br/>with its location"]
-    C --> D["Automatic checks<br/>(units, vocabulary,<br/>T2 ≤ 2T1 and others)"]
-    D --> E["A person reviews<br/>and merges the change"]
-    E --> F["The database tables<br/>are rebuilt"]
+<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/#/compare?pins=bal2023systematic~D1,place2020new~D1,deng2022titanium~D1&q=T1&scope=all"><img src="docs/images/compare.webp" alt="Compare page: T1 of three pinned devices next to every paper's per-device tables"></a>
+
+</td>
+<td width="50%" valign="top">
+
+### Ask what a change did
+**Analyze** finds the devices inside one paper that differ in one recorded way, such as an etch, a clean, the base-film thickness or an enclosure. It then compares them, with a 95 % bootstrap interval, a Mann–Whitney test, and a flag when another variable changed at the same time.
+
+<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/#/analyze?v=film_thickness_nm"><img src="docs/images/analyze-forest.webp" alt="Forest plot of every within-paper comparison of base-film thickness, with 95 % intervals"></a>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### See how the chip was made
+The **Fab Lab** turns a paper's fabrication record into a 3D model you can rotate: the chip in its sample box, the qubit, and the Josephson junction. A cross-section and a step-by-step view follow each layer from bare substrate to packaged chip.
+
+<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/#/fablab?key=place2020new&dev=D1"><img src="docs/images/fablab-3d.webp" alt="3D model of a chip wirebonded in its sample box, with the list of parts and the fabrication step of each"></a>
+
+</td>
+<td width="50%" valign="top">
+
+### Look inside the layers
+Zoom from the package to the qubit, cut through it, or build it step by step. The page says which thicknesses the paper states and which are typical values.
+
+<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/#/fablab?key=place2020new&dev=D1"><img src="docs/images/fablab-qubit.webp" alt="3D model of a double-pad transmon with its readout resonator, and the list of layers with their thicknesses"></a>
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+### Learn the physics with real numbers
+**Levels** solves transmon and fluxonium spectra in the browser (checked against [scqubits](https://scqubits.readthedocs.io)) from the EJ, EC and EL that papers report. **Simulate** makes realistic T1, Ramsey and resonator traces seeded with stored values and fits them back.
+
+<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/#/levels?kind=fluxonium&EJ=3&EC=0.84&EL=1&flux=0.5&src=nguyen2018high|D1|A"><img src="docs/images/levels.webp" alt="Fluxonium transition energies against external flux, and the wavefunction levels in its potential"></a>
+
+</td>
+</tr>
+</table>
+
+The site also has:
+- **Explore**: filter every stored value.
+- **Figures**: every table and curve, replotted.
+- **Parameters**: circuit parameters, plotted against each other.
+- **Setups**: every cryostat's wiring.
+- **SQL**: queries on the full database in the browser.
+- **Guided tours** on the home page.
+- **Editor**: write a record, check it with the same validator CI runs, and send it for review.
+
+Points selected in one chart light up in every other chart. Any view can be shared as a link.
+
+## Use the data in Python
+
+Every table is published as a plain CSV file, so pandas can read it straight from the web without a clone or an account:
+
+```python
+import pandas as pd
+
+BASE = "https://mvwf.github.io/MARQUIS_Q_VAULT/data/csv/"
+m = pd.read_csv(BASE + "qvault_measurements.csv", dtype=str, keep_default_na=False)
+m = m[m.status == "current"]
+m[(m.quantity == "T1") & (m.type == "transmon")][["citekey", "base_metal", "value", "unit", "statistic", "data_location"]]
 ```
 
-Each step leaves a trace. The intake queue ([`bib/candidates.bib`](bib/)) lists papers waiting to be read. [`logs/vor_queue.csv`](logs/vor_queue.csv) lists what still needs doing for each paper, and [`logs/curation_log.csv`](logs/curation_log.csv) records who did what and when. Nothing reaches the database without a pull request that a person approves.
+The **[Python page](https://mvwf.github.io/MARQUIS_Q_VAULT/#/python)** lists every table and has ready-made notebooks. Each comparison, curve and grouping on Analyze also has a **Python** button that downloads a Jupyter notebook or script redoing exactly that analysis. Those notebooks reproduce the website's numbers exactly, and CI checks that on every change.
+
+The [student labs](labs/) go further: loading and filtering the data, fitting T1 and resonator Q, and building qubit spectra in scqubits.
 
 ## Can I trust a number?
 
 Each number carries four labels that answer this.
 
-- **Tier** says how it was read. A means raw data from the authors, B the full text of the paper, C a value digitized from a figure, and D the abstract only.
-- **Source version** says which version of the paper it came from. That is either the published journal version (`VoR`) or a specific arXiv version such as `arXiv:2003.00024v2`. Numbers sometimes change between versions, and Q-Vault keeps both.
+- **Tier** says how it was read: A means raw data from the authors, B the full text, C a value digitized from a figure, D the abstract only.
+- **Source version** says which version of the paper it came from: the published journal version (`VoR`) or a specific arXiv version such as `arXiv:2003.00024v2`. Numbers sometimes change between versions, and Q-Vault keeps both.
 - **Data location** says where in that version it appears, for example "Table I" or "Fig. 3(b)".
 - **Human verified** says whether a person has checked it against the source. Today this is false everywhere.
 
-Numbers are never overwritten. When a later version of a paper changes a value, the old value is marked superseded and the change is logged in [`logs/version_log.csv`](logs/version_log.csv).
+Numbers are never overwritten. When a later version of a paper changes a value, the old one is marked superseded and the change is logged in [`logs/version_log.csv`](logs/version_log.csv). Q-Vault stores numbers and where they are, never the text of a paper.
 
-**Use Tier D and unverified values as leads, not as inputs to quantitative fits.**
+> **Use unverified and tier D values as leads, not as inputs to quantitative fits.**
+
+## How a paper becomes data
+
+```mermaid
+flowchart LR
+    A["Someone suggests a paper<br/>(website, GitHub form,<br/>Google Form or the<br/>weekly arXiv digest)"] --> B["A bot looks it up and<br/>adds it to the intake queue"]
+    B --> C["A curator reads the paper<br/>and records every number<br/>with its location"]
+    C --> D["Automatic checks<br/>(units, vocabulary,<br/>T2 ≤ 2T1 and others)"]
+    D --> E["A person reviews<br/>and merges the change"]
+    E --> F["Tables, website and<br/>CSV files are rebuilt"]
+```
+
+Each step leaves a trace:
+- The intake queue ([`bib/candidates.bib`](bib/)) lists papers waiting to be read.
+- [`logs/vor_queue.csv`](logs/vor_queue.csv) lists what still needs doing for each paper.
+- [`logs/curation_log.csv`](logs/curation_log.csv) records who did what and when.
+
+Nothing reaches the database without a pull request that a person approves.
 
 ## How to help
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md) describes four ways to contribute, from one minute to an afternoon. The quickest is to [suggest a paper](https://github.com/mvwf/MARQUIS_Q_VAULT/issues/new?template=suggest-paper.yml). Every Monday a bot also posts a digest of new arXiv papers that might contain coherence data, and each one can be suggested with one click.
+[`CONTRIBUTING.md`](CONTRIBUTING.md) describes four ways to help, taking from one minute to an afternoon. The quickest is to **[suggest a paper](https://mvwf.github.io/MARQUIS_Q_VAULT/#/suggest)**. Every Monday a bot also posts a digest of new arXiv papers that may hold coherence data, and each can be suggested with one click. To fix or add a number, open the paper on the website, edit its record, and press **Send for review**.
 
 ## Where things are
 
 | Folder | What it holds |
 |---|---|
-| [`data/`](data/) | The database. One record per paper, plus the generated tables. |
-| [`bib/`](bib/) | The bibliography of curated papers and the queue of suggested ones. |
-| [`logs/`](logs/) | The to-do list, the curation history and the record of changed values. |
-| [`schema/`](schema/) | The rules for what a record may contain, and the allowed words (for example base metals and statistic types). |
-| [`scripts/`](scripts/) | The programs that check, build and grow the database. |
-| [`docs/`](docs/) | The design, the schema extensions and setup guides. |
-| [`web/`](web/) | The Q-Vault website, which does everything the scripts do in a browser. |
-| [`labs/`](labs/) | Student notebooks that pull data from Q-Vault and teach fitting of T1 and resonator Q. |
-| [`ui/`](ui/) | Settings and saved questions for the query website. |
-| [`.github/`](.github/) | The suggestion forms and the bots that run on GitHub. |
-| [`CLAUDE.md`](CLAUDE.md) | The curation rules, followed by people and by Claude Code alike. |
+| [`data/`](data/) | The database: one YAML record per paper in `sources/`, and the generated tables in `build/` |
+| [`web/`](web/) | The website, a folder of static files that also works offline (see [`web/README.md`](web/README.md)) |
+| [`labs/`](labs/) | Student notebooks: pulling data, fitting T1 and resonator Q, qubit energy levels |
+| [`schema/`](schema/) | What a record may contain, and the allowed words (base metals, statistics, quantities) |
+| [`scripts/`](scripts/) | The programs that check, build and grow the database |
+| [`bib/`](bib/) | The bibliography of curated papers and the queue of suggested ones |
+| [`logs/`](logs/) | The to-do list, the curation history and the record of changed values |
+| [`docs/`](docs/) | The design, the schema extensions and setup guides |
+| [`ui/`](ui/) | Settings and saved questions for the Datasette query site |
+| [`.github/`](.github/) | Suggestion forms and the bots and checks that run on GitHub |
+| [`CLAUDE.md`](CLAUDE.md) | The curation rules, followed by people and by Claude Code alike |
 
 ## For developers
 
-### Run the checks and rebuild
+### Check and rebuild
 
 ```bash
 pip install -r requirements.txt
 python scripts/validate.py     # schema, vocabulary, bibliography and physics checks
-python scripts/build.py        # writes data/build/*.csv and the SQLite database
-python scripts/vor_queue.py    # writes logs/vor_queue.csv, the to-do list
+python scripts/build.py        # data/build/*.csv, the SQLite database and the website's data
+python scripts/vor_queue.py    # logs/vor_queue.csv, the to-do list
 python scripts/sync_bib.py     # needs internet: checks citations against doi.org and arXiv
 ```
 
 Work on a branch, run the three offline checks, commit the regenerated `data/build/*.csv` and open a pull request. The rules are in [`CLAUDE.md`](CLAUDE.md).
 
-### Run the query website
+### Run the website locally
+
+After `python scripts/build.py`, open [`web/index.html`](web/) in a browser. No server is needed. Each pull request runs the full check:
+- unit tests for the solver, the fabrication physics, the 3D model, and the Compare, Analyze and search arithmetic;
+- a headless-browser smoke test of every page;
+- the exported Python notebooks, run against the tables.
+
+### Run the query site
 
 ```bash
 pip install -r requirements-ui.txt
@@ -100,7 +201,7 @@ python scripts/build.py
 scripts/serve.sh               # then open http://127.0.0.1:8001
 ```
 
-The saved questions are defined in [`ui/metadata.yml`](ui/metadata.yml). The same database answers plain SQL, for example:
+The saved questions are defined in [`ui/metadata.yml`](ui/metadata.yml). The same database answers plain SQL, here or on the website's SQL page:
 
 ```sql
 SELECT citekey, base_metal, substrate, value, unit, statistic

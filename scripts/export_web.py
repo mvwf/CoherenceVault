@@ -9,17 +9,22 @@ website shows exactly what the command line sees, and its "Check" button runs th
 It is a .js file rather than JSON so that web/index.html also works when opened straight from disk.
 build.py calls this after writing data/build. The output is generated and not committed.
 
+The built tables are also copied, unchanged, to web/data/csv/, so the published site serves them as plain CSV files
+that a Python script or notebook can read by URL (the website's "Python and notebooks" page, web/pyexport.js).
+
     python scripts/export_web.py
 """
 from __future__ import annotations
 
 import datetime as dt
 import json
+import shutil
 import subprocess
 
 from qvlib import ROOT
 
 OUT = ROOT / "web" / "data" / "bundle.js"
+CSV_OUT = ROOT / "web" / "data" / "csv"
 PATTERNS = [
     "data/build/*.csv",
     "data/sources/*.yaml",
@@ -63,6 +68,11 @@ def export() -> dict:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("window.QVAULT_BUNDLE = " + json.dumps(bundle, ensure_ascii=False, separators=(",", ":")) + ";\n",
                    encoding="utf-8")
+    # The tables as plain files, for Python and notebooks. Replaced as a whole, so a dropped table does not linger.
+    shutil.rmtree(CSV_OUT, ignore_errors=True)
+    CSV_OUT.mkdir(parents=True)
+    for p in sorted((ROOT / "data" / "build").glob("*.csv")):
+        shutil.copyfile(p, CSV_OUT / p.name)
     return bundle
 
 

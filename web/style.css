@@ -665,6 +665,41 @@ table.side td.side-detail { font-size: 12.5px; min-width: 240px; }
 .badge.ctl-only { border-color: var(--ok-border); color: var(--ok-border); }
 .badge.ctl-matched { border-color: var(--accent); color: var(--accent); }
 .badge.ctl-confounded { border-style: dashed; color: var(--muted); white-space: normal; }
+.ratio-bar .ratio-ci { stroke: var(--text); stroke-width: 1.3; }
+.badge.ev-clear { border-color: var(--ok-border); color: var(--ok-border); font-weight: 700; }
+.badge.ev-unresolved { color: var(--muted); }
+.badge.ev-few, .badge.ev-confounded { border-style: dashed; color: var(--muted); }
+.nowrap { white-space: nowrap; }
+.effect-stats { display: grid; gap: 6px; margin: 8px 0; }
+.effect-stats .effect-line { margin: 0; }
+.var-def { border-left: 3px solid var(--accent); padding: 4px 0 4px 10px; margin: 8px 0; max-width: 80ch; }
+.var-glossary { margin: 8px 0 12px; }
+.var-glossary summary { cursor: pointer; font-weight: 600; }
+.var-glossary dl { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: 6px 14px; margin: 8px 0; font-size: 13.5px; }
+.var-glossary dt { font-weight: 700; }
+.var-glossary dd { margin: 0; }
+@media (max-width: 640px) { .var-glossary dl { grid-template-columns: 1fr; } .var-glossary dd { margin-bottom: 6px; } }
+.forest-title { margin: 14px 0 4px; font-size: 15px; }
+.forest { position: relative; overflow-x: auto; }
+.forest-svg { width: 100%; min-width: 680px; height: auto; display: block; }
+.forest .tick { font-size: 11px; fill: var(--muted); }
+.forest .label { font-size: 12px; fill: var(--text); }
+.forest .grid { stroke: var(--grid); }
+.forest-one { stroke: var(--border-strong); stroke-width: 1.5; }
+.forest-row { cursor: pointer; outline: none; }
+.forest-row:focus .hstrip-label, .forest-row:hover .hstrip-label { text-decoration: underline; }
+.forest-row.faded { opacity: 0.5; }
+.forest-ci { stroke: var(--text); stroke-width: 1.5; }
+.forest-dot { fill: var(--muted); stroke: var(--surface); stroke-width: 1; }
+.forest-dot.better { fill: var(--ok-border); } .forest-dot.worse { fill: var(--err-border); }
+.py-export { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 12px 0; background: var(--panel); }
+.py-export-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.py-export-title { font-weight: 700; margin-right: 4px; }
+.py-export details summary { cursor: pointer; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.py-code { max-height: 420px; overflow: auto; font-size: 12px; }
+.py-recipe { margin: 12px 0; }
+.py-recipe h3 { margin-top: 0; }
+i.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
 table.heat td { text-align: center; padding: 3px; }
 table.heat th[scope="row"] { text-align: left; white-space: nowrap; text-transform: none; letter-spacing: 0; }
 table.heat thead th { text-transform: none; letter-spacing: 0; }

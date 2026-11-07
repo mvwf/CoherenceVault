@@ -12,14 +12,50 @@ const OUTCOMES = ["T1", "T2R", "T2E", "T2CPMG", "Q", "Qi_SP", "Qi_LP", "Qi_HP", 
 const EFFECT_VARS = {
   base_metal_etch: ["Base-metal etch", "Fabrication"], surface_treatment: ["Surface treatment", "Fabrication"],
   piranha_clean: ["Piranha clean", "Fabrication"], substrate_etch: ["Substrate etch", "Fabrication"], thin_al_layer: ["Thin Al layer", "Fabrication"],
-  film_thickness_nm: ["Film thickness (nm)", "Fabrication"], junction_area_um2: ["Junction area (µm²)", "Design"], geometry: ["Geometry", "Design"],
+  film_thickness_nm: ["Base-film thickness", "Fabrication"], junction_area_um2: ["Junction area (µm²)", "Design"], geometry: ["Geometry", "Design"],
   purcell_filter: ["Purcell filter", "Packaging and shielding"], al_coated_enclosure: ["Al-coated enclosure", "Packaging and shielding"],
   mylar_shielding: ["Mylar shielding", "Packaging and shielding"], enclosure_lid_removed: ["Enclosure lid removed", "Packaging and shielding"],
   packaging: ["Packaging", "Packaging and shielding"], cooldown: ["Cooldown", "Measurement"],
 };
 const BOOL_VARS = ["piranha_clean", "substrate_etch", "thin_al_layer", "purcell_filter", "al_coated_enclosure", "mylar_shielding", "enclosure_lid_removed"];
-const CONTINUOUS_VARS = { p_MS: "Metal-substrate participation p_MS", ej_ec: "EJ/EC", film_thickness_nm: "Film thickness (nm)", junction_area_um2: "Junction area (µm²)" };
-const levelText = (variable, v) => (BOOL_VARS.includes(variable) ? (v === "1" ? "yes" : v === "0" ? "no" : v) : words(v));
+const CONTINUOUS_VARS = { p_MS: "Metal-substrate participation p_MS", ej_ec: "EJ/EC", film_thickness_nm: "Base-film thickness (nm)", junction_area_um2: "Junction area (µm²)" };
+// What each recorded variable means, in plain words (schema/vocab.yaml, sub_device_attributes, has the stored form).
+const VAR_INFO = {
+  base_metal_etch: "How the base film was etched to pattern the circuit: a wet etch, an optimized wet etch, a chlorine or fluorine dry etch, or reactive-ion etching.",
+  surface_treatment: "Chemical treatment of the finished chip before it was cooled down: none (native oxide), a buffered-oxide etch (BOE), a longer BOE, or a triacid clean.",
+  piranha_clean: "Whether the fabrication included piranha cleans (sulfuric acid and hydrogen peroxide), which strip organic residue.",
+  substrate_etch: "Whether the bare substrate was etched before the base film was deposited (the sapphire etch of Place 2021, for example).",
+  thin_al_layer: "Whether the aluminium of the Josephson junction was thinner than in the paper's standard process.",
+  film_thickness_nm: "Thickness of the base film, in nm, as the paper states it for each device. The base film is the superconducting layer that the ground plane, " +
+    "resonators and qubit capacitor pads are etched from (Al, Nb, Ta, TiN and so on, the device's base metal). It is not the thin aluminium of the Josephson junction. " +
+    "A thicker film puts less of the electric field in its surfaces, but it also changes the film's grain structure and kinetic inductance.",
+  junction_area_um2: "Area of the Josephson junction in µm², designed or estimated as the paper states.",
+  geometry: "Layout of the device in the paper's words: pad shape and gap for a qubit, centre-line width and gap for a resonator.",
+  purcell_filter: "Whether the qubit is read out through a Purcell filter, which stops it from decaying through the readout line.",
+  al_coated_enclosure: "Whether the sample box was coated with aluminium, which superconducts and screens stray fields.",
+  mylar_shielding: "Whether the package had extra (aluminized) Mylar shielding against infrared light.",
+  enclosure_lid_removed: "Whether the lid of the sample box was off during the measurement (a packaging test of Place 2021).",
+  packaging: "The package or sample holder, in the paper's words.",
+  cooldown: "Which cooldown of the same chip a value comes from. A difference between cooldowns is run-to-run spread, not a design change.",
+  p_MS: "Fraction of the electric-field energy of the mode stored in the thin interface between the metal and the substrate, as the paper computed it. " +
+    "If loss sits in that interface, the quality factor falls as p_MS rises.",
+  ej_ec: "Ratio of the Josephson energy to the charging energy of a transmon, EJ/EC, as the paper states it.",
+};
+const VAR_UNIT = { film_thickness_nm: "nm", junction_area_um2: "µm²" };
+const levelText = (variable, v) => (BOOL_VARS.includes(variable) ? (v === "1" ? "yes" : v === "0" ? "no" : v)
+  : VAR_UNIT[variable] && v !== "" && v != null ? `${v} ${VAR_UNIT[variable]}` : words(v));
+// The material a base-film thickness refers to, from the devices of one table ("Al film", "Ta film").
+const filmOf = (variable, pts) => {
+  if (variable !== "film_thickness_nm") return "";
+  const m = [...new Set(pts.map(p => p.fab_base_film_material || metalGroup(p.base_metal)).filter(x => x && x !== "not stated"))];
+  return m.length ? `${m.join(" and ")} film` : "base film";
+};
+const EVIDENCE = {
+  clear: ["clear", "The 95 % bootstrap interval of the ratio lies on one side of 1"],
+  unresolved: ["unresolved", "The 95 % bootstrap interval of the ratio includes 1, so these devices do not settle the direction"],
+  few: ["too few", "A level has fewer than 3 values, too few for an interval"],
+  confounded: ["confounded", "Every changed device also differs in another recorded way"],
+};
 const qUnit = q => QVCompare.displayUnit(q);
 const qVal = (q, si) => QVCompare.toDisplay(q, Number(si));
 const withUnit = (q, v) => `${fmt(v, 3)}${qUnit(q) ? " " + qUnit(q) : ""}`;
@@ -124,20 +160,72 @@ function allEffects() {
       const e = QVAnalyze.effect(rows, variable, varying.filter(o => o !== variable));
       if (!e || e.levels.length > 6) continue;
       e.comparisons.forEach(c => out.push({ id: `${pts[0].citekey}|${pts[0].series_id}|${variable}|${c.level}`, key: pts[0].citekey, sid: pts[0].series_id,
-        quantity: q, variable, effect: e, c, pts, where: pts[0].data_location, verdict: QVAnalyze.verdict(q, c.ratio) }));
+        quantity: q, variable, effect: e, c, pts, where: pts[0].data_location, verdict: QVAnalyze.verdict(q, c.ratio),
+        s: QVAnalyze.strength(rows, e, c, { variable }), film: filmOf(variable, pts) }));
     }
   }
   QV._effects = out;
   return out;
 }
 
-// One bar per ratio on a log scale from 1/10 to 10, centred on 1.
-function ratioBar(ratio, verdict) {
+// One bar per ratio on a log scale from 1/10 to 10, centred on 1, with its 95 % interval as a whisker.
+function ratioBar(ratio, verdict, ci) {
   const w = 120, x = v => w / 2 + Math.max(-1, Math.min(1, Math.log10(v))) * (w / 2);
   const svg = svgEl("svg", { viewBox: `0 0 ${w} 14`, width: w, height: 14, class: `ratio-bar ${verdict}` });
   svg.append(svgEl("line", { x1: w / 2, x2: w / 2, y1: 0, y2: 14, class: "ratio-one" }));
   svg.append(svgEl("rect", { x: Math.min(x(ratio), w / 2), y: 3, width: Math.max(1.5, Math.abs(x(ratio) - w / 2)), height: 8, rx: 2, class: "ratio-fill" }));
-  return h("span.ratio", {}, svg, h("b", {}, `×${fmt(ratio, 2)}`));
+  if (ci && Number.isFinite(ci.lo)) {
+    svg.append(svgEl("line", { x1: x(ci.lo), x2: x(ci.hi), y1: 7, y2: 7, class: "ratio-ci" }));
+    [ci.lo, ci.hi].forEach(v => svg.append(svgEl("line", { x1: x(v), x2: x(v), y1: 4, y2: 10, class: "ratio-ci" })));
+  }
+  return h("span.ratio", { title: ci ? `×${sig(ratio)}, 95 % interval ×${sig(ci.lo)} to ×${sig(ci.hi)}` : null }, svg, h("b", {}, `×${sig(ratio)}`));
+}
+
+// n significant figures (fmt keeps two more, for stored values).
+const sig = (v, n = 3) => (Number.isFinite(v) ? String(+v.toPrecision(n)) : "");
+const evidenceBadge = e => h(`span.badge.ev-${e.s.evidence}`, { title: EVIDENCE[e.s.evidence][1] }, EVIDENCE[e.s.evidence][0]);
+const ciText = s => (s.ci ? `×${sig(s.ci.lo)} – ×${sig(s.ci.hi)}` : "");
+const pText = p => (p == null || !Number.isFinite(p) ? "" : p < 0.001 ? "p < 0.001" : `p = ${sig(p, 2)}`);
+// What one comparison changes, in words: "Al film: 150 nm → 300 nm".
+const changeText = e => `${e.film ? e.film + ": " : ""}${levelText(e.variable, e.effect.baseline)} → ${levelText(e.variable, e.c.level)}`;
+
+// Forest plot: one row per comparison, its ratio and 95 % interval on a log axis. Faded rows are confounded or rest
+// on too few values. Clicking a row opens it.
+function forest(list, onPick) {
+  const host = h("div.forest");
+  const rows = list.filter(e => Number.isFinite(e.c.ratio) && e.c.ratio > 0);
+  if (!rows.length) return host;
+  const W = 900, labelW = 330, rowH = 22, top = 6, bottom = 40, H = top + rows.length * rowH + bottom;
+  const vals = rows.flatMap(e => [e.c.ratio, e.s.ci?.lo, e.s.ci?.hi]).filter(v => Number.isFinite(v) && v > 0);
+  let lo = Math.log10(Math.min(0.5, ...vals)), hi = Math.log10(Math.max(2, ...vals));
+  lo = Math.max(lo, -2); hi = Math.min(hi, 2);
+  const pad = (hi - lo) * 0.04; lo -= pad; hi += pad;
+  const X = v => labelW + (Math.max(lo, Math.min(hi, Math.log10(v))) - lo) / (hi - lo) * (W - labelW - 16);
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Ratio of each comparison with its 95 % interval", class: "forest-svg" });
+  for (const v of axisTicks(lo, hi, true)) {
+    svg.append(svgEl("line", { x1: X(v), x2: X(v), y1: top, y2: H - bottom, class: "grid" }));
+    svg.append(svgEl("text", { x: X(v), y: H - bottom + 16, class: "tick", "text-anchor": "middle" }, `×${tickText(v)}`));
+  }
+  svg.append(svgEl("line", { x1: X(1), x2: X(1), y1: top, y2: H - bottom, class: "forest-one" }));
+  svg.append(svgEl("text", { x: (W + labelW) / 2, y: H - 6, class: "label", "text-anchor": "middle" }, "changed median ÷ baseline median, with its 95 % bootstrap interval"));
+  const bind = attachTip(host);
+  rows.forEach((e, i) => {
+    const y = top + i * rowH + rowH / 2, faded = e.s.evidence === "confounded" || e.s.evidence === "few";
+    const g = svgEl("g", { class: `forest-row ev-${e.s.evidence}${faded ? " faded" : ""}`, tabindex: 0, role: "button" });
+    if (i % 2 === 0) g.append(svgEl("rect", { x: 0, y: y - rowH / 2, width: W, height: rowH, class: "hstrip-band" }));
+    const name = `${sourceLabel(e.key)} · ${e.quantity} · ${levelText(e.variable, e.effect.baseline)} → ${levelText(e.variable, e.c.level)}`;
+    g.append(svgEl("text", { x: 4, y: y + 4, class: "hstrip-label" }, name.length > 52 ? name.slice(0, 51) + "…" : name));
+    if (e.s.ci) g.append(svgEl("line", { x1: X(e.s.ci.lo), x2: X(e.s.ci.hi), y1: y, y2: y, class: "forest-ci" }));
+    g.append(svgEl("circle", { cx: X(e.c.ratio), cy: y, r: 4.5, class: `forest-dot ${e.verdict}` }));
+    bind(g, `<b>${esc(sourceLabel(e.key))}</b> · ${esc(e.quantity)} (${esc(e.sid)})<br>${esc(EFFECT_VARS[e.variable][0])}: ${esc(changeText(e))}` +
+      `<br>ratio ×${esc(sig(e.c.ratio))}${e.s.ci ? `, 95 % interval ${esc(ciText(e.s))}` : ""}${e.s.test ? `<br>Mann-Whitney ${esc(pText(e.s.test.p))}` : ""}` +
+      `<br>${esc(EVIDENCE[e.s.evidence][0])}: ${esc(EVIDENCE[e.s.evidence][1].toLowerCase())}<br><span class="tip-muted">Click to open</span>`, name);
+    g.addEventListener("click", () => onPick(e));
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter") onPick(e); });
+    svg.append(g);
+  });
+  host.prepend(svg);
+  return host;
 }
 
 function controlBadge(e) {
@@ -164,15 +252,28 @@ function effectDetail(e) {
           `<table class="tip-table">${Object.keys(EFFECT_VARS).filter(k => p[k] !== "").map(k => `<tr${k === variable ? ' class="tip-hl"' : ""}><th>${esc(EFFECT_VARS[k][0])}</th><td>${esc(levelText(k, p[k]))}</td></tr>`).join("")}` +
           `${p.p_MS ? `<tr><th>p_MS</th><td>${esc(fmt(p.p_MS, 3))}</td></tr>` : ""}</table><span class="tip-muted">${esc(p.data_location)}</span><br><span class="tip-muted">Click for options</span>` })) };
   });
+  const same = allEffects().filter(x => x.key === e.key && x.sid === e.sid && x.variable === variable);
+  const label = {
+    title: `${EFFECT_VARS[variable][0]} in ${sourceLabel(e.key)}: ${q} of table ${e.sid}`,
+    definition: `**${EFFECT_VARS[variable][0]}** (\`${variable}\`): ${VAR_INFO[variable] || ""}`,
+    control: e.c.control === "matched" ? `matched in ${e.c.matchedGroups} groups` : e.c.control === "only_change" ? "only this changes" : "confounded",
+  };
   return h("article.panel.effect-detail", {},
-    h("h3", {}, `${EFFECT_VARS[variable][0]} in ${sourceLabel(e.key)}: ${q} of ${e.sid}`),
+    h("h3", {}, `${EFFECT_VARS[variable][0]}${e.film ? ` (${e.film})` : ""} in ${sourceLabel(e.key)}: ${q} of ${e.sid}`),
     h("p.small.muted", {}, `${e.where} · `, h("a", { href: `#/paper/${encodeURIComponent(e.key)}` }, "open the paper record")),
+    VAR_INFO[variable] ? h("p.small.var-def", {}, h("b", {}, `${EFFECT_VARS[variable][0]}: `), VAR_INFO[variable]) : null,
     hStrip(rows, { xlabel: `${q}${qUnit(q) ? ` (${qUnit(q)})` : ""}` }),
     strata.length > 1 ? h("div.legend", {}, strata.slice(0, STRATA_COLORS.length).map((s, i) => h("span", {}, h("i", { style: `background:${STRATA_COLORS[i]}` }), s))) : null,
-    h("p.small", {}, ef.comparisons.map(c => h("span.effect-line", {}, `${levelText(variable, c.level)} against ${levelText(variable, ef.baseline)}: `, ratioBar(c.ratio, QVAnalyze.verdict(q, c.ratio)),
-      c.control === "matched" ? ` median of ${c.matchedGroups} matched groups (pooled ×${fmt(c.pooled, 2)})` : "", " "))),
+    h("div.effect-stats", {}, same.map(x => h("div.effect-line", {},
+      h("span", {}, `${levelText(variable, x.c.level)} against ${levelText(variable, ef.baseline)}: `), ratioBar(x.c.ratio, x.verdict, x.s.ci),
+      h("span.small", {}, x.s.ci ? ` 95 % interval ${ciText(x.s)}` : "",
+        x.s.test ? ` · Mann-Whitney ${pText(x.s.test.p)}` : "",
+        x.c.control === "matched" ? ` · median of ${x.c.matchedGroups} matched groups, ${x.s.agree} of ${x.c.matchedGroups} point the same way (pooled ×${sig(x.c.pooled)})` : "",
+        ` · n = ${x.s.nBase} and ${x.s.nChanged} `), evidenceBadge(x)))),
     h("p.small.muted", {}, strata.length > 1 ? "Colours are groups of devices that agree on every other recorded variable. Comparing within one colour holds those variables fixed. " : "",
-      "Boxes span the middle half of each level, the tick is its median (computed here, not stored). Hover over or tap a dot for the device."));
+      "Boxes span the middle half of each level, the tick is its median (computed here, not stored). Hover over or tap a dot for the device. ",
+      "The interval comes from resampling the devices of each level 2000 times (for matched groups, the groups and then the devices inside them)."),
+    QVPy.panel(`qvault_${e.key}_${e.sid}_${variable}`, QVPy.effectCells(e, label), { note: "A notebook that loads these devices from the site's CSV files and redoes this comparison, interval and test included." }));
 }
 
 function effectsTab(box, state, redraw) {
@@ -185,19 +286,27 @@ function effectsTab(box, state, redraw) {
   const byVar = {};
   all.filter(e => (!state.q || e.quantity === state.q)).forEach(e => (byVar[e.variable] ||= []).push(e));
   const varChips = h("div.effect-vars", {}, Object.entries(byVar).sort((a, b) => new Set(b[1].map(e => e.key)).size - new Set(a[1].map(e => e.key)).size).map(([v, es]) => {
-    const clean = es.filter(e => e.c.control !== "confounded");
-    const n = k => clean.filter(e => e.verdict === k).length;
-    return h("button.effect-var", { type: "button", "aria-pressed": state.v === v ? "true" : "false", onclick: () => { state.v = state.v === v ? "" : v; state.focus = ""; redraw(); } },
+    const clear = es.filter(e => e.s.evidence === "clear");
+    const n = k => clear.filter(e => e.verdict === k).length;
+    const un = es.filter(e => e.s.evidence === "unresolved").length, rest = es.length - clear.length - un;
+    return h("button.effect-var", { type: "button", "aria-pressed": state.v === v ? "true" : "false", title: VAR_INFO[v] || "", onclick: () => { state.v = state.v === v ? "" : v; state.focus = ""; redraw(); } },
       h("b", {}, EFFECT_VARS[v][0]), h("small", {}, `${new Set(es.map(e => e.key)).size} paper${new Set(es.map(e => e.key)).size === 1 ? "" : "s"} · ${es.length} comparison${es.length === 1 ? "" : "s"}`),
-      h("span.effect-tally", {}, h("span.better", { title: "better, controlled comparisons" }, `▲ ${n("better")}`), h("span.flat", { title: "within 10 %" }, `= ${n("flat")}`),
-        h("span.worse", { title: "worse, controlled comparisons" }, `▼ ${n("worse")}`), es.length - clean.length ? h("span.conf", { title: "confounded comparisons, not counted" }, `? ${es.length - clean.length}`) : null));
+      h("span.effect-tally", {}, h("span.better", { title: "clearly better: the 95 % interval lies above 1 (below 1 for a loss)" }, `▲ ${n("better")}`),
+        h("span.worse", { title: "clearly worse: the 95 % interval lies on the other side of 1" }, `▼ ${n("worse")}`),
+        h("span.flat", { title: "unresolved: the 95 % interval includes 1" }, `~ ${un}`),
+        rest ? h("span.conf", { title: "confounded, or a level with fewer than 3 values: not counted" }, `? ${rest}`) : null));
   }));
   const focus = all.find(e => e.id === state.focus) || shown[0];
+  const pickEffect = e => { state.focus = e.id; redraw(); document.querySelector(".effect-detail")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const glossary = h("details.var-glossary", {}, h("summary", {}, "What each variable means"),
+    h("dl", {}, Object.keys(EFFECT_VARS).flatMap(k => [h("dt", {}, EFFECT_VARS[k][0], h("small.muted", {}, ` ${k}`)), h("dd", {}, VAR_INFO[k] || "")])));
   const detail = focus ? effectDetail(focus) : null;
   put(box, 
-    h("p", {}, "Many papers measure devices that differ in one recorded way: an etch, a clean, a film thickness, an enclosure. Each row compares the median of a stored table at one level of that variable with its baseline, ",
+    h("p", {}, "Many papers measure devices that differ in one recorded way: an etch, a clean, the thickness of the base film, an enclosure. Each row compares the median of a stored table at one level of that variable with its baseline, ",
       h("b", {}, "inside one paper"), ", so the lab, the design and the setup are the same. A comparison is ", h("i", {}, "confounded"), " when every changed device also differs in another recorded way. ",
-      h("i", {}, "Matched"), " groups compare only devices that agree on everything else that is recorded."),
+      h("i", {}, "Matched"), " groups compare only devices that agree on everything else that is recorded. ",
+      "Every ratio comes with a 95 % bootstrap interval, and it counts as ", h("i", {}, "clear"), " only when that interval lies on one side of 1."),
+    glossary,
     h("div.compare-controls", {},
       h("label", {}, "Quantity ", h("select", { onchange: e => { state.q = e.target.value; state.focus = ""; redraw(); } },
         h("option", { value: "" }, "every coherence quantity"), qs.map(q => h("option", { value: q, selected: q === state.q }, q)))),
@@ -205,18 +314,27 @@ function effectsTab(box, state, redraw) {
         classes.map(c => h("button.chip", { type: "button", "aria-pressed": state.cls === c ? "true" : "false", onclick: () => { state.cls = c; state.focus = ""; redraw(); } }, c))),
       h("label.chip.check", {}, h("input", { type: "checkbox", checked: state.conf, onchange: e => { state.conf = e.target.checked; redraw(); } }), " Show confounded")),
     varChips,
-    h("p.small.muted", {}, "▲ better, = within 10 %, ▼ worse, counted over the comparisons that are not confounded. For a loss tangent lower is better. Click a variable to list only its comparisons."),
+    h("p.small.muted", {}, "▲ clearly better, ▼ clearly worse (the 95 % interval lies on one side of 1), ~ unresolved (the interval includes 1), ? confounded or too few values. For a loss tangent lower is better. Click a variable to list only its comparisons."),
+    state.v ? h("p.small.var-def", {}, h("b", {}, `${EFFECT_VARS[state.v][0]}: `), VAR_INFO[state.v] || "") : null,
+    shown.length ? h("div", {}, h("h3.forest-title", {}, state.v ? `Every comparison of ${EFFECT_VARS[state.v][0].toLowerCase()}` : "Every comparison in this list"),
+      forest(shown.slice(0, 40), pickEffect),
+      shown.length > 40 ? h("p.small.muted", {}, `The first 40 of ${shown.length}. Choose a variable or quantity to narrow the list.`) : null) : null,
     detail || h("p.muted", {}, "No comparisons for this choice."),
-    table(shown.map(e => ({ ...e, ratio: e.c.ratio, paper: sourceLabel(e.key), var: EFFECT_VARS[e.variable][0] })), [
-      ["var", "Change", e => h("span", {}, h("b", {}, EFFECT_VARS[e.variable][0]), h("br"), h("small.muted", {}, `${levelText(e.variable, e.effect.baseline)} → ${levelText(e.variable, e.c.level)}`))],
+    table(shown.map(e => ({ ...e, ratio: e.c.ratio, paper: sourceLabel(e.key), var: EFFECT_VARS[e.variable][0], ci: e.s.ci ? e.s.ci.lo : "",
+      evidence: ["clear", "unresolved", "few", "confounded"].indexOf(e.s.evidence) })), [
+      ["var", "Change", e => h("span", {}, h("b", {}, EFFECT_VARS[e.variable][0]), h("br"), h("small.muted.nowrap", {}, changeText(e)))],
       ["paper", "Paper", e => h("span", {}, h("a", { href: `#/paper/${encodeURIComponent(e.key)}`, onclick: ev => ev.stopPropagation() }, e.paper), h("br"), h("small.muted", {}, e.where))],
       ["quantity", "Measured", e => `${e.quantity} (${e.sid})`],
       ["base", "Baseline median", e => `${withUnit(e.quantity, e.effect.byLevel[e.effect.baseline].median)} (n = ${e.effect.byLevel[e.effect.baseline].n})`],
       ["changed", "Changed median", e => `${withUnit(e.quantity, e.effect.byLevel[e.c.level].median)} (n = ${e.effect.byLevel[e.c.level].n})`],
-      ["ratio", "Effect", e => ratioBar(e.c.ratio, e.verdict)],
+      ["ratio", "Effect", e => ratioBar(e.c.ratio, e.verdict, e.s.ci)],
+      ["ci", "95 % interval", e => h("small", {}, ciText(e.s), e.s.test ? h("br") : null, e.s.test ? h("span.muted", {}, `Mann-Whitney ${pText(e.s.test.p)}`) : null)],
+      ["evidence", "Evidence", e => evidenceBadge(e)],
       ["control", "Control", e => controlBadge(e)]],
-    { limit: 40, onRow: e => { state.focus = e.id; redraw(); document.querySelector(".effect-detail")?.scrollIntoView({ behavior: "smooth", block: "start" }); } }),
-    h("p.small.muted", {}, `${shown.length} of ${all.length} comparisons from ${new Set(all.map(e => e.key)).size} papers. Click a row to see its devices. Medians and ratios are computed here from the stored per-device values.`));
+    { limit: 40, onRow: pickEffect }),
+    h("p.small.muted", {}, `${shown.length} of ${all.length} comparisons from ${new Set(all.map(e => e.key)).size} papers. Click a row to see its devices. Medians, ratios, intervals and tests are computed here from the stored per-device values.`),
+    state.v ? QVPy.panel(`qvault_every_${state.v}`, QVPy.everyEffectCells(state.v, EFFECT_VARS[state.v][0], VAR_INFO[state.v] || ""),
+      { note: `A notebook that redoes every comparison of ${EFFECT_VARS[state.v][0].toLowerCase()} from the site's CSV files.` }) : null);
 
   // Design variables as curves: a quantity against p_MS, EJ/EC, film thickness or junction area, inside each paper.
   const cv = state.cv || "p_MS";
@@ -226,12 +344,27 @@ function effectsTab(box, state, redraw) {
   const qsIn = Object.keys(qCount).sort((a, b) => qCount[b] - qCount[a]);
   const cq = qsIn.includes(state.cq) ? state.cq : qsIn.includes(state.q) ? state.q : qsIn[0];
   const tables = candidates.filter(t => t[0].quantity === cq);
+  const logx = cv === "p_MS";
+  // Per table: Spearman's rank correlation, and a Theil-Sen line of log10(value) against x (log10 x for p_MS).
+  const fits = [];
   const layers = tables.flatMap((pts, i) => {
     const q = pts[0].quantity, color = STRATA_COLORS[i % STRATA_COLORS.length];
     const pp = pts.filter(p => p[cv] !== "").map(p => ({ x: Number(p[cv]), y: qVal(q, p.value_si),
       tip: `<b>${esc(sourceLabel(p.citekey))} · ${esc(p.label || p.device_id)}</b><br>${esc(CONTINUOUS_VARS[cv])} = ${esc(fmt(p[cv], 3))}<br>${esc(q)} = ${esc(withUnit(q, qVal(q, p.value_si)))}<br><span class="tip-muted">${esc(p.data_location)}</span>`,
       onclick: () => go(`paper/${p.citekey}`), sel: selKey(p.citekey, p.device_id) }));
-    return [{ type: "dots", color, points: pp, label: `${sourceLabel(pts[0].citekey)} ${q} (${pts[0].series_id})` }];
+    const ok = pp.filter(p => p.y > 0 && (logx ? p.x > 0 : Number.isFinite(p.x)));
+    const tx = v => (logx ? Math.log10(v) : v);
+    const sp = QVAnalyze.spearman(ok.map(p => p.x), ok.map(p => p.y));
+    const ts = QVAnalyze.theilSen(ok.map(p => tx(p.x)), ok.map(p => Math.log10(p.y)));
+    const out = [{ type: "dots", color, points: pp, label: `${sourceLabel(pts[0].citekey)} ${q} (${pts[0].series_id})` }];
+    if (sp && ts) {
+      const x0 = Math.min(...ok.map(p => tx(p.x))), x1 = Math.max(...ok.map(p => tx(p.x)));
+      const line = Array.from({ length: 24 }, (_, k) => x0 + (x1 - x0) * k / 23).map(u => ({ x: logx ? 10 ** u : u, y: 10 ** (ts.intercept + ts.slope * u) }));
+      out.push({ type: "line", color, points: line, width: 1.5, opacity: 0.8 });
+      fits.push({ key: pts[0].citekey, sid: pts[0].series_id, color, n: sp.n, rho: sp.rho, p: sp.p, factor: 10 ** (ts.slope * (x1 - x0)),
+        range: [Math.min(...ok.map(p => p.x)), Math.max(...ok.map(p => p.x))] });
+    }
+    return out;
   });
   put(box, h("h2", { id: "design-variable" }, "Against a design variable"),
     h("p", {}, "Inside one paper, a quantity against a design number the paper states for each device. Surface participation p_MS is the classic one: if loss sits in the metal-substrate interface, Q falls as p_MS rises."),
@@ -239,9 +372,21 @@ function effectsTab(box, state, redraw) {
       h("div.chips", {}, Object.entries(CONTINUOUS_VARS).map(([k, label]) => h("button.chip", { type: "button", "aria-pressed": k === cv ? "true" : "false", onclick: () => { state.cv = k; redraw(); } }, label))),
       qsIn.length ? h("label", {}, "against ", h("select", { onchange: e => { state.cq = e.target.value; redraw(); } },
         qsIn.map(k => h("option", { value: k, selected: k === cq }, `${k} (${qCount[k]} table${qCount[k] === 1 ? "" : "s"})`)))) : null),
+    VAR_INFO[cv] ? h("p.small.var-def", {}, h("b", {}, `${CONTINUOUS_VARS[cv]}: `), VAR_INFO[cv]) : null,
     layers.length ? plot({ layers, xlabel: CONTINUOUS_VARS[cv], ylabel: `${cq}${qUnit(cq) ? ` (${qUnit(cq)})` : ""}`,
-      logx: cv === "p_MS", logy: true, height: 340, aspect: 900 }) : h("p.muted", {}, "No table states this variable for three or more devices with a coherence value."),
-    layers.length ? h("p.small.muted", {}, "One colour per stored table. Hover over a point for the device, click it for its paper, Compare and Select.") : null);
+      logx, logy: true, height: 340, aspect: 900 }) : h("p.muted", {}, "No table states this variable for three or more devices with a coherence value."),
+    layers.length ? h("p.small.muted", {}, "One colour per stored table, with its Theil-Sen line (the median of the slopes between every pair of devices, which a few outliers cannot tip). ",
+      "Hover over a point for the device, click it for its paper, Compare and Select.") : null,
+    fits.length ? table(fits.map(f => ({ ...f, paper: sourceLabel(f.key) })), [
+      ["paper", "Table", f => h("span", {}, h("i.swatch", { style: `background:${f.color}` }), " ", h("a", { href: `#/paper/${encodeURIComponent(f.key)}` }, f.paper), h("small.muted", {}, ` ${f.sid}`))],
+      ["n", "Devices"],
+      ["rho", "Spearman ρ", f => sig(f.rho, 2)],
+      ["p", "p", f => (f.p < 0.001 ? "< 0.001" : sig(f.p, 2))],
+      ["factor", `${cq} across the range`, f => `×${sig(f.factor, 2)} from ${fmt(f.range[0], 3)} to ${fmt(f.range[1], 3)}${VAR_UNIT[cv] ? " " + VAR_UNIT[cv] : ""}`]], { limit: 30 }) : null,
+    fits.length ? h("p.small.muted", {}, "ρ near +1 or −1: the quantity rises or falls steadily with the variable. The p value is Spearman's (two-sided). ",
+      "Devices of one paper often differ in more than this one number, so a trend here is a lead, not a cause.") : null,
+    fits.length ? QVPy.panel(`qvault_${cq}_vs_${cv}`, QVPy.curveCells({ quantity: cq, variable: cv, label: CONTINUOUS_VARS[cv], logx, tables: fits.map(f => [f.key, f.sid]) }),
+      { note: "A notebook that loads these tables from the site's CSV files and redoes the plot, the correlations and the lines." }) : null);
 }
 
 // ------------------------------------------------------------------ Groups tab
@@ -270,6 +415,13 @@ const GROUP_BY = {
   ir: ["Infrared shielding", d => [yesNo(d.fab_packaging_ir_shielding)]],
   year: ["Year (5-year bins)", d => [yearBin(QV.sourceMap[d.citekey]?.year)]],
 };
+// The table column behind each grouping, for the Python export (the page tidies some names, the column holds them as stored).
+const GROUP_COLUMN = { metal: "base_metal", substrate: "substrate", type: "type", architecture: "architecture", junction_stack: "junction_stack",
+  fab_base_film_deposition: "fab_base_film_deposition", dep_temp: "fab_base_film_deposition_temp_C", fab_patterning_lithography: "fab_patterning_lithography",
+  fab_patterning_etch: "fab_patterning_etch", fab_substrate_preparation: "fab_substrate_preparation", fab_post_treatment_steps: "fab_post_treatment_steps",
+  fab_junction_lithography: "fab_junction_lithography", fab_junction_deposition: "fab_junction_deposition", qubit_capacitor_geometry: "qubit_capacitor_geometry",
+  qubit_junction_config: "qubit_junction_config", qubit_tunability: "qubit_tunability", enclosure: "fab_packaging_enclosure_material",
+  magnetic: "fab_packaging_magnetic_shield", ir: "fab_packaging_ir_shielding" };
 const TYPICAL = ["median", "mean", "time_avg", "typical", "reported", "single"];
 const BEST = ["best", "max_single", "max", "p90"];
 
@@ -324,7 +476,9 @@ function groupsTab(box, state, redraw) {
       ["q1", "Middle half", g => (g.n >= 3 ? `${fmt(g.q1, 3)} – ${fmt(g.q3, 3)}` : "")],
       ["min", "Range", g => `${fmt(g.min, 3)} – ${fmt(g.max, 3)}`],
       ["best", lower ? "Lowest from" : "Highest from", g => (g.best ? paperLink(g.best) : "")],
-      ["list", "Papers in the group", g => h("small", {}, g.list.map(k => sourceLabel(k)).join(", "))]], { limit: 30 }));
+      ["list", "Papers in the group", g => h("small", {}, g.list.map(k => sourceLabel(k)).join(", "))]], { limit: 30 }),
+    src === "qubits" && GROUP_COLUMN[by] ? QVPy.panel(`qvault_${q}_by_${GROUP_COLUMN[by]}`, QVPy.groupCells(q, GROUP_COLUMN[by], GROUP_BY[by][0].toLowerCase()),
+      { note: `A notebook that groups every per-device ${q} by the column ${GROUP_COLUMN[by]} of the site's CSV files, with one median per paper.` }) : null);
 }
 
 // ------------------------------------------------------------------ Setups tab

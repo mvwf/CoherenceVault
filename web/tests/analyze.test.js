@@ -40,4 +40,29 @@ check("grouped per paper: one median per paper", gp[0].stats.n === 2 && gp[0].va
 const att = A.attenuationByStage([{ part: "attenuator", stage: "4K", dB: 20 }, { part: "attenuator", stage: "mxc", dB: 10, count: 2 },
   { part: "attenuator", stage: "mxc", dB: 3, optional: true }, { part: "lowpass_filter", stage: "mxc" }], ["4K", "still", "mxc"]);
 check("attenuation by stage", JSON.stringify(att) === JSON.stringify([{ stage: "4K", dB: 20 }, { stage: "mxc", dB: 20 }]), att);
+
+// How sure a comparison is. Reference values from scipy 1.18 (stats.mannwhitneyu, spearmanr, theilslopes).
+const rel = (a, b, tol) => Math.abs(a - b) <= tol * Math.abs(b);
+const mw1 = A.mannWhitney([200, 180, 150, 240, 210], [100, 120, 90, 110]);
+check("Mann-Whitney exact, no ties (scipy p = 0.015873)", mw1.method === "exact" && mw1.U1 === 20 && rel(mw1.p, 0.015873015873015872, 1e-12), mw1);
+const mw2 = A.mannWhitney([3, 4, 4, 5, 5, 6], [1, 2, 2, 3, 3, 3, 4]);
+check("Mann-Whitney with ties, normal approximation (scipy p = 0.0130)", mw2.method === "asymptotic" && mw2.U1 === 38.5 && rel(mw2.p, 0.012999854364387305, 1e-6), mw2);
+const sp = A.spearman([1, 2, 3, 4, 5, 6], [2, 1, 4, 3, 6, 5]);
+check("Spearman rho and p (scipy 0.82857, 0.041563)", rel(sp.rho, 0.8285714285714287, 1e-12) && rel(sp.p, 0.04156268221574335, 1e-9), sp);
+const ts = A.theilSen([0, 1, 2, 3, 4], [1, 2, 3, 4, 30]);
+check("Theil-Sen ignores the outlier (scipy slope 1, intercept 1)", ts.slope === 1 && ts.intercept === 1, ts);
+const bs1 = A.bootstrapRatio([{ a: [100, 110, 90, 105], b: [300, 310, 290, 320] }]), bs2 = A.bootstrapRatio([{ a: [100, 110, 90, 105], b: [300, 310, 290, 320] }]);
+check("bootstrap is repeatable and brackets the ratio", bs1.lo === bs2.lo && bs1.hi === bs2.hi && bs1.lo < 300 / 102.5 && bs1.hi > 300 / 102.5 && bs1.lo > 2, bs1);
+// A clear change, an unclear one and one with too few devices.
+const rowsOf = (base, chg) => [...base.map(v => ({ v, attrs: { x: "0" } })), ...chg.map(v => ({ v, attrs: { x: "1" } }))];
+const st = (base, chg) => { const rs = rowsOf(base, chg), e = A.effect(rs, "x", []); return A.strength(rs, e, e.comparisons[0], { variable: "x" }); };
+check("evidence clear", st([100, 110, 90, 105, 95], [300, 310, 290, 320, 280]).evidence === "clear", st([100, 110, 90, 105, 95], [300, 310, 290, 320, 280]));
+check("evidence unresolved", st([100, 300, 90, 250, 120], [130, 280, 100, 240, 150]).evidence === "unresolved", st([100, 300, 90, 250, 120], [130, 280, 100, 240, 150]));
+check("evidence few", st([100, 110], [300, 310, 290]).evidence === "few", null);
+const st3 = A.strength(r3, e3, e3.comparisons[0], { variable: "clean" });
+check("matched groups: no pooled test, groups agree 2 of 2", st3.test === null && st3.agree === 2, st3);
+const cl = A.bootstrapRatio([{ a: [1], b: [2] }, { a: [1], b: [3] }, { a: [1], b: [4] }]);
+check("cluster bootstrap: groups of one device each still give an interval", cl.hi > cl.lo && cl.lo >= 2 && cl.hi <= 4, cl);
+const one = A.bootstrapRatio([{ a: [1], b: [2] }]);
+check("one pair: an interval of no width", one.lo === 2 && one.hi === 2, one);
 process.exit(fails ? 1 : 0);

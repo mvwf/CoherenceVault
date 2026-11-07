@@ -294,8 +294,10 @@ series:
   - [q4, 0.774]
   method: table
   data_location: Table I (device parameters in MHz)
-  notes: The table's 'resulting dispersive shift' chi01/2pi, which the caption describes as following from g and the
-    detuning. The paper does not define it as half or the whole g-e shift.
+  notes: The table's dispersive shift chi01/2pi. The main text says g was calculated from the measured dispersive shift
+    of each readout resonator (not chi from g), and the caption only calls chi the resulting shift. The paper does not
+    define chi as half or the whole g-e shift, and the printed chi, g, detuning and alpha do not agree with the transmon
+    dispersive formula in either convention (audit chi_model), so the convention is open and the values are stored as printed.
 - id: S8
   device: D1
   kind: per_device

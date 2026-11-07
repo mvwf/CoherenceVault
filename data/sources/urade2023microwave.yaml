@@ -75,14 +75,15 @@ measurements:
   quantity: Qi_SP
   value: 690000.0
   unit: '1'
-  statistic: median
+  statistic: reported
   qualifier: '~'
   data_location: Sec. III B, Fig. 3(b)
   source_version: arXiv:2306.15258v2
   conditions: {photon_number: 1}
   notes: The text says alpha-Ta Qint is limited to 0.69e6 at the single-photon level, read off the box plot of repeated
-    measurements of all four resonators. That it is the median is the earlier reading of the box plot, the text does
-    not say so. Mixing chamber at 10 to 15 mK.
+    measurements of all four resonators. The text gives no statistic. In the Fig. 3(b) box plot the untreated alpha-Ta
+    median sits near 3e5 with its upper whisker near 6e5, while the alpha-Ta (DHF) median is near 6.5e5, so the value is
+    not the untreated chip's median (verify pass). Mixing chamber at 10 to 15 mK.
 - device: D1
   quantity: Qi_HP
   value: 20000000.0

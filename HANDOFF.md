@@ -3,7 +3,17 @@
 Prepared 2026-10-29 at the end of a claude.ai session with Mattias Fitzpatrick. This file says what
 exists, what is trustworthy, what is not yet, and what to do first. Read it together with `CLAUDE.md`.
 
-## Work in progress (updated 2026-11-05)
+## Work in progress (updated 2026-11-07)
+
+**Verification pass.** Done on 2026-11-07 (branch `data/verify-values`, procedure `docs/VERIFY_PASS.md`). All 51
+records were re-read against their open copies and every stored number was compared with the page, table or figure
+it cites (about 4,000 numbers). No stored number had a wrong value. One label was wrong in meaning:
+urade2023microwave Qi_SP 0.69e6 was called a median, but the paper gives no statistic, so it is now `reported`. The
+other fixes were locations, version suffixes and notes. Each finding, fixed or flagged, is in
+`logs/verify_findings.csv`, and each record has a row in `logs/verify_pass.csv`. The `flagged` rows need a person:
+chi vs two_chi in stehli2020coherent and bland2025transmons, the purkayastha2025transmon anharmonicity convention, the
+stehli RA unit, which chip the urade 0.69e6 belongs to, the altoe input attenuators, wang2021transmon film thickness,
+and table columns not yet stored (barends, paik, wang2021hexagonal, wang2021transmon EJ).
 
 **Audit, circuit parameters and design files.** Added on 2026-11-05 (branch `data/integrity-params`).
 `scripts/audit.py` runs with every build and writes `data/build/qvault_audit.csv`. It compares stored numbers with

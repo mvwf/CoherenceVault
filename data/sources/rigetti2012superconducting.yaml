@@ -75,7 +75,7 @@ devices:
       enclosure_material: cu
 setups:
 - id: W1
-  source_version: arXiv:1202.5533
+  source_version: arXiv:1202.5533v1
   devices: [D1, D2]
   fridge: BlueFors cryogen-free dilution refrigerator
   base_temperature_mK: 8
@@ -198,8 +198,9 @@ measurements:
   unit: kHz
   statistic: single
   data_location: Main text (device and parameters paragraphs)
-  notes: Printed as chi = 390 kHz. The paper does not say whether it is half or the whole qubit-state shift of the
-    cavity.
+  notes: Printed as chi = 390 kHz. Eq. (1) writes the dispersive term as -chi a^dag a sigma_z, so chi is half the
+    qubit-state shift of the cavity. The paper prints the value without a sign although its own formula gives a negative
+    pull.
 - device: D1
   quantity: T1_purcell
   value: 400

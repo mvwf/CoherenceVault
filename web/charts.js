@@ -83,7 +83,7 @@ const selKey = (citekey, device) => `${citekey}~${device}`;
 // Drag a box on an SVG chart to select the devices of the points inside it (shift adds to the selection). A drag over
 // empty space clears it. items: [{x, y, key}] in viewBox units, area: {x0, x1, y0, y1} the plotting area. Mouse and
 // pen only, so a finger still scrolls the page.
-function enableBrush(svg, items, area) {
+function enableBrush(svg, items, area, { onBox = null, onClick = null, zoomMode = () => false } = {}) {
   svg.classList.add("brushable");
   const toSvg = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
   svg.addEventListener("pointerdown", e => {
@@ -91,7 +91,8 @@ function enableBrush(svg, items, area) {
     const a = toSvg(e);
     if (a.x < area.x0 || a.x > area.x1 || a.y < area.y0 || a.y > area.y1) return;
     e.preventDefault();
-    const rect = svgEl("rect", { class: "brush", x: a.x, y: a.y, width: 0, height: 0 });
+    const zoom = zoomMode();
+    const rect = svgEl("rect", { class: `brush${zoom ? " zoom" : ""}`, x: a.x, y: a.y, width: 0, height: 0 });
     svg.append(rect);
     svg.setPointerCapture(e.pointerId);
     let b = a;
@@ -104,8 +105,10 @@ function enableBrush(svg, items, area) {
       svg.removeEventListener("pointermove", move);
       svg.removeEventListener("pointerup", up);
       rect.remove();
-      if (Math.abs(b.x - a.x) < 4 && Math.abs(b.y - a.y) < 4) return;
+      if (Math.abs(b.x - a.x) < 4 && Math.abs(b.y - a.y) < 4) { if (onClick) onClick(a, ev); return; }
       const [x0, x1, y0, y1] = [Math.min(a.x, b.x), Math.max(a.x, b.x), Math.min(a.y, b.y), Math.max(a.y, b.y)];
+      if (zoom && onBox) { onBox({ x0, x1, y0, y1 }); return; }
+      if (!items.length) return;
       const keys = [...new Set(items.filter(it => it.x >= x0 && it.x <= x1 && it.y >= y0 && it.y <= y1).map(it => it.key))];
       if (ev.shiftKey) QVSel.add(keys); else QVSel.replace(keys);
     };
@@ -170,96 +173,192 @@ function pointClick(el, key) {
   el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pointMenu(null, key, el); } });
 }
 
-// plot({layers, xlabel, ylabel, logx, logy, height, legend, xticks})
-//   layer: {type: "dots" | "line", points: [{x, y, err?, tip?, onclick?}], color, label, dash, hollow, r}
+// plot({layers, xlabel, ylabel, logx, logy, height, legend, xticks, ...})
+//   layer: {type: "dots" | "line", points: [{x, y, err?, tip?, onclick?, sel?, link?}], color, label, dash, hollow, r}
 //   xticks: optional [[x, text], ...] for a categorical axis.
-function plot({ layers, xlabel = "", ylabel = "", logx = false, logy = false, height = 300, legend = true, xticks = null, aspect = 720, selectHint = true }) {
+//   Interaction, all optional:
+//     zoom      (default true when a layer has dots) drag a box in zoom mode to zoom in, double-click or Reset to zoom out
+//     readout   (x, y) => extra text for the cursor readout; false turns the readout off
+//     onPick    (x, y) => called on a click on the empty plot area, in data units
+//     connect   (default true) hovering a point joins it to the other points of the same paper (p.link, or the
+//               citekey of p.sel) with a thin line, so each paper's own trend shows inside a pooled cloud
+//     xdomain, ydomain  fixed axis ranges [lo, hi] in data units, so a chart keeps its axes while its points change
+//   The legend is interactive: hover an entry to highlight its layer, click a dot entry to hide or show it.
+function plot(opts) {
+  const { xlabel = "", ylabel = "", logx = false, logy = false, height = 300, legend = true, xticks = null, aspect = 720, selectHint = true,
+    readout = null, onPick = null, connect = true, xdomain = null, ydomain = null } = opts;
   const box = h("figure.chart");
-  layers = layers.map(l => ({ ...l, points: l.points.filter(p => Number.isFinite(p.x) && Number.isFinite(p.y) && (!logx || p.x > 0) && (!logy || p.y > 0)) }));
+  const layers = opts.layers.map(l => ({ ...l, points: l.points.filter(p => Number.isFinite(p.x) && Number.isFinite(p.y) && (!logx || p.x > 0) && (!logy || p.y > 0)) }));
   const all = layers.flatMap(l => l.points);
   if (!all.length) { box.append(h("p.muted", {}, "No points to plot.")); return box; }
+  const hasDots = layers.some(l => l.type !== "line" && l.points.length);
+  const zoomable = opts.zoom ?? (hasDots && !xticks);
   const W = aspect, H = height, m = { l: 62, r: 14, t: 10, b: 44 };
   const tx = logx ? Math.log10 : v => v, ty = logy ? Math.log10 : v => v;
+  const ux = logx ? v => 10 ** v : v => v, uy = logy ? v => 10 ** v : v => v;
+  // The full extent of the data, padded, in transformed units.
   const xs = all.map(p => tx(p.x));
   const ys = all.flatMap(p => (p.err && !logy ? [p.y - p.err, p.y + p.err] : p.err && p.y - p.err > 0 ? [p.y - p.err, p.y + p.err] : [p.y])).map(ty);
-  let [x0, x1] = [Math.min(...xs), Math.max(...xs)], [y0, y1] = [Math.min(...ys), Math.max(...ys)];
-  if (x1 === x0) { x0 -= logx ? 0.5 : Math.abs(x0) * 0.1 || 1; x1 += logx ? 0.5 : Math.abs(x1) * 0.1 || 1; }
-  if (y1 === y0) { y0 -= logy ? 0.5 : Math.abs(y0) * 0.1 || 1; y1 += logy ? 0.5 : Math.abs(y1) * 0.1 || 1; }
-  const padx = (x1 - x0) * 0.04, pady = (y1 - y0) * 0.08;
-  x0 -= padx; x1 += padx; y0 -= pady; y1 += pady;
-  const X = v => m.l + (tx(v) - x0) / (x1 - x0) * (W - m.l - m.r);
-  const Y = v => H - m.b - (ty(v) - y0) / (y1 - y0) * (H - m.t - m.b);
-
-  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${ylabel} against ${xlabel}` });
-  for (const v of axisTicks(y0, y1, logy)) {
-    svg.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: "grid" }));
-    svg.append(svgEl("text", { x: m.l - 8, y: Y(v) + 4, class: "tick", "text-anchor": "end" }, tickText(v)));
-  }
-  const xt = xticks || axisTicks(x0, x1, logx).map(v => [v, tickText(v)]);
-  const minGap = 46;
-  let last = -Infinity;
-  for (const [v, text] of xt) {
-    const px = X(v);
-    if (px < m.l - 1 || px > W - m.r + 1 || px - last < minGap) continue;
-    last = px;
-    svg.append(svgEl("line", { x1: px, x2: px, y1: H - m.b, y2: H - m.b + 4, class: "axis" }));
-    svg.append(svgEl("text", { x: px, y: H - m.b + 17, class: "tick", "text-anchor": "middle" }, text));
-  }
-  svg.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: "axis" }));
-  svg.append(svgEl("text", { x: (W + m.l) / 2, y: H - 6, class: "label", "text-anchor": "middle" }, xlabel));
-  svg.append(svgEl("text", { x: 14, y: (H - m.b + m.t) / 2, class: "label", "text-anchor": "middle", transform: `rotate(-90 14 ${(H - m.b + m.t) / 2})` }, ylabel));
-
+  let [fx0, fx1] = [Math.min(...xs), Math.max(...xs)], [fy0, fy1] = [Math.min(...ys), Math.max(...ys)];
+  if (fx1 === fx0) { fx0 -= logx ? 0.5 : Math.abs(fx0) * 0.1 || 1; fx1 += logx ? 0.5 : Math.abs(fx1) * 0.1 || 1; }
+  if (fy1 === fy0) { fy0 -= logy ? 0.5 : Math.abs(fy0) * 0.1 || 1; fy1 += logy ? 0.5 : Math.abs(fy1) * 0.1 || 1; }
+  const padx = (fx1 - fx0) * 0.04, pady = (fy1 - fy0) * 0.08;
+  const full = { x0: fx0 - padx, x1: fx1 + padx, y0: fy0 - pady, y1: fy1 + pady };
+  if (xdomain) { full.x0 = tx(xdomain[0]); full.x1 = tx(xdomain[1]); }
+  if (ydomain) { full.y0 = ty(ydomain[0]); full.y1 = ty(ydomain[1]); }
+  const st = { dom: null, hidden: new Set(), zoomMode: false };
   const tip = h("div.tooltip", { hidden: true });
-  const selItems = [];
-  for (const l of layers) {
-    const color = l.color || "var(--series-1)";
-    if (l.type === "line") {
-      const d = l.points.map((p, i) => `${i ? "L" : "M"}${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join("");
-      svg.append(svgEl("path", { d, class: "line", stroke: color, "stroke-dasharray": l.dash || null, style: l.width || l.opacity ? `stroke-width:${l.width || 2};opacity:${l.opacity ?? 1}` : null }));
-      continue;
+  const read = h("div.chart-readout", { hidden: true, "aria-hidden": "true" });
+  const tools = h("div.chart-tools");
+
+  function draw() {
+    const { x0, x1, y0, y1 } = st.dom || full;
+    const X = v => m.l + (tx(v) - x0) / (x1 - x0) * (W - m.l - m.r);
+    const Y = v => H - m.b - (ty(v) - y0) / (y1 - y0) * (H - m.t - m.b);
+    const inside = p => tx(p.x) >= x0 && tx(p.x) <= x1 && ty(p.y) >= y0 && ty(p.y) <= y1;
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${ylabel} against ${xlabel}` });
+    const clipId = `clip${Math.random().toString(36).slice(2, 9)}`;
+    const defs = svgEl("defs", {}), cp = svgEl("clipPath", { id: clipId });
+    cp.append(svgEl("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b }));
+    defs.append(cp); svg.append(defs);
+    for (const v of axisTicks(y0, y1, logy)) {
+      svg.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: "grid" }));
+      svg.append(svgEl("text", { x: m.l - 8, y: Y(v) + 4, class: "tick", "text-anchor": "end" }, tickText(v)));
     }
-    for (const p of l.points) {
-      if (p.err) {
-        const lo = logy ? Math.max(p.y - p.err, 10 ** y0) : p.y - p.err;
-        svg.append(svgEl("line", { x1: X(p.x), x2: X(p.x), y1: Y(lo), y2: Y(p.y + p.err), class: "errbar", stroke: color }));
+    const xt = xticks || axisTicks(x0, x1, logx).map(v => [v, tickText(v)]);
+    let last = -Infinity;
+    for (const [v, text] of xt) {
+      const px = X(v);
+      if (px < m.l - 1 || px > W - m.r + 1 || px - last < 46) continue;
+      last = px;
+      svg.append(svgEl("line", { x1: px, x2: px, y1: H - m.b, y2: H - m.b + 4, class: "axis" }));
+      svg.append(svgEl("text", { x: px, y: H - m.b + 17, class: "tick", "text-anchor": "middle" }, text));
+    }
+    svg.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: "axis" }));
+    svg.append(svgEl("text", { x: (W + m.l) / 2, y: H - 6, class: "label", "text-anchor": "middle" }, xlabel));
+    svg.append(svgEl("text", { x: 14, y: (H - m.b + m.t) / 2, class: "label", "text-anchor": "middle", transform: `rotate(-90 14 ${(H - m.b + m.t) / 2})` }, ylabel));
+
+    const plotArea = svgEl("g", { "clip-path": `url(#${clipId})` });
+    const linkLayer = svgEl("g", { class: "link-layer" });
+    svg.append(plotArea);
+    // Points of each paper, for the hover link.
+    const linkOf = p => p.link ?? (p.sel ? p.sel.split("~")[0] : null);
+    const byLink = {};
+    if (connect) layers.forEach((l, li) => { if (l.type !== "line" && !st.hidden.has(li)) l.points.forEach(p => { const k = linkOf(p); if (k) (byLink[k] ||= []).push(p); }); });
+    const showLink = (p, color) => {
+      linkLayer.replaceChildren();
+      const k = linkOf(p), group = k && byLink[k];
+      if (!group || group.length < 2 || group.length > 80) return;
+      const s = group.slice().sort((a, b) => a.x - b.x || a.y - b.y);
+      linkLayer.append(svgEl("path", { class: "link-path", stroke: color, d: s.map((q, i) => `${i ? "L" : "M"}${X(q.x).toFixed(1)},${Y(q.y).toFixed(1)}`).join("") }));
+      s.forEach(q => linkLayer.append(svgEl("circle", { class: "link-ring", cx: X(q.x), cy: Y(q.y), r: 7, stroke: color })));
+    };
+    const selItems = [];
+    layers.forEach((l, li) => {
+      const g = svgEl("g", { class: `layer${st.hidden.has(li) ? " layer-hidden" : ""}`, "data-layer": li });
+      plotArea.append(g);
+      if (st.hidden.has(li)) return;
+      const color = l.color || "var(--series-1)";
+      if (l.type === "line") {
+        const d = l.points.map((p, i) => `${i ? "L" : "M"}${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join("");
+        g.append(svgEl("path", { d, class: "line", stroke: color, "stroke-dasharray": l.dash || null, style: l.width || l.opacity ? `stroke-width:${l.width || 2};opacity:${l.opacity ?? 1}` : null }));
+        return;
       }
-      const c = svgEl("circle", { cx: X(p.x), cy: Y(p.y), r: l.r || 4.5, fill: l.hollow || p.hollow ? "var(--surface)" : color, stroke: color,
-        class: `dot${l.hollow || p.hollow ? " hollow" : ""}${p.onclick ? " link" : ""}`, tabindex: p.tip ? 0 : null,
-        // The stylesheet outlines filled dots in the surface colour, so a hollow dot sets its own outline colour.
-        style: [l.hollow || p.hollow ? `stroke:${color}` : "", l.opacity != null ? `opacity:${l.opacity}` : ""].filter(Boolean).join(";") || null });
-      if (p.tip) {
+      for (const p of l.points) {
+        if (!inside(p)) continue;
+        if (p.err) {
+          const lo = logy ? Math.max(p.y - p.err, 10 ** y0) : p.y - p.err;
+          g.append(svgEl("line", { x1: X(p.x), x2: X(p.x), y1: Y(lo), y2: Y(p.y + p.err), class: "errbar", stroke: color }));
+        }
+        const c = svgEl("circle", { cx: X(p.x), cy: Y(p.y), r: l.r || 4.5, fill: l.hollow || p.hollow ? "var(--surface)" : color, stroke: color,
+          class: `dot${l.hollow || p.hollow ? " hollow" : ""}${p.onclick ? " link" : ""}`, tabindex: p.tip ? 0 : null,
+          // The stylesheet outlines filled dots in the surface colour, so a hollow dot sets its own outline colour.
+          style: [l.hollow || p.hollow ? `stroke:${color}` : "", l.opacity != null ? `opacity:${l.opacity}` : ""].filter(Boolean).join(";") || null });
         const show = () => {
+          if (connect) showLink(p, color);
+          if (!p.tip) return;
           tip.hidden = false;
           tip.innerHTML = p.tip;
           const r = box.getBoundingClientRect(), cr = c.getBoundingClientRect();
           tip.style.left = `${Math.max(0, Math.min(cr.left - r.left + 12, r.width - Math.min(380, tip.offsetWidth || 270)))}px`;
           tip.style.top = `${cr.top - r.top - 8}px`;
         };
+        const hide = () => { tip.hidden = true; linkLayer.replaceChildren(); };
         c.addEventListener("mouseenter", show);
         c.addEventListener("focus", show);
-        c.addEventListener("mouseleave", () => { tip.hidden = true; });
-        c.addEventListener("blur", () => { tip.hidden = true; });
+        c.addEventListener("mouseleave", hide);
+        c.addEventListener("blur", hide);
+        if (p.sel) { linkPoint(c, p.sel); selItems.push({ x: X(p.x), y: Y(p.y), key: p.sel }); pointClick(c, p.sel); c.classList.add("link"); c.setAttribute("tabindex", "0"); }
+        else if (p.onclick) { c.addEventListener("click", p.onclick); c.addEventListener("keydown", e => { if (e.key === "Enter") p.onclick(); }); }
+        g.append(c);
       }
-      if (p.sel) { linkPoint(c, p.sel); selItems.push({ x: X(p.x), y: Y(p.y), key: p.sel }); }
-      if (p.sel) { pointClick(c, p.sel); c.classList.add("link"); c.setAttribute("tabindex", "0"); }
-      else if (p.onclick) { c.addEventListener("click", p.onclick); c.addEventListener("keydown", e => { if (e.key === "Enter") p.onclick(); }); }
-      svg.append(c);
+    });
+    plotArea.append(linkLayer);
+
+    // Pixel -> data units.
+    const area = { x0: m.l, x1: W - m.r, y0: m.t, y1: H - m.b };
+    const dataAt = pt => ({ x: ux(x0 + (pt.x - m.l) / (W - m.l - m.r) * (x1 - x0)), y: uy(y0 + (H - m.b - pt.y) / (H - m.t - m.b) * (y1 - y0)) });
+    if (selItems.length || zoomable || onPick)
+      enableBrush(svg, selItems, area, {
+        zoomMode: () => st.zoomMode,
+        onBox: b => { st.dom = { x0: x0 + (b.x0 - m.l) / (W - m.l - m.r) * (x1 - x0), x1: x0 + (b.x1 - m.l) / (W - m.l - m.r) * (x1 - x0),
+          y0: y0 + (H - m.b - b.y1) / (H - m.t - m.b) * (y1 - y0), y1: y0 + (H - m.b - b.y0) / (H - m.t - m.b) * (y1 - y0) }; draw(); },
+        onClick: pt => { if (onPick && !st.zoomMode) { const d = dataAt(pt); onPick(d.x, d.y); } },
+      });
+    if (zoomable) svg.addEventListener("dblclick", e => { if (!e.target.closest(".dot") && st.dom) { st.dom = null; draw(); } });
+    // Cursor readout: a crosshair and the data values under the pointer.
+    if (readout !== false) {
+      const cross = svgEl("g", { class: "crosshair", style: "display:none" });
+      const vx = svgEl("line", { y1: m.t, y2: H - m.b }), vy = svgEl("line", { x1: m.l, x2: W - m.r });
+      cross.append(vx, vy); svg.append(cross);
+      const toSvg = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      svg.addEventListener("pointermove", e => {
+        if (e.pointerType === "touch") return;
+        const pt = toSvg(e);
+        if (pt.x < area.x0 || pt.x > area.x1 || pt.y < area.y0 || pt.y > area.y1) { cross.style.display = "none"; read.hidden = true; return; }
+        cross.style.display = "";
+        vx.setAttribute("x1", pt.x); vx.setAttribute("x2", pt.x); vy.setAttribute("y1", pt.y); vy.setAttribute("y2", pt.y);
+        const d = dataAt(pt), extra = readout ? readout(d.x, d.y) : "";
+        read.hidden = false;
+        read.textContent = `${xticks ? "" : `${xlabel.replace(/ \(.*$/, "") || "x"} ${tickText(+d.x.toPrecision(3))} · `}${ylabel.replace(/ \(.*$/, "") || "y"} ${tickText(+d.y.toPrecision(3))}${extra ? " · " + extra : ""}`;
+      });
+      svg.addEventListener("pointerleave", () => { cross.style.display = "none"; read.hidden = true; });
     }
-  }
-  box.append(svg, tip);
-  if (selItems.length) {
-    enableBrush(svg, selItems, { x0: m.l, x1: W - m.r, y0: m.t, y1: H - m.b });
+    if (onPick) svg.classList.add("pickable");
+    const old = box.querySelector("svg");
+    if (old) old.replaceWith(svg); else box.prepend(svg);
     QVSel.paint(box);
-    if (aspect >= 700 && selectHint !== false) box.append(h("p.small.muted.select-hint", {}, SELECT_HINT));
+    // Toolbar: zoom mode and reset.
+    tools.replaceChildren(...[
+      zoomable ? h("button.chart-tool", { type: "button", "aria-pressed": String(st.zoomMode), title: "Drag a box on the chart to zoom in. Double-click to zoom out.",
+        onclick: () => { st.zoomMode = !st.zoomMode; svg.classList.toggle("zooming", st.zoomMode); draw(); } }, st.zoomMode ? "Zoom: on" : "Zoom") : null,
+      st.dom ? h("button.chart-tool", { type: "button", onclick: () => { st.dom = null; draw(); } }, "Reset zoom") : null].filter(Boolean));
+    svg.classList.toggle("zooming", st.zoomMode);
+    return selItems.length;
   }
-  const named = layers.filter(l => l.label);
+
+  const nSel = draw();
+  box.append(tools, read, tip);
+  if (nSel && aspect >= 700 && selectHint !== false) box.append(h("p.small.muted.select-hint", {}, SELECT_HINT));
+  const named = layers.map((l, i) => ({ l, i })).filter(({ l }) => l.label);
   if (legend && named.length > 1)
-    box.append(h("div.legend", {}, named.map(l => h("span", {},
-      l.type === "line" ? h(`i.swatch-line${l.dash ? ".dashed" : ""}`, { style: `border-color:${l.color}` }) : h(`i${l.hollow ? ".hollow" : ""}`, { style: l.hollow ? `border-color:${l.color}` : `background:${l.color}` }),
-      l.label))));
+    box.append(h("div.legend", {}, named.map(({ l, i }) => {
+      const toggles = l.type !== "line";
+      const el = h(toggles ? "button.legend-item" : "span.legend-item", toggles ? { type: "button", title: "Click to hide or show. Hover to highlight.", "aria-pressed": "true" } : {},
+        l.type === "line" ? h(`i.swatch-line${l.dash ? ".dashed" : ""}`, { style: `border-color:${l.color}` }) : h(`i${l.hollow ? ".hollow" : ""}`, { style: l.hollow ? `border-color:${l.color}` : `background:${l.color}` }),
+        l.label);
+      el.addEventListener("mouseenter", () => { box.classList.add("dim-layers"); box.querySelector(`g.layer[data-layer="${i}"]`)?.classList.add("layer-hl"); });
+      el.addEventListener("mouseleave", () => { box.classList.remove("dim-layers"); box.querySelectorAll("g.layer-hl").forEach(g => g.classList.remove("layer-hl")); });
+      if (toggles) el.addEventListener("click", () => {
+        if (st.hidden.has(i)) st.hidden.delete(i); else st.hidden.add(i);
+        el.setAttribute("aria-pressed", String(!st.hidden.has(i)));
+        draw();
+        box.querySelector(`g.layer[data-layer="${i}"]`)?.classList.add("layer-hl");
+      });
+      return el;
+    })));
   return box;
 }
-
 // A scatter of grouped points. The three largest groups get colours, everything else is grey "Other",
 // so the colours stay distinguishable. Colour follows the group name, never its rank in a filtered view.
 function scatter(points, { xlabel, ylabel, logx = false, logy = true, height = 320, hollowLabel = "Tier D (abstract only)" } = {}) {
@@ -270,9 +369,9 @@ function scatter(points, { xlabel, ylabel, logx = false, logy = true, height = 3
   const others = points.filter(p => !top.includes(p.group));
   if (others.length) layers.push({ type: "dots", points: others, color: "var(--series-other)", label: top.length ? "Other" : (others[0].group || "") });
   top.forEach((g, i) => layers.push({ type: "dots", points: points.filter(p => p.group === g), color: SERIES_COLORS[i], label: g }));
-  const fig = plot({ layers, xlabel, ylabel, logx, logy, height, legend: false });
-  if (layers.length > 1 || points.some(p => p.hollow))
-    fig.append(h("div.legend", {}, layers.slice().reverse().map(l => h("span", {}, h("i", { style: `background:${l.color}` }), l.label)),
-      points.some(p => p.hollow) ? h("span", {}, h("i.hollow"), hollowLabel) : null));
+  const fig = plot({ layers, xlabel, ylabel, logx, logy, height, legend: true });
+  if (layers.length < 2 && !points.some(p => p.hollow)) return fig;
+  if (layers.length < 2) fig.append(h("div.legend", {}, h("span", {}, h("i", { style: `background:${layers[0].color}` }), layers[0].label)));
+  if (points.some(p => p.hollow)) fig.append(h("div.legend", {}, h("span", {}, h("i.hollow"), hollowLabel)));
   return fig;
 }

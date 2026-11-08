@@ -31,7 +31,15 @@ devices:
       to the open end of a lambda/4 CPW resonator (w = g = 12 um) that is inductively coupled to the transmission line and
       used for readout and control. No Purcell filter. Structures surrounded by 2 um square flux-trapping holes at 10 um
       pitch.
-    data_location: Main text (Qubit coherence) and Methods (Device design and fabrication)
+    tunability: fixed_frequency
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_readout_resonator
+    flux_bias: none
+    ground_connection: grounded
+    data_location: Main text (Qubit coherence) and Methods (Device design and fabrication); circuit fields from VoR Fig. 1a and Methods
     source_version: VoR
   fabrication:
     data_location: Methods (Device design and fabrication, Measurement setup), Acknowledgements
@@ -128,6 +136,13 @@ devices:
     GHz on 150, 300 and 500 nm Al films, measured versus power and fit to an interacting-TLS model. The fit gives F delta_TLS
     (TLS filling times intrinsic TLS loss) and a power-independent loss delta_0 per resonator (Fig. 2b, Supplementary Fig. 1b).
     The fitted saturation exponent beta is mostly 0.15 to 0.4.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    center_width_um: 20
+    gap_um: 10
+    data_location: Methods (Device design and fabrication) (circuit fields)
   fabrication:
     data_location: Methods (Device design and fabrication), Acknowledgements
     source_version: VoR

@@ -28,7 +28,16 @@ devices:
       bandage area minimized. Anharmonicities -0.250 to -0.272 GHz (Table 1). Simulated Purcell limits are 127, 35, 26 and
       0.2 ms for Q0 to Q3. Each qubit couples to its own lambda/4 readout resonator near 7 GHz, and all share a lambda/2
       Purcell filter designed for 7 GHz and 300 MHz bandwidth on the feed line.
-    data_location: Results (Long-lived superconducting transmon qubits), Fig. 1, Table 1
+    capacitor_geometry: double_pad
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: reflection
+    purcell_filter_type: shared_half_wave
+    drive_line: through_feedline
+    flux_bias: none
+    ground_connection: floating
+    data_location: Results (Long-lived superconducting transmon qubits), Fig. 1, Table 1; circuit fields from VoR Fig. 1a,c
     source_version: VoR
   fabrication:
     data_location: Supplementary Note 1 (Fabrication details), Methods (Cryogenic wiring and room temperature measurement

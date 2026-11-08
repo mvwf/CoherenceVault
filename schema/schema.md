@@ -175,6 +175,24 @@ Every section also takes `details`, free text in the paper's words for recipes, 
 `qvault_devices.csv`, `measurements_flat` and `series_points_flat`. `vor_queue.py` lists a `fabrication`
 task for every record that has a device without a fabrication block or a qubit without a qubit block.
 
+### Circuit fields and the resonator block
+
+The website draws a circuit schematic of each qubit and resonator device from its record (`web/schematic.js`). For that,
+the `qubit` block takes optional circuit fields (allowed values in `schema/vocab.yaml`, `qubit_fields`):
+`readout_resonator` (quarter- or half-wave CPW, CPW of unstated length, lumped LC, 3D cavity), `readout_coupling`,
+`feedline_coupling`, `readout_port` (hanger, inline transmission, reflection), `purcell_filter_type`, `drive_line`,
+`drive_line_filter`, `flux_bias` (on-chip line, external coil, or both), `ground_connection` (floating or grounded),
+`qubits_per_resonator`, `coupler`, `readout_cavities`, and for flux qubits `n_loop_junctions` and `small_junction_ratio`.
+`junction_config` also takes `squid` when the source does not say whether the SQUID is symmetric.
+
+Resonator and cavity devices (types `resonator_*`, `cavity_3d`) take an optional `resonator` block with `kind`,
+`feedline_coupling`, `port`, the lumped capacitor and inductor, `n_per_feedline`, CPW dimensions and `data_location`.
+When one device entry mixes resonator kinds, the sub-devices carry `resonator_kind`.
+
+Read these fields from the device figure (circuit schematic, micrograph, layout) and the methods, and cite them in
+`data_location`. Leave a field out when the source does not show or say it: the schematic then draws that part dashed and
+labelled "not stated", rather than guessing. In particular an on-chip flux line is drawn only when `flux_bias` says so.
+
 ## Josephson junctions
 
 Junctions measured on their own (test structures, witness junctions) are devices of type

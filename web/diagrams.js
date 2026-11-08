@@ -506,8 +506,8 @@ function deviceSketch(d, { interactive = true, key = null } = {}) {
     root.append(svgEl("text", { x: W - 14, y: 22, "text-anchor": "end", class: "sk-label" }, "readout not recorded"));
   }
 
-  // Flux line for tunable qubits.
-  const tunable = q.tunability === "flux_tunable" || /squid/.test(q.junction_config || "");
+  // An on-chip flux line only when the record says there is one (many tunable qubits are biased by an external coil).
+  const tunable = ["on_chip_line", "line_and_coil"].includes(q.flux_bias);
   if (tunable && !threeD && jx != null) {
     const fg = group(`<b>Flux line</b><br>On-chip bias line that threads magnetic flux through the SQUID loop to tune the qubit frequency. Drawn schematically.`, "Flux line");
     const fx = jx + 34;

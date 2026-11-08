@@ -34,7 +34,14 @@ devices:
     details: A small-area junction shunted by an array of 300 large-area junctions (EJA/ECA much larger than 1) and a
       large capacitor. Capacitively coupled to an on-chip readout resonator at 5.7 GHz with Q about 600, plus a flux line
       and a charge drive line (Fig. 1a). Mutual inductance to the flux line Phi0/1.6 mA from the dc flux period.
-    data_location: Sec. II, Sec. III, Fig. 1, Appendix G
+    capacitor_geometry: double_pad
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    flux_bias: on_chip_line
+    ground_connection: floating
+    data_location: Sec. II, Sec. III, Fig. 1, Appendix G; circuit fields from VoR Fig. 1a,b
   fabrication:
     data_location: Appendix B (Device fabrication)
     facility: Pritzker Nanofabrication Facility, University of Chicago

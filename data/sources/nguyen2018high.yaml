@@ -23,7 +23,14 @@ devices:
       junction_config is left out. Qubits couple capacitively to a 3D copper box mode near 7.5 GHz (kappa/2pi about 15 MHz
       for A to H, about 4 MHz for I). Devices G to I have smaller antennas (g/2pi about 40 MHz versus 70 MHz). Operated at
       half-integer flux, flux bias from a superconducting coil.
-    data_location: Sec. III (Experiment), Fig. 1, Table I, Appendix 1 (Circuit QED), Fig. 5
+    readout_resonator: cavity_3d_rectangular
+    readout_coupling: capacitive
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    flux_bias: global_coil
+    ground_connection: floating
+    data_location: Sec. III (Experiment), Fig. 1, Table I, Appendix 1 (Circuit QED), Fig. 5; circuit fields from VoR Fig. 1a-c
     source_version: VoR
   fabrication:
     data_location: Sec. III (Experiment), Appendix 7 (Step-by-step fabrication procedure) and Appendix 8 (Low-temperature

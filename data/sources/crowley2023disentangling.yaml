@@ -21,6 +21,10 @@ devices:
     Sub-devices F3b-001 to F3b-112 are the markers of Fig. 3(b), named by Q-Vault in order of decreasing
     p_MS then decreasing QTLS,0, because the paper does not name its devices. They mix CPW and LE resonators,
     which the figure does not distinguish.
+  resonator:
+    port: hanger
+    details: Two chips, a CPW chip of eight quarter-wave resonators capacitively coupled to one feedline, and a lumped-element chip of four meander-inductor resonators with two-finger capacitors, inductively coupled to two feedlines (VoR Fig. 1a,b).
+    data_location: VoR Fig. 1a,b and Appendix B (circuit fields)
   fabrication:
     data_location: Sec. II (Resonator fabrication and measurements), Appendix A 1 (Sample fabrication), A 2 (Surface
       processing), A 3 (Measurement apparatus), Appendix J 1 to J 5 (etch type, packaging, annealing sapphire, surface

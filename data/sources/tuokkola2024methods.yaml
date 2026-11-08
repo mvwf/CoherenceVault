@@ -29,7 +29,17 @@ devices:
       Each couples to a coplanar waveguide readout resonator, and the resonators share a Purcell filter. Q1 and Q2 share a
       drive line. Junction 180 nm by 180 nm in the mask pattern, and Q2's junction is likely about 210 nm by 180 nm (from SEM
       of a chip from the same run). Junction critical currents were smaller than targeted.
-    data_location: Results (first paragraph), Fig. 2 caption, Methods (Dicing and liftoff), Supplementary Figs. 1 and 2
+    capacitor_geometry: double_pad
+    pad_width_um: 401
+    pad_length_um: 301
+    pad_gap_um: 19
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: dedicated_shared
+    flux_bias: none
+    ground_connection: floating
+    data_location: Results (first paragraph), Fig. 2 caption, Methods (Dicing and liftoff), Supplementary Figs. 1 and 2; circuit fields from VoR Fig. 2 and arXiv Extended Data Fig. 1a
     source_version: VoR
   fabrication:
     data_location: Methods (Fabrication, Setup for qubit measurements), Supplementary Table 2, Supplementary Figs. 1 and 2,
@@ -108,7 +118,14 @@ devices:
     purcell_filter: true
     details: The four qubit and resonator pairs differ only in junction size and resonator length. Readout resonators at
       5.85 to 6.23 GHz share a Purcell filter. Q3 and Q4 share a drive line.
-    data_location: Results (first paragraphs), Fig. 2 caption
+    capacitor_geometry: double_pad
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: dedicated_shared
+    flux_bias: global_coil
+    ground_connection: floating
+    data_location: Results (first paragraphs), Fig. 2 caption; circuit fields from VoR Fig. 2
     source_version: VoR
   fabrication:
     data_location: Methods (Fabrication, Setup for qubit measurements), Supplementary Table 2, Acknowledgements
@@ -186,7 +203,19 @@ devices:
   qubit:
     readout: 3d_cavity
     details: Design shown in Supplementary Fig. S1 and deposited on Zenodo.
-    data_location: Supplementary Note S1
+    capacitor_geometry: 3d_antenna
+    pad_width_um: 401
+    pad_length_um: 401
+    pad_gap_um: 19
+    junction_config: single_junction
+    readout_resonator: cavity_3d_rectangular
+    readout_coupling: capacitive
+    feedline_coupling: pin
+    readout_port: reflection
+    drive_line: cavity_port
+    flux_bias: none
+    ground_connection: floating
+    data_location: Supplementary Note S1; circuit fields from arXiv Supplementary Fig. S1a
     source_version: arXiv:2407.18778v3
   fabrication:
     data_location: Methods (Fabrication), Supplementary Note S1

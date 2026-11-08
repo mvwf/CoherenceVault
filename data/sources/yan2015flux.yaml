@@ -24,7 +24,16 @@ devices:
       each) for qubits 18 to 22 (Supplementary Table 1), so capacitor_geometry is left out. Two qubits per chip couple
       capacitively to a half-wavelength coplanar waveguide resonator used for control and readout. A global magnetic
       field from a small coil under the package lid sets the flux bias.
-    data_location: Main text (C-shunt flux qubit), Fig. 1, Supplementary Note 2.2, Supplementary Table 1
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: global_coil
+    qubits_per_resonator: 2
+    n_loop_junctions: 3
+    ground_connection: floating
+    data_location: Main text (C-shunt flux qubit), Fig. 1, Supplementary Note 2.2, Supplementary Table 1; circuit fields from VoR Fig. 1a-d
     source_version: VoR
   fabrication:
     data_location: Main text (C-shunt flux qubit), Supplementary Notes 1.1 to 1.3 and 2.2

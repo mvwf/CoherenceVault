@@ -17,6 +17,11 @@ devices:
   freq_GHz_max: 4.25
   n_devices: 1
   notes: Coaxial lambda/4 memory
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: reflection
+    data_location: arXiv Supplementary Fig. 1a (circuit fields)
   fabrication:
     data_location: Main text (cavity memory design), Fig. 1, Supplemental materials (Design considerations for waveguide below cutoff)
     base_film:
@@ -38,6 +43,11 @@ devices:
     configuration without a transmon or sapphire chip. One of them is the resonator of Fig. 1d. The paper states the
     second resonator has the same design but does not give its exact frequency, so the range is the D1 design value.
     Qext above 1e9 for this geometry.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: reflection
+    data_location: arXiv Supplementary Fig. 1a (circuit fields)
   fabrication:
     data_location: Main text (high-Q coaxial resonator), Supplemental materials (Linear resonator measurements)
     base_film:
@@ -60,7 +70,14 @@ devices:
     readout: 3d_cavity
     details: Dipole antenna pads about 2 mm long and 50 um wide, on a sapphire chip inserted through a 1.5 mm hole into the
       memory cavity, also coupled to a second readout cavity (9.777 GHz, Supplemental Table I). Read out through a JPC.
-    data_location: Main text, Fig. 1b and 2, Supplemental materials (Qubit fabrication), Table I
+    tunability: fixed_frequency
+    readout_resonator: cavity_3d_unspecified
+    readout_cavities: 1
+    readout_coupling: capacitive
+    drive_line: readout_cavity_port
+    flux_bias: none
+    ground_connection: floating
+    data_location: Main text, Fig. 1b and 2, Supplemental materials (Qubit fabrication), Table I; circuit fields from arXiv Supplementary Fig. 1a,b
   fabrication:
     data_location: Main text, Fig. 1b and 2, Supplemental materials (Qubit fabrication), Table I
     substrate:

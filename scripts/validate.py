@@ -150,6 +150,20 @@ def check_qubit(stem: str, d: dict, vocab: dict, E) -> None:
         check_located(q, tag, lambda m: E(stem, m))
 
 
+RESONATOR_TYPES = {"resonator_cpw", "resonator_lumped", "resonator_stripline", "cavity_3d"}
+
+
+def check_resonator(stem: str, d: dict, vocab: dict, E) -> None:
+    """The optional resonator design block of a resonator or cavity device, checked like the qubit block."""
+    r, tag = d.get("resonator"), f"device {d.get('id')} resonator"
+    if d.get("type") not in RESONATOR_TYPES:
+        E(stem, f"{tag}: only devices of type {sorted(RESONATOR_TYPES)} take a resonator block")
+    spec = {**vocab["resonator_fields"], "data_location": {"type": "text"}, "source_version": {"type": "text"}}
+    check_fields(spec, r, tag, lambda m: E(stem, m))
+    if isinstance(r, dict):
+        check_located(r, tag, lambda m: E(stem, m))
+
+
 def check_fabrication(stem: str, d: dict, vocab: dict, E) -> None:
     f, tag = d.get("fabrication"), f"device {d.get('id')} fabrication"
     secs = vocab["fabrication_sections"]
@@ -457,6 +471,8 @@ def main() -> int:
                 E(stem, f"device {d.get('id')}: type '{d.get('type')}' not in vocab")
             if "qubit" in d:
                 check_qubit(stem, d, vocab, E)
+            if "resonator" in d:
+                check_resonator(stem, d, vocab, E)
             if "fabrication" in d:
                 check_fabrication(stem, d, vocab, E)
             lbs = d.get("labels")

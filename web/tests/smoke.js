@@ -21,7 +21,8 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   "#/analyze?tab=setups", "#/analyze?tab=setups&cell=hemt|4K&find=LNF&x=count&y=T_eff_mK", "#/parameters?sel=1", "#/search", "#/search?q=tantalum%20sapphire", "#/search?q=zzzz", "#/tour/nope", "#/setups?find=HEMT", "#/fablab?key=wang2021transmon&dev=D1&step=8",
   "#/analyze?v=film_thickness_nm", "#/python",
   "#/physics", "#/physics?by=substrate&hx=detuning&hy=T1_us", "#/physics?hx=nope",
-  "#/privacy", "#/usage", "#/usage?demo=1", "#/usage?demo=1&days=30", "#/about", "#/feedback"];
+  "#/privacy", "#/usage", "#/usage?demo=1", "#/usage?demo=1&days=30", "#/about", "#/feedback",
+  "#/paper/sah2024decay", "#/paper/zhang2020universal", "#/paper/crowley2023disentangling", "#/paper/reagor2015quantum"];
 
 (async () => {
   const browser = await chromium.launch();

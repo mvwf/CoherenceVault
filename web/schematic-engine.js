@@ -24,7 +24,10 @@
     const superL = d.type === "fluxonium" ? { kind: q.superinductance || "junction_array", n: q.n_array_junctions || null, stated: !!q.superinductance } : null;
     const geom = q.capacitor_geometry || null;
     const ground = q.ground_connection || (["double_pad", "3d_antenna", "parallel_plate"].includes(geom) ? "floating" : ["xmon", "single_pad"].includes(geom) ? "grounded" : null);
-    return { element, superL, shunt: { geometry: geom, stated: !!geom }, ground, groundStated: !!q.ground_connection || !!geom, tunable };
+    // The charge dipole a capacitive drive or readout line couples to: island to island when floating, island to ground
+    // when grounded, unknown when neither is recorded.
+    const dipole = ground === "floating" ? "island_to_island" : ground === "grounded" ? "island_to_ground" : null;
+    return { element, superL, shunt: { geometry: geom, stated: !!geom }, ground, groundStated: !!q.ground_connection || !!geom, tunable, dipole };
   }
 
   function flux(q, tunable, loop) {

@@ -64,7 +64,25 @@
     return stated.every(v => v === stated[0]) && stated.length === values.length ? "same" : stated.every(v => v === stated[0]) ? "partial" : "differs";
   }
 
-  const api = { DISPLAY, displayUnit, toDisplay, qFromT1, t1FromQ, median, ecdf, ecdfSteps, jitter, pinId, parsePin, parsePins, agreement };
+  // A drive line in Qublitz's Fridge Noise Explorer (https://mvwf.github.io/qublitz/qublitz/fridge-noise.html), which models
+  // thermal noise through attenuators on five stages: room temperature, 50 K, 4 K, still and mixing chamber. A line loads
+  // there exactly when every attenuator states its dB and sits on 50 K, 4 K, still or the mixing chamber (at most 60 dB per
+  // stage, the explorer's limit). The explorer's own stage temperatures are used, with the mixing chamber at the stated base
+  // temperature. Returns { url, exact }: exact = false links to the explorer's published-wiring table instead, which also
+  // models a cold plate.
+  const QUBLITZ_FRIDGE = "https://mvwf.github.io/qublitz/qublitz/fridge-noise.html";
+  const FRIDGE_ROW = { "50K": 1, "4K": 2, still: 3, mxc: 4 };
+  function qublitzFridge(line, baseMK) {
+    const att = ((line && line.parts) || []).filter(p => p.part === "attenuator" && !p.optional);
+    const A = [0, 0, 0, 0, 0];
+    const exact = att.length > 0 && att.every(p => typeof p.dB === "number" && isFinite(p.dB) && FRIDGE_ROW[p.stage] != null);
+    if (exact) att.forEach(p => { A[FRIDGE_ROW[p.stage]] += p.dB * (p.count || 1); });
+    if (!exact || A.some(v => v > 60)) return { url: `${QUBLITZ_FRIDGE}?from=qvault#qvCard`, exact: false };
+    const mxc = typeof baseMK === "number" && baseMK > 0 && baseMK < 1000 ? +(baseMK / 1000).toPrecision(4) : 0.01;
+    return { url: `${QUBLITZ_FRIDGE}?T=${[300, 50, 4, 0.7, mxc].join(",")}&A=${A.join(",")}&from=qvault`, exact: true };
+  }
+
+  const api = { DISPLAY, displayUnit, toDisplay, qFromT1, t1FromQ, median, ecdf, ecdfSteps, jitter, pinId, parsePin, parsePins, agreement, qublitzFridge };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QVCompare = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -367,6 +367,12 @@ function setupCompare(pins, { onlyDiff }) {
     }) });
     rows.push({ group: `${ROLE_LABEL[role] || role} line`, label: "Stated total (dB)", values: setups.map(ws =>
       ws.flatMap(w => (w.lines || []).filter(l => l.role === role && l.stated_attenuation_dB != null)).map(l => fmt(l.stated_attenuation_dB)).join(", ")) });
+    if (!OUTPUT_ROLES.includes(role)) rows.push({ group: `${ROLE_LABEL[role] || role} line`, label: "Thermal noise in Qublitz", title: "Open this line in the Qublitz Fridge Noise Explorer, which computes the thermal photons it lets through", values: setups.map(ws => {
+      const links = ws.flatMap(w => (w.lines || []).filter(l => l.role === role).map(l => ({ l, q: QVCompare.qublitzFridge(l, w.base_temperature_mK) })));
+      if (!links.length) return "";
+      return { text: links.map(x => (x.q.exact ? "open this line" : "compare")).join(", "),
+        node: h("div", {}, links.map(x => h("div", {}, h("a", { href: x.q.url, target: "_blank", rel: "noopener" }, x.q.exact ? "Open this line ↗" : "Compare with other labs ↗")))) };
+    }) });
     if (OUTPUT_ROLES.includes(role)) rows.push({ group: `${ROLE_LABEL[role] || role} line`, label: "Amplifiers", values: setups.map(ws =>
       ws.flatMap(w => (w.lines || []).filter(l => l.role === role)).flatMap(l => (l.parts || []).filter(p => AMPS.includes(p.part)))
         .map(p => `${PART_SHORT[p.part] || p.part}${p.model ? " " + p.model : ""} (${stageShort(p.stage)})`).join(", ")) });

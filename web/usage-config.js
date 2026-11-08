@@ -5,6 +5,6 @@
  * URL here. What is sent, and what never is, is listed on the site's privacy page (#/privacy) and in web/usage.js.
  */
 window.QV_USAGE = {
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbzbyy9A9OR8nohhNFTvwlZEQQtEMOLmVWAwXMqX6in0BXazR14rg5HUnEY4udIacg1_mQ/exec",
   owner: "the Fitzpatrick Lab at Dartmouth",
 };

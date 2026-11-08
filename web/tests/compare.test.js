@@ -25,4 +25,15 @@ check("pins parsed, duplicates and junk dropped", JSON.stringify(C.parsePins("x~
 check("agreement same", C.agreement(["Nb", "Nb"]) === "same", C.agreement(["Nb", "Nb"]));
 check("agreement differs", C.agreement(["Nb", "Ta", ""]) === "differs", C.agreement(["Nb", "Ta", ""]));
 check("agreement partial when one column is silent", C.agreement(["Nb", ""]) === "partial" && C.agreement(["Nb", "Nb", ""]) === "partial", C.agreement(["Nb", "Nb", ""]));
+// links into Qublitz's Fridge Noise Explorer
+{
+  const line = { parts: [{ part: "attenuator", stage: "4K", dB: 20 }, { part: "lowpass_filter", stage: "mxc" }, { part: "attenuator", stage: "mxc", dB: 30, count: 2 }, { part: "attenuator", stage: "mxc", dB: 10, optional: true }] };
+  const q = C.qublitzFridge(line, 20);
+  check("a line on 4 K and MXC loads exactly, counting repeats, skipping optional parts and filters", q.exact && q.url.endsWith("?T=300,50,4,0.7,0.02&A=0,0,20,0,60&from=qvault"), q.url);
+  const cp = C.qublitzFridge({ parts: [{ part: "attenuator", stage: "cold_plate", dB: 20 }, { part: "attenuator", stage: "mxc", dB: 20 }] });
+  check("a cold-plate attenuator links to the comparison table instead", !cp.exact && cp.url.endsWith("#qvCard"), cp.url);
+  const unk = C.qublitzFridge({ parts: [{ part: "attenuator", stage: "4K", dB: null }] });
+  check("an attenuator without a stated dB is never guessed", !unk.exact);
+  check("more than 60 dB on one stage does not load", !C.qublitzFridge({ parts: [{ part: "attenuator", stage: "mxc", dB: 40, count: 2 }] }).exact);
+}
 process.exit(fails ? 1 : 0);

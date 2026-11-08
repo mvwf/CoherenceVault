@@ -13,7 +13,9 @@ const qbId = (...parts) => parts.filter(x => x != null && x !== "").join("~");
 // The Qublitz page and query for one row of the parameter sheet, or null when the row has too little to load.
 function qublitzTarget(r) {
   if (QB_RESONATOR_TYPES.includes(r.type)) {
-    const f = qbNum(r.f_res_GHz), qi = qbNum(r.Qi_SP_x) ?? qbNum(r.Q_x), qc = qbNum(r.Qc_x);
+    // qi is internal Q only (Qi_SP, near one photon). A resonator's Q_x is whatever Q the paper reports (often loaded
+    // Q), so it is never sent as qi; Qublitz reads the same column and warns if a link disagrees with it.
+    const f = qbNum(r.f_res_GHz), qi = qbNum(r.Qi_SP_x), qc = qbNum(r.Qc_x);
     if (!f || !(qi || qc)) return null;
     const q = new URLSearchParams({ f: String(f), qv: qbId(r.citekey, r.device_id, r.label) });
     if (qi) q.set("qi", String(qi));

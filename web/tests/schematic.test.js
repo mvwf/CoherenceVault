@@ -38,4 +38,8 @@ const res = S.topology({ type: "resonator_cpw", resonator: { kind: "cpw_quarter_
 yes("resonator-only topology", res.kind === "resonator" && res.resonator.kind === "cpw_quarter_wave" && S.completeness(res).missing.length === 0);
 yes("resonator without block: kind from type, not stated", S.topology({ type: "resonator_lumped" }).resonator.kind === "lumped_lc" && !S.topology({ type: "resonator_lumped" }).resonator.stated);
 yes("other device types draw nothing", S.topology({ type: "josephson_junction" }) === null);
+// The dipole a drive couples to
+yes("double pad: dipole between the islands", flx.core.dipole === "island_to_island");
+yes("xmon: dipole from island to ground", xmon.core.dipole === "island_to_ground");
+yes("unknown grounding: no dipole drawn", bare.core.dipole === null);
 process.exit(fails ? 1 : 0);

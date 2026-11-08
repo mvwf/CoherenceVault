@@ -13,6 +13,9 @@ function circuitSchematic(d, { key = null } = {}) {
   if (!t) return null;
   const notes = [];   // facts that are not elements (how the drive enters, sharing, a neighbour), shown in the caption
   const svg = svgEl("svg", { viewBox: `0 0 ${SCH.W} ${SCH.H}`, class: "schematic", role: "img", "aria-label": `Circuit schematic of ${d.id}` });
+  const defs = svgEl("defs", {});
+  defs.innerHTML = '<marker id="schArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dip-head"/></marker>';
+  svg.append(defs);
   const g = svgEl("g", {}); svg.append(g);
   const S = (tag, a, txt) => { const e = svgEl(tag, a, txt); g.append(e); return e; };
   const line = (x1, y1, x2, y2, dashed = false) => S("line", { x1, y1, x2, y2, class: dashed ? "sw dash" : "sw" });
@@ -90,6 +93,15 @@ function circuitSchematic(d, { key = null } = {}) {
     pv("EJ_EC_x", "") && `EJ/EC ${pv("EJ_EC_x", "")}`].filter(Boolean);
   qp.slice(0, 4).forEach((s, i) => mark(qx0 - 46, 30 + i * 15, s, "start"));
   text((qx0 + qRight) / 2, nodeY - 12, words(t.type), "sl title");
+  // The qubit's charge dipole: between its two islands when it floats, between its island and ground when grounded.
+  // Every capacitive line (drive, readout) couples to the qubit through this dipole, so each attaches to one end of it.
+  if (t.core.dipole) {
+    const ax = qx0 + SP / 2, y2 = t.core.ground === "grounded" ? SCH.rail - 4 : botY - 4;   // between the junction and the capacitor
+    S("line", { x1: ax, y1: nodeY + 6, x2: ax, y2, class: "sw dipole", "marker-start": "url(#schArrow)", "marker-end": "url(#schArrow)" });
+    text(ax, nodeY + 22, "dipole", "sl dip");
+    text(qx0 - 6, nodeY + 14, t.core.ground === "floating" ? "island 1" : "island", "sl small", "end");
+    if (t.core.ground === "floating") text(qx0 - 6, botY - 6, "island 2", "sl small", "end");
+  }
 
   // Flux bias.
   const loopX = qx0 - 28, fy = (nodeY + botY) / 2 + 10;
@@ -111,7 +123,7 @@ function circuitSchematic(d, { key = null } = {}) {
   if (ro.qubitCoupling.kind === "inductive") { coilV(cx1 + 10, nodeY, nodeY + 40); coilV(cx2 - 10, nodeY, nodeY + 40); text((cx1 + cx2) / 2, nodeY + 58, "M", "sl sym"); }
   else if (ro.qubitCoupling.kind === "galvanic") line(cx1, nodeY, cx2, nodeY);
   else capH(cx1, cx2, nodeY, !ro.qubitCoupling.stated);
-  text((cx1 + cx2) / 2, nodeY - 18, ro.qubitCoupling.stated ? (gtxt ? `g ${gtxt}` : "Cg") : "coupling not stated", ro.qubitCoupling.stated ? "sl small" : "sl ns");
+  text((cx1 + cx2) / 2, nodeY - 34, ro.qubitCoupling.stated ? (gtxt ? `g ${gtxt}` : "Cg") : "coupling not stated", ro.qubitCoupling.stated ? (gtxt ? "sl val" : "sl small") : "sl ns");
 
   // Readout element.
   const rk = ro.resonator.kind;
@@ -174,9 +186,15 @@ function circuitSchematic(d, { key = null } = {}) {
       notes.push("Readout is measured in transmission, from the input port to the output port.");
     }
     else if (ro.port.stated) port(px, nodeY, "P");
-    else { S("rect", { x: px - 16, y: nodeY - 12, width: 32, height: 24, rx: 3, class: "sw dash" }); notStated(px - 20, nodeY + 30, "port not stated"); }
+    else { S("rect", { x: px - 16, y: nodeY - 12, width: 32, height: 24, rx: 3, class: "sw dash" }); notStated(px - 20, nodeY + 46, "port not stated"); }
   }
   // Drive through the readout path.
+  if ((dk === "dedicated" || dk === "dedicated_shared") && t.core.dipole)
+    notes.push(t.core.ground === "floating"
+      ? "The drive line couples to island 1 only. A charge drive excites the qubit through the difference of its couplings to the two islands, the two ends of the dipole; a line coupled equally to both would not drive it."
+      : "The drive line couples to the island, the end of the dipole that is not grounded.");
+  if ((dk === "cavity_port" || dk === "readout_cavity_port") && t.readout.threeD)
+    notes.push("In a 3D cavity the drive reaches the qubit through the cavity field, which couples to the antenna's dipole when the antenna lies along that field.");
   const DRIVE = { through_feedline: "The qubit is driven through the feedline, with the readout.", through_readout_resonator: "The qubit is driven through its readout resonator.",
     cavity_port: "The qubit is driven through a cavity port.", readout_cavity_port: "The qubit is driven through the readout cavity's port." };
   if (DRIVE[dk]) notes.push(DRIVE[dk]);

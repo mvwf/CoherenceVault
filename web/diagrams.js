@@ -350,7 +350,8 @@ function deviceSketch(d, { interactive = true, key = null } = {}) {
     <linearGradient id="${id}-s" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="${H}"><stop offset="0" stop-color="${shade(S, 1.12)}"/><stop offset="1" stop-color="${shade(S, 0.8)}"/></linearGradient>
     <radialGradient id="${id}-v" cx=".45" cy=".4" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
     <linearGradient id="${id}-cav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${/cu|copper/i.test(f.packaging?.enclosure_material || "") ? "#7a5236" : "#6b7077"}"/><stop offset="1" stop-color="${/cu|copper/i.test(f.packaging?.enclosure_material || "") ? "#4a3122" : "#3f4348"}"/></linearGradient>
-    <clipPath id="${id}-c"><rect x="0" y="0" width="${W}" height="${H}" rx="12"/></clipPath>`;
+    <clipPath id="${id}-c"><rect x="0" y="0" width="${W}" height="${H}" rx="12"/></clipPath>
+    <marker id="${id}-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="sk-arrowhead"/></marker>`;
   svg.append(defs);
   const root = svgEl("g", { "clip-path": `url(#${id}-c)` });
   svg.append(root);
@@ -382,7 +383,9 @@ function deviceSketch(d, { interactive = true, key = null } = {}) {
   }
 
   // Junction position and orientation, set by the capacitor shape.
-  let jx = cx, jy = cy, jAxis = "h", couple = null;
+  // couple: where the readout couples. drive: where a dedicated charge line must end so that it couples to the qubit's
+  // dipole, facing one end of the dipole axis (pad to pad, or island to ground). dipole: the axis, for the marker.
+  let jx = cx, jy = cy, jAxis = "h", couple = null, drive = null, dipole = null;
   const capG = group(capTip, `Capacitor ${geom ? words(geom) : "not recorded"}`);
   const pocket = (x, y, w, hh, rx = 4) => add(capG, "rect", { x, y, width: w, height: hh, rx, fill: sub });
   const island = (x, y, w, hh, rx = 3) => add(capG, "rect", { x, y, width: w, height: hh, rx, fill: metal, class: "sk-island" });
@@ -399,6 +402,9 @@ function deviceSketch(d, { interactive = true, key = null } = {}) {
       island(cx - G / 2 - L, cy - P / 2, L, P); island(cx + G / 2, cy - P / 2, L, P);
       if (geom === "merged_element") { add(capG, "rect", { x: cx - G / 2, y: cy - P / 2, width: G, height: P, class: "sk-merged" }); jx = null; }
       couple = { x: cx + G / 2 + L + 12, y: cy };
+      // The dipole runs pad to pad along x, so the drive faces the outer end of the other pad.
+      drive = { x: cx - G / 2 - L - 12, y: cy, from: "left" };
+      dipole = { x1: cx - G / 2 - L / 2, y1: cy, x2: cx + G / 2 + L / 2, y2: cy, text: "dipole: pad to pad" };
       break;
     }
     case "xmon": {
@@ -408,6 +414,9 @@ function deviceSketch(d, { interactive = true, key = null } = {}) {
       add(capG, "path", { d: cross, fill: metal, class: "sk-island" });
       jx = cx; jy = cy + A + gap / 2 + 2; jAxis = "v";
       couple = { x: cx + A + gap + 10, y: cy };
+      // Grounded: the dipole runs from the cross to the ground plane, so the drive faces the end of a free arm.
+      drive = { x: cx - A - gap - 10, y: cy, from: "left" };
+      dipole = { x1: cx, y1: cy - A / 2, x2: cx, y2: cy - A - gap, text: "dipole: island to ground" };
       break;
     }
     case "single_pad": {
@@ -415,6 +424,8 @@ function deviceSketch(d, { interactive = true, key = null } = {}) {
       island(cx - 72, cy - 54, 144, 66);
       jx = cx; jy = cy + 26; jAxis = "v";
       couple = { x: cx + 84, y: cy - 21 };
+      drive = { x: cx - 84, y: cy - 21, from: "left" };
+      dipole = { x1: cx, y1: cy - 21, x2: cx, y2: cy - 62, text: "dipole: island to ground" };
       break;
     }
     case "concentric": {
@@ -423,6 +434,7 @@ function deviceSketch(d, { interactive = true, key = null } = {}) {
       add(capG, "circle", { cx, cy, r: 34, fill: metal, class: "sk-island" });
       jx = cx + 45; jy = cy;
       couple = { x: cx + 90, y: cy };
+      drive = { x: cx - 90, y: cy, from: "left" };
       break;
     }
     case "interdigitated": {
@@ -434,6 +446,8 @@ function deviceSketch(d, { interactive = true, key = null } = {}) {
       }
       jx = cx; jy = cy + 66; jAxis = "h";
       couple = { x: cx + 104, y: cy };
+      drive = { x: cx - 104, y: cy, from: "left" };
+      dipole = { x1: cx - 89, y1: cy + 70, x2: cx + 89, y2: cy + 70, text: "dipole: comb to comb" };
       break;
     }
     case "parallel_plate": {
@@ -442,6 +456,7 @@ function deviceSketch(d, { interactive = true, key = null } = {}) {
       add(capG, "rect", { x: cx - 40, y: cy - 26, width: 110, height: 80, rx: 3, fill: metal, "fill-opacity": 0.8, class: "sk-island top" });
       jx = cx + 80; jy = cy + 58; jAxis = "h";
       couple = { x: cx + 92, y: cy };
+      drive = { x: cx - 92, y: cy, from: "left" };
       break;
     }
     case "3d_antenna": {
@@ -506,6 +521,20 @@ function deviceSketch(d, { interactive = true, key = null } = {}) {
     root.append(svgEl("text", { x: W - 14, y: 22, "text-anchor": "end", class: "sk-label" }, "readout not recorded"));
   }
 
+  // Dedicated charge drive line, only when the record says there is one. It ends in an open stub facing one end of the
+  // qubit's dipole axis: a charge drive couples through the difference between its capacitances to the two ends of
+  // the dipole, so a line facing one pad drives the qubit, while one centred between two floating pads would couple to
+  // both equally and not drive it. Drawn opposite the readout coupling, as in most layouts.
+  if (dipole) {
+    const dg = group(`<b>Dipole</b><br>The qubit's charge dipole runs ${esc(dipole.text.replace("dipole: ", ""))}. A charge drive or readout coupler excites the qubit only by coupling more strongly to one end of it than to the other.`, "Dipole");
+    add(dg, "line", { x1: dipole.x1, y1: dipole.y1, x2: dipole.x2, y2: dipole.y2, class: "sk-dipole", "marker-start": `url(#${id}-arrow)`, "marker-end": `url(#${id}-arrow)` });
+  }
+  if (drive && ["dedicated", "dedicated_shared"].includes(q.drive_line) && !threeD) {
+    const dg = group(`<b>Drive line</b><br>${q.drive_line === "dedicated_shared" ? "A drive line shared with a neighbouring qubit. " : ""}An open-ended charge line that ends facing one end of the qubit's dipole, so its field couples to the dipole and can drive transitions. Position drawn schematically.`, "Drive line");
+    add(dg, "path", { d: `M14 ${drive.y} H${drive.x - 10}`, class: "sk-line drive" });
+    add(dg, "line", { x1: drive.x - 10, y1: drive.y - 9, x2: drive.x - 10, y2: drive.y + 9, class: "sk-line drive" });
+    add(dg, "text", { x: 18, y: drive.y - 12, class: "sk-label" }, q.drive_line === "dedicated_shared" ? "shared drive line" : "drive line");
+  }
   // An on-chip flux line only when the record says there is one (many tunable qubits are biased by an external coil).
   const tunable = ["on_chip_line", "line_and_coil"].includes(q.flux_bias);
   if (tunable && !threeD && jx != null) {

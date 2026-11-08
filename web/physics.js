@@ -131,7 +131,7 @@ function phLoss(by) {
       logx: fhi / flo > 30, logy: true, height: 340,
       readout: (f, y) => `Q here ${phSci(st.axis === "T1" ? P.qFromT1(y, f) : y)}`,
       onPick: (f, y) => { st.q = Math.min(1e8, Math.max(1e4, st.axis === "T1" ? P.qFromT1(y, f) : y)); qSlider.set(st.q); draw(); } }),
-    phNote(`${QV_TOUCH ? "Tap an empty spot on the chart to put the line through it; tap a dot to see its paper." : "Click anywhere on the chart to put the line through that point; hover a dot to join it to the other qubits of its paper."} Each dot is one qubit with a stored T1 and f01. Grey dashed lines are Q = 10⁵, 10⁶ and 10⁷. Q is computed here, never stored. ${nonTransmon ? `${nonTransmon} fluxonium and flux-qubit points are shown for context: they relax through other channels and do not follow one loss tangent (colour by device type to see them).` : ""}`));
+    phNote(`${QV_TOUCH ? "Tap an empty spot on the chart to put the line through it; tap a dot to see its paper." : "Click anywhere on the chart to put the line through that point; hover a dot to join it to the other qubits of its paper."} Each dot is one qubit with a stored T1 and f01. Grey dashed lines are Q = 10⁵, 10⁶ and 10⁷. Q is computed here, never stored. ${nonTransmon ? `${nonTransmon} fluxonium and flux-qubit points are shown for context: at their low frequencies the same loss tangent gives a different T1 = Q/2πf, and their matrix elements and thermal population differ, so they need not sit on the transmon line (colour by device type to see them).` : ""}`));
     const above = qs.filter(q => q >= st.q).length;
     stats.replaceChildren(phStats([[`${above} of ${qs.length}`, `qubits (${phPct(above / qs.length)}) have Q above ${phSci(st.q)}`],
       [phSci(medQ), "median Q of all these qubits"], [phSci(1 / medQ), "median effective loss tangent 1/Q"],
@@ -145,12 +145,13 @@ function phLoss(by) {
   const buckets = [{ hi: 1e5 }, { lo: 1e5, hi: 1e6 }, { lo: 1e6, hi: 1e7 }, { lo: 1e7 }];
   box.append(
     h("p", {}, "A qubit loses energy to its surroundings at a rate set by how lossy those surroundings are, measured by a loss tangent tan δ. ",
-      "A qubit at frequency f with quality factor Q = 1/tan δ relaxes in ", h("b", {}, "T1 = Q / 2πf"), ". So if every qubit had the same loss, ",
+      "A qubit at frequency f with quality factor Q relaxes in ", h("b", {}, "T1 = Q / 2πf"), ", and 1/Q is its effective loss tangent: the sum over materials of each region's loss tangent weighted by the fraction of the electric-field energy stored there, ",
+      "1/Q = Σ pᵢ tan δᵢ. A surface oxide with tan δ ~ 10⁻³ holding 0.1 % of the energy costs as much as a bulk with tan δ ~ 10⁻⁶ holding all of it. So if every qubit had the same effective loss, ",
       "T1 would fall as 1/f: the dots would follow one of the sloping lines. Move the line to see how much of the data a single loss tangent explains, ",
       "and switch the axis to Q to take the frequency out."),
     phPredict("loss", "What is the median quality factor Q = 2πf01·T1 of the qubits in Q-Vault?",
       ["below 10⁵", "10⁵ to 10⁶", "10⁶ to 10⁷", "above 10⁷"], P.bucketOf(medQ, buckets),
-      () => `The median is ${phSci(medQ)} over ${qs.length} qubits, an effective loss tangent of ${phSci(1 / medQ)}. This 1/Q lumps every loss channel together: dielectric loss at surfaces and interfaces, which is likely the largest for most transmons (bulk sapphire is near 10⁻⁸ or below, bulk silicon around 10⁻⁷ at low power), but also Purcell decay, quasiparticles and radiation.`,
+      () => `The median is ${phSci(medQ)} over ${qs.length} qubits, an effective loss tangent of ${phSci(1 / medQ)}. This 1/Q lumps every loss channel together: dielectric loss at surfaces and interfaces, which is likely the largest for most transmons (the bulk substrates are far better than this number, a few 10⁻⁸ for sapphire and around 10⁻⁷ for high-resistivity silicon at low power, so the loss sits in thin surfaces and interfaces that hold a small part of the field), but also Purcell decay, quasiparticles and radiation.`,
       h("div", {}, controls, chartBox, stats,
         within.length ? phNote(`Within each transmon paper (same fabrication), how Q = 2πf01·T1 varies with f01: flat (|ρ| < ${FLAT}) in ${flat.map(x => sourceLabel(x.k)).join(", ") || "none"}; `,
           `falls in ${qFalls.map(x => sourceLabel(x.k)).join(", ") || "none"}; rises in ${qRises.map(x => sourceLabel(x.k)).join(", ") || "none"}. `,
@@ -211,11 +212,11 @@ function phDephasing(by) {
     h("p", {}, "A qubit's superposition decays for two reasons: energy relaxation (T1) and random wandering of its frequency, pure dephasing (Tφ). ",
       "Together ", h("b", {}, "1/T2 = 1/2T1 + 1/Tφ"), ", so T2 can never exceed 2T1. A Ramsey experiment (T2R) feels all frequency noise. ",
       "An echo (T2E) flips the qubit halfway and cancels noise slower than the sequence, so the gap between echo and Ramsey shows how much of the noise is slow, ",
-      "such as flux noise or charge-parity switching. ",
+      "such as 1/f flux noise in a tunable qubit, or slowly drifting TLS defects pulling the qubit frequency. ",
       "The sum of rates assumes exponential decays; under 1/f noise a Ramsey decay is often Gaussian, and papers fit it in different ways, so compare T2 values from different papers with care."),
     phPredict("dephasing", "What fraction of qubits have an echo T2 that reaches at least 80 % of the 2T1 limit?",
       ["fewer than a quarter", "a quarter to 60 %", "more than 60 %"], P.bucketOf(fracE, [{ hi: 0.25 }, { lo: 0.25, hi: 0.6 }, { lo: 0.6 }]),
-      () => `${phPct(fracE)} of ${echo.length} echo values reach 80 % of 2T1. Even with an echo, most qubits keep measurable pure dephasing.${both.length ? ` On the ${both.length} qubits with both, the echo lengthens T2 by a median ${phN(gain, 2)}×, a sign that much of the frequency noise is slow.` : ""}`,
+      () => `${phPct(fracE)} of ${echo.length} echo values reach 80 % of 2T1. ${fracE < 0.5 ? "Even with an echo, most qubits keep measurable pure dephasing." : "With an echo, most qubits are close to the T1 limit."}${both.length ? ` On the ${both.length} qubits with both, the echo lengthens T2 by a median ${phN(gain, 2)}×${gain > 1.2 ? ", a sign that much of the frequency noise is slow enough for the echo to cancel" : ", so little of the frequency noise is slow enough for an echo to cancel"}.` : ""}`,
       h("div", {}, controls, chartBox, h("h3", {}, "How close to the limit"), cdfBox, stats)));
   return box;
 }
@@ -233,8 +234,11 @@ function phPurcell() {
     const t1p = P.purcellT1(st.g, st.delta, st.kappa);
     // Dispersive shift of a transmon below its resonator (Koch et al. 2007): chi = g^2/D * alpha/(D + alpha), D = f_q - f_r.
     const D = -st.delta, chi = st.g ** 2 / D * st.alpha / (D + st.alpha);
+    const ncrit = (st.delta / (2 * st.g)) ** 2;
     calcOut.replaceChildren(phStats([[`${phN(t1p, 3)} µs`, "Purcell limit T1 = (Δ/g)² / κ, with κ = 2π × the linewidth κ/2π"], [`${phN(Math.abs(chi), 3)} MHz`, "dispersive shift |χ|/2π (half the g-e shift)"],
-      [phN(2 * Math.abs(chi) / st.kappa, 2), "2χ / κ (readout is fastest near 1)"], [`${phN(1 / (2 * Math.PI * st.kappa) * 1e3, 3)} ns`, "resonator ring-down 1/κ"]]));
+      [phN(2 * Math.abs(chi) / st.kappa, 2), "2χ / κ (readout is fastest near 1)"], [`${phN(1 / (2 * Math.PI * st.kappa) * 1e3, 3)} ns`, "resonator ring-down 1/κ"],
+      [phN(ncrit, 3), "critical photon number n_crit = (Δ/2g)²; the formulas hold for g ≪ Δ and far fewer photons than this"]]),
+      st.g / st.delta > 0.2 ? phNote(`g/Δ = ${phN(st.g / st.delta, 2)}: this is outside the dispersive regime (g ≪ Δ), where these leading-order formulas no longer apply. Lower g or raise Δ.`) : "");
     if (!rows.length) { chartBox.replaceChildren(h("p.muted", {}, "No qubit has both a T1 and a stated Purcell limit yet.")); return; }
     const pts = rows.map(r => ({ x: +r.T1_purcell_us, y: +r.T1_us, group: sourceLabel(r.citekey), sel: selKey(r.citekey, r.device_id),
       tip: paramTip(r, ["T1_purcell_us", "T1_us"]) + `<br><span class="tip-model">T1 is ${esc(phPct(+r.T1_us / +r.T1_purcell_us))} of its Purcell limit</span>` }));
@@ -323,7 +327,7 @@ function phTLS() {
     h("p", {}, "Amorphous oxides on every surface hold two-level systems (TLS): atomic defects that absorb microwave photons. At low power and low temperature they are ready to absorb, ",
       "so resonators and qubits lose energy to them. Drive harder, or warm up, and the TLS saturate: they can no longer absorb, and Q rises until other losses take over. ",
       "Qubits work at the single-photon end, so the low-power Q is the one that matters."),
-    keys.length ? phPredict("tls", "As the photon number in a resonator rises from about one to millions, what happens to its internal Q?",
+    keys.length ? phPredict("tls", "As the drive power rises across this sweep, from the lowest to the highest photon number, what happens to the resonator's internal Q?",
       ["it rises", "it stays about the same", "it falls"], change > 1.5 ? 0 : change < 1 / 1.5 ? 2 : 1,
       () => `Across this sweep Q changes by ${phN(change, 2)}× from the lowest to the highest photon number. Saturating the TLS removes their loss, so the low-power Q is the hard one to raise. Press Fit to find the TLS and other losses that explain the curve.`,
       h("div", {}, h("div.ph-controls.filters", {}, keys.length > 1 ? h("label.ph-pick", {}, h("span", {}, "Power sweep"), h("select", { onchange: e => { st.key = e.target.value; draw(); } },
@@ -410,16 +414,19 @@ function phProgress(by) {
   };
   QV.meas.filter(r => r.quantity === "T1").forEach(r => consider(r, +r.value_si * 1e6));
   QV.points.filter(r => r.status === "current" && r.kind === "per_device" && r.quantity === "T1").forEach(r => consider(r, +r.value_si * 1e6));
-  const all = Object.values(best).map(({ r, v }) => ({ x: +QV.sourceMap[r.citekey].year, y: v, r }));
-  const years = all.map(p => p.x), yMin = Math.min(...years), yMax = Math.max(...years);
+  const every = Object.values(best).map(({ r, v }) => ({ x: +QV.sourceMap[r.citekey].year, y: v, r }));
+  const years = every.map(p => p.x), yMin = Math.min(...years), yMax = Math.max(...years);
   const yrs = [...new Set(years)].sort();
   // until: the year the reader stands in. Papers after it are hidden and the fit only sees the past, so the dashed
   // forecast can be checked against what came later.
-  const st = { from: yMin, fitTo: "frontier", by, until: yMax, timer: null };
+  // types: transmons only (the intro is about transmons, and T1 = Q/2πf favours the low-frequency fluxonia) or every qubit.
+  const st = { from: yMin, fitTo: "frontier", by, until: yMax, timer: null, types: "transmon" };
+  const pool = () => (st.types === "transmon" ? every.filter(p => p.r.type === "transmon") : every);
   const box = h("div"), chartBox = h("div"), stats = h("div");
-  const vals = all.map(p => p.y), ydom = [Math.min(...vals) / 1.6, Math.max(...vals) * 3];
-  const fitOf = () => { const use = all.filter(p => p.x >= st.from && p.x <= st.until); return use.length >= 2 ? P.doubling(st.fitTo === "frontier" ? P.frontier(use) : use) : null; };
+  const vals = every.map(p => p.y), ydom = [Math.min(...vals) / 1.6, Math.max(...vals) * 3];
+  const fitOf = () => { const use = pool().filter(p => p.x >= st.from && p.x <= st.until); return use.length >= 2 ? P.doubling(st.fitTo === "frontier" ? P.frontier(use) : use) : null; };
   const draw = () => {
+    const all = pool();
     const seen = all.filter(p => p.x <= st.until), later = all.filter(p => p.x > st.until);
     const fr = P.frontier(seen), d = fitOf();
     const frAll = P.frontier(all);
@@ -436,13 +443,13 @@ function phProgress(by) {
         points: [{ x: Math.max(yMin, st.from), y: d.at(Math.max(yMin, st.from)) }, { x: yMax, y: d.at(yMax) }] }] : [])],
     xlabel: "publication year", ylabel: "best qubit T1 in the paper (µs)", logy: true, height: 340, xdomain: [yMin - 0.5, yMax + 0.5], ydomain: ydom,
       readout: (yr, t1) => (d ? `fit gives ${phN(d.at(yr), 3)} µs in ${Math.round(yr)}` : "") }),
-    phNote("One dot per paper: the largest T1 it reports for a qubit, as stored. Drag the year back to stand in the past: the fit only sees papers up to then, and its dashed forecast runs on to today, so you can check it against what came later. Papers in Q-Vault are a curated set, so read the fit as a trend in this collection."));
+    phNote(`One dot per paper: the largest T1 it reports for a ${st.types === "transmon" ? "transmon" : "qubit of any type"}, as stored. ${st.types === "transmon" ? "Switch to every type to add fluxonium and other qubits: at a lower frequency the same loss gives a longer T1 = Q/2πf, so they lead the record for a different reason than materials." : "Fluxonium qubits sit at much lower frequencies, where the same loss gives a longer T1 = Q/2πf, so their records are not a like-for-like gain over transmons."} Drag the year back to stand in the past: the fit only sees papers up to then, and its dashed forecast runs on to today, so you can check it against what came later. Papers in Q-Vault are a curated set, so read the fit as a trend in this collection.`));
     const recNow = frAll.at(-1);
     stats.replaceChildren(phStats([fr.length ? [`${phN(fr.at(-1).y, 3)} µs`, `record up to ${st.until} (${sourceLabel(fr.at(-1).r.citekey)}, ${fr.at(-1).x})`] : null,
       d ? [`${phN(d.years, 2)} years`, `doubling time of the ${st.fitTo === "frontier" ? "record" : "per-paper best"}, ${st.from} to ${st.until}`] : null,
       d && st.until < yMax ? [`${phN(d.at(yMax), 3)} µs`, `forecast for ${yMax} from data up to ${st.until}; the actual record is ${phN(recNow.y, 3)} µs (${phN(recNow.y / d.at(yMax), 2)}× the forecast)`]
         : d ? [`${phN(2 ** (d.slope * 10), 3)}×`, "gain per decade at that rate"] : null,
-      [seen.length, `papers with a qubit T1 up to ${st.until}`]]));
+      [seen.length, `papers with a ${st.types === "transmon" ? "transmon" : "qubit"} T1 up to ${st.until}`]]));
   };
   const until = phLinSlider("Stand in the year", yrs[Math.min(2, yrs.length - 1)], yMax, 1, st.until, v => String(v), v => { st.until = v; draw(); }, "Hide later papers and fit only the past");
   const play = h("button.secondary", { type: "button", onclick: () => {
@@ -457,6 +464,7 @@ function phProgress(by) {
   const controls = h("div.ph-controls.filters", {},
     until, play,
     h("div.ph-pick", {}, h("span", {}, "Fit to"), phSeg([["frontier", "Record so far"], ["all", "Every paper's best"]], st.fitTo, v => { st.fitTo = v; draw(); }, "Fit to")),
+    h("div.ph-pick", {}, h("span", {}, "Qubits"), phSeg([["transmon", "Transmons"], ["any", "Every type"]], st.types, v => { st.types = v; draw(); }, "Qubit types")),
     h("label.ph-pick", {}, h("span", {}, "Fit from year"), h("select", { onchange: e => { st.from = +e.target.value; draw(); } }, yrs.slice(0, -2).map(y => h("option", { value: y }, y)))),
     phColorPick(st.by, v => { st.by = v; draw(); }));
   draw();
@@ -465,8 +473,8 @@ function phProgress(by) {
     h("p", {}, "Transmon T1 has grown from a few microseconds in the first transmons (2007 and 2008) to around a millisecond today, through better materials, cleaner surfaces, 3D cavities and better shielding. ",
       "A straight line on a log axis is exponential growth. Fit it and read off the doubling time; then stand in an earlier year, or press Play, and see whether the past predicted the future."),
     d0 ? phPredict("progress", "In this collection, about how many years does it take for the record qubit T1 to double?",
-      ["about a year or less", "two to four years", "more than four years"], P.bucketOf(d0.years, [{ hi: 1.5 }, { lo: 1.5, hi: 4.5 }, { lo: 4.5 }]),
-      () => `A fit to the record since ${yMin} doubles every ${phN(d0.years, 2)} years. Colour by base metal to see which materials set the recent records.`,
+      ["under 1.5 years", "1.5 to 4.5 years", "over 4.5 years"], P.bucketOf(d0.years, [{ hi: 1.5 }, { lo: 1.5, hi: 4.5 }, { lo: 4.5 }]),
+      () => `A fit to the transmon record since ${yMin} doubles every ${phN(d0.years, 2)} years. Colour by base metal to see which materials set the recent records, and switch to every qubit type to see how fluxonium changes the picture.`,
       h("div", {}, controls, chartBox, stats)) : h("div", {}, controls, chartBox, stats));
   return box;
 }

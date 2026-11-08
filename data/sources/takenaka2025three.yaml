@@ -1,0 +1,716 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: takenaka2025three
+institution: NTT Basic Research Laboratories and KEK
+key_variable: SRF-style surface treatment of Nb coaxial cavities (BCP, 900 C bake, BCP flush, 460 or 600 C anneal), machining vs EDM
+curation:
+  source_read: arXiv v2 full text with appendices (14 pages), Table I and figures rendered, Fig. 1c and Fig. 4 points taken from the vector PDF paths
+  source_version: arXiv:2510.01819v2
+  tier: B
+  curated_by: Claude (intake batch 5)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: Quarter-wave coaxial stub cavity, lambda/4 mode
+  base_metal: Nb (bulk, RRR 300 or more)
+  freq_GHz_min: 5.5
+  freq_GHz_max: 5.5
+  n_devices: 4
+  notes: Four cavities, A1 and A2 with machined stubs and B1 and B2 with EDM-finished stubs, each measured after several
+    treatment steps and cooldowns (22 rows of Table I). Stub height 12.0 mm, outer and post radii 5.4 mm and 2.0 mm, mode
+    near 5.5 GHz. Measured in reflection through an SMA pin whose depth sets Qext, slightly overcoupled except the 600 C
+    B2 cavity, which was also measured undercoupled. The cap was absent or held only by screws, without indium. The
+    simulated surface electric participation is about 650 per m, giving a TLS filling factor of about 1.07e-7 for a 5 nm
+    oxide with relative permittivity 30. Table I also lists the residual surface resistance Rs, which has no vocabulary
+    entry and is not stored. XPS on reference samples gives the Nb2O5 fraction falling from about 61 percent after the
+    BCP flush to about 41 percent after the 600 C anneal while NbO rises to about 44 percent (Appendix E, not stored).
+  fabrication:
+    data_location: Sec. II (Methods), Appendices A, B, C and D, Table I caption
+    facility: KEK Cavity Fabrication Facility (surface treatment), machined by Ono-Denki and Top Seiko
+    base_film:
+      material: Nb
+      vendor_or_tool: Tokyo Denkai (Nb block)
+      details: Bulk cavities machined from a high-conductivity Nb block with RRR of 300 or more. The center stub of the
+        A series is machined only, that of the B series is finished by electrical discharge machining, which the paper
+        links to a low-Tc recast layer and a ten times lower untreated Qint.
+    post_treatment:
+      details: Steps differ per row of Table I (sub-device notes). The protocol is (1) bulk BCP removing about 100 um (HF
+        46 percent, HNO3 60 percent, H3PO4 85 percent at 1:1:1, 20 C for 12 min, 94 to 112 um by gauge), then ultrasonic
+        rinse in ultra-pure water for 15 min, (2) vacuum bake at 900 C for 3 h, (3) BCP flush of about 4 um (30 s at 20 C)
+        or a water-buffered BCP flush (HF, HNO3 and water, 25 s at about 23 C, or 1:1:2 at 5 C for 15 min removing 15 um),
+        and (4) optionally a vacuum anneal at 460 C or 600 C for 3 h. Cavities were then kept in air for days, except B2
+        after the 600 C anneal, which was vacuum sealed until 30 min before mounting. High-pressure rinsing and clean-room
+        assembly were omitted.
+    packaging:
+      enclosure: The coaxial cavity itself, cap absent or screwed on without indium, reflection port through an SMA pin
+      enclosure_material: other
+      magnetic_shield: true
+      details: Cavity inside a mu-metal shield at the mixing chamber.
+  sub_devices:
+  - {label: A1-none, physical: A1, attributes: {mode_freq_GHz: 5.5}, notes: 'No treatment (as machined)'}
+  - {label: A1-HT-c1, physical: A1, cooldown: 1, attributes: {mode_freq_GHz: 5.5}, notes: '100 um BCP + 900 C 3 h bake, cooldown 1'}
+  - {label: A1-HT-c2, physical: A1, cooldown: 2, attributes: {mode_freq_GHz: 5.5}, notes: '100 um BCP + 900 C 3 h bake, cooldown 2'}
+  - {label: A1-wf, physical: A1, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + water-buffered BCP flush'}
+  - {label: A1-wf2, physical: A1, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + two water-buffered BCP flushes (second at 5 C, 1:1:2, 15 min)'}
+  - {label: B1-HT, physical: B1, attributes: {mode_freq_GHz: 5.5}, notes: '100 um BCP + 900 C 3 h bake'}
+  - {label: B1-wf, physical: B1, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + water-buffered BCP flush'}
+  - {label: B1-wf-f-c1, physical: B1, cooldown: 1, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + wBCP flush + standard BCP flush, cooldown 1'}
+  - {label: B1-wf-f-c2, physical: B1, cooldown: 2, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + wBCP flush + standard BCP flush, cooldown 2'}
+  - {label: B1-wf-f-c3, physical: B1, cooldown: 3, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + wBCP flush + standard BCP flush, cooldown 3'}
+  - {label: A2-none, physical: A2, attributes: {mode_freq_GHz: 5.5}, notes: 'No treatment (as machined)'}
+  - {label: A2-f-c1, physical: A2, cooldown: 1, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + BCP flush, cooldown 1'}
+  - {label: A2-f-c2, physical: A2, cooldown: 2, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + BCP flush, cooldown 2'}
+  - {label: A2-460-c1, physical: A2, cooldown: 1, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + BCP flush + 460 C 3 h anneal, cooldown 1'}
+  - {label: A2-460-c2, physical: A2, cooldown: 2, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + BCP flush + 460 C 3 h anneal, cooldown 2'}
+  - {label: A2-460-c3, physical: A2, cooldown: 3, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + BCP flush + 460 C 3 h anneal, cooldown 3'}
+  - {label: A2-460-c4, physical: A2, cooldown: 4, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + BCP flush + 460 C 3 h anneal, cooldown 4'}
+  - {label: B2-none, physical: B2, attributes: {mode_freq_GHz: 5.5}, notes: 'No treatment (as machined, EDM-finished stub)'}
+  - {label: B2-f-c1, physical: B2, cooldown: 1, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + BCP flush, cooldown 1'}
+  - {label: B2-f-c2, physical: B2, cooldown: 2, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + BCP flush, cooldown 2'}
+  - {label: B2-600-c1, physical: B2, cooldown: 1, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + BCP flush + 600 C 3 h anneal, cooldown 1 (vacuum sealed until 30 min before mounting)'}
+  - {label: B2-600-c2, physical: B2, cooldown: 2, attributes: {mode_freq_GHz: 5.5}, notes: 'BCP + bake + BCP flush + 600 C 3 h anneal, cooldown 2 after 10 h air exposure'}
+measurements:
+- device: D1
+  quantity: T1
+  value: 88.3
+  unit: ms
+  statistic: best
+  data_location: Table I (B2, 600 C, cooldown 1), Abstract
+  labels: [B2-600-c1]
+  conditions: {temperature_mK: 20}
+  notes: Internal photon lifetime tau_int at base temperature below 20 mK. The abstract rounds it to about 90 ms.
+- device: D1
+  quantity: Qi_LP
+  value: 3.03e+9
+  unit: '1'
+  statistic: best
+  data_location: Table I (B2, 600 C, cooldown 1)
+  labels: [B2-600-c1]
+  conditions: {temperature_mK: 20}
+  notes: Internal Q below 20 mK. The table does not give a photon number per row, the text calls it the single-photon level.
+- device: D1
+  quantity: Qi_SP
+  value: 3.0e+9
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract
+  labels: [B2-600-c1, B2-600-c2]
+  conditions: {temperature_mK: 20, photon_number: 1}
+  notes: The abstract writes greater than or about 3e9 at the single-photon level below 20 mK after the mid-temperature
+    anneal.
+- device: D1
+  quantity: Qi_SP
+  value: 3.0e+9
+  unit: '1'
+  statistic: single
+  qualifier: '~'
+  data_location: Sec. III, Fig. 1c upper inset
+  labels: [B2-600-c2]
+  conditions: {temperature_mK: 20}
+  notes: Circle fit of the S11 spectrum of B2 after the 600 C anneal and 10 h of air exposure (second cooldown). Table I
+    lists 2.64e9 for this cooldown. The text says the TLS fit approaches about 3e9 at the single-photon level.
+- device: D1
+  quantity: Qc
+  value: 1.7e+10
+  unit: '1'
+  statistic: single
+  qualifier: '~'
+  data_location: Sec. III, Fig. 1c upper inset
+  labels: [B2-600-c2]
+  conditions: {temperature_mK: 20}
+  notes: External Q (Qext about 17e9) from the same circle fit, undercoupled.
+- device: D1
+  quantity: T1
+  value: 141
+  unit: ms
+  statistic: single
+  qualifier: '~'
+  data_location: Sec. III, Fig. 1c lower inset
+  labels: [B2-600-c2]
+  conditions: {temperature_mK: 20}
+  notes: Internal decay time at high photon number from a ring-down without the TWPA (total decay about 110 ms), with the
+    external part removed by the authors using Qext.
+- device: D1
+  quantity: T1
+  value: 80
+  unit: ms
+  statistic: single
+  qualifier: '~'
+  data_location: Sec. III, Fig. 1c lower inset
+  labels: [B2-600-c2]
+  conditions: {temperature_mK: 20}
+  notes: Internal decay time at low photon number from a ring-down with the TWPA (total decay about 70 ms), external part
+    removed by the authors using Qext.
+- device: D1
+  quantity: f_res
+  value: 5.5
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. II (Methods)
+  notes: Lambda/4 mode frequency set by the 12.0 mm stub, stated as about 5.5 GHz. No per-cavity frequency given.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi_LP
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [A1-none, 3.29e+7]
+  - [A1-HT-c1, 3.58e+8]
+  - [A1-HT-c2, 3.31e+8]
+  - [A1-wf, 4.55e+8]
+  - [A1-wf2, 1.15e+9]
+  - [B1-HT, 1.5e+8]
+  - [B1-wf, 6.63e+8]
+  - [B1-wf-f-c1, 8.71e+8]
+  - [B1-wf-f-c2, 8.28e+8]
+  - [B1-wf-f-c3, 5.38e+8]
+  - [A2-none, 4.87e+7]
+  - [A2-f-c1, 9.17e+8]
+  - [A2-f-c2, 7.84e+8]
+  - [A2-460-c1, 1.22e+9]
+  - [A2-460-c2, 1.18e+9]
+  - [A2-460-c3, 1.25e+9]
+  - [A2-460-c4, 1.24e+9]
+  - [B2-none, 6.31e+6]
+  - [B2-f-c1, 1.14e+9]
+  - [B2-f-c2, 2.86e+8]
+  - [B2-600-c1, 3.03e+9]
+  - [B2-600-c2, 2.64e+9]
+  method: table
+  data_location: Table I (T < 20 mK, Qint column, printed in units of 1e6)
+  conditions: {temperature_mK: 20}
+  notes: Internal Q at base temperature below 20 mK. Photon number per row not stated.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: ms
+  columns: [label, value]
+  points:
+  - [A1-none, 0.969]
+  - [A1-HT-c1, 10.5]
+  - [A1-HT-c2, 9.67]
+  - [A1-wf, 13.3]
+  - [A1-wf2, 33.5]
+  - [B1-HT, 4.4]
+  - [B1-wf, 19.4]
+  - [B1-wf-f-c1, 25.4]
+  - [B1-wf-f-c2, 24.2]
+  - [B1-wf-f-c3, 15.7]
+  - [A2-none, 1.43]
+  - [A2-f-c1, 26.7]
+  - [A2-f-c2, 22.9]
+  - [A2-460-c1, 35.6]
+  - [A2-460-c2, 34.5]
+  - [A2-460-c3, 36.6]
+  - [A2-460-c4, 36]
+  - [B2-none, 0.185]
+  - [B2-f-c1, 33.3]
+  - [B2-f-c2, 8.32]
+  - [B2-600-c1, 88.3]
+  - [B2-600-c2, 77]
+  method: table
+  data_location: Table I (T < 20 mK, tau_int column)
+  conditions: {temperature_mK: 20}
+  notes: Internal photon lifetime as printed.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: Qi
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [A1-none, 6.09e+7]
+  - [A1-HT-c1, 1.23e+7]
+  - [A1-HT-c2, 1.27e+7]
+  - [A1-wf2, 4.59e+9]
+  - [B1-HT, 1.76e+7]
+  - [B1-wf-f-c1, 4.59e+9]
+  - [B1-wf-f-c2, 4.11e+9]
+  - [B1-wf-f-c3, 1.19e+9]
+  - [A2-none, 9.74e+7]
+  - [A2-f-c1, 1.89e+9]
+  - [A2-f-c2, 1.87e+9]
+  - [A2-460-c2, 2.39e+9]
+  - [B2-f-c1, 5.57e+9]
+  - [B2-f-c2, 3.77e+8]
+  - [B2-600-c1, 3.19e+9]
+  - [B2-600-c2, 2.61e+7]
+  method: table
+  data_location: Table I (T = 1.2 K, Qint column, printed in units of 1e6)
+  conditions: {temperature_mK: 1200}
+  notes: Internal Q at 1.2 K, rows printed with a dash are left out. The B2 600 C cooldown-2 entry (26.1e6 with Rs 74.2
+    nOhm) does not fit the pattern of the other rows (Rs about G/Q would need a Q near 2.6e9), so it may be a misprint, and
+    it is stored as printed. The temperature-sweep figures were taken at about 1e4 photons.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [A1-none, 1.43e-8]
+  - [A1-HT-c1, 1.15e-9]
+  - [A1-HT-c2, 1.85e-10]
+  - [A1-wf, 2.93e-10]
+  - [A1-wf2, 6.39e-10]
+  - [B1-wf, 9.68e-10]
+  - [B1-wf-f-c1, 9.93e-10]
+  - [B1-wf-f-c2, 1.06e-9]
+  - [B1-wf-f-c3, 1.19e-9]
+  - [A2-none, 4.31e-10]
+  - [A2-f-c1, 9.62e-10]
+  - [A2-f-c2, 1.22e-9]
+  - [A2-460-c1, 4.85e-10]
+  - [A2-460-c2, 4.98e-10]
+  - [A2-460-c3, 4.67e-10]
+  - [A2-460-c4, 4.90e-10]
+  - [B2-none, 1.32e-8]
+  - [B2-f-c1, 6.13e-9]
+  - [B2-f-c2, 1.61e-9]
+  - [B2-600-c1, 2.10e-10]
+  - [B2-600-c2, 1.82e-10]
+  method: table
+  data_location: Table I (TLS fit, F delta0_TLS column)
+  conditions: {temperature_mK: 20}
+  notes: Product of the TLS filling factor and the zero-temperature single-photon TLS loss tangent, from the photon-number
+    dependence of Qint below 20 mK (standard TLS model with tanh factor). Whole mode, not the oxide alone. Not given for
+    B1 after BCP and bake.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: Q_other
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [A1-none, 4.23e+7]
+  - [A1-HT-c1, 5.33e+8]
+  - [A1-HT-c2, 3.49e+8]
+  - [A1-wf, 5.26e+9]
+  - [A1-wf2, 3.05e+9]
+  - [B1-wf, 1.81e+9]
+  - [B1-wf-f-c1, 6.50e+9]
+  - [B1-wf-f-c2, 5.27e+9]
+  - [B1-wf-f-c3, 1.46e+9]
+  - [A2-none, 4.98e+7]
+  - [A2-f-c1, 4.92e+9]
+  - [A2-f-c2, 4.60e+9]
+  - [A2-460-c1, 2.90e+9]
+  - [A2-460-c2, 3.22e+9]
+  - [A2-460-c3, 2.86e+9]
+  - [A2-460-c4, 2.80e+9]
+  - [B2-none, 6.84e+6]
+  - [B2-f-c1, 3.56e+9]
+  - [B2-f-c2, 5.08e+8]
+  - [B2-600-c1, 7.41e+9]
+  - [B2-600-c2, 4.77e+9]
+  method: table
+  data_location: Table I (TLS fit, Qres column)
+  conditions: {temperature_mK: 20}
+  notes: Residual (non-TLS) Q from the same fit. The Fig. 1c fit of B2 after the 600 C anneal also gives nc 2.0e6 and
+    beta 0.34 (no vocabulary entries).
+- id: S6
+  device: D1
+  kind: sweep
+  label: B2-600-c2
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [344, 2.786e+9]
+  - [513, 2.519e+9]
+  - [1.05e+3, 2.745e+9]
+  - [1.75e+3, 2.643e+9]
+  - [3.07e+3, 2.614e+9]
+  - [5.34e+3, 2.593e+9]
+  - [9.78e+3, 2.629e+9]
+  - [1.72e+4, 2.631e+9]
+  - [3.17e+4, 2.659e+9]
+  - [5.78e+4, 2.706e+9]
+  - [1.08e+5, 2.807e+9]
+  - [1.95e+5, 2.835e+9]
+  - [3.54e+5, 2.864e+9]
+  - [6.32e+5, 2.849e+9]
+  - [1.14e+6, 2.860e+9]
+  - [2.07e+6, 2.864e+9]
+  - [3.95e+6, 3.048e+9]
+  - [7.29e+6, 3.120e+9]
+  - [1.34e+7, 3.153e+9]
+  - [2.46e+7, 3.217e+9]
+  - [4.61e+7, 3.350e+9]
+  - [8.32e+7, 3.324e+9]
+  - [1.58e+8, 3.506e+9]
+  - [2.89e+8, 3.533e+9]
+  - [5.42e+8, 3.679e+9]
+  - [9.92e+8, 3.707e+9]
+  - [1.84e+9, 3.801e+9]
+  - [3.4e+9, 3.909e+9]
+  - [6.17e+9, 3.973e+9]
+  - [1.13e+10, 4.007e+9]
+  - [2.04e+10, 4.078e+9]
+  - [3.71e+10, 4.109e+9]
+  - [6.71e+10, 4.130e+9]
+  - [1.22e+11, 4.188e+9]
+  - [2.2e+11, 4.252e+9]
+  - [3.86e+11, 4.131e+9]
+  - [7.22e+11, 4.381e+9]
+  - [1.33e+12, 4.447e+9]
+  - [2.34e+12, 4.430e+9]
+  - [4.3e+12, 4.491e+9]
+  - [7.74e+12, 4.487e+9]
+  - [1.41e+13, 4.644e+9]
+  method: digitized
+  digitization: {figure: Fig. 1c (PNA CW, open circles), tool: 'marker centres read from the vector paths of the arXiv PDF (pdftocairo SVG), axes calibrated on the tick marks', page: 3}
+  data_location: Fig. 1c
+  conditions: {temperature_mK: 20}
+  notes: Qint vs average photon number from S11 spectra for B2 after the 600 C anneal, second cooldown after 10 h of air.
+    42 markers, error bars not stored.
+- id: S7
+  device: D1
+  kind: sweep
+  label: B2-600-c2
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [8.59e+7, 3.388e+9]
+  - [1.47e+8, 3.671e+9]
+  - [2.79e+8, 3.535e+9]
+  - [5.08e+8, 3.307e+9]
+  - [9.27e+8, 3.415e+9]
+  - [1.64e+9, 3.523e+9]
+  - [3.04e+9, 3.494e+9]
+  - [5.08e+9, 3.694e+9]
+  - [9.38e+9, 3.690e+9]
+  - [1.6e+10, 3.651e+9]
+  - [2.78e+10, 3.868e+9]
+  - [4.72e+10, 3.884e+9]
+  - [8.2e+10, 3.928e+9]
+  - [1.36e+11, 3.989e+9]
+  - [2.27e+11, 4.171e+9]
+  - [3.81e+11, 4.158e+9]
+  - [6.27e+11, 4.209e+9]
+  - [1.04e+12, 4.249e+9]
+  - [1.67e+12, 4.416e+9]
+  - [2.74e+12, 4.473e+9]
+  - [4.44e+12, 4.426e+9]
+  - [7.1e+12, 4.573e+9]
+  - [1.12e+13, 4.749e+9]
+  - [1.78e+13, 4.786e+9]
+  - [2.84e+13, 4.685e+9]
+  - [4.7e+13, 4.480e+9]
+  method: digitized
+  digitization: {figure: Fig. 1c (ring-down without TWPA, magenta), tool: 'marker centres read from the vector paths of the arXiv PDF (pdftocairo SVG), axes calibrated on the tick marks', page: 3}
+  data_location: Fig. 1c
+  conditions: {temperature_mK: 20}
+  notes: Qint from ring-down measurements without the TWPA (high photon numbers), same cavity and cooldown as S6. 26 markers.
+- id: S8
+  device: D1
+  kind: sweep
+  label: B2-600-c2
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [2.22e+6, 3.415e+9]
+  - [4.53e+6, 2.828e+9]
+  - [9.03e+6, 2.939e+9]
+  - [1.79e+7, 2.877e+9]
+  - [3.54e+7, 2.994e+9]
+  - [6.94e+7, 2.950e+9]
+  - [1.39e+8, 2.964e+9]
+  - [2.85e+8, 2.816e+9]
+  method: digitized
+  digitization: {figure: Fig. 1c (ring-down with TWPA, orange), tool: 'marker centres read from the vector paths of the arXiv PDF (pdftocairo SVG), axes calibrated on the tick marks', page: 3}
+  data_location: Fig. 1c
+  conditions: {temperature_mK: 20}
+  notes: Qint from ring-down measurements with the TWPA (lower photon numbers), same cavity and cooldown as S6. 8 markers.
+- id: S9
+  device: D1
+  kind: sweep
+  label: A2-460-c1
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [12.1, 1.217e+9]
+  - [23, 1.284e+9]
+  - [25, 1.337e+9]
+  - [41.1, 1.254e+9]
+  - [66.1, 1.196e+9]
+  - [127, 1.248e+9]
+  - [199, 1.186e+9]
+  - [354, 1.155e+9]
+  - [695, 1.255e+9]
+  - [1.18e+3, 1.221e+9]
+  - [2.1e+3, 1.217e+9]
+  - [2.2e+3, 1.267e+9]
+  - [3.74e+3, 1.225e+9]
+  - [6.4e+3, 1.198e+9]
+  - [1.22e+4, 1.259e+9]
+  - [2.24e+4, 1.277e+9]
+  - [3.92e+4, 1.265e+9]
+  - [7.16e+4, 1.280e+9]
+  - [1.35e+5, 1.332e+9]
+  - [2.52e+5, 1.392e+9]
+  - [4.51e+5, 1.380e+9]
+  - [8.41e+5, 1.423e+9]
+  - [1.56e+6, 1.455e+9]
+  - [2.91e+6, 1.496e+9]
+  - [5.56e+6, 1.578e+9]
+  - [1.06e+7, 1.655e+9]
+  - [2.03e+7, 1.755e+9]
+  - [3.84e+7, 1.832e+9]
+  - [7.24e+7, 1.909e+9]
+  - [1.36e+8, 1.987e+9]
+  - [2.6e+8, 2.095e+9]
+  - [4.77e+8, 2.133e+9]
+  - [8.79e+8, 2.183e+9]
+  - [1.65e+9, 2.279e+9]
+  - [3.0e+9, 2.311e+9]
+  - [5.46e+9, 2.339e+9]
+  - [5.62e+9, 2.412e+9]
+  - [1.04e+10, 2.482e+9]
+  - [1.91e+10, 2.561e+9]
+  - [3.46e+10, 2.597e+9]
+  - [6.21e+10, 2.610e+9]
+  - [1.13e+11, 2.659e+9]
+  - [2.05e+11, 2.696e+9]
+  - [3.58e+11, 2.638e+9]
+  - [6.39e+11, 2.650e+9]
+  method: digitized
+  digitization: {figure: Fig. 4 (cooldown 1), tool: 'marker centres read from the vector paths of the arXiv PDF (pdftocairo SVG), axes calibrated on the tick marks', page: 5}
+  data_location: Fig. 4
+  conditions: {temperature_mK: 20}
+  notes: Qint vs average photon number from VNA S11 spectra for A2 after the 460 C anneal, cooldown 1 (about 2 h of air
+    between cooldowns).
+- id: S10
+  device: D1
+  kind: sweep
+  label: A2-460-c2
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [2.5, 1.191e+9]
+  - [6.84, 1.083e+9]
+  - [14.5, 1.224e+9]
+  - [22.7, 1.124e+9]
+  - [42.2, 1.156e+9]
+  - [76.7, 1.184e+9]
+  - [88.5, 1.322e+9]
+  - [152, 1.287e+9]
+  - [253, 1.212e+9]
+  - [443, 1.207e+9]
+  - [775, 1.204e+9]
+  - [1.42e+3, 1.231e+9]
+  - [2.82e+3, 1.324e+9]
+  - [5.16e+3, 1.345e+9]
+  - [8.46e+3, 1.276e+9]
+  - [1.51e+4, 1.277e+9]
+  - [2.84e+4, 1.333e+9]
+  - [4.9e+4, 1.301e+9]
+  - [9.13e+4, 1.341e+9]
+  - [1.64e+5, 1.356e+9]
+  - [3.08e+5, 1.418e+9]
+  - [5.45e+5, 1.397e+9]
+  - [1.03e+6, 1.469e+9]
+  - [1.87e+6, 1.481e+9]
+  - [3.48e+6, 1.530e+9]
+  - [6.6e+6, 1.614e+9]
+  - [1.24e+7, 1.686e+9]
+  - [2.35e+7, 1.771e+9]
+  - [4.44e+7, 1.862e+9]
+  - [8.25e+7, 1.927e+9]
+  - [1.53e+8, 1.990e+9]
+  - [2.84e+8, 2.057e+9]
+  - [5.31e+8, 2.148e+9]
+  - [9.8e+8, 2.213e+9]
+  - [1.83e+9, 2.309e+9]
+  - [3.33e+9, 2.359e+9]
+  - [6.17e+9, 2.448e+9]
+  - [6.22e+9, 2.469e+9]
+  - [1.14e+10, 2.539e+9]
+  - [2.04e+10, 2.551e+9]
+  - [3.71e+10, 2.601e+9]
+  - [6.95e+10, 2.734e+9]
+  - [1.23e+11, 2.727e+9]
+  - [2.21e+11, 2.745e+9]
+  - [3.84e+11, 2.676e+9]
+  - [7.1e+11, 2.788e+9]
+  method: digitized
+  digitization: {figure: Fig. 4 (cooldown 2), tool: 'marker centres read from the vector paths of the arXiv PDF (pdftocairo SVG), axes calibrated on the tick marks', page: 5}
+  data_location: Fig. 4
+  conditions: {temperature_mK: 20}
+  notes: Qint vs average photon number from VNA S11 spectra for A2 after the 460 C anneal, cooldown 2 (about 2 h of air
+    between cooldowns).
+- id: S11
+  device: D1
+  kind: sweep
+  label: A2-460-c3
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [715, 1.238e+9]
+  - [1.29e+3, 1.246e+9]
+  - [2.37e+3, 1.276e+9]
+  - [4.17e+3, 1.254e+9]
+  - [7.57e+3, 1.277e+9]
+  - [1.37e+4, 1.291e+9]
+  - [2.5e+4, 1.314e+9]
+  - [4.51e+4, 1.323e+9]
+  - [8.25e+4, 1.353e+9]
+  - [1.5e+5, 1.372e+9]
+  - [2.75e+5, 1.393e+9]
+  - [5.15e+5, 1.444e+9]
+  - [9.22e+5, 1.458e+9]
+  - [9.97e+5, 1.539e+9]
+  - [1.74e+6, 1.527e+9]
+  - [3.2e+6, 1.554e+9]
+  - [6.02e+6, 1.618e+9]
+  - [1.11e+7, 1.651e+9]
+  - [2.08e+7, 1.719e+9]
+  - [3.9e+7, 1.785e+9]
+  - [7.27e+7, 1.850e+9]
+  - [1.34e+8, 1.896e+9]
+  - [2.51e+8, 1.967e+9]
+  - [4.66e+8, 2.037e+9]
+  - [8.9e+8, 2.168e+9]
+  - [1.58e+9, 2.149e+9]
+  - [2.94e+9, 2.230e+9]
+  - [5.29e+9, 2.239e+9]
+  - [9.66e+9, 2.288e+9]
+  - [1.79e+10, 2.376e+9]
+  - [3.18e+10, 2.363e+9]
+  - [5.92e+10, 2.467e+9]
+  - [1.05e+11, 2.460e+9]
+  - [1.96e+11, 2.566e+9]
+  - [3.42e+11, 2.500e+9]
+  - [6.42e+11, 2.636e+9]
+  - [1.13e+12, 2.607e+9]
+  - [2.11e+12, 2.731e+9]
+  method: digitized
+  digitization: {figure: Fig. 4 (cooldown 3), tool: 'marker centres read from the vector paths of the arXiv PDF (pdftocairo SVG), axes calibrated on the tick marks', page: 5}
+  data_location: Fig. 4
+  conditions: {temperature_mK: 20}
+  notes: Qint vs average photon number from VNA S11 spectra for A2 after the 460 C anneal, cooldown 3 (about 2 h of air
+    between cooldowns).
+- id: S12
+  device: D1
+  kind: sweep
+  label: A2-460-c4
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [2.37e+3, 1.263e+9]
+  - [4.09e+3, 1.237e+9]
+  - [7.08e+3, 1.207e+9]
+  - [1.29e+4, 1.236e+9]
+  - [2.28e+4, 1.217e+9]
+  - [4.24e+4, 1.265e+9]
+  - [7.67e+4, 1.280e+9]
+  - [1.38e+5, 1.279e+9]
+  - [2.63e+5, 1.357e+9]
+  - [4.84e+5, 1.383e+9]
+  - [9.25e+5, 1.462e+9]
+  - [1.73e+6, 1.514e+9]
+  - [3.1e+6, 1.501e+9]
+  - [5.94e+6, 1.588e+9]
+  - [1.13e+7, 1.670e+9]
+  - [2.1e+7, 1.714e+9]
+  - [4.01e+7, 1.818e+9]
+  - [7.44e+7, 1.865e+9]
+  - [1.39e+8, 1.941e+9]
+  - [2.56e+8, 1.984e+9]
+  - [4.85e+8, 2.093e+9]
+  - [9.29e+8, 2.236e+9]
+  - [1.64e+9, 2.199e+9]
+  - [3.07e+9, 2.301e+9]
+  - [5.52e+9, 2.313e+9]
+  - [1.02e+10, 2.388e+9]
+  - [1.81e+10, 2.368e+9]
+  - [3.41e+10, 2.509e+9]
+  - [6.09e+10, 2.504e+9]
+  - [1.08e+11, 2.497e+9]
+  - [1.96e+11, 2.531e+9]
+  - [3.58e+11, 2.595e+9]
+  - [6.68e+11, 2.716e+9]
+  method: digitized
+  digitization: {figure: Fig. 4 (cooldown 4), tool: 'marker centres read from the vector paths of the arXiv PDF (pdftocairo SVG), axes calibrated on the tick marks', page: 5}
+  data_location: Fig. 4
+  conditions: {temperature_mK: 20}
+  notes: Qint vs average photon number from VNA S11 spectra for A2 after the 460 C anneal, cooldown 4 (about 2 h of air
+    between cooldowns).
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  shielding: [mu_metal]
+  data_location: Fig. 6 and caption, Fig. 1d, Appendix D
+  details: Dilution refrigerator below 20 mK, make not stated. Attenuators are drawn on the plate lines (4 K, 1 K and 20
+    mK, with 1 K taken as still and 20 mK as mixing chamber), and parts drawn below the 20 mK line are put on the mixing
+    chamber. The reflected signal is routed by a cryogenic MW switch (Radiall R577433002) either through a 4-12 GHz
+    circulator, a -20 dB directional coupler for the TWPA pump, the Silent Waves Carthago TWPA (+20 dB, in its own
+    mu-metal shield, flux from an ADCMT 6166 source through an RC filter at 4 K and a 1.9 MHz low-pass filter) and a
+    double 4-12 GHz isolator, or around it for high-power measurements. The two paths rejoin before the output filters.
+    Pump from an Agilent E8267C, spectra from an Agilent N5232A PNA-L, time-domain data with a Quantum Machines OPX+ and
+    Octave.
+  lines:
+  - role: readout_input
+    label: Signal Input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: highpass_filter, details: 4 GHz cutoff as drawn}
+    - {stage: mxc, part: circulator, details: 4-8 GHz}
+  - role: pump
+    label: TWPA Pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+  - role: output
+    label: Signal Output
+    parts:
+    - {stage: mxc, part: circulator, details: '4-8 GHz, shared with the input'}
+    - {stage: mxc, part: switch, model: Radiall R577433002}
+    - {stage: mxc, part: circulator, optional: true, details: '4-12 GHz, TWPA branch only'}
+    - {stage: mxc, part: directional_coupler, dB: 20, optional: true, details: 'Pump injection, TWPA branch only'}
+    - {stage: mxc, part: twpa, gain_dB: 20, model: Silent Waves The Carthago, optional: true, details: Used for low-power measurements}
+    - {stage: mxc, part: isolator, count: 2, optional: true, details: '4-12 GHz, TWPA branch only'}
+    - {stage: mxc, part: highpass_filter, details: 4 GHz cutoff as drawn}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: ir_filter}
+    - {stage: 4K, part: isolator}
+    - {stage: 4K, part: hemt, gain_dB: 35, model: LNF}
+  - role: flux
+    label: DC bias
+    details: Current for the TWPA flux magnet
+    parts:
+    - {stage: 4K, part: lowpass_filter, details: RC filter}
+    - {stage: mxc, part: lowpass_filter, details: 1.9 MHz cutoff as drawn}
+pending_figures:
+- {figure: Fig. 2, what: Qint vs temperature 10 mK to 2 K for A2 and B2 after bake and flush and after 460 or 600 C anneal with TLS fits at about 1e4 photons}
+- {figure: Fig. 3, what: Fractional frequency shift and Qint vs temperature for B2 over cooldowns before and after the 600 C anneal}
+- {figure: Fig. 8, what: Qint vs temperature to 2.5 K for A1 B1 A2 and B2 after each treatment step with TLS fits}
+- {figure: Fig. 1c lower inset, what: Ring-down photon number vs time with and without TWPA for B2}

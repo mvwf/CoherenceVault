@@ -1,0 +1,145 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: schlor2019correlating
+institution: Karlsruhe Institute of Technology (sample from NIST)
+key_variable: Long-term interleaved T1, Ramsey and frequency fluctuations of one fixed-frequency transmon
+curation:
+  source_read: arXiv:1901.05352v2 PDF (sha 2f4e1636), full text and appendices A to H, downloaded from arXiv (library had
+    no copy)
+  source_version: arXiv:1901.05352v2
+  tier: B
+  curated_by: Claude (intake pass, intake batch 7)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: TiN
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 4.75
+  freq_GHz_max: 4.75
+  n_devices: 1
+  notes: One non-tunable transmon provided by NIST and described in an earlier paper (Schneider et al., ref. 39). It was
+    measured repeatedly over two years starting about one year after fabrication, with no aging seen. T1, Ramsey T2R and
+    the qubit frequency were taken simultaneously with an interleaved pulse pattern, one point per about 10 s of
+    averaging. The frequency switches telegraph-like by 5 to 140 kHz, which the authors attribute to a few TLS near the
+    capacitor film edges coupled to thermal fluctuators. The PSD of the frequency noise over 47 h fits a single
+    Lorentzian (switching rate about 1 mHz) on a 1/f background with exponent about 1.1. In Appendix E the authors
+    estimate a dominant-TLS density of 50 per GHz and 0.3 per GHz um2 from a coupling model, which is not stored because
+    it is a model estimate, not a TLS count from spectroscopy. In-plane fields up to 1 mT changed neither coherence nor
+    frequency stability.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    regime: EJ/EC 78
+    details: Al-AlOx-Al junction shunted by coplanar 40 nm TiN capacitor films, capacitively coupled to a microstrip
+      readout resonator at 8.57 GHz. Total qubit capacitance 120 fF as used in Appendix E. Details are in ref. 39.
+    data_location: Main text p. 2, Appendix A, Appendix E
+  fabrication:
+    data_location: Main text p. 2, Appendix A, Acknowledgements
+    facility: NIST Boulder (sample provided by M. Sandberg and M. Vissers)
+    base_film:
+      material: TiN
+      thickness_nm: 40
+    junction:
+      stack: Al/AlOx/Al
+      details: The paper does not describe the junction process and refers to ref. 39 for the sample. Appendix E assumes
+        a barrier thickness of about 1.8 nm from ref. 44.
+    packaging:
+      enclosure: Aluminum housing (a copper housing in the first cooldown only)
+      enclosure_material: al
+      magnetic_shield: true
+      details: Always inside a Cryoperm shield. The authors saw no systematic change between the copper and aluminum
+        housings. The measurements in the paper used the aluminum housing.
+measurements:
+- device: D1
+  quantity: T1
+  value: 12
+  unit: us
+  statistic: min
+  data_location: Appendix A
+  conditions: {temperature_mK: 20}
+  notes: Lowest T1 seen over all cooldowns.
+- device: D1
+  quantity: T1
+  value: 80
+  unit: us
+  statistic: max
+  data_location: Appendix A
+  conditions: {temperature_mK: 20}
+  notes: Highest T1 seen over all cooldowns.
+- device: D1
+  quantity: T2R
+  value: 4
+  unit: us
+  statistic: min
+  data_location: Appendix A
+  conditions: {temperature_mK: 20}
+  notes: Lowest Ramsey T2R over all cooldowns.
+- device: D1
+  quantity: T2R
+  value: 90
+  unit: us
+  statistic: max
+  data_location: Appendix A
+  conditions: {temperature_mK: 20}
+  notes: Highest Ramsey T2R over all cooldowns, not necessarily in the same trace as the highest T1.
+- device: D1
+  quantity: f01
+  value: 4.75
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2
+- device: D1
+  quantity: EJ_EC
+  value: 78
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 2
+- device: D1
+  quantity: f_readout
+  value: 8.57
+  unit: GHz
+  statistic: single
+  data_location: Appendix A
+- device: D1
+  quantity: C_sigma
+  value: 120
+  unit: fF
+  statistic: reported
+  data_location: Appendix E
+  notes: Total qubit capacitance used in the TLS coupling estimate. The paper does not say whether it is designed or
+    simulated.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Liquid 4He cooled 3He/4He dilution refrigerator
+  shielding: [cryoperm]
+  data_location: Appendix A
+  details: Base temperature below 20 mK with thermal stability of 1 mK. The 70 dB input total includes 10 dB of overall
+    cable loss, which is not a listed part. The paper places the band-pass filter before the first amplifier at 4 K
+    without naming its stage, and does not name the amplifier type.
+  lines:
+  - role: input
+    label: input
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20, details: Stated as the 100 mK stage}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: not_stated, part: bandpass_filter, details: 6.3 to 15 GHz}
+    - {stage: 4K, part: amplifier, details: "First amplification stage, type not stated"}
+pending_figures:
+- {figure: Fig. 1b, what: "T1, T2R and qubit frequency shift against time over 19 h"}
+- {figure: Fig. 2a, what: "Cross-correlation of frequency fluctuation strength with relaxation and dephasing rates"}
+- {figure: Fig. 2b, what: "Pure dephasing time against Ramsey detuning, one cooldown"}
+- {figure: Fig. 2c, what: "Pure dephasing time against Ramsey detuning for a stable cooldown, with binned frequency variances"}
+- {figure: Fig. 3, what: "Power spectral density of qubit frequency fluctuations over 47 h with Lorentzian plus 1/f fit"}
+- {figure: Fig. 4, what: "Pure dephasing time against frequency shift and fluctuation strength for the Fig. 1b data"}
+- {figure: Fig. 5, what: "Time trace and cross-correlations of the cooldown with large frequency changes"}
+- {figure: Fig. 6, what: "Time trace and cross-correlations of the following, more stable cooldown"}

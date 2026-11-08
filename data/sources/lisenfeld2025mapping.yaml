@@ -1,0 +1,195 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: lisenfeld2025mapping
+institution: Karlsruhe Institute of Technology (Physikalisches Institut)
+key_variable: Positions of surface TLS on a transmon mapped with four on-chip DC gate electrodes
+curation:
+  source_read: Full text of arXiv:2511.05365v2 (sha 0de69b49) with its appended supplementary notes A to G, downloaded
+    from arXiv (the lab library held no copy)
+  source_version: arXiv:2511.05365v2
+  tier: B
+  curated_by: Claude (intake batch 8)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan bridge, 3-angle shadow evaporation with shorted stray junctions
+  n_devices: 1
+  notes: One Xmon-style transmon (cross-shaped island, DC-SQUID to ground) surrounded by four on-chip DC gate electrodes
+    (alpha to delta) used to tune surface TLS with local electric fields. T1 was 5 to 8 us at 5 to 5.5 GHz. The authors
+    estimate that capacitive loss into the four nearby gate electrodes limits T1 to about 5 us at 5 GHz, and say that
+    similar qubits without gate electrodes reached 10 to 20 us. Simulated island capacitance to ground 84 fF and to each
+    electrode 0.24 to 0.29 fF (Table S1, Ansys Maxwell).
+  qubit:
+    tunability: flux_tunable
+    junction_config: symmetric_squid
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    details: Xmon design after Barends et al. 2013, with a DC-SQUID of two junctions of about 0.08 um2 (260 x 310 nm) each,
+      and four gate electrodes placed close to the island. The supplement treats the two junctions as identical (each
+      about 23 nA). Flux line for z-control and a readout resonator near 7.8 GHz.
+    data_location: Methods (Qubit sample), Fig. 1, Supplementary Note A, Table S1
+  fabrication:
+    data_location: Methods (Qubit sample), Supplementary Note A
+    substrate:
+      material: sapphire
+      thickness_um: 500
+      preparation: [piranha, oxygen_plasma, in_situ_bake]
+      anneal_C: 200
+      details: 3 inch wafers, 10 min piranha and 10 min oxygen plasma, then baked at 200 C for 2 h in the evaporator after
+        pumping overnight.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 100
+      vendor_or_tool: Plassys e-beam evaporator
+      details: Typical background pressure 1.4e-7 mbar. Oxidized for 10 min at 30 mbar O2 before venting. Wafer diced into
+        2 x 2 cm pieces under protective S1818 resist and cleaned in DMSO at 90 C without ultrasound.
+    patterning:
+      lithography: contact_optical
+      etch: dry_chlorine
+      details: S1805 resist exposed through a photomask and developed in AZ developer. Al dry etched for 1 min in an Ar, Cl
+        and O2 plasma, then stripped in DMSO at 90 C for 2 to 3 h right away to avoid chlorine corrosion. Ground plane,
+        resonators, island, flux lines and gate electrodes are made in this step.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys e-beam evaporator
+      details: Three-angle shadow evaporation through a Dolan bridge in which the unwanted stray junctions are shorted,
+        following Bilmes et al. 2021 (ref. 43). The junctions and their leads are made by lift-off. No oxidation recipe is
+        given for the barrier.
+    post_treatment:
+      steps: [other, solvent_clean]
+      details: Oxidation in 30 mbar of clean O2 in the evaporator chamber to reduce junction aging, then a final DMSO clean
+        at 90 C with ultrasound. Diced into 6 x 6 mm chips.
+measurements:
+- device: D1
+  quantity: T1
+  value: 8
+  unit: us
+  statistic: max_single
+  data_location: Table S1, Methods (Qubit sample)
+  notes: Largest observed T1 over the operating range of 5 to 5.5 GHz. Supplementary Note C calls about 8 us the observed
+    average T1, which disagrees with Table S1.
+  conditions: {temperature_mK: 30}
+- device: D1
+  quantity: T1
+  value: 5
+  unit: us
+  statistic: time_avg
+  data_location: Table S1
+  notes: T1 averaged over qubit frequency (one qubit), as Table S1 defines it. The Methods give T1 between 5 and 8 us at 5
+    to 5.5 GHz.
+  conditions: {temperature_mK: 30}
+- device: D1
+  quantity: f01
+  value: 5.56
+  unit: GHz
+  statistic: reported
+  data_location: Table S1
+  conditions: {flux_Phi0: 0}
+  notes: Maximum qubit frequency, at zero flux.
+- device: D1
+  quantity: f_readout
+  value: 7.83
+  unit: GHz
+  statistic: reported
+  data_location: Table S1
+  notes: Readout resonator frequency at the maximum qubit frequency.
+- device: D1
+  quantity: EC
+  value: 229
+  unit: MHz
+  statistic: reported
+  data_location: Table S1
+- device: D1
+  quantity: EJ
+  value: 23.4
+  unit: GHz
+  statistic: reported
+  data_location: Table S1
+- device: D1
+  quantity: Rn
+  value: 14.5
+  unit: kOhm
+  statistic: mean
+  data_location: Table S1
+  notes: Room-temperature resistance of a single junction, an average of four-point measurements. The two-junction SQUID
+    is given as 7.25 kOhm.
+- device: D1
+  quantity: Ic
+  value: 23
+  unit: nA
+  statistic: reported
+  data_location: Table S1, Supplementary Note C
+  notes: Critical current of a single junction. Table S1 also gives a critical current density of 285 nA/um2, not stored
+    because the vocabulary has no nA/um2 unit.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 30
+  data_location: Supplementary Note B, Fig. S2
+  details: Sample at 25 to 30 mK. Stages read from the nested boxes of Fig. S2 (4 K, still, 30 mK plate). Readout and the
+    qubit x-drive are combined at room temperature onto one input line. The four gate voltages come from a 16-bit DAC
+    amplified to +/-250 V by piezo drivers and reach the chip through a copper wire loom after an LCR low-pass at 4 K. The
+    output runs on NbTi cable to the HEMT. Room-temperature IQ mixers, DACs and ADCs are drawn but not listed.
+  lines:
+  - role: input
+    label: readout
+    details: Readout tone and qubit x-drive combined.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 30}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: bandpass_filter, details: 4.5 to 10 GHz}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter}
+  - role: flux
+    label: qubit z-control
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, details: DC to 800 MHz}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: ir_filter}
+  - role: other
+    label: DC gate bias
+    count: 4
+    details: Four DC gate electrode lines on a copper wire loom.
+    parts:
+    - {stage: 4K, part: lowpass_filter, details: LCR low-pass}
+  - role: output
+    label: readout out
+    parts:
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: bandpass_filter}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt, gain_dB: 30}
+    - {stage: room_temperature, part: amplifier, gain_dB: 33, count: 2}
+resources:
+- id: R1
+  kind: raw_data
+  availability: open
+  url: https://doi.org/10.5281/zenodo.18847452
+  license: not_stated
+  description: Raw data behind the study on Zenodo.
+  data_location: Data availability statement
+pending_figures:
+- {figure: Fig. 2a, what: Segmented TLS swap spectroscopy (qubit population vs frequency and gate voltage on each electrode)}
+- {figure: Fig. 4a, what: Map of the estimated positions of the detected surface TLS on the qubit}
+- {figure: Fig. 4b, what: Histograms and cumulative distributions of TLS dipole moments and TLS-qubit coupling strengths}
+- {figure: Fig. 4c, what: Share of TLS on the SQUID vs island plus ground against Emin, with energy participation curves}
+- {figure: Fig. 4d, what: Median TLS dipole moment against Emin}
+- {figure: Fig. S6, what: Tuning strengths of 55 TLS to each of the four gate electrodes}
+notes: Read in full. The results are TLS positions and dipole moments, which the vocabulary cannot hold. 55 TLS that
+  responded to all four electrodes were analysed (swap spectroscopy from 5.05 to 5.20 GHz, gate voltages from -60 to +100 V,
+  33 days of data). About 58 to 59 percent were placed on the junction leads, 25 to 27 percent on the island edge and 14 to
+  16 percent on the ground plane edge (the main text and the Fig. 4 caption give slightly different shares). The authors
+  infer a roughly twofold higher TLS density near the lift-off junction leads and a median field-parallel dipole moment of
+  about 1.12 +/- 0.12 eA, with a position uncertainty of about 6 um. No TLS density per GHz is stated, so none is stored.
+  The bib entry is a preprint, but the later arXiv:2509.22593v2 cites this work as npj Quantum Information 12, 80 (2026).

@@ -1,0 +1,226 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: degnan2026reducing
+institution: The University of Queensland (with IQM Finland)
+key_variable: Ultrathin Ti sacrificial layer, BOE time and anneal on Ta-on-Si CPW resonators
+curation:
+  source_read: arXiv PDF v2 (sha a1aac196), full text and appendices A to D. The Supplementary Information the text
+    mentions is not part of the arXiv PDF.
+  source_version: arXiv:2601.16369v2
+  tier: B
+  curated_by: Claude (intake batch 1)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta (Nb buffer)
+  base_metal_phase: alpha
+  substrate: high-resistivity Si
+  freq_GHz_min: 5.5
+  freq_GHz_max: 7.0
+  n_devices: 30
+  notes: Six chips (samples), each with five quarter-wave CPW resonators side-coupled to one feedline, trace 9 um and gap
+    5 um, designed between 5.5 and 7.0 GHz (designed range, so freq_GHz_min and max are design values). Sample IDs follow
+    the paper, R for bare Ta and T for Ti-treated, L or S for a 20 min or 1 min BOE, A when annealed at 700 C for 10 h.
+    T-LA1 and T-LA2 are two chips with the same process. The paper gives the film Tc as 4.4 K, sheet resistance 2.2 Ohm/sq
+    and kinetic inductance 0.64 pH/sq, which Q-Vault has no quantity for.
+  sub_devices:
+  - label: R-L
+    attributes: {surface_treatment: boe}
+    notes: No Ti layer, 20 min BOE, no anneal. The paper's baseline. Not ion milled.
+  - label: R-LA
+    attributes: {surface_treatment: boe}
+    notes: No Ti layer, 20 min BOE, annealed 700 C for 10 h.
+  - label: T-SA
+    attributes: {surface_treatment: boe}
+    notes: 2 A Ti sacrificial layer, 1 min BOE, annealed 700 C for 10 h. XPS on an equivalent sample shows the Ti layer
+      (mostly TiO2) is still present after the short BOE.
+  - label: T-L
+    attributes: {surface_treatment: boe}
+    notes: 2 A Ti sacrificial layer, 20 min BOE, no anneal. XPS shows the Ti removed by the long BOE.
+  - label: T-LA1
+    attributes: {surface_treatment: boe}
+    notes: 2 A Ti sacrificial layer, 20 min BOE, annealed 700 C for 10 h.
+  - label: T-LA2
+    attributes: {surface_treatment: boe}
+    notes: Same process as T-LA1, second chip.
+  fabrication:
+    data_location: Main text p. 2 (device description), Fig. 1(a), Appendix A (Fabrication methods), Acknowledgements
+    facility: Queensland node of the Australian National Fabrication Facility (acknowledged)
+    substrate:
+      material: si
+      grade: high resistivity
+      wafer_diameter_mm: 203.2
+      details: 8 inch Ta-on-Si wafers (203.2 mm is the unit conversion), resist-coated and diced into 20 x 20 mm chiplets,
+        then resist removed by acetone and IPA sonication. Resistivity value and orientation not stated. The text does not
+        say who deposited the Ta film on the wafers.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 200
+      seed_layer: Nb buffer (thickness not stated)
+      details: Magnetron sputtered at room temperature on a Nb buffer layer. Phase checked by synchrotron GIWAXS, with bcc
+        alpha-Ta peaks and no beta-Ta peaks. Sheet resistance 2.2 Ohm/sq from a Hall bar, kinetic inductance 0.64 pH/sq.
+        For the Ti-treated chips (sub-device notes), the native Ta oxide was removed in a PLASSYS MEB-550S (base 4.8e-8
+        mbar) by 5.5 min of 400 eV Ar ion milling at 15 mA/cm2, then 2 +/- 0.5 A of Ti was e-beam evaporated at 0.2 A/s
+        without breaking vacuum and oxidized in situ for 10 min in 10 Torr O2. The Ti is a sacrificial layer that the
+        later 20 min BOE removes, so it is not a capping layer.
+    patterning:
+      lithography: laser_direct_write
+      etch: reactive_ion
+      details: AZ1512 HS spun at 6000 rpm (1.4 um), 110 C soft bake, Heidelberg MLA 150 maskless aligner (405 nm), 110 C
+        post-exposure bake, AZ726 MIF develop. Oxford Instruments PlasmaPro 80 RIE with CF4 (30 sccm, 20 mTorr, 200 W)
+        for 20 min at about 11 nm/min after a 10 s O2 plasma pre-clean, giving about 50 nm of Si trenching by the
+        paper's estimate. A 2 min O2 plasma post-clean follows. Diced into 2 x 7 mm circuits.
+    post_treatment:
+      steps: [solvent_clean, oxygen_ash, boe, anneal, boe]
+      details: Acetone and IPA sonication, 5 min O2 plasma ash at 200 W (Diener Atto), then 6:1 NH4F:HF BOE. The BOE time
+        (20 min or 1 min) and the anneal (700 C for 10 h in the PLASSYS chamber on a Mo stage at 9e-8 mbar, about 9 C/min
+        ramp, natural cool to 30 C over about a day, then a final 1 min BOE) differ between chips, see the sub-device
+        notes. Unannealed chips have only the one BOE, so anneal and the second boe in steps apply to annealed chips only.
+    packaging:
+      magnetic_shield: true
+      wirebonded: true
+      details: Two chips wire-bonded to a dual-slot PCB within 3 h of the final BOE, inside mu-metal and aluminium cans.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors SD
+  shielding: [mu_metal, superconducting_shield]
+  data_location: Appendix B (Resonator measurements), Fig. 5
+  details: Base temperature about 25 mK (Appendix B), power sweeps at about 25.7 mK. Two chips per cooldown, each with
+    its own input line, outputs combined by a cryogenic switch (Radiall R5927B2141). Keysight P9375A VNA. The figure draws
+    the circulator with a 50 Ohm termination on one port, the switch and samples at 10 mK, and the HEMT gain as +30 to 40
+    dB. Aluminium can taken as superconducting_shield.
+  lines:
+  - role: input
+    label: Inputs
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20, details: Plate labelled 600 mK in the figure}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: sample, part: other, details: One sample per input line}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: switch, model: Radiall R5927B2141}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: circulator, details: 'One port terminated in 50 Ohm, used as an isolator'}
+    - {stage: 4K, part: hemt, details: Gain drawn as +30 to 40 dB}
+    - {stage: room_temperature, part: amplifier, gain_dB: 55, details: Room-temperature amplifiers}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 1.5e+6
+  unit: '1'
+  statistic: mean
+  qualifier: '>'
+  n: 10
+  labels: [T-LA1, T-LA2]
+  data_location: Abstract
+  conditions: {photon_number: 1}
+  notes: The abstract says the treated resonators average above 1.5 million at single photon across ten devices, which
+    are the ten resonators of the two Ti-treated, long-BOE, annealed chips.
+- device: D1
+  quantity: Qi_SP
+  value: 2.14e+6
+  unit: '1'
+  statistic: best
+  labels: [T-LA2]
+  data_location: Table I; main text p. 2 (above 2 million at single photon)
+  conditions: {photon_number: 1, temperature_mK: 25.7}
+  notes: Largest single-photon Qi on any chip, the maximum over the five resonators of T-LA2.
+- device: D1
+  quantity: Qi_HP
+  value: 1.0e+7
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 2
+  notes: The text says the treated resonators exceed 10 million at higher photon numbers, with no photon number given.
+    Table I footnote says some samples had not saturated at high power.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: mean
+  columns: [label, value, err]
+  points:
+  - [R-L, 2.86e-6, 0.41e-6]
+  - [R-LA, 1.11e-6, 0.19e-6]
+  - [T-SA, 2.26e-6, 0.06e-6]
+  - [T-L, 1.17e-6, 0.20e-6]
+  - [T-LA1, 0.89e-6, 0.05e-6]
+  - [T-LA2, 0.58e-6, 0.03e-6]
+  method: table
+  data_location: Table I (F delta_TLS column)
+  conditions: {temperature_mK: 25.7}
+  notes: Filling-factor-weighted TLS loss F times delta_TLS^0 from the saturable TLS fit (Eq. 2) of Qi against photon
+    number, not a material loss tangent. Mean over the resonators of each chip, err is the stated standard deviation.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: max
+  columns: [label, value]
+  points:
+  - [R-L, 0.44e+6]
+  - [R-LA, 0.66e+6]
+  - [T-SA, 0.48e+6]
+  - [T-L, 0.68e+6]
+  - [T-LA1, 1.55e+6]
+  - [T-LA2, 2.14e+6]
+  method: table
+  data_location: Table I (Qi,max LP column)
+  conditions: {photon_number: 1, temperature_mK: 25.7}
+  notes: Maximum single-photon Qi among the resonators of each chip (photon number about 1).
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: mean
+  columns: [label, value, err]
+  points:
+  - [R-L, 0.42e+6, 0.03e+6]
+  - [R-LA, 0.57e+6, 0.09e+6]
+  - [T-SA, 0.43e+6, 0.07e+6]
+  - [T-L, 0.58e+6, 0.05e+6]
+  - [T-LA1, 1.27e+6, 0.09e+6]
+  - [T-LA2, 1.81e+6, 0.13e+6]
+  method: table
+  data_location: Table I (mean Qi LP column)
+  conditions: {photon_number: 1, temperature_mK: 25.7}
+  notes: Mean single-photon Qi over the resonators of each chip (photon number about 1), err is the stated standard
+    deviation.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: Qi_HP
+  unit: '1'
+  statistic: mean
+  columns: [label, value, err]
+  points:
+  - [R-L, 2.29e+6, 0.65e+6]
+  - [R-LA, 1.57e+6, 0.04e+6]
+  - [T-SA, 1.48e+6, 0.29e+6]
+  - [T-L, 1.68e+6, 0.35e+6]
+  - [T-LA1, 5.38e+6, 0.46e+6]
+  - [T-LA2, 13.36e+6, 1.34e+6]
+  method: table
+  data_location: Table I (mean Qi HP column)
+  conditions: {temperature_mK: 25.7}
+  notes: Mean high-power Qi over the resonators of each chip at photon number of 1e6 or more, err is the stated standard
+    deviation. The table footnote says losses in some samples had not saturated at high power.
+pending_figures:
+- {figure: Fig. 3(a), what: Qi against mean photon number (about 0.1 to 1e8) for every resonator of the six chips with TLS fits}
+- {figure: Fig. 3(b), what: Box plots of single-photon Qi per chip}
+- {figure: Fig. 4, what: Qi against temperature (25 to 1000 mK) for one T-LA2 resonator at 6.34 GHz at six powers}
+- {figure: Fig. 6, what: Qi against temperature for four T-LA2 resonators at several powers}

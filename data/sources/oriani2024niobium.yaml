@@ -1,0 +1,269 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: oriani2024niobium
+institution: University of Chicago, Fermilab and Rutgers University
+key_variable: Nb coaxial cavity etch chemistry (H2O vs H3PO4 buffered BCP), hermetic sealing vs air exposure, hydride formation
+curation:
+  source_read: arXiv v2 full text with appendices and supplementary figures (14 pages), figures rendered
+  source_version: arXiv:2403.00286v2
+  tier: B
+  curated_by: Claude (intake batch 5)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: Seamless coaxial quarter-wave cavity with evanescent circular waveguide, machined from one piece
+  base_metal: Nb (bulk, RRR 300 or more)
+  freq_GHz_min: 6.5
+  freq_GHz_max: 6.5
+  notes: Bare Nb coaxial cavities (named Nb2-1, Nb2-3, Nb2-4 and others in Fig. 1a) etched with either the H3PO4 or the
+    H2O buffered BCP, measured in reflection near critical coupling at below 40 to 45 mK and at 1.2 K. Frequency stated as
+    about 6.5 GHz. Simulated surface participation ratios are 392 per m (electric) and 548 per m (magnetic). Loaded
+    ring-down times of 15 ms or more (12 to 16 ms in Sec. VI) are stated for the bare cavities. Relative findings in the paper
+    are that hydride cycling at 100 K lowered the single-photon Qint by 36 percent, and 22 days unsealed in air lowered it by
+    about 22 percent while raising the TLS loss product by about 75 percent, with the oxide growing from 3.6 to 4.9 nm by
+    XPS (no vocabulary entries, not stored). The number of cavities is not stated.
+  fabrication:
+    data_location: Sec. II, Sec. III, Appendix A (Table I, Fig. S1), Fig. S2b
+    base_film:
+      material: Nb
+      vendor_or_tool: Ningxia Nonferrous Metals
+      details: Bulk Nb with RRR of 300 or more meeting ASTM B393 R04220, machined with radiused edges and corners for even
+        etching. Degreased in Alconox and DI water above 50 C with sonication, rinsed, solvent cleaned (toluene, acetone,
+        methanol, IPA, 5 min or more each with sonication), dried in filtered N2 and stored in a dry box.
+    post_treatment:
+      steps: [other]
+      details: BCP etch of 100 to 150 um. The improved recipe is 1:1:2 HF:HNO3:H2O (Transene RSE1:1:0:2H2O) below 10 C for
+        60 to 120 min in about 500 mL, stirred at 1250 per min, with the acid inside the cavity exchanged by pipette every
+        5 to 15 min and the rate checked on a Nb test strip. Quenched twice in agitated ultra-pure DI water for about 1 and
+        5 min, rinsed for about 5 min, two IPA solvent exchanges of about 5 min and dried with filtered N2. Some cavities
+        were instead etched with the traditional 1:1:2 HF:HNO3:H3PO4 BCP (which etch applies is in the device notes and
+        Fig. 1a). Sealed cavities were closed and pumped within about 30 min of quenching.
+    packaging:
+      enclosure: The Nb cavity clamped between copper flanges, with an indium-sealed copper cap carrying a hermetic GPO
+        coupler and a copper pinch-off tube
+      enclosure_material: other
+      magnetic_shield: true
+      details: Cavity evacuated below 1e-5 mbar for about 24 h and sealed by a hydraulic pinch-off before cooldown. Double
+        mu-metal shield. Cooldown rate 0.3 to 0.5 K per min between 150 and 75 K (except Nb2-1).
+- id: D2
+  type: transmon
+  architecture: 3D, chip in an evanescent waveguide inserted into the side of the Nb cavity, stripline readout
+  substrate: sapphire
+  freq_GHz_min: 3.75
+  freq_GHz_max: 3.75
+  n_devices: 1
+  qubit:
+    readout: planar_resonator
+    details: Transmon chip with an integrated stripline readout resonator near 7.4 GHz, hermetically sealed in a waveguide
+      inserted into the storage cavity and probed in reflection through a GPO pin. The readout coupling Q was raised from
+      2400 to 20000 to cut photon shot-noise dephasing. Readout dispersive shift chi_rq about 1 MHz (convention not
+      defined, not stored).
+    data_location: Sec. VI, Appendix C, Fig. S3a
+  fabrication:
+    data_location: Appendix C, Acknowledgments
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+    packaging:
+      enclosure: One-piece copper clamp mount with a slit post and bronze-filled PTFE collet, inside an indium-sealed
+        evanescent waveguide on the Nb cavity
+      magnetic_shield: true
+      details: Inside a copper-lined double mu-metal shield with Eccosorb filters. No junction or film process is given.
+- id: D3
+  type: cavity_3d
+  architecture: Nb coaxial cavity with an integrated transmon (storage mode)
+  base_metal: Nb (bulk)
+  freq_GHz_min: 6.5
+  freq_GHz_max: 6.5
+  n_devices: 1
+  notes: The H2O-etched coaxial cavity measured with the transmon D2 as ancilla. The paper puts the qubit-induced limit at
+    about 300 ms, the readout at about 2 s and the drive pin at about 25 to 100 ms, so it attributes the remaining loss
+    to the cavity and the qubit sapphire substrate. Inverse-Purcell limit stated as at least 500 ms for an assumed qubit
+    T1 of about 100 us.
+  fabrication:
+    data_location: Sec. VI, Appendix A and C
+    base_film:
+      material: Nb
+      details: Same H2O buffered BCP process as D1.
+    packaging:
+      enclosure: Hermetically sealed Nb cavity with the transmon waveguide on its side
+      magnetic_shield: true
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 1.40e+9
+  unit: '1'
+  statistic: mean
+  uncertainty: 1.28e+8
+  data_location: Fig. 1 caption
+  conditions: {temperature_mK: 40}
+  notes: Mean single-photon Qint over all cavities etched with the H2O buffered BCP, below 40 mK. The paper gives 1.40 +/-
+    0.128 x 1e9. The number of cavities is not stated.
+- device: D1
+  quantity: Qi_SP
+  value: 1.47e+9
+  unit: '1'
+  statistic: best
+  data_location: Fig. 1b caption, Fig. 1a (arrow)
+  conditions: {photon_number: 1, temperature_mK: 40}
+  notes: Cavity marked by the arrow in Fig. 1a (H2O BCP, sealed). The same Qint fits from about 1 to 2000 photons. Title and
+    conclusion round it to 1.5e9.
+- device: D1
+  quantity: Qi_SP
+  value: 1.3e+9
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Sec. III
+  notes: Every H2O-etched cavity cooled directly after etching exceeded 1.3e9 at single-photon power. The abstract writes
+    greater than or about 1.4e9.
+- device: D1
+  quantity: tan_delta
+  value: 1.8e-10
+  unit: '1'
+  statistic: min
+  data_location: Sec. III (TLS temperature fits)
+  notes: Low end of the loss tangent product Fe tan(delta_TLS) from fits of Qint(T) for H2O-etched cavities sealed within 30
+    min of quenching. Whole-mode TLS loss, not the oxide alone.
+- device: D1
+  quantity: tan_delta
+  value: 5.3e-10
+  unit: '1'
+  statistic: max
+  data_location: Sec. III (TLS temperature fits)
+  notes: High end of the same range of Fe tan(delta_TLS).
+- device: D1
+  quantity: f_res
+  value: 6.5
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. I
+  notes: Cavity frequency stated as about 6.5 GHz.
+- device: D3
+  quantity: T1
+  value: 11.3
+  unit: ms
+  statistic: single
+  uncertainty: 0.42
+  data_location: Sec. VI, Appendix C, Fig. S3c
+  conditions: {photon_number: 1}
+  notes: Single-photon storage lifetime from the decay of the vacuum-state qubit peak after a displacement, measured with
+    the integrated transmon. Comparable to the loaded ring-down time of the bare cavities.
+- device: D3
+  quantity: two_chi
+  value: 28
+  unit: kHz
+  statistic: single
+  qualifier: '~'
+  data_location: Appendix C, Fig. S3b caption
+  notes: Storage-qubit dispersive shift chi_sq set to 28 kHz (Sec. VI writes 29 kHz), resolved as photon-number splitting
+    of the qubit line. The paper does not write its Hamiltonian, so this is stored as the full shift per photon on the
+    reading that the number peaks are separated by it. Reviewer should confirm the convention.
+- device: D2
+  quantity: f01
+  value: 3.75
+  unit: GHz
+  statistic: single
+  data_location: Appendix C
+  notes: Qubit frequency omega_q/2pi.
+- device: D2
+  quantity: f_readout
+  value: 7.4
+  unit: GHz
+  statistic: single
+  data_location: Appendix C
+  notes: Stripline readout resonator omega_r/2pi.
+- device: D2
+  quantity: T1
+  value: 60
+  unit: us
+  statistic: single
+  data_location: Sec. VI, Appendix C
+- device: D2
+  quantity: T2
+  value: 29
+  unit: us
+  statistic: single
+  data_location: Sec. VI, Appendix C
+  notes: Protocol not stated, limited by photon shot noise from thermal photons in the readout.
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [mu_metal]
+  data_location: Appendix B, Fig. S2a
+  details: Reflection measurement with a Keysight PNA-X N5242A, pulsed with Mini-Circuits ZASW-2-50DRA+ switches for
+    ring-downs. The input has 20 dB at 4 K, 20 dB at the mixing chamber and the 20 dB coupled port of a Quantum Microwave
+    directional coupler, about 60 dB in all. The reflected signal passes a circulator and a second directional coupler
+    that brings in the JPA pump, reflects off the JPA, passes two circulators with 50 Ohm loads (isolators) and travels on
+    NbTi lines to the HEMT. JPA pump from a Signalcore SC5510A, JPA flux from an external NbTi coil driven by a Yokogawa
+    GS200. Cavity in a double mu-metal shield.
+  lines:
+  - role: readout_input
+    label: S11 (Input)
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20, model: Quantum Microwave}
+    - {stage: mxc, part: circulator}
+  - role: pump
+    label: JPA (RF Pump)
+    parts:
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler}
+  - role: output
+    label: S11 (Output)
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa}
+    - {stage: mxc, part: isolator, count: 2, details: Drawn as circulators with 50 Ohm loads}
+    - {stage: 4K, part: hemt, gain_dB: 40, model: Low Noise Factory LNC4-8C}
+  - role: flux
+    label: JPA (DC Flux)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+- id: W2
+  devices: [D2, D3]
+  shielding: [mu_metal, ir_shield]
+  data_location: Appendix B, Fig. S2c and S2d
+  details: Setup for the cavity with the transmon, driven by a Xilinx ZCU216 RFSoC with QICK and Mini-Circuits ZX05-83-S+
+    mixers. The readout hardware of W1 moved to the stripline readout. A separate cavity drive line was added, and
+    Eccosorb filters sit on the cavity and readout drive lines inside a copper shield at about 40 mK within a double
+    mu-metal shield. The third cavity-drive attenuator is drawn just above the shield and is put on the mixing chamber.
+  lines:
+  - role: drive
+    label: Cavity Drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: readout_input
+    label: S11 (Input)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler}
+    - {stage: mxc, part: circulator}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: output
+    label: S11 (Output)
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa}
+    - {stage: mxc, part: isolator, count: 2, details: Drawn as circulators with 50 Ohm loads}
+    - {stage: 4K, part: hemt, gain_dB: 40, model: LNF 4-8 GHz}
+pending_figures:
+- {figure: Fig. 1a, what: Qint of every cavity at below 40 mK (single photon) and at 1.2 K grouped by H3PO4 etch, H2O etch with hydride, unsealed and sealed}
+- {figure: Fig. 1b, what: Ring-down of the best cavity with S11 at 1, 20 and 2000 photons in the insets}
+- {figure: Fig. 2a, what: Qint vs temperature for Nb2-1 after two H3PO4 and two H2O etches with TLS fits}
+- {figure: Fig. 2b, what: Qint vs temperature for Nb2-3 after repeated 100 K hydride cycles}
+- {figure: Fig. 2c, what: ToF-SIMS hydrogen and oxygen depth profiles of Nb2-1}
+- {figure: Fig. 3a, what: Qint vs temperature for Nb2-4 sealed vs 3 weeks unsealed with TLS fits}
+- {figure: Fig. S3c, what: Vacuum-state population vs delay giving the 11.3 ms cavity lifetime}

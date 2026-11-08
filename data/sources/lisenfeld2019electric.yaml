@@ -1,0 +1,181 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: lisenfeld2019electric
+institution: Karlsruhe Institute of Technology (Physikalisches Institut) and Google (Santa Barbara)
+key_variable: Electric-field and strain spectroscopy separating surface TLS from junction TLS
+curation:
+  source_read: Full text of arXiv:1909.09749v2 (sha ded3267e) with its appended supplementary methods and figures,
+    downloaded from arXiv (the lab library held no copy)
+  source_version: arXiv:1909.09749v2
+  tier: B
+  curated_by: Claude (intake batch 8)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: Shadow evaporation with large parasitic (stray) junctions in series
+  n_devices: 2
+  notes: Two of three uncoupled Xmon qubits on one chip made by Barends et al. (ref. 22, the barends2013coherent record),
+    measured several years after fabrication. The chip was stored at room temperature under photoresist (Microposit SPR955)
+    in a nitrogen-enriched atmosphere and cleaned only with acetone before cooldown, which the authors suspect shortened
+    T1 and raised the number of surface TLS, so they say the defect densities do not represent the original process.
+    Surface TLS couple slightly more strongly to Xmon1 because of its smaller gap.
+  sub_devices:
+  - {label: Xmon1, attributes: {geometry: 'cross width S 16 um, gap 8 um'}, notes: 'In the chip centre, where the applied field is uniform along the island edge'}
+  - {label: Xmon2, attributes: {geometry: 'cross width S 24 um, gap 12 um'}}
+  qubit:
+    tunability: flux_tunable
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    details: Xmon with a DC-SQUID to ground. Each SQUID arm has a small junction of 0.3 x 0.2 um2 in series with a large
+      parasitic junction of 4.0 x 2.9 um2 left by shadow evaporation. Total capacitance about 86 fF from the measured
+      anharmonicity. Dispersive readout through a resonator on a common transmission line, flux line for z-control.
+    data_location: Supplementary Methods A, Fig. 1a
+  fabrication:
+    data_location: Supplementary Methods A
+    notes: Made by Barends et al. as described in their 2013 paper (ref. 22), not repeated here. Later stored for years
+      under SPR955 photoresist in a nitrogen-enriched atmosphere and cleaned only by an acetone wash before this work.
+    substrate:
+      material: sapphire
+    base_film:
+      material: Al
+      deposition: mbe
+      details: Island, ground plane and resonators patterned from MBE aluminum.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      bandage: false
+      details: E-beam shadow evaporation. Each small junction is connected to the ground plane through a large parasitic
+        junction in series (no bandage), which the paper identifies as the host of most junction TLS.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Acetone wash only, after years of storage under photoresist.
+    packaging:
+      enclosure: Light-tight aluminum housing with a piezo actuator under the chip and DC electrodes above and below it
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Cryoperm shield around the housing and custom IR filters (coax sections filled with Stycast 2850 FT). No
+        box-in-a-box shielding. The top electrode is a copper and Kapton foil stack on the lid, the bottom electrode a ring
+        on the back of the circuit board.
+measurements:
+- device: D1
+  quantity: T1
+  value: 8
+  unit: us
+  statistic: min
+  qualifier: '~'
+  n: 2
+  per_device_statistic: time_avg
+  data_location: Supplementary Methods A
+  conditions: {temperature_mK: 30}
+  notes: The paper gives an average T1 of about 8 to 9 us for both qubits, stored as min and max of that stated range.
+- device: D1
+  quantity: T1
+  value: 9
+  unit: us
+  statistic: max
+  qualifier: '~'
+  n: 2
+  per_device_statistic: time_avg
+  data_location: Supplementary Methods A
+  conditions: {temperature_mK: 30}
+  notes: Upper end of the stated 8 to 9 us average T1 of the two qubits.
+- device: D1
+  quantity: C_sigma
+  value: 86
+  unit: fF
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary Methods A
+  notes: Total qubit capacitance, estimated by the authors from the measured anharmonicity, the same for all investigated
+    qubits.
+- device: D1
+  quantity: TLS_density
+  value: 23
+  unit: 1/GHz
+  statistic: mean
+  data_location: Discussion
+  notes: Number of observable surface TLS resonances (tuned by the electric field) per GHz, averaged over all applied
+    electric fields and strains. Counts only TLS clearly visible in swap spectroscopy.
+- device: D1
+  quantity: TLS_density
+  value: 15
+  unit: 1/GHz
+  statistic: mean
+  data_location: Discussion
+  notes: Number of observable junction TLS resonances (not tuned by the electric field, attributed to the parasitic
+    junctions) per GHz, averaged over all applied fields and strains. The authors convert it to a volume density of 250 per
+    GHz per um3 for an assumed 2.5 nm barrier.
+- device: D1
+  quantity: tan_delta
+  value: 1.8e-4
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Discussion
+  notes: Loss tangent of the parasitic-junction barrier estimated from the junction TLS density with an assumed dipole
+    moment of 0.4 eA and eps_r about 10. The authors note it is about ten times below usual values because weakly coupled
+    TLS are not counted.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Oxford Kelvinox 100 (wet)
+  base_temperature_mK: 30
+  shielding: [cryoperm, light_tight, ir_shield]
+  data_location: Supplementary Methods B, Fig. S1
+  details: Stages read from the nested boxes of Fig. S1 (4 K, still, 30 mK plate). Readout and the qubit x-drive are
+    combined at room temperature onto one input line. Pulses from a Tektronix AWG 5914B with Marki IQ mixers. The DC
+    electrode voltage (up to +/-250 V from a DAC714 and a x50 amplifier) runs on a twisted pair. Filters are Mini-Circuits
+    band-pass and low-pass parts and custom IR filters.
+  lines:
+  - role: input
+    label: readout
+    details: Readout tone and qubit x-drive combined.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 30}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: bandpass_filter, model: Mini-Circuits, details: 4.5 to 10 GHz}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: ir_filter, details: custom coax section with Stycast 2850 FT}
+  - role: flux
+    label: qubit z-control
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits, details: DC to 490 MHz}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: ir_filter}
+  - role: other
+    label: DC electrode bias
+    details: Twisted pair of enameled wire to the top and bottom DC electrodes.
+    parts:
+    - {stage: 4K, part: lowpass_filter, details: RC low-pass with a cutoff of about 10 kHz}
+  - role: output
+    label: readout out
+    parts:
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: bandpass_filter, model: Mini-Circuits}
+    - {stage: mxc, part: isolator, count: 2, model: QuinStar QCY-060400CM00, details: magnetically shielded}
+    - {stage: 4K, part: hemt, gain_dB: 30, model: Low-Noise Factory LNF-LNC4-16A, details: NbTi cable from the mixing chamber}
+    - {stage: room_temperature, part: amplifier, gain_dB: 33, count: 2, model: Mini-Circuits VA-183-S}
+pending_figures:
+- {figure: Fig. 2c-d, what: TLS resonance frequencies (T1 spectroscopy) against piezo voltage and DC electrode voltage}
+- {figure: Fig. 3a-b, what: Alternating strain and electric-field TLS spectroscopy and Lorentzian fits of 1/T1}
+- {figure: Fig. 3c, what: Distribution of TLS electric field sensitivities for 260 TLS in two qubits}
+- {figure: Fig. 3d, what: Histograms of TLS-qubit coupling strengths and TLS coherence times for junction and surface TLS}
+- {figure: Fig. 4a-c, what: Avoided crossings from strongly coupled TLS, T1 against DC electrode voltage, and coherent swap oscillations}
+- {figure: Fig. S6-S7, what: Full strain and electric-field TLS spectroscopy data sets for Xmon2 and Xmon1}
+- {figure: Fig. S8, what: Scatter plots of extracted TLS parameters}
+notes: Read in full. Of 260 TLS seen in the two qubits, 104 (40 percent) did not respond to the electric field (below
+  1 kHz/V) and are attributed to the parasitic junctions, and the rest to circuit interfaces. Both classes showed qubit-TLS
+  couplings below about 0.4 MHz and TLS coherence times of 50 to 100 ns. About 3 percent of more than 100 T1 minima showed
+  coherent swaps at 150 to 520 kHz, and up to three splittings larger than 5 MHz per strain range point to TLS in the small
+  junctions. Field-tunable TLS near the island edge correspond to dipole moments of 0.2 to 0.4 eA. These are not storable
+  in the vocabulary. The T1 values are lower than those Barends et al. measured on the same chip, which the authors put
+  down to aging, resist residue and weaker IR shielding.

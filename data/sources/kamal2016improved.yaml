@@ -1,0 +1,496 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: kamal2016improved
+institution: MIT and MIT Lincoln Laboratory
+key_variable: High-temperature sapphire anneal and Al deposition chamber (evaporator vs MBE) for IDC transmons
+curation:
+  source_read: arXiv v1 PDF (sha 4cef0ae9), full text and supplementary material
+  source_version: arXiv:1606.09262v1
+  tier: B
+  curated_by: Claude (intake batch 4)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire, 50 mm, not annealed
+  freq_GHz_min: 6.5
+  freq_GHz_max: 8.0
+  n_devices: 2
+  notes: Annealing-test control, samples 1 and 2 of Table I. The interdigitated shunt capacitor is 180 nm of Al laid down by
+    double-angle evaporation together with the junction in the conventional evaporator, so the capacitor process also
+    differs from the annealed samples, which the paper flags as a limit of the comparison. The paper's Q (Qdiel) is a
+    frequency-independent dielectric Q fitted to the T1 data with a capacitive-loss model, not 2 pi f T1.
+  qubit:
+    tunability: flux_tunable
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    details: Frequency-tunable transmon with a SQUID loop and an interdigitated shunt capacitor in the standard 2D circuit-QED
+      layout. Finger width and spacing per sample are in the sub-device geometry. Readout resonators near 8.5 GHz (Table S1).
+    data_location: Main text (introduction and Table I), Fig. 1a inset, Table S1
+  fabrication:
+    data_location: Main text (fabrication paragraph, annealing test paragraph), Supplement Sec. IV
+    facility: MIT Lincoln Laboratory
+    substrate:
+      material: sapphire
+      wafer_diameter_mm: 50
+      preparation: [solvent_clean]
+      details: No anneal. STEM of a wafer from the same run shows a 1.2 nm Al and O interfacial layer under the Al.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 180
+      details: Deposited in the same conventional evaporator step as the junction, by double-angle evaporation.
+    junction:
+      method: double_angle
+      deposition: ebeam_evaporation
+      details: Junction patterning nominally identical for all samples.
+  sub_devices:
+  - {label: '1', attributes: {geometry: 'IDC finger width/spacing 10/10 um'}}
+  - {label: '2', attributes: {geometry: 'IDC finger width/spacing 10/10 um'}}
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire, 50 mm, furnace annealed at 1100 C
+  freq_GHz_min: 3.68
+  freq_GHz_max: 6.43
+  n_devices: 3
+  notes: Samples 3, 5 and 7 of Table I, capacitor Al from a conventional e-beam evaporator on furnace-annealed sapphire. The
+    highest T1 of the paper, 35.3 us, is on sample 7. Dephasing for sample 7 is in Table II. The exponential and Gaussian
+    envelope components away from the sweet spot, the pure dephasing times, flux noise amplitudes of 1.6 to 3.1 (uPhi0)^2
+    and residual photon numbers of 0.006 to 0.007 have no vocabulary quantity and are not stored. Sample 7 also has a
+    6.11 GHz point (T1 13.5 us) that appears only in Table II.
+  qubit:
+    tunability: flux_tunable
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    details: As D1.
+    data_location: Main text (introduction and Table I), Fig. 1a inset, Table S1
+  fabrication:
+    data_location: Main text (fabrication paragraph), Supplement Sec. IV
+    facility: MIT Lincoln Laboratory
+    substrate:
+      material: sapphire
+      wafer_diameter_mm: 50
+      preparation: [solvent_clean, anneal, piranha]
+      anneal_C: 1100
+      details: Furnace tube anneal in a dry 80:20 N2:O2 atmosphere, then a 1:1 H2O2:H2SO4 clean (Supplement Sec. IV), solvent
+        cleaned before deposition. The wafer saw air between anneal and evaporation, and STEM shows a 0.5 nm Al and O
+        interfacial layer under the Al.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 150
+      base_pressure_torr: 1.0e-7
+      details: Conventional evaporation chamber at 5 A/s. Grains about 50 to 300 nm wide. Substrate temperature not stated.
+    junction:
+      method: double_angle
+      deposition: ebeam_evaporation
+      details: Junction patterning nominally identical for all samples.
+  sub_devices:
+  - {label: '3', attributes: {geometry: 'IDC finger width/spacing 10/10 um'}}
+  - {label: '5', attributes: {geometry: 'IDC finger width/spacing 10/20 um'}}
+  - {label: '7', attributes: {geometry: 'IDC finger width/spacing 25/25 um'}}
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire, 50 mm, annealed in the MBE chamber at 900 C
+  freq_GHz_min: 4.0
+  freq_GHz_max: 5.5
+  n_devices: 2
+  notes: Samples 4 and 6 of Table I, capacitor Al grown by MBE on sapphire annealed in the growth chamber without breaking
+    vacuum. Dephasing for sample 6 is in Table II, with the same limits on what is stored as for D2.
+  qubit:
+    tunability: flux_tunable
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    details: As D1.
+    data_location: Main text (introduction and Table I), Fig. 1a inset, Table S1
+  fabrication:
+    data_location: Main text (fabrication paragraph), Supplement Sec. IV
+    facility: MIT Lincoln Laboratory
+    substrate:
+      material: sapphire
+      wafer_diameter_mm: 50
+      preparation: [solvent_clean, in_situ_bake]
+      anneal_C: 900
+      details: Annealed in the MBE growth chamber (base pressure 1e-11 Torr). STEM shows no interfacial layer under the Al.
+    base_film:
+      material: Al
+      deposition: mbe
+      deposition_temp_C: 150
+      thickness_nm: 235
+      base_pressure_torr: 1.0e-11
+      details: Effusion cell at 0.25 A/s without breaking vacuum after the anneal. Grains typically above 300 nm, up to a micron
+        or more.
+    junction:
+      method: double_angle
+      deposition: ebeam_evaporation
+      details: Junction patterning nominally identical for all samples.
+  sub_devices:
+  - {label: '4', attributes: {geometry: 'IDC finger width/spacing 10/10 um'}}
+  - {label: '6', attributes: {geometry: 'IDC finger width/spacing 10/20 um'}}
+- id: D4
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: furnace-annealed sapphire (evaporated Al wafers)
+  notes: Witness CPW hanger resonators on the wafers of samples 3, 5 and 7 (conventional evaporator, annealed). Sub-devices are
+    the two center-to-ground gaps of the Fig. S2 inset.
+  fabrication:
+    data_location: Supplement Sec. III, main text (fabrication paragraph)
+    substrate: {material: sapphire, wafer_diameter_mm: 50, preparation: [solvent_clean, anneal], anneal_C: 1100}
+    base_film: {material: Al, deposition: ebeam_evaporation, thickness_nm: 150, base_pressure_torr: 1.0e-7}
+  sub_devices:
+  - {label: S8, attributes: {geometry: 'CPW gap 8.0 um'}}
+  - {label: S3, attributes: {geometry: 'CPW gap 3.0 um'}}
+- id: D5
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire annealed in the MBE chamber
+  notes: Witness CPW hanger resonators on the wafers of samples 4 and 6 (MBE Al). Sub-devices are the two gaps of the Fig. S2
+    inset.
+  fabrication:
+    data_location: Supplement Sec. III, main text (fabrication paragraph)
+    substrate: {material: sapphire, wafer_diameter_mm: 50, preparation: [solvent_clean, in_situ_bake], anneal_C: 900}
+    base_film: {material: Al, deposition: mbe, deposition_temp_C: 150, thickness_nm: 235, base_pressure_torr: 1.0e-11}
+  sub_devices:
+  - {label: S8, attributes: {geometry: 'CPW gap 8.0 um'}}
+  - {label: S3, attributes: {geometry: 'CPW gap 3.0 um'}}
+measurements:
+- device: D2
+  quantity: T1
+  value: 35.3
+  unit: us
+  statistic: max_single
+  labels: ['7']
+  data_location: Table I; main text (geometry test paragraph)
+  conditions: {freq_GHz: 3.80}
+  notes: Highest T1 in the paper, sample 7 away from the sweet spot.
+- device: D2
+  quantity: T1
+  value: 7.2
+  unit: us
+  statistic: single
+  labels: ['3']
+  data_location: Table I
+  conditions: {freq_GHz: 3.68}
+  notes: Sample 3, the only point given, not marked as a sweet-spot value.
+- device: D2
+  quantity: T1_purcell
+  value: 145
+  unit: us
+  statistic: reported
+  labels: ['3']
+  data_location: Table I
+  conditions: {freq_GHz: 3.68}
+  notes: Purcell limit the paper calculates from the Table S1 resonator parameters.
+- device: D2
+  quantity: T2R
+  value: 4.2
+  unit: us
+  statistic: single
+  labels: ['7']
+  data_location: Table II
+  conditions: {freq_GHz: 6.43, flux_Phi0: sweet_spot}
+  notes: Exponential decay constant of a combined exponential and Gaussian fit to the Ramsey envelope of sample 7 at the sweet
+    spot. The Gaussian constant there is 6.6 us.
+- device: D2
+  quantity: T2E
+  value: 8.2
+  unit: us
+  statistic: single
+  labels: ['7']
+  data_location: Table II
+  conditions: {freq_GHz: 6.43, flux_Phi0: sweet_spot}
+  notes: Exponential decay constant of the echo envelope of sample 7 at the sweet spot, where the paper fits no Gaussian part.
+- device: D3
+  quantity: T2R
+  value: 20.9
+  unit: us
+  statistic: single
+  labels: ['6']
+  data_location: Table II
+  conditions: {freq_GHz: 5.29, flux_Phi0: sweet_spot}
+  notes: Exponential decay constant of the Ramsey envelope of sample 6 at the sweet spot, Gaussian constant 74.8 us.
+- device: D3
+  quantity: T2E
+  value: 23.5
+  unit: us
+  statistic: single
+  labels: ['6']
+  data_location: Table II
+  conditions: {freq_GHz: 5.29, flux_Phi0: sweet_spot}
+  notes: Exponential decay constant of the echo envelope of sample 6 at the sweet spot, Gaussian constant 514 us.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [['1', 0.29], ['2', 0.25]]
+  method: table
+  data_location: Table I (bold, sweet spot)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: At 6.5 GHz (sample 1) and 8.0 GHz (sample 2).
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [['5', 14.5], ['7', 13.2]]
+  method: table
+  data_location: Table I (bold, sweet spot)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: At 6.3 GHz (sample 5) and 6.43 GHz (sample 7). Sample 3 has no sweet-spot value and is a separate measurement.
+- id: S3
+  device: D3
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [['4', 8.8], ['6', 19.7]]
+  method: table
+  data_location: Table I (bold, sweet spot)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: At 5.5 GHz (sample 4) and 5.29 GHz (sample 6).
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T1_purcell
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [['1', 5], ['2', 1]]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Calculated Purcell limit at the sweet-spot frequency.
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: T1_purcell
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [['5', 24], ['7', 24]]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Calculated Purcell limit at the sweet-spot frequency.
+- id: S6
+  device: D3
+  kind: per_device
+  quantity: T1_purcell
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [['4', 160], ['6', 30]]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Calculated Purcell limit at the sweet-spot frequency.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [['1', 1.0e+4], ['2', 1.0e+4]]
+  method: table
+  data_location: Table I (Qdiel column, units of 1e6)
+  notes: Average dielectric quality factor Qdiel inferred by fitting T1 with the capacitive-loss model (Eq. 1), frequency
+    independent by construction, not 2 pi f T1.
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [['3', 1.8e+5], ['5', 1.01e+6], ['7', 1.5e+6]]
+  method: table
+  data_location: Table I (Qdiel column, units of 1e6)
+  notes: Fitted dielectric Q as for S7. Fig. 1b uses 1.5e6 for sample 7.
+- id: S9
+  device: D3
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [['4', 2.5e+5], ['6', 1.25e+6]]
+  method: table
+  data_location: Table I (Qdiel column, units of 1e6)
+  notes: Fitted dielectric Q as for S7.
+- id: S10
+  device: D3
+  kind: sweep
+  label: '4'
+  quantity: T1
+  unit: us
+  x: {variable: freq, unit: GHz}
+  columns: [x, value]
+  points: [[5.5, 8.8], [4.0, 7.2]]
+  method: table
+  data_location: Table I
+  notes: 5.5 GHz is the sweet spot (same value as S3).
+- id: S11
+  device: D2
+  kind: sweep
+  label: '5'
+  quantity: T1
+  unit: us
+  x: {variable: freq, unit: GHz}
+  columns: [x, value]
+  points: [[6.3, 14.5], [5.59, 15.7], [4.16, 20.2]]
+  method: table
+  data_location: Table I
+  notes: 6.3 GHz is the sweet spot (same value as S2).
+- id: S12
+  device: D3
+  kind: sweep
+  label: '6'
+  quantity: T1
+  unit: us
+  x: {variable: freq, unit: GHz}
+  columns: [x, value]
+  points: [[5.29, 19.7], [5.07, 15.9], [4.41, 18.4]]
+  method: table
+  data_location: Table I and Table II
+  notes: 5.29 GHz is the sweet spot (same value as S3).
+- id: S13
+  device: D2
+  kind: sweep
+  label: '7'
+  quantity: T1
+  unit: us
+  x: {variable: freq, unit: GHz}
+  columns: [x, value]
+  points: [[6.43, 13.2], [6.11, 13.5], [5.01, 28.7], [3.80, 35.3]]
+  method: table
+  data_location: Table I and Table II
+  notes: 6.43 GHz is the sweet spot (same value as S2). The 6.11 GHz point is only in Table II. Fig. 1b shows the full T1
+    versus frequency trace of this qubit.
+- id: S14
+  device: D3
+  kind: sweep
+  label: '4'
+  quantity: T1_purcell
+  unit: us
+  statistic: reported
+  x: {variable: freq, unit: GHz}
+  columns: [x, value]
+  points: [[5.5, 160], [4.0, 360]]
+  method: table
+  data_location: Table I
+  notes: Calculated Purcell limit.
+- id: S15
+  device: D2
+  kind: sweep
+  label: '5'
+  quantity: T1_purcell
+  unit: us
+  statistic: reported
+  x: {variable: freq, unit: GHz}
+  columns: [x, value]
+  points: [[6.3, 24], [5.59, 42], [4.16, 92]]
+  method: table
+  data_location: Table I
+  notes: Calculated Purcell limit.
+- id: S16
+  device: D3
+  kind: sweep
+  label: '6'
+  quantity: T1_purcell
+  unit: us
+  statistic: reported
+  x: {variable: freq, unit: GHz}
+  columns: [x, value]
+  points: [[5.29, 30], [5.07, 34], [4.41, 48]]
+  method: table
+  data_location: Table I
+  notes: Calculated Purcell limit.
+- id: S17
+  device: D2
+  kind: sweep
+  label: '7'
+  quantity: T1_purcell
+  unit: us
+  statistic: reported
+  x: {variable: freq, unit: GHz}
+  columns: [x, value]
+  points: [[6.43, 24], [5.01, 66], [3.80, 120]]
+  method: table
+  data_location: Table I
+  notes: Calculated Purcell limit.
+- {id: S18, device: D1, kind: per_device, quantity: EJ, unit: GHz, columns: [label, value], points: [['1', 16.0], ['2', 26.7]],
+   method: table, data_location: Table S1, notes: "Maximum EJ inferred from qubit spectroscopy, as printed. With EC from the same table, sqrt(8 EJ EC) - EC falls about 4 to 12 percent below the printed f01 (audit transmon_f01), a property of the source values."}
+- {id: S19, device: D2, kind: per_device, quantity: EJ, unit: GHz, columns: [label, value], points: [['3', 14.5], ['5', 14.8], ['7', 14.3]],
+   method: table, data_location: Table S1, notes: "Maximum EJ inferred from qubit spectroscopy, as printed. With EC from the same table, sqrt(8 EJ EC) - EC falls about 4 to 12 percent below the printed f01 (audit transmon_f01), a property of the source values."}
+- {id: S20, device: D3, kind: per_device, quantity: EJ, unit: GHz, columns: [label, value], points: [['4', 12.6], ['6', 10.8]],
+   method: table, data_location: Table S1, notes: "Maximum EJ inferred from qubit spectroscopy, as printed. With EC from the same table, sqrt(8 EJ EC) - EC falls about 4 to 12 percent below the printed f01 (audit transmon_f01), a property of the source values."}
+- {id: S21, device: D1, kind: per_device, quantity: EC, unit: GHz, columns: [label, value], points: [['1', 0.33], ['2', 0.30]],
+   method: table, data_location: Table S1, notes: Inferred from qubit spectroscopy.}
+- {id: S22, device: D2, kind: per_device, quantity: EC, unit: GHz, columns: [label, value], points: [['3', 0.31], ['5', 0.33], ['7', 0.36]],
+   method: table, data_location: Table S1, notes: Inferred from qubit spectroscopy.}
+- {id: S23, device: D3, kind: per_device, quantity: EC, unit: GHz, columns: [label, value], points: [['4', 0.34], ['6', 0.32]],
+   method: table, data_location: Table S1, notes: Inferred from qubit spectroscopy.}
+- {id: S24, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], points: [['1', 6.53], ['2', 8.00]],
+   method: table, data_location: Table S1, conditions: {flux_Phi0: sweet_spot}, notes: Maximum qubit frequency.}
+- {id: S25, device: D2, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], points: [['3', 6.44], ['5', 6.30], ['7', 6.43]],
+   method: table, data_location: Table S1, conditions: {flux_Phi0: sweet_spot}, notes: Maximum qubit frequency.}
+- {id: S26, device: D3, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], points: [['4', 5.54], ['6', 5.29]],
+   method: table, data_location: Table S1, conditions: {flux_Phi0: sweet_spot}, notes: Maximum qubit frequency.}
+- {id: S27, device: D1, kind: per_device, quantity: f_readout, unit: MHz, columns: [label, value], points: [['1', 8520], ['2', 8554]],
+   method: table, data_location: Table S1}
+- {id: S28, device: D2, kind: per_device, quantity: f_readout, unit: MHz, columns: [label, value], points: [['3', 8528], ['5', 8509], ['7', 8537]],
+   method: table, data_location: Table S1}
+- {id: S29, device: D3, kind: per_device, quantity: f_readout, unit: MHz, columns: [label, value], points: [['4', 8542], ['6', 8570]],
+   method: table, data_location: Table S1}
+- {id: S30, device: D1, kind: per_device, quantity: kappa, unit: MHz, columns: [label, value], points: [['1', 5.02], ['2', 2.50]],
+   method: table, data_location: Table S1}
+- {id: S31, device: D2, kind: per_device, quantity: kappa, unit: MHz, columns: [label, value], points: [['3', 1.37], ['5', 1.45], ['7', 1.95]],
+   method: table, data_location: Table S1}
+- {id: S32, device: D3, kind: per_device, quantity: kappa, unit: MHz, columns: [label, value], points: [['4', 0.87], ['6', 3.40]],
+   method: table, data_location: Table S1}
+- {id: S33, device: D1, kind: per_device, quantity: g_qr, unit: MHz, columns: [label, value], points: [['1', 190], ['2', 153]],
+   method: table, data_location: Table S1, notes: Estimated from qubit-induced Lamb shifts of the resonator.}
+- {id: S34, device: D2, kind: per_device, quantity: g_qr, unit: MHz, columns: [label, value], points: [['3', 167], ['5', 154], ['7', 120]],
+   method: table, data_location: Table S1, notes: Estimated from qubit-induced Lamb shifts of the resonator.}
+- {id: S35, device: D3, kind: per_device, quantity: g_qr, unit: MHz, columns: [label, value], points: [['4', 103], ['6', 130]],
+   method: table, data_location: Table S1, notes: Estimated from qubit-induced Lamb shifts of the resonator.}
+- id: S36
+  device: D4
+  kind: per_device
+  quantity: Qi_LP
+  unit: '1'
+  statistic: mean
+  columns: [label, value, err]
+  points: [[S8, 4.6e+5, 0.4e+5], [S3, 2.4e+5, 0.5e+5]]
+  method: table
+  data_location: Fig. S2 inset table
+  notes: Mean internal Q of the five lowest-power points (near and below one photon), with their standard deviation, for the
+    evaporated-Al witness resonators.
+- id: S37
+  device: D5
+  kind: per_device
+  quantity: Qi_LP
+  unit: '1'
+  statistic: mean
+  columns: [label, value, err]
+  points: [[S8, 2.5e+5, 0.2e+5], [S3, 3.2e+5, 0.3e+5]]
+  method: table
+  data_location: Fig. S2 inset table
+  notes: As S36, for the MBE-Al witness resonators.
+pending_figures:
+- {figure: Fig. 1b, what: T1 versus flux and qubit frequency for sample 7 with Purcell and dielectric-loss model curves}
+- {figure: Fig. S2, what: Internal Q versus photon number for the four witness CPW resonator sets (evaporated and MBE Al, 3 and 8 um gaps)}
+- {figure: Fig. 3, what: Echo decay envelopes of sample 7 at three flux biases with exponential and Gaussian fits}

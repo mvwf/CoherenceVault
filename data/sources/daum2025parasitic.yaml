@@ -1,0 +1,722 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: daum2025parasitic
+institution: Karlsruhe Institute of Technology (Physikalisches Institut)
+key_variable: Merged-element transmon geometry (surface vs junction participation) and junction TLS
+curation:
+  source_read: Full text of arXiv:2509.22593v2 (sha 3c45f57d) including appendices A to F, downloaded from arXiv
+    (the lab library held no copy)
+  source_version: arXiv:2509.22593v2
+  tier: B
+  curated_by: Claude (intake batch 8)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: in-situ bandaged Niemeyer-Dolan with a second Al layer and oxidation in the barrier
+  freq_GHz_min: 4.785
+  freq_GHz_max: 5.033
+  n_devices: 4
+  notes: Design approach A mergemons (designs AA, AB, AC; AB1 and AB2 are two qubits of design AB). The SQUID junctions
+    act as their own shunt capacitor, the islands are reduced to about 1 um wide leads, and the coupling to the readout
+    resonator is through 1 um wide antennas. AA and AB couple to both ends of a half-wave resonator, AC to the open end of
+    a quarter-wave resonator. Readout resonators near 7 GHz. The whole qubit is made by additive lift-off on a pre-etched
+    substrate. Frequencies in freq_GHz_min/max are the zero-flux qubit frequencies of Table II. mode_freq_GHz of each
+    sub-device is the frequency at which its long T1 run was taken (Table IV, not given for AB2).
+  sub_devices:
+  - label: AA
+    attributes: {geometry: AA, p_MS: 3.63e-4, junction_area_um2: 1, mode_freq_GHz: 4.579, ej_ec: 32.2}
+  - label: AB1
+    attributes: {geometry: AB, p_MS: 2.01e-4, junction_area_um2: 1, mode_freq_GHz: 4.481, ej_ec: 30.6}
+  - label: AB2
+    attributes: {geometry: AB, p_MS: 2.01e-4, junction_area_um2: 1, ej_ec: 37.4}
+  - label: AC
+    attributes: {geometry: AC, p_MS: 1.54e-4, junction_area_um2: 1, mode_freq_GHz: 4.658, ej_ec: 34.4}
+  qubit:
+    tunability: flux_tunable
+    junction_config: symmetric_squid
+    capacitor_geometry: merged_element
+    readout: planar_resonator
+    regime: EJ/EC 30.6 to 37.4, at the low end of the transmon regime
+    details: Merged-element transmon (mergemon). A loop of two nominally identical junctions of about 1 um2 each, with
+      the junction barrier providing most of the capacitance (simulated junction participation 0.92 to 0.96). On-chip
+      flux bias line. Simulated MS participation, substrate participation, junction and geometric capacitance and footprint
+      per design are in Table I. junction_area_um2 is the designed area of a single junction.
+    data_location: Sec. II, Fig. 1, Fig. 2, Table I
+  fabrication:
+    data_location: Sec. III, Appendix B, Fig. 7
+    facility: Nanostructure Service Laboratory (NSL), KIT
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 500
+      preparation: [piranha, oxygen_plasma, in_situ_bake]
+      anneal_C: 200
+      details: 3 inch wafer. Cleaned in piranha and an oxygen plasma, then baked at 200 C for 2 h inside the evaporator to
+        drive off moisture.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 100
+      vendor_or_tool: PLASYS MEB 550 S
+      details: Evaporated at 1 nm/s at normal incidence with a base pressure of 5e-8 mbar, then passivated by a static
+        oxidation at 30 mbar for 10 min.
+    patterning:
+      lithography: contact_optical
+      etch: dry_chlorine
+      details: S1805 resist exposed in a mask aligner. For approach A the ground plane was etched in an argon-chlorine ICP
+        plasma, and the etch left out the whole qubit, which was then made by lift-off in the junction step. Resist strip
+        and clean in DMSO, isopropanol and oxygen plasma.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: PLASYS MEB 550 S
+      ion_clean: true
+      bandage: true
+      oxidation: Bottom electrode oxidized at 130 mbar for 20 min, then 0.1 nm of Al added and oxidized again at 130 mbar
+        for 20 min to thicken the barrier.
+      details: In-situ bandaged Niemeyer-Dolan process (Bilmes et al. 2021) in a PMMA on MMA bilayer with an oxygen plasma
+        descum. 30 nm bottom electrode at 59 degrees, 30 nm top electrode at -19 degrees, argon milling at normal incidence,
+        then a 140 nm Al bandage at normal incidence, with protective oxidations at 30 mbar for 10 min after the top
+        electrode and the bandage. Barrier thickness estimated by the authors at about 3.1 nm. The second Al layer
+        thickness was chosen from the test structures of D3.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Lift-off in DMSO, then isopropanol and an ultrasonic bath.
+    packaging:
+      magnetic_shield: true
+      details: Sample holder inside a mu-metal shield, with a piezo actuator under the chip and a gate electrode near the
+        qubit for strain and electric-field tuning of TLS.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: in-situ bandaged Niemeyer-Dolan with a second Al layer and oxidation in the barrier
+  freq_GHz_min: 7.001
+  freq_GHz_max: 7.688
+  n_devices: 6
+  notes: Design approach B mergemons (designs BF, BGA, BGB; BF1 to BF4 are four nominally identical BF qubits). Islands
+    enlarged to 50 um discs joined by tapered SQUID wires, with lift-off limited to 2 um leads next to the junctions. BF is
+    floating, BGA and BGB are grounded. Coupled through a clamp to the open end of a quarter-wave resonator near 9 GHz.
+    Lower oxidation pressure than approach A, so higher critical current density and EJ/EC. Frequencies in
+    freq_GHz_min/max are the zero-flux frequencies of Table II. mode_freq_GHz of each sub-device is the frequency of its
+    long T1 run (Table IV).
+  sub_devices:
+  - label: BF1
+    attributes: {geometry: BF, p_MS: 6.53e-5, junction_area_um2: 1, mode_freq_GHz: 5.144, ej_ec: 115.1}
+  - label: BF2
+    attributes: {geometry: BF, p_MS: 6.53e-5, junction_area_um2: 1, mode_freq_GHz: 5.470, ej_ec: 124}
+  - label: BF3
+    attributes: {geometry: BF, p_MS: 6.53e-5, junction_area_um2: 1, mode_freq_GHz: 5.941, ej_ec: 125.1}
+  - label: BF4
+    attributes: {geometry: BF, p_MS: 6.53e-5, junction_area_um2: 1, mode_freq_GHz: 5.510, ej_ec: 113}
+  - label: BGA
+    attributes: {geometry: BGA, p_MS: 9.80e-5, junction_area_um2: 1.25, mode_freq_GHz: 4.009, ej_ec: 138.2}
+  - label: BGB
+    attributes: {geometry: BGB, p_MS: 7.85e-5, junction_area_um2: 1.5, mode_freq_GHz: 3.846, ej_ec: 213}
+  qubit:
+    tunability: flux_tunable
+    junction_config: symmetric_squid
+    capacitor_geometry: merged_element
+    readout: planar_resonator
+    regime: EJ/EC 113 to 213
+    details: Mergemon with enlarged disc islands to dilute surface fields, simulated junction participation 0.83 to 0.89.
+      Junction areas 1 um2 (BF), 1.25 um2 (BGA) and 1.5 um2 (BGB). On-chip flux bias line. Per-design simulation results
+      in Table I.
+    data_location: Sec. II, Fig. 1c, Fig. 2, Table I
+  fabrication:
+    data_location: Sec. III, Appendix B, Fig. 7
+    facility: Nanostructure Service Laboratory (NSL), KIT
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 500
+      preparation: [piranha, oxygen_plasma, in_situ_bake]
+      anneal_C: 200
+      details: Same wafer preparation as D1.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 100
+      vendor_or_tool: PLASYS MEB 550 S
+      details: As for D1, 1 nm/s at a base pressure of 5e-8 mbar, then a static oxidation at 30 mbar for 10 min.
+    patterning:
+      lithography: contact_optical
+      etch: wet
+      details: Wet etch in TechniEtch Al80 in an ultrasonic bath. Only the junctions and their 2 um leads were left out of
+        this step, so most of the qubit is subtractively patterned.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: PLASYS MEB 550 S
+      ion_clean: true
+      bandage: true
+      oxidation: Bottom electrode oxidized at 25 mbar for 20 min, then 0.1 nm of Al added and oxidized again at 25 mbar
+        for 20 min.
+      details: Same in-situ bandaged Niemeyer-Dolan sequence as D1 but with the lower oxidation pressure, barrier thickness
+        estimated by the authors at about 2.7 nm. All approach B qubits were made in the same evaporation run.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Lift-off in DMSO, then isopropanol and an ultrasonic bath.
+    packaging:
+      magnetic_shield: true
+      details: As for D1.
+- id: D3
+  type: josephson_junction
+  architecture: 2D
+  junction_stack: Al/AlOx/Al
+  junction_method: in-situ bandaged Niemeyer-Dolan SQUID loops with a second Al layer in the barrier
+  n_devices: 1400
+  notes: Room-temperature four-terminal test structures (SQUID loops) on nine 5 x 5 mm test dies with varied junction
+    area, second Al layer thickness and e-beam dose, measured right after fabrication and imaged by SEM. Table III gives
+    per sample the mean resistance, its relative spread, the second Al layer thickness (0 to 1 nm), the total junction
+    area of the loop, the number of loops and the yield. Sample 540-1 carries three junction sizes, listed as separate
+    rows. The second Al layer thickness of each row is in the sub-device notes because no attribute exists for it. Fig. 3
+    gives the contact resistivity and derived critical current density against this thickness (1400 loops). The paper
+    attributes the low yield of some samples to collapsed Dolan bridges and wrong exposure doses.
+  sub_devices:
+  - {label: 540-2, attributes: {junction_area_um2: 2.6}, notes: second Al layer 0 nm}
+  - {label: 540-3, attributes: {junction_area_um2: 2.6}, notes: second Al layer 1 nm}
+  - {label: 540-1 (2.6 um2), attributes: {junction_area_um2: 2.6}, notes: second Al layer 0.8 nm}
+  - {label: 540-1 (3.9 um2), attributes: {junction_area_um2: 3.9}, notes: second Al layer 0.8 nm}
+  - {label: 540-1 (5.1 um2), attributes: {junction_area_um2: 5.1}, notes: second Al layer 0.8 nm}
+  - {label: 541-1, attributes: {junction_area_um2: 2.6}, notes: second Al layer 0.5 nm}
+  - {label: 541-5, attributes: {junction_area_um2: 2.6}, notes: second Al layer 0.3 nm}
+  - {label: 541-2, attributes: {junction_area_um2: 1.97}, notes: second Al layer 0.1 nm}
+  - {label: 541-4, attributes: {junction_area_um2: 1.97}, notes: second Al layer 0.1 nm}
+  - {label: 541-6, attributes: {junction_area_um2: 0.99}, notes: second Al layer 0.1 nm}
+  - {label: 541-3, attributes: {junction_area_um2: 1.97}, notes: second Al layer 0.1 nm}
+  fabrication:
+    data_location: Sec. III, Appendix B, Table III
+    facility: Nanostructure Service Laboratory (NSL), KIT
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: PLASYS MEB 550 S
+      ion_clean: true
+      bandage: true
+      oxidation: Bottom electrode oxidized at 130 mbar for 20 min, then a second Al layer of 0 to 1 nm (varied by sample)
+        oxidized the same way.
+      details: Same process as the qubits, with the second Al layer thickness, junction area and e-beam dose varied
+        between test dies. junction_area_um2 is the total junction area of one SQUID loop as given in Table III.
+measurements:
+- device: D2
+  quantity: T1
+  value: 130
+  unit: us
+  statistic: best
+  qualifier: '~'
+  labels: [BGA]
+  data_location: Abstract, Sec. VI
+  notes: Best time-averaged T1, of qubit BGA (Table II gives 131 +/- 20 us over 500 measurements in 12 h).
+- device: D2
+  quantity: Q
+  value: 3.3e+6
+  unit: '1'
+  statistic: best
+  qualifier: '~'
+  labels: [BGA]
+  data_location: Abstract, Sec. VI
+  notes: Quality factor of the best time-averaged T1 (qubit BGA), computed by the authors at the T1 operating frequency.
+- device: D2
+  quantity: freq_RSD
+  value: 0.98
+  unit: percent
+  statistic: reported
+  labels: [BF1, BF2, BF3, BF4]
+  n: 4
+  data_location: Sec. IV, Sec. VI
+  notes: Spread of the zero-flux qubit frequency over the four nominally identical BF qubits.
+- device: D3
+  quantity: Rn_RSD
+  value: 4.1
+  unit: percent
+  statistic: mean
+  n: 9
+  data_location: Sec. III
+  notes: Mean over nine 5 x 5 mm test dies of the die-scale relative spread of SQUID loop resistance (range 2.5 to 10.3
+    percent, Table III). The paper reports the same 4.1 percent relative spread in junction area.
+- device: D3
+  quantity: Rn_RSD
+  value: 2.5
+  unit: percent
+  statistic: min
+  n: 9
+  data_location: Sec. III
+  notes: Smallest die-scale resistance spread of the nine test dies.
+- device: D3
+  quantity: Rn_RSD
+  value: 10.3
+  unit: percent
+  statistic: max
+  n: 9
+  data_location: Sec. III
+  notes: Largest die-scale resistance spread of the nine test dies (sample 541-3, attributed to lead constrictions).
+- device: D3
+  quantity: Jc
+  value: 0.48
+  unit: A/cm2
+  statistic: min
+  data_location: Sec. III, Fig. 3
+  notes: Smallest critical current density derived (Ambegaokar-Baratoff, gap 182 ueV) from the room-temperature
+    contact resistivity over the second Al layer thicknesses of Fig. 3.
+- device: D3
+  quantity: Jc
+  value: 7.7
+  unit: A/cm2
+  statistic: max
+  data_location: Sec. III, Fig. 3
+  notes: Largest derived critical current density in Fig. 3 (no second Al layer).
+- device: D3
+  quantity: Jc
+  value: 2
+  unit: A/cm2
+  statistic: reported
+  data_location: Sec. III
+  notes: Critical current density at the chosen 0.1 nm second Al layer, the working point used for all qubits.
+- device: D1
+  quantity: tan_delta
+  value: 7.8e-3
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Sec. IV, Fig. 4c
+  notes: Effective surface loss tangent normalized to the MS participation, from a participation-model fit of the surface
+    limited Q of the approach A qubits against simulated p_MS (MS, SA and MA interfaces, 3 nm thick, eps_r 10).
+- device: D2
+  quantity: tan_delta
+  value: 1.3e-3
+  unit: '1'
+  statistic: fit_parameter
+  qualifier: '~'
+  labels: [BGA]
+  data_location: Sec. IV, Fig. 4a
+  notes: Effective surface loss tangent for approach B, an upper estimate from fitting the T1 versus frequency spectrum
+    of qubit BGA alone (with Purcell loss and a sapphire bulk loss tangent of 6.3e-8 from Read et al.).
+- device: D2
+  quantity: tan_delta
+  value: 6.0e-6
+  unit: '1'
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Sec. IV, Appendix E, Fig. 13
+  notes: Junction loss tangent from a participation-model fit of the junction-limited Q of the approach B qubits against
+    p_JJ, which needed a negative offset of about -4.8e-6. The authors call the model unreliable for so few TLS.
+- device: D2
+  quantity: tan_delta
+  value: 1.2e-3
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  labels: [BGB]
+  data_location: Sec. V, Appendix F
+  notes: Loss tangent of the junction barrier oxide estimated from the mean dipole moment of seven junction TLS seen in
+    swap oscillations with qubit BGB and a volume TLS density of 2300 per GHz per um3.
+- device: D1
+  quantity: TLS_density
+  value: 10.7
+  unit: 1/GHz
+  statistic: min
+  data_location: Sec. V, Fig. 5c
+  notes: Smallest spectral density of surface TLS (TLS that tune with both strain and electric field) among the approach
+    A qubits, from strain and electric-field swap spectroscopy. 47 to 69 percent of the total TLS density.
+- device: D1
+  quantity: TLS_density
+  value: 31.8
+  unit: 1/GHz
+  statistic: max
+  data_location: Sec. V, Fig. 5c
+  notes: Largest surface TLS density among the approach A qubits.
+- device: D2
+  quantity: TLS_density
+  value: 2.1
+  unit: 1/GHz
+  statistic: single
+  labels: [BF4]
+  data_location: Sec. V, Fig. 5c
+  notes: Surface TLS density of qubit BF4, 13 percent of its total TLS density. No electric-field tuning was seen for
+    BF2, BF3, BGA and BGB, so their surface density is not separated.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [AA, 13, 5]
+  - [AB1, 19, 4]
+  - [AB2, 22, 3]
+  - [AC, 25, 8]
+  method: table
+  data_location: Table II
+  notes: Mean of 500 T1 measurements over 12 h at the operating frequency of Table IV (mode_freq_GHz). err is the standard
+    deviation of the T1 distribution. Setup near 30 mK.
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [BF1, 39, 6]
+  - [BF2, 49, 8]
+  - [BF3, 52, 8]
+  - [BF4, 78, 9]
+  - [BGA, 131, 20]
+  - [BGB, 93, 12]
+  method: table
+  data_location: Table II
+  notes: As S1, 500 measurements over 12 h at the Table IV operating frequency, err is the standard deviation.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [AA, 3.6e+5, 1.4e+5]
+  - [AB1, 5.4e+5, 1.1e+5]
+  - [AB2, 5.3e+5, 0.9e+5]
+  - [AC, 7.3e+5, 2.2e+5]
+  method: table
+  data_location: Table II
+  notes: Q = 2 pi f T1 as computed by the authors at the T1 operating frequency, printed in units of 1e6. err is the
+    standard deviation.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [BF1, 1.27e+6, 0.19e+6]
+  - [BF2, 1.7e+6, 0.3e+6]
+  - [BF3, 2.0e+6, 0.3e+6]
+  - [BF4, 2.7e+6, 0.3e+6]
+  - [BGA, 3.3e+6, 0.5e+6]
+  - [BGB, 2.3e+6, 0.3e+6]
+  method: table
+  data_location: Table II
+  notes: As S3.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[AA, 4.785], [AB1, 5.004], [AB2, 4.926], [AC, 5.033]]
+  method: table
+  data_location: Table II
+  conditions: {flux_Phi0: 0}
+  notes: Qubit frequency at zero flux.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[BF1, 7.567], [BF2, 7.502], [BF3, 7.688], [BF4, 7.511], [BGA, 7.096], [BGB, 7.001]]
+  method: table
+  data_location: Table II
+  conditions: {flux_Phi0: 0}
+  notes: Qubit frequency at zero flux.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points: [[AA, 318], [AB1, 342], [AB2, 302], [AC, 321]]
+  method: table
+  data_location: Table II
+  notes: Approximated by the authors from the single-photon 0-1 and two-photon 0-2 transitions.
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: EC
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points: [[BF1, 258], [BF2, 246], [BF3, 251], [BF4, 258], [BGA, 220], [BGB, 174]]
+  method: table
+  data_location: Table II
+  notes: As S7.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: EJ_EC
+  unit: '1'
+  statistic: reported
+  columns: [label, value]
+  points: [[AA, 32.2], [AB1, 30.6], [AB2, 37.4], [AC, 34.4]]
+  method: table
+  data_location: Table II
+- id: S10
+  device: D2
+  kind: per_device
+  quantity: EJ_EC
+  unit: '1'
+  statistic: reported
+  columns: [label, value]
+  points: [[BF1, 115.1], [BF2, 124], [BF3, 125.1], [BF4, 113], [BGA, 138.2], [BGB, 213]]
+  method: table
+  data_location: Table II
+- id: S11
+  device: D1
+  kind: per_device
+  quantity: Jc
+  unit: A/cm2
+  statistic: reported
+  columns: [label, value]
+  points: [[AA, 1.05], [AB1, 1.07], [AB2, 1.15], [AC, 1.13]]
+  method: table
+  data_location: Table II
+  notes: Critical current density of the qubit junctions as given in Table II.
+- id: S12
+  device: D2
+  kind: per_device
+  quantity: Jc
+  unit: A/cm2
+  statistic: reported
+  columns: [label, value]
+  points: [[BF1, 3], [BF2, 3.1], [BF3, 3.2], [BF4, 3], [BGA, 3.1], [BGB, 3.8]]
+  method: table
+  data_location: Table II
+- id: S13
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  columns: [label, value]
+  points: [[AA, 63], [AB1, 35], [AB2, 35], [AC, 21]]
+  method: table
+  data_location: Table II, Table IV
+  conditions: {flux_Phi0: 0}
+  notes: Qubit-resonator coupling g0/2pi at zero flux, from the dispersive shift in resonator power scans (Appendix D).
+- id: S14
+  device: D2
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  columns: [label, value]
+  points: [[BF1, 62], [BF2, 64], [BF3, 66], [BF4, 64], [BGA, 121], [BGB, 108]]
+  method: table
+  data_location: Table II, Table IV
+  conditions: {flux_Phi0: 0}
+  notes: As S13.
+- id: S15
+  device: D1
+  kind: per_device
+  quantity: T1_purcell
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[AA, 137], [AB1, 575], [AB2, 575], [AC, 4000]]
+  method: table
+  data_location: Table II, Table IV
+  notes: Purcell limit computed by the authors at the T1 operating frequency (Table IV). AB2 is not in Table IV and Table
+    II repeats the AB1 value for it.
+- id: S16
+  device: D2
+  kind: per_device
+  quantity: T1_purcell
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[BF1, 447], [BF2, 555], [BF3, 375], [BF4, 822], [BGA, 250], [BGB, 479]]
+  method: table
+  data_location: Table II, Table IV
+  notes: As S15.
+- id: S17
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[AA, 7.397], [AB1, 7.607], [AC, 7.257]]
+  method: table
+  data_location: Table IV
+  notes: Bare readout resonator frequency (high-power limit), not the dressed one. Table IV also gives the ground-state
+    dispersive displacement fr - fr0' (-1.185, -0.352, -0.142 MHz), which is not stored because no quantity fits it.
+- id: S18
+  device: D2
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[BF1, 8.868], [BF2, 9.462], [BF3, 9.671], [BF4, 8.837], [BGA, 8.811], [BGB, 8.605]]
+  method: table
+  data_location: Table IV
+  notes: Bare readout resonator frequency. The ground-state displacement fr - fr0' (-1.975 to -6.593 MHz) is not stored.
+- id: S19
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points: [[AA, 2.439], [AB1, 2.530], [AC, 0.689]]
+  method: table
+  data_location: Table IV
+  notes: Resonator loss rate kappa/2pi = omega_r/Q_r from the loaded quality factor of a circle fit (qkit).
+- id: S20
+  device: D2
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points: [[BF1, 1.892], [BF2, 1.553], [BF3, 1.779], [BF4, 0.718], [BGA, 1.779], [BGB, 1.179]]
+  method: table
+  data_location: Table IV
+  notes: As S19.
+- id: S21
+  device: D3
+  kind: per_device
+  quantity: Rn
+  unit: kOhm
+  statistic: mean
+  columns: [label, value]
+  points:
+  - [540-2, 1.433]
+  - [540-3, 17.708]
+  - [540-1 (2.6 um2), 20.892]
+  - [540-1 (3.9 um2), 15.578]
+  - [540-1 (5.1 um2), 12.164]
+  - [541-1, 15.353]
+  - [541-5, 11.445]
+  - [541-2, 5.413]
+  - [541-4, 10.773]
+  - [541-6, 11.766]
+  - [541-3, 7.227]
+  method: table
+  data_location: Appendix B, Table III
+  notes: Mean room-temperature resistance of the working SQUID loops of each sample, measured right after fabrication.
+- id: S22
+  device: D3
+  kind: per_device
+  quantity: Rn_RSD
+  unit: percent
+  columns: [label, value]
+  points:
+  - [540-2, 6]
+  - [540-3, 4.5]
+  - [540-1 (2.6 um2), 2.9]
+  - [540-1 (3.9 um2), 2.5]
+  - [540-1 (5.1 um2), 2.6]
+  - [541-1, 4]
+  - [541-5, 3.6]
+  - [541-2, 2.6]
+  - [541-4, 3.7]
+  - [541-6, 2.8]
+  - [541-3, 10.3]
+  method: table
+  data_location: Appendix B, Table III
+  notes: Relative standard deviation of SQUID loop resistance within each sample.
+- id: S23
+  device: D3
+  kind: per_device
+  quantity: yield
+  unit: percent
+  columns: [label, value]
+  points:
+  - [540-2, 94.4]
+  - [540-3, 92.5]
+  - [540-1 (2.6 um2), 100]
+  - [540-1 (3.9 um2), 96.8]
+  - [540-1 (5.1 um2), 71.4]
+  - [541-1, 54]
+  - [541-5, 75.8]
+  - [541-2, 80]
+  - [541-4, 97.8]
+  - [541-6, 99.2]
+  - [541-3, 95.6]
+  method: table
+  data_location: Appendix B, Table III
+  notes: Yield of working SQUID loops per sample. The numbers of loops that entered the means are 238, 233, 126, 61, 45,
+    136, 191, 36, 44, 250 and 43 in row order.
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 30
+  shielding: [mu_metal]
+  data_location: Sec. IV, Appendix C, Fig. 10
+  details: Dilution refrigerator operated around 30 mK (the figure labels the mixing chamber 20 to 30 mK and the still 600
+    to 800 mK). Stages were assigned from the nested boxes of Fig. 10. Parts drawn above the 4K box are listed as room
+    temperature. Boxes labelled K+L are listed as other because the figure does not say what they are. Readout by a VNA or
+    a heterodyne time-domain setup with IQ mixers, DACs and ADCs. One transmission line serves all readout resonators.
+  lines:
+  - role: input
+    label: IN
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 40}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: bandpass_filter, details: 3.4 to 9.9 GHz}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9.5}
+    - {stage: mxc, part: ir_filter}
+  - role: flux
+    label: AWG
+    details: Flux bias line driven by an AWG.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.8}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9.5}
+  - role: output
+    label: OUT
+    parts:
+    - {stage: mxc, part: circulator, details: 6 to 11 GHz}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: other, details: box labelled K+L}
+    - {stage: mxc, part: bandpass_filter, details: 3.4 to 9.9 GHz}
+    - {stage: mxc, part: circulator, count: 2, details: 4 to 8 GHz}
+    - {stage: mxc, part: other, details: box labelled K+L}
+    - {stage: 4K, part: hemt, gain_dB: 30, details: 4 to 8 GHz}
+    - {stage: room_temperature, part: amplifier, gain_dB: 33, count: 2}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: The data behind the article are available from the authors on reasonable request.
+  data_location: Data availability statement
+pending_figures:
+- {figure: Fig. 3, what: Mean contact resistivity and derived critical current density against second Al layer thickness (1400 SQUID loops)}
+- {figure: Fig. 4a, what: T1 against qubit frequency for qubit BGA with Purcell and loss-model curves}
+- {figure: Fig. 4b, what: T1 histograms of all ten mergemons over 12 h and 500 measurements each}
+- {figure: Fig. 4c, what: Surface-loss-limited Q of all qubits against simulated p_MS}
+- {figure: Fig. 5a-b, what: Histograms of elastic and electric TLS tuning strengths of 307 TLS over nine qubits}
+- {figure: Fig. 5c, what: Per-qubit spectral junction, surface and total TLS densities}
+- {figure: Fig. 5d, what: Swap oscillations between qubit BGB and seven junction TLS}
+- {figure: Fig. 5e, what: Surface TLS density of five qubits against simulated p_MS with a linear fit}
+- {figure: Fig. 6, what: Simulated SA and MA participation against MS participation for all designs}
+- {figure: Fig. 8, what: Wafer maps of as-fabricated SQUID loop resistance for samples 540-2 and 541-6}
+- {figure: Fig. 9, what: Average resistance change from junction aging against time for several samples}
+- {figure: Fig. 12, what: Readout resonator circle fit and power scan for qubit BGA}
+- {figure: Fig. 13, what: Inverse junction-limited Q of approach B qubits against p_JJ with fit}
+- {figure: Fig. 14, what: Strain and electric-field swap spectroscopy (TLS map) of qubit AC}
+notes: Read in full. Design simulation results of Table I (junction, MS and substrate participation, single-junction and
+  geometric capacitance, footprint) are stored only as the p_MS and junction_area_um2 sub-device attributes, since no
+  vocabulary covers the others. Table I also lists a standard transmon design and two other groups' mergemons as
+  comparisons, which are not stored. Table II single-junction capacitances (26.7 to 47.9 fF) are not C_sigma and are not
+  stored. Table V gives coupling strengths g/2pi of 3.91 to 24.22 MHz, dipole moments of 0.11 to 0.67 eA and junction
+  fields of about 1.5 kV/m for seven junction TLS of qubit BGB, not stored because no quantity fits a qubit-TLS coupling.
+  The junction TLS density normalized to junction area (about 6.2 per GHz per um2) and per volume (2000 to 2300 per GHz
+  per um3) and the contact resistivity range (3.7 to 59 kOhm um2, Fig. 3) are not stored for lack of a unit. Dephasing
+  was not analysed because the TLS tuning hardware adds low-frequency noise. Fig. 11 shows one example T1 fit of BGA
+  (about 150 us).

@@ -1,0 +1,314 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: reagor2013reaching
+institution: Yale University
+key_variable: Al purity, acid etching and cavity mode (rectangular TE101 vs cylindrical TE011)
+curation:
+  source_read: arXiv v2 full text (4 pages, Table I rendered and checked), downloaded from arxiv.org
+  source_version: arXiv:1302.4408v2
+  tier: B
+  curated_by: Claude (intake batch 5)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: 3D rectangular waveguide cavity, TE101 mode
+  base_metal: Al (bulk, 6061-T6 alloy, 4N or 5N5)
+  freq_GHz_min: 9.450
+  freq_GHz_max: 9.513
+  n_devices: 5
+  notes: Rectangular waveguide cavities R1 to R5, driven through a small hole by an exposed coaxial center pin that couples
+    to the electric field. Measured in a shunt configuration on a three-port SMA tee, designed to be near critical
+    coupling. The paper gives a surface dielectric participation of 2e-6 for the TE101 mode, for an assumed 1 nm surface
+    layer with relative permittivity 10. Table I also lists the total Q of each row, which is not stored because Q-Vault
+    has no loaded-Q quantity.
+  fabrication:
+    data_location: Main text p. 3 (cavity preparation paragraph), Table I caption
+    base_film:
+      material: Al
+      details: Bulk cavities machined from aluminum of purity from 6061-T6 alloy (about 95 percent) to 5N5 (99.9995
+        percent). Purity per cavity is in the sub-device notes.
+    post_treatment:
+      details: Rows marked (e) were etched for 4 h at 50 C in Transene Aluminum Etchant Type A (phosphoric-nitric acid),
+        removing about 100 um, with the bath refreshed after 2 h, then rinsed with high-pressure DI water for 1 min, rinsed
+        with methanol and blown dry with nitrogen. Etching up to 220 um gave no further gain, and the etch did not help the
+        6061 alloy. Which rows were etched is in the sub-device notes, so no step is listed here.
+    packaging:
+      enclosure: The cavity itself, assembled with an indium gasket and stored in room air
+      enclosure_material: al
+      magnetic_shield: true
+      details: Each cavity measured inside a Cryoperm magnetic shield. No lifetime degradation seen for up to six months of
+        storage in air after etching.
+  sub_devices:
+  - {label: R1, attributes: {mode_freq_GHz: 9.513, spr: 2.0e-6}, notes: '6061 alloy, not etched'}
+  - {label: R2, attributes: {mode_freq_GHz: 9.450, spr: 2.0e-6}, notes: '6061 alloy, acid etched 4 h'}
+  - {label: R3, physical: R3, attributes: {mode_freq_GHz: 9.464, spr: 2.0e-6}, notes: '4N Al, not etched'}
+  - {label: R3e, physical: R3, attributes: {mode_freq_GHz: 9.455, spr: 2.0e-6}, notes: '4N Al, R3 after the 4 h acid etch'}
+  - {label: R4, attributes: {mode_freq_GHz: 9.478, spr: 2.0e-6}, notes: '5N5 Al, not etched'}
+  - {label: R5e, physical: R5, attributes: {mode_freq_GHz: 9.481, spr: 2.0e-6}, notes: '5N5 Al, acid etched 4 h'}
+  - {label: R5e-repeat, physical: R5, attributes: {mode_freq_GHz: 9.481, spr: 2.0e-6}, notes: '5N5 Al etched, repeat
+      measurement of R5 (Table I row marked repeat)'}
+- id: D2
+  type: cavity_3d
+  architecture: 3D cylindrical cavity, TE011, TE111 and TM111 modes
+  base_metal: Al (bulk 5N5)
+  freq_GHz_min: 7.690
+  freq_GHz_max: 11.448
+  n_devices: 2
+  notes: Cylindrical cavities C1 and C2. The TE011 mode is coupled by a loop coupler through a sub-cutoff circular hole of
+    3.5 mm diameter in the lid, which keeps the coupling Q above about 1e9. The TE011 to TM111 degeneracy is lifted by 30
+    MHz with a small ring-shaped perturbation at the corners. Surface dielectric participations from the paper (spr
+    attribute) are 4e-7 for TE111, 5e-7 for TM111 and 4e-10 for TE011 (the TE011 value from a simulated shape
+    perturbation). The paper also extracts a penetration depth of 65 +/- 2 nm before etching and 52 +/- 2 nm after, and a
+    magnetic participation alpha of 6e-6, from a Mattis-Bardeen fit of Fig. 2a (no vocabulary entry, not stored). The
+    Fig. 1c power decay gives a loaded lifetime of 3.7 ms (loaded Q 2.65e8) for a TE011 mode, not stored as an intrinsic
+    lifetime.
+  fabrication:
+    data_location: Main text p. 2 (TE011 coupling) and p. 3 (cavity preparation paragraph), Table I caption
+    base_film:
+      material: Al
+      details: Bulk cavities machined from 5N5 (99.9995 percent) aluminum. After the etch the purest samples show a high
+        luster with cm-sized grains.
+    post_treatment:
+      details: Rows marked (e) were etched for 4 h at 50 C in Transene Aluminum Etchant Type A, removing about 100 um, with
+        the bath refreshed after 2 h, then rinsed with high-pressure DI water, methanol and dried with nitrogen. Which rows
+        were etched is in the sub-device notes.
+    packaging:
+      enclosure: The cylindrical cavity, sealed at its corners where the TE011 mode carries no current, assembled with an
+        indium gasket
+      enclosure_material: al
+      magnetic_shield: true
+      details: Each cavity measured inside a Cryoperm magnetic shield.
+  sub_devices:
+  - {label: C1-TE111, physical: C1, attributes: {mode_freq_GHz: 7.690, spr: 4.0e-7}, notes: 'TE111 mode, not etched'}
+  - {label: C1-TE111e, physical: C1, attributes: {mode_freq_GHz: 7.700, spr: 4.0e-7}, notes: 'TE111 mode, after acid etch'}
+  - {label: C1-TM111, physical: C1, attributes: {mode_freq_GHz: 11.448, spr: 5.0e-7}, notes: 'TM111 mode, not etched'}
+  - {label: C1-TM111e, physical: C1, attributes: {mode_freq_GHz: 11.448, spr: 5.0e-7}, notes: 'TM111 mode, after acid etch'}
+  - {label: C1-TE011, physical: C1, attributes: {mode_freq_GHz: 11.416, spr: 4.0e-10}, notes: 'TE011 mode, not etched'}
+  - {label: C1-TE011e, physical: C1, attributes: {mode_freq_GHz: 11.417, spr: 4.0e-10}, notes: 'TE011 mode, after acid etch'}
+  - {label: C1-TE011e-oc, physical: C1, attributes: {mode_freq_GHz: 11.419, spr: 4.0e-10}, notes: 'TE011 mode after
+      etch, strongly overcoupled (Qc 3.7e6, row marked *), where the coupler adds measurable loss'}
+  - {label: C2-TE011, physical: C2, attributes: {mode_freq_GHz: 11.450, spr: 4.0e-10}, notes: 'TE011 mode, not etched'}
+  - {label: C2-TE011e, physical: C2, attributes: {mode_freq_GHz: 11.440, spr: 4.0e-10}, notes: 'TE011 mode, after acid etch'}
+  - {label: C2-TE011e-repeat, physical: C2, attributes: {mode_freq_GHz: 11.442, spr: 4.0e-10}, notes: 'TE011 mode after
+      etch, repeat measurement (row marked repeat)'}
+measurements:
+- device: D2
+  quantity: T1
+  value: 10.4
+  unit: ms
+  statistic: best
+  data_location: Abstract, main text p. 1 and p. 3, Table I (C2)
+  labels: [C2-TE011e]
+  conditions: {freq_GHz: 11.440}
+  notes: Intrinsic single-photon lifetime tau_int = Qint/omega of the etched C2 TE011 mode, the longest in the study. A
+    nominally identical TE011 resonator (C1) reached 8 ms.
+- device: D2
+  quantity: Qi_LP
+  value: 7.4e+8
+  unit: '1'
+  statistic: best
+  data_location: Main text p. 1, Table I (C2)
+  labels: [C2-TE011e]
+  conditions: {freq_GHz: 11.440}
+  notes: Internal Q of the etched C2 TE011 mode. The paper reports the cavities at single-photon energies but Table I does
+    not give a photon number per row.
+- device: D2
+  quantity: Qi_LP
+  value: 5.0e+8
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract
+  notes: Internal Q above 0.5e9 for multiple aluminum cavities at single-photon energies and millikelvin temperatures.
+- device: D2
+  quantity: Qi_SP
+  value: 6.0e+8
+  unit: '1'
+  statistic: single
+  data_location: Fig. 1b and caption
+  conditions: {freq_GHz: 11.416763635, photon_number: 1, power_dBm: -175}
+  notes: Circle fit of the single-photon transmission of a cylindrical TE011 mode in the shunt configuration (fit legend
+    Qi = 600M). The high-power trace at about 1e10 photons (-77 dBm) is indistinguishable. The paper does not say which
+    Table I row this trace is.
+- device: D2
+  quantity: Qc
+  value: 5.1e+8
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Fig. 1b legend
+  conditions: {freq_GHz: 11.416763635, photon_number: 1, power_dBm: -175}
+  notes: Coupling Q from the same fit as the Qi of 6e8.
+- device: D2
+  quantity: kappa
+  value: 18
+  unit: Hz
+  statistic: single
+  uncertainty: 1
+  data_location: Main text p. 3 (power dependence paragraph)
+  notes: Full width at half maximum of the TE011 resonance, unchanged (with frequency shift at most 1 Hz) from about one
+    photon (-175 dBm) to -77 dBm. Fig. 1b marks 19 Hz on the trace.
+- device: D2
+  quantity: Qc
+  value: 3.7e+6
+  unit: '1'
+  statistic: single
+  data_location: Table I caption (row marked *)
+  labels: [C1-TE011e-oc]
+  conditions: {freq_GHz: 11.419}
+  notes: Deliberately overcoupled measurement of the etched C1 TE011 mode.
+- device: D1
+  quantity: T1
+  value: 1.2
+  unit: ms
+  statistic: best
+  data_location: Main text p. 1 and p. 3, Table I (R5 repeat)
+  labels: [R5e-repeat]
+  conditions: {freq_GHz: 9.481}
+  notes: Longest intrinsic lifetime of a rectangular cavity, etched 5N5 Al.
+- device: D1
+  quantity: Qi_LP
+  value: 6.9e+7
+  unit: '1'
+  statistic: best
+  data_location: Main text p. 1, Table I (R5 repeat)
+  labels: [R5e-repeat]
+  conditions: {freq_GHz: 9.481}
+  notes: Internal Q of the best rectangular cavity.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi_LP
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [R1, 5.1e+6]
+  - [R2, 3.2e+6]
+  - [R3, 5.6e+6]
+  - [R3e, 4.2e+7]
+  - [R4, 4.8e+6]
+  - [R5e, 4.3e+7]
+  - [R5e-repeat, 6.9e+7]
+  method: table
+  data_location: Table I (Qint column, printed in units of 1e6)
+  notes: Internal Q per rectangular cavity. Photon number per row not stated, the paper describes single-photon energies.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: ms
+  columns: [label, value]
+  points:
+  - [R1, 0.08]
+  - [R2, 0.05]
+  - [R3, 0.09]
+  - [R3e, 0.7]
+  - [R4, 0.08]
+  - [R5e, 0.7]
+  - [R5e-repeat, 1.2]
+  method: table
+  data_location: Table I (tau_int column)
+  notes: Intrinsic photon lifetime tau_int = Qint/omega as defined in the paper.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [R1, 9.513]
+  - [R2, 9.450]
+  - [R3, 9.464]
+  - [R3e, 9.455]
+  - [R4, 9.478]
+  - [R5e, 9.481]
+  - [R5e-repeat, 9.481]
+  method: table
+  data_location: Table I (Freq column)
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: Qi_LP
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [C1-TE111, 2.4e+6]
+  - [C1-TE111e, 3.1e+7]
+  - [C1-TM111, 1.0e+6]
+  - [C1-TM111e, 1.4e+7]
+  - [C1-TE011, 1.5e+8]
+  - [C1-TE011e, 6.09e+8]
+  - [C1-TE011e-oc, 3.2e+7]
+  - [C2-TE011, 1.5e+7]
+  - [C2-TE011e, 7.4e+8]
+  - [C2-TE011e-repeat, 5.2e+8]
+  method: table
+  data_location: Table I (Qint column, printed in units of 1e6)
+  notes: Internal Q per cylindrical cavity mode. Photon number per row not stated.
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: ms
+  columns: [label, value]
+  points:
+  - [C1-TE111, 0.06]
+  - [C1-TE111e, 0.6]
+  - [C1-TM111, 0.01]
+  - [C1-TM111e, 0.2]
+  - [C1-TE011, 2]
+  - [C1-TE011e, 8]
+  - [C1-TE011e-oc, 0.4]
+  - [C2-TE011, 0.2]
+  - [C2-TE011e, 10.4]
+  - [C2-TE011e-repeat, 7.2]
+  method: table
+  data_location: Table I (tau_int column)
+  notes: Intrinsic photon lifetime tau_int = Qint/omega as defined in the paper.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [C1-TE111, 7.690]
+  - [C1-TE111e, 7.700]
+  - [C1-TM111, 11.448]
+  - [C1-TM111e, 11.448]
+  - [C1-TE011, 11.416]
+  - [C1-TE011e, 11.417]
+  - [C1-TE011e-oc, 11.419]
+  - [C2-TE011, 11.450]
+  - [C2-TE011e, 11.440]
+  - [C2-TE011e-repeat, 11.442]
+  method: table
+  data_location: Table I (Freq column)
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Cryogen-free dilution refrigerator, make not stated
+  base_temperature_mK: 20
+  shielding: [cryoperm]
+  data_location: Main text p. 3 (measurement setup paragraph), Fig. 1a
+  details: Shunt (hanger-like) measurement. The input line has 20 dB at 4 K and 30 dB at the 20 mK stage before one port of
+    a three-port SMA tee, whose third port ends in the coupler and cavity. The second port goes through two Pamtech
+    isolators at 20 mK to a cryogenic HEMT at 4 K, then room-temperature amplification and demodulation. The 20 mK stage
+    is taken as the mixing chamber.
+  lines:
+  - role: input
+    label: RF in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+  - role: output
+    label: RF out
+    parts:
+    - {stage: mxc, part: isolator, count: 2, model: Pamtech}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: Room-temperature amplification and demodulation}
+pending_figures:
+- {figure: Fig. 1c, what: Power decay of a TE011 mode with exponential fit (loaded lifetime 3.7 ms)}
+- {figure: Fig. 2a, what: Quality factor (inset) and frequency shift vs temperature up to about 1.2 K for an Al cavity with Mattis-Bardeen fit}
+- {figure: Fig. 2b, what: Fractional frequency shift vs temperature for a TE011 cavity and a planar Al resonator}

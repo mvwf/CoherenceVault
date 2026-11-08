@@ -1,0 +1,254 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: zheng2022nitrogen
+institution: Washington University in St. Louis
+key_variable: Nitrogen plasma passivation of the Nb surface vs untreated, two CPW geometries
+curation:
+  source_read: arXiv PDF v2 (sha256 8c36681f), full text, no supplement
+  source_version: arXiv:2201.01776v2
+  tier: B
+  curated_by: Claude (intake batch 3)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: intrinsic Si (111)
+  notes: >-
+    Untreated hanger-style CPW resonators with a 3 um center strip, 2 um gaps and a continuous ground plane, the
+    geometry that maximises capacitive (TLS) loss. Fig. 5 shows two such resonators. Resonance frequencies are not
+    given.
+  fabrication:
+    data_location: Main text (film deposition, patterning and passivation paragraphs, sample mounting)
+    substrate:
+      material: si
+      orientation: (111)
+      resistivity_kohm_cm: 8
+      preparation: [piranha, boe]
+      details: 2 inch intrinsic wafer, resistivity above 8000 Ohm cm. 3:1 H2SO4:H2O2 piranha at 120 C for 10 min, then 7:1
+        BOE for 5 min, loaded into the evaporator within 3 min.
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      deposition_temp_C: room_temperature
+      thickness_nm: 250
+      base_pressure_torr: 3.0e-9
+      vendor_or_tool: AJA ATC-ORION-8E
+      details: 99.95 percent Nb at 2 nm per minute and a chamber pressure of 3e-9 Torr, thickness uniformity better than
+        2.5 percent, thickness checked by crystal monitor and profilometer. Untreated film Tc 9.28 K, RRR 4.86.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: Shipley S1805 resist, Heidelberg DWL 66+ at 375 nm, SF6 and Ar etch in an Oxford Plasma Lab 100 ICP, which
+        trenches 550 plus or minus 20 nm into the Si.
+    post_treatment:
+      steps: [oxygen_ash, residue_remover]
+      details: O2 plasma ash (100 W, 15 sccm) for 30 s, then MicroChem Remover PG at 70 C for more than 8 h.
+    packaging:
+      enclosure: Pd-coated Cu sample package holding a microstrip launch (Pd-coated Cu on Rogers Duroid 6010LM)
+      enclosure_material: other
+      magnetic_shield: true
+      wirebonded: true
+      details: Chip attached with GE varnish, three 1 mil Al-1%Si wire bonds per port, Amuneal Cryoperm can around the package.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: intrinsic Si (111)
+  n_devices: 5
+  notes: >-
+    Nitrogen-plasma passivated resonators with the 3 um center strip geometry (five, text and Fig. 5). Passivation is
+    done after the RIE so that the sidewalls are treated too. Passivated film Tc 8.49 K and RRR 2.96, which the
+    authors attribute to a disordered NbNx top layer. Two of the five kept a low TLS loss after 45 days in air and
+    three got worse, which the authors link to debris from remounting.
+  fabrication:
+    data_location: Main text (film deposition, patterning and passivation paragraphs, sample mounting)
+    substrate:
+      material: si
+      orientation: (111)
+      resistivity_kohm_cm: 8
+      preparation: [piranha, boe]
+      details: 2 inch intrinsic wafer, resistivity above 8000 Ohm cm. 3:1 H2SO4:H2O2 piranha at 120 C for 10 min, then 7:1
+        BOE for 5 min, loaded into the evaporator within 3 min.
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      deposition_temp_C: room_temperature
+      thickness_nm: 250
+      base_pressure_torr: 3.0e-9
+      vendor_or_tool: AJA ATC-ORION-8E
+      capping_layer: NbNx from nitrogen plasma doping of the top Nb (no separate deposition)
+      details: As D1. XPS shows N in the top 5 nm, and the authors estimate a NbNx layer of about 14.5 nm from the Tc
+        suppression.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: As D1, trench 550 plus or minus 20 nm into the Si.
+    post_treatment:
+      steps: [oxygen_ash, residue_remover, boe, other, boe]
+      details: After the D1 resist removal, 30 min BOE to strip the surface oxide, transfer to an Oxford Instruments PECVD
+        chamber within 3 min, 10 min at 300 C under 1200 sccm N2 at 1 Torr, then a 20 W rf N2 plasma for 10 min at the
+        same conditions, cooling to 100 C under 100 sccm N2 over one hour. A final 15 s BOE removes the about 2 nm SiNx
+        formed on the exposed Si. The chamber walls and a dummy wafer were coated with about 1 um of SiOx just before
+        passivation to limit F contamination from the chamber clean.
+    packaging:
+      enclosure: Pd-coated Cu sample package holding a microstrip launch (Pd-coated Cu on Rogers Duroid 6010LM)
+      enclosure_material: other
+      magnetic_shield: true
+      wirebonded: true
+      details: Chip attached with GE varnish, three 1 mil Al-1%Si wire bonds per port, Amuneal Cryoperm can around the package.
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: intrinsic Si (111)
+  notes: >-
+    Untreated resonators with a 20 um center strip, 12 um gaps and 5 x 5 um holes etched every 15 um in the ground
+    plane, the geometry that minimises capacitive loss but is more exposed to radiation and vortex loss. Fig. 5
+    shows five of them.
+  fabrication:
+    data_location: Main text (film deposition, patterning and passivation paragraphs, sample mounting)
+    substrate:
+      material: si
+      orientation: (111)
+      resistivity_kohm_cm: 8
+      preparation: [piranha, boe]
+      details: 2 inch intrinsic wafer, resistivity above 8000 Ohm cm. 3:1 H2SO4:H2O2 piranha at 120 C for 10 min, then 7:1
+        BOE for 5 min, loaded into the evaporator within 3 min.
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      deposition_temp_C: room_temperature
+      thickness_nm: 250
+      base_pressure_torr: 3.0e-9
+      vendor_or_tool: AJA ATC-ORION-8E
+      details: 99.95 percent Nb at 2 nm per minute and a chamber pressure of 3e-9 Torr, thickness uniformity better than
+        2.5 percent, thickness checked by crystal monitor and profilometer. Untreated film Tc 9.28 K, RRR 4.86.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: Shipley S1805 resist, Heidelberg DWL 66+ at 375 nm, SF6 and Ar etch in an Oxford Plasma Lab 100 ICP, which
+        trenches 550 plus or minus 20 nm into the Si.
+    post_treatment:
+      steps: [oxygen_ash, residue_remover]
+      details: O2 plasma ash (100 W, 15 sccm) for 30 s, then MicroChem Remover PG at 70 C for more than 8 h.
+    packaging:
+      enclosure: Pd-coated Cu sample package holding a microstrip launch (Pd-coated Cu on Rogers Duroid 6010LM)
+      enclosure_material: other
+      magnetic_shield: true
+      wirebonded: true
+      details: Chip attached with GE varnish, three 1 mil Al-1%Si wire bonds per port, Amuneal Cryoperm can around the package.
+- id: D4
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: intrinsic Si (111)
+  notes: >-
+    Nitrogen-plasma passivated resonators with the 20 um center strip geometry (holes in the ground plane as D3).
+    Fig. 5 shows two of them.
+  fabrication:
+    data_location: Main text (film deposition, patterning and passivation paragraphs, sample mounting)
+    substrate:
+      material: si
+      orientation: (111)
+      resistivity_kohm_cm: 8
+      preparation: [piranha, boe]
+      details: 2 inch intrinsic wafer, resistivity above 8000 Ohm cm. 3:1 H2SO4:H2O2 piranha at 120 C for 10 min, then 7:1
+        BOE for 5 min, loaded into the evaporator within 3 min.
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      deposition_temp_C: room_temperature
+      thickness_nm: 250
+      base_pressure_torr: 3.0e-9
+      vendor_or_tool: AJA ATC-ORION-8E
+      capping_layer: NbNx from nitrogen plasma doping of the top Nb (no separate deposition)
+      details: As D1. XPS shows N in the top 5 nm, and the authors estimate a NbNx layer of about 14.5 nm from the Tc
+        suppression.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: As D1, trench 550 plus or minus 20 nm into the Si.
+    post_treatment:
+      steps: [oxygen_ash, residue_remover, boe, other, boe]
+      details: After the D1 resist removal, 30 min BOE to strip the surface oxide, transfer to an Oxford Instruments PECVD
+        chamber within 3 min, 10 min at 300 C under 1200 sccm N2 at 1 Torr, then a 20 W rf N2 plasma for 10 min at the
+        same conditions, cooling to 100 C under 100 sccm N2 over one hour. A final 15 s BOE removes the about 2 nm SiNx
+        formed on the exposed Si. The chamber walls and a dummy wafer were coated with about 1 um of SiOx just before
+        passivation to limit F contamination from the chamber clean.
+    packaging:
+      enclosure: Pd-coated Cu sample package holding a microstrip launch (Pd-coated Cu on Rogers Duroid 6010LM)
+      enclosure_material: other
+      magnetic_shield: true
+      wirebonded: true
+      details: Chip attached with GE varnish, three 1 mil Al-1%Si wire bonds per port, Amuneal Cryoperm can around the package.
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4]
+  fridge: Rainier Model 103 adiabatic demagnetization refrigerator
+  base_temperature_mK: 50
+  shielding: [cryoperm]
+  data_location: Main text (cryogenic measurement paragraph)
+  details: Described in the text only. About 100 dB of attenuation is spread over the temperature stages of the input
+    line, as in the group's earlier work (Ref. 44), without a breakdown. Transmission measured with a VNA.
+  lines:
+  - role: input
+    label: Input
+    stated_attenuation_dB: 100
+    details: Stated as about 100 dB.
+    parts:
+    - {stage: not_stated, part: attenuator, details: 'Attenuators distributed over the temperature stages, values not given'}
+  - role: output
+    label: Output
+    parts:
+    - {stage: not_stated, part: circulator}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: Further amplification at room temperature}
+measurements:
+- device: D1
+  quantity: tan_delta
+  value: 12.5e-7
+  unit: '1'
+  uncertainty: 1.5e-7
+  statistic: mean
+  data_location: Main text (Fig. 5 discussion), Fig. 5(a)
+  notes: Average filling-factor adjusted TLS loss F delta_TLS from fits of Qi vs photon number (DCM fits, photon numbers
+    about 1 to 1e7) to the TLS model with a high-power term, printed as (12.5 +- 1.5) x 10^-7.
+- device: D2
+  quantity: tan_delta
+  value: 2.9e-7
+  unit: '1'
+  uncertainty: 0.5e-7
+  statistic: mean
+  n: 5
+  data_location: Abstract, main text (Fig. 5 discussion), Fig. 5(a)
+  notes: Average F delta_TLS of the passivated 3 um resonators before aging, printed as (2.9 +- 0.5) x 10^-7.
+- device: D3
+  quantity: tan_delta
+  value: 4.6e-7
+  unit: '1'
+  uncertainty: 1.0e-7
+  statistic: mean
+  data_location: Main text (Fig. 5 discussion), Fig. 5(a)
+  notes: Average F delta_TLS of the untreated 20 um resonators, printed as (4.6 +- 1.0) x 10^-7.
+- device: D4
+  quantity: tan_delta
+  value: 1.0e-7
+  unit: '1'
+  uncertainty: 0.3e-7
+  statistic: mean
+  data_location: Abstract, main text (Fig. 5 discussion), Fig. 5(a)
+  notes: Average F delta_TLS of the passivated 20 um resonators, printed as (1.0 +- 0.3) x 10^-7.
+- device: D1
+  quantity: Qc
+  value: 5.0e+5
+  unit: '1'
+  qualifier: '~'
+  statistic: typical
+  data_location: Main text (cryogenic measurement paragraph)
+  notes: The text gives Qc of about 0.5e6 for the hanger resonators in general, not per device or geometry.
+pending_figures:
+- {figure: Fig. 5(a), what: 'F delta_TLS of each resonator (untreated and passivated, 3 and 20 um), with the change after 45 days of aging'}
+- {figure: Fig. 5(b), what: High-power Qi of the same resonators, with the change after aging}
+- {figure: Fig. 4(a), what: Resistance vs temperature near Tc for untreated and passivated films}

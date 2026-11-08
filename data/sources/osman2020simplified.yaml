@@ -1,0 +1,406 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: osman2020simplified
+institution: Chalmers University of Technology
+key_variable: Patch-integrated cross-type (PICT) junction process vs standard junction plus separate patch
+curation:
+  source_read: arXiv:2011.05230v1 PDF (sha 7ed5ce24), full text, downloaded from arXiv (library had no copy)
+  source_version: arXiv:2011.05230v1
+  tier: B
+  curated_by: Claude (intake pass, intake batch 7)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  junction_method: cross-type, separate patch layer (standard process)
+  freq_GHz_min: 3.956
+  freq_GHz_max: 4.268
+  n_devices: 3
+  notes: Chip S, three Xmon qubits made with the group's standard process, in which the junction and the patch that
+    connects it to the wiring are made in two lithography steps. Same wafer as chip P up to the junction step. Measured
+    in a copper box at below 12 mK, each qubit's T1 and T2* repeated more than 250 times over about 15 hours.
+  qubit:
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    details: Xmon capacitively coupled to a readout resonator that is inductively coupled to a transmission line. The
+      junction area is a design value per qubit (sub-device attribute). Paired with the P chip qubit of the same design.
+    data_location: Fig. 1, Method section, Table I
+  fabrication:
+    data_location: Method section and Fig. 1b
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: Ground plane and wiring layer follow the standard process of the group's earlier work (ref. 28).
+    patterning:
+      etch: wet
+      details: Wiring, resonator, shunt capacitor and flux trapping holes patterned by optical lithography (tool not
+        named) and wet etched.
+    junction:
+      stack: Al/AlOx/Al
+      method: cross_type
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB 550s
+      ion_clean: true
+      bandage: true
+      details: Junction written by EBL, two Al films evaporated at an angle with a 90 degree planetary turn and an
+        oxidation in between, then liftoff. A final lithography step defines the patch, the Al oxide is milled in situ and
+        the patch Al is deposited and lifted off.
+    packaging:
+      enclosure: Copper sample box
+      enclosure_material: cu
+      wirebonded: true
+  sub_devices:
+  - {label: S-X1, attributes: {junction_area_um2: 0.024, mode_freq_GHz: 4.219}, notes: Junction area is the design value}
+  - {label: S-X2, attributes: {junction_area_um2: 0.0225, mode_freq_GHz: 4.268}, notes: Junction area is the design value}
+  - {label: S-X3, attributes: {junction_area_um2: 0.021, mode_freq_GHz: 3.956}, notes: Junction area is the design value}
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  junction_method: patch-integrated cross-type (PICT)
+  freq_GHz_min: 3.933
+  freq_GHz_max: 4.19
+  n_devices: 3
+  notes: Chip P, three Xmon qubits with the PICT process, in which junction and patch are written in one EBL step and
+    evaporated from three angles in one vacuum cycle. Same wafer and wiring as chip S. Measured in a copper box at below
+    12 mK, each qubit's T1 and T2* repeated more than 250 times over about 15 hours.
+  qubit:
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    details: Xmon capacitively coupled to a readout resonator that is inductively coupled to a transmission line. The
+      junction area is a design value per qubit (sub-device attribute).
+    data_location: Fig. 1, Method section, Table I
+  fabrication:
+    data_location: Method section, Fig. 2
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: Ground plane and wiring layer as in the standard process (ref. 28), shared with chip S.
+    patterning:
+      etch: wet
+      details: Optical lithography (tool not named) and wet etch of the wiring layer.
+    junction:
+      stack: Al/AlOx/Al
+      method: cross_type
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB 550s
+      ion_clean: true
+      bandage: true
+      oxidation: Oxidation after the first electrode forms the barrier, a further controlled oxidation after the second
+        electrode and after the patch forms protective oxides
+      details: One EBL step for junction and patch, with the patches drawn as 45 degree fringes so the resist shadows
+        them. First electrode at theta 0 and tilt 45 degrees, second at theta -90 and tilt 45, then Ar ion milling and
+        patch Al both at theta -45 and tilt 45, so the resist wall protects the junction. Resist thickness 0.95 um, fringe
+        width 0.4 um. One vacuum cycle, half the junction fabrication steps of the standard process.
+    packaging:
+      enclosure: Copper sample box
+      enclosure_material: cu
+      wirebonded: true
+  sub_devices:
+  - {label: P-X1, attributes: {junction_area_um2: 0.024, mode_freq_GHz: 4.19}, notes: Junction area is the design value}
+  - {label: P-X2, attributes: {junction_area_um2: 0.0225, mode_freq_GHz: 4.15}, notes: Junction area is the design value}
+  - {label: P-X3, attributes: {junction_area_um2: 0.021, mode_freq_GHz: 3.933}, notes: Junction area is the design value}
+- id: D3
+  type: josephson_junction
+  architecture: 2D
+  junction_stack: Al/AlOx/Al
+  junction_method: patch-integrated cross-type (PICT)
+  n_devices: 3600
+  notes: Test junctions on a 76 mm wafer with forty 5 x 5 mm chips, each with 100 junctions of 10 sizes from 0.01 to
+    0.16 um2 (more than 3600 junctions in the study). Rn probed at room temperature on an automated probe station,
+    keeping only fits with coefficient of determination above 0.99. A log-log fit of mean Rn against designed area has
+    slope about -0.9, which the authors attribute to a constant EBL line-width bias of about 28 nm. A fit of the Rn
+    spread against area to a two-source model gives a line-width spread sigma_d of 3 nm with nominal areas and 4 nm with
+    the bias correction, which the paper says is an area spread (CV_A) of 2.9 to 4.6 percent for 0.02 to 0.06 um2
+    junctions and 60 to 70 percent of the Rn variation. These are not stored because no vocabulary quantity fits.
+  fabrication:
+    data_location: Method section, Fig. 2, Reproducibility section
+    substrate:
+      wafer_diameter_mm: 76
+    junction:
+      stack: Al/AlOx/Al
+      method: cross_type
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB 550s
+      ion_clean: true
+      bandage: true
+      details: PICT process, junction and patch in one EBL step and one vacuum cycle (see D2). The authors suggest the
+        gradient of normalized resistance across the wafer may come from uneven development and oxygen plasma descum.
+- id: D4
+  type: josephson_junction
+  architecture: 2D
+  junction_stack: Al/AlOx/Al
+  junction_method: patch-integrated cross-type (PICT)
+  notes: The same reproducibility study repeated on a 50 mm wafer (footnote 37). The yield was the same as on the 76 mm
+    wafer, but the EBL system could not focus well near the wafer rim, so the wafer-scale spread was larger.
+  fabrication:
+    data_location: Reference note 37
+    substrate:
+      wafer_diameter_mm: 50
+    junction:
+      stack: Al/AlOx/Al
+      method: cross_type
+      lithography: ebeam
+      details: PICT process as for D3.
+measurements:
+- device: D2
+  quantity: Q
+  value: 1.6e+6
+  unit: '1'
+  statistic: mean
+  n: 3
+  per_device_statistic: time_avg
+  data_location: Coherence characterization section, Introduction, Table I
+  notes: Average Q = 2 pi f01 T1 of the three PICT qubits, each from its mean T1 over about 250 repetitions.
+- device: D1
+  quantity: Q
+  value: 1.4e+6
+  unit: '1'
+  statistic: mean
+  n: 3
+  per_device_statistic: time_avg
+  data_location: Coherence characterization section, Table I
+  notes: Average Q of the three standard-process qubits. The authors call the difference from the PICT chip negligible.
+- device: D2
+  quantity: T1
+  value: 62
+  unit: us
+  statistic: single
+  labels: [P-X1]
+  data_location: Fig. 3a legend
+  notes: One example T1 fit on P-X1.
+- device: D2
+  quantity: T2R
+  value: 84
+  unit: us
+  statistic: single
+  labels: [P-X1]
+  data_location: Fig. 3c legend
+  notes: One example Ramsey (T2*) fit on P-X1.
+- device: D3
+  quantity: Rn_RSD
+  value: 3.7
+  unit: percent
+  statistic: reported
+  data_location: Abstract, Reproducibility section
+  notes: Inter-chip variation of Rn across the 76 mm wafer (forty chips), all junction sizes. The conclusion phrases it
+    as an average variation below 3.7 percent.
+- device: D3
+  quantity: Rn_RSD
+  value: 2.7
+  unit: percent
+  statistic: mean
+  n: 40
+  data_location: Abstract, Reproducibility section
+  notes: Average on-chip spread of Rn over the chips of the wafer.
+- device: D3
+  quantity: Rn_RSD
+  value: 1.4
+  unit: percent
+  statistic: min
+  data_location: Abstract, Reproducibility section
+  notes: Best on-chip spread. The abstract says 20 chips lie between 1.4 and 2 percent.
+- device: D3
+  quantity: Rn_RSD
+  value: 2
+  unit: percent
+  statistic: max
+  n: 20
+  data_location: Abstract
+  notes: Upper end of the on-chip spread of the 20 best chips (range 1.4 to 2 percent), not the worst chip of the wafer.
+- device: D3
+  quantity: Rn_RSD
+  value: 3.4
+  unit: percent
+  statistic: min
+  data_location: Introduction (end), Fig. 4e
+  notes: Wafer-level Rn variation for the junction sizes of fixed-frequency transmons (0.02 to 0.06 um2), lower end of
+    the range. The spread grows as the junction gets smaller.
+- device: D3
+  quantity: Rn_RSD
+  value: 4.9
+  unit: percent
+  statistic: max
+  data_location: Introduction (end), Fig. 4e
+  notes: Wafer-level Rn variation for 0.02 to 0.06 um2 junctions, upper end of the range.
+- device: D3
+  quantity: RA_RSD
+  value: 2.3
+  unit: percent
+  statistic: fit_parameter
+  data_location: Reproducibility section, fit of Fig. 4e to Eq. (3)
+  notes: Barrier non-uniformity CV_RJ from fitting the Rn spread against designed (nominal) area.
+- device: D3
+  quantity: RA_RSD
+  value: 1.8
+  unit: percent
+  statistic: fit_parameter
+  data_location: Reproducibility section (last paragraph)
+  notes: CV_RJ from the same fit after correcting the areas for the 28 nm line-width bias. The authors prefer this value.
+- device: D3
+  quantity: yield
+  value: 99.1
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Reproducibility section, Fig. 4a
+  notes: Wafer-scale fabrication yield of the test junctions.
+- device: D3
+  quantity: freq_RSD
+  value: 1.7
+  unit: percent
+  statistic: min
+  data_location: Abstract, Introduction (end)
+  notes: Transmon frequency variation the authors deduce from the Rn spread of 0.02 to 0.06 um2 junctions (half the Rn
+    spread), not a measured qubit frequency spread. Lower end of the range.
+- device: D3
+  quantity: freq_RSD
+  value: 2.5
+  unit: percent
+  statistic: max
+  data_location: Abstract, Introduction (end)
+  notes: Deduced transmon frequency variation, upper end of the range. Not a measured qubit frequency spread.
+- device: D4
+  quantity: Rn_RSD
+  value: 7
+  unit: percent
+  statistic: reported
+  data_location: Reference note 37
+  notes: Average wafer-scale Rn variation on the 50 mm wafer.
+- device: D4
+  quantity: Rn_RSD
+  value: 3.5
+  unit: percent
+  statistic: reported
+  data_location: Reference note 37
+  notes: Rn variation over an inner area of 25 chips of the 50 mm wafer.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [S-X1, 54, 13]
+  - [S-X2, 55, null]
+  - [S-X3, 48, null]
+  method: table
+  data_location: Table I (err for S-X1 from the Fig. 3b legend)
+  notes: Mean over more than 250 repetitions in about 15 hours. Table I gives the temporal standard deviation as a
+    percent of the mean (23, 23 and 35 percent for X1 to X3). The err column holds an absolute standard deviation only
+    where Fig. 3b prints one.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [S-X1, 73, 16]
+  - [S-X2, 53, null]
+  - [S-X3, 41, null]
+  method: table
+  data_location: Table I (err for S-X1 from the Fig. 3d legend)
+  notes: Ramsey T2*, mean over more than 250 repetitions. Table I temporal standard deviations are 22, 36 and 37 percent
+    of the mean.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [S-X1, 1.4e+6]
+  - [S-X2, 1.5e+6]
+  - [S-X3, 1.2e+6]
+  method: table
+  data_location: Table I
+  notes: Q = 2 pi f01 T1 from the mean T1, as printed by the authors.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [S-X1, 4.219]
+  - [S-X2, 4.268]
+  - [S-X3, 3.956]
+  method: table
+  data_location: Table I
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [P-X1, 59, 7]
+  - [P-X2, 56, null]
+  - [P-X3, 69, null]
+  method: table
+  data_location: Table I (err for P-X1 from the Fig. 3b legend)
+  notes: Mean over more than 250 repetitions in about 15 hours. Table I temporal standard deviations are 12, 23 and 20
+    percent of the mean.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [P-X1, 65, 17]
+  - [P-X2, 57, null]
+  - [P-X3, 43, null]
+  method: table
+  data_location: Table I (err for P-X1 from the Fig. 3d legend)
+  notes: Ramsey T2*, mean over more than 250 repetitions. Table I temporal standard deviations are 26, 29 and 28 percent
+    of the mean.
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [P-X1, 1.6e+6]
+  - [P-X2, 1.5e+6]
+  - [P-X3, 1.7e+6]
+  method: table
+  data_location: Table I
+  notes: Q = 2 pi f01 T1 from the mean T1, as printed by the authors.
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [P-X1, 4.19]
+  - [P-X2, 4.15]
+  - [P-X3, 3.933]
+  method: table
+  data_location: Table I
+pending_figures:
+- {figure: Fig. 3b, what: "Histograms of about 250 T1 values each for S-X1 and P-X1"}
+- {figure: Fig. 3d, what: "Histograms of about 250 Ramsey T2* values each for S-X1 and P-X1"}
+- {figure: Fig. 4a, what: "Junction fabrication yield per chip across the 76 mm wafer (heat map)"}
+- {figure: Fig. 4b, what: "Mean Rn with standard deviation against designed junction area, and yield against junction size"}
+- {figure: Fig. 4c, what: "Average normalized resistance per chip across the wafer (heat map)"}
+- {figure: Fig. 4d, what: "Histograms of normalized resistance for four junction areas"}
+- {figure: Fig. 4e, what: "Rn coefficient of variation against junction area for all ten sizes, with the model fit"}
+- {figure: Fig. 4f, what: "Area coefficient of variation against junction area from the fitted line-width spread"}

@@ -1,0 +1,595 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wang2024high
+institution: Alibaba DAMO Quantum Laboratory
+key_variable: Overlap (non-angle-evaporated) junction process for fluxonium, compact vs Manhattan-style junction array
+curation:
+  source_read: Full text of the openly licensed (CC BY 4.0) published version, Phys. Rev. Applied 23, 044064 (2025),
+    library vor.pdf (sha256 c1e08132), main text and Appendices A to H
+  source_version: VoR
+  tier: B
+  curated_by: Claude (intake batch 6)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Ta
+  substrate: c-cut sapphire, 2-inch wafer
+  junction_stack: Al/AlOx/Al
+  junction_method: overlap, two e-beam lithography steps with Ar ion milling, no angle evaporation
+  freq_GHz_min: 0.153
+  freq_GHz_max: 0.921
+  n_devices: 8
+  notes: Fluxonium qubits A to H of Table I with the compact junction array design, all from the same overlap junction
+    process. Each qubit has a charge drive line, a flux line and a readout resonator on chip. Qubit G is the best device
+    and qubit H is the second device of the long T1 time trace. Qubits A, B, C and F show nonexponential T1 decay at
+    some flux points (asterisks in Table I).
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    readout: planar_resonator
+    n_array_junctions: 100
+    regime: Operated at the flux-frustration point, f01 between 153 and 921 MHz
+    details: A single phase-slip junction (typical area 0.05 um2) shunted by a capacitor and an array of 100 junctions
+      (typical single-junction area 1 um2) in a compact geometry with wide loops of about 2 um. Flux bias at the idle
+      point comes from a superconducting coil on the sample holder, fast flux from an on-chip Z line.
+    data_location: Sec. II, Fig. 1, Appendix H (loop widths)
+  fabrication:
+    data_location: Sec. II and Appendix A (Fabrication process), Fig. 2 and Fig. 5
+    facility: DAMO Quantum Laboratory, Alibaba Group
+    substrate:
+      material: sapphire
+      orientation: c-cut
+      wafer_diameter_mm: 50.8
+    base_film:
+      material: Ta
+      deposition: sputter
+      thickness_nm: 180
+      details: Tantalum forms every circuit element except the qubit loop. Deposition temperature and phase are not stated.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: 1 um S1813 resist written with a direct laser writer, developed in MIF-319 and rinsed in DI water. The Ta is
+        etched by reactive ion etching in a BCl3/Ar mixture for a good sidewall profile.
+    junction:
+      stack: Al/AlOx/Al
+      method: overlap
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: JEOL JBX8100FS e-beam writer, high-vacuum evaporation chamber
+      ion_clean: true
+      oxidation: Static oxidation at room temperature, 6 Torr O2 for 40 min, barrier 1.5 to 2 nm thick by TEM
+      details: Bilayer of 600 nm PMMA A7 and 350 nm MAA EL9, developed 2 min in 1:3 MIBK:IPA and rinsed 2 min in IPA.
+        A 60 nm Al bottom electrode is e-beam evaporated and lifted off in NMP at 70 C for 1 h. A second e-beam
+        lithography step patterns the top electrode, and after a vacuum break a two-step rf-source Ar ion mill removes the
+        native oxide (thinning the bottom electrode from 60 to 45 nm, seen in TEM), then oxidation and a 100 nm Al top
+        electrode, followed by an in situ oxidation that forms a passivation layer. The array junctions are made in the
+        same steps.
+    post_treatment:
+      steps: [residue_remover, solvent_clean, piranha]
+      details: After the Ta etch the resist is stripped in EKC270, acetone and IPA, which the paper says removes etch
+        residue well. The wafer is then soaked 10 min in piranha at room temperature as the last clean before the
+        junction steps.
+    packaging:
+      enclosure: Cold finger with three shield layers (Cu, Al, mu-metal) and a superconducting flux coil on the sample holder
+      magnetic_shield: true
+      details: Shield layers are drawn in Fig. 7.
+  sub_devices:
+  - {label: A, attributes: {mode_freq_GHz: 0.921}}
+  - {label: B, attributes: {mode_freq_GHz: 0.867}}
+  - {label: C, attributes: {mode_freq_GHz: 0.461}}
+  - {label: D, attributes: {mode_freq_GHz: 0.440}}
+  - {label: E, attributes: {mode_freq_GHz: 0.439}}
+  - {label: F, attributes: {mode_freq_GHz: 0.304}}
+  - {label: G, attributes: {mode_freq_GHz: 0.197}}
+  - {label: H, attributes: {mode_freq_GHz: 0.153}}
+- id: D2
+  type: fluxonium
+  architecture: 2D
+  base_metal: Ta
+  substrate: c-cut sapphire, 2-inch wafer
+  junction_stack: Al/AlOx/Al
+  junction_method: overlap, same process as D1
+  freq_GHz_min: 0.477
+  freq_GHz_max: 0.609
+  n_devices: 6
+  notes: Fluxonium qubits S_A to S_F of Table II, made with the same overlap junction process as D1 but with a
+    Manhattan-style junction array of narrower loops (about 1 um). Their flux noise is higher than that of D1.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    readout: planar_resonator
+    details: Manhattan-style junction array geometry (Fig. 11) with loops of about 1 um, compared with about 2 um for the
+      compact array of D1.
+    data_location: Appendix H, Fig. 11, Table II
+  fabrication:
+    data_location: Appendix H (same overlap junction process as Appendix A)
+    facility: DAMO Quantum Laboratory, Alibaba Group
+    junction:
+      stack: Al/AlOx/Al
+      method: overlap
+      details: Made with the identical overlap junction process of Appendix A, only the array geometry differs.
+  sub_devices:
+  - {label: S_A, attributes: {mode_freq_GHz: 0.609}}
+  - {label: S_B, attributes: {mode_freq_GHz: 0.593}}
+  - {label: S_C, attributes: {mode_freq_GHz: 0.592}}
+  - {label: S_D, attributes: {mode_freq_GHz: 0.558}}
+  - {label: S_E, attributes: {mode_freq_GHz: 0.550}}
+  - {label: S_F, attributes: {mode_freq_GHz: 0.477}}
+- id: D3
+  type: josephson_junction
+  architecture: 2D
+  substrate: sapphire test-structure wafers, 2-inch and 4-inch
+  junction_stack: Al/AlOx/Al
+  junction_method: overlap
+  notes: Phase-slip junction test structures of various areas. On 2-inch wafers each of 16 dies holds 16 junctions or
+    arrays of different sizes. On 4-inch wafers 88 test dies give 1408 room-temperature Rn measurements over the junction
+    and array sizes. Yield is the absence of opens or shorts. A few wafer-edge dies with photolithography problems are
+    excluded.
+  fabrication:
+    data_location: Sec. II, Appendix A and Appendix B
+    junction:
+      stack: Al/AlOx/Al
+      method: overlap
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      details: Same overlap junction process as the qubits (Appendix A).
+- id: D4
+  type: junction_array
+  architecture: 2D
+  substrate: sapphire test-structure wafers, 2-inch and 4-inch
+  junction_stack: Al/AlOx/Al
+  junction_method: overlap
+  notes: Junction array test structures with single-junction areas of 0.5 to 1 um2, on the same test wafers as D3. The
+    spread is the within-wafer variation of the total Rn of the whole array in series.
+  fabrication:
+    data_location: Sec. II, Appendix A and Appendix B
+    junction:
+      stack: Al/AlOx/Al
+      method: overlap
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      details: Same overlap junction process as the qubits (Appendix A).
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.168
+  unit: ms
+  statistic: single
+  labels: [G]
+  data_location: Sec. II and Sec. III, Fig. 3(a)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.197}
+  notes: Qubit G, one joint fit of the heralded decays from 0 and 1 with a shared T1. The abstract says T1 exceeds 1 ms
+    at the flux-frustration point.
+- device: D1
+  quantity: T2E
+  value: 0.943
+  unit: ms
+  statistic: single
+  labels: [G]
+  data_location: Sec. II and Sec. III, Fig. 3(a), Table I
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.197}
+  notes: Qubit G, spin echo with three-phase Bloch vector readout, single exponential fit.
+- device: D1
+  quantity: T1
+  value: 1.07
+  unit: ms
+  statistic: time_avg
+  uncertainty: 0.18
+  labels: [G]
+  data_location: Sec. III, Fig. 3(b)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.197}
+  notes: Qubit G, mean of single-exponential T1 fits over about 60 h. Table I lists 1.070 ms for G.
+- device: D1
+  quantity: T1
+  value: 0.87
+  unit: ms
+  statistic: time_avg
+  uncertainty: 0.30
+  labels: [H]
+  data_location: Sec. III, Fig. 3(b)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.153}
+  notes: Qubit H, mean of single-exponential T1 fits over about 60 h. The worst traces are better fitted by a
+    nonexponential decay (Appendix E). Table I lists 0.873 ms for H.
+- device: D1
+  quantity: T_eff
+  value: 18.7
+  unit: mK
+  statistic: single
+  labels: [G]
+  data_location: Sec. III
+  notes: Qubit G, from the thermal population b of the joint T1 fit.
+- device: D1
+  quantity: tan_delta
+  value: 1.2e-6
+  unit: '1'
+  statistic: min
+  n: 7
+  data_location: Abstract, Sec. II, Sec. IV
+  notes: Low end of the capacitive dielectric loss tangent tan delta_C over the qubits of Table I, from fits of T1 vs
+    flux. It matches the T = 0 column of Table I (series S9), whose range Fig. 4(c) gives as 1.21 to 4.93e-6. Appendix F says the fit favours the upper envelope of
+    T1, so the paper calls it a lower-bound estimate.
+- device: D1
+  quantity: tan_delta
+  value: 5.0e-6
+  unit: '1'
+  statistic: max
+  n: 7
+  data_location: Abstract, Sec. II, Sec. IV
+  notes: High end of the same range.
+- device: D1
+  quantity: kappa
+  value: 2.19
+  unit: MHz
+  statistic: reported
+  labels: [G]
+  data_location: Appendix G
+  notes: Designed readout resonator linewidth kappa/2pi for qubit G, not measured.
+- device: D1
+  quantity: chi
+  value: 0.223
+  unit: MHz
+  statistic: reported
+  labels: [G]
+  data_location: Appendix G
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Designed qubit-cavity dispersive coupling chi/2pi for qubit G, used in the photon shot noise estimate. The paper
+    does not say whether it is half or the full g-e resonator shift.
+- device: D1
+  quantity: f_readout
+  value: 6.69
+  unit: GHz
+  statistic: single
+  labels: [G]
+  data_location: Appendix G
+  notes: Readout cavity frequency of qubit G.
+- device: D3
+  quantity: Rn_RSD
+  value: 8.5
+  unit: percent
+  statistic: single
+  data_location: Sec. II, Fig. 2(d)
+  notes: Across-wafer RSD of Rn for 0.01 um2 phase-slip junctions on a 2-inch test wafer.
+- device: D3
+  quantity: Rn_RSD
+  value: 2.8
+  unit: percent
+  statistic: single
+  data_location: Sec. II, Fig. 2(d)
+  notes: Across-wafer RSD of Rn for 0.42 um2 phase-slip junctions on a 2-inch test wafer.
+- device: D3
+  quantity: Rn_RSD
+  value: 5
+  unit: percent
+  statistic: typical
+  data_location: Sec. II
+  notes: RSD for the typical phase-slip junction size of the fluxonium design, 0.05 um2, 2-inch wafer. The abstract
+    states below 5 percent.
+- device: D3
+  quantity: Rn_RSD
+  value: 1.3
+  unit: percent
+  statistic: min
+  data_location: Appendix B, Fig. 6(c)
+  notes: Low end of the RSD of Rn on a 4-inch wafer over all junction and array sizes (junctions and arrays together).
+- device: D3
+  quantity: Rn_RSD
+  value: 6
+  unit: percent
+  statistic: max
+  data_location: Appendix B, Fig. 6(c)
+  notes: High end of the RSD of Rn on a 4-inch wafer over all junction and array sizes (junctions and arrays together).
+- device: D3
+  quantity: yield
+  value: 100
+  unit: percent
+  statistic: typical
+  qualifier: '~'
+  data_location: Abstract, Sec. II, Appendix B
+  notes: Nearly 100 percent, judged from the absence of opens and shorts in the test structures (excluding wafer-edge
+    dies with photolithography problems). The paper takes it as evidence of near-perfect qubit yield.
+- device: D4
+  quantity: Rn_RSD
+  value: 1.5
+  unit: percent
+  statistic: min
+  data_location: Sec. II, Fig. 2(d)
+  notes: Low end of the within-wafer RSD of total array Rn for single-junction sizes 0.5 to 1 um2, 2-inch wafer.
+- device: D4
+  quantity: Rn_RSD
+  value: 2.5
+  unit: percent
+  statistic: max
+  data_location: Sec. II, Fig. 2(d)
+  notes: High end of the same range.
+- device: D4
+  quantity: Rn_RSD
+  value: 1.5
+  unit: percent
+  statistic: typical
+  data_location: Sec. II
+  notes: RSD for the typical array junction size of the fluxonium design, 1 um2. The abstract states below 2 percent for
+    the whole array.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points: [[A, 921], [B, 867], [C, 461], [D, 440], [E, 439], [F, 304], [G, 197], [H, 153]]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: 0.5}
+  notes: Minimum qubit frequency, at the flux-frustration point.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 1.369], [B, 1.358], [C, 1.263], [D, 1.310], [E, 1.317], [F, 1.205], [G, 1.212], [H, 1.441]]
+  method: table
+  data_location: Table I
+  notes: EC/h from qubit spectroscopy.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 2.758], [B, 2.836], [C, 6.654], [D, 4.175], [E, 4.168], [F, 7.604], [G, 5.315], [H, 7.072]]
+  method: table
+  data_location: Table I
+  notes: EJ/h of the phase-slip junction from qubit spectroscopy.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 0.585], [B, 0.573], [C, 1.406], [D, 0.572], [E, 0.552], [F, 1.497], [G, 0.547], [H, 0.535]]
+  method: table
+  data_location: Table I
+  notes: EL/h of the junction array from qubit spectroscopy.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: ms
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 0.072], [B, 0.059], [C, 0.076], [D, 0.129], [E, 0.413], [F, 0.204], [G, 1.070], [H, 0.873]]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Exponential-fit T1 at the flux-frustration point. A, B, C and F (asterisks) showed nonexponential decay. The
+    values for G and H equal the 60 h means of Sec. III, so the table mixes single and averaged values and the statistic
+    is left as reported.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: ms
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 0.098], [B, 0.095], [C, 0.015], [D, 0.217], [E, 0.345], [F, 0.111], [G, 0.943], [H, 0.355]]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Spin-echo T2 from an exponential fit at the flux-frustration point. Asterisks in the table on A, B, C and F.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: T_eff
+  unit: mK
+  statistic: single
+  columns: [label, value]
+  points: [[A, 16.2], [B, 18.6], [C, 17.6], [D, 12.4], [E, 11.8], [F, 17.5], [G, 18.7]]
+  method: table
+  data_location: Table I
+  notes: Effective qubit temperature T, used in the finite-temperature dielectric loss fit. Not given for H.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 1.49e-6], [B, 1.05e-6], [C, 2.30e-6], [D, 2.85e-6], [E, 1.45e-6], [F, 2.95e-6], [G, 0.79e-6]]
+  method: table
+  data_location: Table I
+  notes: Capacitive dielectric loss tangent from the T1 vs flux fit with Eq. (1) at the qubit's finite effective
+    temperature (column T not equal 0). Printed in units of 1e-6. For G the flux data were taken with the idle point
+    at 0.505 Phi0. Not given for H.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 1.65e-6], [B, 1.21e-6], [C, 2.64e-6], [D, 3.57e-6], [E, 1.84e-6], [F, 4.93e-6], [G, 2.64e-6]]
+  method: table
+  data_location: Table I
+  notes: Capacitive dielectric loss tangent from the T1 vs flux fit with the temperature-independent TLS model (column
+    T = 0). Printed in units of 1e-6. Not given for H.
+- id: S10
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points: [[S_A, 609], [S_B, 593], [S_C, 592], [S_D, 558], [S_E, 550], [S_F, 477]]
+  method: table
+  data_location: Table II
+  conditions: {flux_Phi0: 0.5}
+- id: S11
+  device: D2
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[S_A, 1.403], [S_B, 1.391], [S_C, 1.391], [S_D, 1.384], [S_E, 1.385], [S_F, 1.370]]
+  method: table
+  data_location: Table II
+- id: S12
+  device: D2
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[S_A, 3.716], [S_B, 3.792], [S_C, 3.877], [S_D, 3.938], [S_E, 3.949], [S_F, 4.274]]
+  method: table
+  data_location: Table II
+- id: S13
+  device: D2
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[S_A, 0.570], [S_B, 0.583], [S_C, 0.603], [S_D, 0.591], [S_E, 0.574], [S_F, 0.598]]
+  method: table
+  data_location: Table II
+- id: S14
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: ms
+  statistic: reported
+  columns: [label, value]
+  points: [[S_A, 0.060], [S_B, 0.107], [S_C, 0.129], [S_D, 0.112], [S_E, 0.209], [S_F, 0.138]]
+  method: table
+  data_location: Table II
+  conditions: {flux_Phi0: sweet_spot}
+  notes: T1 at the flux-frustration point, presumably from the same exponential fits as Table I (the Table II caption
+    does not say).
+- id: S15
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: ms
+  statistic: reported
+  columns: [label, value]
+  points: [[S_A, 0.096], [S_B, 0.122], [S_C, 0.167], [S_D, 0.196], [S_E, 0.099], [S_F, 0.166]]
+  method: table
+  data_location: Table II
+  conditions: {flux_Phi0: sweet_spot}
+- id: S16
+  device: D2
+  kind: per_device
+  quantity: T_eff
+  unit: mK
+  statistic: single
+  columns: [label, value]
+  points: [[S_A, 10.3], [S_B, 14.3], [S_C, 12.8], [S_D, 19.3], [S_E, 16.7], [S_F, 50.6]]
+  method: table
+  data_location: Table II
+- id: S17
+  device: D2
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[S_A, 2.57e-6], [S_B, 1.62e-6], [S_C, 2.30e-6], [S_D, 2.44e-6], [S_E, 1.44e-6], [S_F, 1.54e-6]]
+  method: table
+  data_location: Table II
+  notes: Dielectric loss tangent with the finite-temperature model (column T not equal 0), printed in units of 1e-6.
+- id: S18
+  device: D2
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[S_A, 2.64e-6], [S_B, 2.01e-6], [S_C, 2.52e-6], [S_D, 3.24e-6], [S_E, 2.05e-6], [S_F, 4.60e-6]]
+  method: table
+  data_location: Table II
+  notes: Dielectric loss tangent with the temperature-independent model (column T = 0), printed in units of 1e-6.
+pending_figures:
+- {figure: Fig. 2(d), what: Within-wafer RSD of Rn vs junction area for phase-slip junctions and junction arrays}
+- {figure: Fig. 3(b), what: T1 vs time over about 60 h for qubits G and H with histograms}
+- {figure: Fig. 4(a), what: T1 vs external flux for qubit G with dielectric loss model fits}
+- {figure: Fig. 4(b), what: Pure dephasing time vs external flux for qubit G with Ramsey, echo and CPMG(2/4/8)}
+- {figure: Fig. 4(c), what: Normalized T1 (zeta) vs f01 for the Table I qubits and the qubit of Ref. 31}
+- {figure: Fig. 6, what: 4-inch wafer maps of junction and array Rn and RSD vs junction size}
+- {figure: Fig. 8(b), what: T1 vs external flux for qubit G at two idle positions}
+- {figure: Fig. 10, what: T1 and pure dephasing time vs external flux for qubit E}
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 10
+  shielding: [mu_metal, superconducting_shield, other]
+  data_location: Appendix C, Fig. 7
+  details: Dilution refrigerator below 10 mK (make not stated), so base_temperature_mK is the stated upper bound. Plates
+    are labelled 300 K, 4 K, 1 K, 100 mK and 10 mK, and parts drawn between two plate lines are assigned to the plate
+    named in that band (1 K as still, 100 mK as cold plate, 10 mK as mixing chamber). Three shields around the sample
+    (Cu, Al, mu-metal from inside out). The XY and readout totals of 60 and 80 dB are stated in the caption, and the Z
+    total of 50 dB in Appendix C. An extra 20 dB room-temperature attenuator on the readout input is not drawn. The Z
+    and DC lines join at a bias tee next to the shield. A superconducting coil on the sample holder sets the idle flux.
+    Wiring and room-temperature electronics follow the paper's Ref. 5.
+  lines:
+  - role: drive
+    label: XY
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: ir_filter}
+  - role: readout_input
+    label: Readout
+    stated_attenuation_dB: 80
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 20, details: Stated in the text and caption but not drawn}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 50}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: ir_filter}
+  - role: output
+    label: ADC
+    parts:
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: isolator, count: 3}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: RF amplifier at 300 K}
+  - role: flux
+    label: Z
+    stated_attenuation_dB: 50
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.08}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.025}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: bias_tee, details: Combines the Z and DC lines}
+  - role: flux
+    label: DC
+    parts:
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 1.0e-5, details: 10 kHz}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: bias_tee, details: Same bias tee as the Z line}
+  - role: flux
+    label: Coil
+    parts:
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 1.0e-5, details: 10 kHz}
+    - {stage: sample, part: other, details: Superconducting coil on the sample holder inside the shields}

@@ -25,7 +25,7 @@ import fcntl
 from qvlib import LOG_DIR
 
 LOGS = {"full_pass": LOG_DIR / "full_pass.csv", "params_pass": LOG_DIR / "params_pass.csv",
-        "verify_pass": LOG_DIR / "verify_pass.csv"}
+        "verify_pass": LOG_DIR / "verify_pass.csv", "intake_pass": LOG_DIR / "intake_pass.csv"}
 FINDINGS = LOG_DIR / "verify_findings.csv"
 FINDING_COLS = ["date", "citekey", "where", "stored", "source", "location", "kind", "action", "worker", "note"]
 VERSION_LOG = LOG_DIR / "version_log.csv"
@@ -53,7 +53,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     ap.add_argument("--log", default="full_pass", choices=sorted(LOGS),
-                    help="which pass: full_pass (docs/FULL_PASS.md) or params_pass (docs/PARAMS_PASS.md)")
+                    help="which pass: full_pass (docs/FULL_PASS.md), params_pass (docs/PARAMS_PASS.md), verify_pass (docs/VERIFY_PASS.md) or intake_pass (docs/INTAKE_PASS.md)")
     r = sub.add_parser("record")
     r.add_argument("--citekey", required=True)
     r.add_argument("--status", required=True, choices=["done", "partial", "skipped"])

@@ -1,0 +1,890 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: bruno2015reducing
+institution: Delft University of Technology (QuTech)
+key_variable: HMDS substrate treatment and deep reactive-ion etching of Si for NbTiN CPW resonators
+curation:
+  source_read: arXiv PDF v1 (sha256 50ee1ab9), full text and the appended supplemental material
+  source_version: arXiv:1502.04082v1
+  tier: B
+  curated_by: Claude (intake batch 3)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: high-resistivity Si (100)
+  freq_GHz_min: 2.75
+  freq_GHz_max: 6.41
+  n_devices: 4
+  notes: >-
+    Device C of the supplement, the device of the main text. HF dip plus HMDS treatment before deposition, and every
+    resonator deep-etched (DRIE) into the Si by about 80 um. Quarter-wave CPW resonators, center width 12 um and gap
+    2 um, coupled to an RIE-patterned feedline. The chip holds 10 resonators between 2 and 11 GHz, of which the
+    main text reports the four of Fig. 2 (the sub-devices, labelled by their frequency in GHz from the Fig. 2
+    legend). The authors estimate the DRIE resonator impedance at about 62 Ohm. The Fig. 2 caption prints the NbTiN
+    thickness as about 300 um, an evident slip for the 300 nm stated in the text and supplement.
+  fabrication:
+    data_location: Main text (surface preparation, NbTiN deposition, DRIE recipe and mounting paragraphs), Fig. 1, supplement (Devices)
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 150
+      preparation: [boe, other]
+      details: Dip in 1:7 buffered HF for 2 min, then 2 min on a 110 C hot plate in an HMDS and N2 atmosphere right after
+        the dip. XPS shows no Si-O bond after either the HF-only or the HF plus HMDS treatment, and the authors conclude
+        the surface does not reoxidise before loading into the deposition chamber (base pressure 2e-8 Torr).
+    base_film:
+      material: NbTiN
+      deposition: dc_sputter
+      thickness_nm: 300
+      details: Reactive sputtering in Ar and N2 at 3 mTorr (5 percent N2) and 400 W DC. Typical Tc 15.5 K and resistivity
+        110 uOhm cm. The acknowledgments thank D. J. Thoen and T. M. Klapwijk for the NbTiN films.
+    patterning:
+      lithography: ebeam
+      etch: reactive_ion
+      details: Feedline and standard resonators defined by e-beam lithography and RIE (which etches about 150 nm into the
+        Si). For DRIE, an 8 um AZ 9216 resist, 25 nm sputtered W and PMMA A4 are stacked, the W is patterned by e-beam and
+        a short RIE and serves as a mask for a 1 h O2 plasma ash of the AZ, then the Si is deep-etched by the Bosch process,
+        alternating SF6 ICP etching (20 mTorr, 2200 W, 7 s) and C4F8 ICP passivation (2 mTorr, 1200 W, 2 s), to 80 um
+        depth with about 1 um underetch, about 100 nm sidewall scalloping and a PTFE-like fluorocarbon layer on the
+        exposed Si.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Final cleaning in NMP after dicing.
+    packaging:
+      enclosure: Copper PCB inside a copper can lined with Stycast 2850 and SiC grains, inside an aluminum can and two Cryophy shields
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Chip mounted with Apiezon N grease and wire-bonded, PCB anchored to a copper cold finger on the mixing
+        chamber. Coaxial cables enter through tubulations in the outer shield lid.
+  sub_devices:
+  - label: '2.75'
+    attributes: {geometry: DRIE, mode_freq_GHz: 2.75}
+  - label: '3.68'
+    attributes: {geometry: DRIE, mode_freq_GHz: 3.68}
+  - label: '4.57'
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.57}
+  - label: '6.41'
+    attributes: {geometry: DRIE, mode_freq_GHz: 6.41}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: high-resistivity Si (100)
+  freq_GHz_min: 4.14
+  freq_GHz_max: 7.34
+  n_devices: 7
+  notes: >-
+    Set A device with the HF dip only substrate treatment (supplement). Same layout for Sets A and B, 6 RIE resonators
+    near 7 GHz (CPW gap 5 um) and 6 DRIE resonators near 4 GHz on one chip. Sub-devices are the resonators in the
+    legends of Fig. S4 (RIE) and Fig. S5 (DRIE), labelled by etch and frequency in GHz. Qi is shown only in
+    those figures, which are not digitized.
+  fabrication:
+    data_location: Supplement (Devices), with the main-text recipe it modifies
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 150
+      preparation: [boe]
+      details: 1:7 buffered HF dip for 2 min, before NbTiN deposition, as in the main text.
+    base_film:
+      material: NbTiN
+      deposition: dc_sputter
+      thickness_nm: 160
+      details: About 160 nm, otherwise as in the main text.
+    patterning:
+      lithography: ebeam
+      etch: reactive_ion
+      details: E-beam lithography and RIE for the feedline and RIE resonators, DRIE about 80 um deep for the others. The
+        DRIE etch step used 1800 W, followed by a 60 s SF6 ICP etch (20 mTorr, 1800 W) without passivation that removed
+        the PTFE layer and made the profile slightly isotropic. Set A has no final passivation step.
+  sub_devices:
+  - label: RIE-7.11
+    attributes: {geometry: RIE, mode_freq_GHz: 7.11}
+  - label: RIE-7.19
+    attributes: {geometry: RIE, mode_freq_GHz: 7.19}
+  - label: RIE-7.27
+    attributes: {geometry: RIE, mode_freq_GHz: 7.27}
+  - label: RIE-7.34
+    attributes: {geometry: RIE, mode_freq_GHz: 7.34}
+  - label: DRIE-4.14
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.14}
+  - label: DRIE-4.32
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.32}
+  - label: DRIE-4.38
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.38}
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: high-resistivity Si (100)
+  freq_GHz_min: 4.16
+  freq_GHz_max: 7.36
+  n_devices: 8
+  notes: >-
+    Set A device with the HF dip plus HMDS substrate treatment (supplement). Same layout for Sets A and B, 6 RIE resonators
+    near 7 GHz (CPW gap 5 um) and 6 DRIE resonators near 4 GHz on one chip. Sub-devices are the resonators in the
+    legends of Fig. S4 (RIE) and Fig. S5 (DRIE), labelled by etch and frequency in GHz. Qi is shown only in
+    those figures, which are not digitized.
+  fabrication:
+    data_location: Supplement (Devices), with the main-text recipe it modifies
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 150
+      preparation: [boe, other]
+      details: 1:7 buffered HF dip for 2 min, then the 110 C HMDS and N2 hot-plate step, before NbTiN deposition, as in the main text.
+    base_film:
+      material: NbTiN
+      deposition: dc_sputter
+      thickness_nm: 160
+      details: About 160 nm, otherwise as in the main text.
+    patterning:
+      lithography: ebeam
+      etch: reactive_ion
+      details: E-beam lithography and RIE for the feedline and RIE resonators, DRIE about 80 um deep for the others. The
+        DRIE etch step used 1800 W, followed by a 60 s SF6 ICP etch (20 mTorr, 1800 W) without passivation that removed
+        the PTFE layer and made the profile slightly isotropic. Set A has no final passivation step.
+  sub_devices:
+  - label: RIE-7.12
+    attributes: {geometry: RIE, mode_freq_GHz: 7.12}
+  - label: RIE-7.20
+    attributes: {geometry: RIE, mode_freq_GHz: 7.20}
+  - label: RIE-7.28
+    attributes: {geometry: RIE, mode_freq_GHz: 7.28}
+  - label: RIE-7.36
+    attributes: {geometry: RIE, mode_freq_GHz: 7.36}
+  - label: DRIE-4.16
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.16}
+  - label: DRIE-4.22
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.22}
+  - label: DRIE-4.34
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.34}
+  - label: DRIE-4.44
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.44}
+- id: D4
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: high-resistivity Si (100)
+  freq_GHz_min: 4.24
+  freq_GHz_max: 7.33
+  n_devices: 9
+  notes: >-
+    Set B device with the HF dip only substrate treatment (supplement). Same layout for Sets A and B, 6 RIE resonators
+    near 7 GHz (CPW gap 5 um) and 6 DRIE resonators near 4 GHz on one chip. Sub-devices are the resonators in the
+    legends of Fig. S6 (RIE) and Fig. S7 (DRIE), labelled by etch and frequency in GHz. Qi is shown only in
+    those figures, which are not digitized.
+  fabrication:
+    data_location: Supplement (Devices), with the main-text recipe it modifies
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 150
+      preparation: [boe]
+      details: 1:7 buffered HF dip for 2 min, before NbTiN deposition, as in the main text.
+    base_film:
+      material: NbTiN
+      deposition: dc_sputter
+      thickness_nm: 160
+      details: About 160 nm, otherwise as in the main text.
+    patterning:
+      lithography: ebeam
+      etch: reactive_ion
+      details: E-beam lithography and RIE for the feedline and RIE resonators, DRIE about 80 um deep for the others. The
+        DRIE etch step used 1800 W, followed by a 60 s SF6 ICP etch (20 mTorr, 1800 W) without passivation that removed
+        the PTFE layer and made the profile slightly isotropic. Set B adds a short (20 s) fluorocarbon sidewall passivation step after the isotropic etch.
+  sub_devices:
+  - label: RIE-6.95
+    attributes: {geometry: RIE, mode_freq_GHz: 6.95}
+  - label: RIE-7.18
+    attributes: {geometry: RIE, mode_freq_GHz: 7.18}
+  - label: RIE-7.25
+    attributes: {geometry: RIE, mode_freq_GHz: 7.25}
+  - label: RIE-7.33
+    attributes: {geometry: RIE, mode_freq_GHz: 7.33}
+  - label: DRIE-4.24
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.24}
+  - label: DRIE-4.26
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.26}
+  - label: DRIE-4.36
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.36}
+  - label: DRIE-4.39
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.39}
+  - label: DRIE-4.45
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.45}
+- id: D5
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: high-resistivity Si (100)
+  freq_GHz_min: 4.21
+  freq_GHz_max: 7.28
+  n_devices: 9
+  notes: >-
+    Set B device with the HF dip plus HMDS substrate treatment (supplement). Same layout for Sets A and B, 6 RIE resonators
+    near 7 GHz (CPW gap 5 um) and 6 DRIE resonators near 4 GHz on one chip. Sub-devices are the resonators in the
+    legends of Fig. S6 (RIE) and Fig. S7 (DRIE), labelled by etch and frequency in GHz. Qi is shown only in
+    those figures, which are not digitized.
+  fabrication:
+    data_location: Supplement (Devices), with the main-text recipe it modifies
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 150
+      preparation: [boe, other]
+      details: 1:7 buffered HF dip for 2 min, then the 110 C HMDS and N2 hot-plate step, before NbTiN deposition, as in the main text.
+    base_film:
+      material: NbTiN
+      deposition: dc_sputter
+      thickness_nm: 160
+      details: About 160 nm, otherwise as in the main text.
+    patterning:
+      lithography: ebeam
+      etch: reactive_ion
+      details: E-beam lithography and RIE for the feedline and RIE resonators, DRIE about 80 um deep for the others. The
+        DRIE etch step used 1800 W, followed by a 60 s SF6 ICP etch (20 mTorr, 1800 W) without passivation that removed
+        the PTFE layer and made the profile slightly isotropic. Set B adds a short (20 s) fluorocarbon sidewall passivation step after the isotropic etch.
+  sub_devices:
+  - label: RIE-6.96
+    attributes: {geometry: RIE, mode_freq_GHz: 6.96}
+  - label: RIE-7.04
+    attributes: {geometry: RIE, mode_freq_GHz: 7.04}
+  - label: RIE-7.12
+    attributes: {geometry: RIE, mode_freq_GHz: 7.12}
+  - label: RIE-7.28
+    attributes: {geometry: RIE, mode_freq_GHz: 7.28}
+  - label: DRIE-4.21
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.21}
+  - label: DRIE-4.28
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.28}
+  - label: DRIE-4.31
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.31}
+  - label: DRIE-4.43
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.43}
+  - label: DRIE-4.55
+    attributes: {geometry: DRIE, mode_freq_GHz: 4.55}
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4, D5]
+  fridge: Leiden Cryogenics CS81 dilution refrigerator
+  shielding: [magnetic_shield, superconducting_shield, ir_shield]
+  data_location: Supplement (Measurement setup), Fig. S2
+  details: The figure marks plates RT, 4 K and 20 mK; each part is assigned to the plate region it is drawn in. The
+    sample is enclosed in a copper can coated inside with Stycast 2850 and SiC grains, an aluminum can and two layers
+    of 1 mm Cryophy (Magnetic Shields Ltd). The home-made Eccosorb filter is mounted outside the magnetic shields at
+    the mixing chamber stage. Main-text data are at 15 mK, supplement data at 20 mK. VNA R&S ZVM.
+  lines:
+  - role: input
+    label: P1 out
+    parts:
+    - {stage: room_temperature, part: attenuator, details: Variable attenuator 0 to 120 dB}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Home-made Eccosorb filter}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: output
+    label: P2 in
+    parts:
+    - {stage: mxc, part: circulator, count: 2, model: Pamtech CTH0408KCS}
+    - {stage: 4K, part: hemt, gain_dB: 40, model: LNF-LNC4_8A}
+    - {stage: room_temperature, part: amplifier, gain_dB: 27, model: Miteq AFS3-0400800-10-ULN}
+    - {stage: room_temperature, part: amplifier, gain_dB: 27, model: Miteq AFS3-00101200-35-ULN-R}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 2.0e+6
+  unit: '1'
+  qualifier: '~'
+  statistic: best
+  data_location: Main text (introduction paragraph), Fig. 2
+  labels: ['2.75']
+  conditions: {temperature_mK: 15, photon_number: 1}
+  notes: The text says the combined treatments reach 2 M in the quantum regime; Fig. 2 shows it for the 2.75 GHz resonator.
+- device: D1
+  quantity: Qi_SP
+  value: 1.0e+6
+  unit: '1'
+  qualifier: '>'
+  statistic: bound
+  n: 4
+  data_location: Main text (Fig. 2 discussion) and Fig. 2 caption
+  conditions: {temperature_mK: 15, photon_number: 1}
+  notes: All four resonators of Fig. 2 exceed 1 M at about one photon and 15 mK.
+- device: D1
+  quantity: Qi
+  value: 8.6e+6
+  unit: '1'
+  qualifier: '~'
+  statistic: max
+  data_location: Main text (temperature dependence paragraph), Fig. 3(b)
+  labels: ['2.75']
+  conditions: {temperature_mK: 400, photon_number: 1.0e+5, freq_GHz: 2.75}
+  notes: Maximum of Qi while cooling from 900 to 15 mK at a fixed photon number near 1e5, reached near 0.4 K.
+- device: D1
+  quantity: tan_delta
+  value: 6.35e-7
+  unit: '1'
+  uncertainty: 0.04e-7
+  statistic: fit_parameter
+  data_location: Main text (Eq. 1 fit), Fig. 3(c)
+  labels: ['2.75']
+  conditions: {freq_GHz: 2.75}
+  notes: Combined loss parameter k = F delta (TLS filling factor times loss tangent at zero temperature and power) from
+    a two-parameter TLS fit of the frequency shift vs temperature below 400 mK, printed as 6.35(4) x 10^-7.
+- device: D1
+  quantity: Q_TLS0
+  value: 1.6e+6
+  unit: '1'
+  qualifier: '~'
+  statistic: fit_parameter
+  data_location: Main text (after Eq. 1)
+  labels: ['2.75']
+  notes: The paper's own prediction of the low-power, low-temperature TLS limit as 1/k from the frequency-shift fit. It
+    says the measured single-photon Qi differs from it by about 20 percent.
+- device: D1
+  quantity: Q_other
+  value: 9.02e+6
+  unit: '1'
+  uncertainty: 0.02e+6
+  statistic: fit_parameter
+  data_location: Main text (Eq. 2 fit), Fig. 3(b)
+  labels: ['2.75']
+  conditions: {photon_number: 1.0e+5, freq_GHz: 2.75}
+  notes: Fixed non-TLS loss term of the heuristic Qi(T) model fit at a photon number near 1e5, printed as 9.02(2) x 10^6.
+    The same fit gives a modified loss parameter keff = 2.64(4) x 10^-8, for which Q-Vault has no quantity.
+- device: D1
+  quantity: Qc
+  value: 7.0e+5
+  unit: '1'
+  statistic: min
+  data_location: Main text (resonator design paragraph)
+  notes: Lower end of the target coupling Q range (design value, not measured).
+- device: D1
+  quantity: Qc
+  value: 1.0e+6
+  unit: '1'
+  statistic: max
+  data_location: Main text (resonator design paragraph)
+  notes: Upper end of the target coupling Q range (design value, not measured).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - ['2.75', 2.75]
+  - ['3.68', 3.68]
+  - ['4.57', 4.57]
+  - ['6.41', 6.41]
+  method: text
+  data_location: Fig. 2 legend
+  conditions: {temperature_mK: 15}
+  notes: Fundamental frequencies of the four DRIE resonators of Fig. 2 as printed in the legend.
+- id: S3
+  device: D1
+  kind: sweep
+  label: '2.75'
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [1.46, 2.09e+6]
+  - [16.6, 2.60e+6]
+  - [74.5, 3.23e+6]
+  - [192, 3.46e+6]
+  - [821, 4.12e+6]
+  - [2.15e+3, 4.60e+6]
+  - [9.07e+3, 5.44e+6]
+  - [1.46e+4, 5.72e+6]
+  - [2.35e+4, 6.01e+6]
+  - [3.77e+4, 6.29e+6]
+  - [6.04e+4, 6.62e+6]
+  - [9.74e+4, 6.99e+6]
+  - [1.56e+5, 7.36e+6]
+  - [2.49e+5, 7.60e+6]
+  - [4.0e+5, 7.98e+6]
+  - [6.39e+5, 8.30e+6]
+  method: digitized
+  digitization:
+    figure: Fig. 2
+    page: 2
+    pdf_sha256: 50ee1ab93033cebc0da1ba76d40f180f47fc5bc6b25c264c17e5bd777aa7e2e3
+    tool: >-
+      mutool trace of the vector drawing, marker centres taken as the centres of the filled marker paths of the
+      series colour, values rounded to 3 significant figures
+    axis_check: >-
+      Log y from the frame ticks 10^6 and 10^7 (the 2 x 10^6 minor tick lands within 0.01 pt). Log x from the
+      major ticks 10^0 to 10^6, decade spacing 34.35 pt. Legend markers excluded
+  data_location: Fig. 2
+  conditions: {temperature_mK: 15, freq_GHz: 2.75}
+  notes: >-
+    Qi vs average intraresonator photon number for the 2.75 GHz DRIE resonator of Device C. The photon numbers are
+    the authors' estimate from the calibrated input power, which the supplement calls an upper limit. Error bars
+    are smaller than the markers (caption).
+- id: S4
+  device: D1
+  kind: sweep
+  label: '3.68'
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [1.49, 1.83e+6]
+  - [3.78, 1.86e+6]
+  - [9.92, 2.01e+6]
+  - [25.9, 2.16e+6]
+  - [67, 2.30e+6]
+  - [176, 2.53e+6]
+  - [457, 2.75e+6]
+  - [1.19e+3, 3.02e+6]
+  - [1.91e+3, 3.14e+6]
+  - [3.07e+3, 3.24e+6]
+  - [4.94e+3, 3.38e+6]
+  - [7.92e+3, 3.51e+6]
+  - [1.27e+4, 3.63e+6]
+  - [2.04e+4, 3.77e+6]
+  - [3.27e+4, 3.93e+6]
+  - [5.23e+4, 4.07e+6]
+  - [8.27e+4, 4.02e+6]
+  - [1.33e+5, 4.25e+6]
+  - [2.13e+5, 4.39e+6]
+  - [3.4e+5, 4.49e+6]
+  - [5.43e+5, 4.65e+6]
+  - [8.61e+5, 4.68e+6]
+  method: digitized
+  digitization:
+    figure: Fig. 2
+    page: 2
+    pdf_sha256: 50ee1ab93033cebc0da1ba76d40f180f47fc5bc6b25c264c17e5bd777aa7e2e3
+    tool: >-
+      mutool trace of the vector drawing, marker centres taken as the centres of the filled marker paths of the
+      series colour, values rounded to 3 significant figures
+    axis_check: >-
+      Log y from the frame ticks 10^6 and 10^7 (the 2 x 10^6 minor tick lands within 0.01 pt). Log x from the
+      major ticks 10^0 to 10^6, decade spacing 34.35 pt. Legend markers excluded
+  data_location: Fig. 2
+  conditions: {temperature_mK: 15, freq_GHz: 3.68}
+  notes: >-
+    Qi vs average intraresonator photon number for the 3.68 GHz DRIE resonator of Device C. The photon numbers are
+    the authors' estimate from the calibrated input power, which the supplement calls an upper limit. Error bars
+    are smaller than the markers (caption).
+- id: S5
+  device: D1
+  kind: sweep
+  label: '4.57'
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [0.731, 1.35e+6]
+  - [1.85, 1.39e+6]
+  - [4.72, 1.45e+6]
+  - [12, 1.52e+6]
+  - [30.9, 1.62e+6]
+  - [79.1, 1.72e+6]
+  - [202, 1.82e+6]
+  - [322, 1.87e+6]
+  - [515, 1.93e+6]
+  - [821, 1.97e+6]
+  - [1.31e+3, 2.03e+6]
+  - [2.09e+3, 2.08e+6]
+  - [3.33e+3, 2.13e+6]
+  - [5.31e+3, 2.18e+6]
+  - [8.46e+3, 2.22e+6]
+  - [1.35e+4, 2.26e+6]
+  - [2.14e+4, 2.30e+6]
+  - [3.41e+4, 2.33e+6]
+  - [5.42e+4, 2.37e+6]
+  - [8.61e+4, 2.41e+6]
+  - [1.37e+5, 2.44e+6]
+  - [2.18e+5, 2.48e+6]
+  - [3.46e+5, 2.51e+6]
+  - [5.5e+5, 2.54e+6]
+  - [8.75e+5, 2.57e+6]
+  method: digitized
+  digitization:
+    figure: Fig. 2
+    page: 2
+    pdf_sha256: 50ee1ab93033cebc0da1ba76d40f180f47fc5bc6b25c264c17e5bd777aa7e2e3
+    tool: >-
+      mutool trace of the vector drawing, marker centres taken as the centres of the filled marker paths of the
+      series colour, values rounded to 3 significant figures
+    axis_check: >-
+      Log y from the frame ticks 10^6 and 10^7 (the 2 x 10^6 minor tick lands within 0.01 pt). Log x from the
+      major ticks 10^0 to 10^6, decade spacing 34.35 pt. Legend markers excluded
+  data_location: Fig. 2
+  conditions: {temperature_mK: 15, freq_GHz: 4.57}
+  notes: >-
+    Qi vs average intraresonator photon number for the 4.57 GHz DRIE resonator of Device C. The photon numbers are
+    the authors' estimate from the calibrated input power, which the supplement calls an upper limit. Error bars
+    are smaller than the markers (caption).
+- id: S6
+  device: D1
+  kind: sweep
+  label: '6.41'
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [0.704, 1.13e+6]
+  - [2.82, 1.16e+6]
+  - [7.22, 1.23e+6]
+  - [29.3, 1.34e+6]
+  - [47.2, 1.40e+6]
+  - [74.8, 1.40e+6]
+  - [120, 1.48e+6]
+  - [191, 1.51e+6]
+  - [304, 1.53e+6]
+  - [484, 1.60e+6]
+  - [769, 1.58e+6]
+  - [1.23e+3, 1.63e+6]
+  - [1.96e+3, 1.67e+6]
+  - [3.13e+3, 1.72e+6]
+  - [4.97e+3, 1.73e+6]
+  - [7.92e+3, 1.76e+6]
+  - [1.25e+4, 1.79e+6]
+  - [2.0e+4, 1.82e+6]
+  - [3.2e+4, 1.85e+6]
+  - [5.04e+4, 1.87e+6]
+  - [8.01e+4, 1.89e+6]
+  - [1.27e+5, 1.91e+6]
+  - [2.02e+5, 1.94e+6]
+  - [3.21e+5, 1.96e+6]
+  - [5.11e+5, 2.00e+6]
+  - [8.15e+5, 2.03e+6]
+  method: digitized
+  digitization:
+    figure: Fig. 2
+    page: 2
+    pdf_sha256: 50ee1ab93033cebc0da1ba76d40f180f47fc5bc6b25c264c17e5bd777aa7e2e3
+    tool: >-
+      mutool trace of the vector drawing, marker centres taken as the centres of the filled marker paths of the
+      series colour, values rounded to 3 significant figures
+    axis_check: >-
+      Log y from the frame ticks 10^6 and 10^7 (the 2 x 10^6 minor tick lands within 0.01 pt). Log x from the
+      major ticks 10^0 to 10^6, decade spacing 34.35 pt. Legend markers excluded
+  data_location: Fig. 2
+  conditions: {temperature_mK: 15, freq_GHz: 6.41}
+  notes: >-
+    Qi vs average intraresonator photon number for the 6.41 GHz DRIE resonator of Device C. The photon numbers are
+    the authors' estimate from the calibrated input power, which the supplement calls an upper limit. Error bars
+    are smaller than the markers (caption).
+- id: S7
+  device: D1
+  kind: sweep
+  label: '2.75'
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [1.98, 2.84e+6]
+  - [17.5, 3.15e+6]
+  - [187, 3.85e+6]
+  - [2.03e+3, 4.95e+6]
+  - [3.48e+4, 6.60e+6]
+  - [5.57e+4, 6.88e+6]
+  - [8.91e+4, 7.17e+6]
+  - [1.43e+5, 7.55e+6]
+  - [2.28e+5, 7.87e+6]
+  - [3.65e+5, 8.24e+6]
+  - [5.82e+5, 8.53e+6]
+  - [9.29e+5, 8.81e+6]
+  method: digitized
+  digitization:
+    figure: Fig. 3(a)
+    page: 3
+    pdf_sha256: 50ee1ab93033cebc0da1ba76d40f180f47fc5bc6b25c264c17e5bd777aa7e2e3
+    tool: >-
+      mutool trace of the vector drawing, marker centres taken as the centres of the filled marker paths of the
+      series colour, values rounded to 3 significant figures
+    axis_check: >-
+      Log y from the frame ticks 10^6 and 10^7 (the 2 x 10^6 minor tick lands within 0.01 pt). Log x from the
+      minor ticks 2 to 9 and 20 to 90, decade spacing 36.08 pt. Legend markers excluded
+  data_location: Fig. 3(a)
+  conditions: {temperature_mK: 90, freq_GHz: 2.75}
+  notes: >-
+    Qi vs average photon number of the 2.75 GHz DRIE resonator at a mixing chamber temperature of 90 mK. The
+    15 mK curve of this panel is the same data as the 2.75 GHz curve of Fig. 2 (series S3), so it is not stored twice.
+- id: S8
+  device: D1
+  kind: sweep
+  label: '2.75'
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [2.39, 3.45e+6]
+  - [19.1, 3.77e+6]
+  - [200, 4.63e+6]
+  - [2.09e+3, 5.40e+6]
+  - [3.54e+4, 7.05e+6]
+  - [5.64e+4, 7.32e+6]
+  - [9.04e+4, 7.58e+6]
+  - [1.44e+5, 7.92e+6]
+  - [2.3e+5, 8.17e+6]
+  - [3.67e+5, 8.51e+6]
+  - [5.86e+5, 8.86e+6]
+  - [9.37e+5, 9.17e+6]
+  method: digitized
+  digitization:
+    figure: Fig. 3(a)
+    page: 3
+    pdf_sha256: 50ee1ab93033cebc0da1ba76d40f180f47fc5bc6b25c264c17e5bd777aa7e2e3
+    tool: >-
+      mutool trace of the vector drawing, marker centres taken as the centres of the filled marker paths of the
+      series colour, values rounded to 3 significant figures
+    axis_check: >-
+      Log y from the frame ticks 10^6 and 10^7 (the 2 x 10^6 minor tick lands within 0.01 pt). Log x from the
+      minor ticks 2 to 9 and 20 to 90, decade spacing 36.08 pt. Legend markers excluded
+  data_location: Fig. 3(a)
+  conditions: {temperature_mK: 135, freq_GHz: 2.75}
+  notes: >-
+    Qi vs average photon number of the 2.75 GHz DRIE resonator at a mixing chamber temperature of 135 mK. The
+    15 mK curve of this panel is the same data as the 2.75 GHz curve of Fig. 2 (series S3), so it is not stored twice.
+- id: S9
+  device: D1
+  kind: sweep
+  label: '2.75'
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [2.88, 4.27e+6]
+  - [20.4, 4.32e+6]
+  - [203, 4.92e+6]
+  - [2.13e+3, 5.85e+6]
+  - [3.56e+4, 7.31e+6]
+  - [5.68e+4, 7.56e+6]
+  - [9.07e+4, 7.84e+6]
+  - [1.45e+5, 8.12e+6]
+  - [2.31e+5, 8.40e+6]
+  - [3.69e+5, 8.68e+6]
+  - [5.88e+5, 9.00e+6]
+  - [9.35e+5, 9.22e+6]
+  method: digitized
+  digitization:
+    figure: Fig. 3(a)
+    page: 3
+    pdf_sha256: 50ee1ab93033cebc0da1ba76d40f180f47fc5bc6b25c264c17e5bd777aa7e2e3
+    tool: >-
+      mutool trace of the vector drawing, marker centres taken as the centres of the filled marker paths of the
+      series colour, values rounded to 3 significant figures
+    axis_check: >-
+      Log y from the frame ticks 10^6 and 10^7 (the 2 x 10^6 minor tick lands within 0.01 pt). Log x from the
+      minor ticks 2 to 9 and 20 to 90, decade spacing 36.08 pt. Legend markers excluded
+  data_location: Fig. 3(a)
+  conditions: {temperature_mK: 180, freq_GHz: 2.75}
+  notes: >-
+    Qi vs average photon number of the 2.75 GHz DRIE resonator at a mixing chamber temperature of 180 mK. The
+    15 mK curve of this panel is the same data as the 2.75 GHz curve of Fig. 2 (series S3), so it is not stored twice.
+- id: S10
+  device: D1
+  kind: sweep
+  label: '2.75'
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [3.42, 4.56e+6]
+  - [21.8, 5.01e+6]
+  - [210, 5.44e+6]
+  - [2.17e+3, 6.32e+6]
+  - [3.59e+4, 7.59e+6]
+  - [5.72e+4, 7.87e+6]
+  - [9.12e+4, 8.10e+6]
+  - [1.46e+5, 8.40e+6]
+  - [2.32e+5, 8.64e+6]
+  - [3.7e+5, 8.89e+6]
+  - [5.89e+5, 9.16e+6]
+  - [9.38e+5, 9.38e+6]
+  method: digitized
+  digitization:
+    figure: Fig. 3(a)
+    page: 3
+    pdf_sha256: 50ee1ab93033cebc0da1ba76d40f180f47fc5bc6b25c264c17e5bd777aa7e2e3
+    tool: >-
+      mutool trace of the vector drawing, marker centres taken as the centres of the filled marker paths of the
+      series colour, values rounded to 3 significant figures
+    axis_check: >-
+      Log y from the frame ticks 10^6 and 10^7 (the 2 x 10^6 minor tick lands within 0.01 pt). Log x from the
+      minor ticks 2 to 9 and 20 to 90, decade spacing 36.08 pt. Legend markers excluded
+  data_location: Fig. 3(a)
+  conditions: {temperature_mK: 250, freq_GHz: 2.75}
+  notes: >-
+    Qi vs average photon number of the 2.75 GHz DRIE resonator at a mixing chamber temperature of 250 mK. The
+    15 mK curve of this panel is the same data as the 2.75 GHz curve of Fig. 2 (series S3), so it is not stored twice.
+- id: S11
+  device: D1
+  kind: sweep
+  label: '2.75'
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [4.11, 5.72e+6]
+  - [23.3, 5.82e+6]
+  - [216, 5.98e+6]
+  - [2.2e+3, 6.69e+6]
+  - [3.62e+4, 7.87e+6]
+  - [5.75e+4, 8.05e+6]
+  - [9.16e+4, 8.27e+6]
+  - [1.46e+5, 8.51e+6]
+  - [2.33e+5, 8.77e+6]
+  - [3.7e+5, 8.98e+6]
+  - [5.9e+5, 9.25e+6]
+  - [9.38e+5, 9.40e+6]
+  method: digitized
+  digitization:
+    figure: Fig. 3(a)
+    page: 3
+    pdf_sha256: 50ee1ab93033cebc0da1ba76d40f180f47fc5bc6b25c264c17e5bd777aa7e2e3
+    tool: >-
+      mutool trace of the vector drawing, marker centres taken as the centres of the filled marker paths of the
+      series colour, values rounded to 3 significant figures
+    axis_check: >-
+      Log y from the frame ticks 10^6 and 10^7 (the 2 x 10^6 minor tick lands within 0.01 pt). Log x from the
+      minor ticks 2 to 9 and 20 to 90, decade spacing 36.08 pt. Legend markers excluded
+  data_location: Fig. 3(a)
+  conditions: {temperature_mK: 325, freq_GHz: 2.75}
+  notes: >-
+    Qi vs average photon number of the 2.75 GHz DRIE resonator at a mixing chamber temperature of 325 mK. The
+    15 mK curve of this panel is the same data as the 2.75 GHz curve of Fig. 2 (series S3), so it is not stored twice.
+- id: S12
+  device: D1
+  kind: sweep
+  label: '2.75'
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [4.72, 6.07e+6]
+  - [24, 5.99e+6]
+  - [219, 6.28e+6]
+  - [2.2e+3, 6.73e+6]
+  - [3.61e+4, 7.92e+6]
+  - [5.75e+4, 8.08e+6]
+  - [9.17e+4, 8.36e+6]
+  - [1.46e+5, 8.62e+6]
+  - [2.33e+5, 8.82e+6]
+  - [3.7e+5, 9.04e+6]
+  - [5.91e+5, 9.26e+6]
+  - [9.39e+5, 9.51e+6]
+  method: digitized
+  digitization:
+    figure: Fig. 3(a)
+    page: 3
+    pdf_sha256: 50ee1ab93033cebc0da1ba76d40f180f47fc5bc6b25c264c17e5bd777aa7e2e3
+    tool: >-
+      mutool trace of the vector drawing, marker centres taken as the centres of the filled marker paths of the
+      series colour, values rounded to 3 significant figures
+    axis_check: >-
+      Log y from the frame ticks 10^6 and 10^7 (the 2 x 10^6 minor tick lands within 0.01 pt). Log x from the
+      minor ticks 2 to 9 and 20 to 90, decade spacing 36.08 pt. Legend markers excluded
+  data_location: Fig. 3(a)
+  conditions: {temperature_mK: 400, freq_GHz: 2.75}
+  notes: >-
+    Qi vs average photon number of the 2.75 GHz DRIE resonator at a mixing chamber temperature of 400 mK. The
+    15 mK curve of this panel is the same data as the 2.75 GHz curve of Fig. 2 (series S3), so it is not stored twice.
+- id: S13
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [RIE-7.11, 7.11]
+  - [RIE-7.19, 7.19]
+  - [RIE-7.27, 7.27]
+  - [RIE-7.34, 7.34]
+  - [DRIE-4.14, 4.14]
+  - [DRIE-4.32, 4.32]
+  - [DRIE-4.38, 4.38]
+  method: text
+  data_location: Fig. S4 and Fig. S5 legends
+  conditions: {temperature_mK: 20}
+  notes: Resonance frequencies as printed in the figure legends (Set A, HF treatment).
+- id: S14
+  device: D3
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [RIE-7.12, 7.12]
+  - [RIE-7.20, 7.20]
+  - [RIE-7.28, 7.28]
+  - [RIE-7.36, 7.36]
+  - [DRIE-4.16, 4.16]
+  - [DRIE-4.22, 4.22]
+  - [DRIE-4.34, 4.34]
+  - [DRIE-4.44, 4.44]
+  method: text
+  data_location: Fig. S4 and Fig. S5 legends
+  conditions: {temperature_mK: 20}
+  notes: Resonance frequencies as printed in the figure legends (Set A, HMDS treatment).
+- id: S15
+  device: D4
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [RIE-6.95, 6.95]
+  - [RIE-7.18, 7.18]
+  - [RIE-7.25, 7.25]
+  - [RIE-7.33, 7.33]
+  - [DRIE-4.24, 4.24]
+  - [DRIE-4.26, 4.26]
+  - [DRIE-4.36, 4.36]
+  - [DRIE-4.39, 4.39]
+  - [DRIE-4.45, 4.45]
+  method: text
+  data_location: Fig. S6 and Fig. S7 legends
+  conditions: {temperature_mK: 20}
+  notes: Resonance frequencies as printed in the figure legends (Set B, HF treatment).
+- id: S16
+  device: D5
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [RIE-6.96, 6.96]
+  - [RIE-7.04, 7.04]
+  - [RIE-7.12, 7.12]
+  - [RIE-7.28, 7.28]
+  - [DRIE-4.21, 4.21]
+  - [DRIE-4.28, 4.28]
+  - [DRIE-4.31, 4.31]
+  - [DRIE-4.43, 4.43]
+  - [DRIE-4.55, 4.55]
+  method: text
+  data_location: Fig. S6 and Fig. S7 legends
+  conditions: {temperature_mK: 20}
+  notes: Resonance frequencies as printed in the figure legends (Set B, HMDS treatment).
+pending_figures:
+- {figure: Fig. 3(b), what: Qi vs mixing chamber temperature (900 to 15 mK) of the 2.75 GHz resonator at a photon number near 1e5, with model fit}
+- {figure: Fig. 3(c), what: Resonator frequency shift vs temperature of the same resonator, with TLS fit}
+- {figure: Fig. S3, what: S21 trace and fit of the 3.68 GHz DRIE resonator at about 10 photons}
+- {figure: Fig. S4, what: Qi vs photon number for 8 RIE resonators of Set A (HF vs HMDS)}
+- {figure: Fig. S5, what: Qi vs photon number for 7 DRIE resonators of Set A (HF vs HMDS)}
+- {figure: Fig. S6, what: Qi vs photon number for 8 RIE resonators of Set B (HF vs HMDS)}
+- {figure: Fig. S7, what: Qi vs photon number for 10 DRIE resonators of Set B (HF vs HMDS)}
+- {figure: Fig. S8, what: XPS Si-O peak after HF and HF plus HMDS treatments and after air exposure}

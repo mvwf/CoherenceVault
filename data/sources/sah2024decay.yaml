@@ -1,0 +1,308 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sah2024decay
+institution: Aalto University (QCD Labs)
+key_variable: On-chip lambda/4 and lambda/2 drive-line filters with a stopband at the qubit frequency, subharmonic drive
+curation:
+  source_read: arXiv v2 PDF (sha256 628fd875, downloaded from arxiv.org, newest version), main text, Methods and
+    Supplementary Information. The Communications Physics version was not in the lab library and was not read.
+  source_version: arXiv:2402.08906v2
+  tier: B
+  curated_by: Claude (intake batch 6)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si, 6-inch wafer
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan, SQUID
+  freq_GHz_min: 7.640
+  freq_GHz_max: 7.852
+  n_devices: 3
+  notes: Three flux-tunable Xmon-style transmons on one chip. Q1 has a standard weakly coupled drive line, Q2 a lambda/4
+    on-chip filter and Q3 a lambda/2 on-chip filter, both designed for a stopband at 5 GHz (the lambda/2 filter shows two
+    stopbands near 4.7 and 5.7 GHz, attributed to unequal coupling at its two ends). All qubits show a T1 ceiling of about
+    10 us, which a fit on Q1 attributes to dielectric loss. Frequencies in the device line are the sweet-spot values of
+    Table S1, and the qubits are tuned down to 4 to 6.5 GHz for the filter measurements.
+  qubit:
+    tunability: flux_tunable
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    purcell_filter: true
+    details: Each qubit has its own quarter-wave readout resonator coupled inductively and capacitively to a common
+      quarter-wave Purcell filter near 6.8 GHz, and its own flux line, though one coil on the sample holder biases all
+      three. Simulated drive coupling capacitances are 80 aF (Q1), 4.5 fF (Q2) and 9.2 fF (Q3). The lambda/2 filter
+      meander is about 11 mm long. Layout made with KQCircuits and simulated in Sonnet and AWR. The junctions form a
+      Manhattan-style SQUID, and junction_config is left out because the paper does not say whether it is symmetric.
+    data_location: Main text (Design and implementation), Fig. 1(e), Fig. 2(b), Methods, Supplementary Notes S1, S2, S4
+  fabrication:
+    data_location: Main text (Characterization of on-chip filters), Supplementary Note S2 (Device fabrication)
+    facility: Aalto University (Otanano)
+    substrate:
+      material: si
+      wafer_diameter_mm: 150
+      details: High-resistivity six-inch silicon wafer with the Nb film supplied by VTT. Diced into 33 x 33 mm dies under
+        AZ-5214E resist, which is removed overnight in acetone with 10 min sonication and an IPA dip.
+    base_film:
+      material: Nb
+      thickness_nm: 200
+      vendor_or_tool: VTT Technical Research Centre of Finland
+      details: Unpatterned Nb-on-Si wafer from VTT. Deposition method and temperature not stated.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: HMDS priming in a YES-3 oven, about 1 um AZ-5214E, soft bake 90 C for 1.5 min, exposure on a Heidelberg
+        MLA150 maskless aligner (375 nm, 120 mJ/cm2), develop 50 s in 1:5 AZ-351B:DI water. Reactive ion etch in an Oxford
+        Plasmalab 80Plus with SF6 (40 sccm) and O2 (20 sccm) for 6 min, resist removed in acetone overnight and an O2
+        descum in the Plasmalab.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      tool: Raith EBPG5200 e-beam writer, Plassys MEB700S2-III UHV evaporator
+      uhv: true
+      bandage: true
+      oxidation: 3 mbar for 7 min
+      details: MMA 8.5 EL13 and PMMA A4 bilayer (each spun at 1550 rpm and baked 1 min at 160 C), developed in MIBK 1:3,
+        methyl glycol 1:2 and IPA for 20 s each. 30 nm Al at 0.2 nm/s, oxidation, 40 nm Al, liftoff overnight in acetone.
+        A second EBL and evaporation round with similar parameters makes the Al to Nb contact. The main text calls the Al
+        deposition thermal evaporation while the supplement names a Plassys MEB evaporator, so deposition is left out.
+    post_treatment:
+      steps: [oxygen_plasma]
+      details: O2 descum after the Nb etch and resist liftoff, before the junction steps.
+    packaging:
+      enclosure: SMA-8 sample holder with a magnetic coil
+      wirebonded: true
+      magnetic_shield: true
+      details: Sample holder inside a magnetic shield on the mixing-chamber plate.
+  sub_devices:
+  - {label: Q1, attributes: {mode_freq_GHz: 7.773}, notes: Standard weakly coupled drive line}
+  - {label: Q2, attributes: {mode_freq_GHz: 7.852}, notes: Drive through the lambda/4 on-chip filter}
+  - {label: Q3, attributes: {mode_freq_GHz: 7.640}, notes: Drive through the lambda/2 on-chip filter}
+measurements:
+- device: D1
+  quantity: T1
+  value: 10
+  unit: us
+  statistic: max
+  qualifier: '~'
+  data_location: Main text (Characterization of on-chip filters), Discussion, Supplementary Note S5
+  notes: Largest T1 measured on any qubit across the tuning range, a ceiling the paper attributes to dielectric loss.
+- device: D1
+  quantity: T1
+  value: 10.16
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Supplementary Fig. S6(f) legend
+  conditions: {freq_GHz: 5.023}
+  notes: Q2 tuned into the lambda/4 filter stopband (5.023 GHz), exponential fit as printed in the figure.
+- device: D1
+  quantity: T1
+  value: 0.43
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Supplementary Fig. S6(f) legend
+  conditions: {freq_GHz: 7.851, flux_Phi0: sweet_spot}
+  notes: Q2 at its sweet spot (7.851 GHz) in the same measurement sequence. Table S1 lists 0.481 us for Q2.
+- device: D1
+  quantity: tan_delta
+  value: 3.0e-6
+  unit: '1'
+  statistic: fit_parameter
+  labels: [Q1]
+  data_location: Main text, Fig. 3 caption, Supplementary Note S5, Fig. S7(a)
+  notes: Capacitive loss tangent from a dielectric-loss fit to T1 vs frequency of Q1 away from its readout resonator,
+    then used in the simulations of Q2 and Q3.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points: [[Q1, 6.8913], [Q2, 6.9886], [Q3, 6.7650]]
+  method: table
+  data_location: Supplementary Table S1
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points: [[Q1, 2.076], [Q2, 2.805], [Q3, 10.756]]
+  method: table
+  data_location: Supplementary Table S1
+  notes: Readout resonator linewidth kappa/2pi.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points: [[Q1, 7.773], [Q2, 7.852], [Q3, 7.640]]
+  method: table
+  data_location: Supplementary Table S1
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Table S1 parameters are at the qubit sweet spot (main text refers to them as the sweet-spot values).
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points: [[Q1, 72.455], [Q2, 72.000], [Q3, 68.750]]
+  method: table
+  data_location: Supplementary Table S1
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points: [[Q1, -232.916], [Q2, -229.847], [Q3, -234.520]]
+  method: table
+  data_location: Supplementary Table S1
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points: [[Q1, -2.300], [Q2, -2.025], [Q3, -1.978]]
+  method: table
+  data_location: Supplementary Table S1
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Dispersive shift chi/2pi. For Q3 (asterisk) it is not measured but computed by the paper from g, the detuning
+    and alpha with the transmon formula chi = alpha g^2/(Delta(Delta+alpha)), which is the half-shift convention.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points: [[Q1, 7.446], [Q2, 0.481], [Q3, 0.06]]
+  method: table
+  data_location: Supplementary Table S1
+  conditions: {flux_Phi0: sweet_spot}
+  notes: At the sweet spot, where Q2 and Q3 are strongly coupled to their filtered drive lines.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points: [[Q1, 8.289], [Q2, 0.929]]
+  method: table
+  data_location: Supplementary Table S1
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Ramsey T2*. Not measured for Q3.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points: [[Q1, 8.475], [Q2, 0.934]]
+  method: table
+  data_location: Supplementary Table S1
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Hahn echo. Not measured for Q3.
+pending_figures:
+- {figure: Fig. 3(a-b), what: Measured and simulated Rabi frequency vs qubit frequency for the lambda/4 and lambda/2 filters}
+- {figure: Fig. 3(c-d), what: Measured and simulated T1 vs qubit frequency (4 to 6.5 GHz) for Q2 and Q3}
+- {figure: Fig. 5(a-b), what: AC Stark shift and subharmonic Rabi frequency vs drive amplitude for Q2 and Q3}
+- {figure: Fig. S7(a), what: T1 vs frequency of Q1 near its readout resonator with Purcell and dielectric fits}
+- {figure: Fig. S7(b-c), what: T1 vs frequency of Q2 and Q3 with an extra off-chip 3 GHz low-pass filter}
+resources:
+- id: R1
+  kind: raw_data
+  availability: open
+  url: https://doi.org/10.5281/zenodo.11234842
+  license: not_stated
+  description: Data and code that generate the figures of the article (the reference list gives the record as
+    zenodo.11234843, likely a version DOI of the same record)
+  data_location: Data Availability statement, Ref. 68
+- id: R2
+  kind: analysis_code
+  availability: open
+  url: https://doi.org/10.5281/zenodo.11234842
+  license: not_stated
+  description: Codes generating the figures, in the same Zenodo record as R1
+  data_location: Data Availability statement
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors XLD500
+  shielding: [magnetic_shield]
+  data_location: Supplementary Note S3, Supplementary Fig. S4
+  details: The mixing chamber stayed between 18 and 24 mK during the experiment. Plates are drawn at 50 K, 4 K, 700 mK,
+    100 mK and 10 mK, and parts in the band below a plate line are assigned to that plate (700 mK as still, 100 mK as
+    cold plate). Attenuator values come from the colour legend (2, 10 and 20 dB). The text gives 62 dB of attenuators on
+    each control line and 72 dB on the readout input, plus about 12 dB more from filters and cables, about 74 dB in total
+    on the drive line. One magnetic coil on the sample holder biases all three qubits, fed through a DC to 1.9 MHz
+    filter and a resistor at room temperature. Electronics are a Presto platform (Intermodulation Products), a Rohde &
+    Schwarz VNA and an SRS SIM900 DC source.
+  lines:
+  - role: drive
+    label: Q1
+    stated_attenuation_dB: 62
+    parts:
+    - {stage: 50K, part: attenuator, dB: 2}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: bandpass_filter, details: 3.4 to 9.9 GHz}
+    - {stage: mxc, part: ir_filter}
+  - role: drive
+    label: Q2, Q3
+    count: 2
+    stated_attenuation_dB: 62
+    parts:
+    - {stage: 50K, part: attenuator, dB: 2}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 7.2}
+    - {stage: mxc, part: ir_filter}
+  - role: readout_input
+    label: RO in
+    stated_attenuation_dB: 72
+    parts:
+    - {stage: 50K, part: attenuator, dB: 2}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: bandpass_filter, details: 3.4 to 9.9 GHz}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: output
+    label: RO out
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: bandpass_filter, details: 3.4 to 9.9 GHz}
+    - {stage: mxc, part: isolator}
+    - {stage: still, part: isolator}
+    - {stage: 4K, part: hemt}
+  - role: flux
+    label: coil
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, details: DC to 1.9 MHz}
+    - {stage: room_temperature, part: other, details: Series resistor}
+    - {stage: sample, part: other, details: Magnetic coil on the sample holder biasing all three qubits}

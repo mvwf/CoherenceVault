@@ -1,0 +1,430 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: bao2021fluxonium
+institution: Alibaba Quantum Laboratory
+key_variable: Two-fluxonium planar processor with fast flux control, gate fidelities
+curation:
+  source_read: arXiv v2 PDF (sha256 640b7659, downloaded from arxiv.org, newest version), main text and Supplementary
+    Information. The PRL version of record is not open access and was not read.
+  source_version: arXiv:2111.13504v2
+  tier: B
+  curated_by: Claude (intake batch 6)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity float-zone Si
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 1.09
+  freq_GHz_max: 1.33
+  n_devices: 2
+  notes: Two capacitively coupled fluxonium qubits QA and QB on one chip, each with its own charge line, on-chip flux
+    line and quarter-wave readout resonator. Operated at the half-flux sweet spot, with fast flux pulses used for reset
+    (red-sideband through the resonator at 0.425 Phi0 for QA), readout and an iSWAP gate. The f12 transition at the sweet
+    spot is 3.02 GHz (QA) and 3.20 GHz (QB) (Table S1), and the paper quotes a relative anharmonicity of 1.771 for QA.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    readout: planar_resonator
+    details: Each qubit loop is a phase-slip junction in parallel with an array of large junctions (more than a hundred
+      according to the introduction), plus a shunt capacitor. Readout through dedicated quarter-wave resonators near
+      6.7 GHz with a photon emission time of about 70 ns. Direct capacitive qubit-qubit coupling.
+    data_location: Main text (architecture paragraph), Fig. 1, Fig. S1, Table S1
+  fabrication:
+    data_location: Supplementary Information Sec. I (Fabrication)
+    substrate:
+      material: si
+      grade: float zone, Topsil GlobalWafers
+      preparation: [hf_dip]
+      details: High-resistivity float-zone silicon. Etched 2 min in 0.5 percent HF, rinsed 2 min in DI water at room
+        temperature and loaded into the UHV deposition cluster within 5 min.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 150
+      vendor_or_tool: AdNanoTek JEB-D ultrahigh-vacuum deposition cluster
+      details: E-beam evaporated at 1 nm/s. Forms all circuits except the junctions. Deposition temperature not stated.
+    patterning:
+      lithography: laser_direct_write
+      etch: wet
+      details: 1 um S1813 resist written on a Heidelberg DWL2000, developed 1 min in MIF-319 with a 3 min DI rinse. Al
+        etched 15 s in Transene Aluminum Etchant Type A at 55 C, then DI rinse. Resist stripped in two acetone and two IPA
+        baths with 5 min sonication each.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: JEOL JBX8100FS e-beam writer, AdNanoTek JEB-D UHV deposition cluster
+      uhv: true
+      ion_clean: true
+      oxidation: 40 min at 800 Pa for the barrier, then 20 min at 2666 Pa termination oxidation after the counter electrode
+      details: Bilayer of 1 um PMMA 950K and 200 nm MMA (8.5), developed 1 min in 1:3 MIBK/IPA and rinsed 1 min in IPA. A
+        1 min ion mill removes resist residue and Al oxide in the openings so the junctions contact the capacitor pads
+        galvanically. 20 nm Al base electrode at 1 nm/s, oxidation, 30 nm Al counter electrode at 1 nm/s, termination
+        oxidation. Liftoff 2 h in NMP at 80 C, then acetone and IPA with 3 min sonication each.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Diced on a DISCO DAD3221 under 2 um PMMA 950K protection, which is then stripped in two acetone and two IPA
+        baths with 5 min sonication each.
+    packaging:
+      enclosure: Gold-plated aluminum sample box
+      enclosure_material: al
+      wirebonded: true
+      magnetic_shield: true
+      ir_shielding: true
+      details: Inside a superconducting container surrounded by mu-metal (Supplementary Sec. II), drawn as magnetic and IR
+        shields in Fig. S2.
+  sub_devices:
+  - {label: QA, attributes: {mode_freq_GHz: 1.09}}
+  - {label: QB, attributes: {mode_freq_GHz: 1.33}}
+measurements:
+- device: D1
+  quantity: T1
+  value: 80
+  unit: us
+  statistic: single
+  labels: [QA]
+  data_location: Main text (coherence paragraph)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 1.09}
+- device: D1
+  quantity: T2E
+  value: 30
+  unit: us
+  statistic: single
+  labels: [QA]
+  data_location: Main text (coherence paragraph)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 1.09}
+- device: D1
+  quantity: T1
+  value: 57
+  unit: us
+  statistic: single
+  labels: [QB]
+  data_location: Main text (coherence paragraph), Supplementary Sec. VI D
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 1.33}
+- device: D1
+  quantity: T2E
+  value: 17
+  unit: us
+  statistic: single
+  labels: [QB]
+  data_location: Main text (coherence paragraph), Supplementary Sec. VI D
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 1.33}
+  notes: The supplement uses T1 = 57 us and T2 = 17 us for the coherence limit of QB.
+- device: D1
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: min
+  qualifier: '~'
+  labels: [QA]
+  data_location: Supplementary Sec. V A, Fig. S4
+  notes: Lower end of T1 within a 200 MHz span of qubit frequency around the sweet spot (flux 0.46 to 0.54 Phi0 in Fig.
+    S4). The paper gives the 20th to 80th percentile of these values as 47 to 70 us.
+- device: D1
+  quantity: T1
+  value: 80
+  unit: us
+  statistic: max
+  qualifier: '~'
+  labels: [QA]
+  data_location: Supplementary Sec. V A, Fig. S4
+  notes: Upper end of the same flux sweep.
+- device: D1
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: min
+  qualifier: '~'
+  labels: [QA]
+  data_location: Supplementary Sec. V C, Fig. S6
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Lower end of T1 fluctuations over a few days at the sweet spot, T1 and Ramsey measured alternately.
+- device: D1
+  quantity: T1
+  value: 120
+  unit: us
+  statistic: max
+  qualifier: '~'
+  labels: [QA]
+  data_location: Supplementary Sec. V C, Fig. S6
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Upper end of T1 fluctuations over a few days at the sweet spot.
+- device: D1
+  quantity: T2R
+  value: 10
+  unit: us
+  statistic: min
+  qualifier: '~'
+  labels: [QA]
+  data_location: Supplementary Sec. V C, Fig. S6
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Lower end of Ramsey T2 fluctuations over a few days at the sweet spot.
+- device: D1
+  quantity: T2R
+  value: 35
+  unit: us
+  statistic: max
+  qualifier: '~'
+  labels: [QA]
+  data_location: Supplementary Sec. V C, Fig. S6
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Upper end of Ramsey T2 fluctuations over a few days at the sweet spot.
+- device: D1
+  quantity: tan_delta
+  value: 1.7e-6
+  unit: '1'
+  statistic: fit_parameter
+  labels: [QA]
+  data_location: Supplementary Sec. V A, Fig. S4
+  notes: Dielectric loss tangent of the model curve drawn over T1 vs flux, with a qubit effective temperature of 30 mK.
+    The main text calls the dielectric loss approximately 1e-6.
+- device: D1
+  quantity: P_excited
+  value: 13.54
+  unit: percent
+  statistic: single
+  labels: [QA]
+  data_location: Supplementary Sec. IV
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Residual excitation of the thermal state without reset, from a double-Gaussian fit of the readout histogram,
+    printed as 0.1354.
+- device: D1
+  quantity: T_eff
+  value: 28
+  unit: mK
+  statistic: single
+  labels: [QA]
+  data_location: Supplementary Sec. IV
+  conditions: {flux_Phi0: sweet_spot}
+  notes: From the thermal excitation by Boltzmann statistics.
+- device: D1
+  quantity: P_excited
+  value: 5.02
+  unit: percent
+  statistic: single
+  labels: [QA]
+  data_location: Supplementary Sec. IV, Fig. S3(b)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Residual excitation after the red-sideband reset, printed as 0.0502. The paper takes it as a lower bound of 95
+    percent reset fidelity (96 percent for QB), and readout visibility rises from 63 to 88 percent (77 percent for QB).
+- device: D1
+  quantity: F1Q
+  value: 99.97
+  unit: percent
+  statistic: mean
+  labels: [QA]
+  data_location: Abstract, main text, Fig. 2(a), Supplementary Sec. VI B
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Average fidelity of the primary gates from reference RB (1.875 primary gates per Clifford), 10 ns cosine pulses.
+- device: D1
+  quantity: F1Q
+  value: 99.99
+  unit: percent
+  statistic: single
+  labels: [QA]
+  data_location: Main text, Fig. 2(a)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Identity gate by interleaved RB.
+- device: D1
+  quantity: F1Q
+  value: 99.98
+  unit: percent
+  statistic: single
+  labels: [QA]
+  data_location: Main text, Fig. 2(a)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: X pi/2 gate (10 ns) by interleaved RB.
+- device: D1
+  quantity: F1Q
+  value: 99.96
+  unit: percent
+  statistic: single
+  labels: [QA]
+  data_location: Main text, Fig. 2(a)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: X pi gate (10 ns) by interleaved RB. Its error is more than twice that of X pi/2.
+- device: D1
+  quantity: F1Q
+  value: 99.84
+  unit: percent
+  statistic: mean
+  labels: [QB]
+  data_location: Supplementary Sec. VII D, Fig. S13
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Individual single-qubit RB of QB. Simultaneous RB gives 99.83 percent for QB and 99.95 percent for QA (from
+    99.96 percent individually).
+- device: D1
+  quantity: F2Q
+  value: 99.72
+  unit: percent
+  statistic: max_single
+  data_location: Abstract, main text, Fig. 3(c)
+  notes: iSWAP gate (50 ns, QA tuned into resonance with QB) by interleaved RB, the best value.
+- device: D1
+  quantity: F2Q
+  value: 99.60
+  unit: percent
+  statistic: time_avg
+  data_location: Main text, Fig. 3(d)
+  notes: Average iSWAP fidelity over 10 hours.
+- device: D1
+  quantity: F2Q
+  value: 98.77
+  unit: percent
+  statistic: single
+  data_location: Main text, Fig. 3(c)
+  notes: Average fidelity of a two-qubit Clifford gate (reference two-qubit RB), not of a native gate.
+- device: D1
+  quantity: g_qq
+  value: 11.2
+  unit: MHz
+  statistic: single
+  data_location: Main text (architecture paragraph), Fig. 1(e)
+  notes: QA-QB exchange coupling g/2pi from the minimum splitting, with QB at its sweet spot (1.33 GHz).
+- device: D1
+  quantity: zz
+  value: 0.235
+  unit: MHz
+  statistic: single
+  data_location: Supplementary Sec. VII C, Fig. S12
+  notes: Effective ZZ between QA and QB from Ramsey of QA with QB in 0 or 1. The paper gives a magnitude without a sign.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[QA, 1.398], [QB, 1.572]]
+  method: table
+  data_location: Table S1
+  notes: From a joint fit of f01 and f02 vs flux.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[QA, 0.523], [QB, 0.537]]
+  method: table
+  data_location: Table S1
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[QA, 2.257], [QB, 2.086]]
+  method: table
+  data_location: Table S1
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points: [[QA, 1.09], [QB, 1.33]]
+  method: table
+  data_location: Table S1, main text
+  conditions: {flux_Phi0: 0.5}
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points: [[QA, 6.696], [QB, 6.753]]
+  method: table
+  data_location: Table S1, main text
+  notes: Resonator frequency omega_R,0/2pi with the qubit in 0.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points: [[QA, 0.63], [QB, 0.40]]
+  method: table
+  data_location: Table S1, main text
+  conditions: {flux_Phi0: 0.5}
+  notes: Qubit-state-dependent resonator shift chi/2pi, attributed to hybridization of the qubit level 3 with the
+    resonator. The resonator is measured with the qubit in 0 and 1, and the paper does not say whether chi is half or the
+    full difference.
+pending_figures:
+- {figure: Fig. 1(c), what: Spectroscopy of QA vs flux with the model fit}
+- {figure: Fig. 2(b), what: X pi/2 gate fidelity vs gate duration for QB with the coherence limit}
+- {figure: Fig. 3(d), what: Two-qubit Clifford and iSWAP fidelity vs time over 10 h}
+- {figure: Fig. S4, what: T1 vs flux of QA near the sweet spot with the dielectric loss model}
+- {figure: Fig. S5, what: Ramsey and echo pure dephasing time vs flux of QA}
+- {figure: Fig. S6, what: T1 and Ramsey T2 of QA vs time over about 60 h at the sweet spot}
+- {figure: Fig. S9, what: Repeated X pi/2 fidelities for 10 ns and 20 ns gates}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors LD-400
+  base_temperature_mK: 10
+  shielding: [superconducting_shield, mu_metal, ir_shield]
+  data_location: Supplementary Sec. II, Fig. S2
+  details: Base temperature about 10 mK. Fig. S2 draws one qubit's lines, and both qubits are wired the same way. Parts
+    drawn just below a plate line are assigned to that plate (4 K, 800 mK as still, 100 mK as cold plate, 10 mK as
+    mixing chamber). The 0 dB attenuators drawn at 800 mK and 100 mK are listed without a dB value. The text gives totals
+    of 80 dB on each readout input, 60 dB on each charge line and 30 dB on each fast-flux line. The dc flux comes from a
+    Yokogawa GS200 source. The text calls the three output parts circulators while the figure labels them isolators.
+  lines:
+  - role: readout_input
+    label: readout-in
+    stated_attenuation_dB: 80
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, details: Drawn as 0 dB}
+    - {stage: mxc, part: attenuator, dB: 50}
+    - {stage: mxc, part: bandpass_filter, details: 5.6 to 7 GHz}
+    - {stage: mxc, part: ir_filter, model: home-made Eccosorb}
+  - role: drive
+    label: charge
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, details: Drawn as 0 dB}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: ir_filter, model: home-made Eccosorb}
+  - role: flux
+    label: dc-flux
+    parts:
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 1.0e-5, details: RC filter with 10 kHz cutoff}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.08}
+    - {stage: mxc, part: other, model: home-made copper powder filter}
+    - {stage: mxc, part: bias_tee, model: home-made, details: Joins the dc and fast-flux lines}
+  - role: flux
+    label: fast-flux
+    stated_attenuation_dB: 30
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, details: Drawn as 0 dB}
+    - {stage: cold_plate, part: attenuator, details: Drawn as 0 dB}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.3}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: bias_tee, model: home-made}
+  - role: output
+    label: readout-out
+    parts:
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: bandpass_filter, details: 5.6 to 7 GHz}
+    - {stage: mxc, part: isolator, count: 3, details: Called circulators in the text}
+    - {stage: 4K, part: hemt}

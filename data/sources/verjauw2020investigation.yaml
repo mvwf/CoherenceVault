@@ -1,0 +1,247 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: verjauw2020investigation
+institution: imec and KU Leuven
+key_variable: Air exposure time after an HF strip of the Nb surface oxides
+curation:
+  source_read: arXiv v2 PDF (sha 663cd5f9), full text and appendices A to E
+  source_version: arXiv:2012.10761v2
+  tier: B
+  curated_by: Claude (intake batch 4)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D chip in a 3D cavity
+  base_metal: Nb
+  substrate: high-resistivity Si (above 3 kOhm cm, one sample above 6 kOhm cm)
+  freq_GHz_min: 3.868
+  freq_GHz_max: 5.534
+  notes: Nb lumped-element resonators (meander inductor and capacitor), six per chip, coupled wirelessly to a high-purity
+    Al 3D cavity whose TE101 mode is at 7.959 GHz, with a stated LER-cavity coupling of 62 MHz. The paper states that the
+    designed external Q is far above the internal Q, so it treats the loaded Q as the internal Q. Sub-devices A1 to A17
+    and B1 are the samples (chips) of Table S-IV, each stripped in 10 vol% HF for 60 s and then left in cleanroom air for
+    the time given in the sub-device notes before cooldown, except A17, the untreated reference. B1 is on a wafer above
+    6 kOhm cm, the rest on one wafer above 3 kOhm cm. LER1 to LER6 are the six resonator positions on every chip
+    (Table S-V). Not the same work as verjauw2022path (imec transmons). The paper's time-independent loss term
+    F_TIC tan_TIC of 1.2e-7 and the computed reference-sample loss budget of Table S-VI are model outputs and are not
+    stored. Loaded Q in the single-photon regime varied with a standard deviation of 11 percent over 12 days on one
+    resonator (Fig. S5b).
+  fabrication:
+    data_location: Sec. II (Device description), Appendix A (Fabrication and characterization), Table S-I, Fig. S1
+    facility: imec 300 mm pilot line
+    substrate:
+      material: si
+      resistivity_kohm_cm: 3
+      wafer_diameter_mm: 300
+      preparation: [hf_dip]
+      details: HF clean to strip the native SiOx just before Nb deposition. One sample (B1) is on a wafer above 6 kOhm cm.
+        TEM finds a 2.1 nm amorphous metal-substrate interface layer without oxygen.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 100
+      details: DC magnetron sputtering shortly after the HF clean. Film properties from earlier Hall-bar measurements (Table
+        S-I) are Tc 9.02 K, Bc 1.08 T, RRR 6.48, resistivity 19.35 uOhm cm, roughness Rav 0.46 nm and RMS 0.58 nm,
+        compressive stress 500 MPa. Native NbOx on the untreated reference is 5.0 nm and SiOx 2.2 nm by TEM.
+    patterning:
+      lithography: other
+      etch: dry_chlorine
+      details: Optical lithography with a SiOx hard mask and a chlorine-based reactive ion etch, deliberately over-etched
+        into the Si (55 nm recess, 7.5 degree sidewall by TEM).
+    post_treatment:
+      steps: [solvent_clean, hf_dip]
+      details: After patterning the wafer is cleaned with an organic solvent and HF to remove resist and hard-mask residues.
+        Diced samples (all but the reference) then get 10 vol% HF for 60 s, a 60 s deionized water rinse and N2 dry, and
+        are stored in the cleanroom (20 C, 40 percent RH) for a controlled time before cooldown, which can start 16 min
+        after the strip.
+    packaging:
+      enclosure: High-purity aluminum 3D cavity, chip coupled wirelessly without glue or wire bonds
+      enclosure_material: al
+      wirebonded: false
+  sub_devices:
+  - {label: A1, notes: 0.27 h air exposure after HF}
+  - {label: B1, notes: "0.35 h air exposure after HF, on the wafer above 6 kOhm cm"}
+  - {label: A2, notes: 0.43 h air exposure after HF}
+  - {label: A3, notes: 0.82 h air exposure after HF}
+  - {label: A4, notes: 1.32 h air exposure after HF}
+  - {label: A5, notes: 1.82 h air exposure after HF}
+  - {label: A6, notes: 2.97 h air exposure after HF}
+  - {label: A7, notes: 3.02 h air exposure after HF}
+  - {label: A8, notes: 4.17 h air exposure after HF}
+  - {label: A9, notes: 5.37 h air exposure after HF}
+  - {label: A10, notes: 7.77 h air exposure after HF}
+  - {label: A11, notes: 50.08 h air exposure after HF}
+  - {label: A12, notes: 151.5 h air exposure after HF}
+  - {label: A13, notes: 194.62 h air exposure after HF}
+  - {label: A14, notes: 242.87 h air exposure after HF}
+  - {label: A15, notes: 343.78 h air exposure after HF}
+  - {label: A16, notes: 893.92 h air exposure after HF}
+  - {label: A17, attributes: {surface_treatment: native}, notes: Reference sample without the HF strip}
+  - {label: LER1, notes: Resonator position 1 on each chip}
+  - {label: LER2, notes: Resonator position 2 on each chip}
+  - {label: LER3, notes: Resonator position 3 on each chip}
+  - {label: LER4, notes: Resonator position 4 on each chip}
+  - {label: LER5, notes: Resonator position 5 on each chip}
+  - {label: LER6, notes: Resonator position 6 on each chip}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 7.0e+6
+  unit: '1'
+  statistic: best
+  qualifier: '~'
+  labels: [A1]
+  data_location: Abstract; Sec. IV
+  conditions: {temperature_mK: 10, photon_number: 1}
+  notes: Loaded Q in the single-photon regime, taken as Qi, for the sample cooled 16 min (0.27 h) after the HF strip.
+- device: D1
+  quantity: Qi_SP
+  value: 9.4e+6
+  unit: '1'
+  statistic: max_single
+  labels: [B1]
+  data_location: Sec. IV; Table S-IV
+  conditions: {temperature_mK: 10, photon_number: 1}
+  notes: Highest single-photon loaded Q, on the sample on the higher-resistivity wafer (above 6 kOhm cm) after 0.35 h of air
+    exposure. Two resonators of that sample were notably higher than all others.
+- device: D1
+  quantity: Qi_SP
+  value: 1.0e+6
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  labels: [A17]
+  data_location: Sec. IV
+  conditions: {temperature_mK: 10, photon_number: 1}
+  notes: Single-photon loaded Q of the untreated reference sample with its native oxides.
+- device: D1
+  quantity: Qi_SP
+  value: 4.0e+6
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. IV
+  conditions: {temperature_mK: 10, photon_number: 1}
+  notes: Single-photon loaded Q the paper quotes after about 10 h of air exposure, where the loss has doubled relative to
+    the 0.27 h sample.
+- device: D1
+  quantity: tan_delta
+  value: 9.9e-3
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.6e-3
+  data_location: Abstract; Sec. IV
+  conditions: {temperature_mK: 10}
+  notes: Loss tangent of the regrown Nb2O5 surface oxide, from a fit of single-photon loss versus air exposure time below
+    200 h using XPS oxide thicknesses and simulated participation ratios, with the SiOx loss tangent fixed to a literature
+    value.
+- device: D1
+  quantity: tan_delta
+  value: 1.3e-7
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.1e-7
+  data_location: Sec. IV; Table S-VI
+  conditions: {temperature_mK: 10}
+  notes: Bulk Si loss tangent if the fitted time-independent loss is assigned entirely to the substrate. The paper argues
+    for this assignment from the higher-resistivity sample B1. The alternative assignment is the metal-substrate value below.
+- device: D1
+  quantity: tan_delta
+  value: 3.5e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.3e-4
+  data_location: Sec. IV; Table S-VI
+  conditions: {temperature_mK: 10}
+  notes: Metal-substrate interface loss tangent if the fitted time-independent loss is assigned entirely to that interface
+    (2.1 nm, permittivity 10). Alternative to the Si value above, only one is likely present.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: min
+  columns: [label, value]
+  points:
+  - [A1, 3.5e+6]
+  - [B1, 2.5e+6]
+  - [A2, 3.8e+6]
+  - [A3, 4.3e+6]
+  - [A4, 3.9e+6]
+  - [A5, 3.0e+6]
+  - [A6, 3.4e+6]
+  - [A7, 4.5e+6]
+  - [A8, 2.4e+6]
+  - [A9, 4.6e+6]
+  - [A10, 2.8e+6]
+  - [A11, 2.3e+6]
+  - [A12, 2.2e+6]
+  - [A13, 1.5e+6]
+  - [A14, 1.4e+6]
+  - [A15, 1.3e+6]
+  - [A16, 1.0e+6]
+  - [A17, 1.0e+6]
+  method: table
+  data_location: Table S-IV (range column, lower end)
+  conditions: {temperature_mK: 10, photon_number: 1}
+  notes: Lower end of each sample's Q range in units of 1e6. The table does not label the quantity beyond range, and the
+    text ties it to the single-photon loaded Q (taken as Qi) of the resonators on each chip.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: max
+  columns: [label, value]
+  points:
+  - [A1, 6.7e+6]
+  - [B1, 9.4e+6]
+  - [A2, 3.8e+6]
+  - [A3, 5.7e+6]
+  - [A4, 6.0e+6]
+  - [A5, 4.1e+6]
+  - [A6, 4.7e+6]
+  - [A7, 5.7e+6]
+  - [A8, 5.0e+6]
+  - [A9, 6.5e+6]
+  - [A10, 5.0e+6]
+  - [A11, 4.7e+6]
+  - [A12, 2.6e+6]
+  - [A13, 3.5e+6]
+  - [A14, 2.8e+6]
+  - [A15, 2.1e+6]
+  - [A16, 2.2e+6]
+  - [A17, 1.4e+6]
+  method: table
+  data_location: Table S-IV (range column, upper end)
+  conditions: {temperature_mK: 10, photon_number: 1}
+  notes: Upper end of each sample's Q range, pairs with S1.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [LER1, 4.137]
+  - [LER2, 4.787]
+  - [LER3, 5.367]
+  - [LER4, 4.503]
+  - [LER5, 3.868]
+  - [LER6, 5.534]
+  method: table
+  data_location: Table S-V
+  notes: Resonance frequency of each of the six resonator positions. The paper reports no dependence on air exposure time
+    within its uncertainty.
+pending_figures:
+- {figure: Fig. 4, what: Loaded Q (about Qi) versus mean photon number for LER3 on samples with different air exposure times and the reference, with two-component TLS fits}
+- {figure: Fig. 5, what: Single-photon loss 1/QL versus air exposure time for every resonator, with the fitted Nb2O5, SiOx and time-independent loss components}
+- {figure: Fig. 3, what: XPS thicknesses of Nb2O5, NbO2, NbO and SiOx versus air exposure time with Cabrera-Mott fits}
+- {figure: Fig. S3d, what: Loaded Q versus photon number for sample A8}
+- {figure: Fig. S4, what: Distributions of fitted critical photon numbers, weighted loss tangents and beta for the two TLS components}
+- {figure: Fig. S5, what: Loaded Q versus photon number repeated over 16 h, and single-photon loaded Q over 12 days with its distribution}
+- {figure: Fig. S6, what: Loaded Q and frequency offset versus air exposure time for every resonator, including the higher-resistivity sample}

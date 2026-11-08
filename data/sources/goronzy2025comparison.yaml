@@ -1,0 +1,165 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: goronzy2025comparison
+institution: Northwestern University and NIST Boulder
+key_variable: Thickness of PLD-deposited Nb2O5 vs Ta2O5 on identical Nb on sapphire CPW resonators
+curation:
+  source_read: arXiv PDF v1 (sha256 971ea7b5), full text and appendices A to C
+  source_version: arXiv:2512.05407v1
+  tier: B
+  curated_by: Claude (intake batch 3)
+  curated_date: '2026-11-08'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: HEMEX sapphire
+  n_devices: 1
+  notes: >-
+    Control chip, the base Nb on sapphire CPW resonator chip with only the Nb native oxide (no surface treatment and
+    no added oxide). Feedline-coupled quarter-wave resonators, nominal center width 6 um and gap 3 um, design of the
+    cited mask paper (Ref. 12). Four to eight resonators were measured per chip. Its TLS loss tangent is an order of
+    magnitude below five of the six coated chips (Fig. 4(b)), with no number printed.
+  fabrication:
+    data_location: Sec. II and Appendix A (Base CPW device fabrication details)
+    substrate:
+      material: sapphire
+      grade: HEMEX
+      preparation: [solvent_clean, other, in_situ_bake]
+      anneal_C: 250
+      details: NMP at 80 C for 5 min, acetone and IPA for 5 min each, 5:1:1 DI:NH4OH:H2O2 at 60 C for 3 min, then outgassed
+        for 1 h at a nominal 250 C in the sputter system before cooling to ambient.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 200
+      details: 200 nm sputtered at ambient temperature after the outgassing step. STEM of coated samples shows about 100 nm
+        of Nb, which the paper does not reconcile with the 200 nm deposition.
+    patterning:
+      lithography: other
+      etch: dry_fluorine
+      details: i-line resist exposed with a maskless aligner, TMAH develop, fluorine-based RIE timed by laser endpoint
+        detection, then a 2 min 60 W O2 ash before resist strip and dicing.
+    post_treatment:
+      steps: [oxygen_ash]
+      details: No surface treatment before oxide deposition, so the Nb native oxide is present on every chip.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: HEMEX sapphire
+  n_devices: 3
+  notes: >-
+    Three base chips coated with amorphous Nb2O5 of nominal 3, 15 and 30 nm by pulsed laser deposition (sub-devices,
+    labelled by nominal thickness). STEM top-surface (MA top) thicknesses 3.2 +- 0.3, 16.5 +- 1.5 and 32 +- 2 nm, SA
+    thicknesses 3.3, 16.5 and 33 nm, sidewalls thinner from self-shadowing (Fig. 5 table). The fits use the top-surface
+    thickness. Per-chip loss tangents appear only in Fig. 4.
+  fabrication:
+    data_location: Sec. II, Sec. III, Appendix A and the Fig. 5 table
+    substrate:
+      material: sapphire
+      grade: HEMEX
+      preparation: [solvent_clean, other, in_situ_bake]
+      anneal_C: 250
+      details: As D1.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 200
+      capping_layer: Amorphous Nb2O5 by pulsed laser deposition over the native Nb oxide
+      details: As D1.
+    patterning:
+      lithography: other
+      etch: dry_fluorine
+      details: As D1 (maskless aligner, fluorine RIE).
+    post_treatment:
+      steps: [oxygen_ash, other]
+      details: Blanket room-temperature PLD of Nb2O5 at 20 mTorr O2 partial pressure, 390 pulses per nm, on the finished
+        resonators (Northwestern PLD shared facility). XPS of the 15 and 30 nm films shows only Nb5+.
+  sub_devices:
+  - label: 3nm
+  - label: 15nm
+  - label: 30nm
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: HEMEX sapphire
+  n_devices: 3
+  notes: >-
+    Three base chips coated with amorphous Ta2O5 of nominal 3, 15 and 30 nm by PLD. STEM top-surface thicknesses
+    3.0 +- 0.3, 16.0 +- 1.5 and 31 +- 2 nm, SA thicknesses 2.9, 15.8 and 31 nm (Fig. 5 table). XRR shows a density
+    gradient into the native Nb2O5 for the 3 nm chip, which the authors offer as a partial reason this chip is an
+    outlier with TLS loss close to the control.
+  fabrication:
+    data_location: Sec. II, Sec. III, Appendix A and the Fig. 5 table
+    substrate:
+      material: sapphire
+      grade: HEMEX
+      preparation: [solvent_clean, other, in_situ_bake]
+      anneal_C: 250
+      details: As D1.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 200
+      capping_layer: Amorphous Ta2O5 by pulsed laser deposition over the native Nb oxide
+      details: As D1.
+    patterning:
+      lithography: other
+      etch: dry_fluorine
+      details: As D1 (maskless aligner, fluorine RIE).
+    post_treatment:
+      steps: [oxygen_ash, other]
+      details: Blanket room-temperature PLD of Ta2O5 at 20 mTorr O2 partial pressure, 701 pulses per nm. XPS of the 15 and
+        30 nm films shows only Ta5+.
+  sub_devices:
+  - label: 3nm
+  - label: 15nm
+  - label: 30nm
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: FormFactor JDRY-250 dilution refrigerator
+  base_temperature_mK: 10
+  shielding: [mu_metal]
+  data_location: Sec. IV, Appendix C, Fig. 7
+  details: The text gives 60 dB of cryogenic attenuation and measurements around 10 mK, over three cooldowns. Two input
+    and two output lines through cryogenic switches; one of each is drawn. Plates drawn as 300 K, 50 K, 10 K, 3 K, 1 K
+    (still), about 100 mK and 10 mK; the 30 and 10 dB attenuators and the filter sit below the dashed line drawn inside
+    the lowest region and are assigned to the 10 mK plate. The HEMT is drawn on the 10 K plate, which has no Q-Vault
+    stage, so it is not_stated. The double-circle symbols on the output are recorded as isolator pairs. The TWPA works
+    in reflection inside the mu-metal shield and was provided by IARPA and MIT Lincoln Laboratory.
+  lines:
+  - role: input
+    label: Port 1
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, details: Drawn on the plate labelled 3 K}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 20, details: 'Labelled DC-20 GHz IR filter'}
+    - {stage: mxc, part: switch}
+    - {stage: mxc, part: circulator}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: mxc, part: directional_coupler}
+  - role: output
+    label: Port 2
+    parts:
+    - {stage: mxc, part: switch}
+    - {stage: mxc, part: circulator}
+    - {stage: sample, part: twpa, details: Reflection TWPA inside the mu-metal shield}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: cold_plate, part: isolator, count: 2, details: Drawn in the region labelled about 100 mK}
+    - {stage: not_stated, part: hemt, details: Drawn on the plate labelled 10 K}
+    - {stage: room_temperature, part: amplifier}
+measurements: []
+pending_figures:
+- {figure: Fig. 4(a), what: 'Total loss tangent vs photon number for the Nb2O5 and Ta2O5 coated chips (3, 15, 30 nm), with TLS model fits'}
+- {figure: Fig. 4(b), what: 'Fitted TLS and power-independent loss tangents of every chip vs top-surface oxide thickness, with linear fits and the control'}

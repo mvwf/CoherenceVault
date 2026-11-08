@@ -1,6 +1,7 @@
 // Q-Vault website, links into Qublitz (https://mvwf.github.io/qublitz/), the lab's teaching site. A stored qubit,
 // resonator or cryostat setup can be opened in the matching Qublitz lab with its own numbers loaded: the Resonator Lab
-// (f, Qi, Qc), the Virtual Qubit Lab (f01, T1, T2) and the Fridge Noise Explorer (the attenuators of a drive line).
+// (f, Qi, Qc), the Virtual Qubit Lab (f01, T1, T2), the Readout Lab (chi, kappa, T1) and the Fridge Noise Explorer (the
+// attenuators of a drive line).
 // The links carry only stored values from the parameter sheet or the record; Qublitz reads the rest from the CSV files
 // this site publishes, and links back to the paper.
 "use strict";
@@ -35,6 +36,16 @@ function qublitzLink(r) {
   if (!t) return "";
   return h("a.chip.qb-link", { href: `${QUBLITZ_BASE}${t.page}?${t.query}`, target: "_blank", rel: "noopener", title: t.title,
     onclick: e => { e.stopPropagation(); window.QVUsage?.event(QVUsage.page(), "qublitz", { lab: t.page.replace(".html", "").replace(/[^a-z-]/g, "") }); } }, "Qublitz");
+}
+
+// A qubit with a stored readout linewidth and dispersive shift (chi, or two_chi) can go to the Readout Lab, which reads
+// chi, kappa and T1 from the CSV by id; the link carries only the id.
+function qublitzReadoutLink(r) {
+  if (QB_RESONATOR_TYPES.includes(r.type) || !(qbNum(r.kappa_MHz) > 0) || !(Math.abs(qbNum(r.chi_MHz) ?? qbNum(r.two_chi_MHz) ?? 0) > 0)) return "";
+  const q = new URLSearchParams({ qv: qbId(r.citekey, r.device_id, r.label) });
+  return h("a.chip.qb-link", { href: `${QUBLITZ_BASE}readout.html?${q}`, target: "_blank", rel: "noopener",
+    title: "Open this qubit in the Qublitz Readout Lab, with its chi, kappa and T1 loaded, and see how well it can be read out",
+    onclick: e => { e.stopPropagation(); window.QVUsage?.event(QVUsage.page(), "qublitz", { lab: "readout" }); } }, "Readout");
 }
 
 // A setup can go to the Fridge Noise Explorer when one of its drive lines lists at least one attenuator.

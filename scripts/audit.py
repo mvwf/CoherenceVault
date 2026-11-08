@@ -472,6 +472,22 @@ def check_circuit(key, rec, F) -> None:
             F.add(key, did, "purcell", "warn", f"{tag}: T1 {t1} us exceeds the stated Purcell limit {tp} us", r["sources"])
 
 
+def check_t2_limit(key, rec, F) -> None:
+    """T2 above 2 T1 on one row of the parameter sheet. One measurement cannot give that, so the pair comes from different
+    statistics or cooldowns, or from a value the paper doubts. The website plots such points hollow; this lists them."""
+    for r in parameter_rows(key, rec):
+        t1 = r.get("T1_us")
+        for c, name in (("T2E_us", "T2E"), ("T2R_us", "T2R")):
+            t2 = r.get(c)
+            if t1 in (None, "") or t2 in (None, ""):
+                continue
+            t1, t2 = float(t1), float(t2)
+            if t1 > 0 and t2 > 2.04 * t1:
+                F.add(key, r.get("device_id"), "t2_over_2t1", "warn",
+                      f"{r.get('label') or 'device'}: {name} {fmt(t2)} us is {t2 / (2 * t1):.2f} x 2T1 (T1 {fmt(t1)} us); the two values cannot be from one measurement",
+                      str(r.get("sources", "")))
+
+
 def check_tier(key, rec, F) -> None:
     tier = (rec.get("curation") or {}).get("tier")
     tab = [s["id"] for s in rec.get("series") or [] if cur(s) and s.get("method") == "table"]
@@ -503,6 +519,7 @@ def audit(only: list[str] | None = None) -> Findings:
         check_versions(key, rec, logged, F)
         check_tier(key, rec, F)
         check_circuit(key, rec, F)
+        check_t2_limit(key, rec, F)
     return F
 
 

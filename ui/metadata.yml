@@ -28,6 +28,22 @@ databases:
         description: One row per paper, with bibliographic and provenance fields.
         facets: [qv_status, tier, qv_vor_checked, human_verified]
     queries:
+      median_t1_per_qubit_by_metal:
+        title: Median T1 per base metal, one value per transmon (per-qubit tables)
+        sql: |-
+          -- One value per qubit from the papers' per-qubit tables, so best, mean and median headline values are not mixed.
+          -- The CASE groups free-text labels such as "Nb (Ta-capped)" under their main metal.
+          -- MEDIAN works on this site; stock sqlite3 has no MEDIAN (use AVG there, or pandas).
+          SELECT CASE
+              WHEN base_metal LIKE 'NbTiN%' THEN 'NbTiN' WHEN base_metal LIKE 'NbN%' THEN 'NbN'
+              WHEN base_metal LIKE 'NbSe2%' THEN 'NbSe2' WHEN base_metal LIKE 'Nb%' THEN 'Nb'
+              WHEN base_metal LIKE 'Ta%' THEN 'Ta' WHEN base_metal LIKE 'TiN%' THEN 'TiN'
+              WHEN base_metal LIKE 'Al%' THEN 'Al' WHEN base_metal = '' OR base_metal IS NULL THEN 'not stated'
+              ELSE base_metal END AS metal,
+            MEDIAN(value_si) * 1e6 AS median_T1_us, COUNT(*) AS qubits, COUNT(DISTINCT citekey) AS papers
+          FROM series_points_flat
+          WHERE kind = 'per_device' AND quantity = 'T1' AND type = 'transmon' AND status = 'current'
+          GROUP BY metal ORDER BY median_T1_us DESC
       best_t1_by_metal:
         title: Longest T1 per base metal (transmons, current values)
         sql: |-

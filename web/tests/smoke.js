@@ -121,7 +121,7 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   // Clicking a chart point opens the same action menu everywhere; Add to Compare pins; a shared link restores a selection.
   await page.goto(base + "#/compare?pins=");
   await page.evaluate(() => { QV.tray = []; saveTray(); QVSel.clear(); });
-  for (const r of ["#/parameters", "#/analyze?tab=groups", "#/compare?pins=place2020new~D1&q=T1"]) {
+  for (const r of ["#/parameters", "#/analyze?tab=groups&weight=all", "#/compare?pins=place2020new~D1&q=T1"]) {
     await page.goto(base + r);
     await page.waitForTimeout(500);
     await page.click(r.includes("analyze") ? ".hstrip-dot >> nth=3" : ".chart circle.dot.link >> nth=2", { force: true });

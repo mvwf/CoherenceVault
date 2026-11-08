@@ -999,3 +999,8 @@ button.linklike { background: none; border: 0; padding: 0; color: var(--accent);
 .usage-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .usage-bar i { display: block; height: 10px; border-radius: 5px; background: var(--accent); min-width: 2px; }
 .usage-bar b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.fl-section .fl-beam-dot { fill: none; stroke: #7fd3ff; stroke-width: 1.6; }
+.fl-section .fl-beam-dot.fill { fill: #7fd3ff; }
+.fl-section .fl-jj-outer { fill: none; stroke: var(--rx-gold, #f5b73c); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: .8; }
+.fl-section .fl-jj-outer { fill: none; stroke: var(--rx-gold, #f5b73c); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: .8; }
+.hstrip-median { pointer-events: none; }   /* the median mark must not cover the dots under it */

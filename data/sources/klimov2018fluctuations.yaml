@@ -18,7 +18,10 @@ devices:
     details: Frequency-tunable Xmon transmons with a SQUID and a SQUID flux-bias line, design similar to refs. 1, 2, 3 and
       17 (Barends et al. 2014, Kelly et al. 2015, Barends et al. 2016, Barends et al. 2013). The paper does not say
       whether the SQUID junctions are symmetric. Control and readout circuit similar to ref. 1.
-    data_location: Main text, Fig. 1, Supplement S1 (Sample) and S6
+    junction_config: squid
+    flux_bias: on_chip_line
+    ground_connection: grounded
+    data_location: Main text, Fig. 1, Supplement S1 (Sample) and S6; circuit fields from Fig. 1 caption and Supplement S1, S6 (text only)
     source_version: arXiv:1809.01043v1
   fabrication:
     data_location: Supplement S1 (Sample), Acknowledgements

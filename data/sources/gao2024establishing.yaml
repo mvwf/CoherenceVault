@@ -23,7 +23,13 @@ devices:
       linewidth, each sharing a bandpass filter with six other resonators against Purcell decay. Capacitance, Josephson
       inductance and the qubit capacitor pad shape were optimized to reduce charge and flux noise sensitivity and surface
       dielectric loss.
-    data_location: Main text (Zuchongzhi 3.0 quantum processor), Fig. 1, Supplementary Section I.A (Quantum processor)
+    purcell_filter_type: bandpass_other
+    qubits_per_resonator: 1
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    ground_connection: floating
+    coupler: tunable_coupler
+    data_location: Main text (Zuchongzhi 3.0 quantum processor), Fig. 1, Supplementary Section I.A (Quantum processor); circuit fields from Fig. 1c, Supplementary Sections I.A, I.B and Fig. S1
     source_version: arXiv:2412.11924v1
   fabrication:
     data_location: Main text (Zuchongzhi 3.0 quantum processor), Fig. 1 caption, Supplementary Section I.A (Quantum

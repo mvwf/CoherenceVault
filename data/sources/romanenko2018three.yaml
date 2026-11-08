@@ -17,6 +17,13 @@ devices:
   freq_GHz_max: 5.0
   n_devices: 3
   notes: Elliptical SRF cavities, <20 mK
+  resonator:
+    kind: elliptical_srf
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Single-cell elliptical SRF cavities of the TESLA shape, TM010 mode, with axial pin couplers at both ends of
+      the beam tubes, measured in transmission from the input coupler to the pickup coupler.
+    data_location: Sec. II (Experimental approach), Fig. 1a,b,c (circuit fields)
   fabrication:
     data_location: Sec. II (Experimental approach), Sec. III B Table I, Sec. III C, Fig. 1
     base_film:

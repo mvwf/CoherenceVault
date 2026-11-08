@@ -61,13 +61,13 @@ function circuitSchematic(d, { key = null } = {}) {
     line(qx0, nodeY, qx0, m - 30); line(l, m - 30, r, m - 30); line(l, m + 30, r, m + 30); line(qx0, m + 30, qx0, botY);
     jjV(l, m - 30, m + 30); jjV(r, m - 30, m + 30, el.symmetric === false);
     text(qx0, m + 4, "Φ", "sl sym");
-    text(qx0, m + 46, el.symmetric === true ? "symmetric SQUID" : el.symmetric === false ? "asymmetric SQUID" : "SQUID", "sl small");
+    text(qx0 - 6, botY + 16, el.symmetric === true ? "symmetric SQUID" : el.symmetric === false ? "asymmetric SQUID" : "SQUID", "sl small", "end");
   } else if (el.kind === "loop") {
     const m = (nodeY + botY) / 2, l = qx0 - 22, r = qx0 + 22;
     line(qx0, nodeY, qx0, m - 40); line(l, m - 40, r, m - 40); line(l, m + 40, r, m + 40); line(qx0, m + 40, qx0, botY);
     jjV(l, m - 40, m, true); jjV(l, m, m + 40, true); jjV(r, m - 40, m + 40, true);
-    text(r + 12, m + 4, `αEJ${el.alpha ? ` (α = ${el.alpha})` : ""}`, "sl small", "start"); text(qx0, m + 4, "Φ", "sl sym");
-    text(qx0, m + 58, `${el.n || 3}-junction loop`, "sl small");
+    text(r + 5, m - 16, "αEJ", "sl small", "start"); text(qx0, m + 4, "Φ", "sl sym");
+    text(qx0 - 6, botY + 16, `${el.n || 3}-junction loop${el.alpha ? `, α = ${el.alpha}` : ""}`, "sl small", "end");
   } else if (el.kind === "nanowire") {
     jjV(qx0, nodeY, botY); S("circle", { cx: qx0, cy: (nodeY + botY) / 2, r: 14, class: "sw" });
     line(qx0 - 34, (nodeY + botY) / 2, qx0 - 16, (nodeY + botY) / 2); text(qx0 - 38, (nodeY + botY) / 2 + 4, "gate", "sl small", "end");
@@ -96,7 +96,7 @@ function circuitSchematic(d, { key = null } = {}) {
   // The qubit's charge dipole: between its two islands when it floats, between its island and ground when grounded.
   // Every capacitive line (drive, readout) couples to the qubit through this dipole, so each attaches to one end of it.
   if (t.core.dipole) {
-    const ax = qx0 + SP / 2, y2 = t.core.ground === "grounded" ? SCH.rail - 4 : botY - 4;   // between the junction and the capacitor
+    const ax = qx0 + (el.kind === "loop" ? SP * 0.72 : SP / 2), y2 = t.core.ground === "grounded" ? SCH.rail - 4 : botY - 4;   // between the junction and the capacitor
     S("line", { x1: ax, y1: nodeY + 6, x2: ax, y2, class: "sw dipole", "marker-start": "url(#schArrow)", "marker-end": "url(#schArrow)" });
     text(ax, nodeY + 22, "dipole", "sl dip");
     text(qx0 - 6, nodeY + 14, t.core.ground === "floating" ? "island 1" : "island", "sl small", "end");
@@ -108,7 +108,7 @@ function circuitSchematic(d, { key = null } = {}) {
   const fk = t.flux.kind;
   if (fk === "on_chip_line" || fk === "line_and_coil") { coilV(loopX - 30, fy, fy + 44); ground(loopX - 30, fy + 44); text(loopX - 42, fy + 26, "flux line, M", "sl small", "end"); }
   if (fk === "global_coil" || fk === "line_and_coil") { S("circle", { cx: loopX - 30, cy: fy - 22, r: 8, class: "sw" }); S("circle", { cx: loopX - 30, cy: fy - 22, r: 2, class: "sw fill" }); text(loopX - 44, fy - 18, "B from a coil", "sl small", "end"); }
-  if (fk === "unknown") notStated(loopX - 40, fy, "flux bias not stated");
+  if (fk === "unknown") text(loopX - 10, fy, "flux bias not stated", "sl ns", "end");
 
   // Drive.
   const dk = t.drive.kind;
@@ -130,9 +130,9 @@ function circuitSchematic(d, { key = null } = {}) {
   const room = (ro.filter && ro.filter.kind !== "feedline_filter" ? 102 : 0) + (ro.port.kind === "reflection" ? 40 : 0);
   const rx2 = rx1 + Math.max(110, 170 - room);
   if (!ro.resonator.known) { S("rect", { x: rx1, y: nodeY - 22, width: rx2 - rx1, height: 44, rx: 4, class: "sw dash" }); notStated((rx1 + rx2) / 2, nodeY + 4, "readout not stated"); }
-  else if (/^cpw|stripline/.test(rk)) {
+  else if (/^cpw|stripline|microstrip/.test(rk)) {
     S("rect", { x: rx1, y: nodeY - 7, width: rx2 - rx1, height: 14, rx: 2, class: "sw tl" });
-    text((rx1 + rx2) / 2, nodeY - 16, rk === "cpw_quarter_wave" ? "λ/4 CPW resonator" : rk === "cpw_half_wave" ? "λ/2 CPW resonator" : "CPW resonator (λ/4 or λ/2 not stated)", "sl small");
+    text((rx1 + rx2) / 2, nodeY - 16, { cpw_quarter_wave: "λ/4 CPW resonator", cpw_half_wave: "λ/2 CPW resonator", stripline: "stripline resonator", microstrip: "microstrip resonator" }[rk] || "CPW resonator (λ/4 or λ/2 not stated)", "sl small");
     if (rk === "cpw_quarter_wave") { line(rx2, nodeY, rx2 + 8, nodeY); ground(rx2 + 8, nodeY); }   // shorted end
   } else if (rk === "lumped_lc") {
     S("rect", { x: rx1 + 30, y: nodeY - 26, width: 110, height: 150, rx: 6, class: "sw dash" });
@@ -211,10 +211,10 @@ function circuitSchematic(d, { key = null } = {}) {
       S("rect", { x: x1 + 70, y: y - 30, width: 140, height: 150, rx: 6, class: "sw dash" });
       coilV(x1 + 110, y, y + 110); capV(x1 + 170, y, y + 110); line(x1 + 110, y, x1 + 170, y); line(x1 + 110, y + 110, x1 + 170, y + 110); line(x1 + 140, y + 110, x1 + 140, SCH.rail);
       text(x1 + 140, y - 38, `lumped LC (${[t.lumped.inductor && words(t.lumped.inductor) + " inductor", t.lumped.capacitor && words(t.lumped.capacitor) + " capacitor"].filter(Boolean).join(", ") || "elements not stated"})`, "sl small");
-    } else if (/coaxial|rectangular|cavity/.test(k)) {
+    } else if (/coaxial|rectangular|cylindrical|elliptical|cavity/.test(k)) {
       S("rect", { x: x1, y: y - 40, width: x2 - x1, height: 170, rx: 18, class: "sw cavity" });
       coilV(x1 + 120, y, y + 100); capV(x1 + 180, y, y + 100); line(x1 + 120, y, x1 + 180, y); line(x1 + 120, y + 100, x1 + 180, y + 100); line(x1 + 150, y + 100, x1 + 150, SCH.rail);
-      text((x1 + x2) / 2, y - 48, k === "coaxial_quarter_wave" ? "coaxial λ/4 cavity" : "3D cavity", "sl small");
+      text((x1 + x2) / 2, y - 48, { coaxial_quarter_wave: "coaxial λ/4 cavity", rectangular_3d: "rectangular 3D cavity", cylindrical_3d: "cylindrical 3D cavity", elliptical_srf: "elliptical SRF cavity cell" }[k] || "3D cavity", "sl small");
     } else {
       S("rect", { x: x1, y: y - 7, width: x2 - x1, height: 14, rx: 2, class: "sw tl" });
       text((x1 + x2) / 2, y - 16, k === "cpw_quarter_wave" ? "λ/4 CPW resonator" : k === "cpw_half_wave" ? "λ/2 CPW resonator" : k === "stripline" ? "stripline resonator" : "CPW resonator (λ/4 or λ/2 not stated)", "sl small");
@@ -231,7 +231,7 @@ function circuitSchematic(d, { key = null } = {}) {
       line(x2, y, x2 + 60, y); S("rect", { x: x2 + 8, y: y - 5, width: 22, height: 10, class: "sw" }); port(x2 + 90, y, "P"); text(x2 + 50, y - 14, "reflection", "sl small");
     } else if (t.port.kind === "inline_transmission") { line(120, y, x1, y); line(x2, y, SCH.W - 120, y); port(104, y, "in"); port(SCH.W - 104, y, "out"); }
     else notStated(SCH.W / 2, fy, "coupling and port not stated");
-    const fr = pv("f_res_GHz", "GHz"); if (fr) mark(/coaxial|rectangular|cavity|lumped/.test(k) ? x2 + 14 : (x1 + x2) / 2, /coaxial|rectangular|cavity|lumped/.test(k) ? y + 60 : y + 30, `f ${fr}`, /coaxial|rectangular|cavity|lumped/.test(k) ? "start" : "middle");
+    const fr = pv("f_res_GHz", "GHz"); if (fr) mark(/coaxial|rectangular|cylindrical|elliptical|cavity|lumped/.test(k) ? x2 + 14 : (x1 + x2) / 2, /coaxial|rectangular|cylindrical|elliptical|cavity|lumped/.test(k) ? y + 60 : y + 30, `f ${fr}`, /coaxial|rectangular|cylindrical|elliptical|cavity|lumped/.test(k) ? "start" : "middle");
   }
 }
 

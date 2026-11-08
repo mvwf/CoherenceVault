@@ -28,7 +28,13 @@ devices:
       of 5 um wires with 20 um x 20 um holes to suppress vortex trapping and motion. Read out dispersively through the
       TE101 mode of the enclosure at 12.1 GHz, with the qubit at a cavity symmetry point. Cavity under-coupled to the lines,
       internally limited Q = 10,400 from the copper walls.
-    data_location: Main text p. 2-3 and Fig. 1 caption
+    readout_resonator: cavity_3d_rectangular
+    readout_coupling: capacitive
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    ground_connection: floating
+    data_location: Main text p. 2-3 and Fig. 1 caption; circuit fields from Fig. 1a,c,d,e and main text p. 3
     source_version: arXiv:1202.5533v1
   fabrication:
     data_location: Main text p. 2-3 and Fig. 1 caption
@@ -58,6 +64,12 @@ devices:
   n_devices: 1
   notes: Sister device in the same cavity design with a qubit from the same wafer, but with an over-coupled feedline.
     Measured to test the role of cold internal dissipation and under-coupling. Its frequency is not stated.
+  qubit:
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    details: Same cavity design as D1 with a qubit from the same wafer, but with an over-coupled feedline. The qubit design
+      itself is not described separately.
+    data_location: Main text p. 4 (circuit fields)
   fabrication:
     source_version: arXiv:1202.5533v1
     data_location: Main text p. 4, with p. 3 for the shared wafer process

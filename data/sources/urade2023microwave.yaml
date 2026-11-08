@@ -26,6 +26,16 @@ devices:
   - {label: R2, attributes: {mode_freq_GHz: 10.2935}}
   - {label: R3, attributes: {mode_freq_GHz: 10.6114}}
   - {label: R4, attributes: {mode_freq_GHz: 10.9484}}
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 4
+    center_width_um: 10
+    gap_um: 6
+    details: Four quarter-wave CPW resonators R1 to R4 (R1 longest) capacitively coupled to one feed line in hanger mode,
+      with bond wires across the feed line to tie the ground planes. Lengths are not given.
+    data_location: Sec. II A, Supplementary material Sec. II A and Fig. S1a (circuit fields)
   fabrication:
     data_location: Sec. II A (Fabrication), Sec. III A (Measurement setup), Acknowledgments, Supplementary material Sec. I
       (Fabrication process, Table S1) and Sec. II A (Setup, Fig. S1)

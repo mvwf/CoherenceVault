@@ -25,6 +25,15 @@ devices:
     oxide with relative permittivity 30. Table I also lists the residual surface resistance Rs, which has no vocabulary
     entry and is not stored. XPS on reference samples gives the Nb2O5 fraction falling from about 61 percent after the
     BCP flush to about 41 percent after the 600 C anneal while NbO rises to about 44 percent (Appendix E, not stored).
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: reflection
+    length_mm: 12.0
+    details: Bulk Nb quarter-wave coaxial stub cavity, the length is the 12.0 mm center stub height, with outer and post
+      radii 5.4 mm and 2.0 mm. One SMA connector center pin couples to the cavity, and its insertion depth sets Qext.
+      Measured in reflection (S11) through a circulator.
+    data_location: Sec. II, Fig. 1a,b,d, Appendix D, Fig. 6 (circuit fields)
   fabrication:
     data_location: Sec. II (Methods), Appendices A, B, C and D, Table I caption
     facility: KEK Cavity Fabrication Facility (surface treatment), machined by Ono-Denki and Top Seiko

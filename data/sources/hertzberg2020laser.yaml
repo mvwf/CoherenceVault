@@ -23,7 +23,14 @@ devices:
       capacitor and an Al/AlOx/Al junction of about 0.1 x 0.1 um designed for Ic about 30 nA. Each qubit has its own
       half-wavelength CPW readout resonator, frequency-multiplexed in groups of 12 per feedline, and is not coupled
       to other qubits. Design similar to ref. 27, anharmonicity about -330 MHz.
-    data_location: Fig. 1a caption, Methods (Chip fabrication)
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    readout_port: hanger
+    qubits_per_resonator: 1
+    coupler: none
+    data_location: Fig. 1a caption, Methods (Chip fabrication); circuit fields from Fig. 1a and its inset, Results and Methods
     source_version: VoR
   fabrication:
     data_location: Methods (Chip fabrication, Tuning using selective laser anneal), Fig. 1a and Fig. 2 captions

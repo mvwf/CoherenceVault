@@ -34,7 +34,15 @@ devices:
     details: Xmon with a DC-SQUID to ground. Each SQUID arm has a small junction of 0.3 x 0.2 um2 in series with a large
       parasitic junction of 4.0 x 2.9 um2 left by shadow evaporation. Total capacitance about 86 fF from the measured
       anharmonicity. Dispersive readout through a resonator on a common transmission line, flux line for z-control.
-    data_location: Supplementary Methods A, Fig. 1a
+    junction_config: squid
+    ground_connection: grounded
+    readout_coupling: capacitive
+    readout_port: hanger
+    drive_line: through_feedline
+    flux_bias: on_chip_line
+    coupler: none
+    data_location: Supplementary Methods A, Fig. 1a; circuit fields from VoR Fig. 1a, Methods (Transmon qubit sample,
+      Experimental setup) and arXiv 1909.09749v2 Supplementary Fig. S1
   fabrication:
     data_location: Supplementary Methods A
     notes: Made by Barends et al. as described in their 2013 paper (ref. 22), not repeated here. Later stored for years

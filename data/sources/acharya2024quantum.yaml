@@ -21,7 +21,10 @@ devices:
       control of both qubits and their shared coupler, and flux bias lines are named as the largest dephasing source.
       Compared with Sycamore, the capacitor topology was adjusted and the characteristic capacitor feature size increased
       from about 30 um to about 150 um, and the qubit-readout resonator coupling was increased.
-    data_location: Main text (A surface code memory below threshold), Supplementary Information Sections I.A and II.C
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    coupler: tunable_coupler
+    data_location: Main text (A surface code memory below threshold), Supplementary Information Sections I.A and II.C; circuit fields from Supplementary Information Sections I.A, I.B, II.B, II.C and Fig. S8
     source_version: VoR
   fabrication:
     data_location: Main text (A surface code memory below threshold, and the high-energy impact discussion),
@@ -43,6 +46,15 @@ devices:
   notes: The 72-qubit Willow processor used for the distance-5 code, the real-time decoding, the drift study and the
     repetition code. The paper says it performs similarly to the 105-qubit processor and gives no separate fabrication
     information, so its design and process are those of D1 as far as the paper says.
+  qubit:
+    tunability: flux_tunable
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    coupler: tunable_coupler
+    details: Circuit fields from the SI statements that cover both processors (flux control of qubits and couplers for
+      CZ gates, flux bias lines, a control line per qubit in the 72-qubit microwave crosstalk study). No device figure.
+    data_location: Supplementary Information Sections I.A, I.B, II.B and II.C (circuit fields)
+    source_version: VoR
 setups:
 - id: W1
   devices: [D1, D2]

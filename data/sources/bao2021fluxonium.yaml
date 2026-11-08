@@ -33,7 +33,19 @@ devices:
     details: Each qubit loop is a phase-slip junction in parallel with an array of large junctions (more than a hundred
       according to the introduction), plus a shunt capacitor. Readout through dedicated quarter-wave resonators near
       6.7 GHz with a photon emission time of about 70 ns. Direct capacitive qubit-qubit coupling.
-    data_location: Main text (architecture paragraph), Fig. 1, Fig. S1, Table S1
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: dedicated
+    drive_side: same_as_readout
+    flux_bias: on_chip_line
+    qubits_per_resonator: 1
+    coupler: direct_capacitive
+    data_location: Main text (architecture paragraph), Fig. 1, Fig. S1, Table S1; circuit fields from arXiv v2 Fig. 1a,b
+      and Fig. S1b
   fabrication:
     data_location: Supplementary Information Sec. I (Fabrication)
     substrate:

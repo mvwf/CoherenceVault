@@ -26,6 +26,13 @@ devices:
     parameters. Its Q_TLS0 row (0.11 for both TiN resonators) carries no unit or scale, so it is not stored. The other fit
     parameters (D, beta1, beta2, I_ext, Gamma_S, kinetic inductance fraction 0.123) and the measured Tc of 5.29 K have no
     vocabulary quantity and are not stored. The model puts the low-temperature quasiparticle temperature at about 794 mK.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    details: Coplanar quarter-wave resonators capacitively coupled to a feedline that bisects the chip, read as dips in S21.
+      No device micrograph or layout is shown.
+    data_location: Supplement S2 (Resonator measurement and fit) (circuit fields)
   sub_devices:
   - {label: R1, attributes: {geometry: 16 um center line and 8 um gap}}
   - {label: R2}
@@ -80,6 +87,13 @@ devices:
     no unit or scale and are not stored. Kinetic inductance fraction 0.108 and Tc 1.25 K (Table 1, the supplement text
     gives 1.2 K, 1.3 K and Table S1 1.26 K) are not stored. The model puts the quasiparticle temperature at 204 mK. The
     authors say the Al results are probably limited by thermalization and shielding of the ADR setup.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    details: Coplanar quarter-wave resonators capacitively coupled to a feedline that bisects the chip, read as dips in S21.
+      No device micrograph or layout is shown.
+    data_location: Supplement S2 (Resonator measurement and fit) (circuit fields)
   sub_devices:
   - {label: R1, attributes: {geometry: 6 um center line and 3 um gap}}
   - {label: R2}

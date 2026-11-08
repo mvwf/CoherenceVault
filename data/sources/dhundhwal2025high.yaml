@@ -26,6 +26,17 @@ devices:
   sub_devices:
   - {label: S1, physical: S1}
   - {label: S1-BOE, physical: S1, attributes: {surface_treatment: boe}}
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: waveguide_mode
+    port: reflection
+    lumped_capacitor: other
+    lumped_inductor: meander
+    details: Horseshoe-style lumped resonator, a meander inductor between capacitor plates with a fully closed outer
+      plate (50 um capacitor gap) to keep Qc near 1e6. Three resonators sit on a 7 x 7 mm sapphire chip inside a copper 3D
+      waveguide that couples to them without a feedline, and the signal reflected from the waveguide is measured through
+      a circulator.
+    data_location: Main text p. 3, Fig. 1c, Fig. 4 caption, Supplement Sec. 8 and 9, Fig. S4a (circuit fields)
   fabrication:
     data_location: Main text p. 1 to 3, Fig. 1, Supplement Sec. 1 (Tantalum deposition, Table S1), Sec. 3 (Resonator
       fabrication), Sec. 5 (BOE post-processing)
@@ -82,6 +93,17 @@ devices:
   - {label: S3-BOE, physical: S3, attributes: {surface_treatment: boe}}
   - {label: S4, physical: S4}
   - {label: S4-BOE, physical: S4, attributes: {surface_treatment: boe}}
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: waveguide_mode
+    port: reflection
+    lumped_capacitor: other
+    lumped_inductor: meander
+    details: Horseshoe-style lumped resonator, a meander inductor between capacitor plates with a fully closed outer
+      plate (50 um capacitor gap) to keep Qc near 1e6. Three resonators sit on a 7 x 7 mm sapphire chip inside a copper 3D
+      waveguide that couples to them without a feedline, and the signal reflected from the waveguide is measured through
+      a circulator.
+    data_location: Main text p. 3, Fig. 1c, Fig. 4 caption, Supplement Sec. 8 and 9, Fig. S4a (circuit fields)
   fabrication:
     data_location: Supplement Sec. 1 (Tantalum deposition, Table S1), Sec. 3 (Resonator fabrication), Sec. 5 (BOE)
     facility: Karlsruhe Institute of Technology
@@ -129,6 +151,13 @@ devices:
     Cryoelectronics film, both patterned by e-beam lithography. They appear only in Fig. S1(a,b) and the ToF-SIMS data,
     with no Qi printed as a number. The Supplement says every resonator except S6 after BOE lies at 2 to 5 million near
     single photon after BOE (stored on D2).
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: waveguide_mode
+    port: reflection
+    details: Lumped resonators on sapphire chips in the 3D waveguide sample holder, measured in reflection. The paper does
+      not say which resonator style (horseshoe or interdigitated) S5 and S6 use.
+    data_location: Supplement Sec. 3 and 9, Fig. S4a (circuit fields)
   fabrication:
     data_location: Supplement Sec. 3 (Resonator fabrication) and Sec. 5 (BOE post-processing)
     base_film:

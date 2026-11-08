@@ -45,6 +45,16 @@ devices:
   - label: T-LA2
     attributes: {surface_treatment: boe}
     notes: Same process as T-LA1, second chip.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 5
+    center_width_um: 9
+    gap_um: 5
+    details: Five quarter-wave CPW resonators per chip, each capacitively side-coupled to one common transmission line and
+      measured in S21 transmission.
+    data_location: Fig. 2a and caption, Sec. II, Appendix A and B (circuit fields)
   fabrication:
     data_location: Main text p. 2 (device description), Fig. 1(a), Appendix A (Fabrication methods), Acknowledgements
     facility: Queensland node of the Australian National Fabrication Facility (acknowledged)

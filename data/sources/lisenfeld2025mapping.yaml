@@ -32,7 +32,13 @@ devices:
     details: Xmon design after Barends et al. 2013, with a DC-SQUID of two junctions of about 0.08 um2 (260 x 310 nm) each,
       and four gate electrodes placed close to the island. The supplement treats the two junctions as identical (each
       about 23 nA). Flux line for z-control and a readout resonator near 7.8 GHz.
-    data_location: Methods (Qubit sample), Fig. 1, Supplementary Note A, Table S1
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: hanger
+    drive_line: through_feedline
+    flux_bias: on_chip_line
+    ground_connection: grounded
+    data_location: Methods (Qubit sample), Fig. 1, Supplementary Note A, Table S1; circuit fields from Fig. 1b, Fig. S1 and Fig. S2
   fabrication:
     data_location: Methods (Qubit sample), Supplementary Note A
     substrate:

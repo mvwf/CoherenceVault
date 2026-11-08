@@ -46,7 +46,13 @@ devices:
       the junction barrier providing most of the capacitance (simulated junction participation 0.92 to 0.96). On-chip
       flux bias line. Simulated MS participation, substrate participation, junction and geometric capacitance and footprint
       per design are in Table I. junction_area_um2 is the designed area of a single junction.
-    data_location: Sec. II, Fig. 1, Fig. 2, Table I
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_feedline
+    flux_bias: on_chip_line
+    ground_connection: floating
+    data_location: Sec. II, Fig. 1, Fig. 2, Table I; circuit fields from Fig. 1a,b, Fig. 10 and Sec. II
   fabrication:
     data_location: Sec. III, Appendix B, Fig. 7
     facility: Nanostructure Service Laboratory (NSL), KIT
@@ -131,7 +137,13 @@ devices:
     details: Mergemon with enlarged disc islands to dilute surface fields, simulated junction participation 0.83 to 0.89.
       Junction areas 1 um2 (BF), 1.25 um2 (BGA) and 1.5 um2 (BGB). On-chip flux bias line. Per-design simulation results
       in Table I.
-    data_location: Sec. II, Fig. 1c, Fig. 2, Table I
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_feedline
+    flux_bias: on_chip_line
+    data_location: Sec. II, Fig. 1c, Fig. 2, Table I; circuit fields from Fig. 1a,c, Fig. 10 and Sec. II
   fabrication:
     data_location: Sec. III, Appendix B, Fig. 7
     facility: Nanostructure Service Laboratory (NSL), KIT

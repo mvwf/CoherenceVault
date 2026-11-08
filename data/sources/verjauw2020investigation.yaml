@@ -27,6 +27,15 @@ devices:
     F_TIC tan_TIC of 1.2e-7 and the computed reference-sample loss budget of Table S-VI are model outputs and are not
     stored. Loaded Q in the single-photon regime varied with a standard deviation of 11 percent over 12 days on one
     resonator (Fig. S5b).
+  resonator:
+    kind: lumped_lc
+    lumped_inductor: meander
+    feedline_coupling: cavity_mode
+    port: inline_transmission
+    n_per_feedline: 6
+    details: Six lumped-element resonators per chip, each a meander inductor inside a surrounding capacitor electrode,
+      coupled wirelessly to the TE101 mode of an aluminum 3D cavity and measured in S21 through the cavity antennas.
+    data_location: Fig. 1a,b, Sec. II, Appendix C (circuit fields)
   fabrication:
     data_location: Sec. II (Device description), Appendix A (Fabrication and characterization), Table S-I, Fig. S1
     facility: imec 300 mm pilot line

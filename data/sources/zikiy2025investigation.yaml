@@ -26,6 +26,15 @@ devices:
     film is 150 nm alpha-Ta over a roughly 10 nm beta-Ta sublayer, which the paper finds does not limit Qi. Film data not
     stored for lack of vocabulary quantities - Tc 3.77, 4.06, 4.27, 4.31 and 4.39 K for 20, 30, 60, 100 and 150 nm films
     (Appendix D), resistivity about 17 uOhm cm (alpha) and about 150 to 160 uOhm cm (beta), RRR about 9.9.
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    n_per_feedline: 4
+    center_width_um: 7
+    gap_um: 4
+    details: Planar design without substrate etching (Fig. 3d), meandered and designed for 50 Ohm, with Qc about 3e5 for all resonators. How the resonator end
+      couples to the feedline is not stated and not clear in the SEM image, so feedline_coupling is left out.
+    data_location: Sec. II C, Fig. 3c-e, Appendix (measurement setup, hanger mode) (circuit fields)
   fabrication:
     data_location: Sec. II A, Sec. II C, Appendix A, Appendix B, Appendix C
     facility: BMSTU Nanofabrication Facility (FMNS REC)
@@ -70,6 +79,15 @@ devices:
     Table 4). Table 4 also gives Q_QP,0 (31.1e6, 43.7e6 and 36.9 printed for resonator 3, probably a missing e6), D,
     beta1, beta2 and the kinetic inductance fraction alpha (1.6e-3, 0.8e-3, 0.8e-3), not stored.
   labels: [E1, E2, E3]
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    n_per_feedline: 4
+    center_width_um: 7
+    gap_um: 4
+    details: Planar design without substrate etching (Fig. 3d), meandered and designed for 50 Ohm, with Qc about 3e5 for all resonators. How the resonator end
+      couples to the feedline is not stated and not clear in the SEM image, so feedline_coupling is left out.
+    data_location: Sec. II C, Fig. 3c-e, Appendix (measurement setup, hanger mode) (circuit fields)
   fabrication:
     data_location: Sec. II A, Sec. II C, Fig. 3 caption, Appendix A to C
     facility: BMSTU Nanofabrication Facility (FMNS REC)
@@ -114,6 +132,15 @@ devices:
   freq_GHz_max: 5.1
   notes: Trenched Ta resonators (4/10.5/4 um gap/line/gap with the Si etched 2 um deep in the gaps), not treated. Fig. 3a
     and 3b (best at 4.54 GHz). Trenched Ta resonators turn nonlinear above about 1e5 photons.
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    n_per_feedline: 4
+    center_width_um: 10.5
+    gap_um: 4
+    details: Trenched design with the Si etched 2 um deep in the gaps (Fig. 3e), meandered and designed for 50 Ohm, with Qc about 3e5 for all resonators. How the resonator end
+      couples to the feedline is not stated and not clear in the SEM image, so feedline_coupling is left out.
+    data_location: Sec. II C, Fig. 3c-e, Appendix (measurement setup, hanger mode) (circuit fields)
   fabrication:
     data_location: Sec. II A, Sec. II C, Appendix A to C
     facility: BMSTU Nanofabrication Facility (FMNS REC)
@@ -154,6 +181,15 @@ devices:
   freq_GHz_max: 5.1
   notes: Trenched and treated Ta resonators, the paper's best group, Qi above 10 million at one photon. Fig. 3a and 3b (best
     at 4.54 GHz, Qi rising to about 20 million at high power in the figure).
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    n_per_feedline: 4
+    center_width_um: 10.5
+    gap_um: 4
+    details: Trenched design with the Si etched 2 um deep in the gaps (Fig. 3e), meandered and designed for 50 Ohm, with Qc about 3e5 for all resonators. How the resonator end
+      couples to the feedline is not stated and not clear in the SEM image, so feedline_coupling is left out.
+    data_location: Sec. II C, Fig. 3c-e, Appendix (measurement setup, hanger mode) (circuit fields)
   fabrication:
     data_location: Sec. II A, Sec. II C, Fig. 3 caption, Appendix A to C
     facility: BMSTU Nanofabrication Facility (FMNS REC)
@@ -195,6 +231,15 @@ devices:
   freq_GHz_min: 4.5
   freq_GHz_max: 5.1
   notes: Polycrystalline Al reference resonators with the same trenched design. Fig. 3a (Al trench) and 3b (4.59 GHz).
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    n_per_feedline: 4
+    center_width_um: 10.5
+    gap_um: 4
+    details: Trenched design with the Si etched 2 um deep in the gaps (Fig. 3e), meandered and designed for 50 Ohm, with Qc about 3e5 for all resonators. The Al resonators are stated to be identical to the trenched Ta ones. How the resonator end
+      couples to the feedline is not stated and not clear in the SEM image, so feedline_coupling is left out.
+    data_location: Sec. II C, Fig. 3c-e, Appendix (measurement setup, hanger mode) (circuit fields)
   fabrication:
     data_location: Sec. II C
     facility: BMSTU Nanofabrication Facility (FMNS REC)
@@ -220,6 +265,15 @@ devices:
   freq_GHz_max: 5.1
   notes: Epitaxial SCULL Al reference resonators (the group's single-crystalline ultra-smooth process, ref. 48) with the same
     trenched design. Fig. 3a (Al SCULL trench) and 3b (5.19 GHz).
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    n_per_feedline: 4
+    center_width_um: 10.5
+    gap_um: 4
+    details: Trenched design with the Si etched 2 um deep in the gaps (Fig. 3e), meandered and designed for 50 Ohm, with Qc about 3e5 for all resonators. The Al resonators are stated to be identical to the trenched Ta ones. How the resonator end
+      couples to the feedline is not stated and not clear in the SEM image, so feedline_coupling is left out.
+    data_location: Sec. II C, Fig. 3c-e, Appendix (measurement setup, hanger mode) (circuit fields)
   fabrication:
     data_location: Sec. II C
     facility: BMSTU Nanofabrication Facility (FMNS REC)

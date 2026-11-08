@@ -24,6 +24,14 @@ devices:
     Film properties reported for this substrate (106 nm TiN): Tc 5.11 K, RRR 2.62, room-temperature resistivity 19.8
     uOhm cm, STS pairing gap 0.67 meV, TiN (111) rocking curve FWHM 0.048 degrees (0.047 in the Fig. 4 caption). The authors note the lowest-Qi
     resonators on this chip are the narrow w = 3 um, s = 2 um ones.
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    n_per_feedline: 12
+    details: Quarter-wave CPW resonators hanging off one central readout line, twelve drawn in the chip layout of Fig. 2a,
+      each coupled over a fixed 50 um coupler length (Fig. 2b). Center width and gap vary per resonator and are in the
+      sub-device geometry. Whether the coupler end is open or shorted is not stated.
+    data_location: Sec. II B, Fig. 2a,b,d (circuit fields)
   fabrication:
     data_location: Sec. II A (Growth), Sec. II B (Design and fabrication), Appendix A, Acknowledgments
     facility: Helmholtz Nano Facility, Forschungszentrum Juelich
@@ -98,6 +106,14 @@ devices:
     The B-Al2O3 (bare, chemically cleaned) chip, same design as D1. Sub-devices are the rows of Table II. Film
     properties for this substrate (106 nm TiN): Tc 5.08 K, RRR 2.64, room-temperature resistivity 21.1 uOhm cm, STS
     pairing gap 0.63 meV, rocking curve FWHM 0.098 degrees.
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    n_per_feedline: 12
+    details: Quarter-wave CPW resonators hanging off one central readout line, twelve drawn in the chip layout of Fig. 2a,
+      each coupled over a fixed 50 um coupler length (Fig. 2b). Center width and gap vary per resonator and are in the
+      sub-device geometry. Whether the coupler end is open or shorted is not stated.
+    data_location: Sec. II B, Fig. 2a,b,d (circuit fields)
   fabrication:
     data_location: Sec. II A (Growth), Sec. II B (Design and fabrication), Acknowledgments
     facility: Helmholtz Nano Facility, Forschungszentrum Juelich

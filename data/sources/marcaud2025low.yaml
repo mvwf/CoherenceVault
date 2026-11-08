@@ -21,6 +21,14 @@ devices:
     twelve per 10 mm chip, with trace and gap both 3 um (label w3) or both 30 um (label w30). Each resonator was measured
     at least 70 times and 15 to 70 fits per resonator were kept. Table 2 gives Tc 4.45 K, RRR 2.6 and sheet kinetic
     inductance 360 fH/sq, which Q-Vault has no quantity for. STEM shows about 80 degree sidewalls and 62 nm overetch.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: inductive
+    port: hanger
+    n_per_feedline: 12
+    details: Twelve inductively coupled quarter-wave CPW resonators side-coupled to one transmission line on a 10 mm chip,
+      measured in S21. Trace and gap are both 3 um (label w3) or both 30 um (label w30).
+    data_location: Methods, Supplementary Note 1 and Fig. S1 (circuit fields)
   fabrication:
     data_location: Methods (Fabrication, Device design and measurements), Introduction, Supplementary Fig. S2
     source_version: VoR
@@ -67,6 +75,14 @@ devices:
   notes: Comparison resonators of the same design from the high-temperature (HT) Ta film, sputtered at 350 C without a
     seed layer. Table 2 gives Tc 4.30 K, RRR 20.4 and sheet kinetic inductance 25 fH/sq. STEM shows about 55 degree
     sidewalls, 87 nm overetch and a 5 nm amorphous Ta-Si interlayer.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: inductive
+    port: hanger
+    n_per_feedline: 12
+    details: Twelve inductively coupled quarter-wave CPW resonators side-coupled to one transmission line on a 10 mm chip,
+      measured in S21. Trace and gap are both 3 um (label w3) or both 30 um (label w30).
+    data_location: Methods, Supplementary Note 1 and Fig. S1 (circuit fields)
   fabrication:
     data_location: Methods (Fabrication), Supplementary Fig. S2
     source_version: VoR

@@ -31,7 +31,15 @@ devices:
     details: Transmon with Nb capacitor pads and one Al Manhattan junction, capacitively coupled to one end of a CPW resonator
       (about 7.2 to 7.4 GHz). Input couples to the far end of the resonator and output near the qubit end, read in
       transmission. All qubits come from the same CAD files.
-    data_location: Fig. 1a,b; Supplementary Information (Qubit Fabrication, Device Interfacing and Packaging), Table S2
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    data_location: Fig. 1a,b; Supplementary Information (Qubit Fabrication, Device Interfacing and Packaging), Table S2;
+      circuit fields from Fig. 1a,b, Supplementary Information (Device Interfacing and Packaging) and Fig. S2
   fabrication:
     data_location: Methods (Niobium Deposition), Supplementary Information (Qubit Fabrication, Device Interfacing and Packaging),
       Table I
@@ -100,7 +108,15 @@ devices:
     junction_config: single_junction
     readout: planar_resonator
     details: As D1.
-    data_location: Fig. 1a,b; Supplementary Information (Qubit Fabrication), Table S2
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    data_location: Fig. 1a,b; Supplementary Information (Qubit Fabrication), Table S2; circuit fields from Fig. 1a,b,
+      Supplementary Information (Device Interfacing and Packaging) and Fig. S2
   fabrication:
     data_location: Methods (HiPIMS Niobium), Supplementary Table S1, Supplementary Information (Qubit Fabrication), Table I
     substrate:
@@ -145,7 +161,15 @@ devices:
     junction_config: single_junction
     readout: planar_resonator
     details: As D1.
-    data_location: Fig. 1a,b; Supplementary Information (Qubit Fabrication), Table S2
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    data_location: Fig. 1a,b; Supplementary Information (Qubit Fabrication), Table S2; circuit fields from Fig. 1a,b,
+      Supplementary Information (Device Interfacing and Packaging) and Fig. S2
   fabrication:
     data_location: Methods (HiPIMS Niobium), Supplementary Table S1, Supplementary Information (Qubit Fabrication), Table I
     substrate:

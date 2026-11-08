@@ -32,7 +32,14 @@ devices:
     details: Single-junction Xmon-type transmon with no SQUID, capacitively coupled to a lambda/4 readout resonator on a
       common transmission line. No individual drive lines and no qubit-to-qubit couplings. Resonator linewidth and coupling
       kept small to minimise Purcell emission.
-    data_location: Results (first paragraph), Table 1 and Fig. 6b caption
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    readout_port: hanger
+    flux_bias: none
+    ground_connection: grounded
+    coupler: none
+    qubits_per_resonator: 1
+    data_location: Results (first paragraph), Table 1 and Fig. 6b caption; circuit fields from VoR Fig. 6b and Results
     source_version: VoR
   fabrication:
     data_location: Methods (Experimental details, Sample handling) and Fig. 6 caption
@@ -86,7 +93,14 @@ devices:
     regime: EJ/Ec 36.54
     details: Single-junction Xmon-type transmon with no SQUID, capacitively coupled to a lambda/4 readout resonator on a
       common transmission line. Differs from qubit A in its Josephson and charging energies and in the trenched capacitor.
-    data_location: Results (first two paragraphs), Table 1 and Fig. 6b caption
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    readout_port: hanger
+    flux_bias: none
+    ground_connection: grounded
+    coupler: none
+    qubits_per_resonator: 1
+    data_location: Results (first two paragraphs), Table 1 and Fig. 6b caption; circuit fields from VoR Fig. 6b and Results
     source_version: VoR
   fabrication:
     data_location: Methods (Experimental details, Sample handling) and Fig. 6 caption

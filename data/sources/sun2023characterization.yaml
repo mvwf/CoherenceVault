@@ -32,7 +32,11 @@ devices:
       so junction_config is left out (the paper does not call the SQUID symmetric or asymmetric). The qubit pads form the
       shunt capacitor, with a capacitively coupled charge line and two inductively coupled flux lines (Fig. 1a,b).
       Dispersive readout through a resonator with 1.5 us pulses.
-    data_location: Main text Fig. 1 and Eq. (1), Supplementary Material (Hamiltonian, pulse measurement protocols)
+    junction_config: squid
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    data_location: Main text Fig. 1 and Eq. (1), Supplementary Material (Hamiltonian, pulse measurement protocols);
+      circuit fields from Fig. 1a,b and main text (individual flux bias lines)
   fabrication:
     data_location: Main text (device paragraph) and Fig. 1(a) caption
     substrate:

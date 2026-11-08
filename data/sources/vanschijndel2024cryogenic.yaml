@@ -19,6 +19,17 @@ devices:
     and Qc of about 2e5, center conductor 6 um and gap 3 um, chosen small to raise surface participation. Si chips are
     trenched by about 100 nm in the Ta etch. Film grown at a 7 K manipulator temperature. On Si(111) the film has an RRR
     of 16.3 (Fig. 3a).
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: inductive
+    port: hanger
+    n_per_feedline: 8
+    center_width_um: 6
+    gap_um: 3
+    details: Eight quarter-wave, inductively coupled hanger resonators on one central feedline per 10 x 10 mm chip,
+      modified from a Kopas et al. design for 5.5 to 6.5 GHz and Qc of about 2e5. Fig. 4a shows an optical micrograph
+      of one resonator. Length not stated.
+    data_location: Main text (CPW resonator design paragraph), Fig. 4a (circuit fields)
   fabrication:
     data_location: Methods, Results (CPW resonators), Appendix A (Surface preparation), Acknowledgments
     source_version: arXiv:2405.12417v1
@@ -65,6 +76,17 @@ devices:
   notes: Same eight-resonator hanger design as D1 (6 um center conductor, 3 um gap), not trenched because the etch does
     not attack sapphire. The 50 nm film grown at a 7 K manipulator temperature on sapphire has a room-temperature
     resistivity of 13.4 uOhm cm, RRR 17.3, Tc 4.14 K and 0.45 nm RMS roughness (Fig. 1, Fig. 2b).
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: inductive
+    port: hanger
+    n_per_feedline: 8
+    center_width_um: 6
+    gap_um: 3
+    details: Same design as D1. Eight quarter-wave, inductively coupled hanger resonators on one central feedline per 10 x 10 mm chip,
+      modified from a Kopas et al. design for 5.5 to 6.5 GHz and Qc of about 2e5. Fig. 4a shows an optical micrograph
+      of one resonator. Length not stated.
+    data_location: Main text (CPW resonator design paragraph), Fig. 4a (circuit fields)
   fabrication:
     data_location: Methods, Results (CPW resonators), Appendix A (Surface preparation), Acknowledgments
     source_version: arXiv:2405.12417v1

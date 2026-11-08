@@ -16,6 +16,15 @@ devices:
   base_metal: Nb
   substrate: Si (high resistivity)
   notes: Before oxide removal
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: reflection
+    n_per_feedline: 10
+    center_width_um: 20
+    gap_um: 10
+    details: Ten lambda/4 CPW resonators between 6 and 7 GHz on a 10 mm chip, grounded at one end and open at the other, each side-coupled to one multiplexed readout line (eight beside the central line, two at the lower right) with designed Qext about 7e5. A 6.5 GHz resonator is 4.6 mm long. The line is measured in reflection with its far end left open, which the paper treats as a one-port measurement. Flux traps 2 um square on a 10 um grid in the ground plane.
+    data_location: Fig. 1a,b and caption, Sec. II, Appendix A, Appendix H, Fig. 18 (circuit fields)
   fabrication:
     data_location: Sec. II (Experimental approach), Sec. III, Fig. 1 caption, Appendix A (Resonator fabrication and sample
       handling), Appendix D (BOE chemistry), Appendix E, Appendix H (resonator cryogenic measurement), Table I
@@ -61,6 +70,15 @@ devices:
   base_metal: Nb
   substrate: Si (high resistivity)
   notes: After oxide removal
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: reflection
+    n_per_feedline: 10
+    center_width_um: 20
+    gap_um: 10
+    details: Ten lambda/4 CPW resonators between 6 and 7 GHz on a 10 mm chip, grounded at one end and open at the other, each side-coupled to one multiplexed readout line (eight beside the central line, two at the lower right) with designed Qext about 7e5. A 6.5 GHz resonator is 4.6 mm long. The line is measured in reflection with its far end left open, which the paper treats as a one-port measurement. Flux traps 2 um square on a 10 um grid in the ground plane.
+    data_location: Fig. 1a,b and caption, Sec. II, Appendix A, Appendix H, Fig. 18 (circuit fields)
   fabrication:
     data_location: Sec. II (Experimental approach), Sec. III, Fig. 1 caption, Appendix A (Resonator fabrication and sample
       handling), Appendix D (BOE chemistry), Appendix E, Appendix H (resonator cryogenic measurement), Table I

@@ -23,6 +23,12 @@ devices:
     thickness are only in figures. The Usadel fit gives an interface transparency of 0.24 (+0.17, -0.08) (Table S-II), which
     has no vocabulary quantity. Sidewalls are not encapsulated by the subtractive process and grow Ta oxide, which the
     paper simulates as more than 90 percent of the metal-air participation.
+  resonator:
+    kind: cpw_quarter_wave
+    details: Quarter-wave CPW resonators reusing the designs of crowley2023disentangling, with the center-to-ground gap varied
+      between resonators to change surface participation (Fig. 3d). This paper does not describe the feedline coupling or
+      measurement port.
+    data_location: Main text paragraph before Fig. 2, Fig. 3 caption, Supplement Sec. VII (circuit fields)
   fabrication:
     data_location: Main text (second paragraph), Supplement Sec. I A (Film growth), Sec. I B (Device fabrication), Sec. II
     substrate:
@@ -65,6 +71,12 @@ devices:
   substrate: c-plane HEMEX sapphire, 550 um
   notes: Same resonator designs and process as D1 but with an in-situ AuPd cap (48:52 Au:Pd by weight target), about 4 to 5 nm.
     Q_TLS0 per device is only in Fig. 3a.
+  resonator:
+    kind: cpw_quarter_wave
+    details: Quarter-wave CPW resonators reusing the designs of crowley2023disentangling, with the center-to-ground gap varied
+      between resonators to change surface participation (Fig. 3d). This paper does not describe the feedline coupling or
+      measurement port.
+    data_location: Main text paragraph before Fig. 2, Fig. 3 caption, Supplement Sec. VII (circuit fields)
   fabrication:
     data_location: Main text (second paragraph), Supplement Sec. I A (Film growth), Sec. I B (Device fabrication)
     substrate: {material: sapphire, orientation: c-plane, grade: HEMEX, thickness_um: 550, preparation: [piranha, oxygen_plasma]}

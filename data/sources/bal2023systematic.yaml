@@ -23,11 +23,16 @@ devices:
     junction_config: single_junction
     capacitor_geometry: double_pad
     readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    ground_connection: floating
     details: A pair of rectangular shunt capacitor paddles joined by a single junction, paddle size varied at fixed gap
       (geometries A, B and C, Fig. 1a). All qubits are fixed frequency to limit flux noise. Each qubit couples to a
       quarter-wave readout resonator (6.8 to 7.2 GHz) inductively coupled to a 50 Ohm feedline. Four qubits per 7.5 x 7.5
       mm2 sapphire chip. Qubit frequencies span 3.4 to 6 GHz (Supplementary Tables 1 and 2).
-    data_location: Supplementary Methods (Qubit Fabrication) and Fig. 1a
+    data_location: Supplementary Methods (Qubit Fabrication) and Fig. 1a; circuit fields from Fig. 1a and Supplementary Methods (Qubit Fabrication, Qubit Measurement Setup and Method)
     source_version: VoR
   fabrication:
     data_location: Supplementary Methods (Qubit Fabrication, Qubit Measurement Setup and Method), main text Table 1
@@ -117,8 +122,14 @@ devices:
     junction_config: single_junction
     capacitor_geometry: double_pad
     readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    ground_connection: floating
+    drive_line: through_feedline
     details: Same rectangular-paddle test design as the Ta-capped qubits, geometry A (Fig. 1a).
-    data_location: Supplementary Methods (Qubit Fabrication), Fig. 1a
+    data_location: Supplementary Methods (Qubit Fabrication), Fig. 1a; circuit fields from Fig. 1a and Supplementary Methods (Qubit Fabrication, Qubit Measurement Setup and Method)
     source_version: VoR
   fabrication:
     data_location: Supplementary Methods (Qubit Fabrication), Table 1
@@ -180,8 +191,14 @@ devices:
     junction_config: single_junction
     capacitor_geometry: double_pad
     readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    ground_connection: floating
+    drive_line: through_feedline
     details: Same rectangular-paddle test design as the Ta-capped qubits, geometry A (Fig. 1a).
-    data_location: Supplementary Methods (Qubit Fabrication), Fig. 1a
+    data_location: Supplementary Methods (Qubit Fabrication), Fig. 1a; circuit fields from Fig. 1a and Supplementary Methods (Qubit Fabrication, Qubit Measurement Setup and Method)
     source_version: VoR
   fabrication:
     data_location: Supplementary Methods (Qubit Fabrication), Table 1
@@ -247,8 +264,14 @@ devices:
     junction_config: single_junction
     capacitor_geometry: double_pad
     readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    ground_connection: floating
+    drive_line: through_feedline
     details: Same rectangular-paddle test design as the Ta-capped qubits, geometry A (Fig. 1a).
-    data_location: Supplementary Methods (Qubit Fabrication), Fig. 1a
+    data_location: Supplementary Methods (Qubit Fabrication), Fig. 1a; circuit fields from Fig. 1a and Supplementary Methods (Qubit Fabrication, Qubit Measurement Setup and Method)
     source_version: VoR
   fabrication:
     data_location: Supplementary Methods (Qubit Fabrication), Table 1
@@ -315,8 +338,14 @@ devices:
     junction_config: single_junction
     capacitor_geometry: double_pad
     readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    ground_connection: floating
+    drive_line: through_feedline
     details: Same rectangular-paddle test design as the Ta-capped qubits, geometry A (Fig. 1a).
-    data_location: Supplementary Methods (Qubit Fabrication), Fig. 1a
+    data_location: Supplementary Methods (Qubit Fabrication), Fig. 1a; circuit fields from Fig. 1a and Supplementary Methods (Qubit Fabrication, Qubit Measurement Setup and Method)
     source_version: VoR
   fabrication:
     data_location: Supplementary Methods (Qubit Fabrication), Table 1
@@ -388,8 +417,13 @@ devices:
     junction_config: single_junction
     capacitor_geometry: double_pad
     readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    ground_connection: floating
     details: Same rectangular-paddle test design as the Ta-capped qubits, geometry A (Fig. 1a).
-    data_location: Main text (Qubit results), Supplementary Methods (Qubit Fabrication)
+    data_location: Main text (Qubit results), Supplementary Methods (Qubit Fabrication); circuit fields from Fig. 1a and Supplementary Methods (Qubit Fabrication), same test geometry per main text
     source_version: VoR
   fabrication:
     data_location: Supplementary Methods (Qubit Fabrication), Table 1, main text (Qubit results)
@@ -436,8 +470,13 @@ devices:
     junction_config: single_junction
     capacitor_geometry: double_pad
     readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    ground_connection: floating
     details: Same rectangular-paddle test design as the Ta-capped qubits, geometry A (Fig. 1a).
-    data_location: Main text (Qubit results), Supplementary Methods (Qubit Fabrication)
+    data_location: Main text (Qubit results), Supplementary Methods (Qubit Fabrication); circuit fields from Fig. 1a and Supplementary Methods (Qubit Fabrication), same test geometry per main text
     source_version: VoR
   fabrication:
     data_location: Supplementary Methods (Qubit Fabrication), Table 1, main text (Qubit results)

@@ -41,13 +41,20 @@ devices:
     packaging:
       enclosure: The monolithic flute cavity itself, no seam in the mode volume
       enclosure_material: al
+  resonator:
+    port: inline_transmission
+    details: Two-port cavities. The cavities without a qubit were measured in transmission (S21) with reflection (S11)
+      taken at the same time through a directional coupler, so that the coupling Q of each port is found separately. The
+      kind differs between cavities and is set per sub-device. The coupling element of the ports is not described. P(6N)
+      was measured through a coupled qubit and MM1 by ring-down.
+    data_location: Fig. 1, Fig. 2, SI Sec. II and SFig. 2a (circuit fields)
   sub_devices:
-  - {label: R5N, attributes: {mode_freq_GHz: 6.84}, notes: 'Rectangular pan-pipe, 5N Al, TE101'}
-  - {label: R6N, attributes: {mode_freq_GHz: 6.75}, notes: 'Rectangular pan-pipe, 6N Al, TE101'}
-  - {label: P6N, attributes: {mode_freq_GHz: 6.011}, notes: 'Pan-pipe, 6N Al, TE101, measured with a coupled qubit'}
-  - {label: Cyl6N, attributes: {mode_freq_GHz: 6.389}, notes: 'Cylindrical flute, 6N Al'}
-  - {label: Coax5N, attributes: {mode_freq_GHz: 6.602}, notes: 'Coaxial lambda/4 reference, 5N Al, same etch'}
-  - {label: MM1, notes: 'Tapered multimode flute, 5N5 Al, TE10n modes 7 to 8.8 GHz, ring-down'}
+  - {label: R5N, attributes: {mode_freq_GHz: 6.84, resonator_kind: rectangular_3d}, notes: 'Rectangular pan-pipe, 5N Al, TE101'}
+  - {label: R6N, attributes: {mode_freq_GHz: 6.75, resonator_kind: rectangular_3d}, notes: 'Rectangular pan-pipe, 6N Al, TE101'}
+  - {label: P6N, attributes: {mode_freq_GHz: 6.011, resonator_kind: rectangular_3d}, notes: 'Pan-pipe, 6N Al, TE101, measured with a coupled qubit'}
+  - {label: Cyl6N, attributes: {mode_freq_GHz: 6.389, resonator_kind: cylindrical_3d}, notes: 'Cylindrical flute, 6N Al'}
+  - {label: Coax5N, attributes: {mode_freq_GHz: 6.602, resonator_kind: coaxial_quarter_wave}, notes: 'Coaxial lambda/4 reference, 5N Al, same etch'}
+  - {label: MM1, attributes: {resonator_kind: rectangular_3d}, notes: 'Tapered multimode flute, 5N5 Al, TE10n modes 7 to 8.8 GHz, ring-down'}
 - id: D2
   type: cavity_3d
   architecture: Multimode rectangular flute cavity MM2(5N5), TE10n modes, with a transmon and a readout flute cavity
@@ -60,6 +67,12 @@ devices:
     first 9 modes from about 5.5 to 7.5 GHz, so the frequency range here follows the table and the mismatch is for the
     reviewer. Mode spacing 200 to 250 MHz. Participation ratios 398 to 403 (electric) and 513 to 537 (magnetic) per m.
     Fig. 4a also plots chi and Q per mode (not digitized).
+  resonator:
+    kind: rectangular_3d
+    details: TE10n modes of a long rectangular flute cavity with quadratically tapered height. The storage modes have no
+      port of their own in the description, and all drives reach them through the single drive line of the adjacent
+      readout flute cavity, via the transmon at one end of the storage cavity.
+    data_location: Main text p. 3, Fig. 2, Fig. 3a, SI Sec. V (circuit fields)
   sub_devices:
   - {label: M1, notes: 'First storage mode (lowest frequency in Fig. 4)'}
   - {label: M2}
@@ -104,7 +117,12 @@ devices:
     readout: 3d_cavity
     details: Asymmetric capacitor pads about 5 mm long act as antennas into the storage cavity and an adjacent smaller
       readout flute cavity, through which all drives are applied. EC set by the smaller pad.
-    data_location: Main text p. 3, SI Sec. VI and Sec. IV
+    readout_resonator: cavity_3d_unspecified
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: readout_cavity_port
+    readout_cavities: 1
+    data_location: Main text p. 3, SI Sec. VI and Sec. IV; circuit fields from Fig. 3a and SI Sec. IV, V
   fabrication:
     data_location: SI Sec. III
     facility: Pritzker Nanofabrication Facility, University of Chicago

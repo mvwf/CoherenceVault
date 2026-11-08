@@ -32,7 +32,15 @@ devices:
       fF, total 79.6 fF, junction capacitance 26.8 fF). Dispersive readout through a 6.0 mm half-wave NbN CPW resonator (10
       um centre, 6 um gap, 9.796 GHz), vacuum Rabi splitting 120 MHz, coupling about 90 MHz, Purcell limit on T1 about
       300 us.
-    data_location: Results (All-nitride C-shunt flux qubit, Spectroscopy), Methods (Device parameters), Fig. 1
+    n_loop_junctions: 3
+    small_junction_ratio: 0.358
+    ground_connection: floating
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    qubits_per_resonator: 1
+    data_location: Results (All-nitride C-shunt flux qubit, Spectroscopy), Methods (Device parameters), Fig. 1; circuit
+      fields from VoR Fig. 1b, Fig. 2a,b, Results and Methods
     source_version: VoR
   fabrication:
     data_location: Methods (Fabrication of all-nitride superconducting qubit, Device parameters, Experimental setup), Fig. 1
@@ -131,6 +139,16 @@ devices:
   n_devices: 1
   notes: The half-wave NbN/TiN CPW readout resonator of the qubit (6.0 mm, 10 um centre, 6 um gap), measured at the qubit
     flux bias 0.5. Loaded Q 1.405e4 from a Lorentzian fit (linewidth 0.697 MHz), insertion loss 0.461 dB.
+  resonator:
+    kind: cpw_half_wave
+    port: inline_transmission
+    center_width_um: 10
+    gap_um: 6
+    length_mm: 6.0
+    details: Half-wave NbN/TiN CPW readout resonator of the flux qubit, 50 Ohm design, measured in S21 transmission as a
+      Lorentzian peak. The coupling elements to the input and output lines are not described.
+    data_location: Methods (Device parameters, Experimental setup), Fig. 1b, Fig. 2a,b (circuit fields)
+    source_version: VoR
   fabrication:
     data_location: Methods (Fabrication of all-nitride superconducting qubit, Device parameters, Experimental setup)
     source_version: VoR

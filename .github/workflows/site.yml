@@ -44,6 +44,8 @@ jobs:
         run: node web/tests/analyze.test.js
       - name: Site search ranking
         run: node web/tests/search.test.js
+      - name: Physics page models
+        run: node web/tests/physics.test.js
       - name: Smoke-test every page in a headless browser
         env:
           PY_EXPORT_DIR: ${{ runner.temp }}/qvault-py

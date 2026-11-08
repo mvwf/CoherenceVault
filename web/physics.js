@@ -1,0 +1,505 @@
+// Q-Vault website, #/physics: the physics behind the stored numbers. Each section pairs a short explanation and a
+// model the reader can drive (physics-engine.js, tested by web/tests/physics.test.js) with the stored data, asks the
+// reader to predict what the data show before revealing it, and ends with a pattern computed from the data. Every
+// model curve and every derived number on this page is computed in the browser and labelled as such. Nothing is stored.
+"use strict";
+
+const PH_SECTIONS = [
+  ["loss", "Loss and frequency"], ["dephasing", "T1, T2 and dephasing"], ["purcell", "Readout and the Purcell limit"],
+  ["tls", "Two-level systems in resonators"], ["fluctuations", "One number hides a distribution"],
+  ["progress", "How fast coherence improves"], ["hunt", "Your own pattern hunt"]];
+
+// Answers to the predict-first questions, kept for this visit so a redraw does not hide the data again.
+const phAnswered = {};
+
+// How points can be coloured. Each takes a parameter-sheet row (or any row with citekey, device_id, type, base_metal).
+const PH_COLOR_BY = {
+  metal: ["Base metal", r => metalGroup(r.base_metal)],
+  substrate: ["Substrate", r => niceMaterial(phDev(r).fab_substrate_material || "") || "not stated"],
+  junction: ["Junction method", r => words(phDev(r).fab_junction_method || "") || "not stated"],
+  deposition: ["Film deposition", r => words(phDev(r).fab_base_film_deposition || "") || "not stated"],
+  type: ["Device type", r => words(r.type || "") || "not stated"],
+  era: ["Publication year", r => { const y = +(QV.sourceMap[r.citekey]?.year || 0); return !y ? "not stated" : y < 2016 ? "before 2016" : y < 2021 ? "2016 to 2020" : y < 2024 ? "2021 to 2023" : "2024 on"; }],
+  paper: ["Paper", r => sourceLabel(r.citekey)],
+};
+const phDevMap = () => (QV._phDev ||= Object.fromEntries(QV.devices.map(d => [selKey(d.citekey, d.device_id), d])));
+const phDev = r => phDevMap()[selKey(r.citekey, r.device_id)] || {};
+
+// Grouped dot layers like scatter(): the three largest groups get colours, the rest is grey "Other".
+function phDotLayers(points) {
+  const counts = {};
+  points.forEach(p => { counts[p.group] = (counts[p.group] || 0) + 1; });
+  const top = Object.keys(counts).filter(g => g && g !== "not stated").sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)).slice(0, 3);
+  const layers = [];
+  const others = points.filter(p => !top.includes(p.group));
+  if (others.length) layers.push({ type: "dots", points: others, color: "var(--series-other)", label: top.length ? "Other" : (others[0].group || "all") });
+  top.forEach((g, i) => layers.push({ type: "dots", points: points.filter(p => p.group === g), color: SERIES_COLORS[i], label: `${g} (${counts[g]})` }));
+  return layers;
+}
+const phLogSpace = (lo, hi, n = 48) => Array.from({ length: n }, (_, i) => 10 ** (Math.log10(lo) + (Math.log10(hi) - Math.log10(lo)) * i / (n - 1)));
+const phN = (v, d = 3) => (Number.isFinite(v) ? String(+(+v).toPrecision(d)) : "n/a");
+const phPct = x => `${Math.round(x * 100)} %`;
+const phSci = v => { if (!Number.isFinite(v)) return "∞"; const e = Math.floor(Math.log10(Math.abs(v))); const m = v / 10 ** e; return Math.abs(e) < 4 ? phN(v, 3) : `${+m.toFixed(m < 9.95 ? 1 : 0)}×10${superscript(e)}`; };
+
+// A slider over a logarithmic range, showing its value with show(v). onInput(v) on every move.
+function phLogSlider(label, lo, hi, value, show, onInput, help) {
+  const out = h("output", {}, show(value));
+  const rng = h("input", { type: "range", min: Math.log10(lo), max: Math.log10(hi), step: 0.01, value: Math.log10(value), "aria-label": label });
+  rng.addEventListener("input", () => { const v = 10 ** +rng.value; out.textContent = show(v); onInput(v); });
+  const el = h("label.ph-slider", { title: help || "" }, h("span", {}, label), rng, out);
+  el.set = v => { rng.value = Math.log10(v); out.textContent = show(v); };
+  return el;
+}
+function phLinSlider(label, lo, hi, step, value, show, onInput, help) {
+  const out = h("output", {}, show(value));
+  const rng = h("input", { type: "range", min: lo, max: hi, step, value, "aria-label": label });
+  rng.addEventListener("input", () => { out.textContent = show(+rng.value); onInput(+rng.value); });
+  const el = h("label.ph-slider", { title: help || "" }, h("span", {}, label), rng, out);
+  el.set = v => { rng.value = v; out.textContent = show(v); };
+  return el;
+}
+function phSeg(options, value, onPick, label) {
+  const box = h("div.chips.ph-seg", { role: "radiogroup", "aria-label": label });
+  const draw = () => box.replaceChildren(...options.map(([v, text]) => h("button.chip", { type: "button", role: "radio", "aria-checked": String(v === value),
+    onclick: () => { if (v === value) return; value = v; draw(); onPick(v); } }, text)));
+  draw();
+  return box;
+}
+function phColorPick(value, onPick) {
+  return h("label.ph-pick", {}, h("span", {}, "Colour by"), h("select", { onchange: e => onPick(e.target.value) },
+    Object.entries(PH_COLOR_BY).map(([k, [t]]) => h("option", { value: k, selected: k === value }, t))));
+}
+
+// A predict-first card. The chart below it stays blurred until the reader picks an answer (or skips). The right
+// answer is computed from the data by the caller, so it follows the database as it grows.
+function phPredict(id, question, choices, answer, explain, body) {
+  const wrap = h("div.ph-reveal");
+  const card = h("div.ph-predict.panel");
+  const draw = () => {
+    const picked = phAnswered[id];
+    wrap.classList.toggle("ph-hidden", picked == null);
+    wrap.toggleAttribute("inert", picked == null);
+    const head = h("p.ph-q", {}, h("b", {}, "Predict first. "), question);
+    if (picked == null) {
+      card.replaceChildren(head, h("div.chips", {}, choices.map((c, i) => h("button.chip", { type: "button", onclick: () => { phAnswered[id] = i; draw(); } }, c)),
+        h("button.chip.ph-skip", { type: "button", onclick: () => { phAnswered[id] = -1; draw(); } }, "Just show me")));
+    } else {
+      const right = picked === answer;
+      card.replaceChildren(head, h("p.ph-result", {},
+        picked < 0 ? "" : h(`b.${right ? "ph-right" : "ph-wrong"}`, {}, right ? "Right. " : `Not quite, you picked "${choices[picked]}". `),
+        `The data say: ${choices[answer]}. `, explain()));
+    }
+  };
+  draw();
+  wrap.append(body);
+  return h("div", {}, card, wrap);
+}
+const phStats = items => h("div.ph-stats", {}, items.filter(Boolean).map(([v, t]) => h("div", {}, h("b", {}, v), h("span", {}, t))));
+const phNote = (...kids) => h("p.small.muted", {}, ...kids);
+
+// ------------------------------------------------------------------ 1. loss and frequency
+
+function phLoss(by) {
+  const P = QVPhysics, QT = QUBIT_TYPES();
+  const rows = QV.params.filter(r => QT.includes(r.type) && P.num(r.T1_us) > 0 && P.num(r.f01_GHz) > 0);
+  const st = { q: 1e6, axis: "T1", by };
+  const box = h("div"), stats = h("div"), chartBox = h("div");
+  const qs = rows.map(r => P.qFromT1(+r.T1_us, +r.f01_GHz));
+  const medQ = P.median(qs);
+  // Within each paper with at least five qubits: does T1 fall with frequency?
+  const perPaper = {};
+  rows.forEach(r => (perPaper[r.citekey] ||= []).push(r));
+  const within = Object.entries(perPaper).filter(([, v]) => v.length >= 5).map(([k, v]) => ({ k, s: QVAnalyze.spearman(v.map(r => +r.f01_GHz), v.map(r => +r.T1_us)) })).filter(x => x.s && Number.isFinite(x.s.rho));
+  const falling = within.filter(x => x.s.rho < 0).length;
+  const draw = () => {
+    const fs = rows.map(r => +r.f01_GHz), flo = Math.min(...fs) * 0.9, fhi = Math.max(...fs) * 1.1;
+    const pts = rows.map(r => {
+      const q = P.qFromT1(+r.T1_us, +r.f01_GHz);
+      return { x: +r.f01_GHz, y: st.axis === "T1" ? +r.T1_us : q, group: PH_COLOR_BY[st.by][1](r), sel: selKey(r.citekey, r.device_id),
+        tip: paramTip(r, ["f01_GHz", "T1_us"]) + `<br><span class="tip-model">Q = 2πf01T1 = ${esc(phSci(q))}, loss tangent 1/Q = ${esc(phSci(1 / q))}</span>` };
+    });
+    const iso = (q, label, extra) => ({ type: "line", label, ...extra, points: phLogSpace(flo, fhi).map(f => ({ x: f, y: st.axis === "T1" ? P.t1FromQ(q, f) : q })) });
+    const layers = [...phDotLayers(pts),
+      ...[1e5, 1e6, 1e7].filter(q => Math.abs(Math.log10(q / st.q)) > 0.05).map(q => iso(q, null, { color: "var(--muted)", dash: "3 4", width: 1, opacity: 0.6 })),
+      iso(st.q, `Q = ${phSci(st.q)} (tan δ = ${phSci(1 / st.q)})`, { color: "var(--accent)", width: 2.5 })];
+    chartBox.replaceChildren(plot({ layers, xlabel: "Qubit frequency f01 (GHz)", ylabel: st.axis === "T1" ? "T1 (µs)" : "Q = 2π f01 T1 (computed)",
+      logx: fhi / flo > 30, logy: true, height: 340 }),
+    phNote("Each dot is one qubit with a stored T1 and f01. Grey dashed lines are Q = 10⁵, 10⁶ and 10⁷. Q is computed here, never stored."));
+    const above = qs.filter(q => q >= st.q).length;
+    stats.replaceChildren(phStats([[`${above} of ${qs.length}`, `qubits (${phPct(above / qs.length)}) have Q above ${phSci(st.q)}`],
+      [phSci(medQ), "median Q of all these qubits"], [phSci(1 / medQ), "median effective loss tangent 1/Q"],
+      within.length ? [`${falling} of ${within.length}`, "papers with 5 or more qubits where T1 falls as f01 rises (Spearman ρ < 0)"] : null]));
+  };
+  const controls = h("div.ph-controls.filters", {},
+    phLogSlider("Line of constant Q", 1e4, 1e8, st.q, phSci, v => { st.q = v; draw(); }, "Every qubit on this line has the same quality factor, and so the same loss tangent"),
+    h("label.ph-pick", {}, h("span", {}, "Vertical axis"), phSeg([["T1", "T1"], ["Q", "Q"]], st.axis, v => { st.axis = v; draw(); }, "Vertical axis")),
+    phColorPick(st.by, v => { st.by = v; draw(); }));
+  draw();
+  const buckets = [{ hi: 1e5 }, { lo: 1e5, hi: 1e6 }, { lo: 1e6, hi: 1e7 }, { lo: 1e7 }];
+  box.append(
+    h("p", {}, "A qubit loses energy to its surroundings at a rate set by how lossy those surroundings are, measured by a loss tangent tan δ. ",
+      "A qubit at frequency f with quality factor Q = 1/tan δ relaxes in ", h("b", {}, "T1 = Q / 2πf"), ". So if every qubit had the same loss, ",
+      "T1 would fall as 1/f: the dots would follow one of the sloping lines. Move the line to see how much of the data a single loss tangent explains, ",
+      "and switch the axis to Q to take the frequency out."),
+    phPredict("loss", "What is the median quality factor Q = 2πf01·T1 of the qubits in Q-Vault?",
+      ["below 10⁵", "10⁵ to 10⁶", "10⁶ to 10⁷", "above 10⁷"], P.bucketOf(medQ, buckets),
+      () => `The median is ${phSci(medQ)} over ${qs.length} qubits, an effective loss tangent of ${phSci(1 / medQ)}. Bulk sapphire and silicon have tan δ near 10⁻⁸ or below, so most of the loss comes from surfaces and interfaces, junctions and packaging.`,
+      h("div", {}, controls, chartBox, stats)),
+    within.length ? phNote(`Papers where T1 falls with frequency: ${within.filter(x => x.s.rho < 0).map(x => sourceLabel(x.k)).join(", ") || "none"}. `,
+      `Rises or is flat: ${within.filter(x => x.s.rho >= 0).map(x => sourceLabel(x.k)).join(", ") || "none"}. Within one paper the fabrication is the same, so this is the cleanest test of a frequency-independent loss tangent.`) : "");
+  return box;
+}
+
+// ------------------------------------------------------------------ 2. dephasing
+
+function phDephasing(by) {
+  const P = QVPhysics, QT = QUBIT_TYPES();
+  const rows = QV.params.filter(r => QT.includes(r.type) && P.num(r.T1_us) > 0);
+  const echo = rows.filter(r => P.num(r.T2E_us) > 0), ramsey = rows.filter(r => P.num(r.T2R_us) > 0);
+  const ratio = (r, c) => +r[c] / (2 * +r.T1_us);
+  const st = { kind: "both", tphi: 300, by };
+  const box = h("div"), chartBox = h("div"), cdfBox = h("div"), stats = h("div");
+  const fracE = echo.filter(r => ratio(r, "T2E_us") >= 0.8).length / (echo.length || 1);
+  const both = rows.filter(r => P.num(r.T2E_us) > 0 && P.num(r.T2R_us) > 0);
+  const gain = P.median(both.map(r => +r.T2E_us / +r.T2R_us));
+  const draw = () => {
+    const pick = st.kind === "echo" ? [["T2E_us", "echo", echo]] : st.kind === "ramsey" ? [["T2R_us", "Ramsey", ramsey]] : [["T2E_us", "echo", echo], ["T2R_us", "Ramsey", ramsey]];
+    const mk = (r, c, name) => {
+      const t1 = +r.T1_us, t2 = +r[c], tp = P.tphi(t1, t2);
+      return { x: t1, y: t2, sel: selKey(r.citekey, r.device_id), group: st.kind === "both" ? name : PH_COLOR_BY[st.by][1](r),
+        tip: paramTip(r, ["T1_us", c]) + `<br><span class="tip-model">T2/2T1 = ${esc(phN(t2 / 2 / t1, 3))}, Tφ = ${Number.isFinite(tp) ? esc(phN(tp, 3)) + " µs" : "none measurable (T2 at or above 2T1)"}</span>` };
+    };
+    const pts = pick.flatMap(([c, name, list]) => list.map(r => mk(r, c, name)));
+    const t1s = pts.map(p => p.x), lo = Math.min(...t1s) * 0.8, hi = Math.max(...t1s) * 1.25;
+    const layers = [...phDotLayers(pts),
+      { type: "line", label: "T2 = 2T1, the limit with no pure dephasing", color: "var(--text)", width: 1.5, points: phLogSpace(lo, hi, 2).map(t => ({ x: t, y: 2 * t })) },
+      { type: "line", label: "T2 = T1", color: "var(--muted)", dash: "3 4", width: 1, points: phLogSpace(lo, hi, 2).map(t => ({ x: t, y: t })) },
+      { type: "line", label: `Model with Tφ = ${phN(st.tphi, 3)} µs`, color: "var(--accent)", width: 2.5, points: phLogSpace(lo, hi).map(t => ({ x: t, y: P.t2From(t, st.tphi) })) }];
+    chartBox.replaceChildren(plot({ layers, xlabel: "T1 (µs)", ylabel: "T2 (µs)", logx: true, logy: true, height: 340 }),
+      phNote("The accent curve is 1/T2 = 1/2T1 + 1/Tφ for the Tφ you set: qubits on it share that pure dephasing time. Under the curve, dephasing is worse; above it, better."));
+    const cdf = pick.map(([c, name, list], i) => ({ type: "line", label: `${name} (${list.length})`, color: SERIES_COLORS[i], width: 2,
+      points: P.ecdf(list.map(r => ratio(r, c))) }));
+    cdfBox.replaceChildren(plot({ layers: [...cdf, { type: "line", label: "the 2T1 limit", color: "var(--text)", dash: "3 4", width: 1, points: [{ x: 1, y: 0 }, { x: 1, y: 1 }] }],
+      xlabel: "T2 / 2T1 (computed)", ylabel: "fraction of qubits at or below", logx: false, logy: false, height: 240, selectHint: false }));
+  };
+  stats.append(phStats([[phN(P.median(echo.map(r => ratio(r, "T2E_us"))), 2), `median T2E / 2T1 (${echo.length} qubits)`],
+    [phN(P.median(ramsey.map(r => ratio(r, "T2R_us"))), 2), `median T2R / 2T1 (${ramsey.length} qubits)`],
+    both.length ? [`${phN(gain, 2)}×`, `median gain of echo over Ramsey on the same ${both.length} qubits`] : null,
+    [phPct(fracE), "of echo T2 values reach 80 % of 2T1"]]));
+  const controls = h("div.ph-controls.filters", {},
+    h("label.ph-pick", {}, h("span", {}, "Which T2"), phSeg([["both", "Both"], ["echo", "Echo"], ["ramsey", "Ramsey"]], st.kind, v => { st.kind = v; draw(); }, "Which T2")),
+    phLogSlider("Pure dephasing time Tφ", 1, 1e5, st.tphi, v => `${phN(v, 3)} µs`, v => { st.tphi = v; draw(); }),
+    phColorPick(st.by, v => { st.by = v; draw(); }));
+  draw();
+  box.append(
+    h("p", {}, "A qubit's superposition decays for two reasons: energy relaxation (T1) and random wandering of its frequency, pure dephasing (Tφ). ",
+      "Together ", h("b", {}, "1/T2 = 1/2T1 + 1/Tφ"), ", so T2 can never exceed 2T1. A Ramsey experiment (T2R) feels all frequency noise. ",
+      "An echo (T2E) flips the qubit halfway and cancels noise slower than the sequence, so the gap between echo and Ramsey shows how much of the noise is slow, ",
+      "such as flux noise or charge-parity switching."),
+    phPredict("dephasing", "What fraction of qubits have an echo T2 that reaches at least 80 % of the 2T1 limit?",
+      ["fewer than a quarter", "a quarter to 60 %", "more than 60 %"], P.bucketOf(fracE, [{ hi: 0.25 }, { lo: 0.25, hi: 0.6 }, { lo: 0.6 }]),
+      () => `${phPct(fracE)} of ${echo.length} echo values reach 80 % of 2T1. Even with an echo, most qubits keep measurable pure dephasing.${both.length ? ` On the ${both.length} qubits with both, the echo lengthens T2 by a median ${phN(gain, 2)}×, a sign that much of the frequency noise is slow.` : ""}`,
+      h("div", {}, controls, chartBox, h("h3", {}, "How close to the limit"), cdfBox, stats)));
+  return box;
+}
+
+// ------------------------------------------------------------------ 3. Purcell
+
+function phPurcell() {
+  const P = QVPhysics;
+  const rows = QV.params.filter(r => P.num(r.T1_us) > 0 && P.num(r.T1_purcell_us) > 0);
+  const st = { g: 80, delta: 1500, kappa: 2, alpha: -220 };
+  const box = h("div"), chartBox = h("div"), calcOut = h("div");
+  const ratios = rows.map(r => +r.T1_us / +r.T1_purcell_us);
+  const near2 = ratios.filter(x => x > 0.5).length;
+  const draw = () => {
+    const t1p = P.purcellT1(st.g, st.delta, st.kappa);
+    // Dispersive shift of a transmon below its resonator (Koch et al. 2007): chi = g^2/D * alpha/(D + alpha), D = f_q - f_r.
+    const D = -st.delta, chi = st.g ** 2 / D * st.alpha / (D + st.alpha);
+    calcOut.replaceChildren(phStats([[`${phN(t1p, 3)} µs`, "Purcell limit T1 = (Δ/g)² / 2πκ"], [`${phN(Math.abs(chi), 3)} MHz`, "dispersive shift |χ|/2π (half the g-e shift)"],
+      [phN(2 * Math.abs(chi) / st.kappa, 2), "2χ / κ (readout is fastest near 1)"], [`${phN(1 / (2 * Math.PI * st.kappa) * 1e3, 3)} ns`, "resonator ring-down 1/κ"]]));
+    if (!rows.length) { chartBox.replaceChildren(h("p.muted", {}, "No qubit has both a T1 and a stated Purcell limit yet.")); return; }
+    const pts = rows.map(r => ({ x: +r.T1_purcell_us, y: +r.T1_us, group: sourceLabel(r.citekey), sel: selKey(r.citekey, r.device_id),
+      tip: paramTip(r, ["T1_purcell_us", "T1_us"]) + `<br><span class="tip-model">T1 is ${esc(phPct(+r.T1_us / +r.T1_purcell_us))} of its Purcell limit</span>` }));
+    const xs = pts.map(p => p.x).concat(t1p), lo = Math.min(...xs) * 0.7, hi = Math.max(...xs) * 1.4;
+    const ys = pts.map(p => p.y);
+    chartBox.replaceChildren(plot({ layers: [...phDotLayers(pts),
+      { type: "line", label: "T1 = Purcell limit", color: "var(--text)", width: 1.5, points: [{ x: lo, y: lo }, { x: hi, y: hi }] },
+      { type: "line", label: "your design's limit", color: "var(--accent)", width: 2.5, points: [{ x: t1p, y: Math.min(...ys) * 0.8 }, { x: t1p, y: Math.max(...ys) * 1.2 }] }],
+    xlabel: "Purcell limit stated by the paper (µs)", ylabel: "measured T1 (µs)", logx: true, logy: true, height: 320 }),
+    phNote("No point can sit above the black line. A point close under it is limited by its readout; far under it, something else limits T1."));
+  };
+  const s = (key, label, lo, hi, step, unit, help) => phLinSlider(label, lo, hi, step, st[key], v => `${phN(v, 4)} ${unit}`, v => { st[key] = v; draw(); }, help);
+  const calc = h("div.ph-controls.filters", {},
+    s("g", "Coupling g/2π", 5, 300, 1, "MHz", "Qubit-resonator coupling"), s("delta", "Detuning |f_r − f_q|", 100, 4000, 10, "MHz", "Resonator above the qubit"),
+    s("kappa", "Resonator linewidth κ/2π", 0.1, 20, 0.1, "MHz", "How fast the readout resonator leaks to the line"), s("alpha", "Anharmonicity α/2π", -400, -50, 5, "MHz", "Transmon anharmonicity"));
+  draw();
+  box.append(
+    h("p", {}, "To read a qubit out it is coupled to a resonator that leaks into the measurement line. The qubit then leaks through the resonator too: ",
+      "the Purcell effect, ", h("b", {}, "1/T1 = κ (g/Δ)²"), ". Stronger coupling and a faster resonator give a bigger, faster readout signal (χ and κ) but a shorter Purcell limit. ",
+      "Purcell filters break this trade-off. Set a design below and see where it would sit."),
+    phPredict("purcell", "Is readout through the resonator what limits most of these qubits' T1?",
+      ["yes, most are within a factor 2 of their Purcell limit", "no, most are far below it"], near2 / (rows.length || 1) >= 0.5 ? 0 : 1,
+      () => `${near2} of ${rows.length} qubits reach half their Purcell limit, and the median T1 is ${phPct(P.median(ratios))} of it. The Purcell limit is a design ceiling that papers usually keep well above their T1, though only ${new Set(rows.map(r => r.citekey)).size} papers state one per qubit.`,
+      h("div", {}, h("h3", {}, "Design a readout"), calc, calcOut, h("h3", {}, "Measured T1 against the Purcell limit"), chartBox)));
+  return box;
+}
+
+// ------------------------------------------------------------------ 4. TLS
+
+function phTLS() {
+  const P = QVPhysics;
+  const sweeps = {};
+  QV.points.filter(r => r.status === "current" && r.kind === "sweep" && r.x_variable === "photon_number" && /^Qi/.test(r.quantity))
+    .forEach(r => (sweeps[`${r.citekey}|${r.series_id}`] ||= []).push(r));
+  const keys = Object.keys(sweeps);
+  const st = { key: keys[0] || "", qtls0: 1e6, qother: 5e7, nc: 1, beta: 0.5, T: 10, f: 6 };
+  const box = h("div"), chartBox = h("div"), fitOut = h("div");
+  const data = () => (sweeps[st.key] || []).map(r => ({ n: +r.x, q: +r.value_si || +r.value, r })).filter(p => p.n > 0 && p.q > 0);
+  const sliders = {};
+  const draw = () => {
+    const d = data(), ns = d.map(p => p.n);
+    const lo = Math.min(1e-3, ...ns) / 3, hi = Math.max(1e7, ...ns) * 3;
+    const m = { qtls0: st.qtls0, qother: st.qother, nc: st.nc, beta: st.beta, f_GHz: st.f, T_mK: st.T };
+    const layers = [
+      { type: "dots", label: d.length ? `${sourceLabel(d[0].r.citekey)}, ${d[0].r.data_location}` : "", color: "var(--series-1)",
+        points: d.map(p => ({ x: p.n, y: p.q, sel: selKey(p.r.citekey, p.r.device_id), tip: `<b>${esc(sourceLabel(p.r.citekey))} · ${esc(p.r.device_id)}</b><br>n = ${esc(phN(p.n, 3))}, Qi = ${esc(phSci(p.q))}<br><span class="tip-muted">${esc(p.r.data_location)}</span>` })) },
+      { type: "line", label: "TLS model", color: "var(--accent)", width: 2.5, points: phLogSpace(lo, hi, 80).map(n => ({ x: n, y: P.tlsQi(n, m) })) },
+      { type: "line", label: "Q_other alone", color: "var(--muted)", dash: "3 4", width: 1, points: [{ x: lo, y: st.qother }, { x: hi, y: st.qother }] }];
+    chartBox.replaceChildren(plot({ layers, xlabel: "average photon number n in the resonator", ylabel: "internal Q", logx: true, logy: true, height: 320 }));
+  };
+  const set = (k, v) => { st[k] = v; draw(); };
+  sliders.qtls0 = phLogSlider("Q_TLS0, TLS-limited Q", 1e4, 1e9, st.qtls0, phSci, v => set("qtls0", v), "1 / (participation × TLS loss tangent)");
+  sliders.qother = phLogSlider("Q_other, every other loss", 1e5, 1e10, st.qother, phSci, v => set("qother", v), "Power-independent losses: radiation, quasiparticles, vortices, bulk dielectric");
+  sliders.nc = phLogSlider("Critical photon number n_c", 1e-3, 1e5, st.nc, v => phN(v, 3), v => set("nc", v), "Photon number where the TLS start to saturate");
+  sliders.beta = phLinSlider("Exponent β", 0.1, 1, 0.01, st.beta, v => phN(v, 2), v => set("beta", v), "0.5 for a uniform bath of TLS, smaller when TLS interact");
+  sliders.T = phLogSlider("Temperature", 5, 500, st.T, v => `${phN(v, 3)} mK`, v => set("T", v), "Thermal saturation through tanh(hf / 2kT)");
+  sliders.f = phLinSlider("Resonator frequency", 1, 12, 0.1, st.f, v => `${phN(v, 3)} GHz`, v => set("f", v));
+  const fit = () => {
+    const r = P.fitTLS(data(), { f_GHz: st.f, T_mK: st.T, beta: st.beta, fitBeta: true });
+    if (!r) { fitOut.replaceChildren(h("p.muted", {}, "Needs at least three points.")); return; }
+    Object.assign(st, { qtls0: r.qtls0, qother: r.qother, nc: r.nc, beta: r.beta });
+    ["qtls0", "qother", "nc", "beta"].forEach(k => sliders[k].set(st[k]));
+    fitOut.replaceChildren(phNote(`Least-squares fit in log Q to ${r.n} points, at the temperature and frequency set above (the series does not store them): Q_TLS0 ${phSci(r.qtls0)}, Q_other ${phSci(r.qother)}, n_c ${phN(r.nc, 3)}, β ${phN(r.beta, 2)}, rms residual ${phN(r.rms, 2)} decades. Computed here, not a value from the paper.`));
+    draw();
+  };
+  draw();
+  const d0 = data();
+  const rises = d0.length >= 2 ? d0.slice().sort((a, b) => a.n - b.n) : [];
+  const change = rises.length ? rises.at(-1).q / rises[0].q : 1;
+
+  // Q_TLS0 against Q_other, resonator by resonator, where a paper stores both.
+  const tls = {}, other = {};
+  QV.points.filter(r => r.status === "current" && r.kind === "per_device").forEach(r => {
+    const k = `${r.citekey}|${r.device_id}|${r.label}`;
+    if (r.quantity === "Q_TLS0") tls[k] = r; else if (r.quantity === "Q_other") other[k] = r;
+  });
+  const pairs = Object.keys(tls).filter(k => other[k]).map(k => ({ t: tls[k], o: other[k] }));
+  const tlsWins = pairs.filter(p => +p.t.value < +p.o.value).length;
+  const pairChart = pairs.length ? plot({ layers: [...phDotLayers(pairs.map(p => ({ x: +p.o.value, y: +p.t.value, group: words(phDev(p.t).type || "") || "resonator", sel: selKey(p.t.citekey, p.t.device_id),
+    tip: `<b>${esc(sourceLabel(p.t.citekey))} · ${esc(p.t.device_id)} · ${esc(p.t.label)}</b><br>Q_TLS0 ${esc(phSci(+p.t.value))}, Q_other ${esc(phSci(+p.o.value))}<br><span class="tip-muted">${esc(p.t.data_location)}</span>` }))),
+    { type: "line", label: "equal: TLS and other losses the same size", color: "var(--text)", width: 1.5, points: (() => { const v = pairs.flatMap(p => [+p.t.value, +p.o.value]); const lo = Math.min(...v) * 0.7, hi = Math.max(...v) * 1.4; return [{ x: lo, y: lo }, { x: hi, y: hi }]; })() }],
+  xlabel: "Q_other (power-independent loss)", ylabel: "Q_TLS0 (TLS loss at low power)", logx: true, logy: true, height: 300 }) : h("p.muted", {}, "No resonator stores both Q_TLS0 and Q_other yet.");
+
+  box.append(
+    h("p", {}, "Amorphous oxides on every surface hold two-level systems (TLS): atomic defects that absorb microwave photons. At low power and low temperature they are ready to absorb, ",
+      "so resonators and qubits lose energy to them. Drive harder, or warm up, and the TLS saturate: they can no longer absorb, and Q rises until other losses take over. ",
+      "Qubits work at the single-photon end, so the low-power Q is the one that matters."),
+    keys.length ? phPredict("tls", "As the photon number in a resonator rises from about one to millions, what happens to its internal Q?",
+      ["it rises", "it stays about the same", "it falls"], change > 1.5 ? 0 : change < 1 / 1.5 ? 2 : 1,
+      () => `Across this sweep Q changes by ${phN(change, 2)}× from the lowest to the highest photon number. Saturating the TLS removes their loss, so the low-power Q is the hard one to raise. Press Fit to find the TLS and other losses that explain the curve.`,
+      h("div", {}, h("div.ph-controls.filters", {}, keys.length > 1 ? h("label.ph-pick", {}, h("span", {}, "Power sweep"), h("select", { onchange: e => { st.key = e.target.value; draw(); } },
+        keys.map(k => h("option", { value: k }, `${sourceLabel(k.split("|")[0])} ${k.split("|")[1]}`)))) : null,
+      ...Object.values(sliders), h("button", { type: "button", onclick: fit }, "Fit the model to the points")), fitOut, chartBox)) : h("p.muted", {}, "No Qi against photon number sweep is stored yet."),
+    h("h3", {}, "Which loss dominates at low power?"),
+    pairChart,
+    pairs.length ? phNote(`${tlsWins} of ${pairs.length} resonators (${phPct(tlsWins / pairs.length)}) have Q_TLS0 below Q_other, so TLS are their largest loss at single-photon power. Both values are fits the papers report.`) : "");
+  return box;
+}
+
+// ------------------------------------------------------------------ 5. fluctuations
+
+function phFluct() {
+  const P = QVPhysics;
+  const groups = {};
+  QV.points.filter(r => r.status === "current" && r.kind === "sweep" && ["time", "repetition"].includes(r.x_variable) && +r.value > 0)
+    .forEach(r => (groups[`${r.citekey}|${r.series_id}`] ||= []).push(r));
+  const keys = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
+  const st = { key: keys[0] || "", w: 25 };
+  const box = h("div"), chartBox = h("div"), cdfBox = h("div"), stats = h("div");
+  const series = () => (groups[st.key] || []).slice().sort((a, b) => +a.x - +b.x);
+  const draw = () => {
+    const s = series();
+    if (!s.length) { chartBox.replaceChildren(h("p.muted", {}, "No repeated measurement of one qubit is stored yet.")); return; }
+    const y = s.map(r => +r.value), r0 = s[0], sp = P.spread(y), w = Math.min(st.w, y.length);
+    const roll = P.rollingMedian(y, w);
+    const xl = r0.x_variable === "time" ? `time (${r0.x_unit || ""})` : "repetition";
+    chartBox.replaceChildren(plot({ layers: [
+      { type: "dots", label: `${r0.quantity} (${s.length} measurements)`, color: "var(--series-1)", r: 2.5, opacity: 0.7,
+        points: s.map(r => ({ x: +r.x, y: +r.value, sel: selKey(r.citekey, r.device_id), tip: `<b>${esc(sourceLabel(r.citekey))} · ${esc(r.device_id)}</b><br>${esc(r.x_variable)} ${esc(phN(+r.x, 4))}: ${esc(r.quantity)} = ${esc(phN(+r.value, 4))} ${esc(r.unit)}` })) },
+      { type: "line", label: `rolling median of ${w}`, color: "var(--accent)", width: 2.5, points: s.map((r, i) => ({ x: +r.x, y: roll[i] })) },
+      { type: "line", label: "median of all", color: "var(--text)", dash: "4 4", width: 1, points: [{ x: +s[0].x, y: sp.median }, { x: +s.at(-1).x, y: sp.median }] }],
+    xlabel: xl, ylabel: `${r0.quantity} (${r0.unit})`, logy: false, height: 300 }),
+    phNote(`${sourceLabel(r0.citekey)}, ${r0.data_location}. ${words(r0.type || "")}${r0.base_metal ? ", " + r0.base_metal : ""}.`));
+    cdfBox.replaceChildren(plot({ layers: [{ type: "line", label: "", color: "var(--series-1)", width: 2, points: P.ecdf(y.map(v => v / sp.median)) },
+      { type: "line", label: "", color: "var(--muted)", dash: "3 4", width: 1, points: [{ x: 1, y: 0 }, { x: 1, y: 1 }] }],
+    xlabel: `${r0.quantity} / its median`, ylabel: "fraction at or below", logy: false, height: 220, selectHint: false }));
+    stats.replaceChildren(phStats([[`${phN(sp.min, 3)} to ${phN(sp.max, 3)}`, `range of ${r0.quantity} (${r0.unit})`], [`${phN(sp.ratio, 2)}×`, "largest over smallest"],
+      [`${phN(sp.cv * 100, 2)} %`, "coefficient of variation"], [`${phPct(sp.p05)} to ${phPct(sp.p95)}`, "of the median holds 90 % of single measurements"]]));
+  };
+  const controls = h("div.ph-controls.filters", {},
+    keys.length > 1 ? h("label.ph-pick", {}, h("span", {}, "Series"), h("select", { onchange: e => { st.key = e.target.value; draw(); } },
+      keys.map(k => { const r = groups[k][0]; return h("option", { value: k }, `${sourceLabel(r.citekey)} ${r.series_id}: ${r.quantity} against ${r.x_variable} (${groups[k].length})`); }))) : null,
+    phLinSlider("Rolling-median window", 1, 101, 2, st.w, v => `${v} points`, v => { st.w = v; draw(); }));
+  draw();
+  const first = keys.length ? P.spread(groups[keys[0]].map(r => +r.value)) : null;
+
+  // Headline against typical: devices that report both a best value and a typical one for T1.
+  const BEST = ["best", "max", "max_single"], TYP = ["median", "mean", "time_avg"];
+  const per = {};
+  QV.meas.filter(r => r.quantity === "T1" && +r.value_si > 0).forEach(r => {
+    const k = selKey(r.citekey, r.device_id), e = (per[k] ||= { r, best: 0, typ: 0 });
+    if (BEST.includes(r.statistic)) e.best = Math.max(e.best, +r.value_si);
+    if (TYP.includes(r.statistic)) e.typ = Math.max(e.typ, +r.value_si);
+  });
+  const hv = Object.values(per).filter(e => e.best && e.typ && e.best >= e.typ).map(e => ({ ...e, ratio: e.best / e.typ })).sort((a, b) => b.ratio - a.ratio);
+  const headline = hv.length >= 3 ? h("div", {}, h("h3", {}, "Headline against typical"),
+    h("p", {}, `${hv.length} devices report both a best (or maximum) T1 and a typical one (median, mean or time average). The best is a median ${phN(P.median(hv.map(e => e.ratio)), 2)}× the typical value, and up to ${phN(hv[0].ratio, 2)}×.`),
+    plot({ layers: [{ type: "dots", color: "var(--series-2)", label: "", points: hv.map((e, i) => ({ x: e.ratio, y: e.typ * 1e6, sel: selKey(e.r.citekey, e.r.device_id),
+      tip: `<b>${esc(sourceLabel(e.r.citekey))} · ${esc(e.r.device_id)}</b><br>best ${esc(phN(e.best * 1e6, 3))} µs, typical ${esc(phN(e.typ * 1e6, 3))} µs<br>${esc(words(e.r.type || ""))}, ${esc(e.r.base_metal || "")}` })) }],
+    xlabel: "best T1 / typical T1", ylabel: "typical T1 (µs)", logx: false, logy: true, height: 260 }),
+    phNote("When you compare papers, compare like with like: Explore and Compare show each value's statistic.")) : "";
+
+  box.append(
+    h("p", {}, "T1 is not a fixed property of a qubit. TLS defects drift in and out of resonance with it, quasiparticles come and go, and cosmic rays leave bursts of loss. ",
+      "Measured again and again, one qubit gives a distribution of T1. A paper's single number can be the best, the median, the mean or one measurement, and these differ."),
+    keys.length ? phPredict("fluct", "Measured over and over, how much larger is this qubit's largest value than its smallest?",
+      ["less than 1.5×", "1.5× to 3×", "more than 3×"], P.bucketOf(first.ratio, [{ hi: 1.5 }, { lo: 1.5, hi: 3 }, { lo: 3 }]),
+      () => `${phN(first.ratio, 2)}× over ${first.n} measurements. A single T1 measured on a good or a bad day can differ by that much, with nothing changed on the chip.`,
+      h("div", {}, controls, chartBox, cdfBox, stats)) : h("p.muted", {}, "No repeated measurement is stored yet."),
+    headline);
+  return box;
+}
+
+// ------------------------------------------------------------------ 6. progress
+
+function phProgress(by) {
+  const P = QVPhysics, QT = QUBIT_TYPES();
+  const best = {};
+  const consider = (r, v) => {
+    if (!QT.includes(r.type) || !(v > 0) || !QV.sourceMap[r.citekey]?.year) return;
+    if (!best[r.citekey] || v > best[r.citekey].v) best[r.citekey] = { r, v };
+  };
+  QV.meas.filter(r => r.quantity === "T1").forEach(r => consider(r, +r.value_si * 1e6));
+  QV.points.filter(r => r.status === "current" && r.kind === "per_device" && r.quantity === "T1").forEach(r => consider(r, +r.value_si * 1e6));
+  const all = Object.values(best).map(({ r, v }) => ({ x: +QV.sourceMap[r.citekey].year, y: v, r }));
+  const years = all.map(p => p.x);
+  const st = { from: Math.min(...years), fitTo: "frontier", by };
+  const box = h("div"), chartBox = h("div"), stats = h("div");
+  const fitOf = () => { const use = all.filter(p => p.x >= st.from); return P.doubling(st.fitTo === "frontier" ? P.frontier(use) : use); };
+  const draw = () => {
+    const fr = P.frontier(all), d = fitOf();
+    const pts = all.map(p => ({ x: p.x, y: p.y, group: PH_COLOR_BY[st.by][1](p.r), sel: selKey(p.r.citekey, p.r.device_id),
+      tip: `<b>${esc(sourceLabel(p.r.citekey))}</b><br>best stored T1 ${esc(phN(p.y, 3))} µs (${esc(p.r.statistic || p.r.kind)})<br>${esc(words(p.r.type || ""))}, ${esc(p.r.base_metal || "")}${p.r.substrate ? " on " + esc(niceMaterial(p.r.substrate)) : ""}` }));
+    const x0 = Math.min(...years), x1 = Math.max(...years);
+    chartBox.replaceChildren(plot({ layers: [...phDotLayers(pts),
+      { type: "line", label: "record so far", color: "var(--text)", width: 1.5, points: fr.flatMap((p, i) => [...(i ? [{ x: p.x, y: fr[i - 1].y }] : []), { x: p.x, y: p.y }]).concat([{ x: x1, y: fr.at(-1).y }]) },
+      ...(d ? [{ type: "line", label: `exponential fit from ${st.from}: doubles every ${phN(d.years, 2)} years`, color: "var(--accent)", width: 2.5, dash: "6 4",
+        points: [{ x: Math.max(x0, st.from), y: d.at(Math.max(x0, st.from)) }, { x: x1, y: d.at(x1) }] }] : [])],
+    xlabel: "publication year", ylabel: "best qubit T1 in the paper (µs)", logy: true, height: 340 }),
+    phNote("One dot per paper: the largest T1 it reports for a qubit, as stored. Papers in Q-Vault are a curated set, not every paper, so read the fit as a trend in this collection."));
+    stats.replaceChildren(phStats([[`${phN(fr.at(-1).y, 3)} µs`, `record in Q-Vault (${sourceLabel(fr.at(-1).r.citekey)}, ${fr.at(-1).x})`],
+      d ? [`${phN(d.years, 2)} years`, `doubling time of the ${st.fitTo === "frontier" ? "record" : "per-paper best"} since ${st.from}`] : null,
+      d ? [`${phN(2 ** (d.slope * 10), 3)}×`, "gain per decade at that rate"] : null, [all.length, "papers with a qubit T1"]]));
+  };
+  const yrs = [...new Set(years)].sort();
+  const controls = h("div.ph-controls.filters", {},
+    h("label.ph-pick", {}, h("span", {}, "Fit to"), phSeg([["frontier", "Record so far"], ["all", "Every paper's best"]], st.fitTo, v => { st.fitTo = v; draw(); }, "Fit to")),
+    h("label.ph-pick", {}, h("span", {}, "Fit from year"), h("select", { onchange: e => { st.from = +e.target.value; draw(); } }, yrs.slice(0, -2).map(y => h("option", { value: y }, y)))),
+    phColorPick(st.by, v => { st.by = v; draw(); }));
+  draw();
+  const d0 = fitOf();
+  box.append(
+    h("p", {}, "Transmon T1 has grown from a few microseconds in the first transmons (2007 and 2008) to around a millisecond today, through better materials, cleaner surfaces, 3D cavities and better shielding. ",
+      "A straight line on a log axis is exponential growth. Fit it and read off the doubling time; then start the fit later and see whether progress is speeding up or slowing down."),
+    d0 ? phPredict("progress", "In this collection, about how many years does it take for the record qubit T1 to double?",
+      ["about a year or less", "two to four years", "more than four years"], P.bucketOf(d0.years, [{ hi: 1.5 }, { lo: 1.5, hi: 4.5 }, { lo: 4.5 }]),
+      () => `A fit to the record since ${st.from} doubles every ${phN(d0.years, 2)} years. Colour by base metal to see which materials set the recent records.`,
+      h("div", {}, controls, chartBox, stats)) : h("div", {}, controls, chartBox, stats));
+  return box;
+}
+
+// ------------------------------------------------------------------ 7. pattern hunt
+
+function phHunt(by, params) {
+  const P = QVPhysics, QT = QUBIT_TYPES();
+  const qubits = QV.params.filter(r => QT.includes(r.type));
+  const stored = Object.keys(PARAM_LABELS).filter(c => qubits.filter(r => P.num(r[c]) != null).length >= 5);
+  const vars = [...stored.map(c => ({ id: c, label: paramHead(c), long: PARAM_LABELS[c][2], f: r => P.num(r[c]), computed: false })),
+    ...Object.entries(P.DERIVED).map(([id, d]) => ({ id, label: d.label + (d.unit ? ` (${d.unit})` : ""), long: d.how, f: d.f, computed: true }))]
+    .filter(v => qubits.filter(r => v.f(r) != null).length >= 5);
+  const byId = Object.fromEntries(vars.map(v => [v.id, v]));
+  const st = { x: byId[params.get("hx")] ? params.get("hx") : "f01_GHz", y: byId[params.get("hy")] ? params.get("hy") : "T1_us", by };
+  const box = h("div"), chartBox = h("div"), stats = h("div"), sel = {};
+  const IDEAS = [["f01_GHz", "T1_us", "Does T1 fall with frequency?"], ["T1_us", "T2E_over_2T1", "Do longer-lived qubits dephase less?"],
+    ["detuning", "T1_us", "Do qubits far from their readout live longer?"], ["f01_GHz", "tan_eff", "Is the loss tangent the same at every frequency?"],
+    ["T1_us", "T2R_us", "How does Ramsey T2 follow T1?"], ["EJ_over_EC", "T2E_us", "Does EJ/EC matter for echo T2?"]].filter(([a, b]) => byId[a] && byId[b]);
+  const draw = () => {
+    setParams({ hx: st.x, hy: st.y });
+    const X = byId[st.x], Y = byId[st.y];
+    const rows = qubits.map(r => ({ r, x: X.f(r), y: Y.f(r) })).filter(p => p.x != null && p.y != null && Number.isFinite(p.x) && Number.isFinite(p.y));
+    if (rows.length < 3) { chartBox.replaceChildren(h("p.muted", {}, "Fewer than three qubits hold both values.")); stats.replaceChildren(); return; }
+    const pos = v => rows.every(p => p[v] > 0), wide = v => pos(v) && Math.max(...rows.map(p => p[v])) / Math.min(...rows.map(p => p[v])) > 30;
+    const lx = wide("x"), ly = wide("y");
+    const pts = rows.map(p => ({ x: p.x, y: p.y, group: PH_COLOR_BY[st.by][1](p.r), sel: selKey(p.r.citekey, p.r.device_id),
+      tip: paramTip(p.r, [st.x, st.y].filter(c => PARAM_LABELS[c])) + ((X.computed || Y.computed) ? `<br><span class="tip-model">${X.computed ? esc(X.label) + " = " + esc(phN(p.x, 3)) + " " : ""}${Y.computed ? esc(Y.label) + " = " + esc(phN(p.y, 3)) : ""} (computed)</span>` : "") }));
+    const tx = lx ? Math.log10 : v => v, ty = ly ? Math.log10 : v => v;
+    const ts = QVAnalyze.theilSen(rows.map(p => tx(p.x)), rows.map(p => ty(p.y)));
+    const xs = rows.map(p => p.x), xa = Math.min(...xs), xb = Math.max(...xs);
+    const line = ts ? [xa, xb].map(xv => { const yv = ts.intercept + ts.slope * tx(xv); return { x: xv, y: ly ? 10 ** yv : yv }; }) : [];
+    chartBox.replaceChildren(plot({ layers: [...phDotLayers(pts), ...(ts ? [{ type: "line", label: "Theil-Sen trend, all papers pooled", color: "var(--accent)", width: 2, dash: "6 4", points: line }] : [])],
+      xlabel: X.label + (X.computed ? " (computed)" : ""), ylabel: Y.label + (Y.computed ? " (computed)" : ""), logx: lx, logy: ly, height: 340 }));
+    const pooled = QVAnalyze.spearman(rows.map(p => p.x), rows.map(p => p.y));
+    const per = {};
+    rows.forEach(p => (per[p.r.citekey] ||= []).push(p));
+    const within = Object.values(per).filter(v => v.length >= 5).map(v => QVAnalyze.spearman(v.map(p => p.x), v.map(p => p.y))).filter(s => s && Number.isFinite(s.rho));
+    const wMed = P.median(within.map(s => s.rho));
+    const agree = within.length && Number.isFinite(pooled?.rho) ? within.filter(s => Math.sign(s.rho) === Math.sign(pooled.rho)).length : 0;
+    stats.replaceChildren(phStats([[rows.length, `qubits from ${Object.keys(per).length} papers`],
+      [pooled && Number.isFinite(pooled.rho) ? phN(pooled.rho, 2) : "n/a", `Spearman ρ, all pooled${pooled && Number.isFinite(pooled.p) ? ` (p = ${phN(pooled.p, 2)})` : ""}`],
+      within.length ? [phN(wMed, 2), `median ρ inside the ${within.length} papers with 5 or more qubits`] : null,
+      within.length ? [`${agree} of ${within.length}`, "papers whose own trend has the pooled sign"] : null]),
+      within.length && Number.isFinite(pooled?.rho) && Math.sign(wMed) !== Math.sign(pooled.rho) && Math.abs(pooled.rho) > 0.2
+        ? h("p.notice", {}, h("b", {}, "Pooled and within-paper trends disagree. "), "The pooled trend is likely made by differences between labs or eras (Simpson's paradox), not by the variable itself. Colour by paper to see it.")
+        : phNote("A pooled trend mixes labs, materials and years. Trust it more when the papers' own trends point the same way. ρ is a rank correlation: 1 or −1 is a perfectly monotonic relation, 0 none."));
+    Object.entries(sel).forEach(([k, s]) => { s.value = st[k]; });
+  };
+  const pick = k => (sel[k] = h("select", { onchange: e => { st[k] = e.target.value; draw(); } },
+    h("optgroup", { label: "Stored values" }, vars.filter(v => !v.computed).map(v => h("option", { value: v.id, selected: v.id === st[k], title: v.long }, `${v.label}, ${v.long}`))),
+    h("optgroup", { label: "Computed from stored values" }, vars.filter(v => v.computed).map(v => h("option", { value: v.id, selected: v.id === st[k], title: v.long }, `${v.label}: ${v.long}`)))));
+  draw();
+  box.append(
+    h("p", {}, "Pick any two quantities of the qubits in Q-Vault, stored or computed from stored values, and look for a pattern. ",
+      "The page reports the trend over all papers together and inside each paper, because a trend across labs can come from how each lab works rather than from the physics."),
+    h("div.chips", {}, h("span.muted", {}, "Ideas: "), IDEAS.map(([a, b, t]) => h("button.chip", { type: "button", onclick: () => { st.x = a; st.y = b; draw(); } }, t))),
+    h("div.ph-controls.filters", {}, h("label.ph-pick", {}, h("span", {}, "x"), pick("x")), h("label.ph-pick", {}, h("span", {}, "y"), pick("y")),
+      h("button.secondary", { type: "button", onclick: () => { [st.x, st.y] = [st.y, st.x]; draw(); } }, "Swap axes"),
+      phColorPick(st.by, v => { st.by = v; draw(); })),
+    chartBox, stats);
+  return box;
+}
+
+// ------------------------------------------------------------------ page
+
+route("physics", (main, _args, params) => {
+  const by = PH_COLOR_BY[params.get("by")] ? params.get("by") : "metal";
+  const section = (id, title, body) => h("section.ph-section", { id: `ph-${id}` }, h("h2", { id }, title), body);
+  const parts = { loss: () => phLoss(by), dephasing: () => phDephasing(by), purcell: phPurcell, tls: phTLS, fluctuations: phFluct, progress: () => phProgress(by), hunt: () => phHunt(by, params) };
+  main.append(
+    h("h1", {}, "Physics of the data"),
+    h("p.lede", {}, "What sets the coherence of a superconducting qubit, shown with the numbers in Q-Vault. Each section explains one piece of physics, lets you drive its model, ",
+      "asks you to predict what the data show, then reveals the data and the pattern in it. Model curves and derived numbers are computed in your browser and are never stored."),
+    ...PH_SECTIONS.map(([id, t]) => {
+      try { return section(id, t, parts[id]()); } catch (err) { console.error(err); return section(id, t, h("div.notice.error", {}, "This section failed to draw: ", String(err))); }
+    }));
+});

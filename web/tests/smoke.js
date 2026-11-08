@@ -19,7 +19,8 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   "#/analyze", "#/analyze?q=T1&v=piranha_clean&conf=1", "#/analyze?cv=film_thickness_nm&cq=T1", "#/analyze?tab=groups",
   "#/analyze?tab=groups&q=Q&by=fab_substrate_preparation&weight=paper&showNS=1", "#/analyze?tab=groups&src=best&by=year",
   "#/analyze?tab=setups", "#/analyze?tab=setups&cell=hemt|4K&find=LNF&x=count&y=T_eff_mK", "#/parameters?sel=1", "#/search", "#/search?q=tantalum%20sapphire", "#/search?q=zzzz", "#/tour/nope", "#/setups?find=HEMT", "#/fablab?key=wang2021transmon&dev=D1&step=8",
-  "#/analyze?v=film_thickness_nm", "#/python"];
+  "#/analyze?v=film_thickness_nm", "#/python",
+  "#/physics", "#/physics?by=substrate&hx=detuning&hy=T1_us", "#/physics?hx=nope"];
 
 (async () => {
   const browser = await chromium.launch();

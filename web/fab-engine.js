@@ -51,8 +51,60 @@
     return { area: w1 * w2, shadowsOther1: s > w2, shadowsOther2: s > w1, shift: s };
   }
 
+  // Line-of-sight deposition in a 2D cross-section. Evaporation from a distant source is a parallel beam: metal lands
+  // on the first surface each ray meets, whatever it is. rects are solid blocks {x, y, w, h, kind} with y up (kind
+  // "resist" is removed at lift-off, anything else stays). A beam tilted by thetaDeg from the vertical, travelling
+  // towards +x for theta > 0, carries a film of nominal thickness t (measured normal to the beam). A horizontal
+  // surface gets t cos(theta), a wall facing the beam t sin(theta).
+  // Returns the deposited strips [{edge, x0, y0, x1, y1, thick, on}] with on = "floor" (stays), "top" (on top of a
+  // resist, lifted off) or "wall" (on a resist sidewall, lifted off), "solid-wall" (wall of a block that stays), and
+  // the cross-section area of metal in each class within [xa, xb].
+  function lineOfSight(rects, thetaDeg, { t = 1, xa, xb, n = 1200 } = {}) {
+    const th = thetaDeg * Math.PI / 180, dx = Math.sin(th), dy = -Math.cos(th);
+    const top = Math.max(...rects.map(r => r.y + r.h)) + 1;
+    // Rays enter along a horizontal line far enough out that every surface of [xa, xb] can be reached.
+    const span = (top - Math.min(...rects.map(r => r.y))) * Math.abs(Math.tan(th));
+    const lo = xa - (dx > 0 ? span : 0) - 1, hi = xb + (dx < 0 ? span : 0) + 1, step = (hi - lo) / n;
+    const hits = [];
+    for (let i = 0; i < n; i++) {
+      const sx = lo + (i + 0.5) * step;
+      let best = null;
+      rects.forEach((r, ri) => {
+        // Top face y = r.y + r.h.
+        const tt = (r.y + r.h - top) / dy, xt = sx + dx * tt;
+        if (tt > 0 && xt >= r.x && xt <= r.x + r.w && (!best || tt < best.t)) best = { t: tt, ri, face: "top", pos: xt };
+        // The side facing the beam.
+        if (Math.abs(dx) > 1e-9) {
+          const xf = dx > 0 ? r.x : r.x + r.w, ts = (xf - sx) / dx, ys = top + dy * ts;
+          if (ts > 0 && ys >= r.y && ys <= r.y + r.h && (!best || ts < best.t)) best = { t: ts, ri, face: dx > 0 ? "left" : "right", pos: ys };
+        }
+      });
+      if (best) hits.push(best);
+    }
+    // Merge consecutive rays that land on the same face into strips (rays are in order across the beam, so a run of
+    // rays on one face is one continuous strip).
+    const strips = [], area = { floor: 0, top: 0, wall: 0, "solid-wall": 0 };
+    const half = hh => (hh.face === "top" ? step / 2 : step / Math.abs(Math.tan(th)) / 2);
+    hits.forEach(hh => {
+      const r = rects[hh.ri], resist = r.kind === "resist";
+      const on = hh.face === "top" ? (resist ? "top" : "floor") : (resist ? "wall" : "solid-wall");
+      const edge = `${hh.ri}:${hh.face}`, last = strips[strips.length - 1];
+      if (last && last.edge === edge) { last.lo = Math.min(last.lo, hh.pos - half(hh)); last.hi = Math.max(last.hi, hh.pos + half(hh)); }
+      else strips.push({ edge, face: hh.face, ri: hh.ri, on, thick: hh.face === "top" ? t * Math.cos(th) : t * Math.abs(Math.sin(th)), lo: hh.pos - half(hh), hi: hh.pos + half(hh) });
+      const xEdge = hh.face === "top" ? hh.pos : hh.face === "left" ? r.x : r.x + r.w;
+      if (xEdge >= xa && xEdge <= xb) area[on] += t * step * Math.cos(th);   // each ray carries the same metal
+    });
+    strips.forEach(st => {
+      const r = rects[st.ri];
+      if (st.face === "top") Object.assign(st, { x0: Math.max(st.lo, r.x), x1: Math.min(st.hi, r.x + r.w), y0: r.y + r.h, y1: r.y + r.h });
+      else { const x = st.face === "left" ? r.x : r.x + r.w; Object.assign(st, { x0: x, x1: x, y0: Math.max(st.lo, r.y), y1: Math.min(st.hi, r.y + r.h) }); }
+    });
+    const total = area.floor + area.top + area.wall + area["solid-wall"];
+    return { strips, area, total, kept: total ? (area.floor + area["solid-wall"]) / total : 0 };
+  }
+
   const api = { e, hPl, hbar, kB, Phi0, gapFromTc, gap_ueV, icFromRn, ejGHzFromIc, ejGHzFromRn, rnFromEjGHz, ecGHzFromC, cFromEcGHz,
-    icRnProduct_uV, rnFromRA, freqSpreadFromRnSpread, freqShiftFromRnChange, shadowShift, dolanOverlap, manhattan };
+    icRnProduct_uV, rnFromRA, freqSpreadFromRnSpread, freqShiftFromRnChange, shadowShift, dolanOverlap, manhattan, lineOfSight };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QVFab = api;
 })(typeof window !== "undefined" ? window : globalThis);

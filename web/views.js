@@ -5,9 +5,28 @@ const TIER_TEXT = { A: "raw data refit", B: "full text", C: "digitized figure", 
 const tierBadge = t => h(`span.badge.tier-${esc(t || "x")}`, { title: TIER_TEXT[t] || "" }, `Tier ${t || "?"}`);
 const paperLink = key => h("a", { href: `#/paper/${encodeURIComponent(key)}` }, key);
 
+// A stored value as text: one notation for value and uncertainty (both scientific when either is small or large), and
+// µs instead of "us".
+function valueText(r) {
+  const v = Number(r.value), u = r.uncertainty !== "" && r.uncertainty != null ? Number(r.uncertainty) : null;
+  const sci = [v, u].some(x => x != null && x !== 0 && (Math.abs(x) < 1e-2 || Math.abs(x) >= 1e5));
+  const f = x => (sci ? x.toExponential(2).replace("e+", "e") : fmt(x));
+  const unit = r.unit === "1" ? "" : r.unit === "us" ? "µs" : r.unit;
+  return `${r.qualifier || ""}${Number.isFinite(v) ? f(v) : r.value}${u != null && Number.isFinite(u) ? " ± " + f(u) : ""}${unit ? " " + unit : ""}`;
+}
+
 function sourceLabel(key) {
   const s = QV.sourceMap[key];
-  return s ? `${s.first_author.replace(/^and /, "")} ${s.year}` : key;
+  if (!s) return key;
+  // Two papers with the same first author and year get a and b (in citekey order), so "Wang 2022a" and "Wang 2022b"
+  // are never confused.
+  if (!QV._labelSuffix) {
+    const by = {};
+    QV.sources.forEach(x => (by[`${x.first_author.replace(/^and /, "")} ${x.year}`] ||= []).push(x.citekey));
+    QV._labelSuffix = {};
+    Object.values(by).filter(ks => ks.length > 1).forEach(ks => ks.sort().forEach((k, i) => { QV._labelSuffix[k] = "abcdefgh"[i]; }));
+  }
+  return `${s.first_author.replace(/^and /, "")} ${s.year}${QV._labelSuffix[key] || ""}`;
 }
 
 // A sortable table. cols are [key, label, render?]. Rows beyond `limit` sit behind a "show all" button.
@@ -84,7 +103,7 @@ route("home", main => {
       card("chip", "Qubits and fabrication", "Which qubits people measure, what they are made of, and every recorded process step from substrate to package.", "#/fabrication"),
       card("chip", "Fab Lab: how chips and junctions are made", "Walk through a chip's fabrication step by step from a real paper, shadow-evaporate a junction, and turn its room-temperature resistance into EJ and a qubit frequency.", "#/fablab"),
       card("wave", "Qubit energy levels", "Explore transmon and fluxonium spectra from EJ, EC and EL with the scqubits Hamiltonians, and compare the model with stored devices.", "#/levels"),
-      card("wave", "Physics of the data", "Predict what the data show, then see it: loss tangents, dephasing, Purcell limits, TLS saturation, T1 fluctuations and how fast coherence improves. Hunt for your own patterns.", "#/physics"),
+      card("wave", "Physics of the data: what limits qubit lifetime", "Predict what the data show, then see it: loss tangents, dephasing, Purcell limits, TLS saturation, T1 fluctuations and how fast coherence improves. Hunt for your own patterns.", "#/physics"),
       card("fridge", "Measurement setups", "Every recorded cryostat wiring drawn the same way: attenuation, filters, isolators and amplifiers per line.", "#/setups"),
       card("wave", "Simulate an experiment", "Turn a stored T1, T2 or Q into a synthetic decay, Ramsey trace or resonator sweep, and fit it.", "#/simulate"),
       card("sql", "Ask in SQL", "Run the saved queries or your own SQL against the whole database, right in the browser.", "#/sql"),
@@ -271,10 +290,12 @@ route("paper", (main, [key]) => {
     h("h2", {}, "Headline values"),
     meas.length ? table(meas, [
       ["device_id", "Device"], ["quantity", "Quantity"],
-      ["value_si", "Value", r => `${r.qualifier || ""}${fmt(r.value)}${r.uncertainty ? " ± " + fmt(r.uncertainty) : ""} ${r.unit === "1" ? "" : r.unit}`],
+      ["value_si", "Value", r => valueText(r)],
       ["statistic", "Statistic"], ["data_location", "Where"], ["source_version", "Version"], ["status", "Status"],
-      ["notes", "Notes", r => h("small", {}, r.notes)],
-      ["", "", r => { const l = simLink(r); return l ? h("a.chip", { href: l, title: "Make a synthetic trace from this value and fit it" }, "Simulate") : ""; }]]) : h("p.muted", {}, "No numbers extracted yet."));
+      ["notes", "Notes", r => r.notes || ""],
+      ["", "", r => { const l = simLink(r);
+        const rep = h("a.chip", { href: `#/report?${new URLSearchParams({ source: key, value: `${r.device_id} ${r.quantity} = ${valueText(r)} (${r.statistic}): `, location: r.data_location || "" })}`, title: "Report a problem with this value" }, "Report");
+        return h("span.row-actions", {}, l ? h("a.chip", { href: l, title: "Make a synthetic trace from this value and fit it" }, "Simulate") : null, rep); }]]) : h("p.muted", {}, "No numbers extracted yet."));
 
   const series = rec.series || [];
   if (series.length) {
@@ -497,7 +518,7 @@ route("suggest", (main, _args, params) => {
     if (!kind) { result.replaceChildren(h("div.notice.error", {}, "That does not look like a DOI, an arXiv ID or a link containing one.")); return; }
     const hit = findWork(kind, id);
     if (hit?.where === "qvault") {
-      result.replaceChildren(h("div.notice", {}, `Q-Vault already has this paper as `, paperLink(hit.entry.key), ". To correct or add numbers, ", h("a", { href: `#/edit/${hit.entry.key}` }, "edit its record"), "."));
+      result.replaceChildren(h("div.notice", {}, "Q-Vault already has this paper: ", h("a", { href: `#/paper/${encodeURIComponent(hit.entry.key)}` }, h("b", {}, plainBib(hit.entry.fields?.title || "") || hit.entry.key)), ` (${sourceLabel(hit.entry.key)}). To correct or add numbers, `, h("a", { href: `#/edit/${hit.entry.key}` }, "edit its record"), " or ", h("a", { href: `#/report?source=${encodeURIComponent(hit.entry.key)}` }, "report a wrong number"), "."));
       return;
     }
     if (hit?.where === "candidates") {
@@ -508,11 +529,14 @@ route("suggest", (main, _args, params) => {
     const cli = `python scripts/suggest.py ${id} --note "${(fd.data || "").replace(/"/g, "'")}"`;
     result.replaceChildren(h("div.notice.ok", {},
       h("p", {}, h("b", {}, `${kind === "doi" ? "DOI" : "arXiv"} ${id}`), " is not in Q-Vault or the intake queue yet."),
-      h("p", {}, "The button opens a pre-filled suggestion on GitHub. Submitting it there lets the suggestion bot look the paper up and add it to the intake batch, the same as ", h("code", {}, "scripts/suggest.py"), "."),
+      h("p", {}, "Send it on GitHub or by email. A curator adds it to the reading queue, reads the paper from an open copy and replies; on GitHub you can follow progress on the issue."),
+      h("p.small.muted", {}, "Q-Vault reads only open versions: arXiv, or a published version under a Creative Commons license. If your paper is paywalled, an arXiv version lets us include it."),
       h("div.actions", {},
         h("a.button", { href: url, target: "_blank", rel: "noopener" }, "Submit on GitHub"),
-        QV_CONFIG.googleFormURL ? h("a.button.secondary", { href: QV_CONFIG.googleFormURL, target: "_blank", rel: "noopener" }, "No GitHub account? Use the Google Form") : null),
-      h("details", {}, h("summary", {}, "Command-line equivalent"), h("pre.code", {}, cli))));
+        h("a.button.secondary", { href: mailtoURL(`Q-Vault paper suggestion: ${id}`, { Paper: fd.identifier.trim(), "Data it reports": fd.data, "Raw data or dataset": fd.dataset, "Author?": fd.author, Notes: fd.notes }) }, "Email the suggestion instead"),
+        QV_CONFIG.googleFormURL ? h("a.button.secondary", { href: QV_CONFIG.googleFormURL, target: "_blank", rel: "noopener" }, "Use the Google Form") : null),
+      githubNote(),
+      h("details", {}, h("summary", {}, "For contributors with a local clone"), h("pre.code", {}, cli))));
   };
   main.append(h("h1", {}, "Suggest a paper"),
     h("p.muted", {}, "Point Q-Vault at a paper with superconducting qubit or resonator coherence or loss data. The check below runs on your computer against the current bibliography and intake queue."),
@@ -522,6 +546,13 @@ route("suggest", (main, _args, params) => {
 
 // ------------------------------------------------------------------ Report a data problem
 
+// A mailto link carrying a form's text, for people without a GitHub account (or without access to the repository).
+function mailtoURL(subject, fields) {
+  const body = Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n\n");
+  return `mailto:${QV_FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+const githubNote = () => h("p.small.muted.gh-note", {}, "The GitHub button needs a free GitHub account. No account, or rather not post publicly? Use the email button: it opens your email with the same text, addressed to the Q-Vault lead.");
+
 route("report", (main, _args, params) => {
   const src = params.get("source") || "";
   const form = h("form.stack", { onsubmit: e => {
@@ -529,11 +560,14 @@ route("report", (main, _args, params) => {
     const fd = Object.fromEntries(new FormData(form));
     window.open(issueURL("report-data-problem.yml", fd, `Data: ${fd.source}`), "_blank", "noopener");
   } },
-  h("label", {}, "Citekey, DOI or arXiv ID", h("input", { name: "source", required: true, value: src, list: "citekeys" })),
+  h("label", {}, "Paper (required): its Q-Vault key, DOI or arXiv ID", h("input", { name: "source", required: true, value: src, list: "citekeys", placeholder: "for example place2020new, as shown on the paper's page" })),
   h("datalist", { id: "citekeys" }, QV.sources.map(s => h("option", { value: s.citekey }))),
-  h("label", {}, "Which value, and what is wrong?", h("textarea", { name: "value", rows: 3, required: true, placeholder: "Quantity, device and the stored value, and what the paper says instead" })),
-  h("label", {}, "Where in the paper", h("input", { name: "location", required: true, placeholder: "Table I of the published version, or Fig. 2b of arXiv v2" })),
-  h("div.actions", {}, h("button", { type: "submit" }, "Open the report on GitHub")));
+  h("label", {}, "Which value, and what is wrong? (required)", h("textarea", { name: "value", rows: 3, required: true, placeholder: "Quantity, device and the stored value, and what the paper says instead" }, params.get("value") || "")),
+  h("label", {}, "Where in the paper (required)", h("input", { name: "location", required: true, value: params.get("location") || "", placeholder: "Table I of the published version, or Fig. 2b of arXiv v2" })),
+  h("div.actions", {}, h("button", { type: "submit" }, "Open the report on GitHub"),
+    h("button.secondary", { type: "button", onclick: () => { if (!form.reportValidity()) return; const fd = Object.fromEntries(new FormData(form));
+      location.href = mailtoURL(`Q-Vault data report: ${fd.source}`, { Paper: fd.source, "Value and problem": fd.value, "Where in the paper": fd.location }); } }, "Email the report instead")),
+  githubNote());
   main.append(h("h1", {}, "Report a wrong number"),
     h("p.muted", {}, "A curator checks the report against the paper. If the paper supports it, the old value is marked superseded and the corrected one is added, so the history stays visible. To fix it yourself, ",
       src ? h("a", { href: `#/edit/${src}` }, "edit the record") : "edit the record", " instead."),

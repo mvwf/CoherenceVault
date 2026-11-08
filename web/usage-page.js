@@ -49,13 +49,15 @@ route("privacy", main => {
 });
 
 // Synthetic summary for #/usage?demo=1, so the page can be seen before any real data exists.
-function usageDemo() {
+function usageDemo(days = 90) {
   let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const pages = { home: 900, explore: 620, paper: 540, physics: 380, analyze: 300, compare: 260, parameters: 240, fablab: 210, figures: 180, levels: 150, sql: 90, python: 60, setups: 80, download: 70 };
   const by_day = {};
-  for (let i = 89; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); const v = Math.round(30 + 25 * r() + (i < 20 ? 15 : 0)); by_day[d] = { views: v, visits: Math.round(v / 4) }; }
-  const papers = Object.fromEntries((QV.sources || []).slice(0, 12).map((x, i) => [x.citekey, Math.round(80 / (i + 1) + 5 * r())]));
-  return { demo: true, generated: new Date().toISOString(), days: 90, events: 9200, visits: 1100, views: Object.values(pages).reduce((a, b) => a + b, 0),
+  for (let i = days - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); const v = Math.round(30 + 25 * r() + (i < 20 ? 15 : 0)); by_day[d] = { views: v, visits: Math.round(v / 4) }; }
+  // Made-up paper names, so a screenshot of the demo can never pass for real interest in real papers.
+  const papers = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`example-paper-${"abcdefghij"[i]}`, Math.round(80 / (i + 1) + 5 * r())]));
+  const k = days / 90, scale = o => Object.fromEntries(Object.entries(o).map(([a, b]) => [a, typeof b === "number" ? Math.max(1, Math.round(b * k)) : scale(b)]));
+  return { demo: true, generated: new Date().toISOString(), days, scale, events: 9200, visits: 1100, views: Object.values(pages).reduce((a, b) => a + b, 0),
     by_day, pages, devices: { desktop: 7600, touch: 1600 }, visit: { median_minutes: 4.2, median_pages: 3 },
     actions: { "explore filter": 410, "analyze filter": 220, "compare pin": 190, "explore download": 120, "sql run": 85, "search open": 300, "physics predict": 520, "parameters chart": 140, "physics chart": 260 },
     labels: { "paper view paper": papers, "explore filter quantity": { T1: 180, Q: 70, T2E: 50, tan_delta: 40, Qi_SP: 25 }, "explore filter type": { transmon: 160, resonator_cpw: 60, fluxonium: 20 },
@@ -84,10 +86,12 @@ route("usage", (main, _args, params) => {
   const draw = S => {
     const n = v => (v == null ? "n/a" : fmt(v, 3));
     const top = (obj, k = 12) => Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, k);
+    // Readable names for stored column and quantity keys ("T1_us" -> "T1 (µs)").
+    const nice = k => (typeof PARAM_LABELS !== "undefined" && PARAM_LABELS[k] ? paramHead(k) : window.QVPhysics?.DERIVED?.[k]?.label || words(k));
     const bars = (obj, label, k = 12, linkOf = null) => {
       const e = top(obj, k), max = Math.max(1, ...e.map(x => x[1]));
-      return h("div.usage-card.panel", {}, h("h3", {}, label), e.length ? h("div.usage-bars", {}, e.map(([key, v]) => h("div.usage-bar", {},
-        h("span", {}, linkOf ? linkOf(key) : words(key)), h("i", { style: `width:${v / max * 100}%` }), h("b", {}, v)))) : h("p.muted.small", {}, "Nothing yet."));
+      return h("div.usage-card.panel", {}, h("h3", {}, label, S.demo ? h("span.demo-tag", {}, " (demo)") : null), e.length ? h("div.usage-bars", {}, e.map(([key, v]) => h("div.usage-bar", {},
+        h("span", {}, linkOf && !S.demo ? linkOf(key) : nice(key)), h("i", { style: `width:${v / max * 100}%` }), h("b", {}, v)))) : h("p.muted.small", {}, "Nothing yet."));
     };
     const L = key => S.labels?.[key] || {};
     const merge = (...keys) => { const o = {}; keys.forEach(k => Object.entries(L(k)).forEach(([v, c]) => { o[v] = (o[v] || 0) + c; })); return o; };
@@ -95,7 +99,8 @@ route("usage", (main, _args, params) => {
     const pred = Object.entries(S.predict || {});
     out.replaceChildren(
       S.demo ? h("div.notice", {}, h("b", {}, "DEMO DATA. "), "Synthetic numbers generated in your browser, not real usage.") : "",
-      h("div.ph-stats", {}, [[S.visits, "visits"], [S.views, "page views"], [n(S.visit?.median_minutes), "median active minutes per visit"], [n(S.visit?.median_pages), "median pages per visit"],
+      !S.demo && S.views > 0 && S.visits < S.views / 20 ? h("p.small.muted", {}, "A visit is counted when the visitor leaves the site, so recent visits appear later than their page views.") : null,
+      h("div.ph-stats", { class: S.demo ? "ph-stats is-demo" : "ph-stats" }, [[S.visits, "visits"], [S.views, "page views"], [n(S.visit?.median_minutes), "median active minutes per visit"], [n(S.visit?.median_pages), "median pages per visit"],
         [`${Math.round((S.devices?.touch || 0) / Math.max(1, (S.devices?.touch || 0) + (S.devices?.desktop || 0)) * 100)} %`, "of events from touch screens"]].map(([v, t]) => h("div", {}, h("b", {}, v), h("span", {}, t)))),
       daysSorted.length > 1 ? plot({ layers: [
         { type: "line", label: "page views", color: "var(--series-1)", width: 2, points: daysSorted.map(d => ({ x: (Date.parse(d) - Date.parse(daysSorted[0])) / 864e5, y: S.by_day[d].views })) },
@@ -119,7 +124,12 @@ route("usage", (main, _args, params) => {
         h("p.small.muted", {}, "A low share right marks a question where intuition and the data disagree, worth a clearer explanation.")) : "",
       h("p.small.muted", {}, `Generated ${String(S.generated || "").slice(0, 10)} for the last ${S.days} days. Totals only; the collector never returns rows.`));
   };
-  if (demo) { draw(usageDemo()); return; }
+  if (demo) {   // the demo follows the chosen period too, scaled from a 90-day sample
+    const D = usageDemo(days);
+    ["events", "visits", "views"].forEach(f => { D[f] = Math.round(D[f] * days / 90); });
+    ["pages", "actions", "labels", "devices"].forEach(f => { D[f] = D.scale(D[f]); });
+    draw(D); return;
+  }
   out.append(h("p.muted", {}, "Loading the totals..."));
   fetch(`${endpoint}?summary=1&days=${days}`).then(r => r.json()).then(draw)
     .catch(() => out.replaceChildren(h("div.notice.error", {}, "Could not load the totals from the collector.")));

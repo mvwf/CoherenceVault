@@ -41,7 +41,7 @@ function paramTable(rows, { showPaper = true, limit = 50 } = {}) {
     ...(showPaper ? [["citekey", "Paper", paperCell]] : []),
     ["device_id", "Device"], ["label", "Qubit or resonator", r => r.label || h("span.muted", {}, "whole device")],
     ...cols.map(c => [c, paramHead(c), r => r[c] === "" ? "" : fmt(Number(r[c]), 4)]),
-    ["sources", "Where", r => h("small.muted", {}, r.sources)], ["", "", r => h("span.row-actions", {}, levelsLink(r), pinButton(r.citekey, r.device_id))]],
+    ["sources", "Where", r => h("small.muted", {}, r.sources)], ["", "", r => h("span.row-actions", {}, levelsLink(r), qublitzLink(r), pinButton(r.citekey, r.device_id))]],
   { limit, onRow: showPaper ? r => go(`paper/${r.citekey}`) : null, selKey: r => selKey(r.citekey, r.device_id) });
 }
 

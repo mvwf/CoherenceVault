@@ -252,7 +252,7 @@ function setupCard(key, w, s, cur, rec) {
   const nModel = (w.lines || []).flatMap(l => l.parts || []).filter(p => p.model).length;
   return h("article.setup-card", {},
     h("header", {}, h("h3", {}, `${w.id} · ${(w.lines || []).map(l => l.label || ROLE_LABEL[l.role] || l.role).join(", ")}`),
-      h("p.small.muted", {}, w.fridge || "Fridge not stated")),
+      h("p.small.muted", {}, w.fridge || "Fridge not stated"), qublitzSetupLink(key, w)),
     h("p.small.muted.diagram-hint", {}, "Hover over, tap or tab to any part, plate or line to see what it is",
       nModel ? `. A small dot marks the ${nModel} parts whose model or part number the paper gives.` : "."),
     h("div.cryostat-wrap", {}, diagram),
@@ -598,8 +598,10 @@ route("setups", (main, _args, params) => {
       oninput: e => { filter = e.target.value.toLowerCase().trim(); shownN = PAGE; setParams({ find: e.target.value.trim() }); drawGallery(); } })), grid, more);
   function drawGallery() {
     const list = setups.filter(x => !filter || filter.split(/\s+/).every(t => textOf(x).includes(t)));
-    grid.replaceChildren(...list.slice(0, shownN).map(({ key, w }) => h("a.panel.setup-thumb", { href: `#/paper/${encodeURIComponent(key)}` },
-      h("p", {}, h("b", {}, key), ` · ${w.id}`), cryostatDiagram(w, { interactive: false }))));
+    // Each tile opens its paper; the Qublitz chip sits outside that link (links cannot nest).
+    grid.replaceChildren(...list.slice(0, shownN).map(({ key, w }) => h("div.panel.setup-thumb", {},
+      h("a.setup-thumb-link", { href: `#/paper/${encodeURIComponent(key)}` }, h("p", {}, h("b", {}, key), ` · ${w.id}`), cryostatDiagram(w, { interactive: false })),
+      qublitzSetupLink(key, w))));
     more.replaceChildren(h("span.muted", {}, `Showing ${Math.min(shownN, list.length)} of ${list.length} diagrams`),
       list.length > shownN ? h("button.secondary", { type: "button", onclick: () => { shownN += PAGE; drawGallery(); } }, `Show ${Math.min(PAGE, list.length - shownN)} more`) : null,
       list.length > shownN ? h("button.link", { type: "button", onclick: () => { shownN = list.length; drawGallery(); } }, "Show all") : null);

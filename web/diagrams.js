@@ -403,7 +403,9 @@ function deviceSketch(d, { interactive = true, key = null } = {}) {
       if (geom === "merged_element") { add(capG, "rect", { x: cx - G / 2, y: cy - P / 2, width: G, height: P, class: "sk-merged" }); jx = null; }
       couple = { x: cx + G / 2 + L + 12, y: cy };
       // The dipole runs pad to pad along x, so the drive faces the outer end of the other pad.
-      drive = { x: cx - G / 2 - L - 12, y: cy, from: "left" };
+      drive = q.drive_side === "same_as_readout"   // the figure shows the drive at the readout pad: approach that pad from above
+        ? { x: cx + G / 2 + L / 2, y: cy - P / 2 - 12, from: "top" }
+        : { x: cx - G / 2 - L - 12, y: cy, from: "left" };
       dipole = { x1: cx - G / 2 - L / 2, y1: cy, x2: cx + G / 2 + L / 2, y2: cy, text: "dipole: pad to pad" };
       break;
     }
@@ -531,9 +533,15 @@ function deviceSketch(d, { interactive = true, key = null } = {}) {
   }
   if (drive && ["dedicated", "dedicated_shared"].includes(q.drive_line) && !threeD) {
     const dg = group(`<b>Drive line</b><br>${q.drive_line === "dedicated_shared" ? "A drive line shared with a neighbouring qubit. " : ""}An open-ended charge line that ends facing one end of the qubit's dipole, so its field couples to the dipole and can drive transitions. Position drawn schematically.`, "Drive line");
-    add(dg, "path", { d: `M14 ${drive.y} H${drive.x - 10}`, class: "sk-line drive" });
-    add(dg, "line", { x1: drive.x - 10, y1: drive.y - 9, x2: drive.x - 10, y2: drive.y + 9, class: "sk-line drive" });
-    add(dg, "text", { x: 18, y: drive.y - 12, class: "sk-label" }, q.drive_line === "dedicated_shared" ? "shared drive line" : "drive line");
+    if (drive.from === "top") {
+      add(dg, "path", { d: `M${drive.x} 14 V${drive.y + 2}`, class: "sk-line drive" });
+      add(dg, "line", { x1: drive.x - 9, y1: drive.y + 2, x2: drive.x + 9, y2: drive.y + 2, class: "sk-line drive" });
+      add(dg, "text", { x: drive.x + 12, y: 30, class: "sk-label" }, q.drive_line === "dedicated_shared" ? "shared drive line" : "drive line");
+    } else {
+      add(dg, "path", { d: `M14 ${drive.y} H${drive.x - 10}`, class: "sk-line drive" });
+      add(dg, "line", { x1: drive.x - 10, y1: drive.y - 9, x2: drive.x - 10, y2: drive.y + 9, class: "sk-line drive" });
+      add(dg, "text", { x: 18, y: drive.y - 12, class: "sk-label" }, q.drive_line === "dedicated_shared" ? "shared drive line" : "drive line");
+    }
   }
   // An on-chip flux line only when the record says there is one (many tunable qubits are biased by an external coil).
   const tunable = ["on_chip_line", "line_and_coil"].includes(q.flux_bias);

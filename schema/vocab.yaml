@@ -195,6 +195,7 @@ qubit_fields:
   readout_port:       {type: enum, values: [hanger, inline_transmission, reflection, other], meaning: "How the readout is measured: a resonator side-coupled to a two-port feedline (hanger), straight through (inline), or one port in reflection"}
   purcell_filter_type: {type: enum, values: [shared_quarter_wave, shared_half_wave, individual_resonator, stepped_impedance, feedline_filter, bandpass_other], meaning: Kind of Purcell filter, when there is one}
   drive_line:         {type: enum, values: [dedicated, dedicated_shared, through_feedline, through_readout_resonator, cavity_port, readout_cavity_port, none], meaning: How the qubit is driven}
+  drive_side:         {type: enum, values: [opposite_readout, same_as_readout], meaning: "For a floating qubit with a dedicated drive line: whether the drive line faces the pad opposite the readout coupler or the same pad, as the device figure shows"}
   drive_line_filter:  {type: enum, values: [none, quarter_wave, half_wave, other], meaning: A filter on the dedicated drive line}
   flux_bias:          {type: enum, values: [none, on_chip_line, global_coil, line_and_coil], meaning: "How flux reaches the loop: an on-chip line, an external coil, or both"}
   qubits_per_resonator: {type: number, meaning: "Qubits sharing one readout resonator (default 1)"}

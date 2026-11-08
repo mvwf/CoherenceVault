@@ -25,7 +25,8 @@ import fcntl
 from qvlib import LOG_DIR
 
 LOGS = {"full_pass": LOG_DIR / "full_pass.csv", "params_pass": LOG_DIR / "params_pass.csv",
-        "verify_pass": LOG_DIR / "verify_pass.csv", "intake_pass": LOG_DIR / "intake_pass.csv"}
+        "verify_pass": LOG_DIR / "verify_pass.csv", "intake_pass": LOG_DIR / "intake_pass.csv",
+        "figure_pass": LOG_DIR / "figure_pass.csv"}
 FINDINGS = LOG_DIR / "verify_findings.csv"
 FINDING_COLS = ["date", "citekey", "where", "stored", "source", "location", "kind", "action", "worker", "note"]
 VERSION_LOG = LOG_DIR / "version_log.csv"

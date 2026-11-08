@@ -110,7 +110,13 @@ function parseBib(text) {
   return out;
 }
 
-const plainBib = s => String(s || "").replace(/[{}]/g, "").replace(/\\&/g, "&").replace(/\\_/g, "_");
+// BibTeX text as plain text: braces gone, escapes undone, and inline math such as "$T<20$ mK" or "$\\sim0.1\\,$ s"
+// turned into readable characters.
+const TEX_SYMBOLS = { tau: "τ", mu: "µ", alpha: "α", beta: "β", gamma: "γ", Gamma: "Γ", delta: "δ", Delta: "Δ", lambda: "λ", omega: "ω", Omega: "Ω",
+  phi: "φ", Phi: "Φ", pi: "π", sigma: "σ", chi: "χ", kappa: "κ", sim: "~", approx: "≈", times: "×", le: "≤", ge: "≥", pm: "±", infty: "∞", circ: "°" };
+const plainBib = s => String(s || "")
+  .replace(/\$([^$]*)\$/g, (_, m) => m.replace(/\\([A-Za-z]+)\s?/g, (x, c) => TEX_SYMBOLS[c] ?? "").replace(/\\[,;:! ]/g, " ").replace(/\^\{?([^}]*)\}?/g, "$1").replace(/_\{?([^}]*)\}?/g, "$1").replace(/\s*=\s*/g, " = "))
+  .replace(/[{}]/g, "").replace(/\\&/g, "&").replace(/\\_/g, "_").replace(/\s{2,}/g, " ");
 
 // The same rules as scripts/suggest.py parse_identifier and import_zotero.py real_doi / arxiv_id.
 function parseIdentifier(text) {

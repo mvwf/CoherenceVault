@@ -31,7 +31,13 @@ function table(rows, cols, { limit = 200, onRow, selKey } = {}) {
       }, label, sortKey === k ? (dir > 0 ? " ▲" : " ▼") : ""))));
     const body = shown.map(r => {
       const tr = h("tr", onRow ? { class: "clickable", onclick: e => { if (e.target.tagName !== "A") onRow(r); } } : {},
-        cols.map(([k, , fn]) => h("td", {}, fn ? fn(r) : r[k])));
+        cols.map(([k, , fn]) => {
+          // Long plain text (notes, details) is clamped to a few lines on a phone; a tap shows all of it.
+          const v = fn ? fn(r) : r[k];
+          return typeof v === "string" && v.length > 140
+            ? h("td", {}, h("span.cell-long", { onclick: e => { e.stopPropagation(); e.currentTarget.classList.toggle("open"); } }, v))
+            : h("td", {}, v);
+        }));
       if (selKey) linkPoint(tr, selKey(r));   // the row lights up with its device in every chart
       return tr;
     });
@@ -59,7 +65,7 @@ route("home", main => {
         h("p.lede", {}, "Q-Vault collects T1, T2, quality factors and loss tangents from the literature. Each value records how the device was made, how it was measured, and the exact table or figure it came from."),
         h("form.hero-search", { onsubmit: e => { e.preventDefault(); go("search", { q: e.target.q.value }); } },
           h("label.visually-hidden", { for: "home-q" }, "Search"),
-          h("input", { id: "home-q", name: "q", type: "search", placeholder: "Search papers, devices, parts: try tantalum sapphire" }),
+          h("input", { id: "home-q", name: "q", type: "search", placeholder: "Search papers, devices, parts" }),
           h("button", { type: "submit" }, "Search")),
         h("div.stats", {},
           statTile(n, "papers"), statTile(nm, "headline values"), statTile(np, "table and curve points"), statTile(QV.tasks.length, "open curation tasks"))),
@@ -137,17 +143,22 @@ function card(ic, title, text, href) {
 
 // ------------------------------------------------------------------ Explore
 
-const FACETS = [["quantity", "Quantity"], ["type", "Device type"], ["base_metal", "Base metal"], ["substrate", "Substrate"],
+const FACETS = [["quantity", "Quantity"], ["type", "Device type"], ["metal_family", "Metal (grouped)"], ["base_metal", "Base metal as stated"], ["fab_substrate_material", "Substrate material"], ["substrate", "Substrate as stated"],
   ["statistic", "Statistic"], ["tier", "Tier"]];
 
 route("explore", (main, _args, params) => {
+  // Grouped labels next to the free text, so "Nb (Ta-capped)" and "c-plane sapphire, 500 um" filter with their family.
+  QV.measAll.forEach(r => { if (r.metal_family == null) r.metal_family = metalGroup(r.base_metal) === "not stated" ? "" : metalGroup(r.base_metal); });
   const state = Object.fromEntries(FACETS.map(([k]) => [k, params.get(k) || ""]));
   state.text = params.get("text") || "";
   state.all = params.get("all") === "1";
   state.color = params.get("color") || "base_metal";
   const panel = h("form.filters", { onsubmit: e => e.preventDefault() });
   const out = h("div");
-  main.append(h("h1", {}, "Explore"), h("p.muted", {}, "One row is one number, with its device, its paper and where in the paper it appears. Filters are kept in the address, so you can share a view as a link."), panel, out);
+  main.append(h("h1", {}, "Explore"), h("p.muted", {}, "One row is one number, with its device, its paper and where in the paper it appears. Filters are kept in the address, so you can share a view as a link."), panel,
+    // What the statistic names mean (from schema/vocab.yaml), so "best" below "max_single" is not a puzzle.
+    h("details.small.stat-legend", {}, h("summary", {}, "What the statistics mean (best, max_single, time_avg, ...)"),
+      h("dl.fab-dl", {}, Object.entries(QV.vocab.statistic || {}).flatMap(([k, d]) => [h("dt", {}, k), h("dd", {}, d)]))), out);
 
   const rowsFor = skip => (state.all ? QV.measAll : QV.meas).filter(r =>
     FACETS.every(([k]) => k === skip || !state[k] || r[k] === state[k]) &&
@@ -373,9 +384,13 @@ function paperSummary(key, rec, s) {
     const perQubit = pts.filter(p => p.quantity === q).map(p => QVCompare.toDisplay(q, Number(p.value_si))).filter(v => v > 0);
     const unit = QVCompare.displayUnit(q);
     const best = lower ? Math.min(...vs) : Math.max(...vs);
-    return h("div.glance-stat", {}, h("b", {}, `${fmt(best, 3)}${unit ? " " + unit : ""}`),
-      h("span", {}, `${q === "tan_delta" ? "lowest" : "highest"} ${q}`),
-      perQubit.length >= 3 ? h("small.muted", { title: "Median of the stored per-device values, computed here" }, `median ${fmt(QVCompare.median(perQubit), 3)} over ${perQubit.length}`) : null);
+    // Plain words for the quantity, the statistic behind the "highest" value, and units on the median.
+    const NAME = { T1: "T1 (energy relaxation)", T2E: "echo T2", T2R: "Ramsey T2", Q: "qubit Q", Qi_SP: "single-photon internal Q", tan_delta: "loss tangent" };
+    const src = [...pts.filter(p => p.quantity === q), ...meas.filter(m => m.quantity === q)].find(r => QVCompare.toDisplay(q, Number(r.value_si)) === best);
+    const how = src?.statistic && !["single", "reported"].includes(src.statistic) ? ` (${words(src.statistic)})` : src?.kind === "per_device" ? " (one qubit in a table)" : "";
+    return h("div.glance-stat", {}, h("b", {}, `${fmt(best, 1)}${unit ? " " + unit : ""}`),
+      h("span", {}, `${lower ? "lowest" : "highest"} ${NAME[q] || q}${how}`),
+      perQubit.length >= 3 ? h("small.muted", { title: "Median of the stored per-device values, computed here" }, `median ${fmt(QVCompare.median(perQubit), 1)}${unit ? " " + unit : ""} over ${perQubit.length} qubits or resonators`) : null);
   };
   const stats = ["T1", "T2E", "T2R", "Q", "Qi_SP", "tan_delta"].map(stat).filter(Boolean).slice(0, 4);
   const kinds = [...new Set(devs.map(d => words(d.type)))].join(", ");

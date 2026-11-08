@@ -1019,3 +1019,19 @@ button.linklike { background: none; border: 0; padding: 0; color: var(--accent);
 .fl-section .fl-beam-dot.fill { fill: #7fd3ff; }
 .fl-section .fl-jj-outer { fill: none; stroke: var(--rx-gold, #f5b73c); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: .8; }
 .hstrip-median { pointer-events: none; }   /* the median mark must not cover the dots under it */
+h2.foldable { cursor: pointer; }
+.lv-slider .lv-help { grid-column: 1 / -1; color: var(--muted); font-size: 11.5px; line-height: 1.3; }
+
+/* phone: long table cells clamp, tables show that they scroll, Fab Lab drawings keep readable text */
+@media (max-width: 640px) {
+  .cell-long { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-width: 200px; cursor: pointer; }
+  .cell-long.open { display: block; -webkit-line-clamp: unset; }
+  .table-wrap { background:
+      linear-gradient(to right, var(--surface) 30%, transparent) left / 40px 100% no-repeat local,
+      linear-gradient(to left, var(--surface) 30%, transparent) right / 40px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.35), transparent) left / 14px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.35), transparent) right / 14px 100% no-repeat scroll; }
+  .fl-canvas { overflow-x: auto; }
+  .fl-canvas svg.fl-section { min-width: 600px; }
+  .fl-canvas::before { content: "Swipe sideways to see the whole drawing"; display: block; font-size: 11.5px; color: var(--muted); margin: 0 0 4px; }
+}

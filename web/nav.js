@@ -91,8 +91,12 @@ function buildToc() {
       const b = h("button.fold-btn", { type: "button", "aria-expanded": "true", "aria-label": `Fold or unfold ${hd.textContent}`, title: "Fold or unfold this section",
         onclick: e => { e.stopPropagation(); setFold(i, !hd.classList.contains("folded")); } });
       hd.append(b);
+      // The whole heading folds and unfolds, not only its small button: on a phone the heading is what people tap.
+      hd.classList.add("foldable");
+      hd.addEventListener("click", e => { if (!e.target.closest("a, button, input, select")) setFold(i, !hd.classList.contains("folded")); });
     }
-    const want = state[hd.id] ?? (startFolded && i > 0);
+    // On a phone the first section and a paper's headline values stay open: they answer "what is this page about".
+    const want = state[hd.id] ?? (startFolded && i > 0 && !/^headline values/i.test(hd.textContent.trim()));
     if (want !== hd.classList.contains("folded")) setFold(i, want);
   });
 

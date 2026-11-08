@@ -192,7 +192,7 @@ function overlaySection(pins, state, redraw) {
     order.forEach(g => {
       x += 1;
       const color = pinColor(g.key, g.dev) || "var(--series-other)";
-      ticks.push([x, `${g.dev} ${g.sid}`]);
+      ticks.push([x, `${sourceLabel(g.key).replace(/\s+\d{4}\w?$/, "")} ${g.sid}`]);   // "Joshi S3", so the paper is named, not only the colour
       layers.push({ type: "dots", color, r: pinColor(g.key, g.dev) ? 4 : 2.6, hollow: g.conv, opacity: pinColor(g.key, g.dev) ? 1 : 0.6,
         points: g.items.map((o, i) => ({ x: x + QVCompare.jitter(i), y: o.v, err: Number(o.p.err_si) ? QVCompare.toDisplay(q, Number(o.p.err_si)) : 0,
           tip: pointTip(o, q, unit, act(o)), onclick: click(o), sel: selKey(o.p.citekey, o.p.device_id) })) });
@@ -277,15 +277,19 @@ function paramCompare(pins) {
     const rows = QV.params.filter(r => r.citekey === pn.citekey && r.device_id === pn.device);
     const color = pinColor(pn.citekey, pn.device);
     if (!rows.length) return;
-    if (rows.length <= 4) rows.forEach(r => { cols.push({ label: `${pinLabel(pn.citekey, pn.device)}${r.label ? " · " + r.label : ""}`, color }); data.push({ rows: [r] }); });
-    else { cols.push({ label: `${pinLabel(pn.citekey, pn.device)} · ${rows.length} rows: median (range)`, color }); data.push({ rows }); }
+    // Labels say what a column is: one qubit (with its label as the paper prints it) or the median of many.
+    if (rows.length <= 4) rows.forEach(r => { cols.push({ label: `${pinLabel(pn.citekey, pn.device)} · ${r.label ? `qubit ${r.label}` : "device"} (one row)`, color }); data.push({ rows: [r], kind: "one" }); });
+    else { cols.push({ label: `${pinLabel(pn.citekey, pn.device)} · median of ${rows.length} rows (range)`, color }); data.push({ rows, kind: "median" }); }
   });
   if (!cols.length) return h("p.muted", {}, "None of the pinned devices has circuit parameters stored yet.");
   const better = { T1_us: 1, T2R_us: 1, T2E_us: 1, Q_x: 1, Qi_SP_x: 1 };
   const rows = paramCols().filter(c => data.some(d => d.rows.some(r => r[c] !== ""))).map(c => {
     const nums = data.map(d => d.rows.map(r => r[c]).filter(v => v !== "").map(Number));
     const shown = nums.map(v => (!v.length ? null : v.length === 1 ? v[0] : QVCompare.median(v)));
-    const best = better[c] && shown.filter(v => v != null).length > 1 ? Math.max(...shown.filter(v => v != null)) : null;
+    // Bold only compares like with like: medians with medians, or single rows with single rows. A median beside a single
+    // qubit is not a fair "highest".
+    const kinds = new Set(data.filter((d, i) => shown[i] != null).map(d => d.kind));
+    const best = better[c] && kinds.size === 1 && shown.filter(v => v != null).length > 1 ? Math.max(...shown.filter(v => v != null)) : null;
     return { label: paramHead(c), title: PARAM_LABELS[c][2], values: nums.map((v, i) => {
       if (!v.length) return "";
       const text = v.length === 1 ? fmt(v[0], 4) : `${fmt(shown[i], 4)} (${fmt(Math.min(...v), 3)}–${fmt(Math.max(...v), 3)}, n = ${v.length})`;
@@ -293,7 +297,7 @@ function paramCompare(pins) {
     }) };
   });
   return h("div", {}, sideTable(pins, rows, { cols }),
-    h("p.small.muted", {}, "Stored values from the parameter sheet. For a device with more than four qubits or resonators the median and range of its rows are shown (computed here). Bold marks the highest coherence among the columns."));
+    h("p.small.muted", {}, "Stored values from the parameter sheet. For a device with more than four qubits or resonators the median and range of its rows are shown (computed here). Bold marks the highest coherence among the columns, only when the columns are the same kind of number (all single rows, or all medians)."));
 }
 
 // Headline values: every stored single value of each pinned device, by quantity.

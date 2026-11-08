@@ -4,6 +4,18 @@
 
 const SVGNS = "http://www.w3.org/2000/svg";
 const SERIES_COLORS = ["var(--series-1)", "var(--series-2)", "var(--series-3)"];
+// Common groups keep one colour on every chart of the site, whichever groups happen to be the largest on a page, so a
+// reader moving between pages never sees Ta and Nb swap colours. Other groups take the colours left over, by size.
+const FIXED_GROUP_COLORS = { Al: 0, Ta: 1, Nb: 2, Si: 0, sapphire: 1, transmon: 0, fluxonium: 1, "flux qubit": 2 };
+function groupColors(top) {
+  const used = new Set(), out = {};
+  top.forEach(g => { const i = FIXED_GROUP_COLORS[g]; if (i != null && !used.has(i)) { out[g] = SERIES_COLORS[i]; used.add(i); } });
+  const free = SERIES_COLORS.map((_, i) => i).filter(i => !used.has(i));
+  top.forEach(g => { if (!out[g]) out[g] = SERIES_COLORS[free.shift() ?? 0]; });
+  return out;
+}
+// Touch screens have no hover and no shift key: hints and readouts say "tap" there.
+const QV_TOUCH = typeof matchMedia === "function" && matchMedia("(hover: none)").matches;
 
 function svgEl(tag, attrs, text) {
   const e = document.createElementNS(SVGNS, tag);
@@ -14,6 +26,9 @@ function svgEl(tag, attrs, text) {
 
 // Tick positions. Log axes get decades, plus 2 and 5 when the range is under two decades.
 function axisTicks(lo, hi, log) {
+  if (log && hi - lo < 0.5) {   // a zoomed log axis spanning less than half a decade: plain ticks inside the range
+    return axisTicks(10 ** lo, 10 ** hi, false).filter(v => v > 0).map(v => Math.log10(v)).filter(v => v >= lo && v <= hi).map(v => 10 ** v);
+  }
   if (log) {
     const out = [];
     const span = hi - lo;
@@ -125,7 +140,8 @@ function linkPoint(el, key) {
   el.addEventListener("focus", () => QVSel.setHover(key));
   el.addEventListener("blur", () => QVSel.setHover(null));
 }
-const SELECT_HINT = "Click a point for its paper, Compare and Select. Drag a box to select many (shift adds).";
+const SELECT_HINT = QV_TOUCH ? "Tap a point for its paper, Compare and Select."
+  : "Click a point for its paper, Compare and Select. Drag a box on empty space to select many (shift adds). Click a legend entry to hide it.";
 
 // ------------------------------------------------------------------ point actions
 // Every chart point that belongs to a device answers a click the same way: a small menu to open the paper, add the
@@ -194,7 +210,9 @@ function plot(opts) {
   if (!all.length) { box.append(h("p.muted", {}, "No points to plot.")); return box; }
   const hasDots = layers.some(l => l.type !== "line" && l.points.length);
   const zoomable = opts.zoom ?? (hasDots && !xticks);
-  const W = aspect, H = height, m = { l: 62, r: 14, t: 10, b: 44 };
+  // On a phone the chart is drawn in a narrower coordinate box, so its text is not shrunk to a few pixels.
+  const narrow = typeof innerWidth === "number" && innerWidth < 640;
+  const W = narrow ? Math.min(aspect, 400) : aspect, H = height, m = { l: 62, r: 14, t: 10, b: 44 };
   const tx = logx ? Math.log10 : v => v, ty = logy ? Math.log10 : v => v;
   const ux = logx ? v => 10 ** v : v => v, uy = logy ? v => 10 ** v : v => v;
   // The full extent of the data, padded, in transformed units.
@@ -321,11 +339,14 @@ function plot(opts) {
         vx.setAttribute("x1", pt.x); vx.setAttribute("x2", pt.x); vy.setAttribute("y1", pt.y); vy.setAttribute("y2", pt.y);
         const d = dataAt(pt), extra = readout ? readout(d.x, d.y) : "";
         read.hidden = false;
-        read.textContent = `${xticks ? "" : `${xlabel.replace(/ \(.*$/, "") || "x"} ${tickText(+d.x.toPrecision(3))} · `}${ylabel.replace(/ \(.*$/, "") || "y"} ${tickText(+d.y.toPrecision(3))}${extra ? " · " + extra : ""}`;
+        const unit = l => { const u = (l.match(/\(([^()]*)\)\s*$/) || [])[1]; return u && !/computed|stated/.test(u) ? ` ${u}` : ""; };
+        const name = l => l.replace(/ \(.*$/, "");
+        read.textContent = `${xticks ? "" : `${name(xlabel) || "x"} ${tickText(+d.x.toPrecision(3))}${unit(xlabel)} · `}${name(ylabel) || "y"} ${tickText(+d.y.toPrecision(3))}${unit(ylabel)}${extra ? " · " + extra : ""}`;
       });
       svg.addEventListener("pointerleave", () => { cross.style.display = "none"; read.hidden = true; });
     }
     if (onPick) svg.classList.add("pickable");
+    svg.addEventListener("pointerdown", e => { if (!e.target.closest(".dot")) tip.hidden = true; });
     const old = box.querySelector("svg");
     if (old) old.replaceWith(svg); else box.prepend(svg);
     QVSel.paint(box);
@@ -370,7 +391,8 @@ function scatter(points, { xlabel, ylabel, logx = false, logy = true, height = 3
   const layers = [];
   const others = points.filter(p => !top.includes(p.group));
   if (others.length) layers.push({ type: "dots", points: others, color: "var(--series-other)", label: top.length ? "Other" : (others[0].group || "") });
-  top.forEach((g, i) => layers.push({ type: "dots", points: points.filter(p => p.group === g), color: SERIES_COLORS[i], label: g }));
+  const colors = groupColors(top);
+  top.forEach(g => layers.push({ type: "dots", points: points.filter(p => p.group === g), color: colors[g], label: g }));
   const fig = plot({ layers, xlabel, ylabel, logx, logy, height, legend: true });
   if (layers.length < 2 && !points.some(p => p.hollow)) return fig;
   if (layers.length < 2) fig.append(h("div.legend", {}, h("span", {}, h("i", { style: `background:${layers[0].color}` }), layers[0].label)));

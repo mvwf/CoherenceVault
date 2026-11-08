@@ -78,7 +78,7 @@
     kind: ["all", "qubits", "resonators", "transmon", "fluxonium", "t1", "ramsey", "echo", "s21"], weight: ["paper", "device"],
     src: ["best", "all", "median"], jj: ["dolan", "manhattan", "overlap"], flag: ["1"], action: ["zoom", "unzoom", "legend", "pick"],
     section: ["loss", "dephasing", "purcell", "tls", "fluct", "progress", "hunt"], file: ["csv", "json", "bib", "sqlite", "yaml", "ipynb", "py", "zip", "txt", "other"],
-    result: ["paper", "device", "page", "part", "material", "person", "place", "other"], saved: [],
+    result: ["paper", "device", "page", "part", "material", "person", "place", "other"], saved: [], lab: ["resonator", "qubit-simulator", "fridge-noise"],
   };
   // QV (core.js) and PARAM_LABELS (params.js) are top-level consts: shared by name between scripts, not on window.
   const gQV = () => (typeof QV !== "undefined" ? QV : {});

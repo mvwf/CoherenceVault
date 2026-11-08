@@ -1,0 +1,48 @@
+// Q-Vault website, links into Qublitz (https://mvwf.github.io/qublitz/), the lab's teaching site. A stored qubit,
+// resonator or cryostat setup can be opened in the matching Qublitz lab with its own numbers loaded: the Resonator Lab
+// (f, Qi, Qc), the Virtual Qubit Lab (f01, T1, T2) and the Fridge Noise Explorer (the attenuators of a drive line).
+// The links carry only stored values from the parameter sheet or the record; Qublitz reads the rest from the CSV files
+// this site publishes, and links back to the paper.
+"use strict";
+
+const QUBLITZ_BASE = "https://mvwf.github.io/qublitz/qublitz/";
+const QB_RESONATOR_TYPES = ["resonator_cpw", "resonator_lumped", "resonator_stripline", "cavity_3d"];
+const qbNum = v => (v === "" || v == null || !Number.isFinite(Number(v)) ? null : Number(v));
+const qbId = (...parts) => parts.filter(x => x != null && x !== "").join("~");
+
+// The Qublitz page and query for one row of the parameter sheet, or null when the row has too little to load.
+function qublitzTarget(r) {
+  if (QB_RESONATOR_TYPES.includes(r.type)) {
+    const f = qbNum(r.f_res_GHz), qi = qbNum(r.Qi_SP_x) ?? qbNum(r.Q_x), qc = qbNum(r.Qc_x);
+    if (!f || !(qi || qc)) return null;
+    const q = new URLSearchParams({ f: String(f), qv: qbId(r.citekey, r.device_id, r.label) });
+    if (qi) q.set("qi", String(qi));
+    if (qc) q.set("qc", String(qc));
+    return { page: "resonator.html", query: q, title: "Open this resonator in the Qublitz Resonator Lab, with its f, Qi and Qc loaded" };
+  }
+  const f01 = qbNum(r.f01_GHz), t1 = qbNum(r.T1_us);
+  if (!f01 || !t1 || !(QUBIT_TYPES() || []).includes(r.type)) return null;
+  const q = new URLSearchParams({ f01: String(f01), t1: String(t1), qv: qbId(r.citekey, r.device_id, r.label) });
+  const t2e = qbNum(r.T2E_us), t2r = qbNum(r.T2R_us);
+  if (t2r) { q.set("t2", String(t2r)); q.set("t2kind", "r"); } else if (t2e) { q.set("t2", String(t2e)); q.set("t2kind", "e"); }
+  return { page: "qubit-simulator.html", query: q, title: "Open this qubit in the Qublitz Virtual Qubit Lab, with its f01, T1 and T2 loaded" };
+}
+
+function qublitzLink(r) {
+  const t = qublitzTarget(r);
+  if (!t) return "";
+  return h("a.chip.qb-link", { href: `${QUBLITZ_BASE}${t.page}?${t.query}`, target: "_blank", rel: "noopener", title: t.title,
+    onclick: e => { e.stopPropagation(); window.QVUsage?.event(QVUsage.page(), "qublitz", { lab: t.page.replace(".html", "").replace(/[^a-z-]/g, "") }); } }, "Qublitz");
+}
+
+// A setup can go to the Fridge Noise Explorer when one of its drive lines lists at least one attenuator.
+function qublitzSetupLink(citekey, w) {
+  const lines = w.lines || [], ok = l => (l.parts || []).some(p => p.part === "attenuator");
+  const idx = ["input", "readout_input", "drive", "flux"].map(role => lines.findIndex(l => l.role === role && ok(l))).find(i => i >= 0);
+  if (idx == null) return null;
+  // line is the 1-based line number, the `line` column of qvault_setup_parts.csv
+  const q = new URLSearchParams({ qv: qbId(citekey, w.id), line: String(idx + 1) });
+  return h("a.chip.qb-link", { href: `${QUBLITZ_BASE}fridge-noise.html?${q}`, target: "_blank", rel: "noopener",
+    title: "Open this wiring in the Qublitz Fridge Noise Explorer and see the thermal photons it lets through",
+    onclick: () => window.QVUsage?.event("setups", "qublitz", { lab: "fridge-noise" }) }, "Noise budget in Qublitz");
+}

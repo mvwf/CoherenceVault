@@ -28,7 +28,14 @@ devices:
     details: About a hundred junctions form the superinductance. Antenna pads couple to a 3D copper cavity at 7.54 GHz with
       Q = 377. A second cavity port drives the qubit. Design as in refs. 23 and 24 with the substrate changed from Si to
       sapphire. Operated at half flux quantum.
-    data_location: Main text and Fig. 1
+    readout_resonator: cavity_3d_rectangular
+    readout_coupling: capacitive
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    flux_bias: global_coil
+    ground_connection: floating
+    data_location: Main text and Fig. 1; circuit fields from arXiv Fig. 1a
   fabrication:
     data_location: Supplementary Note 8 (fabrication procedure), Supplementary Note 2A and Figure 7 for the package
     substrate:

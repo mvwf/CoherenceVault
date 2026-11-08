@@ -43,17 +43,19 @@ function designSection(key, rec, s) {
   const cards = devs.map(d => {
     const head = h("header", {}, h("div.fig-title", {}, h("h3", {}, `${d.id} · ${words(d.type)}`), pinButton(key, d.id)),
       h("p.small.muted", {}, [d.base_metal, d.substrate, d.junction_stack].filter(Boolean).join(" · ")));
-    if (!d.qubit && !d.fabrication)
+    if (!d.qubit && !d.fabrication && !d.resonator)
       return h("article.fab-card.empty", {}, head, h("p.muted", {}, "How this device was made is not recorded yet. ",
         h("a", { href: `#/edit/${encodeURIComponent(key)}` }, "Add it in the editor"), "."));
     const parts = [head];
     const isQubit = QUBIT_TYPES().includes(d.type), jMethod = d.fabrication?.junction?.method;
-    if (isQubit || jMethod)
-      parts.push(h("div.sketches", {}, isQubit ? h("figure.sketch-fig", {}, deviceSketch(d, { key }),
+    if (isQubit || jMethod || d.resonator || QVSchematic.RESONATOR_TYPES.includes(d.type))
+      // The circuit schematic first; the micrograph-style layout sketch only when the capacitor layout is recorded.
+      parts.push(h("div.sketches", {}, schematicFigure(d, key), isQubit && d.qubit?.capacitor_geometry ? h("figure.sketch-fig", {}, deviceSketch(d, { key }),
           h("figcaption.small.muted", {}, `Drawn from the record in the style of an optical micrograph: ${niceMaterial(d.fabrication?.base_film?.material || d.base_metal) || "film not stated"} on ${niceMaterial(d.fabrication?.substrate?.material || d.substrate) || "substrate not stated"}. Not to scale. Hover over, tap or tab to a part to see what it is.`)) : null,
         jMethod ? h("figure", {}, junctionSketch(jMethod), h("figcaption.small.muted", {}, "Junction style, SEM-style top view")) : null));
     if (d.fabrication) parts.push(h("p.small", {}, h("a.chip", { href: `#/fablab?${new URLSearchParams({ key, dev: d.id })}` }, "Walk through this process in the Fab Lab")));
     if (d.qubit) parts.push(h("section", {}, h("h4", {}, "Qubit design"), fabList(d.qubit, QV.vocab.qubit_fields), whereLine(s, d.qubit, cur)));
+    if (d.resonator) parts.push(h("section", {}, h("h4", {}, "Resonator design"), fabList(d.resonator, QV.vocab.resonator_fields || {}), whereLine(s, d.resonator, cur)));
     const f = d.fabrication;
     if (f) {
       const secs = FAB_SECTIONS.filter(([k]) => f[k]);

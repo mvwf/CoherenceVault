@@ -33,7 +33,16 @@ devices:
       (7 mm x 7 mm) holds six transmons, each capacitively coupled to its own readout resonator, inductively coupled to a
       central feedline that also acts as a Purcell filter. Qubits near 2 to 4 GHz, resonators 6.5 to 7.5 GHz. Designed in
       AWR Microwave Office. Tunability not stated.
-    data_location: Fig. 1d, Extended Data Fig. 4 caption, Methods
+    junction_config: single_junction
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    purcell_filter_type: feedline_filter
+    drive_line: through_feedline
+    flux_bias: none
+    ground_connection: floating
+    data_location: Fig. 1d, Extended Data Fig. 4 caption, Methods; circuit fields from arXiv Fig. 1d and Extended Data Fig. 4
   fabrication:
     data_location: Main text (Ta growth paragraph and UHV junction paragraph), Methods, Extended Data Fig. 4 caption
     facility: Princeton Micro/Nano Fabrication Laboratory (acknowledged)
@@ -154,7 +163,16 @@ devices:
       resonator linewidth of 288 kHz and a Stark shift per photon (2 chi/2 pi) of 300 kHz. Typical parameters (Table 3) are
       qubits 3 to 4 GHz, resonators 6.8 to 7.3 GHz, EC/2pi 200 MHz, kappa/2pi 0.2 to 0.4 MHz, chi/2pi 0.2 to 0.3 MHz, g/2pi
       50 to 60 MHz, simulated Purcell T1 100 ms.
-    data_location: Main text (CPMG and RB paragraphs), Methods, Table 2, Table 3
+    junction_config: single_junction
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    purcell_filter_type: feedline_filter
+    drive_line: dedicated
+    flux_bias: none
+    ground_connection: floating
+    data_location: Main text (CPMG and RB paragraphs), Methods, Table 2, Table 3; circuit fields from arXiv Fig. 1d and Extended Data Fig. 4
   fabrication:
     data_location: Main text (Ta growth paragraph and UHV junction paragraph), Methods, Extended Data Fig. 4 caption
     facility: Princeton Micro/Nano Fabrication Laboratory (acknowledged)
@@ -230,6 +248,10 @@ devices:
   notes: Ta-on-Si coplanar waveguide hanger resonators of varying size (surface participation), measured versus power and
     temperature and fit to a TLS plus quasiparticle plus other loss model (Fig. 2, Extended Data Fig. 9). One device was
     measured with 0.3 nm and again with 1.5 nm surface SiOx after 65 days in air. Number of resonators not stated.
+  resonator:
+    kind: cpw_unspecified
+    port: hanger
+    data_location: Methods (circuit fields)
   fabrication:
     data_location: Main text (Ta growth paragraph), Methods
     facility: Princeton Micro/Nano Fabrication Laboratory (acknowledged)

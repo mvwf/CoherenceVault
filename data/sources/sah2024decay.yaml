@@ -36,7 +36,16 @@ devices:
       three. Simulated drive coupling capacitances are 80 aF (Q1), 4.5 fF (Q2) and 9.2 fF (Q3). The lambda/2 filter
       meander is about 11 mm long. Layout made with KQCircuits and simulated in Sonnet and AWR. The junctions form a
       Manhattan-style SQUID, and junction_config is left out because the paper does not say whether it is symmetric.
-    data_location: Main text (Design and implementation), Fig. 1(e), Fig. 2(b), Methods, Supplementary Notes S1, S2, S4
+    junction_config: squid
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: mixed
+    readout_port: inline_transmission
+    purcell_filter_type: shared_quarter_wave
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    ground_connection: grounded
+    data_location: Main text (Design and implementation), Fig. 1(e), Fig. 2(b), Methods, Supplementary Notes S1, S2, S4; circuit fields from VoR Fig. 1a,b,e and Fig. 2a,b
   fabrication:
     data_location: Main text (Characterization of on-chip filters), Supplementary Note S2 (Device fabrication)
     facility: Aalto University (Otanano)

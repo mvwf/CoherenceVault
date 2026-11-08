@@ -61,6 +61,7 @@ def sub_device_map(device: dict) -> dict[str, dict]:
 def design_columns(vocab: dict) -> list[str]:
     """Flat column names of the qubit and fabrication blocks: qubit_<field> and fab_<section>_<field>."""
     cols = [f"qubit_{k}" for k in vocab["qubit_fields"]] + ["qubit_data_location", "qubit_source_version"]
+    cols += [f"resonator_{k}" for k in vocab.get("resonator_fields", {})] + ["resonator_data_location"]
     cols += [f"fab_{k}" for k in vocab["fabrication_fields"]]
     for sec, fields in vocab["fabrication_sections"].items():
         cols += [f"fab_{sec}_{k}" for k in fields]
@@ -72,6 +73,7 @@ def design_map(device: dict) -> dict:
     def cell(v):
         return "; ".join(map(str, v)) if isinstance(v, list) else int(v) if isinstance(v, bool) else v
     out = {f"qubit_{k}": cell(v) for k, v in (device.get("qubit") or {}).items()}
+    out.update({f"resonator_{k}": cell(v) for k, v in (device.get("resonator") or {}).items() if k != "source_version"})
     for k, v in (device.get("fabrication") or {}).items():
         if isinstance(v, dict):
             out.update({f"fab_{k}_{f}": cell(x) for f, x in v.items()})

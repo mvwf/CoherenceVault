@@ -33,7 +33,15 @@ devices:
       7.3 GHz. The filter has two repeats of a 26 Ohm, 5.5 mm section and a 127 Ohm, 8 mm section. A simulation of the
       70 um gap geometry gives a substrate-metal participation of 1.6e-4 for a 3 nm, permittivity 10 layer, leaving out
       the region within 1 um of the junction. Leads to the junction are about 2 um wide.
-    data_location: Supplementary Note 1, Supplementary Fig. 5 caption, Fig. 1a and Methods (Measurement setup)
+    tunability: fixed_frequency
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: reflection
+    purcell_filter_type: stepped_impedance
+    drive_line: through_feedline
+    flux_bias: none
+    data_location: Supplementary Note 1, Supplementary Fig. 5 caption, Fig. 1a and Methods (Measurement setup); circuit fields from VoR Fig. 1a,b and Supplementary Fig. 5
   fabrication:
     data_location: Methods (Tantalum deposition and lithography, Tantalum etch, Sapphire preparation, Device packaging)
     substrate:
@@ -176,7 +184,16 @@ devices:
     deposition (Supplementary Table 1 caption)
   qubit:
     capacitor_geometry: double_pad
-    data_location: Supplementary Table 1
+    readout: planar_resonator
+    junction_config: single_junction
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: reflection
+    drive_line: through_feedline
+    flux_bias: none
+    ground_connection: floating
+    data_location: Supplementary Table 1; circuit fields from VoR Fig. 1a,b
   fabrication:
     data_location: Methods (Fabrication and packaging procedure iterations) and Supplementary Table 1 caption
     substrate:
@@ -209,7 +226,16 @@ devices:
     enclosure, Mylar shielding, double pad
   qubit:
     capacitor_geometry: double_pad
-    data_location: Supplementary Note 2
+    readout: planar_resonator
+    junction_config: single_junction
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: reflection
+    drive_line: through_feedline
+    flux_bias: none
+    ground_connection: floating
+    data_location: Supplementary Note 2; circuit fields from VoR Fig. 1a,b
   fabrication:
     data_location: Supplementary Note 2 and Supplementary Table 1 caption
     substrate:

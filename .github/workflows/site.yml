@@ -46,6 +46,8 @@ jobs:
         run: node web/tests/search.test.js
       - name: Physics page models
         run: node web/tests/physics.test.js
+      - name: Circuit schematic topology
+        run: node web/tests/schematic.test.js
       - name: Usage counts send nothing private
         run: node web/tests/usage.test.js
       - name: Smoke-test every page in a headless browser

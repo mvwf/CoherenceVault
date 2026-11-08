@@ -35,7 +35,13 @@ devices:
     details: A single phase-slip junction (typical area 0.05 um2) shunted by a capacitor and an array of 100 junctions
       (typical single-junction area 1 um2) in a compact geometry with wide loops of about 2 um. Flux bias at the idle
       point comes from a superconducting coil on the sample holder, fast flux from an on-chip Z line.
-    data_location: Sec. II, Fig. 1, Appendix H (loop widths)
+    capacitor_geometry: double_pad
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    ground_connection: floating
+    data_location: Sec. II, Fig. 1, Appendix H (loop widths); circuit fields from Fig. 1a-d
   fabrication:
     data_location: Sec. II and Appendix A (Fabrication process), Fig. 2 and Fig. 5
     facility: DAMO Quantum Laboratory, Alibaba Group
@@ -104,7 +110,13 @@ devices:
     readout: planar_resonator
     details: Manhattan-style junction array geometry (Fig. 11) with loops of about 1 um, compared with about 2 um for the
       compact array of D1.
-    data_location: Appendix H, Fig. 11, Table II
+    capacitor_geometry: double_pad
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    ground_connection: floating
+    data_location: Appendix H, Fig. 11, Table II; circuit fields from Fig. 1a-d
   fabrication:
     data_location: Appendix H (same overlap junction process as Appendix A)
     facility: DAMO Quantum Laboratory, Alibaba Group

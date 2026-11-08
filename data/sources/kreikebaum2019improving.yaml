@@ -131,7 +131,14 @@ devices:
     details: Eight fixed-frequency transmons coupled to nearest neighbours in a ring, mean target frequency 5.6 GHz with
       detunings set for the cross-resonance gate. Multiplexed lambda/4 readout resonators (external linewidth about 1 MHz)
       on a common lambda/2 resonator that acts as a Purcell filter, one control line per qubit.
-    data_location: Main text Section III A, Supplementary material S2 and Fig. S1
+    junction_config: single_junction
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    purcell_filter_type: shared_half_wave
+    drive_line: dedicated
+    flux_bias: none
+    coupler: not_stated
+    data_location: Main text Section III A, Supplementary material S2 and Fig. S1; circuit fields from arXiv Fig. S1
   fabrication:
     data_location: Supplementary material S1 and S2, main text Section III A
     source_version: arXiv:1909.09165v2
@@ -197,7 +204,14 @@ devices:
     details: Eight fixed-frequency transmons coupled to nearest neighbours in a ring, mean target frequency 5.6 GHz with
       detunings set for the cross-resonance gate. Multiplexed lambda/4 readout resonators (external linewidth about 1 MHz)
       on a common lambda/2 resonator that acts as a Purcell filter, one control line per qubit.
-    data_location: Main text Section III A, Supplementary material S2 and Fig. S1
+    junction_config: single_junction
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    purcell_filter_type: shared_half_wave
+    drive_line: dedicated
+    flux_bias: none
+    coupler: not_stated
+    data_location: Main text Section III A, Supplementary material S2 and Fig. S1; circuit fields from arXiv Fig. S1
   fabrication:
     data_location: Supplementary material S1 and S2, main text Section III A
     source_version: arXiv:1909.09165v2

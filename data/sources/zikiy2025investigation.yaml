@@ -1,0 +1,393 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: zikiy2025investigation
+institution: Bauman Moscow State Technical University (Shukhov Labs) and Dukhov Automatics Research Institute (VNIIA)
+key_variable: Alpha-Ta growth on Si (beta-Ta sublayer, substrate temperature), planar vs trenched and treated Ta CPW resonators
+  vs Al references
+curation:
+  source_read: arXiv:2509.04917v2 PDF (sha f365c1b6), the authors' accepted manuscript with appendices, downloaded from arXiv
+    (library had no copy)
+  source_version: arXiv:2509.04917v2
+  tier: B
+  curated_by: Claude (intake pass, intake batch 2)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: high-resistivity Si
+  freq_GHz_min: 4.5
+  freq_GHz_max: 5.1
+  notes: Planar quarter-wave Ta CPW resonators (4/7/4 um gap/line/gap), no substrate etch and no final treatment. Four
+    resonators per feedline, designed for 4.5 to 5.1 GHz, on 5 x 10 mm chips. Qi at one photon and at high power per
+    resonator is only in Fig. 3a (group "Ta planar"), and Qi vs photon number of the best one (4.68 GHz) in Fig. 3b. The
+    film is 150 nm alpha-Ta over a roughly 10 nm beta-Ta sublayer, which the paper finds does not limit Qi. Film data not
+    stored for lack of vocabulary quantities - Tc 3.77, 4.06, 4.27, 4.31 and 4.39 K for 20, 30, 60, 100 and 150 nm films
+    (Appendix D), resistivity about 17 uOhm cm (alpha) and about 150 to 160 uOhm cm (beta), RRR about 9.9.
+  fabrication:
+    data_location: Sec. II A, Sec. II C, Appendix A, Appendix B, Appendix C
+    facility: BMSTU Nanofabrication Facility (FMNS REC)
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      preparation: [piranha, hf_dip]
+      details: 25 x 25 mm high-resistivity Si (above 10 kOhm cm), Piranha clean and HF dip to strip the native oxide and
+        passivate the surface. Appendix A shows the pretreatment alone does not give alpha-Ta without substrate heating.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      thickness_nm: 150
+      seed_layer: about 10 nm beta-Ta sublayer that forms first on heated Si
+      details: Magnetron sputtering in UHV at 0.6 nm per second (system of the group's ref. 43). The study scans substrate
+        temperature from 400 to 800 C and Ar pressure from 0.3 to 9.0 mTorr, alpha-Ta forms above about 450 C on Si, and the
+        authors recommend 450 to 600 C. The substrate temperature of the resonator films is not stated separately, so
+        deposition_temp_C is left out. Flower-like (110) grains of 30 to 40 um, Sq about 4.2 A smooth and 16.9 A on
+        nanoridges.
+    patterning:
+      etch: dry_fluorine
+      details: Reactive-ion etching with CF4. Lithography not described.
+    packaging:
+      enclosure: PCB-mounted chip in a copper holder on a copper cold finger at the mixing chamber
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Copper can coated inside with Stycast 2850 FT and 1 mm SiC grains, inside an aluminum can, inside one layer of
+        1 mm Cryoperm. Coax pasted into the inner lid. Eccosorb filters on the lines at the mixing chamber.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: high-resistivity Si
+  freq_GHz_min: 4.5
+  freq_GHz_max: 5.1
+  notes: Planar Ta resonators as D1 with a wet chemical oxide strip just before cooldown (treated). Fig. 3a and 3b (best at
+    5.09 GHz). Appendix E measures three treated planar resonators from 150 nm Ta against temperature at one photon (Qint
+    rises more than fourfold to a peak near 500 mK) and fits Table 4. Sub-devices E1 to E3 are those three (Res. 1 to 3 of
+    Table 4). Table 4 also gives Q_QP,0 (31.1e6, 43.7e6 and 36.9 printed for resonator 3, probably a missing e6), D,
+    beta1, beta2 and the kinetic inductance fraction alpha (1.6e-3, 0.8e-3, 0.8e-3), not stored.
+  labels: [E1, E2, E3]
+  fabrication:
+    data_location: Sec. II A, Sec. II C, Fig. 3 caption, Appendix A to C
+    facility: BMSTU Nanofabrication Facility (FMNS REC)
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      preparation: [piranha, hf_dip]
+      details: 25 x 25 mm high-resistivity Si (above 10 kOhm cm), Piranha clean and HF dip to strip the native oxide and
+        passivate the surface. Appendix A shows the pretreatment alone does not give alpha-Ta without substrate heating.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      thickness_nm: 150
+      seed_layer: about 10 nm beta-Ta sublayer that forms first on heated Si
+      details: Magnetron sputtering in UHV at 0.6 nm per second (system of the group's ref. 43). The study scans substrate
+        temperature from 400 to 800 C and Ar pressure from 0.3 to 9.0 mTorr, alpha-Ta forms above about 450 C on Si, and the
+        authors recommend 450 to 600 C. The substrate temperature of the resonator films is not stated separately, so
+        deposition_temp_C is left out. Flower-like (110) grains of 30 to 40 um, Sq about 4.2 A smooth and 16.9 A on
+        nanoridges.
+    patterning:
+      etch: dry_fluorine
+      details: Reactive-ion etching with CF4. Lithography not described.
+    post_treatment:
+      steps: [piranha, hf_dip]
+      details: The main text says Piranha and HF solutions remove the surface oxides of the MA and SA interfaces, the Fig. 3
+        caption calls it a BOE treatment just before cryomeasurements. Steps follow the main text.
+    packaging:
+      enclosure: PCB-mounted chip in a copper holder on a copper cold finger at the mixing chamber
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Copper can coated inside with Stycast 2850 FT and 1 mm SiC grains, inside an aluminum can, inside one layer of
+        1 mm Cryoperm. Coax pasted into the inner lid. Eccosorb filters on the lines at the mixing chamber.
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: high-resistivity Si, 2 um trenches in the gaps
+  freq_GHz_min: 4.5
+  freq_GHz_max: 5.1
+  notes: Trenched Ta resonators (4/10.5/4 um gap/line/gap with the Si etched 2 um deep in the gaps), not treated. Fig. 3a
+    and 3b (best at 4.54 GHz). Trenched Ta resonators turn nonlinear above about 1e5 photons.
+  fabrication:
+    data_location: Sec. II A, Sec. II C, Appendix A to C
+    facility: BMSTU Nanofabrication Facility (FMNS REC)
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      preparation: [piranha, hf_dip]
+      details: 25 x 25 mm high-resistivity Si (above 10 kOhm cm), Piranha clean and HF dip to strip the native oxide and
+        passivate the surface. Appendix A shows the pretreatment alone does not give alpha-Ta without substrate heating.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      thickness_nm: 150
+      seed_layer: about 10 nm beta-Ta sublayer that forms first on heated Si
+      details: Magnetron sputtering in UHV at 0.6 nm per second (system of the group's ref. 43). The study scans substrate
+        temperature from 400 to 800 C and Ar pressure from 0.3 to 9.0 mTorr, alpha-Ta forms above about 450 C on Si, and the
+        authors recommend 450 to 600 C. The substrate temperature of the resonator films is not stated separately, so
+        deposition_temp_C is left out. Flower-like (110) grains of 30 to 40 um, Sq about 4.2 A smooth and 16.9 A on
+        nanoridges.
+    patterning:
+      etch: dry_fluorine
+      details: Reactive-ion etching of Ta with CF4, plus deep Si etching of 2 um in the resonator gaps (method not stated).
+    packaging:
+      enclosure: PCB-mounted chip in a copper holder on a copper cold finger at the mixing chamber
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Copper can coated inside with Stycast 2850 FT and 1 mm SiC grains, inside an aluminum can, inside one layer of
+        1 mm Cryoperm. Coax pasted into the inner lid. Eccosorb filters on the lines at the mixing chamber.
+- id: D4
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: high-resistivity Si, 2 um trenches in the gaps
+  freq_GHz_min: 4.5
+  freq_GHz_max: 5.1
+  notes: Trenched and treated Ta resonators, the paper's best group, Qi above 10 million at one photon. Fig. 3a and 3b (best
+    at 4.54 GHz, Qi rising to about 20 million at high power in the figure).
+  fabrication:
+    data_location: Sec. II A, Sec. II C, Fig. 3 caption, Appendix A to C
+    facility: BMSTU Nanofabrication Facility (FMNS REC)
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      preparation: [piranha, hf_dip]
+      details: 25 x 25 mm high-resistivity Si (above 10 kOhm cm), Piranha clean and HF dip to strip the native oxide and
+        passivate the surface. Appendix A shows the pretreatment alone does not give alpha-Ta without substrate heating.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      thickness_nm: 150
+      seed_layer: about 10 nm beta-Ta sublayer that forms first on heated Si
+      details: Magnetron sputtering in UHV at 0.6 nm per second (system of the group's ref. 43). The study scans substrate
+        temperature from 400 to 800 C and Ar pressure from 0.3 to 9.0 mTorr, alpha-Ta forms above about 450 C on Si, and the
+        authors recommend 450 to 600 C. The substrate temperature of the resonator films is not stated separately, so
+        deposition_temp_C is left out. Flower-like (110) grains of 30 to 40 um, Sq about 4.2 A smooth and 16.9 A on
+        nanoridges.
+    patterning:
+      etch: dry_fluorine
+      details: Reactive-ion etching of Ta with CF4, plus deep Si etching of 2 um in the resonator gaps (method not stated).
+    post_treatment:
+      steps: [piranha, hf_dip]
+      details: Main text says Piranha and HF, the Fig. 3 caption says BOE just before cryomeasurements.
+    packaging:
+      enclosure: PCB-mounted chip in a copper holder on a copper cold finger at the mixing chamber
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Copper can coated inside with Stycast 2850 FT and 1 mm SiC grains, inside an aluminum can, inside one layer of
+        1 mm Cryoperm. Coax pasted into the inner lid. Eccosorb filters on the lines at the mixing chamber.
+- id: D5
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si, 2 um trenches in the gaps
+  freq_GHz_min: 4.5
+  freq_GHz_max: 5.1
+  notes: Polycrystalline Al reference resonators with the same trenched design. Fig. 3a (Al trench) and 3b (4.59 GHz).
+  fabrication:
+    data_location: Sec. II C
+    facility: BMSTU Nanofabrication Facility (FMNS REC)
+    base_film:
+      material: Al
+      details: Polycrystalline Al, deposition and thickness not stated.
+    patterning:
+      etch: dry_chlorine
+      details: Reactive-ion etching with Cl2, 2 um deep Si trenches in the gaps.
+    packaging:
+      enclosure: PCB-mounted chip in a copper holder on a copper cold finger at the mixing chamber
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Copper can coated inside with Stycast 2850 FT and 1 mm SiC grains, inside an aluminum can, inside one layer of
+        1 mm Cryoperm. Coax pasted into the inner lid. Eccosorb filters on the lines at the mixing chamber.
+- id: D6
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si, 2 um trenches in the gaps
+  freq_GHz_min: 4.5
+  freq_GHz_max: 5.1
+  notes: Epitaxial SCULL Al reference resonators (the group's single-crystalline ultra-smooth process, ref. 48) with the same
+    trenched design. Fig. 3a (Al SCULL trench) and 3b (5.19 GHz).
+  fabrication:
+    data_location: Sec. II C
+    facility: BMSTU Nanofabrication Facility (FMNS REC)
+    base_film:
+      material: Al
+      phase: epitaxial (SCULL)
+      details: Process described in the group's ref. 48, not repeated here.
+    patterning:
+      etch: dry_chlorine
+      details: Reactive-ion etching with Cl2, 2 um deep Si trenches in the gaps.
+    packaging:
+      enclosure: PCB-mounted chip in a copper holder on a copper cold finger at the mixing chamber
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Copper can coated inside with Stycast 2850 FT and 1 mm SiC grains, inside an aluminum can, inside one layer of
+        1 mm Cryoperm. Coax pasted into the inner lid. Eccosorb filters on the lines at the mixing chamber.
+measurements:
+- device: D5
+  quantity: Qi_SP
+  value: 1.6e+6
+  unit: '1'
+  statistic: mean
+  qualifier: '~'
+  per_device_statistic: time_avg
+  data_location: Sec. II C (text after Fig. 3)
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Average single-photon Qi of the trenched polycrystalline Al resonators. Each Qi at one photon is averaged over 1 h
+    because it fluctuates by more than 24 percent. Temperature is the stated upper bound (below 10 mK).
+- device: D6
+  quantity: Qi_SP
+  value: 1.8e+6
+  unit: '1'
+  statistic: mean
+  qualifier: '~'
+  per_device_statistic: time_avg
+  data_location: Sec. II C (text after Fig. 3)
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Average single-photon Qi of the trenched SCULL epitaxial Al resonators, each averaged over 1 h.
+- device: D3
+  quantity: Qi_SP
+  value: 2.7e+6
+  unit: '1'
+  statistic: mean
+  per_device_statistic: time_avg
+  data_location: Sec. II C (text after Fig. 3)
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Average single-photon Qi of the trenched untreated Ta resonators, each averaged over 1 h.
+- device: D2
+  quantity: Qi_SP
+  value: 3.0e+6
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. II C (text after Fig. 3), Conclusion
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: The text says treatment raises single-photon Qi to about 3e6 for planar Ta, without saying whether this is the
+    group average or the best (Fig. 3a shows the group average near this value).
+- device: D4
+  quantity: Qi_SP
+  value: 1.0e+7
+  unit: '1'
+  statistic: best
+  qualifier: '>'
+  data_location: Abstract, Sec. II C, Conclusion
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Trenched treated Ta resonators exceed 10 million at single-photon power (1 h time average).
+- device: D3
+  quantity: Qc
+  value: 3.0e+5
+  unit: '1'
+  statistic: typical
+  uncertainty: 1.0e+5
+  data_location: Sec. II C
+  notes: Designed or typical external Q of the resonators on the common feedline, (300 +- 100) x 1e3, stated for all
+    groups, stored once here.
+- device: D2
+  quantity: Qi_SP
+  value: 8.5e+6
+  unit: '1'
+  statistic: max
+  qualifier: '~'
+  data_location: Appendix E (text after Fig. 8)
+  conditions: {photon_number: 1, temperature_mK: 500}
+  notes: Peak Qint of the treated planar resonators of Appendix E, reached near 500 mK at single-photon power, more than
+    four times the base-temperature value. Above that Qint falls as equilibrium quasiparticles set in.
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: Q_TLS0
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [E1, 2.6e+6]
+  - [E2, 3.8e+6]
+  - [E3, 4.3e+6]
+  method: table
+  data_location: Appendix E, Table 4 (Qint(T) model)
+  notes: Q_TLS,0 from a simultaneous fit of single-photon Qint vs temperature to TLS plus equilibrium quasiparticle plus
+    constant loss (Eq. E3, six parameters).
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: Q_TLS0
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [E1, 3.0e+6]
+  - [E2, 2.8e+6]
+  - [E3, 3.7e+6]
+  method: table
+  data_location: Appendix E, Table 4 (delta f(T)/f0 model)
+  notes: Q_TLS,0 from the fit of the frequency shift vs temperature (Eq. E6) with the kinetic inductance fraction.
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: Q_other
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [E1, 2.6e+9]
+  - [E2, 2.09e+7]
+  - [E3, 1.74e+7]
+  method: table
+  data_location: Appendix E, Table 4 (Qint(T) model)
+  notes: Power- and temperature-independent Q from the Eq. E3 fit, printed as 2.6e9, 20.9e6 and 17.4e6.
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4, D5, D6]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 10
+  shielding: [cryoperm, ir_shield]
+  data_location: Sec. II C, Appendix C, Fig. 6
+  details: Hanger-mode S21 with a Rohde and Schwarz ZNB20 VNA, 200 to 500 kHz spans, circle fit with an open-source package.
+    The text gives 90 dB total attenuation across the stages and an impedance-matched parametric amplifier at the 10 mK
+    stage before the 4 K HEMT and a 300 K HEMT, but Fig. 6 draws neither the paramp nor the room-temperature amplifier, so
+    they are listed from the text. Fig. 6 stage labels 50 K, 4 K, 1 K, 100 mK and 10 mK are mapped to 50K, 4K, still,
+    cold_plate and mxc. Sample in a Stycast and SiC coated copper can, an aluminum can and a 1 mm Cryoperm shield,
+    measured below 10 mK.
+  lines:
+  - role: input
+    label: VNA out
+    stated_attenuation_dB: 90
+    parts:
+    - {stage: 50K, part: attenuator, dB: 20}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, model: in-house Eccosorb}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 10, count: 2}
+  - role: output
+    label: VNA in
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: jpa, details: "Impedance-matched parametric amplifier named in the text, not drawn in Fig. 6"}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: 300 K HEMT named in the text}
+pending_figures:
+- {figure: Fig. 3a, what: Single-photon and high-power Qi of each resonator in six groups (Al trench, Al SCULL trench, Ta planar, Ta planar treated, Ta trench, Ta trench treated) with group averages}
+- {figure: Fig. 3b, what: Qi vs photon number (0.1 to 1e8) for the best resonator of each group with frequencies}
+- {figure: Fig. 8, what: Single-photon Qint and frequency shift vs temperature for three treated planar Ta resonators with fits, and Q_TLS0 from three models}
+- {figure: Fig. 2a, what: Resistivity of Ta films vs thickness (5 to 50 nm) at 500 C with two-layer model}
+- {figure: Fig. 5, what: Ta film resistivity vs substrate temperature, vs temperature in the fridge, vs Ar pressure (with roughness), and roughness vs substrate temperature}
+- {figure: Fig. 7, what: Normalized resistance vs temperature for 20 to 150 nm Ta films (Tc)}

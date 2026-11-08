@@ -1,0 +1,178 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sun2023characterization
+institution: Alibaba Quantum Laboratory
+key_variable: EJ-tunable fluxonium, relaxation vs qubit frequency (dielectric loss vs 1/f flux noise)
+curation:
+  source_read: arXiv v1 PDF (sha256 1818ad46, downloaded from arxiv.org, the only version), main text and Supplementary
+    Material. The Phys. Rev. Applied version of record is not open access and was not read.
+  source_version: arXiv:2302.08110v1
+  tier: B
+  curated_by: Claude (intake batch 6)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  junction_stack: Al/AlOx/Al (process as in the authors' Ref. 4)
+  n_devices: 1
+  notes: One fluxonium whose weak junction is replaced by a dc SQUID, so that EJ is tuned by the SQUID flux PhiJ and the
+    external flux by the loop flux PhiL, each with its own on-chip flux line. EJ/h tunes between 0.05 and 14.19 GHz,
+    taking the circuit from a heavy fluxonium to a weakly nonlinear resonator. Readout and qubit pulses are calibrated at
+    PhiJ = 0.376 Phi0 and Phi_ext = Phi0/2 (PhiL = 0.4995 Phi0), where f01 = 385 MHz. Relaxation and noise spectra are
+    measured with flux pulses over qubit frequencies from about 80 MHz to 2 GHz. The paper finds a crossover near 400 MHz
+    from dielectric (TLS) loss above to 1/f flux noise below.
+  qubit:
+    tunability: flux_tunable
+    superinductance: junction_array
+    readout: planar_resonator
+    details: dc SQUID in place of the single weak junction, with junction energies EJ1/h = 7.12 GHz and EJ2/h = 7.07 GHz,
+      so junction_config is left out (the paper does not call the SQUID symmetric or asymmetric). The qubit pads form the
+      shunt capacitor, with a capacitively coupled charge line and two inductively coupled flux lines (Fig. 1a,b).
+      Dispersive readout through a resonator with 1.5 us pulses.
+    data_location: Main text Fig. 1 and Eq. (1), Supplementary Material (Hamiltonian, pulse measurement protocols)
+  fabrication:
+    data_location: Main text (device paragraph) and Fig. 1(a) caption
+    substrate:
+      material: si
+    base_film:
+      material: Al
+    notes: The paper says fabrication is similar to its Ref. 4 (Bao et al., PRL 129, 010502, Q-Vault bao2021fluxonium) and
+      gives no recipe of its own. The image caption gives aluminum on silicon.
+measurements:
+- device: D1
+  quantity: EC
+  value: 1.49
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (device paragraph), Supplementary Material (Qubit parameters)
+  notes: From a combined fit of spectroscopy and flux-pulsed Ramsey frequencies with the full circuit model, mean absolute
+    deviation about 4 MHz.
+- device: D1
+  quantity: EL
+  value: 0.65
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (device paragraph)
+  notes: Same fit as EC.
+- device: D1
+  quantity: EJ
+  value: 7.12
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (device paragraph)
+  notes: EJ1/h of the first SQUID junction, same fit as EC.
+- device: D1
+  quantity: EJ
+  value: 7.07
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (device paragraph)
+  notes: EJ2/h of the second SQUID junction, same fit as EC.
+- device: D1
+  quantity: EJ
+  value: 0.05
+  unit: GHz
+  statistic: min
+  data_location: Main text (device paragraph)
+  notes: Lower end of the in situ tuning range of the effective EJ/h.
+- device: D1
+  quantity: EJ
+  value: 14.19
+  unit: GHz
+  statistic: max
+  data_location: Main text (device paragraph)
+  notes: Upper end of the in situ tuning range of the effective EJ/h.
+- device: D1
+  quantity: f01
+  value: 385
+  unit: MHz
+  statistic: single
+  data_location: Supplementary Material (Pulse measurement protocols)
+  conditions: {flux_Phi0: 0.5}
+  notes: At the readout and calibration point PhiJ = 0.376 Phi0, Phi_ext = Phi0/2.
+- device: D1
+  quantity: tan_delta
+  value: 2.0e-6
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Main text (discussion of Fig. 2a)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Dielectric loss tangent at the reference frequency 1 GHz in a model with tan delta proportional to omega^0.2,
+    fitted together with 1/f flux noise (A_L = 14 uPhi0/sqrt(Hz)) to T1 near the sweet spot with T_eff = 15 mK.
+- device: D1
+  quantity: P_excited
+  value: 23.14
+  unit: percent
+  statistic: single
+  data_location: Supplementary Material (Pulse measurement protocols), Fig. S3(b)
+  conditions: {flux_Phi0: 0.5, freq_GHz: 0.385}
+  notes: Thermal excited-state population at the readout point from 1-2 Rabi amplitudes.
+- device: D1
+  quantity: T_eff
+  value: 15.4
+  unit: mK
+  statistic: single
+  qualifier: '~'
+  data_location: Supplementary Material (Pulse measurement protocols)
+  conditions: {flux_Phi0: 0.5, freq_GHz: 0.385}
+  notes: Effective temperature from the thermal population. The main text uses T_eff = 15 mK in the loss model and sees a
+    nearly constant T_eff of about 15 mK below the 400 MHz crossover (Fig. 3b inset).
+- device: D1
+  quantity: P_excited
+  value: 3.40
+  unit: percent
+  statistic: single
+  data_location: Supplementary Material (Pulse measurement protocols), Fig. S3(c)
+  conditions: {flux_Phi0: 0.5, freq_GHz: 0.385}
+  notes: Excited population after the red-sideband reset. Readout contrast after reset is 89 percent.
+- device: D1
+  quantity: T1
+  value: 400
+  unit: us
+  statistic: max
+  qualifier: '~'
+  data_location: Supplementary Material (Additional decoherence data), Fig. S7(c)
+  notes: Limiting T1 reached away from the Phi_ext = Phi0/2 sweet spot, which the authors suspect comes from coupling to
+    spurious modes.
+- device: D1
+  quantity: T1
+  value: 48
+  unit: us
+  statistic: single
+  data_location: Supplementary Material (TLS spectroscopy), Fig. S8(b)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Single exponential fit at a PhiJ point where the qubit is resonant with a TLS (PhiJ between 0.26 and 0.36 Phi0).
+- device: D1
+  quantity: T1
+  value: 98
+  unit: us
+  statistic: single
+  data_location: Supplementary Material (TLS spectroscopy), Fig. S8(b)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Single exponential fit one PhiJ step away from the TLS of the previous entry.
+pending_figures:
+- {figure: Fig. 1(c-d), what: Qubit spectroscopy vs PhiL at two PhiJ and vs PhiJ at the sweet spot}
+- {figure: Fig. 2(a), what: T1 vs qubit frequency at the sweet spot and a few flux offsets while tuning EJ, with the loss model}
+- {figure: Fig. 2(b), what: Echo Gaussian dephasing time vs PhiL at several EJ values}
+- {figure: Fig. 3(b), what: Symmetric and antisymmetric noise spectra vs qubit frequency and T_eff vs frequency (inset)}
+- {figure: Fig. 4(b-c), what: P1 at 15 us delay vs qubit frequency at the sweet spot, five repeats over 40 h with TLS dips}
+- {figure: Fig. S7(b-c), what: T1 vs PhiJ and vs Phi_ext with model curves}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 10
+  data_location: Supplementary Material (Pulse measurement protocols)
+  details: Dilution refrigerator below 10 mK, so base_temperature_mK is the stated upper bound. Wiring and electronics are
+    like those of the authors' Ref. 3 (bao2021fluxonium), except that the flux control lines have 0 dB at one stage, 30 dB
+    in total in the cryostat, and a 45 MHz low-pass filter on the mixing-chamber stage. No wiring figure is given, so only
+    the flux line is listed.
+  lines:
+  - role: flux
+    label: flux control (PhiL and PhiJ)
+    count: 2
+    stated_attenuation_dB: 30
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.045}

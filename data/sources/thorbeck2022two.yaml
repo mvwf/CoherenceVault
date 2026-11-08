@@ -1,0 +1,70 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: thorbeck2022two
+institution: IBM Quantum, IBM T.J. Watson Research Center
+key_variable: Radiation-induced offset-charge jumps and TLS scrambling on a 27-qubit processor
+curation:
+  source_read: Full text of arXiv:2210.04780v1 (sha 0b00f03c) including appendices A and B, downloaded from arXiv (the
+    lab library held no copy)
+  source_version: arXiv:2210.04780v1
+  tier: B
+  curated_by: Claude (intake batch 8)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D flip-chip
+  base_metal: Nb
+  substrate: Si
+  n_devices: 27
+  notes: A 27-qubit IBM Quantum Falcon R6 processor used as an array of charge and TLS sensors. Offset-charge jumps were
+    detected on 17 non-neighbouring qubits (0, 2, 4, 5, 6, 9, 10, 11, 13, 15, 16, 17, 20, 21, 22, 24, 26) with a Ramsey
+    sequence on the ef transition, whose charge dispersion is about 800 kHz. Physically adjacent qubits are 1 to 2 mm
+    apart. Readout resonators have low Q (about 1200) for fast readout. No special radiation shielding or quasiparticle
+    traps were used. TLS spectra were taken by AC-Stark shifting the qubits over about -20 to +20 MHz.
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    details: Standard fixed-frequency transmons of an IBM Falcon R6 processor with niobium capacitor pads and aluminum
+      junction leads, coupled through bus resonators for two-qubit gates. The paper does not give frequencies,
+      anharmonicities or the junction layout.
+    data_location: Sec. II, Sec. III, Sec. IV, Fig. 1, Fig. 3a
+  fabrication:
+    data_location: Sec. III, Fig. 1, Acknowledgements
+    facility: IBM (designed and fabricated internally)
+    substrate:
+      material: si
+    base_film:
+      material: Nb
+      details: Thin patterned Nb film for the ground plane and capacitor pads.
+    junction:
+      details: Aluminum leads for the Josephson junctions. No junction process is given.
+    packaging:
+      details: Qubit chip bump bonded onto an interposer. The authors note that the bump bonds provide a thermalization
+        path and a lower-gap material that may trap quasiparticles. Multiple layers of shielding against thermal radiation,
+        details not given.
+measurements:
+- device: D1
+  quantity: T1
+  value: 100
+  unit: us
+  statistic: mean
+  qualifier: '~'
+  data_location: Sec. III, Fig. 4
+  notes: Average T1 the authors associate with the background excited-state survival of about 0.7 after a 40 us delay,
+    averaged over the qubits taking part in the 108 single-qubit jumps used in Fig. 4. Only an approximate value is given.
+pending_figures:
+- {figure: Fig. 2d, what: Single-qubit Ramsey jump detector trace showing an offset-charge jump}
+- {figure: Fig. 3b, what: Simultaneous offset-charge jumps on six of nine qubits during one run}
+- {figure: Fig. 4, what: Averaged excited-state survival after a fixed 40 us delay around 108 single-qubit jumps}
+- {figure: Fig. 5b, what: TLS spectrum (survival after a 50 us Stark tone against Stark shift) of one qubit}
+- {figure: Fig. 6, what: TLS spectra against time for three TLS scrambling events with jump detector outputs and Pearson r}
+- {figure: Fig. 8, what: Coincident jump rate against qubit separation and histogram of times between jumps}
+- {figure: Fig. 9, what: Survival dip around jumps and jump-time histograms for detection thresholds 8, 12 and 16}
+notes: Read in full. The paper is about radiation impact detection and TLS dynamics and gives almost no coherence numbers,
+  so only the approximate average T1 is stored. Non-coherence results not storable in the vocabulary are 43 multi-qubit
+  jumps (108 single-qubit jumps) in over 6 h of detector time, a characteristic time between impacts of about 16.4 s (about
+  0.4e-3 per s per mm2 for a 150 mm2 chip, Table I), a Gaussian spatial falloff of jump coincidences with sigma 1.9 mm, and
+  TLS scrambling coinciding with 34 of 656 multi-qubit jumps (5.2 percent) in a second 11 h run. The transient T1 loss at
+  an impact was resolved in only one 44 us time step. No wiring is described. Table I compares impact rates with other
+  groups' results, which are not stored.

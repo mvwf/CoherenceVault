@@ -1,0 +1,228 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: mcfadden2024interface
+institution: National Institute of Standards and Technology, Boulder (with Ames National Laboratory and Iowa State University)
+key_variable: Growth temperature and Ta/sapphire interface (Nb interlayer, Ar plasma) of sputtered Ta and Nb films
+curation:
+  source_read: arXiv PDF v2 (sha 0c9f96d4), full text and appendices A to E. The Supplementary Information with per-resonator
+    fit ranges is not part of the arXiv PDF.
+  source_version: arXiv:2412.16730v2
+  tier: B
+  curated_by: Claude (intake batch 1)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire
+  freq_GHz_min: 5.5
+  freq_GHz_max: 6.5
+  notes: 100 nm Nb films sputtered at five growth temperatures (thermocouple readings, Table I), each patterned into chips
+    of 8 inductively coupled quarter-wave hanger resonators, conductor 6 um and gap 3 um, designed for 5.5 to 6.5 GHz
+    (design range). 3 to 8 resonators were measured per film. Structure goes from textured (110) plus (111) at room
+    temperature to epitaxial Nb(111) at higher temperature. Table I also gives RMS roughness, 300 K sheet resistance,
+    RRR and Tc per film, which Q-Vault has no quantity for. The paper estimates the metal-substrate participation of this
+    geometry as 0.4 to 0.5% from other works (2 nm interface assumed).
+  sub_devices:
+  - label: Nb-20C
+    attributes: {film_thickness_nm: 100}
+    notes: Growth at 20 C (thermocouple), polycrystalline (110) and (111).
+  - label: Nb-380C
+    attributes: {film_thickness_nm: 100}
+    notes: Growth at 380 C (thermocouple), epitaxial Nb(111).
+  - label: Nb-520C
+    attributes: {film_thickness_nm: 100}
+    notes: Growth at 520 C (thermocouple), epitaxial Nb(111).
+  - label: Nb-630C
+    attributes: {film_thickness_nm: 100}
+    notes: Growth at 630 C (thermocouple), epitaxial Nb(111).
+  - label: Nb-730C
+    attributes: {film_thickness_nm: 100}
+    notes: Growth at 730 C (thermocouple), epitaxial Nb(111).
+  fabrication:
+    data_location: Sec. II A (Materials growth and micro-fabrication), Sec. II C (Electrical measurements)
+    substrate:
+      material: sapphire
+      orientation: c-plane (0001)
+      wafer_diameter_mm: 76.2
+      preparation: [solvent_clean, in_situ_bake]
+      anneal_C: 880
+      details: As-received single-side-polished wafers, acetone and isopropanol with ultrasound, spin-rinse-dry, then a 2 h
+        high-vacuum anneal at 880 C thermocouple temperature before cooling to the growth temperature. Mounted on a Si
+        backing wafer in an Inconel holder with Ta wire clips and heated by quartz halogen lamps. The thermocouple was
+        calibrated with the Al melting point, which put the surface about 130 C below the thermocouple reading near
+        660 C. No acid or plasma clean for the main-text samples.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 100
+      details: DC magnetron, 3 mTorr, 15 sccm Ar, 2 inch 99.999% target, 300 W, about 1.7 A/s (QCM calibrated by XRR).
+        Growth temperature differs between sub-devices (20 to 730 C thermocouple), so deposition_temp_C is left out.
+        Cooled overnight in the chamber.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Solvent clean, HMDS-based primer and photoresist, direct laser writing, O2 plasma descum, Cl2/BCl3 ICP etch
+        (same chemistry for Nb and Ta).
+    post_treatment:
+      steps: [solvent_clean, solvent_clean, boe]
+      details: NMP-based remover at 80 C with ultrasound and isopropanol rinse, protective resist for dicing into 7.5 x 7.5
+        mm chips, the same remover clean again, then 6:1 buffered HF for 2 min and a DI rinse right before packaging.
+    packaging:
+      enclosure: Two-port package of gold-plated copper
+      enclosure_material: other
+      magnetic_shield: true
+      wirebonded: true
+      details: Aluminium wire bonds. Gold-plated copper is stored as other. The discussion says magnetic shielding was used
+        for all measurements.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  substrate: c-plane sapphire
+  freq_GHz_min: 5.5
+  freq_GHz_max: 6.5
+  notes: Ta films on c-plane sapphire, same resonator design and process as D1. The main-text films are 100 nm at four
+    growth temperatures (Table II, mostly beta at 20 C, mixed at 380 C, epitaxial alpha(111) at 520 and 630 C) plus two
+    630 C interface tests, Sample B with a 5 nm epitaxial Nb(111) interlayer and Sample C on Ar-plasma-treated sapphire,
+    which grows textured alpha(110). Sample A is the 630 C film on clean sapphire. Labels III-... are the extra films of
+    Appendix A Table III (rows for Sample A, Sample B and the 520 C film repeat Table II and are not repeated here).
+    Resonators with beta-Ta were shifted to lower frequency. The lossy epitaxial films on bare sapphire had Qi nearly
+    independent of power. Tables II and III also give roughness, sheet resistance, RRR and Tc per film.
+  sub_devices:
+  - label: Ta-20C
+    attributes: {film_thickness_nm: 100}
+    notes: Growth at 20 C (thermocouple) on clean sapphire, mostly beta-Ta(001).
+  - label: Ta-380C
+    attributes: {film_thickness_nm: 100}
+    notes: Growth at 380 C (thermocouple) on clean sapphire, mixed beta and alpha.
+  - label: Ta-520C
+    attributes: {film_thickness_nm: 100}
+    notes: Growth at 520 C (thermocouple) on clean sapphire, epitaxial alpha-Ta(111), vendor A single-side polished.
+  - label: A
+    attributes: {film_thickness_nm: 100}
+    notes: Sample A, growth at 630 C (thermocouple) on clean sapphire, epitaxial alpha-Ta(111), vendor A single-side polished.
+  - label: B
+    attributes: {film_thickness_nm: 95}
+    notes: Sample B, 95 nm Ta on a 5 nm epitaxial Nb(111) interlayer at 630 C, epitaxial alpha-Ta(111), vendor A single-side
+      polished.
+  - label: C
+    attributes: {film_thickness_nm: 100}
+    notes: Sample C, sapphire treated in situ with Ar plasma (10 mTorr, 50 W rf, 120 s) before the anneal and growth at 630
+      C, textured alpha-Ta(110) on an about 1 nm damaged sapphire layer.
+  - label: III-VB-800C
+    attributes: {film_thickness_nm: 100}
+    notes: Table III, vendor B single-side polished, stabilized piranha then high-vacuum anneal, 100 nm Ta directly on
+      sapphire at 800 C.
+  - label: III-VC-750C
+    attributes: {film_thickness_nm: 200}
+    notes: Table III, vendor C double-side polished, 3 h at 1100 C in air then high-vacuum anneal, 200 nm Ta directly on
+      sapphire at 750 C. Wafer also went through Josephson junction processing steps.
+  - label: III-VA-645C-1
+    attributes: {film_thickness_nm: 195}
+    notes: Table III, vendor A double-side polished, solvent clean and high-vacuum anneal, 195 nm Ta on 5 nm Nb at 645 C.
+  - label: III-VA-645C-2
+    attributes: {film_thickness_nm: 195}
+    notes: Table III, as III-VA-645C-1 but the wafer also went through Josephson junction processing steps.
+  fabrication:
+    data_location: Sec. II A, Sec. III C (interface tests), Appendix A (Table III), Appendix B
+    substrate:
+      material: sapphire
+      orientation: c-plane (0001)
+      wafer_diameter_mm: 76.2
+      details: Same preparation as D1 (solvent clean, 2 h high-vacuum anneal at 880 C thermocouple) for the main-text films.
+        The Ar plasma of Sample C and the piranha or air anneal of two Table III films differ between sub-devices (see their
+        notes), so preparation is left out. Table III mixes vendors A, B and C and single- or double-side polish.
+    base_film:
+      material: Ta
+      deposition: dc_sputter
+      details: Same conditions as D1 (3 mTorr, 15 sccm Ar, 300 W, about 1.7 A/s, 99.999% target). Growth temperature (20 to
+        800 C thermocouple), phase, thickness and the 5 nm Nb seed differ between sub-devices, so they are left out here.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Same as D1, Cl2/BCl3 ICP etch.
+    post_treatment:
+      steps: [solvent_clean, solvent_clean, boe]
+      details: Same as D1, including the 2 min 6:1 BHF clean before packaging, which Appendix A says all test resonators got.
+    packaging:
+      enclosure: Two-port package of gold-plated copper
+      enclosure_material: other
+      magnetic_shield: true
+      wirebonded: true
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 35
+  shielding: [magnetic_shield]
+  data_location: Sec. II C (Electrical measurements), Appendix E
+  details: Dilution refrigerator at 35 mK with an attenuation and amplification chain similar to McRae et al. 2020. Appendix
+    E puts about 80 dB between the VNA and the mixing chamber, 70 dB of cryogenic attenuators plus about 10 dB of cabling.
+    A JPA at the 35 mK stage was used for all low-power measurements (below 1000 photons).
+  lines:
+  - role: input
+    stated_attenuation_dB: 80
+    parts:
+    - {stage: not_stated, part: attenuator, details: 70 dB of cryogenic attenuators in total}
+  - role: output
+    parts:
+    - {stage: mxc, part: jpa, optional: true, details: Used for measurements below 1000 photons}
+measurements:
+- device: D2
+  quantity: Qi_SP
+  value: 1.3e+6
+  unit: '1'
+  statistic: mean
+  labels: [III-VA-645C-1]
+  data_location: Appendix A, Table III
+  conditions: {temperature_mK: 35}
+  notes: Highest film-mean low-power Qi in the paper, 195 nm Ta on a 5 nm Nb interlayer grown at 645 C. Low power means
+    below 0.5 photons, averaged over several measurements on each of 3 to 8 resonators.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: mean
+  columns: [label, value]
+  points:
+  - [Nb-20C, 340000]
+  - [Nb-380C, 270000]
+  - [Nb-520C, 520000]
+  - [Nb-630C, 440000]
+  - [Nb-730C, 140000]
+  method: table
+  data_location: Table I (Resonator mean Qi, low power)
+  conditions: {temperature_mK: 35}
+  notes: Mean of the low-power Qi (each taken below 0.5 photons, at least 3 per resonator) over the 3 to 8 resonators of each
+    film. Fig. 2 also shows min, max and standard deviation.
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: mean
+  columns: [label, value, qualifier]
+  points:
+  - [Ta-20C, 400000, null]
+  - [Ta-380C, 500000, null]
+  - [Ta-520C, 7400, null]
+  - [A, 8300, null]
+  - [B, 520000, null]
+  - [C, 370000, null]
+  - [III-VB-800C, 20000, '<']
+  - [III-VC-750C, 32000, null]
+  - [III-VA-645C-1, 1300000, null]
+  - [III-VA-645C-2, 740000, null]
+  method: table
+  data_location: Table II and Appendix A Table III (Resonator mean Qi, low power)
+  conditions: {temperature_mK: 35}
+  notes: Mean low-power Qi (below 0.5 photons) per film. The first six rows are Table II, the last four are the extra
+    Table III films. Table III repeats the A, B and 520 C values with the same numbers.
+pending_figures:
+- {figure: Fig. 2, what: Low-power Qi mean with min max and standard deviation per film against growth temperature for Nb and Ta}
+- {figure: Fig. 3, what: Individual low-power Qi measurements of 3 resonators each from Samples A B and C}
+- {figure: Fig. 11(a), what: Qi against estimated photon number for resonators on four chips}
+- {figure: Fig. 6, what: Resistance against temperature for Samples A B and C}

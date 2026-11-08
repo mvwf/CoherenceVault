@@ -1,0 +1,100 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: romanenko2017understanding
+institution: Fermilab and University of Chicago
+key_variable: SRF Nb cavity surface treatment and oxide thickness (low-field Q slope)
+curation:
+  source_read: Published full text (PRL, CC-BY 4.0, lab library vor.pdf), Table I and figures rendered
+  source_version: VoR
+  tier: B
+  curated_by: Claude (intake batch 5)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: Single-cell elliptical SRF cavity, TM010 mode
+  base_metal: Nb (bulk, fine grain or large grain)
+  freq_GHz_min: 1.3
+  freq_GHz_max: 1.3
+  n_devices: 8
+  notes: Eight 1.3 GHz elliptical bulk Nb accelerator cavities (13 treatment states in Table I), measured at 1.5 to 1.6 K
+    (and often at 2 K) in a liquid-helium test, not in a dilution refrigerator. Q(E) was measured by CW methods at high
+    field and by single-decay measurements of the transmitted power, band-pass filtered with a spectrum analyzer
+    (Rohde and Schwarz FSL-3N) at 10 Hz to 10 kHz resolution bandwidth, down to about 1e-5 MV/m or about 1e12 photons.
+    The paper estimates the Q error below 10 percent and uses a geometry factor G of 270 Ohm. Table I gives for each state
+    the average residual surface resistance at 5 MV/m and below 0.001 MV/m, their difference, and the TLS-fit parameters
+    Ec and beta. None of these has a vocabulary entry, so the table is not stored yet (see curation log). For a 5 nm
+    Nb2O5 layer the simulated filling factor is about 3e-9, and about 6e-8 for the 100 nm anodized oxide.
+  fabrication:
+    data_location: Main text p. 2 (cavity set and treatments), p. 3 (anodizing experiment), Table I and footnotes
+    base_film:
+      material: Nb
+      details: Bulk niobium cavities, fine grain (about 50 um) except RDTTD004 and AES016, which are large grain (5 cm or
+        more). PAV008 had a higher residual resistance at all fields, which the authors attribute to a manufacturing
+        defect. No forming recipe stated.
+    post_treatment:
+      details: Treatments differ per cavity state (sub-device notes) and include bulk electropolishing (EP), EP plus 120 C
+        baking for 48 h, 800 C anneals followed by 120 C baking, nitrogen doping and nitrogen infusion. For AES012 a thick
+        oxide of about 100 nm was grown by anodizing the inner surface at 48 V DC in an ammonia solution, then removed by
+        a light 5 um EP, after which the natural thin oxide regrew. The native Nb2O5 is 3 to 5 nm after all of these
+        treatments, by reference.
+    packaging:
+      details: Cooled fast in a minimal ambient field to avoid trapping flux. Enclosure and shielding not described.
+  sub_devices:
+  - {label: AES012-EP, physical: AES012, attributes: {mode_freq_GHz: 1.3}, notes: Bulk EP}
+  - {label: AES012-anodized, physical: AES012, attributes: {mode_freq_GHz: 1.3}, notes: 'AES012 after growing about 100 nm oxide by anodizing'}
+  - {label: AES012-EP5um, physical: AES012, attributes: {mode_freq_GHz: 1.3}, notes: 'AES012 after removing the thick oxide by 5 um EP'}
+  - {label: AES014, attributes: {mode_freq_GHz: 1.3}, notes: 'Bulk EP plus 120 C for 48 h'}
+  - {label: AES015-120C, physical: AES015, attributes: {mode_freq_GHz: 1.3}, notes: 'N infusion 800/120 C, 48 h'}
+  - {label: AES015-160C, physical: AES015, attributes: {mode_freq_GHz: 1.3}, notes: 'N infusion 800/160 C, 48 h'}
+  - {label: RDTTD004, attributes: {mode_freq_GHz: 1.3}, notes: 'Large grain, N doping, cooled with 1e-4 Torr of N2 condensed in the cavity'}
+  - {label: AES011-800C, physical: AES011, attributes: {mode_freq_GHz: 1.3}, notes: '800 C for 2 h plus 120 C for 48 h'}
+  - {label: AES011-Ninf, physical: AES011, attributes: {mode_freq_GHz: 1.3}, notes: 'N infusion 800/160 C, 96 h'}
+  - {label: AES016, attributes: {mode_freq_GHz: 1.3}, notes: 'Large grain, 800 C for 2 h plus 120 C for 48 h'}
+  - {label: PAV008, attributes: {mode_freq_GHz: 1.3}, notes: '800 C for 3 h plus 120 C for 48 h, likely manufacturing defect'}
+  - {label: PAV010-120C, physical: PAV010, attributes: {mode_freq_GHz: 1.3}, notes: 'N infusion 800/120 C, 48 h'}
+  - {label: PAV010-200C, physical: PAV010, attributes: {mode_freq_GHz: 1.3}, notes: 'N infusion 800/200 C, 48 h'}
+measurements:
+- device: D1
+  quantity: Q
+  value: 1.0e+10
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 5 (summary paragraph)
+  conditions: {freq_GHz: 1.3}
+  notes: Intrinsic (unloaded) Q stays above 1e10 down to about 1e12 photons on average, at 1.5 to 1.6 K. Summary over the
+    cavity set.
+- device: D1
+  quantity: Q
+  value: 3.0e+10
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 4 to 5 (TLS estimate), Fig. 2
+  conditions: {freq_GHz: 1.3}
+  notes: Saturated low-field Q the authors take for their TLS estimate, at 1.5 to 1.6 K. Fig. 2 (electropolished cavity)
+    shows the Q saturating near this level below about 0.1 MV/m.
+- device: D1
+  quantity: tan_delta
+  value: 3.0e-11
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 5 (TLS estimate)
+  notes: Product F delta_TLS estimated by the authors as 1/Q, assuming the saturated Q of about 3e10 is TLS limited. Whole
+    mode, not the oxide alone. Measured at T of 1.5 K or more, where most TLS are likely thermally saturated.
+- device: D1
+  quantity: tan_delta
+  value: 1.0e-2
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 5 (TLS estimate)
+  notes: Intrinsic TLS loss tangent of the Nb2O5 the authors estimate from F delta_TLS and the simulated filling factor of
+    about 3e-9 for a 5 nm oxide. An order-of-magnitude estimate at 1.5 K or more.
+pending_figures:
+- {figure: Fig. 1, what: Transmitted power decay of one cavity before and after anodizing}
+- {figure: Fig. 2, what: Q vs accelerating field from 0.001 to 30 MV/m for an electropolished cavity with TLS fit}
+- {figure: Fig. 3, what: Surface resistance vs accelerating field for AES012 after EP, anodizing and oxide removal at 1.5 K}
+- {figure: Fig. 4, what: Added surface resistance relative to 5 MV/m vs accelerating field and photon number for EP, anodized, oxide removed and EP plus 120 C, with TLS fits}

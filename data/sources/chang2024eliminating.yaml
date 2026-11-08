@@ -1,0 +1,116 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: chang2024eliminating
+institution: Princeton University
+key_variable: In-situ Au or AuPd encapsulation of Ta against surface oxide
+curation:
+  source_read: arXiv v1 PDF (sha f3e95fdb), full text and supplementary information
+  source_version: arXiv:2408.13051v1
+  tier: B
+  curated_by: Claude (intake batch 4)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: c-plane HEMEX sapphire, 550 um
+  notes: Quarter-wave CPW resonators on 200 nm alpha-Ta capped in situ with Au, using the designs of crowley2023disentangling
+    with the center-to-ground gap varied to change surface participation. The as-grown Au cap is about 4 to 5 nm, and some
+    films got more Au (up to 323 nm) to sweep the cap thickness for the effective-gap study (Fig. 2c). The paper gives no
+    per-resonator table, so Q_TLS0 per device, the frequency shift versus temperature and the effective gap versus Au
+    thickness are only in figures. The Usadel fit gives an interface transparency of 0.24 (+0.17, -0.08) (Table S-II), which
+    has no vocabulary quantity. Sidewalls are not encapsulated by the subtractive process and grow Ta oxide, which the
+    paper simulates as more than 90 percent of the metal-air participation.
+  fabrication:
+    data_location: Main text (second paragraph), Supplement Sec. I A (Film growth), Sec. I B (Device fabrication), Sec. II
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: HEMEX
+      thickness_um: 550
+      preparation: [piranha, oxygen_plasma]
+      details: 20 min 2:1 piranha and an oxygen plasma before deposition.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      deposition_temp_C: 500
+      thickness_nm: 200
+      capping_layer: Au, about 4 to 5 nm, sputtered in situ without breaking vacuum
+      vendor_or_tool: Star Cryoelectronics
+      details: XRD shows alpha-Ta <110> and <220> peaks and no beta-Ta. For the thicker caps, extra Au was rf sputtered at 250 W
+        (about 2 A/s) in an AJA ATC Orion after a piranha clean. The main text gives a UHV base pressure of 5e-9 Torr for the
+        encapsulation chamber, which the supplement attributes to the AJA system used for the XPS films.
+    patterning:
+      lithography: laser_direct_write
+      details: HMDS vapor prime at 148 C, AZ1518, Heidelberg DL66+ (10 mm head), AZ300MIF. The cap is etched in dilute aqua regia
+        (2:3:1 water:HCl:HNO3, about 8 A/s), then the Ta with one of three etches from crowley2023disentangling (1:1:1
+        HF:HNO3:H2O wet etch for 21 s, chlorine ICP-RIE, or fluorine RIE), not resolved per device, so etch is left out. The
+        extra etch step leaves rougher sidewalls than on bare Ta.
+    post_treatment:
+      steps: [solvent_clean, piranha]
+      details: Remover PG at 80 C for at least 1 h, 2 min sonication each in toluene, acetone and 2-propanol, then 20 min piranha.
+    packaging:
+      enclosure: QDevil QCage.24
+      wirebonded: true
+      details: Measured in a BlueFors XLD at about 10 mK, setup as in crowley2023disentangling, some measurements with a Xilinx
+        RFSoC running QICK firmware.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: c-plane HEMEX sapphire, 550 um
+  notes: Same resonator designs and process as D1 but with an in-situ AuPd cap (48:52 Au:Pd by weight target), about 4 to 5 nm.
+    Q_TLS0 per device is only in Fig. 3a.
+  fabrication:
+    data_location: Main text (second paragraph), Supplement Sec. I A (Film growth), Sec. I B (Device fabrication)
+    substrate: {material: sapphire, orientation: c-plane, grade: HEMEX, thickness_um: 550, preparation: [piranha, oxygen_plasma]}
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      deposition_temp_C: 500
+      thickness_nm: 200
+      capping_layer: AuPd, about 4 to 5 nm, sputtered in situ without breaking vacuum
+      vendor_or_tool: Star Cryoelectronics
+    patterning:
+      lithography: laser_direct_write
+      details: Same as D1, aqua regia for the cap, then one of three Ta etches not resolved per device.
+    post_treatment: {steps: [solvent_clean, piranha]}
+    packaging: {enclosure: QDevil QCage.24, wirebonded: true}
+measurements:
+- device: D1
+  quantity: tan_delta
+  value: 19.5e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 2.0e-4
+  data_location: Table I
+  notes: Surface (metal-substrate referenced) TLS loss tangent of Au-encapsulated Ta, the slope of a linear fit of 1/Q_TLS0
+    against simulated metal-substrate participation over all Au devices, following crowley2023disentangling. The paper
+    compares it with 15.9e-4 for bare Ta from that earlier work.
+- device: D2
+  quantity: tan_delta
+  value: 25.8e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.8e-4
+  data_location: Table I
+  notes: Surface TLS loss tangent of AuPd-encapsulated Ta, fitted the same way as for D1.
+- device: D1
+  quantity: Qi_HP
+  value: 1.0e+7
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (paragraph after Fig. 2)
+  notes: Stated quality factor at base temperature and high power for Au caps from 3 to 26 nm.
+pending_figures:
+- {figure: Fig. 3a, what: Q_TLS0 versus surface participation for Au- and AuPd-encapsulated resonators with fitted loss tangent lines}
+- {figure: Fig. 2a, what: Fractional frequency shift versus temperature for resonators with 5 nm and 50 nm Au caps with TLS plus quasiparticle fits}
+- {figure: Fig. 2c, what: Effective gap relative to bulk Ta versus Au cap thickness from 5 to 323 nm with Usadel fit}
+- {figure: Fig. 1d, what: XPS Ta2O5 atomic percentage versus Au and AuPd cap thickness}
+- {figure: Fig. 3d, what: Simulated sidewall share of metal-air participation versus center-to-ground gap}

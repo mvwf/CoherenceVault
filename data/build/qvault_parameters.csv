@@ -1,4 +1,8 @@
 citekey,device_id,label,type,base_metal,substrate,f01_GHz,anharmonicity_MHz,EJ_GHz,EC_MHz,EL_GHz,EJ_EC_x,C_sigma_fF,f_readout_GHz,kappa_MHz,kappa_ext_MHz,chi_MHz,two_chi_MHz,g_qr_MHz,T1_purcell_us,f_res_GHz,T1_us,T2R_us,T2E_us,Q_x,Qi_SP_x,Qc_x,P_excited_percent,T_eff_mK,n_values,sources
+alexander2022power,D1,R1,resonator_cpw,TiN,"Si (111), float zone, high resistivity",,,,,,,,,,,,,,,5.0186,,,,,400000.0,145000.0,,,3,S1 Table 1; Sec. II C (text below Eq. 15)
+alexander2022power,D1,R2,resonator_cpw,TiN,"Si (111), float zone, high resistivity",,,,,,,,,,,,,,,4.4695,,,,,,,,,1,S1 Table 1
+alexander2022power,D2,R1,resonator_cpw,Al,"Si (111), float zone, high resistivity, nitrided surface",,,,,,,,,,,,,,,5.2508,,,,,412000.0,151000.0,,,3,S2 Table 1; Sec. II C (text below Eq. 15)
+alexander2022power,D2,R2,resonator_cpw,Al,"Si (111), float zone, high resistivity, nitrided surface",,,,,,,,,,,,,,,4.7371,,,,,,,,,1,S2 Table 1
 bal2023systematic,D1,ST1-17,transmon,Nb (Ta-capped),sapphire and Si,5.005,,,,,,,,,,,,,,,102.0,,,3200000.0,,,,,3,S1 Supplementary Table 1; S2 Supplementary Table 1; sub-device attribute mode_freq_GHz
 bal2023systematic,D1,ST1-18,transmon,Nb (Ta-capped),sapphire and Si,4.746,,,,,,,,,,,,,,,118.0,,,3500000.0,,,,,3,S1 Supplementary Table 1; S2 Supplementary Table 1; sub-device attribute mode_freq_GHz
 bal2023systematic,D1,ST1-19,transmon,Nb (Ta-capped),sapphire and Si,4.707,,,,,,,,,,,,,,,103.0,,,3000000.0,,,,,3,S1 Supplementary Table 1; S2 Supplementary Table 1; sub-device attribute mode_freq_GHz
@@ -30,6 +34,8 @@ bal2023systematic,D5,ST1-13,transmon,Nb (Au-capped),c-plane sapphire,4.193,,,,,,
 bal2023systematic,D5,ST1-14,transmon,Nb (Au-capped),c-plane sapphire,4.657,,,,,,,,,,,,,,,109.0,,,3200000.0,,,,,3,S11 Supplementary Table 1; S12 Supplementary Table 1; sub-device attribute mode_freq_GHz
 bal2023systematic,D5,ST1-15,transmon,Nb (Au-capped),c-plane sapphire,4.749,,,,,,,,,,,,,,,137.0,,,4100000.0,,,,,3,S11 Supplementary Table 1; S12 Supplementary Table 1; sub-device attribute mode_freq_GHz
 bal2023systematic,D5,ST1-16,transmon,Nb (Au-capped),c-plane sapphire,4.782,,,,,,,,,,,,,,,27.0,,,800000.0,,,,,3,S11 Supplementary Table 1; S12 Supplementary Table 1; sub-device attribute mode_freq_GHz
+bao2021fluxonium,D1,QA,fluxonium,Al,high-resistivity float-zone Si,1.09,,2.257,1398.0,0.523,,,6.696,,,0.63,,,,,80.0,,30.0,,,,13.54,28.0,10,"Main text (coherence paragraph); S1 Table S1; S2 Table S1; S3 Table S1; S4 Table S1, main text; S5 Table S1, main text; S6 Table S1, main text; Supplementary Sec. IV"
+bao2021fluxonium,D1,QB,fluxonium,Al,high-resistivity float-zone Si,1.33,,2.086,1572.0,0.537,,,6.753,,,0.4,,,,,57.0,,17.0,,,,,,8,"Main text (coherence paragraph), Supplementary Sec. VI D; S1 Table S1; S2 Table S1; S3 Table S1; S4 Table S1, main text; S5 Table S1, main text; S6 Table S1, main text"
 biznarova2023mitigation,D1,Q1,transmon,Al,"Si (>=10 kOhm cm), HF-stripped, H-terminated",4.711,,,,,,,6.035,,,,,,64.0,,51.0,,79.0,1500000.0,,,,,6,S1 Supplementary Table 1 (T1); S2 Supplementary Table 1 (T2 echo); S3 Supplementary Table 1 (Q in units of 1e6); S4 Supplementary Table 1; S5 Supplementary Table 1; S6 Supplementary Table 1
 biznarova2023mitigation,D1,Q10,transmon,Al,"Si (>=10 kOhm cm), HF-stripped, H-terminated",4.251,,,,,,,6.102,,,,,,436.0,,92.0,,,2500000.0,,,,,5,S1 Supplementary Table 1 (T1); S3 Supplementary Table 1 (Q in units of 1e6); S4 Supplementary Table 1; S5 Supplementary Table 1; S6 Supplementary Table 1
 biznarova2023mitigation,D1,Q11,transmon,Al,"Si (>=10 kOhm cm), HF-stripped, H-terminated",4.126,,,,,,,6.259,,,,,,192.0,,89.0,,,2300000.0,,,,,5,S1 Supplementary Table 1 (T1); S3 Supplementary Table 1 (Q in units of 1e6); S4 Supplementary Table 1; S5 Supplementary Table 1; S6 Supplementary Table 1
@@ -129,12 +135,65 @@ bland2025transmons,D2,Q6,transmon,Ta,"Si (high resistivity, >20 kOhm cm)",3.942,
 bland2025transmons,D2,Q7,transmon,Ta,"Si (high resistivity, >20 kOhm cm)",3.215,,,,,,,,,,,,,,,523.7,,86.5,10600000.0,,,,,4,S11 Table 2 (time-averaged Hahn echo); S7 Table 2 (time-averaged T1); S9 Table 2 (time-averaged Q in units of 1e6); sub-device attribute mode_freq_GHz
 bland2025transmons,D2,Q8,transmon,Ta,"Si (high resistivity, >20 kOhm cm)",3.337,,,,,,,,,,,,,,,290.4,,72.6,6100000.0,,,,,4,S11 Table 2 (time-averaged Hahn echo); S7 Table 2 (time-averaged T1); S9 Table 2 (time-averaged Q in units of 1e6); sub-device attribute mode_freq_GHz
 bland2025transmons,D2,Q9,transmon,Ta,"Si (high resistivity, >20 kOhm cm)",3.423,,,,,,,,,,,,,,,332.76,,196.1,7160000.0,,,,,4,S11 Table 2 (time-averaged Hahn echo); S7 Table 2 (time-averaged T1); S9 Table 2 (time-averaged Q in units of 1e6); sub-device attribute mode_freq_GHz
+bruno2015reducing,D1,2.75,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,2.75,,,,,2000000.0,,,,2,"Main text (introduction paragraph), Fig. 2; S1 Fig. 2 legend"
+bruno2015reducing,D1,3.68,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,3.68,,,,,,,,,1,S1 Fig. 2 legend
+bruno2015reducing,D1,4.57,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.57,,,,,,,,,1,S1 Fig. 2 legend
+bruno2015reducing,D1,6.41,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,6.41,,,,,,,,,1,S1 Fig. 2 legend
+bruno2015reducing,D2,DRIE-4.14,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.14,,,,,,,,,1,S13 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D2,DRIE-4.32,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.32,,,,,,,,,1,S13 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D2,DRIE-4.38,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.38,,,,,,,,,1,S13 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D2,RIE-7.11,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.11,,,,,,,,,1,S13 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D2,RIE-7.19,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.19,,,,,,,,,1,S13 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D2,RIE-7.27,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.27,,,,,,,,,1,S13 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D2,RIE-7.34,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.34,,,,,,,,,1,S13 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D3,DRIE-4.16,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.16,,,,,,,,,1,S14 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D3,DRIE-4.22,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.22,,,,,,,,,1,S14 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D3,DRIE-4.34,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.34,,,,,,,,,1,S14 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D3,DRIE-4.44,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.44,,,,,,,,,1,S14 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D3,RIE-7.12,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.12,,,,,,,,,1,S14 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D3,RIE-7.20,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.2,,,,,,,,,1,S14 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D3,RIE-7.28,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.28,,,,,,,,,1,S14 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D3,RIE-7.36,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.36,,,,,,,,,1,S14 Fig. S4 and Fig. S5 legends
+bruno2015reducing,D4,DRIE-4.24,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.24,,,,,,,,,1,S15 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D4,DRIE-4.26,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.26,,,,,,,,,1,S15 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D4,DRIE-4.36,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.36,,,,,,,,,1,S15 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D4,DRIE-4.39,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.39,,,,,,,,,1,S15 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D4,DRIE-4.45,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.45,,,,,,,,,1,S15 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D4,RIE-6.95,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,6.95,,,,,,,,,1,S15 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D4,RIE-7.18,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.18,,,,,,,,,1,S15 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D4,RIE-7.25,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.25,,,,,,,,,1,S15 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D4,RIE-7.33,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.33,,,,,,,,,1,S15 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D5,DRIE-4.21,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.21,,,,,,,,,1,S16 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D5,DRIE-4.28,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.28,,,,,,,,,1,S16 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D5,DRIE-4.31,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.31,,,,,,,,,1,S16 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D5,DRIE-4.43,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.43,,,,,,,,,1,S16 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D5,DRIE-4.55,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,4.55,,,,,,,,,1,S16 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D5,RIE-6.96,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,6.96,,,,,,,,,1,S16 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D5,RIE-7.04,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.04,,,,,,,,,1,S16 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D5,RIE-7.12,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.12,,,,,,,,,1,S16 Fig. S6 and Fig. S7 legends
+bruno2015reducing,D5,RIE-7.28,resonator_cpw,NbTiN,high-resistivity Si (100),,,,,,,,,,,,,,,7.28,,,,,,,,,1,S16 Fig. S6 and Fig. S7 legends
 burnett2019decoherence,D1,,transmon,Al,Si,4.437,-226.0,13.42,201.0,,66.67,,6.035,,,,,,,,49.0,95.0,,1290000.0,,,,,9,Abstract; Results (discussion of Fig. 1); Table 1
 burnett2019decoherence,D2,,transmon,Al,Si (trenched),3.759,-278.0,8.57,235.0,,36.54,,5.54,,,,,,,,70.72,,,1670000.0,,,,,8,Fig. 1(b) (printed Gaussian fit parameters); Results (discussion of Fig. 1); Table 1
+chakram2020seamless,D1,Coax5N,cavity_3d,"Al (bulk, 5N to 6N)",,,,,,,,,,,,,,,,6.602,,,,,,,,,1,S2 Fig. 1e table (f0 column)
+chakram2020seamless,D1,Cyl6N,cavity_3d,"Al (bulk, 5N to 6N)",,,,,,,,,,,,,,,,6.389,,,,,,,,,1,S2 Fig. 1e table (f0 column)
+chakram2020seamless,D1,P6N,cavity_3d,"Al (bulk, 5N to 6N)",,,,,,,,,,,,,,,,6.011,,,,,,,,,1,S2 Fig. 1e table (f0 column)
+chakram2020seamless,D1,R5N,cavity_3d,"Al (bulk, 5N to 6N)",,,,,,,,,,,,,,,,6.84,,,,,,,,,1,S2 Fig. 1e table (f0 column)
+chakram2020seamless,D1,R6N,cavity_3d,"Al (bulk, 5N to 6N)",,,,,,,,,,,,,,,,6.75,,,,,,,,,1,S2 Fig. 1e table (f0 column)
+chakram2020seamless,D3,,transmon,Al,c-plane sapphire,,,,140.0,,,,,,,,,,,,86.0,,,,,,1.2,,3,"Fig. 4 caption, SI Sec. VII D; SI Sec. VI; SI Sec. VII D"
 chang2013improved,D1,A,transmon,TiN (capacitor),,2.989,,,,,,,,,,,,,,,53.0,58.0,,,,,,,3,S1 Table I; S2 Table I; sub-device attribute mode_freq_GHz
 chang2013improved,D1,B,transmon,TiN (capacitor),,2.954,,,,,,,,,,,,,,,55.0,56.0,,,,,,,3,S1 Table I; S2 Table I; sub-device attribute mode_freq_GHz
 chang2013improved,D1,C,transmon,TiN (capacitor),,3.235,,,,,,,,,,,,,,,26.0,21.0,,,,,,,3,S1 Table I; S2 Table I; sub-device attribute mode_freq_GHz
 chang2013improved,D1,D,transmon,TiN (capacitor),,3.31,,,,,,,,,,,,,,,26.0,2.0,,,,,,,3,S1 Table I; S2 Table I; sub-device attribute mode_freq_GHz
+daum2025parasitic,D1,AA,transmon,Al,c-plane sapphire,4.785,,,318.0,,32.2,,7.397,2.439,,,,63.0,137.0,,13.0,,,360000.0,,,,,9,"S1 Table II; S13 Table II, Table IV; S15 Table II, Table IV; S17 Table IV; S19 Table IV; S3 Table II; S5 Table II; S7 Table II; S9 Table II"
+daum2025parasitic,D1,AB1,transmon,Al,c-plane sapphire,5.004,,,342.0,,30.6,,7.607,2.53,,,,35.0,575.0,,19.0,,,540000.0,,,,,9,"S1 Table II; S13 Table II, Table IV; S15 Table II, Table IV; S17 Table IV; S19 Table IV; S3 Table II; S5 Table II; S7 Table II; S9 Table II"
+daum2025parasitic,D1,AB2,transmon,Al,c-plane sapphire,4.926,,,302.0,,37.4,,,,,,,35.0,575.0,,22.0,,,530000.0,,,,,7,"S1 Table II; S13 Table II, Table IV; S15 Table II, Table IV; S3 Table II; S5 Table II; S7 Table II; S9 Table II"
+daum2025parasitic,D1,AC,transmon,Al,c-plane sapphire,5.033,,,321.0,,34.4,,7.257,0.689,,,,21.0,4000.0,,25.0,,,730000.0,,,,,9,"S1 Table II; S13 Table II, Table IV; S15 Table II, Table IV; S17 Table IV; S19 Table IV; S3 Table II; S5 Table II; S7 Table II; S9 Table II"
+daum2025parasitic,D2,BF1,transmon,Al,c-plane sapphire,7.567,,,258.0,,115.1,,8.868,1.892,,,,62.0,447.0,,39.0,,,1270000.0,,,,,9,"S10 Table II; S14 Table II, Table IV; S16 Table II, Table IV; S18 Table IV; S2 Table II; S20 Table IV; S4 Table II; S6 Table II; S8 Table II"
+daum2025parasitic,D2,BF2,transmon,Al,c-plane sapphire,7.502,,,246.0,,124.0,,9.462,1.553,,,,64.0,555.0,,49.0,,,1700000.0,,,,,9,"S10 Table II; S14 Table II, Table IV; S16 Table II, Table IV; S18 Table IV; S2 Table II; S20 Table IV; S4 Table II; S6 Table II; S8 Table II"
+daum2025parasitic,D2,BF3,transmon,Al,c-plane sapphire,7.688,,,251.0,,125.1,,9.671,1.779,,,,66.0,375.0,,52.0,,,2000000.0,,,,,9,"S10 Table II; S14 Table II, Table IV; S16 Table II, Table IV; S18 Table IV; S2 Table II; S20 Table IV; S4 Table II; S6 Table II; S8 Table II"
+daum2025parasitic,D2,BF4,transmon,Al,c-plane sapphire,7.511,,,258.0,,113.0,,8.837,0.718,,,,64.0,822.0,,78.0,,,2700000.0,,,,,9,"S10 Table II; S14 Table II, Table IV; S16 Table II, Table IV; S18 Table IV; S2 Table II; S20 Table IV; S4 Table II; S6 Table II; S8 Table II"
+daum2025parasitic,D2,BGA,transmon,Al,c-plane sapphire,7.096,,,220.0,,138.2,,8.811,1.779,,,,121.0,250.0,,131.0,,,3300000.0,,,,,9,"S10 Table II; S14 Table II, Table IV; S16 Table II, Table IV; S18 Table IV; S2 Table II; S20 Table IV; S4 Table II; S6 Table II; S8 Table II"
+daum2025parasitic,D2,BGB,transmon,Al,c-plane sapphire,7.001,,,174.0,,213.0,,8.605,1.179,,,,108.0,479.0,,93.0,,,2300000.0,,,,,9,"S10 Table II; S14 Table II, Table IV; S16 Table II, Table IV; S18 Table IV; S2 Table II; S20 Table IV; S4 Table II; S6 Table II; S8 Table II"
 deng2022titanium,D1,D1-1,transmon,TiN,c-plane sapphire,4.43,,,,,,,6.46,,,,,37.3,9000.0,,36.8,,,1040000.0,,,,,6,S1 Table I; S3 Table I; S5 Table I; S6 Table I; S7 Table I; S8 Table I
 deng2022titanium,D1,D1-2,transmon,TiN,c-plane sapphire,4.04,,,,,,,6.39,,,,,36.4,19900.0,,29.8,,,760000.0,,,,,6,S1 Table I; S3 Table I; S5 Table I; S6 Table I; S7 Table I; S8 Table I
 deng2022titanium,D1,D1-3,transmon,TiN,c-plane sapphire,4.47,,,,,,,6.31,,,,,36.8,3700.0,,22.2,,,620000.0,,,,,6,S1 Table I; S3 Table I; S5 Table I; S6 Table I; S7 Table I; S8 Table I
@@ -168,6 +227,14 @@ deng2022titanium,D1,D9-1,transmon,TiN,c-plane sapphire,4.55,,,,,,,7.49,,,,,85.7,
 deng2022titanium,D1,D9-2,transmon,TiN,c-plane sapphire,4.7,,,,,,,7.51,,,,,86.3,2700.0,,236.0,,,7630000.0,,,,,6,S2 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I; S8 Table I
 deng2022titanium,D1,D9-3,transmon,TiN,c-plane sapphire,4.7,,,,,,,7.48,,,,,85.0,6000.0,,218.5,,,6700000.0,,,,,6,S2 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I; S8 Table I
 deng2022titanium,D1,D9-4,transmon,TiN,c-plane sapphire,4.85,,,,,,,7.48,,,,,85.3,4900.0,,179.0,,,5660000.0,,,,,6,S2 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I; S8 Table I
+dhundhwal2025high,D1,S1,resonator_lumped,Ta,c-plane sapphire,,,,,,,,,,,,,,,5.4315,,,,,2000000.0,,,,2,Main text p. 4; S1 Supplement Table S3 (f0 meas column)
+dhundhwal2025high,D1,S1-BOE,resonator_lumped,Ta,c-plane sapphire,,,,,,,,,,,,,,,5.5079,,,,,5000000.0,,,,2,Abstract; main text p. 5 (summary); S1 Supplement Table S3 (f0 meas column)
+dhundhwal2025high,D2,S2,resonator_lumped,Ta,c-plane sapphire,,,,,,,,,,,,,,,5.5124,,,,,,,,,1,S2 Supplement Table S3 (f0 meas column)
+dhundhwal2025high,D2,S2-BOE,resonator_lumped,Ta,c-plane sapphire,,,,,,,,,,,,,,,5.5091,,,,,,,,,1,S2 Supplement Table S3 (f0 meas column)
+dhundhwal2025high,D2,S3,resonator_lumped,Ta,c-plane sapphire,,,,,,,,,,,,,,,5.3086,,,,,,,,,1,S2 Supplement Table S3 (f0 meas column)
+dhundhwal2025high,D2,S3-BOE,resonator_lumped,Ta,c-plane sapphire,,,,,,,,,,,,,,,5.3087,,,,,,,,,1,S2 Supplement Table S3 (f0 meas column)
+dhundhwal2025high,D2,S4,resonator_lumped,Ta,c-plane sapphire,,,,,,,,,,,,,,,5.3146,,,,,,,,,1,S2 Supplement Table S3 (f0 meas column)
+dhundhwal2025high,D2,S4-BOE,resonator_lumped,Ta,c-plane sapphire,,,,,,,,,,,,,,,5.3147,,,,,,,,,1,S2 Supplement Table S3 (f0 meas column)
 ding2023high,D1,F1,fluxonium,,,0.333,,6.27,1410.0,0.8,,,7.19,,,,,,,,560.0,160.0,200.0,,,,,,8,S1 Table I (device A); S10 Table I (device A); S11 Table I (device A); S2 Table I (device A); S3 Table I (device A); S7 Table I (device A); S8 Table I (device A); S9 Table I (device A)
 ding2023high,D1,F2,fluxonium,,,0.242,,5.71,1300.0,0.59,,,7.08,,,,,,,,1090.0,70.0,190.0,,,,,,8,S1 Table I (device A); S10 Table I (device A); S11 Table I (device A); S2 Table I (device A); S3 Table I (device A); S7 Table I (device A); S8 Table I (device A); S9 Table I (device A)
 ding2023high,D2,F1,fluxonium,,,0.426,,5.7,1410.0,0.88,,,7.2,,,,,,,,450.0,230.0,240.0,,,,,,8,S12 Table I (device B); S13 Table I (device B); S14 Table I (device B); S15 Table I (device B); S16 Table I (device B); S4 Table I (device B); S5 Table I (device B); S6 Table I (device B)
@@ -286,11 +353,36 @@ joshi2026beta,D4,F17-CPW-2,resonator_cpw,Ta,"Si (intrinsic float zone, >20 kOhm 
 joshi2026beta,D4,F17-CPW-4,resonator_cpw,Ta,"Si (intrinsic float zone, >20 kOhm cm), HF dipped",,,,,,,,,,,,,,,4.74,,,,,,990000.0,,,2,Si3 Supplement Table S5; sub-device attribute mode_freq_GHz
 joshi2026beta,D4,F17-CPW-6,resonator_cpw,Ta,"Si (intrinsic float zone, >20 kOhm cm), HF dipped",,,,,,,,,,,,,,,5.21,,,,,,520000.0,,,2,Si3 Supplement Table S5; sub-device attribute mode_freq_GHz
 joshi2026beta,D4,F17-CPW-8,resonator_cpw,Ta,"Si (intrinsic float zone, >20 kOhm cm), HF dipped",,,,,,,,,,,,,,,5.64,,,,,,380000.0,,,2,Si3 Supplement Table S5; sub-device attribute mode_freq_GHz
+kamal2016improved,D1,1,transmon,Al,"sapphire, 50 mm, not annealed",6.53,,16.0,330.0,,,,8.52,5.02,,,,190.0,5.0,,0.29,,,10000.0,,,,,9,"S1 Table I (bold, sweet spot); S18 Table S1; S21 Table S1; S24 Table S1; S27 Table S1; S30 Table S1; S33 Table S1; S4 Table I; S7 Table I (Qdiel column, units of 1e6)"
+kamal2016improved,D1,2,transmon,Al,"sapphire, 50 mm, not annealed",8.0,,26.7,300.0,,,,8.554,2.5,,,,153.0,1.0,,0.25,,,10000.0,,,,,9,"S1 Table I (bold, sweet spot); S18 Table S1; S21 Table S1; S24 Table S1; S27 Table S1; S30 Table S1; S33 Table S1; S4 Table I; S7 Table I (Qdiel column, units of 1e6)"
+kamal2016improved,D2,3,transmon,Al,"sapphire, 50 mm, furnace annealed at 1100 C",6.44,,14.5,310.0,,,,8.528,1.37,,,,167.0,145.0,,7.2,,,180000.0,,,,,9,"S19 Table S1; S22 Table S1; S25 Table S1; S28 Table S1; S31 Table S1; S34 Table S1; S8 Table I (Qdiel column, units of 1e6); Table I"
+kamal2016improved,D2,5,transmon,Al,"sapphire, 50 mm, furnace annealed at 1100 C",6.3,,14.8,330.0,,,,8.509,1.45,,,,154.0,24.0,,14.5,,,1010000.0,,,,,9,"S19 Table S1; S2 Table I (bold, sweet spot); S22 Table S1; S25 Table S1; S28 Table S1; S31 Table S1; S34 Table S1; S5 Table I; S8 Table I (Qdiel column, units of 1e6)"
+kamal2016improved,D2,7,transmon,Al,"sapphire, 50 mm, furnace annealed at 1100 C",6.43,,14.3,360.0,,,,8.537,1.95,,,,120.0,24.0,,13.2,4.2,8.2,1500000.0,,,,,11,"S19 Table S1; S2 Table I (bold, sweet spot); S22 Table S1; S25 Table S1; S28 Table S1; S31 Table S1; S34 Table S1; S5 Table I; S8 Table I (Qdiel column, units of 1e6); Table II"
+kamal2016improved,D3,4,transmon,Al,"sapphire, 50 mm, annealed in the MBE chamber at 900 C",5.54,,12.6,340.0,,,,8.542,0.87,,,,103.0,160.0,,8.8,,,250000.0,,,,,9,"S20 Table S1; S23 Table S1; S26 Table S1; S29 Table S1; S3 Table I (bold, sweet spot); S32 Table S1; S35 Table S1; S6 Table I; S9 Table I (Qdiel column, units of 1e6)"
+kamal2016improved,D3,6,transmon,Al,"sapphire, 50 mm, annealed in the MBE chamber at 900 C",5.29,,10.8,320.0,,,,8.57,3.4,,,,130.0,30.0,,19.7,20.9,23.5,1250000.0,,,,,11,"S20 Table S1; S23 Table S1; S26 Table S1; S29 Table S1; S3 Table I (bold, sweet spot); S32 Table S1; S35 Table S1; S6 Table I; S9 Table I (Qdiel column, units of 1e6); Table II"
 kim2021enhanced,D1,,flux_qubit,NbN,Si with TiN buffer,6.61,,140.0,244.0,,,79.6,9.796,0.697,,,,,,,16.3,3.25,21.5,,,,,,9,"Abstract, Results (Energy relaxation time), Fig. 3c; Abstract, Results (Phase relaxation times), Fig. 4d; Results (Phase relaxation times), Fig. 4c; Results (qubit spectrum and readout paragraphs); Results (qubit spectrum and readout paragraphs), Fig. 2b"
 kono2023mechanically,D1,Q0,transmon,Nb,"float-zone Si (100), >10 kOhm cm",4.79406,-272.0,,,,,,7.07605,,1.85,,0.65,,127000.0,,210.0,100.0,290.0,,,,,,9,S1 Table 1; S10 Table 1; S2 Table 1; S3 Table 1; S4 Table 1; S5 Table 1; S6 Table 1; S7 Table 1; S9 Table 1
 kono2023mechanically,D1,Q1,transmon,Nb,"float-zone Si (100), >10 kOhm cm",5.20603,-266.0,,,,,,6.97984,,1.06,,0.95,,35000.0,,180.0,60.0,220.0,,,,,,9,S1 Table 1; S10 Table 1; S2 Table 1; S3 Table 1; S4 Table 1; S5 Table 1; S6 Table 1; S7 Table 1; S9 Table 1
 kono2023mechanically,D1,Q2,transmon,Nb,"float-zone Si (100), >10 kOhm cm",5.721,-263.0,,,,,,6.886,,0.102,,1.7,,26000.0,,40.0,20.0,80.0,,,,,,9,S1 Table 1; S10 Table 1; S2 Table 1; S3 Table 1; S4 Table 1; S5 Table 1; S6 Table 1; S7 Table 1; S9 Table 1
 kono2023mechanically,D1,Q3,transmon,Nb,"float-zone Si (100), >10 kOhm cm",6.23127,-250.0,,,,,,6.79738,,0.52,,6.6,,200.0,,80.0,60.0,80.0,,,,,,9,S1 Table 1; S10 Table 1; S2 Table 1; S3 Table 1; S4 Table 1; S5 Table 1; S6 Table 1; S7 Table 1; S9 Table 1
+kudra2020high,D1,C1,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,7.431,1790.0,,,,83000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C10,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,4.501,4090.0,,,,115000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C11,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,5.932,810.0,,,,30000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C12,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,7.437,2160.0,,,,101000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C13,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,5.928,2030.0,,,,75000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C14,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,5.923,2270.0,,,,84000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C15,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,5.976,130.0,,,,5000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C16,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,5.929,340.0,,,,12000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C17,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,5.939,210.0,,,,7000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C2,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,7.417,1430.0,,,,66000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C3,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,7.425,1750.0,,,,81000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C4,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,7.417,2020.0,,,,93000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C5,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,7.427,1710.0,,,,79000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C6,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,7.428,1960.0,,,,91000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C7,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,7.427,1770.0,,,,82000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C8,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,6.476,2110.0,,,,86000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+kudra2020high,D1,C9,cavity_3d,"Al (bulk 5N, 4N or alloy 6081)",,,,,,,,,,,,,,,,5.478,2740.0,,,,94000000.0,,,,3,"S1 Table I (Qi column, printed in units of 1e6); S2 Table I (tau_int column); S3 Table I (fr column)"
+lisenfeld2025mapping,D1,,transmon,Al,sapphire,5.56,,23.4,229.0,,,,7.83,,,,,,,,5.0,,,,,,,,5,Table S1
 mahuli2025improving,D1,Q1,transmon,Al,"Si (high resistivity, >20 kOhm cm)",,,,,,,87.1,5.55,,,,,59.7,,,,,,,,,,,3,"S1 SI Section I, Fig. SI-1(b) table; S2 SI Section I, Fig. SI-1(b) table; S3 SI Section I, Fig. SI-1(b) table"
 mahuli2025improving,D1,Q2,transmon,Al,"Si (high resistivity, >20 kOhm cm)",,,,,,,87.1,6.4,,,,,78.4,,,,,,,,,,,3,"S1 SI Section I, Fig. SI-1(b) table; S2 SI Section I, Fig. SI-1(b) table; S3 SI Section I, Fig. SI-1(b) table"
 mahuli2025improving,D1,Q3,transmon,Al,"Si (high resistivity, >20 kOhm cm)",,,,,,,86.3,5.8,,,,,60.6,,,,,,,,,,,3,"S1 SI Section I, Fig. SI-1(b) table; S2 SI Section I, Fig. SI-1(b) table; S3 SI Section I, Fig. SI-1(b) table"
@@ -305,6 +397,18 @@ mamin2021merged,D2,J6,transmon,Al,"Si (100), high resistivity",3.758,368.0,,,,24
 mamin2021merged,D2,J7,transmon,Al,"Si (100), high resistivity",3.748,362.0,,,,25.0,,,,,,,,,,87.4,,,2100000.0,,,,,5,"S1 Table II (annealed, mean T1); S12 Table II (annealed); S5 Table II (annealed, mean Q in millions); sub-device attribute ej_ec; sub-device attribute mode_freq_GHz"
 mamin2021merged,D2,K5,transmon,Al,"Si (100), high resistivity",3.771,339.0,,,,27.0,,,,,,,,,,50.3,,33.4,1200000.0,,,,,6,"S1 Table II (annealed, mean T1); S12 Table II (annealed); S3 Table II (annealed, mean T2-echo); S5 Table II (annealed, mean Q in millions); sub-device attribute ej_ec; sub-device attribute mode_freq_GHz"
 mamin2021merged,D2,K7,transmon,Al,"Si (100), high resistivity",3.747,343.0,,,,27.0,,,,,,,,,,88.1,,41.1,2100000.0,,,,,6,"S1 Table II (annealed, mean T1); S12 Table II (annealed); S3 Table II (annealed, mean T2-echo); S5 Table II (annealed, mean Q in millions); sub-device attribute ej_ec; sub-device attribute mode_freq_GHz"
+megrant2012planar,D1,w15,resonator_cpw,Al,c-plane sapphire,,,,,,,,,,,,,,,6.129,,,,,300000.0,,,,2,S1 Table I; S3 Table I
+megrant2012planar,D1,w3,resonator_cpw,Al,c-plane sapphire,,,,,,,,,,,,,,,3.833,,,,,160000.0,,,,2,S1 Table I; S3 Table I
+megrant2012planar,D2,w15,resonator_cpw,Al,c-plane sapphire,,,,,,,,,,,,,,,6.089,,,,,720000.0,,,,2,S4 Table I; S6 Table I
+megrant2012planar,D2,w3,resonator_cpw,Al,c-plane sapphire,,,,,,,,,,,,,,,3.81,,,,,660000.0,,,,2,S4 Table I; S6 Table I
+megrant2012planar,D3,w15,resonator_cpw,Al,c-plane sapphire,,,,,,,,,,,,,,,6.12,,,,,760000.0,,,,2,S7 Table I; S9 Table I
+megrant2012planar,D3,w6,resonator_cpw,Al,c-plane sapphire,,,,,,,,,,,,,,,4.973,,,,,530000.0,,,,2,S7 Table I; S9 Table I
+megrant2012planar,D4,w15,resonator_cpw,Al,c-plane sapphire,,,,,,,,,,,,,,,6.125,,,,,800000.0,,,,2,S10 Table I; S12 Table I
+megrant2012planar,D4,w3,resonator_cpw,Al,c-plane sapphire,,,,,,,,,,,,,,,3.773,,,,,750000.0,,,,2,S10 Table I; S12 Table I
+megrant2012planar,D5,w15,resonator_cpw,Al,c-plane sapphire,,,,,,,,,,,,,,,6.127,,,,,920000.0,,,,2,S13 Table I; S15 Table I
+megrant2012planar,D5,w3,resonator_cpw,Al,c-plane sapphire,,,,,,,,,,,,,,,3.876,,,,,1150000.0,,,,2,S13 Table I; S15 Table I
+megrant2012planar,D6,w15,resonator_cpw,Al,c-plane sapphire,,,,,,,,,,,,,,,6.121,,,,,1720000.0,400000.0,,,3,Fig. 2 caption; S16 Table I; S18 Table I
+megrant2012planar,D6,w3,resonator_cpw,Al,c-plane sapphire,,,,,,,,,,,,,,,3.767,,,,,1100000.0,,,,2,S16 Table I; S18 Table I
 milul2023superconducting,D1,,cavity_3d,Nb (RRR >=300),,,,,,,,,,,,,0.042,,,4.301,25600.0,34000.0,,,,,,,4,"Abstract, Sec. III, Fig. 3(b), Table I; Appendix A, Table I; Appendix A, Table I, Eq. (A1); Sec. III, Fig. 3(a), Table I"
 milul2023superconducting,D2,,transmon,Al,sapphire,3.099,-146.0,,,,,,7.889,,,,1.3,,,,110.0,16.0,80.0,,,,0.12,,8,"Appendix A, Table I; Appendix A, Table I, Eq. (A1); Appendix A, Table I; Sec. III gives (1.2 +/- 0.2) x 10^-3; Sec. III, Table I"
 nguyen2018high,D1,A,fluxonium,,,0.78,,3.0,840.0,1.0,,,,,,0.27,,,,,110.0,,160.0,,,,,,7,S1 Table I; S10 Table I; S11 Table I; S2 Table I; S7 Table I; S8 Table I; S9 Table I
@@ -316,6 +420,22 @@ nguyen2018high,D1,F,fluxonium,,,0.17,,3.4,800.0,0.41,,,,,,0.28,,,,,270.0,,165.0,
 nguyen2018high,D1,G,fluxonium,,,0.55,,1.65,1140.0,0.19,,,,,,0.03,,,,,110.0,,140.0,,,,,,7,S1 Table I; S10 Table I; S11 Table I; S2 Table I; S7 Table I; S8 Table I; S9 Table I
 nguyen2018high,D1,H,fluxonium,,,0.32,,4.43,1000.0,0.79,,,,,,0.1,,,,,230.0,,235.0,,,,,,7,S1 Table I; S10 Table I; S11 Table I; S2 Table I; S7 Table I; S8 Table I; S9 Table I
 nguyen2018high,D1,I,fluxonium,,,0.395,,3.43,1000.0,0.58,,,,,,0.08,,,,,500.0,,510.0,,,,,,7,S1 Table I; S10 Table I; S11 Table I; S2 Table I; S7 Table I; S8 Table I; S9 Table I
+olszewski2026krypton,D7,TM1,transmon,Ta,"Si (100), float zone, intrinsic, >= 10 kOhm cm",2.461,,,,,,,,,,,,,,,,19.0,81.0,9050000.0,,,,,4,"S10 Appendix D, Table III; S7 Appendix D, Table III; S8 Appendix D, Table III; S9 Appendix D, Table III"
+olszewski2026krypton,D7,TM2,transmon,Ta,"Si (100), float zone, intrinsic, >= 10 kOhm cm",3.169,,,,,40.8,,,,,,,,,,,10.0,138.0,14000000.0,,,,,5,"S10 Appendix D, Table III; S11 Appendix D, Table III; S7 Appendix D, Table III; S8 Appendix D, Table III; S9 Appendix D, Table III"
+olszewski2026krypton,D7,TM3,transmon,Ta,"Si (100), float zone, intrinsic, >= 10 kOhm cm",3.134,,,,,35.4,,,,,,,,,,,17.0,80.0,14400000.0,,,,,5,"S10 Appendix D, Table III; S11 Appendix D, Table III; S7 Appendix D, Table III; S8 Appendix D, Table III; S9 Appendix D, Table III"
+olszewski2026krypton,D7,TM4,transmon,Ta,"Si (100), float zone, intrinsic, >= 10 kOhm cm",3.812,,,,,55.5,,,,,,,,,,,85.0,273.0,6100000.0,,,,,5,"S10 Appendix D, Table III; S11 Appendix D, Table III; S7 Appendix D, Table III; S8 Appendix D, Table III; S9 Appendix D, Table III"
+olszewski2026krypton,D7,TM5,transmon,Ta,"Si (100), float zone, intrinsic, >= 10 kOhm cm",3.834,,,,,66.9,,,,,,,,,,,32.0,92.0,2600000.0,,,,,5,"S10 Appendix D, Table III; S11 Appendix D, Table III; S7 Appendix D, Table III; S8 Appendix D, Table III; S9 Appendix D, Table III"
+olszewski2026krypton,D7,TM6,transmon,Ta,"Si (100), float zone, intrinsic, >= 10 kOhm cm",3.801,,,,,55.3,,,,,,,,,,,149.0,307.0,7800000.0,,,,,5,"S10 Appendix D, Table III; S11 Appendix D, Table III; S7 Appendix D, Table III; S8 Appendix D, Table III; S9 Appendix D, Table III"
+olszewski2026krypton,D7,TM7,transmon,Ta,"Si (100), float zone, intrinsic, >= 10 kOhm cm",3.88,,,,,67.9,,,,,,,,,,,109.0,215.0,7300000.0,,,,,5,"S10 Appendix D, Table III; S11 Appendix D, Table III; S7 Appendix D, Table III; S8 Appendix D, Table III; S9 Appendix D, Table III"
+oriani2024niobium,D1,,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,6.5,,,,,1400000000.0,,,,2,Fig. 1 caption; Sec. I
+oriani2024niobium,D2,,transmon,,sapphire,3.75,,,,,,,7.4,,,,,,,,60.0,,,,,,,,3,"Appendix C; Sec. VI, Appendix C"
+oriani2024niobium,D3,,cavity_3d,Nb (bulk),,,,,,,,,,,,,0.028,,,,11300.0,,,,,,,,2,"Appendix C, Fig. S3b caption; Sec. VI, Appendix C, Fig. S3c"
+osman2020simplified,D1,S-X1,transmon,Al,,4.219,,,,,,,,,,,,,,,54.0,73.0,,1400000.0,,,,,4,S1 Table I (err for S-X1 from the Fig. 3b legend); S2 Table I (err for S-X1 from the Fig. 3d legend); S3 Table I; S4 Table I
+osman2020simplified,D1,S-X2,transmon,Al,,4.268,,,,,,,,,,,,,,,55.0,53.0,,1500000.0,,,,,4,S1 Table I (err for S-X1 from the Fig. 3b legend); S2 Table I (err for S-X1 from the Fig. 3d legend); S3 Table I; S4 Table I
+osman2020simplified,D1,S-X3,transmon,Al,,3.956,,,,,,,,,,,,,,,48.0,41.0,,1200000.0,,,,,4,S1 Table I (err for S-X1 from the Fig. 3b legend); S2 Table I (err for S-X1 from the Fig. 3d legend); S3 Table I; S4 Table I
+osman2020simplified,D2,P-X1,transmon,Al,,4.19,,,,,,,,,,,,,,,59.0,65.0,,1600000.0,,,,,4,S5 Table I (err for P-X1 from the Fig. 3b legend); S6 Table I (err for P-X1 from the Fig. 3d legend); S7 Table I; S8 Table I
+osman2020simplified,D2,P-X2,transmon,Al,,4.15,,,,,,,,,,,,,,,56.0,57.0,,1500000.0,,,,,4,S5 Table I (err for P-X1 from the Fig. 3b legend); S6 Table I (err for P-X1 from the Fig. 3d legend); S7 Table I; S8 Table I
+osman2020simplified,D2,P-X3,transmon,Al,,3.933,,,,,,,,,,,,,,,69.0,43.0,,1700000.0,,,,,4,S5 Table I (err for P-X1 from the Fig. 3b legend); S6 Table I (err for P-X1 from the Fig. 3d legend); S7 Table I; S8 Table I
 paik2011observation,D1,J1,transmon,Al,c-plane sapphire,6.808,,21.1,301.0,,,,8.0035,,,,,138.0,,,60.0,18.0,25.0,,,,,,8,S1 Table I; S2 Table I; S3 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I; S8 Table I
 paik2011observation,D1,J1a,transmon,Al,c-plane sapphire,6.769,,21.0,301.0,,,,8.00375,,,,,140.0,,,50.0,20.0,24.0,,,,,,8,S1 Table I; S2 Table I; S3 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I; S8 Table I
 paik2011observation,D1,J2,transmon,Al,c-plane sapphire,7.772,,28.6,292.0,,,,8.002,,,,,152.0,,,25.0,15.0,21.0,,,,,,8,S1 Table I; S2 Table I; S3 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I; S8 Table I
@@ -323,21 +443,106 @@ paik2011observation,D1,J3,transmon,Al,c-plane sapphire,7.058,,22.5,304.0,,,,7.98
 paik2011observation,D1,S,transmon,Al,c-plane sapphire,7.625,,34.4,227.0,,,,8.01065,,,,,136.0,,,35.0,7.3,11.0,,,,,,8,S1 Table I; S2 Table I; S3 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I; S8 Table I
 paik2011observation,D1,Sa,transmon,Al,c-plane sapphire,7.43,,32.5,228.0,,,,8.06169,,,,,123.0,,,20.0,6.0,8.0,,,,,,8,S1 Table I; S2 Table I; S3 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I; S8 Table I
 place2020new,D1,18,transmon,Ta,"c-plane sapphire, 0.53 mm, double-side polished",,,,,,,,,0.38,,,,,,,303.0,105.0,201.0,7100000.0,,,,,5,S1 Supplementary Table 1; S3 Supplementary Table 1; S4 Supplementary Table 1; S5 Supplementary Table 1; Supplementary Information (Cavity and Purcell Filter)
+premkumar2020microscopic,D1,R1,transmon,Nb,"c-plane sapphire, 530 um (CrysTec)",4.534,,,,,,,7.351,,,,,,,,44.0,5.8,7.0,,,,,,5,S1 Supplementary Table S2; S2 Supplementary Table S2; S3 Supplementary Table S2; S4 Supplementary Table S2; S5 Supplementary Table S2
+premkumar2020microscopic,D1,R2,transmon,Nb,"c-plane sapphire, 530 um (CrysTec)",4.955,,,,,,,7.331,,,,,,,,58.0,6.4,8.3,,,,,,5,S1 Supplementary Table S2; S2 Supplementary Table S2; S3 Supplementary Table S2; S4 Supplementary Table S2; S5 Supplementary Table S2
+premkumar2020microscopic,D1,R3,transmon,Nb,"c-plane sapphire, 530 um (CrysTec)",5.008,,,,,,,7.333,,,,,,,,67.0,11.4,13.3,,,,,,5,S1 Supplementary Table S2; S2 Supplementary Table S2; S3 Supplementary Table S2; S4 Supplementary Table S2; S5 Supplementary Table S2
+premkumar2020microscopic,D2,R1,transmon,Nb,"c-plane sapphire, 530 um (CrysTec)",4.552,,,,,,,7.249,,,,,,,,34.0,4.2,4.3,,,,,,5,S10 Supplementary Table S2; S6 Supplementary Table S2; S7 Supplementary Table S2; S8 Supplementary Table S2; S9 Supplementary Table S2
+premkumar2020microscopic,D2,R2,transmon,Nb,"c-plane sapphire, 530 um (CrysTec)",4.515,,,,,,,7.227,,,,,,,,34.0,11.9,16.3,,,,,,5,S10 Supplementary Table S2; S6 Supplementary Table S2; S7 Supplementary Table S2; S8 Supplementary Table S2; S9 Supplementary Table S2
+premkumar2020microscopic,D2,R3,transmon,Nb,"c-plane sapphire, 530 um (CrysTec)",4.762,,,,,,,7.229,,,,,,,,30.0,12.8,13.0,,,,,,5,S10 Supplementary Table S2; S6 Supplementary Table S2; S7 Supplementary Table S2; S8 Supplementary Table S2; S9 Supplementary Table S2
+premkumar2020microscopic,D3,R1,transmon,Nb,"c-plane sapphire, 530 um (CrysTec)",4.444,,,,,,,7.187,,,,,,,,7.3,3.1,4.0,,,,,,5,S11 Supplementary Table S2; S12 Supplementary Table S2; S13 Supplementary Table S2; S14 Supplementary Table S2; S15 Supplementary Table S2
+premkumar2020microscopic,D3,R2,transmon,Nb,"c-plane sapphire, 530 um (CrysTec)",5.3,,,,,,,7.201,,,,,,,,26.0,1.33,1.4,,,,,,5,S11 Supplementary Table S2; S12 Supplementary Table S2; S13 Supplementary Table S2; S14 Supplementary Table S2; S15 Supplementary Table S2
+premkumar2020microscopic,D3,R3,transmon,Nb,"c-plane sapphire, 530 um (CrysTec)",4.66,,,,,,,7.182,,,,,,,,18.0,9.0,12.0,,,,,,5,S11 Supplementary Table S2; S12 Supplementary Table S2; S13 Supplementary Table S2; S14 Supplementary Table S2; S15 Supplementary Table S2
 purkayastha2025transmon,D1,A,gatemon,NbTiN,Si (>5 kOhm cm),,192.0,,,,,,8.182,,,,,,,,23.6,1.4,1.8,,,,,,5,"Section II; Section II, Fig. 1(d) inset; Section V, Fig. 3c; Section V, Fig. 3d; Supplement Fig. S4b"
 purkayastha2025transmon,D1,B,gatemon,NbTiN,Si (>5 kOhm cm),,,,,,,,7.706,,,,,,,,4.2,,,,,,,,2,Section II; Supplement Fig. S6b
+reagor2013reaching,D1,R1,cavity_3d,"Al (bulk, 6061-T6 alloy, 4N or 5N5)",,,,,,,,,,,,,,,,9.513,80.0,,,,,,,,2,S2 Table I (tau_int column); S3 Table I (Freq column)
+reagor2013reaching,D1,R2,cavity_3d,"Al (bulk, 6061-T6 alloy, 4N or 5N5)",,,,,,,,,,,,,,,,9.45,50.0,,,,,,,,2,S2 Table I (tau_int column); S3 Table I (Freq column)
+reagor2013reaching,D1,R3,cavity_3d,"Al (bulk, 6061-T6 alloy, 4N or 5N5)",,,,,,,,,,,,,,,,9.464,90.0,,,,,,,,2,S2 Table I (tau_int column); S3 Table I (Freq column)
+reagor2013reaching,D1,R3e,cavity_3d,"Al (bulk, 6061-T6 alloy, 4N or 5N5)",,,,,,,,,,,,,,,,9.455,700.0,,,,,,,,2,S2 Table I (tau_int column); S3 Table I (Freq column)
+reagor2013reaching,D1,R4,cavity_3d,"Al (bulk, 6061-T6 alloy, 4N or 5N5)",,,,,,,,,,,,,,,,9.478,80.0,,,,,,,,2,S2 Table I (tau_int column); S3 Table I (Freq column)
+reagor2013reaching,D1,R5e,cavity_3d,"Al (bulk, 6061-T6 alloy, 4N or 5N5)",,,,,,,,,,,,,,,,9.481,700.0,,,,,,,,2,S2 Table I (tau_int column); S3 Table I (Freq column)
+reagor2013reaching,D1,R5e-repeat,cavity_3d,"Al (bulk, 6061-T6 alloy, 4N or 5N5)",,,,,,,,,,,,,,,,9.481,1200.0,,,,,,,,2,S2 Table I (tau_int column); S3 Table I (Freq column)
+reagor2013reaching,D2,C1-TE011,cavity_3d,Al (bulk 5N5),,,,,,,,,,,,,,,,11.416,2000.0,,,,,,,,2,S5 Table I (tau_int column); S6 Table I (Freq column)
+reagor2013reaching,D2,C1-TE011e,cavity_3d,Al (bulk 5N5),,,,,,,,,,,,,,,,11.417,8000.0,,,,,,,,2,S5 Table I (tau_int column); S6 Table I (Freq column)
+reagor2013reaching,D2,C1-TE011e-oc,cavity_3d,Al (bulk 5N5),,,,,,,,,,,,,,,,11.419,400.0,,,,,3700000.0,,,3,S5 Table I (tau_int column); S6 Table I (Freq column); Table I caption (row marked *)
+reagor2013reaching,D2,C1-TE111,cavity_3d,Al (bulk 5N5),,,,,,,,,,,,,,,,7.69,60.0,,,,,,,,2,S5 Table I (tau_int column); S6 Table I (Freq column)
+reagor2013reaching,D2,C1-TE111e,cavity_3d,Al (bulk 5N5),,,,,,,,,,,,,,,,7.7,600.0,,,,,,,,2,S5 Table I (tau_int column); S6 Table I (Freq column)
+reagor2013reaching,D2,C1-TM111,cavity_3d,Al (bulk 5N5),,,,,,,,,,,,,,,,11.448,10.0,,,,,,,,2,S5 Table I (tau_int column); S6 Table I (Freq column)
+reagor2013reaching,D2,C1-TM111e,cavity_3d,Al (bulk 5N5),,,,,,,,,,,,,,,,11.448,200.0,,,,,,,,2,S5 Table I (tau_int column); S6 Table I (Freq column)
+reagor2013reaching,D2,C2-TE011,cavity_3d,Al (bulk 5N5),,,,,,,,,,,,,,,,11.45,200.0,,,,,,,,2,S5 Table I (tau_int column); S6 Table I (Freq column)
+reagor2013reaching,D2,C2-TE011e,cavity_3d,Al (bulk 5N5),,,,,,,,,,,,,,,,11.44,10400.0,,,,,,,,2,S5 Table I (tau_int column); S6 Table I (Freq column)
+reagor2013reaching,D2,C2-TE011e-repeat,cavity_3d,Al (bulk 5N5),,,,,,,,,,,,,,,,11.442,7200.0,,,,,,,,2,S5 Table I (tau_int column); S6 Table I (Freq column)
 reagor2015quantum,D1,,cavity_3d,Al (4N),,,,,,,,,,,,,0.499,,,4.25,1220.0,720.0,,35000000.0,,,,,5,"Main text (quantum memory characterization), Fig. 3b caption; Main text (quantum memory characterization), Fig. 3c caption; Main text (qubit integration), Fig. 2b caption; Supplement Table I (Experiment column), Eq. (S1)"
 reagor2015quantum,D2,,transmon,Al,,7.906,-146.0,,,,,,9.777,,,,0.825,,,,6.1,,,,,,0.8,80.0,7,"Fig. 4b inset and caption, main text; Main text (discussion of Fig. 4b); Supplement Table I (Experiment column), Eq. (S1); Supplemental materials (Error analysis)"
 rigetti2012superconducting,D1,,transmon,,"c-plane sapphire, 330 um",4.2,,10.3946,,,49.0,91.0,12.1,,,0.39,,153.0,400.0,,70.0,95.0,,1800000.0,,,,,11,"Abstract, main text p. 3 and Fig. 2a; Abstract, main text p. 3 and Fig. 2b; Main text (device and parameters paragraphs); Main text p. 1"
+romanenko2017understanding,D1,AES011-800C,cavity_3d,"Nb (bulk, fine grain or large grain)",,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
+romanenko2017understanding,D1,AES011-Ninf,cavity_3d,"Nb (bulk, fine grain or large grain)",,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
+romanenko2017understanding,D1,AES012-EP,cavity_3d,"Nb (bulk, fine grain or large grain)",,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
+romanenko2017understanding,D1,AES012-EP5um,cavity_3d,"Nb (bulk, fine grain or large grain)",,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
+romanenko2017understanding,D1,AES012-anodized,cavity_3d,"Nb (bulk, fine grain or large grain)",,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
+romanenko2017understanding,D1,AES014,cavity_3d,"Nb (bulk, fine grain or large grain)",,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
+romanenko2017understanding,D1,AES015-120C,cavity_3d,"Nb (bulk, fine grain or large grain)",,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
+romanenko2017understanding,D1,AES015-160C,cavity_3d,"Nb (bulk, fine grain or large grain)",,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
+romanenko2017understanding,D1,AES016,cavity_3d,"Nb (bulk, fine grain or large grain)",,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
+romanenko2017understanding,D1,PAV008,cavity_3d,"Nb (bulk, fine grain or large grain)",,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
+romanenko2017understanding,D1,PAV010-120C,cavity_3d,"Nb (bulk, fine grain or large grain)",,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
+romanenko2017understanding,D1,PAV010-200C,cavity_3d,"Nb (bulk, fine grain or large grain)",,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
+romanenko2017understanding,D1,RDTTD004,cavity_3d,"Nb (bulk, fine grain or large grain)",,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
 romanenko2018three,D1,1.3GHz,cavity_3d,Nb,,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
 romanenko2018three,D1,1.3GHz-340C,cavity_3d,Nb,,,,,,,,,,,,,,,,1.3,,,,,,,,,1,sub-device attribute mode_freq_GHz
 romanenko2018three,D1,2.6GHz,cavity_3d,Nb,,,,,,,,,,,,,,,,2.6,,,,,,,,,1,sub-device attribute mode_freq_GHz
 romanenko2018three,D1,5GHz,cavity_3d,Nb,,,,,,,,,,,,,,,,5.0,32000.0,,,,,,,,2,Sec. III B; sub-device attribute mode_freq_GHz
 romanenko2018three,D1,5GHz-450C,cavity_3d,Nb,,,,,,,,,,,,,,,,5.0,,,,,,,,,1,sub-device attribute mode_freq_GHz
+sah2024decay,D1,Q1,transmon,Nb,"high-resistivity Si, 6-inch wafer",7.773,-232.916,,,,,,6.8913,2.076,,-2.3,,72.455,,,7.446,8.289,8.475,,,,,,9,S1 Supplementary Table S1; S2 Supplementary Table S1; S3 Supplementary Table S1; S4 Supplementary Table S1; S5 Supplementary Table S1; S6 Supplementary Table S1; S7 Supplementary Table S1; S8 Supplementary Table S1; S9 Supplementary Table S1
+sah2024decay,D1,Q2,transmon,Nb,"high-resistivity Si, 6-inch wafer",7.852,-229.847,,,,,,6.9886,2.805,,-2.025,,72.0,,,0.481,0.929,0.934,,,,,,9,S1 Supplementary Table S1; S2 Supplementary Table S1; S3 Supplementary Table S1; S4 Supplementary Table S1; S5 Supplementary Table S1; S6 Supplementary Table S1; S7 Supplementary Table S1; S8 Supplementary Table S1; S9 Supplementary Table S1
+sah2024decay,D1,Q3,transmon,Nb,"high-resistivity Si, 6-inch wafer",7.64,-234.52,,,,,,6.765,10.756,,-1.978,,68.75,,,0.06,,,,,,,,7,S1 Supplementary Table S1; S2 Supplementary Table S1; S3 Supplementary Table S1; S4 Supplementary Table S1; S5 Supplementary Table S1; S6 Supplementary Table S1; S7 Supplementary Table S1
+schlor2019correlating,D1,,transmon,TiN,,4.75,,,,,78.0,120.0,8.57,,,,,,,,,,,,,,,,4,Appendix A; Appendix E; Main text p. 2
+smart2026highly,D1,4.818,resonator_cpw,TiN,"c-plane sapphire, thermally reconstructed (R31)",,,,,,,,,,,,,,,4.818,,,,,1581000.0,367000.0,,,3,"S1 Appendix E, Table I; S2 Appendix E, Table I; S3 Appendix E, Table I"
+smart2026highly,D1,5.777,resonator_cpw,TiN,"c-plane sapphire, thermally reconstructed (R31)",,,,,,,,,,,,,,,5.777,,,,,1149000.0,106000.0,,,3,"S1 Appendix E, Table I; S2 Appendix E, Table I; S3 Appendix E, Table I"
+smart2026highly,D1,5.872,resonator_cpw,TiN,"c-plane sapphire, thermally reconstructed (R31)",,,,,,,,,,,,,,,5.872,,,,,1582000.0,207000.0,,,3,"S1 Appendix E, Table I; S2 Appendix E, Table I; S3 Appendix E, Table I"
+smart2026highly,D1,6.797,resonator_cpw,TiN,"c-plane sapphire, thermally reconstructed (R31)",,,,,,,,,,,,,,,6.797,,,,,1156000.0,85000.0,,,3,"S1 Appendix E, Table I; S2 Appendix E, Table I; S3 Appendix E, Table I"
+smart2026highly,D1,6.890,resonator_cpw,TiN,"c-plane sapphire, thermally reconstructed (R31)",,,,,,,,,,,,,,,6.89,,,,,618000.0,185000.0,,,3,"S1 Appendix E, Table I; S2 Appendix E, Table I; S3 Appendix E, Table I"
+smart2026highly,D1,6.941,resonator_cpw,TiN,"c-plane sapphire, thermally reconstructed (R31)",,,,,,,,,,,,,,,6.941,,,,,218000.0,626000.0,,,3,"S1 Appendix E, Table I; S2 Appendix E, Table I; S3 Appendix E, Table I"
+smart2026highly,D1,7.846,resonator_cpw,TiN,"c-plane sapphire, thermally reconstructed (R31)",,,,,,,,,,,,,,,7.846,,,,,1123000.0,146000.0,,,3,"S1 Appendix E, Table I; S2 Appendix E, Table I; S3 Appendix E, Table I"
+smart2026highly,D1,7.946,resonator_cpw,TiN,"c-plane sapphire, thermally reconstructed (R31)",,,,,,,,,,,,,,,7.946,,,,,1125000.0,167000.0,,,3,"S1 Appendix E, Table I; S2 Appendix E, Table I; S3 Appendix E, Table I"
+smart2026highly,D1,8.083,resonator_cpw,TiN,"c-plane sapphire, thermally reconstructed (R31)",,,,,,,,,,,,,,,8.083,,,,,383000.0,222000.0,,,3,"S1 Appendix E, Table I; S2 Appendix E, Table I; S3 Appendix E, Table I"
+smart2026highly,D2,4.960,resonator_cpw,TiN,"c-plane sapphire, chemically cleaned (B-Al2O3)",,,,,,,,,,,,,,,4.96,,,,,1826000.0,254000.0,,,3,"S4 Appendix E, Table II; S5 Appendix E, Table II; S6 Appendix E, Table II"
+smart2026highly,D2,5.340,resonator_cpw,TiN,"c-plane sapphire, chemically cleaned (B-Al2O3)",,,,,,,,,,,,,,,5.34,,,,,593000.0,1143000.0,,,3,"S4 Appendix E, Table II; S5 Appendix E, Table II; S6 Appendix E, Table II"
+smart2026highly,D2,5.762,resonator_cpw,TiN,"c-plane sapphire, chemically cleaned (B-Al2O3)",,,,,,,,,,,,,,,5.762,,,,,1216000.0,101000.0,,,3,"S4 Appendix E, Table II; S5 Appendix E, Table II; S6 Appendix E, Table II"
+smart2026highly,D2,5.863,resonator_cpw,TiN,"c-plane sapphire, chemically cleaned (B-Al2O3)",,,,,,,,,,,,,,,5.863,,,,,1953000.0,207000.0,,,3,"S4 Appendix E, Table II; S5 Appendix E, Table II; S6 Appendix E, Table II"
+smart2026highly,D2,5.971,resonator_cpw,TiN,"c-plane sapphire, chemically cleaned (B-Al2O3)",,,,,,,,,,,,,,,5.971,,,,,,617000.0,,,2,"S4 Appendix E, Table II; S6 Appendix E, Table II"
+smart2026highly,D2,6.827,resonator_cpw,TiN,"c-plane sapphire, chemically cleaned (B-Al2O3)",,,,,,,,,,,,,,,6.827,,,,,1254000.0,83000.0,,,3,"S4 Appendix E, Table II; S5 Appendix E, Table II; S6 Appendix E, Table II"
+smart2026highly,D2,6.908,resonator_cpw,TiN,"c-plane sapphire, chemically cleaned (B-Al2O3)",,,,,,,,,,,,,,,6.908,,,,,1512000.0,243000.0,,,3,"S4 Appendix E, Table II; S5 Appendix E, Table II; S6 Appendix E, Table II"
+smart2026highly,D2,7.845,resonator_cpw,TiN,"c-plane sapphire, chemically cleaned (B-Al2O3)",,,,,,,,,,,,,,,7.845,,,,,1344000.0,96000.0,,,3,"S4 Appendix E, Table II; S5 Appendix E, Table II; S6 Appendix E, Table II"
+smart2026highly,D2,7.938,resonator_cpw,TiN,"c-plane sapphire, chemically cleaned (B-Al2O3)",,,,,,,,,,,,,,,7.938,,,,,1198000.0,164000.0,,,3,"S4 Appendix E, Table II; S5 Appendix E, Table II; S6 Appendix E, Table II"
 somoroff2021millisecond,D1,,fluxonium,Al,"sapphire, 430 um",0.163,,5.57,1080.0,0.64,,,7.54,20.2,,1.3,,40.0,,,1200.0,1160.0,,,,,,25.0,11,"Main text (device paragraph); Main text and Fig. 2(b) caption; Main text and Fig. 2(c) caption; Main text, Supplementary Note 2A; Supplementary Note 1, Eq. (S1); Supplementary Note 2A"
 stehli2020coherent,D1,q1,transmon,Al,c-plane sapphire,3.548,-257.0,,,,,,6.46,,,0.915,,47.5,,,11.3,4.9,16.3,,,,,,8,S1 Table II; S2 Table II; S3 Table II; S4 Table I (device parameters in MHz); S5 Table I (device parameters in MHz); S6 Table I (device parameters in MHz); S7 Table I (device parameters in MHz); S8 Table I (device parameters in MHz)
 stehli2020coherent,D1,q2,transmon,Al,c-plane sapphire,3.95,-262.0,,,,,,6.632,,,0.514,,45.6,,,8.7,7.7,12.5,,,,,,8,S1 Table II; S2 Table II; S3 Table II; S4 Table I (device parameters in MHz); S5 Table I (device parameters in MHz); S6 Table I (device parameters in MHz); S7 Table I (device parameters in MHz); S8 Table I (device parameters in MHz)
 stehli2020coherent,D1,q3,transmon,Al,c-plane sapphire,3.161,-294.0,,,,,,6.462,,,0.35,,50.6,,,9.0,9.9,15.3,,,,,,8,S1 Table II; S2 Table II; S3 Table II; S4 Table I (device parameters in MHz); S5 Table I (device parameters in MHz); S6 Table I (device parameters in MHz); S7 Table I (device parameters in MHz); S8 Table I (device parameters in MHz)
 stehli2020coherent,D1,q4,transmon,Al,c-plane sapphire,3.324,-300.0,,,,,,6.457,,,0.774,,49.3,,,22.0,30.1,42.3,,,,,,8,Fig. 3 caption; S4 Table I (device parameters in MHz); S5 Table I (device parameters in MHz); S6 Table I (device parameters in MHz); S7 Table I (device parameters in MHz); S8 Table I (device parameters in MHz)
+sun2023characterization,D1,,fluxonium,Al,Si,0.385,,7.12,1490.0,0.65,,,,,,,,,,,48.0,,,,,,23.14,15.4,7,"Main text (device paragraph); Main text (device paragraph), Supplementary Material (Qubit parameters); Supplementary Material (Pulse measurement protocols); Supplementary Material (Pulse measurement protocols), Fig. S3(b); Supplementary Material (TLS spectroscopy), Fig. S8(b)"
+tai2021anomalous,D1,,resonator_cpw,Al,"sapphire, 3 inch wafer",,,,,,,,,,,,,,,3.644,,,,,,1500000.0,,,2,Sec. 3 (Experimental Data); Supplement S5 and Table SI
+takenaka2025three,D1,A1-HT-c1,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,10500.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,A1-HT-c2,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,9670.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,A1-none,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,969.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,A1-wf,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,13300.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,A1-wf2,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,33500.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,A2-460-c1,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,35600.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,A2-460-c2,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,34500.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,A2-460-c3,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,36600.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,A2-460-c4,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,36000.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,A2-f-c1,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,26700.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,A2-f-c2,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,22900.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,A2-none,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,1430.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,B1-HT,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,4400.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,B1-wf,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,19400.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,B1-wf-f-c1,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,25400.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,B1-wf-f-c2,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,24200.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,B1-wf-f-c3,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,15700.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,B2-600-c1,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,88300.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,B2-600-c2,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,77000.0,,,,3000000000.0,17000000000.0,,,4,"S2 Table I (T < 20 mK, tau_int column); Sec. III, Fig. 1c upper inset; sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,B2-f-c1,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,33300.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,B2-f-c2,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,8320.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
+takenaka2025three,D1,B2-none,cavity_3d,"Nb (bulk, RRR 300 or more)",,,,,,,,,,,,,,,,5.5,185.0,,,,,,,,2,"S2 Table I (T < 20 mK, tau_int column); sub-device attribute mode_freq_GHz"
 tuokkola2024methods,D1,,transmon,,,2.89,,,,,,,,2.63,,,1.24,,,,425.0,,541.0,,,,,,5,"Abstract; Results (second cooldown); Table 1, Results"
 tuokkola2024methods,D2,Q1,transmon,,,4.047,,,,,,,,,,,,,,,195.0,,237.0,5000000.0,,,,,4,S1 Table 1; S2 Table 1; S3 Table 1 (Q in units of 1e6); S4 Table 1
 tuokkola2024methods,D2,Q3,transmon,,,4.593,,,,,,,,,,,,,,,44.0,,32.0,1300000.0,,,,,4,S1 Table 1; S2 Table 1; S3 Table 1 (Q in units of 1e6); S4 Table 1
@@ -348,6 +553,12 @@ urade2023microwave,D1,R1,resonator_cpw,Ta (on 6 nm Nb buffer),"Si (001), >15 kOh
 urade2023microwave,D1,R2,resonator_cpw,Ta (on 6 nm Nb buffer),"Si (001), >15 kOhm cm",,,,,,,,,,,,,,,10.2935,,,,,,,,,1,sub-device attribute mode_freq_GHz
 urade2023microwave,D1,R3,resonator_cpw,Ta (on 6 nm Nb buffer),"Si (001), >15 kOhm cm",,,,,,,,,,,,,,,10.6114,,,,,,,,,1,sub-device attribute mode_freq_GHz
 urade2023microwave,D1,R4,resonator_cpw,Ta (on 6 nm Nb buffer),"Si (001), >15 kOhm cm",,,,,,,,,,,,,,,10.9484,,,,,,,,,1,sub-device attribute mode_freq_GHz
+verjauw2020investigation,D1,LER1,resonator_lumped,Nb,"high-resistivity Si (above 3 kOhm cm, one sample above 6 kOhm cm)",,,,,,,,,,,,,,,4.137,,,,,,,,,1,S3 Table S-V
+verjauw2020investigation,D1,LER2,resonator_lumped,Nb,"high-resistivity Si (above 3 kOhm cm, one sample above 6 kOhm cm)",,,,,,,,,,,,,,,4.787,,,,,,,,,1,S3 Table S-V
+verjauw2020investigation,D1,LER3,resonator_lumped,Nb,"high-resistivity Si (above 3 kOhm cm, one sample above 6 kOhm cm)",,,,,,,,,,,,,,,5.367,,,,,,,,,1,S3 Table S-V
+verjauw2020investigation,D1,LER4,resonator_lumped,Nb,"high-resistivity Si (above 3 kOhm cm, one sample above 6 kOhm cm)",,,,,,,,,,,,,,,4.503,,,,,,,,,1,S3 Table S-V
+verjauw2020investigation,D1,LER5,resonator_lumped,Nb,"high-resistivity Si (above 3 kOhm cm, one sample above 6 kOhm cm)",,,,,,,,,,,,,,,3.868,,,,,,,,,1,S3 Table S-V
+verjauw2020investigation,D1,LER6,resonator_lumped,Nb,"high-resistivity Si (above 3 kOhm cm, one sample above 6 kOhm cm)",,,,,,,,,,,,,,,5.534,,,,,,,,,1,S3 Table S-V
 verjauw2022path,D1,A1,transmon,Al,Si (3 kOhm cm from 300 mm; 20 kOhm cm from 100 mm),2.974,,,,,,,,,,,,,,,64.8,,,,,,,,2,S1 Supplementary Table 1 (Average T1); sub-device attribute mode_freq_GHz
 verjauw2022path,D1,A2,transmon,Al,Si (3 kOhm cm from 300 mm; 20 kOhm cm from 100 mm),2.255,,,,,,,,,,,,,,,52.5,,,,,,,,2,S1 Supplementary Table 1 (Average T1); sub-device attribute mode_freq_GHz
 verjauw2022path,D1,B1,transmon,Al,Si (3 kOhm cm from 300 mm; 20 kOhm cm from 100 mm),2.913,,,,,,,,,,,,,,,63.9,,,,,,,,2,S1 Supplementary Table 1 (Average T1); sub-device attribute mode_freq_GHz
@@ -411,6 +622,20 @@ wang2021transmon,D3,Al-2-p1,transmon,Al,sapphire,4.364,,,,,,,,,,,,,,,35.3,10.8,,
 wang2021transmon,D3,Al-2-p2,transmon,Al,sapphire,4.339,,,,,,,,,,,,,,,25.8,12.4,,700000.0,,,,,4,A1 Table 1; A2 Table 1; A4 Table 1; sub-device attribute mode_freq_GHz
 wang2021transmon,D3,Al-2-p3,transmon,Al,sapphire,4.181,,,,,,,,,,,,,,,107.8,11.3,,2830000.0,,,,,4,A1 Table 1; A2 Table 1; A4 Table 1; sub-device attribute mode_freq_GHz
 wang2021transmon,D3,Al-2-p4,transmon,Al,sapphire,4.299,,,,,,,,,,,,,,,63.6,10.9,,1720000.0,,,,,4,A1 Table 1; A2 Table 1; A4 Table 1; sub-device attribute mode_freq_GHz
+wang2024high,D1,A,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.921,,2.758,1369.0,0.585,,,,,,,,,,,72.0,,98.0,,,,,16.2,7,S1 Table I; S2 Table I; S3 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I
+wang2024high,D1,B,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.867,,2.836,1358.0,0.573,,,,,,,,,,,59.0,,95.0,,,,,18.6,7,S1 Table I; S2 Table I; S3 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I
+wang2024high,D1,C,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.461,,6.654,1263.0,1.406,,,,,,,,,,,76.0,,15.0,,,,,17.6,7,S1 Table I; S2 Table I; S3 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I
+wang2024high,D1,D,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.44,,4.175,1310.0,0.572,,,,,,,,,,,129.0,,217.0,,,,,12.4,7,S1 Table I; S2 Table I; S3 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I
+wang2024high,D1,E,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.439,,4.168,1317.0,0.552,,,,,,,,,,,413.0,,345.0,,,,,11.8,7,S1 Table I; S2 Table I; S3 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I
+wang2024high,D1,F,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.304,,7.604,1205.0,1.497,,,,,,,,,,,204.0,,111.0,,,,,17.5,7,S1 Table I; S2 Table I; S3 Table I; S4 Table I; S5 Table I; S6 Table I; S7 Table I
+wang2024high,D1,G,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.197,,5.315,1212.0,0.547,,,6.69,2.19,,0.223,,,,,1070.0,,943.0,,,,,18.7,10,"Appendix G; S1 Table I; S2 Table I; S3 Table I; S4 Table I; S7 Table I; Sec. II and Sec. III, Fig. 3(a), Table I; Sec. III, Fig. 3(b)"
+wang2024high,D1,H,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.153,,7.072,1441.0,0.535,,,,,,,,,,,870.0,,355.0,,,,,,6,"S1 Table I; S2 Table I; S3 Table I; S4 Table I; S6 Table I; Sec. III, Fig. 3(b)"
+wang2024high,D2,S_A,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.609,,3.716,1403.0,0.57,,,,,,,,,,,60.0,,96.0,,,,,10.3,7,S10 Table II; S11 Table II; S12 Table II; S13 Table II; S14 Table II; S15 Table II; S16 Table II
+wang2024high,D2,S_B,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.593,,3.792,1391.0,0.583,,,,,,,,,,,107.0,,122.0,,,,,14.3,7,S10 Table II; S11 Table II; S12 Table II; S13 Table II; S14 Table II; S15 Table II; S16 Table II
+wang2024high,D2,S_C,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.592,,3.877,1391.0,0.603,,,,,,,,,,,129.0,,167.0,,,,,12.8,7,S10 Table II; S11 Table II; S12 Table II; S13 Table II; S14 Table II; S15 Table II; S16 Table II
+wang2024high,D2,S_D,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.558,,3.938,1384.0,0.591,,,,,,,,,,,112.0,,196.0,,,,,19.3,7,S10 Table II; S11 Table II; S12 Table II; S13 Table II; S14 Table II; S15 Table II; S16 Table II
+wang2024high,D2,S_E,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.55,,3.949,1385.0,0.574,,,,,,,,,,,209.0,,99.0,,,,,16.7,7,S10 Table II; S11 Table II; S12 Table II; S13 Table II; S14 Table II; S15 Table II; S16 Table II
+wang2024high,D2,S_F,fluxonium,Ta,"c-cut sapphire, 2-inch wafer",0.477,,4.274,1370.0,0.598,,,,,,,,,,,138.0,,166.0,,,,,50.6,7,S10 Table II; S11 Table II; S12 Table II; S13 Table II; S14 Table II; S15 Table II; S16 Table II
 weides2011coherence,D1,,transmon,"Re/Ti (bottom), Al (top)",c-plane sapphire,7.3,100.0,,97.0,,720.0,200.0,8.3,0.8,,,,85.0,27.0,,0.73,0.92,1.36,,,,,,12,"Abstract, main text p. 3 and Fig. 3 caption; Main text (device paragraph); Main text (spectroscopy paragraph); Main text p. 3; Main text p. 3 and Fig. 3 caption"
 yan2015flux,D1,Q1,flux_qubit,,,4.4,6150.0,,,,,,,,,,,,742.0,,4.0,,,,,,,,4,S1 Supplementary Table 1 (T1 meas); S3 Supplementary Table 1 (measured Delta column); S4 Supplementary Table 1 (column A); S5 Supplementary Table 1 (column T1P)
 yan2015flux,D1,Q10,flux_qubit,,,3.7,5530.0,,,,,,,,,,,,305.0,,5.0,,,,,,,,4,S1 Supplementary Table 1 (T1 meas); S3 Supplementary Table 1 (measured Delta column); S4 Supplementary Table 1 (column A); S5 Supplementary Table 1 (column T1P)
@@ -434,3 +659,6 @@ yan2015flux,D1,Q6,flux_qubit,,,2.5,6100.0,,,,,,,,,,,,742.0,,1.9,,,,,,,,4,S1 Supp
 yan2015flux,D1,Q7,flux_qubit,,,3.5,4400.0,,,,,,,,,,,,241.0,,4.0,,,,,,,,4,S1 Supplementary Table 1 (T1 meas); S3 Supplementary Table 1 (measured Delta column); S4 Supplementary Table 1 (column A); S5 Supplementary Table 1 (column T1P)
 yan2015flux,D1,Q8,flux_qubit,,,5.4,3510.0,,,,,,,,,,,,408.0,,7.0,,,,,,,,4,S1 Supplementary Table 1 (T1 meas); S3 Supplementary Table 1 (measured Delta column); S4 Supplementary Table 1 (column A); S5 Supplementary Table 1 (column T1P)
 yan2015flux,D1,Q9,flux_qubit,,,3.9,6290.0,,,,,,,,,,,,536.0,,5.0,,,,,,,,4,S1 Supplementary Table 1 (T1 meas); S3 Supplementary Table 1 (measured Delta column); S4 Supplementary Table 1 (column A); S5 Supplementary Table 1 (column T1P)
+zhang2020universal,D1,,fluxonium,Nb,"c-plane sapphire, 430 um",0.014,,3.395,479.0,0.132,,,5.7,,,0.06,,,100000.0,,315.0,71.3,,,,,49.55,42.0,11,"Abstract, Sec. II, Fig. 1(c); Appendix G5; Appendix H, Fig. 9 caption; Sec. II; Sec. III; Sec. IV; Sec. IV, Fig. 3(a) inset"
+zhuang2025non,D1,,fluxonium,Al,,0.198,,4.88,1090.0,0.56,,,7.519,8.7,,0.41,,,,,1800.0,320.0,670.0,,,,,27.0,11,"Main text (Device and system), Supplementary Table I; Main text (Discussions), Fig. 4(b-c); Supplementary Table I; Supplementary Table I, Supplementary Sec. I; Supplementary Table I, main text (Device and system)"
+zhuang2025non,D2,,fluxonium,Al,"Si, 350 um",0.13,,4.08,920.0,0.35,,,6.993,0.2,,,,,,,80.0,78.0,83.0,,,,,,9,"Supplementary Sec. V B, Fig. S7; Supplementary Table I"

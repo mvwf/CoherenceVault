@@ -1,0 +1,707 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: olszewski2026krypton
+institution: Cornell University
+key_variable: Kr vs Ar sputter gas and substrate temperature for alpha-Ta on Si (resonators), plus Kr 350 C Ta transmons with
+  and without an oxygen descum before the junctions
+curation:
+  source_read: arXiv:2601.20091v1 PDF (sha bcaddeb6), full text and appendices A to E, downloaded from arXiv (library had no
+    copy)
+  source_version: arXiv:2601.20091v1
+  tier: B
+  curated_by: Claude (intake pass, intake batch 2)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: Si (100), float zone, intrinsic, >= 10 kOhm cm
+  notes: 3 um gap CPW resonators (6 um center trace, eight per chip in hanger configuration, derived from the Boulder
+    Cryogenic Quantum Testbed design) on 100 nm Ta sputtered with Ar at room temperature on a 5 nm Nb seed layer.
+    Sub-devices are the rows of Table II for this film, named by post-fabrication treatment (noBOE, BOE, BOE-aged for
+    the BOE chips re-measured after at least 5 weeks in air) and, for a deep over-etch into Si, -deep. Each row pools
+    Nc chips and Np resonators (sub-device notes). Table II also gives the interquartile range and standard deviation
+    of the low-power loss (sub-device notes, in units of 1e-7). High-power losses are only in Figs. 3d, A15 to A17.
+  sub_devices:
+  - {label: noBOE, attributes: {surface_treatment: native, film_thickness_nm: 100}, notes: "Nc 1 chips, Np 4 resonators, delta_LP iqr 2.85 and std 1.77 x 1e-7"}
+  - {label: BOE, physical: BOE, attributes: {surface_treatment: boe, film_thickness_nm: 100}, notes: "Nc 3 chips, Np 17 resonators, delta_LP iqr 1.99 and std 1.34 x 1e-7"}
+  - {label: BOE-aged, physical: BOE, attributes: {surface_treatment: boe, film_thickness_nm: 100}, notes: "Nc 1 chips, Np 5 resonators, delta_LP iqr 0.22 and std 1.62 x 1e-7, aged at least 5 weeks in air after the BOE measurement"}
+  fabrication:
+    data_location: Sec. II, Sec. III, Appendix A1 and A2
+    facility: Cornell NanoScale Facility and Cornell Center for Materials Research
+    substrate:
+      material: si
+      orientation: (100)
+      grade: float zone, intrinsic, double side polished, WaferPro
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 100
+      preparation: [rca, boe]
+      details: Two-step RCA (6:1:1 H2O:NH4OH:H2O2 and 6:1:1 H2O:HCl:H2O2, 70 C, 10 min each) on the deposition day, then
+        1 min 10:1 BOE and a 30 s water rinse 3 min before loading. Load lock below 1e-6 Torr. The main text says 100 mm
+        wafers, the appendix 4 inch.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 100
+      seed_layer: 5 nm Nb (room temperature, Ar, single gun)
+      base_pressure_torr: 5.0e-9
+      vendor_or_tool: AJA International magnetron chamber also used for spintronics
+      details: Single-gun Ar deposition of Nb seed then Ta at room temperature. 2 mTorr, 70 sccm, about 0.54 nm per second, 15 cm throw, 50 rpm rotation, base pressure below
+        5e-9 Torr (stored as the bound). Temperature is the tool thermocouple reading, checked to within -10 to +60 C of the
+        measured temperature between 200 and 350 C. Heated depositions equilibrate 20 min first.
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: S1813 at 3000 rpm, g-line stepper, MIF develop, 90 s mild O2 plasma, ICP-RIE in Cl2:BCl3:Ar 30:20:5 sccm at
+        7 mTorr (about 1.5 nm per second, 12 W RIE bias, 800 W ICP), over-etch into Si about 100 nm (shallow). The etch
+        roughens the Si, more for films grown hot (grain-dependent etch rates).
+    post_treatment:
+      steps: [solvent_clean]
+      details: AZ300T stripper 1 h at 85 C with stirring, sonication in IPA and water, protective S1813 for dicing into 6.5 x
+        6 mm chips, strip again within 6 h of loading. Some chips then get 1 min 10:1 BOE within about 3 h of loading
+        (sub-device attribute surface_treatment).
+    packaging:
+      enclosure: Scalinq Linqer16 cold finger
+      magnetic_shield: true
+      wirebonded: true
+      details: Aluminum wire bonds. Copper shield, two layers of Cryoperm and a room-temperature mu-metal shield.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: Si (100), float zone, intrinsic, >= 10 kOhm cm
+  notes: 3 um gap CPW resonators (6 um center trace, eight per chip in hanger configuration, derived from the Boulder
+    Cryogenic Quantum Testbed design) on 100 nm Ta sputtered with Kr at 250 C.
+    Sub-devices are the rows of Table II for this film, named by post-fabrication treatment (noBOE, BOE, BOE-aged for
+    the BOE chips re-measured after at least 5 weeks in air) and, for a deep over-etch into Si, -deep. Each row pools
+    Nc chips and Np resonators (sub-device notes). Table II also gives the interquartile range and standard deviation
+    of the low-power loss (sub-device notes, in units of 1e-7). High-power losses are only in Figs. 3d, A15 to A17.
+  sub_devices:
+  - {label: BOE, physical: BOE, attributes: {surface_treatment: boe, film_thickness_nm: 100}, notes: "Nc 2 chips, Np 16 resonators, delta_LP iqr 1.24 and std 1.30 x 1e-7"}
+  - {label: BOE-aged, physical: BOE, attributes: {surface_treatment: boe, film_thickness_nm: 100}, notes: "Nc 1 chips, Np 8 resonators, delta_LP iqr 1.27 and std 0.93 x 1e-7, aged at least 5 weeks in air after the BOE measurement"}
+  fabrication:
+    data_location: Sec. II, Sec. III, Appendix A1 and A2
+    facility: Cornell NanoScale Facility and Cornell Center for Materials Research
+    substrate:
+      material: si
+      orientation: (100)
+      grade: float zone, intrinsic, double side polished, WaferPro
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 100
+      preparation: [rca, boe]
+      details: Two-step RCA (6:1:1 H2O:NH4OH:H2O2 and 6:1:1 H2O:HCl:H2O2, 70 C, 10 min each) on the deposition day, then
+        1 min 10:1 BOE and a 30 s water rinse 3 min before loading. Load lock below 1e-6 Torr. The main text says 100 mm
+        wafers, the appendix 4 inch.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      deposition_temp_C: 250
+      thickness_nm: 100
+      base_pressure_torr: 5.0e-9
+      vendor_or_tool: AJA International magnetron chamber also used for spintronics
+      details: Kr process gas, two co-sputtered Ta guns at 300 W (581 mA, 514 V) each. 2 mTorr, 70 sccm, about 0.54 nm per second, 15 cm throw, 50 rpm rotation, base pressure below
+        5e-9 Torr (stored as the bound). Temperature is the tool thermocouple reading, checked to within -10 to +60 C of the
+        measured temperature between 200 and 350 C. Heated depositions equilibrate 20 min first.
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: S1813 at 3000 rpm, g-line stepper, MIF develop, 90 s mild O2 plasma, ICP-RIE in Cl2:BCl3:Ar 30:20:5 sccm at
+        7 mTorr (about 1.5 nm per second, 12 W RIE bias, 800 W ICP), over-etch into Si about 100 nm (shallow). The etch
+        roughens the Si, more for films grown hot (grain-dependent etch rates).
+    post_treatment:
+      steps: [solvent_clean]
+      details: AZ300T stripper 1 h at 85 C with stirring, sonication in IPA and water, protective S1813 for dicing into 6.5 x
+        6 mm chips, strip again within 6 h of loading. Some chips then get 1 min 10:1 BOE within about 3 h of loading
+        (sub-device attribute surface_treatment).
+    packaging:
+      enclosure: Scalinq Linqer16 cold finger
+      magnetic_shield: true
+      wirebonded: true
+      details: Aluminum wire bonds. Copper shield, two layers of Cryoperm and a room-temperature mu-metal shield.
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: Si (100), float zone, intrinsic, >= 10 kOhm cm
+  notes: 3 um gap CPW resonators (6 um center trace, eight per chip in hanger configuration, derived from the Boulder
+    Cryogenic Quantum Testbed design) on 100 nm Ta sputtered with Kr at 350 C.
+    Sub-devices are the rows of Table II for this film, named by post-fabrication treatment (noBOE, BOE, BOE-aged for
+    the BOE chips re-measured after at least 5 weeks in air) and, for a deep over-etch into Si, -deep. Each row pools
+    Nc chips and Np resonators (sub-device notes). Table II also gives the interquartile range and standard deviation
+    of the low-power loss (sub-device notes, in units of 1e-7). High-power losses are only in Figs. 3d, A15 to A17.
+  sub_devices:
+  - {label: noBOE, attributes: {surface_treatment: native, film_thickness_nm: 100}, notes: "Nc 2 chips, Np 15 resonators, delta_LP iqr 2.51 and std 3.20 x 1e-7"}
+  - {label: BOE, physical: BOE, attributes: {surface_treatment: boe, film_thickness_nm: 100}, notes: "Nc 2 chips, Np 15 resonators, delta_LP iqr 0.80 and std 0.97 x 1e-7"}
+  - {label: BOE-aged, physical: BOE, attributes: {surface_treatment: boe, film_thickness_nm: 100}, notes: "Nc 1 chips, Np 8 resonators, delta_LP iqr 1.06 and std 1.40 x 1e-7, aged at least 5 weeks in air after the BOE measurement"}
+  - {label: BOE-deep, attributes: {surface_treatment: boe, film_thickness_nm: 100}, notes: "Nc 2 chips, Np 15 resonators, delta_LP iqr 0.82 and std 0.90 x 1e-7, deep over-etch of about 500 to 700 nm into Si"}
+  fabrication:
+    data_location: Sec. II, Sec. III, Appendix A1 and A2
+    facility: Cornell NanoScale Facility and Cornell Center for Materials Research
+    substrate:
+      material: si
+      orientation: (100)
+      grade: float zone, intrinsic, double side polished, WaferPro
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 100
+      preparation: [rca, boe]
+      details: Two-step RCA (6:1:1 H2O:NH4OH:H2O2 and 6:1:1 H2O:HCl:H2O2, 70 C, 10 min each) on the deposition day, then
+        1 min 10:1 BOE and a 30 s water rinse 3 min before loading. Load lock below 1e-6 Torr. The main text says 100 mm
+        wafers, the appendix 4 inch.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      deposition_temp_C: 350
+      thickness_nm: 100
+      base_pressure_torr: 5.0e-9
+      vendor_or_tool: AJA International magnetron chamber also used for spintronics
+      details: Kr process gas, two co-sputtered Ta guns at 300 W (581 mA, 514 V) each. 2 mTorr, 70 sccm, about 0.54 nm per second, 15 cm throw, 50 rpm rotation, base pressure below
+        5e-9 Torr (stored as the bound). Temperature is the tool thermocouple reading, checked to within -10 to +60 C of the
+        measured temperature between 200 and 350 C. Heated depositions equilibrate 20 min first.
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: S1813 at 3000 rpm, g-line stepper, MIF develop, 90 s mild O2 plasma, ICP-RIE in Cl2:BCl3:Ar 30:20:5 sccm at
+        7 mTorr (about 1.5 nm per second, 12 W RIE bias, 800 W ICP), over-etch into Si about 100 nm (shallow). The etch
+        roughens the Si, more for films grown hot (grain-dependent etch rates).
+    post_treatment:
+      steps: [solvent_clean]
+      details: AZ300T stripper 1 h at 85 C with stirring, sonication in IPA and water, protective S1813 for dicing into 6.5 x
+        6 mm chips, strip again within 6 h of loading. Some chips then get 1 min 10:1 BOE within about 3 h of loading
+        (sub-device attribute surface_treatment).
+    packaging:
+      enclosure: Scalinq Linqer16 cold finger
+      magnetic_shield: true
+      wirebonded: true
+      details: Aluminum wire bonds. Copper shield, two layers of Cryoperm and a room-temperature mu-metal shield.
+- id: D4
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: Si (100), float zone, intrinsic, >= 10 kOhm cm
+  notes: 3 um gap CPW resonators (6 um center trace, eight per chip in hanger configuration, derived from the Boulder
+    Cryogenic Quantum Testbed design) on 100 nm Ta sputtered with Ar at 450 C.
+    Sub-devices are the rows of Table II for this film, named by post-fabrication treatment (noBOE, BOE, BOE-aged for
+    the BOE chips re-measured after at least 5 weeks in air) and, for a deep over-etch into Si, -deep. Each row pools
+    Nc chips and Np resonators (sub-device notes). Table II also gives the interquartile range and standard deviation
+    of the low-power loss (sub-device notes, in units of 1e-7). High-power losses are only in Figs. 3d, A15 to A17.
+  sub_devices:
+  - {label: BOE, attributes: {surface_treatment: boe, film_thickness_nm: 100}, notes: "Nc 2 chips, Np 16 resonators, delta_LP iqr 1.36 and std 0.97 x 1e-7"}
+  fabrication:
+    data_location: Sec. II, Sec. III, Appendix A1 and A2
+    facility: Cornell NanoScale Facility and Cornell Center for Materials Research
+    substrate:
+      material: si
+      orientation: (100)
+      grade: float zone, intrinsic, double side polished, WaferPro
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 100
+      preparation: [rca, boe]
+      details: Two-step RCA (6:1:1 H2O:NH4OH:H2O2 and 6:1:1 H2O:HCl:H2O2, 70 C, 10 min each) on the deposition day, then
+        1 min 10:1 BOE and a 30 s water rinse 3 min before loading. Load lock below 1e-6 Torr. The main text says 100 mm
+        wafers, the appendix 4 inch.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      deposition_temp_C: 450
+      thickness_nm: 100
+      base_pressure_torr: 5.0e-9
+      vendor_or_tool: AJA International magnetron chamber also used for spintronics
+      details: Ar process gas, two co-sputtered Ta guns at 400 W (876 mA, 455 V) each. 2 mTorr, 70 sccm, about 0.54 nm per second, 15 cm throw, 50 rpm rotation, base pressure below
+        5e-9 Torr (stored as the bound). Temperature is the tool thermocouple reading, checked to within -10 to +60 C of the
+        measured temperature between 200 and 350 C. Heated depositions equilibrate 20 min first.
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: S1813 at 3000 rpm, g-line stepper, MIF develop, 90 s mild O2 plasma, ICP-RIE in Cl2:BCl3:Ar 30:20:5 sccm at
+        7 mTorr (about 1.5 nm per second, 12 W RIE bias, 800 W ICP), over-etch into Si about 100 nm (shallow). The etch
+        roughens the Si, more for films grown hot (grain-dependent etch rates).
+    post_treatment:
+      steps: [solvent_clean]
+      details: AZ300T stripper 1 h at 85 C with stirring, sonication in IPA and water, protective S1813 for dicing into 6.5 x
+        6 mm chips, strip again within 6 h of loading. Some chips then get 1 min 10:1 BOE within about 3 h of loading
+        (sub-device attribute surface_treatment).
+    packaging:
+      enclosure: Scalinq Linqer16 cold finger
+      magnetic_shield: true
+      wirebonded: true
+      details: Aluminum wire bonds. Copper shield, two layers of Cryoperm and a room-temperature mu-metal shield.
+- id: D5
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: Si (100), float zone, intrinsic, >= 10 kOhm cm
+  notes: 3 um gap CPW resonators (6 um center trace, eight per chip in hanger configuration, derived from the Boulder
+    Cryogenic Quantum Testbed design) on 100 nm Ta sputtered with Ar at 600 C.
+    Sub-devices are the rows of Table II for this film, named by post-fabrication treatment (noBOE, BOE, BOE-aged for
+    the BOE chips re-measured after at least 5 weeks in air) and, for a deep over-etch into Si, -deep. Each row pools
+    Nc chips and Np resonators (sub-device notes). Table II also gives the interquartile range and standard deviation
+    of the low-power loss (sub-device notes, in units of 1e-7). High-power losses are only in Figs. 3d, A15 to A17.
+  sub_devices:
+  - {label: noBOE, attributes: {surface_treatment: native, film_thickness_nm: 100}, notes: "Nc 1 chips, Np 5 resonators, delta_LP iqr 3.10 and std 3.00 x 1e-7"}
+  - {label: BOE, attributes: {surface_treatment: boe, film_thickness_nm: 100}, notes: "Nc 1 chips, Np 1 resonators, delta_LP iqr N/A and std N/A x 1e-7"}
+  fabrication:
+    data_location: Sec. II, Sec. III, Appendix A1 and A2
+    facility: Cornell NanoScale Facility and Cornell Center for Materials Research
+    substrate:
+      material: si
+      orientation: (100)
+      grade: float zone, intrinsic, double side polished, WaferPro
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 100
+      preparation: [rca, boe]
+      details: Two-step RCA (6:1:1 H2O:NH4OH:H2O2 and 6:1:1 H2O:HCl:H2O2, 70 C, 10 min each) on the deposition day, then
+        1 min 10:1 BOE and a 30 s water rinse 3 min before loading. Load lock below 1e-6 Torr. The main text says 100 mm
+        wafers, the appendix 4 inch.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      deposition_temp_C: 600
+      thickness_nm: 100
+      base_pressure_torr: 5.0e-9
+      vendor_or_tool: AJA International magnetron chamber also used for spintronics
+      details: Ar process gas, two co-sputtered Ta guns at 400 W (876 mA, 455 V) each. 2 mTorr, 70 sccm, about 0.54 nm per second, 15 cm throw, 50 rpm rotation, base pressure below
+        5e-9 Torr (stored as the bound). Temperature is the tool thermocouple reading, checked to within -10 to +60 C of the
+        measured temperature between 200 and 350 C. Heated depositions equilibrate 20 min first.
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: S1813 at 3000 rpm, g-line stepper, MIF develop, 90 s mild O2 plasma, ICP-RIE in Cl2:BCl3:Ar 30:20:5 sccm at
+        7 mTorr (about 1.5 nm per second, 12 W RIE bias, 800 W ICP), over-etch into Si about 100 nm (shallow). The etch
+        roughens the Si, more for films grown hot (grain-dependent etch rates).
+    post_treatment:
+      steps: [solvent_clean]
+      details: AZ300T stripper 1 h at 85 C with stirring, sonication in IPA and water, protective S1813 for dicing into 6.5 x
+        6 mm chips, strip again within 6 h of loading. Some chips then get 1 min 10:1 BOE within about 3 h of loading
+        (sub-device attribute surface_treatment).
+    packaging:
+      enclosure: Scalinq Linqer16 cold finger
+      magnetic_shield: true
+      wirebonded: true
+      details: Aluminum wire bonds. Copper shield, two layers of Cryoperm and a room-temperature mu-metal shield.
+- id: D6
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: Si (100), float zone, intrinsic, >= 10 kOhm cm
+  notes: 3 um gap CPW resonators (6 um center trace, eight per chip in hanger configuration, derived from the Boulder
+    Cryogenic Quantum Testbed design) on 100 nm Ta sputtered with Kr at 600 C.
+    Sub-devices are the rows of Table II for this film, named by post-fabrication treatment (noBOE, BOE, BOE-aged for
+    the BOE chips re-measured after at least 5 weeks in air) and, for a deep over-etch into Si, -deep. Each row pools
+    Nc chips and Np resonators (sub-device notes). Table II also gives the interquartile range and standard deviation
+    of the low-power loss (sub-device notes, in units of 1e-7). High-power losses are only in Figs. 3d, A15 to A17.
+  sub_devices:
+  - {label: noBOE, attributes: {surface_treatment: native, film_thickness_nm: 100}, notes: "Nc 1 chips, Np 8 resonators, delta_LP iqr 1.87 and std 3.29 x 1e-7"}
+  - {label: BOE, attributes: {surface_treatment: boe, film_thickness_nm: 100}, notes: "Nc 2 chips, Np 15 resonators, delta_LP iqr 3.68 and std 3.57 x 1e-7"}
+  fabrication:
+    data_location: Sec. II, Sec. III, Appendix A1 and A2
+    facility: Cornell NanoScale Facility and Cornell Center for Materials Research
+    substrate:
+      material: si
+      orientation: (100)
+      grade: float zone, intrinsic, double side polished, WaferPro
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 100
+      preparation: [rca, boe]
+      details: Two-step RCA (6:1:1 H2O:NH4OH:H2O2 and 6:1:1 H2O:HCl:H2O2, 70 C, 10 min each) on the deposition day, then
+        1 min 10:1 BOE and a 30 s water rinse 3 min before loading. Load lock below 1e-6 Torr. The main text says 100 mm
+        wafers, the appendix 4 inch.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      deposition_temp_C: 600
+      thickness_nm: 100
+      base_pressure_torr: 5.0e-9
+      vendor_or_tool: AJA International magnetron chamber also used for spintronics
+      details: Kr process gas, two co-sputtered Ta guns at 300 W (581 mA, 514 V) each. 2 mTorr, 70 sccm, about 0.54 nm per second, 15 cm throw, 50 rpm rotation, base pressure below
+        5e-9 Torr (stored as the bound). Temperature is the tool thermocouple reading, checked to within -10 to +60 C of the
+        measured temperature between 200 and 350 C. Heated depositions equilibrate 20 min first.
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: S1813 at 3000 rpm, g-line stepper, MIF develop, 90 s mild O2 plasma, ICP-RIE in Cl2:BCl3:Ar 30:20:5 sccm at
+        7 mTorr (about 1.5 nm per second, 12 W RIE bias, 800 W ICP), over-etch into Si about 100 nm (shallow). The etch
+        roughens the Si, more for films grown hot (grain-dependent etch rates).
+    post_treatment:
+      steps: [solvent_clean]
+      details: AZ300T stripper 1 h at 85 C with stirring, sonication in IPA and water, protective S1813 for dicing into 6.5 x
+        6 mm chips, strip again within 6 h of loading. Some chips then get 1 min 10:1 BOE within about 3 h of loading
+        (sub-device attribute surface_treatment).
+    packaging:
+      enclosure: Scalinq Linqer16 cold finger
+      magnetic_shield: true
+      wirebonded: true
+      details: Aluminum wire bonds. Copper shield, two layers of Cryoperm and a room-temperature mu-metal shield.
+- id: D7
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: Si (100), float zone, intrinsic, >= 10 kOhm cm
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 2.461
+  freq_GHz_max: 3.88
+  n_devices: 7
+  notes: Seven transmons on 100 nm Ta sputtered with Kr at 350 C, from one wafer, on two chips made in parallel. Transmons
+    1 to 3 (labels TM1 to TM3) had no oxygen descum before the junction evaporation, 4 to 7 (TM4 to TM7) had a 90 s descum (sub-device notes). Each qubit's
+    T1, T2R and T2 Hahn echo were measured repeatedly for at least 12 hours, and Table III gives the median, interquartile
+    range and standard deviation over time. Transmon 1 has a much lower anharmonicity and dispersive shift than designed,
+    which the authors read as two junctions in series, so its EJ/EC is not given. The descum chip has lower Q1 but over
+    twice the echo times, and the no-descum T2R fits are unreliable because of beating from low-frequency noise. Measured
+    without a parametric amplifier.
+  sub_devices:
+  - {label: TM1, attributes: {mode_freq_GHz: 2.461}, notes: "No descum; likely two junctions in series"}
+  - {label: TM2, attributes: {mode_freq_GHz: 3.169, ej_ec: 40.8}, notes: No descum}
+  - {label: TM3, attributes: {mode_freq_GHz: 3.134, ej_ec: 35.4}, notes: No descum}
+  - {label: TM4, attributes: {mode_freq_GHz: 3.812, ej_ec: 55.5}, notes: Oxygen descum before junction deposition}
+  - {label: TM5, attributes: {mode_freq_GHz: 3.834, ej_ec: 66.9}, notes: Oxygen descum before junction deposition}
+  - {label: TM6, attributes: {mode_freq_GHz: 3.801, ej_ec: 55.3}, notes: Oxygen descum before junction deposition}
+  - {label: TM7, attributes: {mode_freq_GHz: 3.88, ej_ec: 67.9}, notes: Oxygen descum before junction deposition}
+  qubit:
+    tunability: fixed_frequency
+    capacitor_geometry: double_pad
+    pad_gap_um: 20
+    details: Rectangular capacitor pads 20 um apart, adapted from a NIST-Boulder transmon design, which the authors note is
+      3.5 times closer than the best reported Ta-on-Si transmons and so more sensitive to surface loss. Frequencies are
+      fixed (no flux line described, single drive and readout line). Readout and junction configuration not described.
+    data_location: Sec. III, Fig. 4a, Appendix D, Table III, Appendix E2
+  fabrication:
+    data_location: Sec. III, Appendix A1 to A3
+    facility: Cornell NanoScale Facility and Cornell Center for Materials Research
+    substrate:
+      material: si
+      orientation: (100)
+      grade: float zone, intrinsic, double side polished, WaferPro
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 100
+      preparation: [rca, boe]
+      details: Same RCA plus 1 min BOE preparation as the resonator films.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      deposition_temp_C: 350
+      thickness_nm: 100
+      base_pressure_torr: 5.0e-9
+      vendor_or_tool: AJA International magnetron chamber also used for spintronics
+      details: Kr process gas, two co-sputtered Ta guns at 300 W each, 2 mTorr, about 0.54 nm per second. Base pressure below
+        5e-9 Torr (stored as the bound). Film Tc 4.29 K and RRR 28.4 after the full resonator process (Table I, not stored).
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: Same stepper and chlorine ICP-RIE as the resonators but etched about 500 nm into Si instead of about 100 nm.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Angstrom Quantum Series evaporator (separate oxidation chamber), JEOL 6300 EBL
+      ion_clean: true
+      oxidation: 5 min at 10 Torr O2 after the first electrode, then a final 10 min at 10 Torr after the second
+      details: After the Ta etch and strip, 1 min 10:1 BOE, then MMA EL6 and PMMA 495k A8 bilayer, 1000 uC/cm2, develop in 3:1
+        IPA:MIBK. Chips 4 to 7 got a 90 s O2 plasma descum (75 W, 50 sccm, 20 mTorr) here. Two-step Ar mill at 45 degrees
+        along each electrode axis (twice 30 s at 200 V) to contact the Ta, 35 nm Al at 0.2 nm per second, oxidation, 70 nm
+        Al at 90 degrees rotation. Liftoff in DMSO at 85 C twice for 1 h.
+    post_treatment:
+      steps: [solvent_clean]
+      details: DMSO liftoff, IPA and water rinses. No BOE after the junctions.
+    packaging:
+      enclosure: Scalinq Linqer16 cold finger
+      magnetic_shield: true
+      details: Copper shield, two layers of Cryoperm and a room-temperature mu-metal shield.
+measurements:
+- device: D3
+  quantity: Qi_LP
+  value: 4.1e+6
+  unit: '1'
+  statistic: median
+  labels: [BOE]
+  data_location: Sec. III (resonator paragraph after Fig. 3)
+  notes: Median low-power Qi (below one photon) of the BOE-treated resonators on Kr 350 C films, the films later used for
+    the qubits.
+- device: D3
+  quantity: Qi_HP
+  value: 2.5e+7
+  unit: '1'
+  statistic: median
+  labels: [BOE]
+  data_location: Sec. III (resonator paragraph after Fig. 3)
+  conditions: {photon_number: 100000}
+  notes: Median high-power Qi (100,000 photons) of the same resonators.
+- device: D7
+  quantity: Q
+  value: 1.44e+7
+  unit: '1'
+  statistic: best
+  labels: [TM3]
+  data_location: Abstract, Sec. III (transmon paragraph), Table III
+  notes: Highest per-qubit median Q1 = 2 pi f T1 over about 12 hours, transmon 3 at 3.134 GHz. The abstract rounds to 14
+    million.
+- device: D7
+  quantity: T1
+  value: 0.71
+  unit: ms
+  statistic: single
+  qualifier: '~'
+  data_location: Sec. III (transmon paragraph), Fig. 4c inset
+  notes: Example T1 decay near the median for a no-descum qubit (which qubit is not stated).
+- device: D7
+  quantity: T1
+  value: 0.31
+  unit: ms
+  statistic: single
+  qualifier: '~'
+  data_location: Sec. III (transmon paragraph), Fig. 4c inset
+  notes: Example T1 decay near the median for a descum qubit (which qubit is not stated).
+- device: D7
+  quantity: T2E
+  value: 0.22
+  unit: ms
+  statistic: mean
+  n: 4
+  per_device_statistic: median
+  labels: [TM4, TM5, TM6, TM7]
+  data_location: Sec. III (last paragraph), Fig. A18
+  notes: Hahn echo time averaged over the descum chip's qubits.
+- device: D7
+  quantity: T2E
+  value: 0.1
+  unit: ms
+  statistic: mean
+  n: 3
+  per_device_statistic: median
+  labels: [TM1, TM2, TM3]
+  data_location: Sec. III (last paragraph), Fig. A18
+  notes: Hahn echo time averaged over the no-descum chip's qubits.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: median
+  columns: [label, value]
+  points:
+  - [noBOE, 9.70e-7]
+  - [BOE, 4.78e-7]
+  - [BOE-aged, 9.80e-7]
+  method: table
+  data_location: Appendix C, Table II
+  notes: Median low-power internal loss delta_LP = 1/Qi (average energy below one photon) over the row's resonators,
+    printed in units of 1e-7. A total internal loss, not a separated loss tangent.
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: median
+  columns: [label, value]
+  points:
+  - [BOE, 3.10e-7]
+  - [BOE-aged, 5.63e-7]
+  method: table
+  data_location: Appendix C, Table II
+  notes: Median low-power internal loss delta_LP = 1/Qi (average energy below one photon) over the row's resonators,
+    printed in units of 1e-7. A total internal loss, not a separated loss tangent.
+- id: S3
+  device: D3
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: median
+  columns: [label, value]
+  points:
+  - [noBOE, 7.36e-7]
+  - [BOE, 2.45e-7]
+  - [BOE-aged, 6.62e-7]
+  - [BOE-deep, 2.79e-7]
+  method: table
+  data_location: Appendix C, Table II
+  notes: Median low-power internal loss delta_LP = 1/Qi (average energy below one photon) over the row's resonators,
+    printed in units of 1e-7. A total internal loss, not a separated loss tangent.
+- id: S4
+  device: D4
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: median
+  columns: [label, value]
+  points:
+  - [BOE, 2.84e-7]
+  method: table
+  data_location: Appendix C, Table II
+  notes: Median low-power internal loss delta_LP = 1/Qi (average energy below one photon) over the row's resonators,
+    printed in units of 1e-7. A total internal loss, not a separated loss tangent.
+- id: S5
+  device: D5
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: median
+  columns: [label, value]
+  points:
+  - [noBOE, 1.136e-6]
+  - [BOE, 1.25e-6]
+  method: table
+  data_location: Appendix C, Table II
+  notes: Median low-power internal loss delta_LP = 1/Qi (average energy below one photon) over the row's resonators,
+    printed in units of 1e-7. A total internal loss, not a separated loss tangent.
+- id: S6
+  device: D6
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: median
+  columns: [label, value]
+  points:
+  - [noBOE, 8.17e-7]
+  - [BOE, 8.19e-7]
+  method: table
+  data_location: Appendix C, Table II
+  notes: Median low-power internal loss delta_LP = 1/Qi (average energy below one photon) over the row's resonators,
+    printed in units of 1e-7. A total internal loss, not a separated loss tangent.
+- id: S7
+  device: D7
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: median
+  columns: [label, value]
+  points:
+  - [TM1, 9.05e+6]
+  - [TM2, 1.40e+7]
+  - [TM3, 1.44e+7]
+  - [TM4, 6.1e+6]
+  - [TM5, 2.6e+6]
+  - [TM6, 7.8e+6]
+  - [TM7, 7.3e+6]
+  method: table
+  data_location: Appendix D, Table III
+  notes: Median over at least 12 hours of each qubit's Q1 = 2 pi f T1, printed in units of 1e7. Table III also gives the
+    interquartile range and standard deviation (not stored).
+- id: S8
+  device: D7
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: median
+  columns: [label, value]
+  points:
+  - [TM1, 19]
+  - [TM2, 10]
+  - [TM3, 17]
+  - [TM4, 85]
+  - [TM5, 32]
+  - [TM6, 149]
+  - [TM7, 109]
+  method: table
+  data_location: Appendix D, Table III
+  notes: Median Ramsey time over at least 12 hours per qubit. The authors say the no-descum fits (TM1 to TM3) are of low
+    confidence because of beating.
+- id: S9
+  device: D7
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: median
+  columns: [label, value]
+  points:
+  - [TM1, 81]
+  - [TM2, 138]
+  - [TM3, 80]
+  - [TM4, 273]
+  - [TM5, 92]
+  - [TM6, 307]
+  - [TM7, 215]
+  method: table
+  data_location: Appendix D, Table III
+  notes: Median Hahn echo time over at least 12 hours per qubit.
+- id: S10
+  device: D7
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [TM1, 2461]
+  - [TM2, 3169]
+  - [TM3, 3134]
+  - [TM4, 3812]
+  - [TM5, 3834]
+  - [TM6, 3801]
+  - [TM7, 3880]
+  method: table
+  data_location: Appendix D, Table III
+  notes: Qubit frequency.
+- id: S11
+  device: D7
+  kind: per_device
+  quantity: EJ_EC
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [TM2, 40.8]
+  - [TM3, 35.4]
+  - [TM4, 55.5]
+  - [TM5, 66.9]
+  - [TM6, 55.3]
+  - [TM7, 67.9]
+  method: table
+  data_location: Appendix D, Table III
+  notes: EJ/EC from the measured anharmonicity and frequency (transmon 1 not given).
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4, D5, D6, D7]
+  fridge: Dilution refrigerator, make not stated
+  shielding: [cryoperm, mu_metal, other]
+  data_location: Appendix E1 to E3, Fig. A19
+  details: Base temperature below 10 mK. Copper Mountain M5180 VNA for resonators, RFSoC boards (ZCU216 and 4x2, QICK) on
+    the same single line for qubit drive and readout. Figure plate bands 50 K, 4 K, 0.7 K and 10 mK are entered as 50K, 4K,
+    still and mxc, and the CliQ-10 filters inside the Cryoperm as sample. The isolator is a 4 to 12 GHz triple-junction
+    LNF part. Shields are a copper shield (other), two Cryoperm layers and a room-temperature mu-metal shield. No
+    parametric amplifier.
+  lines:
+  - role: input
+    label: in
+    parts:
+    - {stage: room_temperature, part: attenuator, details: Programmable attenuator 0 to 60 dB}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: Bluefors low-loss IR filter}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: sample, part: lowpass_filter, cutoff_GHz: 10, model: CliQ-10, details: Hybrid low-pass and IR filter}
+  - role: output
+    label: out
+    parts:
+    - {stage: sample, part: lowpass_filter, cutoff_GHz: 10, model: CliQ-10, details: Hybrid low-pass and IR filter}
+    - {stage: mxc, part: isolator, model: LNF triple junction 4-12 GHz}
+    - {stage: mxc, part: ir_filter, model: Bluefors low-loss IR filter}
+    - {stage: 4K, part: hemt, gain_dB: 37}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, gain_dB: 38}
+pending_figures:
+- {figure: Fig. 1c, what: RRR of 100 nm Ta films vs substrate temperature for Kr and Ar}
+- {figure: Fig. 1d, what: Ginzburg-Landau coherence length vs 5 K mean free path for films of several thicknesses}
+- {figure: Fig. 3c, what: Internal loss vs photon number for 600 C Ar, room-temperature Nb-seeded Ar and 350 C Kr resonators}
+- {figure: Fig. 3d, what: Per-chip low-power loss box plots with median high-power losses for the BOE-treated films}
+- {figure: Fig. 4c, what: Violin plots of Q1 over about 12 hours for the seven transmons (T1 distributions)}
+- {figure: Fig. A15, what: Low- and high-power losses with and without post-fabrication BOE for each film}
+- {figure: Fig. A16, what: Low- and high-power losses before and after at least 5 weeks of aging for seeded Ar, 250 C Kr and 350 C Kr}
+- {figure: Fig. A17, what: Low- and high-power losses for shallow vs deep over-etch on 350 C Kr films}
+- {figure: Fig. A18, what: Violin plots of T1, T2R, T2E and the corresponding Q for all seven transmons, example Ramsey and echo traces}
+- {figure: Fig. A2, what: Resistivity at 305 K and 5 K, RRR and Tc vs substrate temperature and thickness for Kr and Ar films}

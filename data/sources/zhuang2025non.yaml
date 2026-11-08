@@ -1,0 +1,355 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: zhuang2025non
+institution: University of Massachusetts Amherst
+key_variable: Two-timescale relaxometry of TLS in the fluxonium junction chain (0.1 to 0.4 GHz)
+curation:
+  source_read: arXiv v1 PDF (sha256 6eace0d4, downloaded from arxiv.org, the only version), main text and Supplementary
+    Material
+  source_version: arXiv:2503.16381v1
+  tier: B
+  curated_by: Claude (intake batch 6)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 0.198
+  freq_GHz_max: 0.198
+  n_devices: 1
+  notes: The same physical 3D fluxonium as Ref. 13 of the paper (Somoroff et al., Q-Vault somoroff2021millisecond),
+    measured again in another lab and cryostat. EJ and EL came out about 13 percent lower than in Ref. 13, which the
+    authors attribute to junction aging. Relaxation is studied from 200 to 400 MHz by tuning flux, and is dominated by
+    about 10 discrete TLS (Supplementary Table III) on top of a Markovian background. The paper places these TLS in the
+    oxide of the junction chain.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    details: Junction chain of 166 Al/AlOx junctions. Read out through a 3D copper cavity at 7.519 GHz. Flux from a
+      superconducting coil driven by a Yokogawa 7651. Device details and fabrication are those of the paper's Ref. 13.
+    data_location: Main text (Device and system), Supplementary Sec. I and Table I
+  fabrication:
+    data_location: Supplementary Sec. I
+    notes: The paper refers to its Ref. 13 (somoroff2021millisecond) for fabrication and gives no recipe of its own.
+    packaging:
+      enclosure: 3D copper cavity inside an Amuneal can
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: The can is painted inside with a home-made absorber (Stycast 1266, carbon black and silicon carbide) and
+        lined with Eccosorb foam. Mounted below the mixing-chamber plate.
+- id: D2
+  type: fluxonium
+  architecture: 2D
+  base_metal: Al
+  substrate: Si, 350 um
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation
+  freq_GHz_min: 0.130
+  freq_GHz_max: 0.130
+  n_devices: 1
+  notes: A planar fluxonium from the MIT Lincoln Laboratory SQUILL Foundry, used to check whether long TLS lifetimes also
+    appear outside a 3D package. About 12 discrete TLS between 125 and 325 MHz. Qubit reset by measurement feedback with
+    over 90 percent fidelity at half flux.
+  qubit:
+    tunability: flux_tunable
+    superinductance: junction_array
+    readout: planar_resonator
+    n_array_junctions: 300
+    details: Chain of 300 large junctions, each 200 nm wide and 3 um long. Readout resonator at 6.993 GHz measured in
+      transmission through a feedline, separate qubit drive line, flux from a coil.
+    data_location: Main text (Device and system), Supplementary Sec. I, Sec. V B, Table I
+  fabrication:
+    data_location: Supplementary Sec. I
+    facility: MIT Lincoln Laboratory SQUILL Foundry
+    substrate:
+      material: si
+      thickness_um: 350
+    base_film:
+      material: Al
+      thickness_nm: 200
+      details: Base layer for the large capacitor structures.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      details: 30 nm and 160 nm double-angle evaporated Al. Fabricated and packaged by the foundry, no further recipe given.
+measurements:
+- device: D1
+  quantity: T2E
+  value: 670
+  unit: us
+  statistic: single
+  data_location: Supplementary Table I, main text (Device and system)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.198}
+  notes: Measured at half flux when no TLS strongly affects the qubit. The main text says T2E exceeds 0.6 ms. No T1 is
+    tabulated because the paper treats relaxation with the two-timescale method.
+- device: D1
+  quantity: T2R
+  value: 320
+  unit: us
+  statistic: single
+  data_location: Supplementary Table I
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.198}
+  notes: Measured at half flux when no TLS strongly affects the qubit.
+- device: D1
+  quantity: T1
+  value: 1.8
+  unit: ms
+  statistic: fit_parameter
+  uncertainty: 0.4
+  data_location: Main text (Discussions), Fig. 4(b-c)
+  notes: Background Markovian relaxation time 1/Gamma_q from the global multi-TLS fit of the relaxation spectrum between
+    200 and 400 MHz, with the discrete TLS removed. Not a directly measured T1 at one flux point. An SPR simulation in the
+    paper predicts about 2 ms.
+- device: D1
+  quantity: TLS_density
+  value: 40
+  unit: 1/GHz
+  statistic: min
+  data_location: Main text (Discussions)
+  notes: Low end of the observed density of discrete TLS, which the paper converts to 0.3 to 0.45 per GHz per um2 of
+    junction-chain area. Qubit-TLS couplings are 20 to 80 kHz (about 55 kHz on average, Supplementary Sec. VII B).
+- device: D1
+  quantity: TLS_density
+  value: 60
+  unit: 1/GHz
+  statistic: max
+  data_location: Main text (Discussions)
+  notes: High end of the observed density of discrete TLS.
+- device: D1
+  quantity: EJ
+  value: 4.88
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (Device and system), Supplementary Table I
+  notes: From fits of the g-e and e-f spectroscopy.
+- device: D1
+  quantity: EC
+  value: 1.09
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (Device and system), Supplementary Table I
+- device: D1
+  quantity: EL
+  value: 0.56
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (Device and system), Supplementary Table I
+- device: D1
+  quantity: f01
+  value: 198
+  unit: MHz
+  statistic: single
+  data_location: Main text (Device and system), Supplementary Table I
+  conditions: {flux_Phi0: 0.5}
+  notes: The e-f transition at half flux is 4430 MHz (Table I).
+- device: D1
+  quantity: f_readout
+  value: 7519
+  unit: MHz
+  statistic: single
+  data_location: Supplementary Table I
+  notes: 3D cavity frequency.
+- device: D1
+  quantity: kappa
+  value: 8.7
+  unit: MHz
+  statistic: single
+  data_location: Supplementary Table I, Supplementary Sec. I
+  notes: Full linewidth from a fit of the cavity transmission.
+- device: D1
+  quantity: chi
+  value: 0.41
+  unit: MHz
+  statistic: single
+  data_location: Supplementary Table I, Supplementary Sec. I
+  conditions: {flux_Phi0: 0.5}
+  notes: chi01 from the 5.4 degree angle between the g and e IQ blobs at weak readout. The paper does not say whether it is
+    half or the full g-e resonator shift.
+- device: D1
+  quantity: T_eff
+  value: 27
+  unit: mK
+  statistic: single
+  data_location: Supplementary Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Effective qubit temperature at half flux.
+- device: D2
+  quantity: T2E
+  value: 83
+  unit: us
+  statistic: single
+  data_location: Supplementary Table I
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.130}
+  notes: The main text gives half-flux T2E of 70 to 90 us for this device.
+- device: D2
+  quantity: T2E
+  value: 70
+  unit: us
+  statistic: min
+  data_location: Main text (Device and system)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Low end of the half-flux T2E range.
+- device: D2
+  quantity: T2E
+  value: 90
+  unit: us
+  statistic: max
+  data_location: Main text (Device and system)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: High end of the half-flux T2E range.
+- device: D2
+  quantity: T2R
+  value: 78
+  unit: us
+  statistic: single
+  data_location: Supplementary Table I
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.130}
+- device: D2
+  quantity: T1
+  value: 80
+  unit: us
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Supplementary Sec. V B, Fig. S7
+  conditions: {freq_GHz: 0.130, flux_Phi0: sweet_spot}
+  notes: Markovian background T1 of the relaxation spectroscopy near half flux, which the authors attribute mainly to
+    inductive loss from non-equilibrium quasiparticles.
+- device: D2
+  quantity: T1
+  value: 250
+  unit: us
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Supplementary Sec. V B, Fig. S7
+  conditions: {freq_GHz: 0.3}
+  notes: Markovian background T1 near 300 MHz.
+- device: D2
+  quantity: EJ
+  value: 4.08
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplementary Table I
+- device: D2
+  quantity: EC
+  value: 0.92
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplementary Table I
+- device: D2
+  quantity: EL
+  value: 0.35
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplementary Table I
+- device: D2
+  quantity: f01
+  value: 130
+  unit: MHz
+  statistic: single
+  data_location: Supplementary Table I
+  conditions: {flux_Phi0: 0.5}
+  notes: The e-f transition at half flux is 3825 MHz (Table I).
+- device: D2
+  quantity: f_readout
+  value: 6993
+  unit: MHz
+  statistic: single
+  data_location: Supplementary Table I
+- device: D2
+  quantity: kappa
+  value: 0.2
+  unit: MHz
+  statistic: single
+  data_location: Supplementary Table I
+- device: D2
+  quantity: T_eff
+  value: 100
+  unit: mK
+  statistic: bound
+  qualifier: '>'
+  data_location: Supplementary Table I and footnote a
+  conditions: {flux_Phi0: sweet_spot}
+  notes: The equilibrium populations of 0 and 1 at half flux are close to 50:50.
+pending_figures:
+- {figure: Fig. 4(b), what: Two relaxation spectroscopy sweeps (Gamma_Sigma) of the 3D device two days apart}
+- {figure: Fig. 4(c), what: Gamma_Sigma and Gamma_deltadelta vs qubit frequency 200 to 400 MHz with the 10-TLS fit (source data in Fig. S5)}
+- {figure: Fig. S6, what: TLS polarizability vs qubit frequency, mean 0.28}
+- {figure: Fig. S7, what: Relaxation spectroscopy of the planar fluxonium 125 to 325 MHz}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Oxford Triton 500
+  base_temperature_mK: 20
+  shielding: [magnetic_shield, ir_shield]
+  data_location: Supplementary Sec. I, Fig. S1(a)
+  details: Mixing chamber at about 20 mK, plates drawn at 44 K, 4 K, 0.75 K and 20 mK. The text says 70 dB of input
+    attenuation with 40 dB under the mixing chamber, three home-made Eccosorb filters on the input (one inside the can)
+    and two on the output (one inside the can). The can is an Amuneal magnetic shield with absorber paint and Eccosorb
+    foam inside. Both lines have dc blocks at room temperature, and the output has a room-temperature amplifier after the
+    HEMT.
+  lines:
+  - role: input
+    label: Qubit and cavity drive
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9.6, model: Marki}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, count: 2, model: home-made Eccosorb}
+    - {stage: sample, part: ir_filter, model: home-made Eccosorb, details: Inside the can}
+  - role: output
+    label: Output
+    parts:
+    - {stage: sample, part: ir_filter, model: home-made Eccosorb, details: Inside the can}
+    - {stage: mxc, part: ir_filter, model: home-made Eccosorb}
+    - {stage: mxc, part: bandpass_filter, model: Marki, details: 7.85 GHz}
+    - {stage: mxc, part: isolator, details: Single-junction isolator}
+    - {stage: mxc, part: isolator, details: Double-junction isolator}
+    - {stage: 4K, part: hemt}
+  - role: flux
+    label: Coil
+    parts:
+    - {stage: sample, part: other, details: Superconducting coil driven by a Yokogawa 7651 current source over a twisted pair}
+- id: W2
+  devices: [D2]
+  fridge: Oxford Triton 500
+  data_location: Supplementary Sec. I, Fig. S1(b)
+  details: Same cryostat as W1 with separate qubit drive and transmission lines of 60 dB each, a low-pass filter and one
+    Eccosorb on each input, and no absorber paint or Eccosorb foam. Stage assignment as in W1.
+  lines:
+  - role: drive
+    label: Qubit g-e
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9.6}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: readout_input
+    label: Cavity (transmission line)
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: output
+    label: Output
+    parts:
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: bandpass_filter, details: 6.85 to 7.85 GHz}
+    - {stage: mxc, part: isolator, details: Single-junction isolator}
+    - {stage: mxc, part: isolator, details: Double-junction isolator}
+    - {stage: 4K, part: hemt}

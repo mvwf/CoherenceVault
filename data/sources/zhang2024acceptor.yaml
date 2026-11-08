@@ -1,0 +1,244 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: zhang2024acceptor
+institution: UC Berkeley and Lawrence Berkeley National Laboratory
+key_variable: Boron (acceptor) concentration of the Si substrate, and magnetic field
+curation:
+  source_read: arXiv v1 PDF (sha 1e16d0e6), full text and Supplemental Material
+  source_version: arXiv:2402.17155v1
+  tier: B
+  curated_by: Claude (intake batch 4)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: float-zone Si, undoped (above 10 kOhm cm) and boron doped wafer 3 ([B] 7.4e14 cm-3)
+  freq_GHz_min: 4.3
+  freq_GHz_max: 7.7
+  n_devices: 8
+  notes: Surface-loss study chip, eight quarter-wave resonators side-coupled to a feedline, trace width swept from 2 to 50 um
+    at 50 Ohm, designed coupling Q about 3e5. The same design was made on undoped Si and on boron doped wafer 3.
+    Sub-devices are the eight geometries of Table S-II, named by Q-Vault after their trace width. spr is the paper's
+    analytical total surface participation for a 3 nm, permittivity 10 layer. The bulk participation from COMSOL is 0.904
+    to 0.920. Single-photon Qi of each geometry appears only in Fig. 2b and Fig. S2. On undoped Si it scales inversely with
+    surface participation, on doped Si it does not.
+  fabrication:
+    data_location: Supplemental Material Sec. I B (Device fabrication), Sec. I C and Table S-I
+    facility: UC Berkeley NanoLab
+    substrate:
+      material: si
+      wafer_diameter_mm: 152.4
+      preparation: [piranha, hf_dip, ar_ion_clean]
+      details: 6 inch prime-grade wafers (152.4 mm is the unit conversion), piranha for 5 min and 25:1 HF, then an in-situ
+        sputter-etch clean in the deposition tool. Wafers and their boron concentrations (SIMS) are in Table S-I and in the
+        sub-device notes of D2.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 200
+      vendor_or_tool: MRC 943
+      details: About 200 nm.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Heidelberg MLA150 maskless aligner, Cl2 dry etch in a Lam Research tool, deionized water passivation, resist strip
+        in 1165 Remover. Diced into 1 cm chips under protective resist.
+    post_treatment:
+      steps: [solvent_clean, boe]
+      details: Resist stripped after dicing, then 5:1 buffered oxide etch for about 35 min before wire bonding.
+    packaging:
+      enclosure: Copper box with a PCB
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Mounted vertically inside two cylindrical CryoNETIC magnetic shields for most measurements, and outside the
+        shields for the magnetic field study, with a NbTi coil below the chip (about 300 G/A).
+  sub_devices:
+  - {label: W2, attributes: {geometry: 'trace 2 um, gap 1.42 um', spr: 7.75e-3}}
+  - {label: W4, attributes: {geometry: 'trace 4 um, gap 2.78 um', spr: 4.27e-3}}
+  - {label: W8, attributes: {geometry: 'trace 8 um, gap 5.4 um', spr: 2.35e-3}}
+  - {label: W13, attributes: {geometry: 'trace 13 um, gap 8.8 um', spr: 1.52e-3}}
+  - {label: W20, attributes: {geometry: 'trace 20 um, gap 13.5 um', spr: 1.03e-3}}
+  - {label: W30, attributes: {geometry: 'trace 30 um, gap 20.25 um', spr: 7.2e-4}}
+  - {label: W40, attributes: {geometry: 'trace 40 um, gap 27 um', spr: 5.5e-4}}
+  - {label: W50, attributes: {geometry: 'trace 50 um, gap 33.75 um', spr: 4.5e-4}}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si wafers of six doping levels (Table S-I)
+  n_devices: 8
+  notes: Bulk-loss study chip, eight quarter-wave resonators (trace 50 um, gap 33.75 um, surface participation 4.5e-4) in a
+    1 GHz band around 6 GHz, designed coupling Q about 4e4. One chip per wafer. Sub-devices are the wafers of Table S-I.
+    Average low-power Qi per wafer appears only in Fig. 3 (at mean photon number about 0.003 and 0.6) and per resonator in
+    Fig. S3. The paper extrapolates a bulk-limited Qi of about 1e7 at [B] 1e12 cm-3 and 1e8 at 1e11 cm-3 from a linear fit,
+    which is a projection and is not stored. The main text gives 4.5e12 cm-3 for boron doped wafer 1, Table S-I gives 4.6e12.
+  fabrication:
+    data_location: Supplemental Material Sec. I B (Device fabrication), Sec. I C and Table S-I
+    facility: UC Berkeley NanoLab
+    substrate:
+      material: si
+      wafer_diameter_mm: 152.4
+      preparation: [piranha, hf_dip, ar_ion_clean]
+      details: Same process as D1. Undoped FZ from NOVA (above 10 kOhm cm), phosphorus doped FZ (50 to 70 Ohm cm), boron doped
+        FZ wafers 1 to 3 (above 2500, above 50, 8 to 13 Ohm cm) and Czochralski boron doped wafer 4 (1 to 10 Ohm cm), see
+        sub-device notes.
+    base_film: {material: Nb, deposition: dc_sputter, thickness_nm: 200, vendor_or_tool: MRC 943}
+    patterning: {lithography: laser_direct_write, etch: dry_chlorine}
+    post_treatment: {steps: [solvent_clean, boe], details: 5:1 BOE for about 35 min.}
+    packaging: {enclosure: Copper box with a PCB, enclosure_material: cu, magnetic_shield: true, wirebonded: true}
+  sub_devices:
+  - {label: Undoped, notes: 'NOVA Electronic Materials, float zone, above 10000 Ohm cm, [B] below the SIMS limit of 8e11 cm-3'}
+  - {label: P-doped, notes: 'University Wafer, float zone, phosphorus doped, 50 to 70 Ohm cm, [B] below 8e11 cm-3'}
+  - {label: B1, notes: 'University Wafer, float zone, above 2500 Ohm cm, [B] 4.6e12 cm-3'}
+  - {label: B2, notes: 'University Wafer, float zone, above 50 Ohm cm, [B] 6.7e13 cm-3'}
+  - {label: B3, notes: 'University Wafer, float zone, 8 to 13 Ohm cm, [B] 7.4e14 cm-3'}
+  - {label: B4, notes: 'Waferpro, Czochralski, 1 to 10 Ohm cm, [B] 2.5e15 cm-3'}
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: boron doped Si, float zone wafer 3 ([B] 7.4e14 cm-3) and Czochralski wafer 4 ([B] 2.5e15 cm-3)
+  n_devices: 8
+  notes: Magnetic-field study chip, eight quarter-wave resonators with narrow trace (10 um) and wide gap (40 um), surface
+    participation 9.8e-4, in a 1 GHz band around 6 GHz, designed coupling Q about 5e4. Main-text data (Fig. 4c to e) are on
+    wafer 3, wafer 4 is in Fig. S4 and S5. A four-level saturation model of the field response gives an effective sample
+    temperature of about 75 mK (Fig. S10), which is not stored because T_eff is defined for qubits.
+  fabrication:
+    data_location: Supplemental Material Sec. I B (Device fabrication), Sec. I D
+    facility: UC Berkeley NanoLab
+    substrate: {material: si, wafer_diameter_mm: 152.4, preparation: [piranha, hf_dip, ar_ion_clean]}
+    base_film: {material: Nb, deposition: dc_sputter, thickness_nm: 200, vendor_or_tool: MRC 943}
+    patterning: {lithography: laser_direct_write, etch: dry_chlorine}
+    post_treatment: {steps: [solvent_clean, boe], details: 5:1 BOE for about 35 min.}
+    packaging:
+      enclosure: Copper box with a PCB
+      enclosure_material: cu
+      magnetic_shield: false
+      wirebonded: true
+      details: Mounted outside the magnetic shields, with a NbTi coil below the chip giving an in-plane field.
+- id: D4
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: undoped float-zone Si
+  freq_GHz_min: 4.8
+  freq_GHz_max: 6.6
+  n_devices: 3
+  notes: Half-wave resonators (trace 16.3 um, gap 10 um, surface participation 1.3e-3) at 4.8, 5.7 and 6.6 GHz, designed
+    coupling Q about 3e5, with hydrogen silsesquioxane (HSQ) drop-cast on the chip after fabrication to add amorphous TLS.
+    Their Qi shows no response to small magnetic fields (Fig. 4f).
+  fabrication:
+    data_location: Supplemental Material Sec. I B and Sec. I D (Magnetic field study, surface loss)
+    facility: UC Berkeley NanoLab
+    substrate: {material: si, wafer_diameter_mm: 152.4, preparation: [piranha, hf_dip, ar_ion_clean]}
+    base_film: {material: Nb, deposition: dc_sputter, thickness_nm: 200, vendor_or_tool: MRC 943}
+    patterning: {lithography: laser_direct_write, etch: dry_chlorine}
+    post_treatment:
+      steps: [solvent_clean, boe, other]
+      details: 5:1 BOE for about 35 min, then HSQ drop-cast on purpose to add surface TLS.
+    packaging: {enclosure: Copper box with a PCB, enclosure_material: cu, wirebonded: true}
+measurements:
+- device: D2
+  quantity: Qi_LP
+  value: 1.0e+6
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  labels: [Undoped, B1]
+  data_location: Main text (doping dependence paragraph), Fig. 3
+  conditions: {temperature_mK: 8, photon_number: 0.6}
+  notes: Average low-power Qi saturates around 1e6 on undoped and lightly boron-doped Si, which the paper ties to the surface
+    TLS limit. Photon number is from the Fig. 3 caption for low-doping substrates.
+- device: D3
+  quantity: Qi
+  value: 4.6e+4
+  unit: '1'
+  statistic: single
+  data_location: Fig. 4c
+  conditions: {temperature_mK: 8}
+  notes: One resonator near 6036 MHz on boron doped wafer 3 at zero magnetic field, excitation power -135 dBm as labeled.
+- device: D3
+  quantity: Qi
+  value: 6.8e+4
+  unit: '1'
+  statistic: single
+  data_location: Fig. 4c
+  conditions: {temperature_mK: 8}
+  notes: Same resonator and power as the zero-field value, with a 30 G in-plane field.
+- device: D1
+  quantity: Qc
+  value: 3.0e+5
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplemental Material Sec. I D
+  notes: Designed coupling Q.
+- device: D2
+  quantity: Qc
+  value: 4.0e+4
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplemental Material Sec. I D; Fig. 3 caption
+  notes: Designed coupling Q, lowered to resolve low-Q resonances on doped wafers.
+- device: D3
+  quantity: Qc
+  value: 5.0e+4
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplemental Material Sec. I D
+  notes: Designed coupling Q.
+- device: D4
+  quantity: Qc
+  value: 3.0e+5
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplemental Material Sec. I D
+  notes: Designed coupling Q.
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4]
+  fridge: Bluefors BF-LD250
+  base_temperature_mK: 9
+  shielding: [magnetic_shield, ir_shield]
+  data_location: Supplemental Material Sec. I A (Experimental setup) and Sec. I E
+  details: Copper Mountain C1209 network analyzer, its output sometimes attenuated (Vaunix LDA-908V or Mini-Circuits
+    attenuators) or amplified (Mini-Circuits ZX60-83LN-S+) at room temperature. Input and output each pass a Radiall
+    R583423141 switch for multiplexing chips, stage not stated. Two CryoNETIC cylindrical magnetic shields, not used in the
+    magnetic field study. The paper estimates 85 dB total input attenuation from a closed-loop cable measurement at base
+    temperature, including cables, filters, the switch and the PCB, with 60 dB from the attenuators.
+  lines:
+  - role: input
+    label: input
+    stated_attenuation_dB: 85
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA 2082-6418-20-CRYO}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: XMA 2082-6418-20-CRYO}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA 2082-6418-20-CRYO}
+    - {stage: not_stated, part: ir_filter, model: QMC-CRYOIRF-002MF-S}
+    - {stage: not_stated, part: switch, model: Radiall R583423141}
+  - role: output
+    label: output
+    parts:
+    - {stage: not_stated, part: switch, model: Radiall R583423141}
+    - {stage: not_stated, part: isolator, count: 2, model: Low Noise Factory LNF-CIC4 8A}
+    - {stage: not_stated, part: bandpass_filter, model: Keenlion KBF-4/8-2S}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNC4 8C}
+    - {stage: room_temperature, part: amplifier, model: Mini-Circuits ZX60-123LN-S+, details: Low-noise amplifier}
+pending_figures:
+- {figure: Fig. 2b, what: Single-photon Qi versus surface participation for the eight geometries on undoped and boron doped Si}
+- {figure: Fig. S2, what: Qi versus photon number for each of the eight geometries on undoped and boron doped Si}
+- {figure: Fig. 2c, what: Average Qi versus excitation power at mixing-chamber temperatures 10 to 593 mK on boron doped Si, with low-power Qi versus temperature inset}
+- {figure: Fig. 3, what: Average low-power Qi versus dopant concentration at mean photon number about 0.003 and 0.6, with extrapolated bulk limit}
+- {figure: Fig. S3, what: Qi versus photon number for every resonator on each of the six wafers}
+- {figure: Fig. 4d, what: Average Qi versus excitation power and magnetic field on boron doped wafer 3}
+- {figure: Fig. 4e, what: Average Qi versus excitation power at 8 and 200 mK, 0 and 30 G}
+- {figure: Fig. 4f, what: Average Qi versus excitation power and field for HSQ-coated resonators on undoped Si}
+- {figure: Fig. S4, what: Qi versus excitation power and magnetic field for wafers 3 and 4}
+- {figure: Fig. S5, what: Qi versus power at 0 G and 30 G (or 18 G) for temperatures 8 to 100 mK on wafers 3 and 4}
+- {figure: Fig. S10, what: Saturation power ratio with and without field and four-level model}

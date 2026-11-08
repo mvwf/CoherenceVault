@@ -1,0 +1,255 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: chayanun2024characterization
+institution: Chalmers University of Technology
+key_variable: One-step variations of the Al-on-Si resonator process (HF and SC1 cleans, preheat, in-situ oxidation, pumping,
+  sputter vs evaporation, post-fabrication HF dip)
+curation:
+  source_read: arXiv:2403.00723v1 PDF (sha 0e205d9d), full text and supplementary materials, downloaded from arXiv (library
+    had no copy)
+  source_version: arXiv:2403.00723v1
+  tier: B
+  curated_by: Claude (intake pass, intake batch 2)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity intrinsic Si (100)
+  freq_GHz_min: 4
+  freq_GHz_max: 8
+  notes: Quarter-wave CPW resonators (20 um center conductor, 10 um gaps, 2 x 2 um flux-trapping holes) capacitively
+    coupled to a feedline in notch configuration, measured at about 10 mK. Evaporated Al, samples 1 to 6, each a chip
+    with up to eight resonators between 4 and 8 GHz. Each sample differs from the standard process (1) in exactly one
+    step, given in the sub-device notes. Table values are per-sample averages of the resonators on the chip. Each table
+    also gives the TLS-model exponent beta and the non-TLS loss delta_other (about 2e-7 for all samples), not stored
+    because no vocabulary quantity fits. Evaporated film Tc 0.91 K and RRR 8 (not stored). TEM shows an oxide-free
+    substrate-metal interface for sample 1 and about 1.5 nm of interface oxide for sample 2. Sample 5 develops voids in the Al and
+    leaves 2 nm thick residue flakes in the etched gaps.
+  sub_devices:
+  - {label: '#1', attributes: {film_thickness_nm: 150}, notes: "Standard process (SC1, HF dip, 300 C preheat, overnight pump, evaporation, in-situ oxidation)"}
+  - {label: '#2', attributes: {film_thickness_nm: 150}, notes: "No HF dip before deposition"}
+  - {label: '#3', attributes: {film_thickness_nm: 150}, notes: "No SC1 clean"}
+  - {label: '#4', attributes: {film_thickness_nm: 150}, notes: "No 300 C substrate preheat"}
+  - {label: '#5', attributes: {film_thickness_nm: 150}, notes: "No in-situ oxidation of the Al"}
+  - {label: '#6', attributes: {film_thickness_nm: 150}, notes: "Short (4 h) pumping, base pressure 6e-8 mbar and substrate at 50 C before deposition"}
+  fabrication:
+    data_location: Method section, Table 1
+    facility: Chalmers Nanofabrication Laboratory
+    substrate:
+      material: si
+      orientation: (100)
+      grade: high-resistivity intrinsic
+      preparation: [rca, hf_dip, in_situ_bake]
+      anneal_C: 300
+      details: Standard process is SC1 (NH4OH:H2O2:H2O 1:1:5) at 80 C for 10 min, DI rinse, 2 percent HF for 1 min, DI
+        rinse, loaded within minutes, then heated in situ to 300 C for 10 min. Samples 2 to 4 each leave out one of
+        these steps (sub-device notes).
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      deposition_temp_C: room_temperature
+      thickness_nm: 150
+      capping_layer: in-situ static oxidation (10 mbar, 10 min), left out for sample 5
+      vendor_or_tool: Plassys MEB550S
+      details: Evaporated at 1 nm per second after about 20 h of cooling to about 20 C, when the base pressure reached
+        4e-8 mbar (sample 6 after 4 h, 6e-8 mbar at 50 C). AFM roughness Rq 1.4 nm after the full process (Table S2).
+    patterning:
+      etch: wet
+      details: Optical lithography (tool and type not stated) and wet etch in aluminum etchant (phosphoric, nitric and
+        acetic acids).
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity intrinsic Si (100)
+  freq_GHz_min: 4
+  freq_GHz_max: 8
+  notes: Same resonator design on DC magnetron sputtered Al, wafers 7 (samples 7a to 7c) and 8 to 12, without SC1
+    unless noted. Sample 7a is the sputter reference, 7b and 7c got a post-fabrication HF dip (and HMDS for 7c) and were in
+    vacuum within 2.5 h. Samples 8, 7a and 9a vary the sputter rate, sample 10 is deposited at 100 C, 11 and 12 are annealed at
+    700 C (plus SC1 for 12), and 9b is 9a's wafer with HF plus HMDS. The tables also give beta and delta_other (not
+    stored, no vocabulary quantity). Sputtered film Tc 1.2 K and RRR 3 (not stored). Roughness Rq 3.2 nm at room
+    temperature, 58.9 nm for 100 C deposition and 11.3 nm after the 700 C anneal (Table S2, not stored). Because the HF
+    treated resonators do not reach one photon, Table 2 compares Qi at about 10 photons.
+  sub_devices:
+  - {label: '#7a', notes: "Sputter reference, 1 nm/s, 300 C preheat, room-temperature deposition"}
+  - {label: '#7b', notes: "As 7a plus a 15 s 2 percent HF dip after fabrication"}
+  - {label: '#7c', notes: "As 7b plus vapor HMDS at 100 C right after the HF dip"}
+  - {label: '#8', notes: "Sputter rate 0.3 nm/s"}
+  - {label: '#9a', notes: "Sputter rate 1.4 nm/s, control for 9b"}
+  - {label: '#9b', notes: "Same wafer as 9a, post-fabrication HF plus HMDS"}
+  - {label: '#10', notes: "Substrate preheated to 100 C for 10 min, deposition at 100 C"}
+  - {label: '#11', notes: "Substrate annealed at 700 C for 25 min in the deposition chamber instead of 300 C"}
+  - {label: '#12', notes: "As 11 plus SC1 before the HF dip"}
+  fabrication:
+    data_location: Method section, Supplementary Materials (Sputtering parameter optimization)
+    facility: Chalmers Nanofabrication Laboratory
+    substrate:
+      material: si
+      orientation: (100)
+      grade: high-resistivity intrinsic
+      preparation: [hf_dip, in_situ_bake]
+      anneal_C: 300
+      details: HF dip, then straight into the 80 C load-lock of the sputter tool (40 min to below 5e-7 mbar), then 300 C
+        for 10 min in the deposition chamber and 16 h of pumping to 2.2e-8 mbar. SC1 left out except for sample 12. Samples 11 and 12
+        are heated to 700 C for 25 min instead.
+    base_film:
+      material: Al
+      deposition: dc_sputter
+      capping_layer: in-situ oxidation of the top surface
+      vendor_or_tool: DCA MTD620
+      details: DC magnetron sputtering in Ar. Rate set by forward power (0.3, 1 or 1.4 nm per second, sub-device notes).
+        Deposition starts at room temperature except 10 (100 C). Thickness not stated for the sputtered films.
+    patterning:
+      etch: wet
+      details: Same optical lithography and wet etch as the evaporated samples.
+    post_treatment:
+      details: Only 7b, 7c and 9b get a 15 s dip in 2 percent HF after fabrication, followed by a DI rinse, and 7c and
+        9b also vapor HMDS at 100 C, so the steps are left out here.
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 1.1e+6
+  unit: '1'
+  statistic: mean
+  labels: ['#1']
+  data_location: Results and discussion (first paragraph), Table 1
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Average Qi at one photon of the resonators made with the standard process. Temperature is the stated approximate
+    fridge temperature.
+- device: D1
+  quantity: tan_delta
+  value: 8.7e-7
+  unit: '1'
+  statistic: mean
+  labels: ['#1']
+  data_location: Results and discussion (first paragraph), Table 1
+  notes: Average TLS loss F delta_TLS^0 (filling factor times intrinsic TLS loss) of the standard-process resonators, from
+    fits of Qi vs photon number to the TLS model with a constant delta_other (Eq. 3). Printed as 0.87e-6.
+- device: D2
+  quantity: Qi_LP
+  value: 9.1e+5
+  unit: '1'
+  statistic: mean
+  labels: ['#9b']
+  data_location: Fig. S2 caption
+  notes: Average low-power Qi of sample 9b (HF plus HMDS after fabrication), photon number not stated. The same caption
+    gives beta 0.18 and delta_other 2.2e-7 (not stored).
+- device: D2
+  quantity: tan_delta
+  value: 9.5e-7
+  unit: '1'
+  statistic: mean
+  labels: ['#9b']
+  data_location: Fig. S2 caption
+  notes: Average F delta_TLS^0 of sample 9b. The text calls it a 50 percent decrease against 9a (it says 9b, which reads
+    as a typo for 9a).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: mean
+  columns: [label, value]
+  points:
+  - ['#1', 1.1e+6]
+  - ['#2', 2.4e+5]
+  - ['#3', 9.5e+5]
+  - ['#4', 8.0e+5]
+  - ['#5', 9.2e+5]
+  - ['#6', 1.1e+6]
+  method: table
+  data_location: Table 1
+  conditions: {photon_number: 1}
+  notes: Average Qi of each sample's resonators at one photon, printed in units of 1e6 (for example 0.24 x 1e6).
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: mean
+  columns: [label, value]
+  points:
+  - ['#1', 8.7e-7]
+  - ['#2', 4.4e-6]
+  - ['#3', 1.0e-6]
+  - ['#4', 1.4e-6]
+  - ['#5', 9.7e-7]
+  - ['#6', 8.7e-7]
+  method: table
+  data_location: Table 1
+  notes: F delta_TLS^0 from the TLS model fit (Eq. 3), average per sample. Fig. 2b shows the per-resonator values.
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: Qi
+  unit: '1'
+  statistic: mean
+  columns: [label, value]
+  points:
+  - ['#7a', 1.1e+6]
+  - ['#7b', 2.2e+6]
+  - ['#7c', 2.1e+6]
+  method: table
+  data_location: Table 2
+  conditions: {photon_number: 10}
+  notes: Average Qi at about 10 photons (the table writes n ~ 10), because the HF-treated resonators do not reach one photon.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: mean
+  columns: [label, value]
+  points:
+  - ['#7a', 8.6e-7]
+  - ['#7b', 2.7e-7]
+  - ['#7c', 3.9e-7]
+  method: table
+  data_location: Table 2
+  notes: F delta_TLS^0 from the TLS model fit, average per sample. Table S1 repeats 0.86e-6 for 7a.
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: mean
+  columns: [label, value]
+  points:
+  - ['#8', 4.0e+5]
+  - ['#7a', 1.0e+6]
+  - ['#9a', 5.8e+5]
+  - ['#10', 3.2e+5]
+  - ['#11', 4.8e+5]
+  - ['#12', 3.8e+5]
+  method: table
+  data_location: Supplementary Table S1
+  conditions: {photon_number: 1}
+  notes: Average Qi at about one photon (the table writes n ~ 1). Sample 7a is 1.1e6 at about 10 photons in Table 2.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: mean
+  columns: [label, value]
+  points:
+  - ['#8', 2.2e-6]
+  - ['#7a', 8.6e-7]
+  - ['#9a', 1.5e-6]
+  - ['#10', 2.9e-6]
+  - ['#11', 2.0e-6]
+  - ['#12', 2.6e-6]
+  method: table
+  data_location: Supplementary Table S1
+  notes: F delta_TLS^0 from the TLS model fit, average per sample.
+pending_figures:
+- {figure: Fig. 2a, what: Average Qi vs photon number (about 0.01 to 1e10) with TLS fits for samples 1 to 6 at about 4.4 GHz}
+- {figure: Fig. 2b, what: Per-resonator F delta_TLS box plot for samples 1 to 6}
+- {figure: Fig. 6a, what: Qi vs photon number with TLS fits for samples 7a to 7c at about 4.8 GHz}
+- {figure: Fig. 6b, what: Per-resonator F delta_TLS box plot for samples 7a to 7c}
+- {figure: Fig. S1, what: Qi vs photon number and per-resonator F delta_TLS for sputtered samples 8, 7a, 9a, 10, 11, 12}
+- {figure: Fig. S2, what: Qi vs photon number and per-resonator F delta_TLS for samples 9a and 9b at about 4.1 GHz}

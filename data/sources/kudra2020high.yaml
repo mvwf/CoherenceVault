@@ -1,0 +1,348 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: kudra2020high
+institution: Chalmers University of Technology
+key_variable: Al purity, cavity height and frequency, and etching, annealing and electropolishing of stub cavities
+curation:
+  source_read: arXiv v1 full text (5 pages), Table I and figures rendered, Fig. 4a points taken from the vector PDF paths
+  source_version: arXiv:2006.02213v1
+  tier: B
+  curated_by: Claude (intake batch 5)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: Coaxial stub (quarter-wave post) cavity with a half sphere on top of the post
+  base_metal: Al (bulk 5N, 4N or alloy 6081)
+  freq_GHz_min: 4.501
+  freq_GHz_max: 7.437
+  n_devices: 17
+  notes: Cavities C1 to C17 in their final state of Table I, after etching and annealing (C1 to C14 and C16) or after
+    etching only (C15 and C17). Measured in reflection with a VNA and circle fit, Qi from 1/Qi = 1/Ql - 1/Qc. The total
+    height H from the bottom of the post to the lid (35 to 50 mm, in the sub-device notes) sets the seam participation,
+    and C4 to C10 keep H fixed while the post length sets the frequency. For C10 the simulated electric participation of a
+    5 nm oxide with relative permittivity 10 is 3.6e-7 and the simulated magnetic surface ratio is 814.8 per m. A
+    Mattis-Bardeen fit of Fig. 4b and 4c for C10 gives Tc 1.18 K, a kinetic inductance ratio of 5.07e-5 and a
+    penetration depth of 62 nm (no vocabulary entries, not stored). The TLS fit of Fig. 4a also gives a critical photon
+    number of 1.3e6 and beta 0.11, and the paper attributes 63 percent of the low-power loss to TLS.
+  fabrication:
+    data_location: Main text p. 1 to 2 (treatments), Table I caption, Fig. 1a
+    facility: Chalmers Myfab (treatments)
+    base_film:
+      material: Al
+      details: Bulk cavities machined from 5N (99.999 percent) Al (C1 to C10), 4N (99.99 percent) Al (C11 to C14) and alloy
+        6081 with 96 to 98 percent Al and mostly Mg, Si and Mn (C15 to C17), by the Chalmers workshop.
+    post_treatment:
+      steps: [other, anneal]
+      details: Etching twice in Transene Aluminum Etch A for 2 h at 50 C, removing about 100 um, cavity opening up to avoid
+        trapped bubbles, then water, acetone and IPA rinses. Annealing for 3 h at 500 C in nitrogen, with a 1.5 h ramp up
+        and 4 to 5 h cool down. The Table I state is etch then anneal for C1 to C14 and C16, and etch only for C15 and C17,
+        so the anneal does not apply to those two. Electrochemical polishing (60:40 phosphoric and sulphuric acid, cavity
+        as anode and a graphite rod cathode above the post, voltage sweeps 0 to 15 V at 50 mV/s for about 1 h at 30 C and
+        30 min at 60 C, then held at the diffusion-limited plateau of 3 to 6 V for 20 min) and a second anneal were applied
+        to some cavities afterwards and are shown only in Figs. 2 and 3.
+    packaging:
+      enclosure: The stub cavity itself, closed by a lid (seam in the evanescent waveguide section above the post)
+      enclosure_material: al
+      magnetic_shield: true
+      details: Mounted on the mixing chamber inside a Cryoperm shield with no magnetic components inside the shield.
+  sub_devices:
+  - {label: C1, attributes: {mode_freq_GHz: 7.431}, notes: '5N, height 35 mm, etched and annealed'}
+  - {label: C2, attributes: {mode_freq_GHz: 7.417}, notes: '5N, height 40 mm, etched and annealed'}
+  - {label: C3, attributes: {mode_freq_GHz: 7.425}, notes: '5N, height 45 mm, etched and annealed'}
+  - {label: C4, attributes: {mode_freq_GHz: 7.417}, notes: '5N, height 50 mm, etched and annealed'}
+  - {label: C5, attributes: {mode_freq_GHz: 7.427}, notes: '5N, height 50 mm, etched and annealed'}
+  - {label: C6, attributes: {mode_freq_GHz: 7.428}, notes: '5N, height 50 mm, etched and annealed'}
+  - {label: C7, attributes: {mode_freq_GHz: 7.427}, notes: '5N, height 50 mm, etched and annealed'}
+  - {label: C8, attributes: {mode_freq_GHz: 6.476}, notes: '5N, height 50 mm, etched and annealed'}
+  - {label: C9, attributes: {mode_freq_GHz: 5.478}, notes: '5N, height 50 mm, etched and annealed'}
+  - {label: C10, attributes: {mode_freq_GHz: 4.501}, notes: '5N, height 50 mm, etched and annealed'}
+  - {label: C11, attributes: {mode_freq_GHz: 5.932}, notes: '4N, height 35 mm, etched and annealed. The text says its Qi rose from 30 million to 100 million after electropolishing'}
+  - {label: C12, attributes: {mode_freq_GHz: 7.437}, notes: '4N, height 50 mm, etched and annealed'}
+  - {label: C13, attributes: {mode_freq_GHz: 5.928}, notes: '4N, height 50 mm, etched and annealed'}
+  - {label: C14, attributes: {mode_freq_GHz: 5.923}, notes: '4N, height 50 mm, etched and annealed'}
+  - {label: C15, attributes: {mode_freq_GHz: 5.976}, notes: '6081 alloy, height 35 mm, etched only'}
+  - {label: C16, attributes: {mode_freq_GHz: 5.929}, notes: '6081 alloy, height 50 mm, etched and annealed'}
+  - {label: C17, attributes: {mode_freq_GHz: 5.939}, notes: '6081 alloy, height 50 mm, etched only'}
+- id: D2
+  type: cavity_3d
+  architecture: Coaxial stub cavity, as machined
+  base_metal: Al (bulk 5N)
+  freq_GHz_min: 4.501
+  freq_GHz_max: 7.431
+  n_devices: 10
+  notes: The 5N cavities C1 to C10 as machined, before any treatment (Figs. 2a and 3a). Only summary values are printed.
+  fabrication:
+    data_location: Main text p. 2 to 3 (5N results)
+    base_film:
+      material: Al
+      details: Bulk 5N Al, machined, no surface treatment.
+    packaging:
+      enclosure: The stub cavity itself
+      enclosure_material: al
+      magnetic_shield: true
+- id: D3
+  type: cavity_3d
+  architecture: Coaxial stub cavity, after etching only
+  base_metal: Al (bulk 5N)
+  freq_GHz_min: 4.501
+  freq_GHz_max: 7.431
+  n_devices: 10
+  notes: The 5N cavities C1 to C10 after the Transene etch and before annealing (Figs. 2a and 3a). Only summary values are
+    printed.
+  fabrication:
+    data_location: Main text p. 2 to 3 (treatments, 5N results)
+    base_film:
+      material: Al
+      details: Bulk 5N Al, machined.
+    post_treatment:
+      steps: [other]
+      details: Etched twice in Transene Aluminum Etch A for 2 h at 50 C, removing about 100 um, then rinsed in water, acetone
+        and IPA.
+    packaging:
+      enclosure: The stub cavity itself
+      enclosure_material: al
+      magnetic_shield: true
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 1.15e+8
+  unit: '1'
+  statistic: best
+  data_location: Abstract, Table I (C10)
+  labels: [C10]
+  conditions: {photon_number: 1, temperature_mK: 10, freq_GHz: 4.501}
+  notes: Best cavity, 5N Al, etched and annealed.
+- device: D1
+  quantity: Qi_SP
+  value: 8.8e+7
+  unit: '1'
+  statistic: mean
+  n: 10
+  data_location: Main text p. 2 (5N results)
+  labels: [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10]
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Average single-photon Qi of the 5N cavities after etching and annealing. The paper gives the max-min spread as
+    49 million.
+- device: D2
+  quantity: Qi_SP
+  value: 3.1e+7
+  unit: '1'
+  statistic: mean
+  n: 10
+  data_location: Main text p. 2 (5N results)
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Average single-photon Qi of the 5N cavities as machined.
+- device: D2
+  quantity: Qi_SP
+  value: 8.0e+6
+  unit: '1'
+  statistic: min
+  data_location: Main text p. 2 (5N results)
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Low end of the as-machined spread.
+- device: D2
+  quantity: Qi_SP
+  value: 8.2e+7
+  unit: '1'
+  statistic: max
+  data_location: Main text p. 2 (5N results)
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: High end of the as-machined spread.
+- device: D3
+  quantity: Qi_SP
+  value: 7.1e+7
+  unit: '1'
+  statistic: mean
+  n: 10
+  data_location: Main text p. 2 (5N results)
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Average single-photon Qi of the 5N cavities after etching only. The paper gives the max-min spread as 54 million.
+- device: D1
+  quantity: tan_delta
+  value: 9.8e-3
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Main text p. 4 (TLS fit of Fig. 4a)
+  labels: [C10]
+  conditions: {temperature_mK: 10, freq_GHz: 4.501}
+  notes: Loss tangent of the surface oxide, from the fitted F delta_TLS and a simulated participation F of 3.6e-7 for a 5
+    nm oxide with relative permittivity 10. Interface (oxide) loss tangent, standard TLS model with tanh factor.
+- device: D1
+  quantity: Q_other
+  value: 1.93e+8
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Main text p. 4 (TLS fit of Fig. 4a)
+  labels: [C10]
+  conditions: {temperature_mK: 10, freq_GHz: 4.501}
+  notes: Residual loss Q (Qres) from the TLS fit, attributed to an unknown loss rather than quasiparticles.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [C1, 8.3e+7]
+  - [C2, 6.6e+7]
+  - [C3, 8.1e+7]
+  - [C4, 9.3e+7]
+  - [C5, 7.9e+7]
+  - [C6, 9.1e+7]
+  - [C7, 8.2e+7]
+  - [C8, 8.6e+7]
+  - [C9, 9.4e+7]
+  - [C10, 1.15e+8]
+  - [C11, 3.0e+7]
+  - [C12, 1.01e+8]
+  - [C13, 7.5e+7]
+  - [C14, 8.4e+7]
+  - [C15, 5.0e+6]
+  - [C16, 1.2e+7]
+  - [C17, 7.0e+6]
+  method: table
+  data_location: Table I (Qi column, printed in units of 1e6)
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Single-photon internal Q in the final state of each cavity (see device notes).
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: ms
+  columns: [label, value]
+  points:
+  - [C1, 1.79]
+  - [C2, 1.43]
+  - [C3, 1.75]
+  - [C4, 2.02]
+  - [C5, 1.71]
+  - [C6, 1.96]
+  - [C7, 1.77]
+  - [C8, 2.11]
+  - [C9, 2.74]
+  - [C10, 4.09]
+  - [C11, 0.81]
+  - [C12, 2.16]
+  - [C13, 2.03]
+  - [C14, 2.27]
+  - [C15, 0.13]
+  - [C16, 0.34]
+  - [C17, 0.21]
+  method: table
+  data_location: Table I (tau_int column)
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Intrinsic single-photon lifetime tau_int as printed.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [C1, 7.431]
+  - [C2, 7.417]
+  - [C3, 7.425]
+  - [C4, 7.417]
+  - [C5, 7.427]
+  - [C6, 7.428]
+  - [C7, 7.427]
+  - [C8, 6.476]
+  - [C9, 5.478]
+  - [C10, 4.501]
+  - [C11, 5.932]
+  - [C12, 7.437]
+  - [C13, 5.928]
+  - [C14, 5.923]
+  - [C15, 5.976]
+  - [C16, 5.929]
+  - [C17, 5.939]
+  method: table
+  data_location: Table I (fr column)
+- id: S4
+  device: D1
+  kind: sweep
+  label: C10
+  quantity: Qi
+  unit: '1'
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [1.18, 1.084e+8]
+  - [3.88, 1.116e+8]
+  - [12.5, 1.137e+8]
+  - [40.5, 1.162e+8]
+  - [125, 1.139e+8]
+  - [399, 1.145e+8]
+  - [1.26e+3, 1.145e+8]
+  - [4.01e+3, 1.150e+8]
+  - [1.28e+4, 1.156e+8]
+  - [4.05e+4, 1.160e+8]
+  - [1.31e+5, 1.181e+8]
+  - [1.32e+5, 1.185e+8]
+  - [4.15e+5, 1.182e+8]
+  - [4.24e+5, 1.202e+8]
+  - [1.38e+6, 1.228e+8]
+  - [1.34e+6, 1.200e+8]
+  - [4.34e+6, 1.223e+8]
+  - [4.36e+6, 1.226e+8]
+  - [1.42e+7, 1.254e+8]
+  - [1.43e+7, 1.262e+8]
+  - [4.65e+7, 1.293e+8]
+  - [1.57e+8, 1.375e+8]
+  - [5.14e+8, 1.409e+8]
+  - [1.67e+9, 1.443e+8]
+  - [5.54e+9, 1.502e+8]
+  - [1.83e+10, 1.566e+8]
+  - [6.10e+10, 1.638e+8]
+  - [1.15e+11, 1.556e+8]
+  - [1.98e+11, 1.679e+8]
+  - [4.75e+11, 1.609e+8]
+  - [2.01e+12, 1.699e+8]
+  - [8.21e+12, 1.743e+8]
+  - [3.33e+13, 1.773e+8]
+  - [1.34e+14, 1.797e+8]
+  - [5.38e+14, 1.806e+8]
+  - [2.16e+15, 1.819e+8]
+  method: digitized
+  digitization: {figure: Fig. 4a, tool: 'marker centres read from the vector paths of the arXiv PDF (pdftocairo SVG), axes calibrated on the tick marks', page: 4}
+  data_location: Fig. 4a
+  conditions: {temperature_mK: 10, freq_GHz: 4.501}
+  notes: Qi vs average photon number for C10 after etching and annealing, 36 markers. The photon number is the paper's
+    estimate from the source power and the known line attenuation. Error bars (drawn on the lowest points) not stored.
+    Two pairs of markers sit at nearly the same photon number because the plotted data overlap. The lowest-power marker
+    (about 108 million at about 1 photon) is below the Table I single-photon value of 115 million.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  base_temperature_mK: 10
+  shielding: [cryoperm]
+  data_location: Fig. 1b and caption, main text p. 2 (measurement paragraph)
+  details: Dilution refrigerator, make not stated, reflection measurement with a VNA. Plate lines are drawn at 300 K, 3 K,
+    0.8 K, 70 mK and 10 mK, and each part is assigned to the plate drawn just above it (3 K as 4K, 0.8 K as still, 70 mK
+    as cold_plate, 10 mK as mxc). The 3 dB attenuator sits between the 300 K and 3 K lines with no 50 K plate drawn, so
+    its stage is not_stated. The cavity is reached through a circulator at the mixing chamber that separates input and
+    output.
+  lines:
+  - role: input
+    parts:
+    - {stage: not_stated, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 6}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 21}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: highpass_filter, details: 3.3 GHz cutoff as drawn}
+    - {stage: mxc, part: circulator}
+  - role: output
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator, count: 3}
+    - {stage: 4K, part: hemt, gain_dB: 40}
+pending_figures:
+- {figure: Fig. 2a-c, what: Single-photon Qi of each cavity after each treatment step (machined, etched, annealed, polished, re-annealed) for 5N, 4N and 6081 cavities}
+- {figure: Fig. 2d, what: Single-photon Qi vs resonance frequency after etching and annealing}
+- {figure: Fig. 3a-b, what: Single-photon Qi vs treatment step for 5N and 4N cavities}
+- {figure: Fig. 3c-d, what: Single-photon Qi vs cavity height (C1-C7) and vs frequency (C4-C10)}
+- {figure: Fig. 4b-c, what: Frequency shift and Qi vs temperature to 0.45 K for C10 at -30 and -110 dBm with Mattis-Bardeen fit}

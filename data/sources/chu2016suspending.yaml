@@ -1,0 +1,240 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: chu2016suspending
+institution: Yale University
+key_variable: DRIE suspension of Al 3D transmons on Si, with pre- and post-deposition surface cleans
+curation:
+  source_read: arXiv:1606.02822v1 PDF (sha 80b0b0f3), full text and supplemental material, downloaded from arXiv
+    (library had no copy)
+  source_version: arXiv:1606.02822v1
+  tier: B
+  curated_by: Claude (intake pass, intake batch 7)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: high-resistivity (100) Si, 300 to 500 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan bridge
+  notes: Design A single-junction 3D transmons, the lowest surface participation design, used to study the effect of
+    deep reactive ion etching (DRIE). Sub-devices are the rows of Table S1, each a combination of cleaning steps and DRIE,
+    with the largest T1 measured for that combination. The paper says more than one hundred devices of various
+    geometries went through the DRIE process with junctions almost all intact, apart from a slight rise in normal-state
+    resistance. Without any surface preparation the typical T1 of Design A is only a few microseconds. Fig. 2 marks
+    the typical temporal T1 variation as error bars.
+  qubit:
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    pad_length_um: 500
+    pad_width_um: 500
+    details: Two 500 x 500 um pads joined by narrow leads around the junction (Fig. S1, Design A). DRIE undercuts about
+      700 nm from every metal edge, so the junction and its 1 um wide leads become fully suspended on Si pedestals.
+      Design A dimensions are drawn in Fig. S1. Simulated surface participations (Table S2) are MS 6.16e-5, SA 6.40e-5 and
+      MA 1.90e-6 for the regular qubit, and MS 1.25e-5, SA 2.90e-4 and MA 5.74e-6 for the suspended one.
+    data_location: Main text p. 1 and Fig. 1, Supplement Section I, Fig. S1, Table S2
+  fabrication:
+    data_location: Supplement Section I (Qubit designs and fabrication procedures)
+    facility: Yale SEAS cleanroom, YINQE
+    substrate:
+      material: si
+      orientation: (100)
+      grade: Crystec and SiliconQuest, high resistivity
+      resistivity_kohm_cm: 10
+      preparation: [solvent_clean]
+      details: Resistivity stated as above 1e4 Ohm cm. Wafers 300 to 500 um thick, cleaned in acetone and methanol before
+        resist. Some wafers were then dipped in 10:1 BOE for 10 s or oxygen plasma ashed at 100 W for 10 s after
+        development and before evaporation (clean 1, varies by sub-device). After BOE the wafer waited about five minutes
+        in a vacuum box on the way to the evaporator.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      vendor_or_tool: Plassys MEB550S or UMS 300
+      details: Qubit and junction formed in one double-angle evaporation of 20 nm and 60 nm Al, then capped with an oxide
+        grown at 3 Torr for 10 minutes.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: MMA (8.5) MAA EL13 (500 nm) and 950K PMMA A3 (70 nm) bilayer baked at 175 C, written on a 100 kV VISTEC EBPG
+        5000+, developed 55 s in 1:3 MIBK:IPA and rinsed 5 s in IPA. Liftoff in NMP at 90 C for several hours. Resist
+        protected the wafer during dicing on an ADT 7100.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550S or UMS 300
+      oxidation: 85:15 Ar:O2 at 15 Torr for 12 minutes
+    post_treatment:
+      details: Varies by sub-device (Table S1). Optional oxygen plasma ash at 100 W for 3 minutes on the diced chips (clean
+        2), optional DRIE by the Bosch process with alternating SF6 ICP etch (10 s, 35 mTorr, 700 W) and C4F8 ICP
+        passivation (3 s, 35 mTorr, 700 W), with the plasma off for 1 minute after every 5 cycles, giving about 700 nm
+        undercut and 60 um etch depth, and an optional second ash of 3 minutes at 100 W after DRIE to remove Bosch
+        polymer (clean 3). The Al film itself is the DRIE mask.
+    packaging:
+      enclosure: 3D copper cavity
+      enclosure_material: cu
+      details: The cavity material is stated for the flux-tunable pair, which shared one copper cavity.
+  sub_devices:
+  - {label: row1, attributes: {p_MS: 6.16e-5}, notes: 'Clean 1 none, clean 2 none, no DRIE, clean 3 none'}
+  - {label: row2, attributes: {p_MS: 6.16e-5}, notes: 'Clean 1 BOE, clean 2 none, no DRIE, clean 3 none'}
+  - {label: row3, attributes: {p_MS: 1.25e-5}, notes: 'Clean 1 BOE, clean 2 none, DRIE, clean 3 none'}
+  - {label: row4, attributes: {p_MS: 1.25e-5}, notes: 'Clean 1 BOE, clean 2 none, DRIE, clean 3 OPA'}
+  - {label: row5, attributes: {p_MS: 6.16e-5}, notes: 'Clean 1 BOE, clean 2 OPA, no DRIE, clean 3 none'}
+  - {label: row6, attributes: {p_MS: 1.25e-5}, notes: 'Clean 1 BOE, clean 2 OPA, DRIE, clean 3 OPA'}
+  - {label: row7, attributes: {p_MS: 6.16e-5}, notes: 'Clean 1 OPA, clean 2 OPA, no DRIE, clean 3 OPA'}
+  - {label: row8, attributes: {p_MS: 1.25e-5}, notes: 'Clean 1 OPA, clean 2 OPA, DRIE, clean 3 OPA'}
+- id: D2
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: high-resistivity (100) Si, 300 to 500 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan bridge
+  notes: Design B 3D transmons with oxygen plasma ashing before and after deposition, higher surface participation than
+    Design A (simulated MS 1.39e-4, SA 1.64e-4, MA 1.45e-5, Table S2). Their T1 values appear only in Fig. 2.
+  qubit:
+    junction_config: single_junction
+    capacitor_geometry: other
+    readout: 3d_cavity
+    details: Nested U-shaped meander lines around the junction leads, 455 um wide and 977 um long overall (Fig. S1,
+      Design B).
+    data_location: Supplement Section I, Fig. S1, Table S2
+  fabrication:
+    data_location: Supplement Section I
+    substrate: {material: si, orientation: (100), resistivity_kohm_cm: 10}
+    base_film: {material: Al, deposition: ebeam_evaporation}
+    junction: {stack: Al/AlOx/Al, method: dolan, lithography: ebeam, deposition: ebeam_evaporation}
+    notes: Same Dolan-bridge process as Design A, with OPA before and after deposition (Fig. 2 label).
+- id: D3
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: high-resistivity (100) Si, 300 to 500 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan bridge
+  notes: Design C 3D transmons with a planar capacitor whose gap d was varied from 1.5 to 30 um to set the surface
+    participation, all with OPA before and after deposition. The sub-device attributes hold the simulated MS
+    participation of Table S2 (SA and MA in each sub-device note). Their T1 values appear only in Fig. 2, where they
+    follow a line of constant MS loss tangent.
+  qubit:
+    junction_config: single_junction
+    capacitor_geometry: other
+    readout: 3d_cavity
+    details: Thin antenna lines (6 um) to small end pads, about 940 um long, with a small planar capacitor of two parallel
+      strips across a gap d between 1.5 and 30 um next to the junction (Fig. S1, Design C).
+    data_location: Supplement Section I, Fig. S1, Table S2
+  fabrication:
+    data_location: Supplement Section I
+    substrate: {material: si, orientation: (100), resistivity_kohm_cm: 10}
+    base_film: {material: Al, deposition: ebeam_evaporation}
+    junction: {stack: Al/AlOx/Al, method: dolan, lithography: ebeam, deposition: ebeam_evaporation}
+    notes: Same Dolan-bridge process as Design A, with OPA before and after deposition (Fig. 2 label).
+  sub_devices:
+  - {label: d30um, attributes: {p_MS: 3.32e-4}, notes: 'Gap 30 um, simulated SA 3.83e-4, MA 3.53e-5'}
+  - {label: d20um, attributes: {p_MS: 3.96e-4}, notes: 'Gap 20 um, simulated SA 4.55e-4, MA 4.22e-5'}
+  - {label: d10um, attributes: {p_MS: 5.63e-4}, notes: 'Gap 10 um, simulated SA 6.49e-4, MA 6.19e-5'}
+  - {label: d6um, attributes: {p_MS: 7.64e-4}, notes: 'Gap 6 um, simulated SA 8.85e-4, MA 8.74e-5'}
+  - {label: d3um, attributes: {p_MS: 1.25e-3}, notes: 'Gap 3 um, simulated SA 1.46e-3, MA 1.55e-4'}
+  - {label: d1.5um, attributes: {p_MS: 2.16e-3}, notes: 'Gap 1.5 um, simulated SA 2.36e-3, MA 3.16e-4'}
+- id: D4
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: high-resistivity (100) Si
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan bridge
+  n_devices: 4
+  notes: Flux-tunable 3D SQUID transmons of the Design A geometry with a 10 x 10 um SQUID loop, which is fully suspended
+    after DRIE. A regular qubit (BOE before deposition, no other clean or etch) and a suspended qubit sat symmetrically in
+    one copper cavity, each tuned by its own solenoid outside the cavity. Two such pairs were measured on successive
+    cooldowns. Flux noise from CPMG noise spectroscopy near Phi0/4 follows a power law with exponent 0.8 +/- 0.2
+    (suspended) and 0.9 +/- 0.4 (regular), and the suspended qubits show about three times the flux noise of the regular
+    ones. At the zero-flux points the spectrum was flat at about 1e-16 Phi0^2/Hz. These are not stored because no
+    vocabulary quantity fits flux noise.
+  qubit:
+    tunability: flux_tunable
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    details: Same as Design A with the single junction replaced by a 10 um x 10 um SQUID loop. The paper does not say
+      whether the SQUID junctions are symmetric.
+    data_location: Main text p. 3, Fig. 3a
+  fabrication:
+    data_location: Main text p. 3, Supplement Section I
+    substrate: {material: si, orientation: (100), resistivity_kohm_cm: 10}
+    base_film: {material: Al, deposition: ebeam_evaporation}
+    junction: {stack: Al/AlOx/Al, method: dolan, lithography: ebeam, deposition: ebeam_evaporation}
+    packaging:
+      enclosure: One copper cavity holding a regular and a suspended qubit, two external solenoids
+      enclosure_material: cu
+    notes: The regular qubit had BOE before deposition only. The suspended one went through DRIE. The paper notes that
+      suspended SQUID loops are more easily damaged by surface tension in solvent cleans or wet etches.
+  sub_devices:
+  - {label: regular, notes: 'BOE before deposition, not etched'}
+  - {label: suspended, notes: 'DRIE suspended'}
+measurements:
+- device: D1
+  quantity: T1
+  value: 63
+  unit: us
+  statistic: max_single
+  qualifier: '~'
+  labels: [row3]
+  data_location: Main text p. 2, Table S1
+  notes: Highest T1 of a DRIE-suspended Design A qubit, etch depth 60 um, which the authors call comparable to the same
+    design on sapphire.
+- device: D3
+  quantity: tan_delta
+  value: 6.0e-3
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 2, Fig. 2
+  notes: Metal-substrate interface loss tangent (3 nm interface layer) whose constant-loss line the high-participation
+    Design C qubits follow in Fig. 2. Drawn as a guide to the eye, not a formal fit.
+- device: D1
+  quantity: tan_delta
+  value: 5.0e-7
+  unit: '1'
+  statistic: reported
+  data_location: Fig. 2 (dashed line label)
+  notes: Bulk Si dielectric loss tangent given as an example of a participation-independent loss that would set the
+    horizontal T1 limit line in Fig. 2. A guide to the eye, not a measured value.
+- device: D4
+  quantity: T1
+  value: 10
+  unit: us
+  statistic: bound
+  qualifier: <
+  labels: [regular]
+  data_location: Main text p. 3, Fig. 3b
+  notes: Overall T1 of the regular (not suspended) SQUID qubit over its tuning range, with sharp dips at many frequencies.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: max_single
+  columns: [label, value]
+  points:
+  - [row1, 4]
+  - [row2, 6]
+  - [row3, 63]
+  - [row4, 59]
+  - [row5, 7]
+  - [row6, 50]
+  - [row7, 23]
+  - [row8, 44]
+  method: table
+  data_location: Table S1
+  notes: Largest T1 for each combination of cleaning steps and DRIE on Design A qubits. Row notes give the steps.
+pending_figures:
+- {figure: Fig. 2, what: "T1 normalized to 6 GHz (and Q) of every measured qubit against simulated MS participation, Designs A to C with and without cleans and DRIE"}
+- {figure: Fig. 3b, what: "T1 against qubit frequency for the regular SQUID transmon (3.5 to 5.6 GHz)"}
+- {figure: Fig. 3c, what: "T1 against qubit frequency for the suspended SQUID transmon (4.5 to 6.3 GHz)"}
+- {figure: Fig. 3d, what: "Flux noise spectral density from CPMG for two regular and two suspended qubits, with power-law fits"}
+- {figure: Fig. S3, what: "T1 against SA and MA participation ratios"}
+- {figure: Fig. S4, what: "Zoom on a resonant T1 dip of the regular SQUID qubit"}
+- {figure: Fig. S5, what: "Raw CPMG data (N = 14) and frequency-noise spectrum of a suspended qubit"}

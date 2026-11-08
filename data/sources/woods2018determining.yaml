@@ -1,0 +1,96 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: woods2018determining
+institution: MIT Lincoln Laboratory
+key_variable: Isotropically etched CPW geometries to separate interface and bulk TLS loss
+curation:
+  source_read: arXiv v1 PDF (sha f591ae92), full text and supplementary materials
+  source_version: arXiv:1808.10347v1
+  tier: B
+  curated_by: Claude (intake batch 4)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: high-resistivity (001) Si, 200 mm, isotropically trenched
+  freq_GHz_min: 5
+  freq_GHz_max: 6
+  notes: Frequency-multiplexed TiN CPW resonators, five per 5 mm x 5 mm chip, in 13 distinct cross-section geometries
+    (center width 6 to 28 um, gap 1 to 14 um, trench depth 0.28 to 10.9 um). Four geometries (MS-heavy, SA-heavy,
+    MA-heavy with a mostly suspended center trace, Si-heavy) form the loss-extraction set, with about 30 resonators
+    measured for each. Nine further geometries test the model. The paper does not give a per-resonator table or a total
+    resonator count. QTLS here is the low-power loss minus the high-power loss, and the paper reports it only in Fig. 4
+    and as a range of roughly 1e6 to 2.7e6 for the nine test geometries, which has no matching vocabulary quantity and
+    is left out.
+  fabrication:
+    data_location: Results (fabrication paragraph), Fig. 1 and Fig. 2 captions
+    facility: MIT Lincoln Laboratory
+    substrate:
+      material: si
+      orientation: (001)
+      resistivity_kohm_cm: 3.5
+      wafer_diameter_mm: 200
+      details: High-resistivity silicon, at least 3500 Ohm cm.
+    base_film:
+      material: TiN
+      details: Two film thicknesses, 450 nm or 750 nm, not resolved per geometry. Deposition follows the group's earlier
+        subtractive process (Calusine et al., APL 112, 013806), which this paper does not restate.
+    patterning:
+      etch: dry_chlorine
+      details: Chlorine-based etch of the TiN, timed so the silicon is barely etched. Without stripping the resist, the wafer
+        is rinsed in deionized water and given a second, fluorine-based plasma etch that isotropically trenches and
+        undercuts the silicon, with the etch time setting the trench depth. Then the resist is stripped. Every geometry was
+        cross-sectioned in SEM to refine the COMSOL model.
+    packaging:
+      enclosure: Microwave-connectorized gold-plated copper enclosures
+      enclosure_material: cu
+      magnetic_shield: true
+      details: Many chips measured in one cooldown in magnetically shielded, light-tight conditions at 25 mK, through two
+        measurement chains with attenuators, filters, 1x6 coaxial switches, isolators, directional couplers, a Josephson
+        traveling-wave parametric amplifier and a HEMT. The order of the parts is not given, so no setup is recorded.
+measurements:
+- device: D1
+  quantity: tan_delta
+  value: 4.8e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 2.0e-4
+  data_location: Eq. 2 and Supplement Table II
+  conditions: {temperature_mK: 25}
+  notes: Metal-substrate (MS) interface loss tangent, Monte Carlo mean from a constrained least-squares fit of four
+    geometries. Uncertainty is the stated 95% confidence interval. Assumes a 2 nm layer with relative permittivity 11.4.
+- device: D1
+  quantity: tan_delta
+  value: 1.7e-3
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 4.0e-4
+  data_location: Eq. 2 and Supplement Table II
+  conditions: {temperature_mK: 25}
+  notes: Substrate-air (SA) interface loss tangent, Monte Carlo mean, 95% confidence interval. Assumes a 2 nm layer with
+    relative permittivity 4.
+- device: D1
+  quantity: tan_delta
+  value: 3.3e-3
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 4.0e-4
+  data_location: Eq. 2 and Supplement Table II
+  conditions: {temperature_mK: 25}
+  notes: Metal-air (MA) interface loss tangent, Monte Carlo mean, 95% confidence interval. Assumes a 2 nm layer with
+    relative permittivity 10.
+- device: D1
+  quantity: tan_delta
+  value: 2.6e-7
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 4.0e-8
+  data_location: Eq. 2 and Supplement Table II
+  conditions: {temperature_mK: 25}
+  notes: Bulk silicon substrate loss tangent, Monte Carlo mean, 95% confidence interval.
+pending_figures:
+- {figure: Fig. 4a, what: Measured versus predicted QTLS (low-power minus high-power loss) with 95% confidence intervals for 13 resonator geometries}
+- {figure: Fig. 4b, what: Loss contributions 1/Q of the MS, SA, MA and Si regions for each of the 13 geometries (model output)}
+- {figure: Fig. 3, what: Monte Carlo histograms of the four extracted loss tangents}

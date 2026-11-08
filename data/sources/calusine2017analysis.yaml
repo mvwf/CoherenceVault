@@ -1,0 +1,227 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: calusine2017analysis
+institution: MIT Lincoln Laboratory
+key_variable: Substrate trench depth and CPW geometry of TiN on Si resonators, interface loss from participation ratios
+curation:
+  source_read: arXiv PDF v1 (sha256 990a5cc2), full text and the appended supplementary materials
+  source_version: arXiv:1709.10015v1
+  tier: B
+  curated_by: Claude (intake batch 3)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: high-resistivity Si (001), 200 mm
+  freq_GHz_min: 5
+  freq_GHz_max: 6
+  n_devices: 15
+  notes: >-
+    The group's highest mean-Qi process (1.1 um photoresist mask), sample set of 15 nominally identical quarter-wave
+    CPW resonators with center width 16 um, gap 8 um and trench depth 0.68 um. Five resonators per 5 x 5 mm chip,
+    multiplexed between 5 and 6 GHz about 200 MHz apart, coupled through a 300 um parallel section of CPW, with Qc
+    designed to be comparable to Qi.
+  fabrication:
+    data_location: Main text (fabrication paragraph and the paragraph on the highest mean-Qi process) and supplementary Sec. I
+    facility: MIT Lincoln Laboratory
+    substrate:
+      material: si
+      orientation: (001)
+      resistivity_kohm_cm: 3.5
+      wafer_diameter_mm: 200
+      preparation: [rca, other]
+      details: RCA clean combined with megasonication, with no further oxide removal and no buffer layer before deposition.
+    base_film:
+      material: TiN
+      deposition: dc_sputter
+      thickness_nm: 150
+      details: Reactive DC magnetron sputtering from a Ti target in Ar and N2, background pressure in the low 1e-8 Torr
+        range, film stress 0 plus or minus 150 MPa. Sheet resistance 8.5 to 11.5 Ohm per square across the 200 mm wafer
+        (about 35 percent, under 6 percent over the central 75 mm), kinetic inductance about 2.15 pH per square at low
+        temperature.
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: i-line wide-field stepper with a 1.1 um resist mask for this process, then a BCl3 and Cl2 plasma etch through
+        the TiN into the Si, with the etch time setting the trench depth.
+    post_treatment:
+      steps: [oxygen_ash, residue_remover]
+      details: In situ oxygen plasma ash without breaking vacuum, then an ex situ hydroxylamine-based wet strip of the
+        remaining resist. Wafers coated in resist for dicing into 5 x 5 mm chips.
+    packaging:
+      enclosure: Gold-plated copper package with a microwave feedthrough and an interposer, inside a superconducting aluminum enclosure lined with infrared absorber
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: The chip ground plane is perforated to trap vortices and bonded to package ground with many parallel
+        wire bonds. Cryoperm shield around the package, three nested high-permeability shields lining the helium dewar,
+        and only non-magnetic parts inside the aluminum enclosure.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: high-resistivity Si (001), 200 mm
+  freq_GHz_min: 5
+  freq_GHz_max: 6
+  notes: >-
+    The trenching process used for the trench-depth and geometry study, 19 geometries from (w, g) = (3, 1.5) um to
+    (22, 11) um with trench depths from 0.15 to 2.2 um, 10 to 15 nominally identical resonators per point. The
+    authors report a reproducible drop of about 15 percent in mean Qi compared with the D1 process for a comparable
+    geometry and depth. At the shallowest trench (150 nm) about 100 nominally identical resonators were measured, of
+    which more than 87 percent had Qi above 1e6. Sidewall angles from SEM range from 93 to 109 degrees depending on
+    etch time and feature size. Per-geometry Qi values appear only in Figs. 2(b) and 2(c).
+  fabrication:
+    data_location: Main text (fabrication paragraph and the paragraph on trenching to 2.2 um) and supplementary Sec. I
+    facility: MIT Lincoln Laboratory
+    substrate:
+      material: si
+      orientation: (001)
+      resistivity_kohm_cm: 3.5
+      wafer_diameter_mm: 200
+      preparation: [rca, other]
+      details: RCA clean combined with megasonication, with no further oxide removal and no buffer layer before deposition.
+    base_film:
+      material: TiN
+      deposition: dc_sputter
+      thickness_nm: 150
+      details: Same film process as D1 (reactive DC magnetron sputtering from a Ti target).
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: As D1 but with a thicker 4 um resist mask, which allows trenching to 2.2 um, with the etch time varied to
+        set the trench depth.
+    post_treatment:
+      steps: [oxygen_ash, residue_remover]
+      details: As D1 but with a higher-temperature post-etch ash.
+    packaging:
+      enclosure: Gold-plated copper package inside a superconducting aluminum enclosure lined with infrared absorber
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Liquid helium dilution refrigerator (one of two identical setups)
+  base_temperature_mK: 20
+  shielding: [superconducting_shield, cryoperm, ir_shield]
+  data_location: Main text (measurement paragraph), supplementary Sec. II and Fig. S2
+  details: Two refrigerators, each with two identical measurement chains and a pair of 1 x 6 switches per chain, twelve
+    packages of five resonators per cooldown. The base stage was stabilised at 25 mK during measurements. The text gives
+    40 dB of cryogenic input attenuation in total. Stages are read from the nested boxes of Fig. S2, which labels room
+    temperature, magnetic shielding, 4.2 K and 25 mK. The first cryogenic attenuator of the input and pump lines is drawn
+    above the 4.2 K box, so its stage is not stated. Low-pass filters are wideband, 12 to 50 GHz (supplement). The
+    isolator after the devices has at least 36 dB isolation and the one between TWPA and HEMT at least 18 dB.
+  lines:
+  - role: input
+    label: Input
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 40}
+    - {stage: not_stated, part: attenuator, dB: 10}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: switch, details: 1 x 6 microwave switch}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: not_stated, part: attenuator, dB: 10}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, details: Combines the pump with the output signal ahead of the TWPA}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: switch, details: 1 x 6 microwave switch}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler}
+    - {stage: sample, part: twpa, details: 'Josephson traveling-wave parametric amplifier inside the Al shield, about 20 dB of gain'}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+measurements:
+- device: D1
+  quantity: Qi_LP
+  value: 2.2e+6
+  unit: '1'
+  statistic: mean
+  n: 15
+  per_device_statistic: time_avg
+  data_location: Abstract, main text (paragraph after Eq. 2 setup) and summary
+  conditions: {temperature_mK: 25}
+  notes: Mean low-power Qi of 15 resonators with (w, g, d) = (16, 8, 0.68) um. Each resonator was measured repeatedly in
+    the single-photon limit for about five hours and averaged.
+- device: D2
+  quantity: Qi_LP
+  value: 1.6e+6
+  unit: '1'
+  statistic: mean
+  per_device_statistic: time_avg
+  data_location: Main text (reproducibility sentence)
+  conditions: {temperature_mK: 25}
+  notes: Mean Qi of about 100 nominally identical resonators at the shallowest trench depth (150 nm).
+- device: D2
+  quantity: tan_delta
+  value: 5.9e-4
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Supplementary Eq. S18 and Table I
+  notes: Metal-substrate interface loss tangent, mean of the Monte Carlo least-squares solutions, converted from the
+    fitted loss factor assuming a 2 nm layer with relative permittivity 11.7.
+- device: D2
+  quantity: tan_delta
+  value: 7.1e-4
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Supplementary Eq. S18 and Table I
+  notes: Substrate-air interface loss tangent, Monte Carlo mean, assuming a 2 nm layer with relative permittivity 4.
+- device: D2
+  quantity: tan_delta
+  value: 3.9e-3
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Supplementary Eq. S18 and Table I
+  notes: Metal-air interface loss tangent, Monte Carlo mean, assuming a 2 nm layer with relative permittivity 10.
+- device: D2
+  quantity: tan_delta
+  value: 1.2e-7
+  unit: '1'
+  uncertainty: 3.0e-8
+  statistic: fit_parameter
+  data_location: Supplementary Eqs. S17 to S19 and Table I
+  notes: Bulk silicon loss tangent, Monte Carlo mean with its stated spread (approximately Gaussian, Eq. S19).
+- device: D2
+  quantity: tan_delta
+  value: 1.5e-3
+  unit: '1'
+  qualifier: '<'
+  statistic: bound
+  data_location: Supplementary Eq. S19
+  notes: Upper end of the Monte Carlo solution range of the metal-substrate loss tangent, printed as 0 to 1.5e-3 (the
+    solutions are roughly evenly spread over the range).
+- device: D2
+  quantity: tan_delta
+  value: 3.1e-3
+  unit: '1'
+  qualifier: '<'
+  statistic: bound
+  data_location: Supplementary Eq. S19
+  notes: Upper end of the solution range of the substrate-air loss tangent, printed as 0 to 3.1e-3.
+- device: D2
+  quantity: tan_delta
+  value: 2.3e-2
+  unit: '1'
+  qualifier: '<'
+  statistic: bound
+  data_location: Supplementary Eq. S19
+  notes: Upper end of the solution range of the metal-air loss tangent, printed as 0 to 2.3e-2.
+pending_figures:
+- {figure: Fig. 2(a), what: 'Qi vs photon number of one resonator with (w, g, d) = (16, 8, 0.68) um, with QLP and QHP marked (raster image)'}
+- {figure: Fig. 2(b), what: 'Mean single-photon QLP and QTLS vs trench depth (0.15 to 2.2 um) for (w, g) = (16, 8) um, with 95 percent intervals'}
+- {figure: Fig. 2(c), what: Measured vs predicted QTLS for the 19 measured geometries}
+- {figure: Fig. 3, what: 'Simulated MS, SA, MA and Si participation ratios vs trench depth for (w, g) = (6, 3) and (16, 8) um'}
+- {figure: Fig. S3, what: Monte Carlo histograms of measured QTLS, loss factors and predicted QTLS}

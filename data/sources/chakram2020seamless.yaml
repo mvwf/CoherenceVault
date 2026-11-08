@@ -1,0 +1,374 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: chakram2020seamless
+institution: University of Chicago
+key_variable: Seamless flute-method Al cavities (geometry and purity) and a 9-mode multimode cavity controlled by one transmon
+curation:
+  source_read: arXiv v2 full text and supplementary information (16 pages), Fig. 1e table and figures rendered, Fig. 4b points taken from the vector PDF paths
+  source_version: arXiv:2010.16382v2
+  tier: B
+  curated_by: Claude (intake batch 5)
+  curated_date: '2026-11-08'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: Seamless flute cavities (overlapping drilled holes) of several geometries, plus a coaxial lambda/4 reference
+  base_metal: Al (bulk, 5N to 6N)
+  freq_GHz_min: 6.011
+  freq_GHz_max: 8.8
+  n_devices: 6
+  notes: Cavities without a transmon or used as single-mode references, from the Fig. 1e table. R(5N) and R(6N) are
+    rectangular pan-pipe cavities (TE101), P(6N) a pan-pipe cavity measured with a qubit, Cyl(6N) a cylindrical flute
+    cavity (TM010 in the table, TM011 in the SI text), MM1(5N5) a tapered multimode cavity (TE10n, 7 to 8.8 GHz) measured
+    by ring-down, and Coax(5N) a coaxial lambda/4 cavity given the same etch. R, Cyl and Coax were measured by spectroscopy
+    in reflection and transmission at more than 1000 photons. Simulated participation ratios (per m, electric then
+    magnetic) are 409 and 505 for R(5N) and R(6N), 420 and 550 for P(6N), 420 to 422 and 533 to 543 for MM1, 64 and 187
+    for Cyl(6N) and 577 and 490 for Coax(5N). Hole depth 15 mm and diameter 4.76 mm keep the evanescent Q limit above
+    1e9. Temperature fits of SFig. 3 give Tc of about 1.31 K (Cyl) and 1.25 K (R(6N)) and London penetration depths of
+    235 +/- 3 nm and 37.6 +/- 0.9 nm (no vocabulary entries, not stored).
+  fabrication:
+    data_location: Main text p. 2, SI Sec. I and SFig. 1
+    base_film:
+      material: Al
+      details: Monolithic blocks of Al of 5N to 6N purity (purity per cavity in the sub-device notes). Flute method holes
+        drilled 50 to 100 um undersize from top and bottom with an uncoated Jobber drill at 6.03 mm spacing, the bottom row
+        offset by half a spacing, then reamed to 4.76 mm and honed with silicon carbide ball hones in three successively
+        finer passes.
+    post_treatment:
+      steps: [other]
+      details: Transene Aluminum Etch A at 50 C with magnetic stirring, about 100 um removed, 4 h in total as two 2 h etches
+        with fresh etchant. R(5N) and R(6N) were re-etched for another 4 h before the SFig. 2b data.
+    packaging:
+      enclosure: The monolithic flute cavity itself, no seam in the mode volume
+      enclosure_material: al
+  sub_devices:
+  - {label: R5N, attributes: {mode_freq_GHz: 6.84}, notes: 'Rectangular pan-pipe, 5N Al, TE101'}
+  - {label: R6N, attributes: {mode_freq_GHz: 6.75}, notes: 'Rectangular pan-pipe, 6N Al, TE101'}
+  - {label: P6N, attributes: {mode_freq_GHz: 6.011}, notes: 'Pan-pipe, 6N Al, TE101, measured with a coupled qubit'}
+  - {label: Cyl6N, attributes: {mode_freq_GHz: 6.389}, notes: 'Cylindrical flute, 6N Al'}
+  - {label: Coax5N, attributes: {mode_freq_GHz: 6.602}, notes: 'Coaxial lambda/4 reference, 5N Al, same etch'}
+  - {label: MM1, notes: 'Tapered multimode flute, 5N5 Al, TE10n modes 7 to 8.8 GHz, ring-down'}
+- id: D2
+  type: cavity_3d
+  architecture: Multimode rectangular flute cavity MM2(5N5), TE10n modes, with a transmon and a readout flute cavity
+  base_metal: Al (bulk 5N5)
+  freq_GHz_min: 5.4
+  freq_GHz_max: 6.9
+  n_devices: 1
+  notes: Storage modes of MM2(5N5), the first 9 controlled through one transmon at one end of the cavity, with couplings
+    of 50 to 170 MHz (50 to 150 MHz in the SI). The Fig. 1e table gives 5.4 to 6.9 GHz for MM2, while Fig. 4 plots the
+    first 9 modes from about 5.5 to 7.5 GHz, so the frequency range here follows the table and the mismatch is for the
+    reviewer. Mode spacing 200 to 250 MHz. Participation ratios 398 to 403 (electric) and 513 to 537 (magnetic) per m.
+    Fig. 4a also plots chi and Q per mode (not digitized).
+  sub_devices:
+  - {label: M1, notes: 'First storage mode (lowest frequency in Fig. 4)'}
+  - {label: M2}
+  - {label: M3}
+  - {label: M4}
+  - {label: M5}
+  - {label: M6}
+  - {label: M7}
+  - {label: M8}
+  - {label: M9, notes: 'Ninth storage mode (highest frequency in Fig. 4)'}
+  fabrication:
+    data_location: Main text p. 2 to 3, SI Sec. I and Sec. IV
+    base_film:
+      material: Al
+      details: Monolithic 5N5 Al block, flute method as for D1, with the cavity height tapered quadratically along its
+        length (h = h0 - alpha x^2) to even out the mode spacing.
+    post_treatment:
+      steps: [other]
+      details: Transene Aluminum Etch A at 50 C, an initial 2 h etch then four 30 min etches with fresh etchant, about 100 um
+        in total. Re-etched for another 4 h before the SFig. 2b data.
+    packaging:
+      enclosure: The flute cavity with Al plates indium-sealed over the top and bottom holes, the transmon held in a
+        two-piece copper mount sealed with indium, heat sunk to the lid of an OFHC copper box
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Two mu-metal layers, the inner one lined with copper shim painted inside with Berkeley black, plus a
+        radiation shield on the mixing-chamber plate.
+- id: D3
+  type: transmon
+  architecture: 3D, chip inserted through the readout flute cavity into the end of the multimode cavity
+  base_metal: Al
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  notes: Transmon that controls MM2. A transmon in P(6N) was used over 14 cooldowns to improve shielding and filtering
+    (SFig. 4), with T1 of 50 to 100 us in early cooldowns. Design EC about 140 MHz with asymmetric pads about 5 mm long.
+    Qubit frequency not stated.
+  qubit:
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    details: Asymmetric capacitor pads about 5 mm long act as antennas into the storage cavity and an adjacent smaller
+      readout flute cavity, through which all drives are applied. EC set by the smaller pad.
+    data_location: Main text p. 3, SI Sec. VI and Sec. IV
+  fabrication:
+    data_location: SI Sec. III
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate: {material: sapphire, orientation: c-plane (0001), thickness_um: 430, wafer_diameter_mm: 50.8,
+      preparation: [solvent_clean, anneal, solvent_clean], anneal_C: 1200,
+      details: 'Toluene, acetone, methanol, IPA and DI water in an ultrasonic bath, anneal at 1200 C for 1.5 h, then the same solvent clean again.'}
+    base_film: {material: Al, deposition: ebeam_evaporation, thickness_nm: 120, details: Deposited at 1 A/s.}
+    patterning: {lithography: laser_direct_write, etch: dry_chlorine,
+      details: 'AZ MiR 703 resist exposed on a Heidelberg MLA150, developed 1 min in AZ MIF 300 1:1, ICP etch with Cl2, BCl3 (written BCl2) and Ar. 50 nm Au alignment marks by thermal evaporation, resist stripped in NMP at 80 C for 4 h.'}
+    junction: {stack: Al/AlOx/Al, method: manhattan, lithography: ebeam, deposition: ebeam_evaporation, ion_clean: true,
+      oxidation: 20 mbar of 80:20 Ar and O2 for 12 min,
+      details: 'MMA-PMMA bilayer written on a Raith EBPG5000 Plus, developed 1.5 min in 3:1 IPA and water. Overlap pads ion milled in situ. 35 nm Al at 1 nm/s at 29 degrees, oxidation, then 120 nm Al at the same angle rotated 90 degrees azimuthally. Liftoff in NMP at 80 C for 3 h, then 30 min under an ionizing fan.'}
+measurements:
+- device: D1
+  quantity: Qi
+  value: 2.8e+7
+  unit: '1'
+  statistic: min
+  data_location: Fig. 1e table (MM1)
+  labels: [MM1]
+  notes: Low end of the internal Q of the MM1(5N5) modes from ring-down.
+- device: D1
+  quantity: Qi
+  value: 6.2e+7
+  unit: '1'
+  statistic: max
+  data_location: Fig. 1e table (MM1)
+  labels: [MM1]
+  notes: High end of the internal Q of the MM1(5N5) modes from ring-down.
+- device: D2
+  quantity: Qi_SP
+  value: 6.5e+7
+  unit: '1'
+  statistic: min
+  data_location: Fig. 1e table (MM2), main text p. 2 and p. 5
+  notes: Low end of the internal Q of the first 9 storage modes, measured with the transmon.
+- device: D2
+  quantity: Qi_SP
+  value: 9.5e+7
+  unit: '1'
+  statistic: max
+  data_location: Fig. 1e table (MM2), main text p. 2 and p. 5
+  notes: High end of the internal Q of the first 9 storage modes.
+- device: D2
+  quantity: T1
+  value: 2
+  unit: ms
+  statistic: typical
+  qualifier: '~'
+  data_location: Abstract, main text p. 3 and p. 5
+  notes: Single-photon lifetime of all 9 storage modes, prepared in |1> by a photon-blockade pi pulse.
+- device: D2
+  quantity: T2R
+  value: 2
+  unit: ms
+  statistic: min
+  data_location: Main text p. 5, SI Sec. VII D
+  notes: Low end of the Ramsey T2 of the storage modes, limited by dephasing from thermal transmon excitations.
+- device: D2
+  quantity: T2R
+  value: 3
+  unit: ms
+  statistic: max
+  data_location: Main text p. 5, SI Sec. VII D
+  notes: High end of the Ramsey T2 of the storage modes.
+- device: D3
+  quantity: T1
+  value: 86
+  unit: us
+  statistic: reported
+  uncertainty: 6
+  data_location: SI Sec. VII D
+  notes: Transmon T1 used for the storage-mode T2 limit in Fig. 4b.
+- device: D3
+  quantity: P_excited
+  value: 1.2
+  unit: percent
+  statistic: reported
+  uncertainty: 0.5
+  data_location: Fig. 4 caption, SI Sec. VII D
+  notes: Transmon thermal population n_qth.
+- device: D3
+  quantity: T1
+  value: 80
+  unit: us
+  statistic: min
+  data_location: SI Sec. IV
+  notes: Low end of the transmon T1 reached with the final shielding protocol.
+- device: D3
+  quantity: T1
+  value: 100
+  unit: us
+  statistic: max
+  data_location: SI Sec. IV
+  notes: High end of the transmon T1 reached with the final shielding protocol.
+- device: D3
+  quantity: T2R
+  value: 60
+  unit: us
+  statistic: min
+  data_location: SI Sec. IV
+  notes: Low end of the transmon Ramsey T2 with the final protocol.
+- device: D3
+  quantity: T2R
+  value: 140
+  unit: us
+  statistic: max
+  data_location: SI Sec. IV
+  notes: High end of the transmon Ramsey T2 with the final protocol. The range ends are not paired with the T1 range ends.
+- device: D3
+  quantity: EC
+  value: 140
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: SI Sec. VI
+  notes: Design charging energy, set by the smaller pad (simulated with ANSYS Q3D).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [R5N, 1.15e+7]
+  - [R6N, 9.73e+6]
+  - [P6N, 2.1e+7]
+  - [Cyl6N, 2.54e+7]
+  - [Coax5N, 9.79e+7]
+  method: table
+  data_location: Fig. 1e table (Qint column)
+  notes: Internal Q from spectroscopic linewidths at more than 1000 photons for R5N, R6N, Cyl6N and Coax5N, and from qubit
+    measurements for P6N. The text rounds Coax5N to 97 million.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [R5N, 6.84]
+  - [R6N, 6.75]
+  - [P6N, 6.011]
+  - [Cyl6N, 6.389]
+  - [Coax5N, 6.602]
+  method: table
+  data_location: Fig. 1e table (f0 column)
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: ms
+  columns: [label, value]
+  points:
+  - [M1, 2.022]
+  - [M2, 2.136]
+  - [M3, 2.050]
+  - [M4, 1.832]
+  - [M5, 1.790]
+  - [M6, 1.843]
+  - [M7, 2.009]
+  - [M8, 1.938]
+  - [M9, 1.998]
+  method: digitized
+  digitization: {figure: Fig. 4b (T1), tool: 'marker centres read from the vector paths of the arXiv PDF (mutool trace), axes calibrated on the tick marks', page: 5}
+  data_location: Fig. 4b
+  notes: Single-photon T1 of the first 9 storage modes in order of frequency. Error bars not stored.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: ms
+  columns: [label, value]
+  points:
+  - [M1, 2.820]
+  - [M2, 2.742]
+  - [M3, 2.506]
+  - [M4, 2.471]
+  - [M5, 2.290]
+  - [M6, 2.553]
+  - [M7, 2.384]
+  - [M8, 2.516]
+  - [M9, 2.318]
+  method: digitized
+  digitization: {figure: Fig. 4b (T2), tool: 'marker centres read from the vector paths of the arXiv PDF (mutool trace), axes calibrated on the tick marks', page: 5}
+  data_location: Fig. 4b
+  notes: Ramsey T2 of the first 9 storage modes. Error bars not stored.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Oxford Triton dry dilution refrigerator
+  base_temperature_mK: 36
+  data_location: SI Sec. II, SFig. 2a
+  details: Measurements without a qubit, in reflection and transmission with a Keysight PNA-X switched between ports. The
+    S11 line passes 20 dB at 4 K and 20 dB at the mixing chamber and the 20 dB port of a Marki C20-0116B directional
+    coupler. The S21 input has an extra 20 dB at the mixing chamber. Output through two Quinstar OXE89 isolators to an LNF
+    2-12 GHz HEMT at 4 K and a Miteq amplifier at room temperature.
+  lines:
+  - role: readout_input
+    label: Reflection (S11)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20, model: Marki C20-0116B}
+  - role: readout_input
+    label: Transmission (S21)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: directional_coupler, model: Marki C20-0116B}
+    - {stage: mxc, part: isolator, count: 2, model: Quinstar OXE89}
+    - {stage: 4K, part: hemt, model: LNF 2-12 GHz}
+    - {stage: room_temperature, part: amplifier, model: Miteq 3-12 GHz}
+- id: W2
+  devices: [D2, D3]
+  fridge: Bluefors LD-400
+  base_temperature_mK: 8
+  shielding: [mu_metal, ir_shield, light_tight]
+  data_location: SFig. 5 (right) and caption, SI Sec. IV and V
+  details: Wiring of the multimode device. Attenuators drawn in the 4 K and 0.1 K plate bands are put on 4K and cold_plate,
+    parts in the MXC shield band on the mixing chamber, and parts below the OFHC lid inside the sample can. The qubit and
+    cavity drive and the sideband drive combine at the mixing chamber and enter through the output circulators into the
+    readout cavity, so all control goes through the readout port. Pulses from a Keysight M8195A AWG, readout through a YIG
+    band-pass filter and an IQ mixer at room temperature into a Keysight M3102A digitizer. Base stage 7.5 to 8 mK.
+  lines:
+  - role: readout_input
+    label: Readout
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA copper threaded}
+    - {stage: mxc, part: lowpass_filter, model: K&L}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA copper threaded}
+    - {stage: sample, part: ir_filter, model: Eccosorb CR 110, details: 6 dB at the readout frequency}
+  - role: drive
+    label: Qubit and Cavity Drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10, details: After combining with the sideband drive}
+    - {stage: mxc, part: attenuator, dB: 10, details: Before the output circulators}
+  - role: drive
+    label: Sideband Drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLF-3800+}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: output
+    label: Output
+    parts:
+    - {stage: sample, part: ir_filter, model: Eccosorb CR 110, details: 2 dB at the readout frequency}
+    - {stage: mxc, part: lowpass_filter, model: K&L}
+    - {stage: mxc, part: circulator, count: 3, model: LNF 4-8 GHz dual junction}
+    - {stage: 4K, part: hemt, model: LNF 4-8 GHz}
+pending_figures:
+- {figure: Fig. 4a, what: Dispersive shift chi and internal Q of the first 9 MM2 storage modes vs mode frequency}
+- {figure: SFig. 2b, what: Measured Qint of every flute cavity vs the range scaled from the coaxial cavity}
+- {figure: SFig. 3, what: Frequency shift and Qint vs temperature for Cyl(6N) and R(6N) with BCS fits}
+- {figure: SFig. 4, what: Transmon T1, T2 and thermal population over 14 cooldowns of P(6N)}
+- {figure: Fig. 3b-d, what: Sideband Rabi, SNAP Wigner tomography and photon-blockade Rabi data for MM2 modes}

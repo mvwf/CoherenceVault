@@ -1,0 +1,246 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: alkhazaleh2026tantalum
+institution: Technology Innovation Institute, Abu Dhabi
+key_variable: In situ Ta capping of Nb CPW resonators, fresh vs six-month aged vs uncapped Nb
+curation:
+  source_read: arXiv PDF v1 (sha f70e6990), full text (11 pages, no separate supplement)
+  source_version: arXiv:2604.09050v1
+  tier: B
+  curated_by: Claude (intake batch 1)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb (Ta cap)
+  substrate: high-resistivity FZ Si(100)
+  freq_GHz_min: 5.0
+  freq_GHz_max: 6.4
+  labels: [R0, R1, R2, R3, R4, R5, R6, R7]
+  notes: Freshly made Nb/Ta bilayer quarter-wave CPW resonators (centre width 15.0 um, gap 7.5 um, designed Z0 47.9 Ohm),
+    strongly overcoupled to a feedline. Three chips (A, B, C) were measured in separate cooldowns (Fig. 8). Labels R0 to R7
+    are the eight resonators of chip A, about 5.0 to 6.4 GHz in steps of about 200 MHz (approximate values from the text).
+    The resonator count on chips B and C is not stated, so n_devices is left out.
+  fabrication:
+    data_location: Sec. III (Devices fabrication), Figs. 2 to 5, Sec. I (layer thicknesses)
+    substrate:
+      material: si
+      orientation: (100)
+      grade: float zone, intrinsic
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 101.6
+      preparation: [oxygen_plasma, solvent_clean, hf_dip, in_situ_bake]
+      anneal_C: 200
+      details: 4 inch wafers (101.6 mm is the unit conversion) diced into pieces before processing, resistivity stated as
+        above 10 kOhm cm. 15 min O2 plasma descum, hot NMP at 80 C, acetone and IPA sonication, dehydration bake, 1% HF dip
+        just before loading, DI rinse, N2 dry. In the sputter chamber, baked at 200 C for 60 min and cooled to room
+        temperature overnight.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 185
+      base_pressure_torr: 7.5e-9
+      capping_layer: Ta, 25 to 35 nm, sputtered in situ at 0.2 nm/s without breaking vacuum
+      details: DC magnetron sputtering. Nb base layer (165 to 175 nm) at 0.1 nm/s, then the Ta cap. Total bilayer about 185
+        nm. Base pressure about 1e-8 mbar (7.5e-9 Torr is the unit conversion). The Ta phase is not stated. The film was
+        coated with resist right after venting as passivation.
+    patterning:
+      lithography: laser_direct_write
+      etch: wet
+      details: Positive resist written with a direct laser writer, mild O2 plasma descum after development, hard bake, then a
+        single-bath wet etch of both metals in diluted Tantalum Etchant III tuned for similar etch rates and limited lateral
+        undercut (Figs. 3 to 5).
+    post_treatment:
+      steps: [solvent_clean, solvent_clean]
+      details: Resist stripped in hot NMP for 1 h, then acetone and IPA. Protective resist for dicing, then hot NMP, acetone
+        and IPA again.
+    packaging:
+      enclosure: Copper base with an aluminium lid, chip on a Rogers TMM10i PCB with bare copper surface
+      enclosure_material: other
+      wirebonded: true
+      details: Aluminium wedge bonds. The aluminium lid is described as electromagnetic shielding. No magnetic or IR shield is
+        mentioned.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity FZ Si(100)
+  labels: [R0, R1, R2, R3, R4, R5, R6, R7]
+  notes: Reference Nb-only resonator chip made with the same process without the Ta cap, measured fresh in the second
+    cryostat. Labels follow the R0 to R7 of Figs. 13 and 14.
+  fabrication:
+    data_location: Sec. V (reference Nb-only chip), Sec. III
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      details: The text says the process flow is identical to D1 except that the Ta capping step is left out. Thickness of
+        the uncapped film not stated.
+    patterning:
+      lithography: laser_direct_write
+      etch: wet
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb (Ta cap)
+  substrate: high-resistivity FZ Si(100)
+  labels: [R0, R1, R2, R3, R4, R5, R6, R7]
+  notes: Chip A of D1 measured again after six months of storage, in the second cryostat. Storage conditions not stated.
+  fabrication:
+    data_location: Sec. V (ageing test), Sec. III
+    notes: Same physical chip as D1 chip A, see D1 for the full process.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors dilution refrigerator (Bluefors internal coax named in Table I)
+  base_temperature_mK: 10
+  data_location: Sec. IV, Fig. 6, Table I
+  details: Base temperature given as approximately 10 mK. Keysight VNA, output power swept from -30 to -80 dBm. Table I
+    breaks the 69.35 dB input total into 62.0 dB of discrete attenuators, 0.35 dB for the low-pass filter, 2 dB for the
+    Eccosorb filter, 3 dB of room-temperature coax and 2 dB of fridge coax, and says about 69 dB was used. The output
+    shows three circulator symbols labelled isolator on the mixing-chamber plate. The package lid is aluminium.
+  lines:
+  - role: input
+    label: P1
+    stated_attenuation_dB: 69.35
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6, details: Plate labelled 1 K}
+    - {stage: cold_plate, part: attenuator, dB: 20, details: Plate labelled 100 mK}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: RLC Electronics F-30-8000-R}
+    - {stage: mxc, part: ir_filter, model: Quantum Microwave QMC-CRYOIRF-002 (Eccosorb)}
+  - role: output
+    label: P2
+    parts:
+    - {stage: mxc, part: isolator, count: 3}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+- id: W2
+  devices: [D2, D3]
+  base_temperature_mK: 23
+  data_location: Sec. V (ageing and reference measurements)
+  details: A different dilution refrigerator from W1. Only the base temperature and the 60 dB input attenuation are given.
+  lines:
+  - role: input
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: not_stated, part: attenuator, details: Only the 60 dB total is given}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 2.4e+6
+  unit: '1'
+  statistic: best
+  data_location: Abstract
+  conditions: {temperature_mK: 10}
+  notes: Highest Qi of the fresh Ta-capped resonators near the single-photon regime. Which chip and resonator is not said.
+- device: D1
+  quantity: Q_other
+  value: 2.88e+6
+  unit: '1'
+  statistic: fit_parameter
+  qualifier: '~'
+  labels: [R5]
+  data_location: Sec. V, Fig. 11
+  conditions: {temperature_mK: 10}
+  notes: Power-independent background Q0 of chip A resonator R5 from the TLS model of Eq. 8a. The same fit gives a
+    critical photon number of about 1.72e3.
+- device: D1
+  quantity: Q_TLS0
+  value: 1.07e+7
+  unit: '1'
+  statistic: fit_parameter
+  qualifier: '~'
+  labels: [R5]
+  data_location: Sec. V, Fig. 11
+  conditions: {temperature_mK: 10}
+  notes: Low-power TLS loss scale QTLS of chip A resonator R5 from Eq. 8a (square-root saturation form).
+- device: D1
+  quantity: Q_TLS0
+  value: 4.0e+6
+  unit: '1'
+  statistic: min
+  data_location: Sec. V
+  conditions: {temperature_mK: 10}
+  notes: Lower end of the typical QTLS range the text gives for the fresh Nb/Ta resonators.
+- device: D1
+  quantity: Q_TLS0
+  value: 1.0e+7
+  unit: '1'
+  statistic: max
+  data_location: Sec. V
+  conditions: {temperature_mK: 10}
+  notes: Upper end of the typical QTLS range the text gives for the fresh Nb/Ta resonators.
+- device: D2
+  quantity: Q_TLS0
+  value: 2.3e+6
+  unit: '1'
+  statistic: mean
+  qualifier: '~'
+  data_location: Sec. V, Fig. 14
+  conditions: {temperature_mK: 23}
+  notes: Mean QTLS of the fresh Nb-only reference resonators. The number of resonators averaged is not stated in the text
+    (Fig. 14 shows eight).
+- device: D3
+  quantity: Q_TLS0
+  value: 3.5e+6
+  unit: '1'
+  statistic: mean
+  qualifier: '~'
+  data_location: Sec. V, Fig. 14
+  conditions: {temperature_mK: 23}
+  notes: Mean QTLS of chip A after six months of storage. The number averaged is not stated in the text (Fig. 14 shows
+    eight).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [R0, 1.71e-7]
+  - [R1, 2.82e-7]
+  - [R2, 2.03e-7]
+  - [R3, 2.09e-7]
+  - [R4, 2.86e-7]
+  - [R5, 9.36e-8]
+  - [R6, 1.58e-7]
+  - [R7, 1.99e-7]
+  method: text
+  data_location: Fig. 12 (numbers printed in the orange bars)
+  conditions: {temperature_mK: 10}
+  notes: TLS term 1/QTLS of chip A, which the paper defines as an effective mode-averaged TLS loss tangent (Eq. 8c), not a
+    material loss tangent (no participation analysis). Printed as numbers in the figure, so method text.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [R0, 5.29e-7]
+  - [R1, 4.94e-7]
+  - [R2, 4.31e-7]
+  - [R3, 3.77e-7]
+  - [R4, 3.67e-7]
+  - [R5, 3.47e-7]
+  - [R6, 3.68e-7]
+  - [R7, 3.19e-7]
+  method: text
+  data_location: Fig. 12 (numbers printed in the blue bars)
+  conditions: {temperature_mK: 10}
+  notes: Power-independent background loss 1/Q0 of chip A (effective background loss tangent, Eq. 8b), not a TLS loss.
+    Stored as tan_delta because Q-Vault has no quantity for an inverse background Q. Printed as numbers in the figure.
+pending_figures:
+- {figure: Fig. 8, what: 'Qi against mean photon number for all resonators on chips A, B and C'}
+- {figure: Fig. 9, what: Qi against mean photon number for R0 to R7 of chip A}
+- {figure: Fig. 10, what: Measured and modelled 1/Qi against photon number for chip A}
+- {figure: Fig. 11, what: Loss decomposition and residuals against photon number for R5}
+- {figure: Fig. 13, what: Qi against mean photon number for R0 to R7 of the Nb-only chip}
+- {figure: Fig. 14, what: '1/QTLS per resonator for the Nb-only chip, fresh chip A and aged chip A'}

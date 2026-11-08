@@ -1,0 +1,140 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: tai2021anomalous
+institution: University of Maryland
+key_variable: Temperature and power dependence of TLS loss in one Al CPW resonator below TLS saturation
+curation:
+  source_read: arXiv:2109.11742v6 PDF (sha eed11eae), full text and supplemental material, downloaded from arXiv (library
+    had no copy)
+  source_version: arXiv:2109.11742v6
+  tier: B
+  curated_by: Claude (intake pass, intake batch 2)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire, 3 inch wafer
+  freq_GHz_min: 3.644
+  freq_GHz_max: 3.644
+  n_devices: 1
+  notes: One half-wavelength CPW resonator, capacitively coupled at both ends through 5 um gaps and measured in
+    transmission. The center line is 50 um wide with 30 um gaps in the meander and tapers to 1 um wide with 12 um gaps at
+    the resonator center (designed to host flux qubits later, none present here). Surrounded by 10 um square vortex
+    moats. The paper's loss data are almost all in figures (Qi inverse against temperature and photon number), and it fits
+    them with a discrete-TLS version of the generalized tunneling model. The fit also gives a background loss
+    delta_other of 1.29e-5 and a TLS-hosting volume of 10 um3, which are not stored because no vocabulary quantity fits.
+    The frequency shift fit gives a gap of about 170 ueV and a kinetic inductance fraction of about 0.014 (not stored,
+    no vocabulary quantity).
+  fabrication:
+    data_location: Sec. 2 (Experimental Methods), Fig. 1
+    substrate:
+      material: sapphire
+      wafer_diameter_mm: 76.2
+      details: 3 inch sapphire wafer (76.2 mm is the unit conversion). Orientation and cleaning not stated.
+    base_film:
+      material: Al
+      deposition: thermal_evaporation
+      thickness_nm: 70
+      details: Thermal evaporation at a background pressure of about 3e-7 mbar. Thickness of 70 nm confirmed by AFM line
+        scans (Fig. 1f, g).
+    patterning:
+      lithography: contact_optical
+      etch: wet
+      details: Thin Shipley 1813 resist exposed to UV through a photomask (the paper says standard photolithography with a
+        photomask, contact_optical is Q-Vault's reading), developed, then wet etched in Transene Aluminum Etchant. Resist
+        stripped in acetone, wafer cleaned in methanol and isopropanol.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Protective resist for dicing, removed after dicing.
+    packaging:
+      enclosure: PCB bolted inside a copper box with a copper lid
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Indium lumps pressed between the chip ground planes and the box ground to suppress parasitic modes and to hold
+        the chip. Gold wire bonds to the PCB line. Box inside a closed Cryoperm cylinder anchored to the mixing chamber.
+measurements:
+- device: D1
+  quantity: f_res
+  value: 3.644
+  unit: GHz
+  statistic: single
+  qualifier: '~'
+  data_location: Sec. 3 (Experimental Data)
+  conditions: {temperature_mK: 6}
+  notes: Fundamental half-wave resonance at the fridge base temperature. The CST simulation (Supplement S6) gives 3.647
+    GHz.
+- device: D1
+  quantity: tan_delta
+  value: 9.6e-6
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Sec. 4.1 (Frequency shifts), fit of Fig. 3 to Eq. (2)
+  notes: Zero-temperature, zero-power TLS loss delta_0 from the fit of the resonance frequency against temperature
+    (standard tunneling model plus thermal quasiparticles) at about one photon. Not separated into interfaces.
+- device: D1
+  quantity: tan_delta
+  value: 3.85e-6
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Sec. 4.2.3 (end), fit of Fig. 5a
+  notes: Intrinsic TLS loss delta_0^TLS from the discrete generalized tunneling model fit to the loss over 8 to 110 mK and
+    photon numbers 0.1 to 1e8 (10 fit parameters, with a constant background loss of 1.29e-5). Supplement S4 gives
+    alternative fits with other values (two-species STM 6.9e-6 and 6.8e-6, power-law model 8e-6, GTM with mu = 0.2
+    5.5e-6), not stored.
+- device: D1
+  quantity: Qc
+  value: 1.5e+6
+  unit: '1'
+  statistic: reported
+  data_location: Supplement S5 and Table SI
+  notes: Coupling Q from the resonance fit, quoted as an input of the nonequilibrium quasiparticle model.
+- device: D1
+  quantity: Qi
+  value: 1.0e+5
+  unit: '1'
+  statistic: reported
+  data_location: Supplement S5 and Table SI
+  notes: Internal Q quoted as a round model input "from fitting the resonance", without a stated power or temperature.
+    The measured Qi against power and temperature is only in Figs. 2b, 4 and 5a (loss of about 1.2e-5 to 1.8e-5).
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors BF-XLD400
+  base_temperature_mK: 10
+  shielding: [cryoperm]
+  data_location: Sec. 2, Supplement S1 and Fig. S1
+  details: Transmission measurement with a Keysight N5242A VNA (1 Hz IF bandwidth, 400 kHz span, 5 averages at low
+    power). XMA attenuators. Fig. S1 draws the attenuators by stage. The output line has 0 dB thermalizing attenuators on
+    the 50 K, still, cold plate and mixing chamber stages, listed without a dB value. The isolator (QuinStar, 3 to 12 GHz)
+    is drawn on the 4 K stage below the HEMT. The measured base temperature in the data is 6 mK.
+  lines:
+  - role: input
+    label: port 1
+    stated_attenuation_dB: 66
+    parts:
+    - {stage: 50K, part: attenuator, dB: 20, model: XMA}
+    - {stage: 4K, part: attenuator, dB: 10, model: XMA}
+    - {stage: still, part: attenuator, dB: 6, model: XMA}
+    - {stage: cold_plate, part: attenuator, dB: 10, model: XMA}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 14.6, model: Marki FLP-1460}
+  - role: output
+    label: port 2
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.5, model: Marki FLP-1250}
+    - {stage: mxc, part: attenuator, details: 0 dB thermalizing attenuator}
+    - {stage: cold_plate, part: attenuator, details: 0 dB thermalizing attenuator}
+    - {stage: still, part: attenuator, details: 0 dB thermalizing attenuator}
+    - {stage: 4K, part: isolator, model: QuinStar QCI-G0301201AM}
+    - {stage: 4K, part: hemt, gain_dB: 36, model: Low Noise Factory LNF-LNC0.3_14A}
+    - {stage: 50K, part: attenuator, details: 0 dB thermalizing attenuator}
+    - {stage: room_temperature, part: amplifier, gain_dB: 37, model: Low Noise Factory LNF-LNC2_6A}
+pending_figures:
+- {figure: Fig. 2b, what: Qi inverse vs temperature (6 to 400 mK) at several photon numbers from about 1 to 3e7}
+- {figure: Fig. 2a, what: Fractional resonance frequency shift vs temperature at several photon numbers}
+- {figure: Fig. 3, what: Fractional frequency shift vs temperature at about one photon with the TLS plus quasiparticle fit}
+- {figure: Fig. 4, what: Qi inverse vs photon number (0.01 to 1e10) at nine temperatures from 8 to 110 mK with STM fits}
+- {figure: Fig. 5, what: Discrete GTM fit of the loss, TLS loss below saturation vs temperature, and fitted TLS rates vs temperature}

@@ -1,0 +1,314 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: zhang2020universal
+institution: University of Chicago
+key_variable: 14 MHz heavy fluxonium in 2D with fast-flux Landau-Zener gates
+curation:
+  source_read: Full text of the openly licensed (CC BY 4.0) published version, Phys. Rev. X 11, 011010 (2021),
+    library vor.pdf (sha256 2c323a40), main text and Appendices A to H
+  source_version: VoR
+  tier: B
+  curated_by: Claude (intake batch 6)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire, 430 um
+  junction_stack: Al/AlOx/Al (stack not stated, Dolan bridge in a Plassys evaporator)
+  junction_method: Dolan
+  freq_GHz_min: 0.014
+  freq_GHz_max: 0.014
+  n_devices: 1
+  notes: One heavy fluxonium with a qubit (g-e) frequency of about 14 MHz at the flux-frustration point, read out through
+    the higher levels f and h (plasmon-assisted readout) and reset with a resonator-assisted sideband protocol. All
+    gates are fast-flux pulses. The level diagram gives the e-f plasmon at 2974 MHz and h-f at 194 MHz (Fig. 1c).
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    readout: planar_resonator
+    n_array_junctions: 300
+    regime: Heavy fluxonium, qubit frequency below the ambient thermal energy
+    details: A small-area junction shunted by an array of 300 large-area junctions (EJA/ECA much larger than 1) and a
+      large capacitor. Capacitively coupled to an on-chip readout resonator at 5.7 GHz with Q about 600, plus a flux line
+      and a charge drive line (Fig. 1a). Mutual inductance to the flux line Phi0/1.6 mA from the dc flux period.
+    data_location: Sec. II, Sec. III, Fig. 1, Appendix G
+  fabrication:
+    data_location: Appendix B (Device fabrication)
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      thickness_nm: 150
+      details: The base layer holds most of the circuit except the junctions. Deposition temperature not stated.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: Wafer-scale optical lithography with 600 nm AZ MiR 703 positive resist written on a Heidelberg MLA 150,
+        then RIE in a PlasmaTherm ICP fluorine etch tool.
+    junction:
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Raith EBPG5000 Plus e-beam writer, Plassys e-beam evaporator
+      details: MMA EL11 and 950PMMA A7 bilayer, all junctions (small junction and array) by Dolan bridge double-angle
+        evaporation at 19 degrees. Oxidation recipe and junction metal not stated.
+    packaging:
+      enclosure: Printed circuit board on an OFHC copper post, inside a lead shield and two mu-metal cans
+      wirebonded: true
+      magnetic_shield: true
+      details: Diced to 7 x 7 mm, mounted on a PCB and wire bonded (Appendix B). Heat sunk to the base stage by an OFHC
+        copper post, inner lead shield thermalized by a welded copper ring, two cylindrical MuShield cans anchored with a
+        copper shim, and the sample shield made light tight (Appendix A).
+measurements:
+- device: D1
+  quantity: T1
+  value: 315
+  unit: us
+  statistic: single
+  uncertainty: 10
+  data_location: Sec. IV, Fig. 3(a) inset
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.014}
+  notes: Decay of P(e) after preparing g or e at the flux-frustration point. The abstract gives T1 and T2e of about 300 us.
+- device: D1
+  quantity: T1
+  value: 4.3
+  unit: ms
+  statistic: max
+  uncertainty: 0.2
+  data_location: Sec. IV, Fig. 3(a)
+  notes: Largest T1 in the flux sweep, reached away from the flux-frustration point (the flux value is not given in the
+    text, Fig. 3a shows it between 0.4 and 0.5 Phi0). Measured by pumping to e via the g-h transition for 120 us and
+    watching the decay.
+- device: D1
+  quantity: T2DD
+  value: 300
+  unit: us
+  statistic: single
+  qualifier: '~'
+  data_location: Abstract, Sec. IV, Fig. 3(b) inset
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.014, n_pulses: 3}
+  notes: The paper's T2e, measured with a Ramsey sequence containing three echo pi pulses (not stated as CPMG), and taken
+    as the white-noise time T_C at the flux-frustration point.
+- device: D1
+  quantity: T2R
+  value: 71.3
+  unit: us
+  statistic: single
+  data_location: Appendix H, Fig. 9 caption
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.014}
+  notes: Exponential fit of a Ramsey trace at the flux-frustration point. Sec. IV says T2* is about 70 to 100 us,
+    limited by low-frequency flux noise.
+- device: D1
+  quantity: T2R
+  value: 70
+  unit: us
+  statistic: min
+  qualifier: '~'
+  data_location: Sec. IV
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Low end of the stated T2* range.
+- device: D1
+  quantity: T2R
+  value: 100
+  unit: us
+  statistic: max
+  qualifier: '~'
+  data_location: Sec. IV
+  conditions: {flux_Phi0: sweet_spot}
+  notes: High end of the stated T2* range.
+- device: D1
+  quantity: F1Q
+  value: 99.80
+  unit: percent
+  statistic: mean
+  data_location: Abstract, Sec. V, Fig. 4(e) caption
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Average gate fidelity from standard randomized benchmarking, 75 random sequences averaged 10000 times, printed
+    as 0.9980. Uncertainty below the last digit.
+- device: D1
+  quantity: F1Q
+  value: 99.99
+  unit: percent
+  statistic: single
+  data_location: Fig. 4(e) caption, Appendix D Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Z/2 gate (17.87 ns) by interleaved RB, printed as 0.9999. Table I gives its infidelity as 1e-4.
+- device: D1
+  quantity: F1Q
+  value: 99.92
+  unit: percent
+  statistic: single
+  data_location: Fig. 4(e) caption, Appendix D Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Y/2 gate (21.19 ns) by interleaved RB, printed as 0.9992.
+- device: D1
+  quantity: F1Q
+  value: 99.76
+  unit: percent
+  statistic: single
+  data_location: Fig. 4(e) caption, Appendix D Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: X/2 gate (60.25 ns, built as -Y/2, Z/2, Y/2) by interleaved RB, printed as 0.9976.
+- device: D1
+  quantity: tan_delta
+  value: 4.0e-6
+  unit: '1'
+  statistic: bound
+  qualifier: <
+  data_location: Sec. IV, Appendix G3
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Capacitor loss tangent 1/Q_cap, the paper's upper bound from T1 at the flux-frustration point assuming
+    dielectric loss limits it, with a 42 mK bath temperature.
+- device: D1
+  quantity: tan_delta
+  value: 1.7e-9
+  unit: '1'
+  statistic: bound
+  qualifier: <
+  data_location: Sec. IV
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Inductor (junction array) loss tangent, the paper's upper bound from T1 at the flux-frustration point.
+- device: D1
+  quantity: T1_purcell
+  value: 100
+  unit: ms
+  statistic: reported
+  qualifier: '~'
+  data_location: Appendix G5
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Calculated T1 limit from the direct e to g Purcell decay through the resonator. Purcell decay after heating to
+    higher levels is larger and is thought to cause the T1 drop near 0.35 Phi0.
+- device: D1
+  quantity: EC
+  value: 0.479
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II
+  notes: EC/h of the reported device.
+- device: D1
+  quantity: EL
+  value: 0.132
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II
+  notes: EL/h of the junction array.
+- device: D1
+  quantity: EJ
+  value: 3.395
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II
+  notes: EJ/h of the small junction.
+- device: D1
+  quantity: f01
+  value: 14
+  unit: MHz
+  statistic: single
+  qualifier: '~'
+  data_location: Abstract, Sec. II, Fig. 1(c)
+  conditions: {flux_Phi0: 0.5}
+  notes: Splitting of g and e at the flux-frustration point.
+- device: D1
+  quantity: f_readout
+  value: 5.7
+  unit: GHz
+  statistic: single
+  data_location: Sec. III
+  notes: Readout resonator frequency. Its quality factor is about 600 (no kappa is stated).
+- device: D1
+  quantity: chi
+  value: 60
+  unit: kHz
+  statistic: reported
+  data_location: Sec. III
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Resonator dispersive shift from a change of the computational state. The paper does not say whether it is half
+    or the full g-e shift. The readout instead uses f, whose shift difference to g is about 5 times larger.
+- device: D1
+  quantity: P_excited
+  value: 49.55
+  unit: percent
+  statistic: single
+  uncertainty: 0.15
+  data_location: Sec. IV, Fig. 3(a) inset
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Steady-state excited population without reset, printed as P(e) = 0.4955 +/- 0.0015.
+- device: D1
+  quantity: T_eff
+  value: 42
+  unit: mK
+  statistic: single
+  uncertainty: 14
+  data_location: Sec. IV
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Bath temperature inferred from the equilibrium excited population of the 14 MHz qubit.
+- device: D1
+  quantity: T_eff
+  value: 0.19
+  unit: mK
+  statistic: reported
+  qualifier: '~'
+  data_location: Abstract, Sec. III
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Effective qubit temperature after the reset protocol (about 190 uK), corresponding to 97 percent preparation
+    fidelity. Not an equilibrium temperature.
+pending_figures:
+- {figure: Fig. 3(a), what: T1 vs external flux from 0.25 to 0.5 Phi0 with dielectric, inductive and Purcell limits}
+- {figure: Fig. 3(b), what: Three-pulse echo T2 vs flux offset near the flux-frustration point}
+- {figure: Fig. 4(e), what: Standard and interleaved randomized benchmarking decay curves}
+- {figure: Fig. 7, what: Excited population vs reset pulse length}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors LD-250
+  base_temperature_mK: 15
+  shielding: [superconducting_shield, mu_metal, light_tight]
+  data_location: Appendix A, Fig. 5
+  details: Base stage stabilized at 15 mK (Appendix A), the figure labels the mixing chamber 10 to 20 mK. Flux and charge
+    inputs use XMA attenuators at 4 K and the mixing chamber, except the final 20 dB attenuator on the charge line, which
+    is threaded copper. The figure labels the K&L low-pass filters LP-6 GHz while the text gives an 8 GHz sharp cutoff,
+    so no cutoff is stored for them. Outside the fridge about 16 dB of attenuation and a dc block sit on the rf flux
+    line, and an RC filter of about 1 Hz on the dc flux line. The dc and rf flux lines join in a Mini-Circuits
+    ZFBT-4R2GW+ bias tee with its capacitor replaced by a short. Inner lead shield and two mu-metal cans.
+  lines:
+  - role: flux
+    label: dc flux
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLF-2350}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits SLP-1.9+}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CR110, details: Drawn as the strong Eccosorb filter}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZFBT-4R2GW+, details: 'Capacitor replaced with a short, joins dc and rf flux'}
+  - role: flux
+    label: rf flux
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 16, details: 'About 16 dB outside the fridge, with a dc block'}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA}
+    - {stage: mxc, part: lowpass_filter, model: K&L, details: 'Labelled LP-6 GHz in Fig. 5, the text says 8 GHz cutoff'}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLF-2350}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CR110, details: Drawn as a weak Eccosorb filter}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZFBT-4R2GW+}
+  - role: drive
+    label: rf charge
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA}
+    - {stage: mxc, part: attenuator, dB: 20, details: Threaded copper attenuator}
+    - {stage: mxc, part: ir_filter, model: Eccosorb, details: Drawn as a weak Eccosorb filter}
+  - role: output
+    label: rf output
+    parts:
+    - {stage: mxc, part: ir_filter, model: Eccosorb CR110, details: Drawn as a weak Eccosorb filter}
+    - {stage: mxc, part: circulator, count: 3, details: Each with a 50 Ohm termination}
+    - {stage: mxc, part: lowpass_filter, model: K&L, details: 'Labelled LP-6 GHz in Fig. 5, the text says 8 GHz cutoff'}
+    - {stage: mxc, part: dc_block}
+    - {stage: 4K, part: hemt, gain_dB: 30}

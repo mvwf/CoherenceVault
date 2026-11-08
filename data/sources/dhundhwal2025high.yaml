@@ -1,0 +1,303 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: dhundhwal2025high
+institution: Karlsruhe Institute of Technology (with ENS Paris, University of Stuttgart and Alice & Bob)
+key_variable: Mixed alpha plus beta phase vs single-phase alpha Ta films, before and after BOE
+curation:
+  source_read: arXiv PDF v1 (sha bacdb281), full text and the Supplemental Material appended to it
+  source_version: arXiv:2502.17247v1
+  tier: B
+  curated_by: Claude (intake batch 1)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 3D waveguide
+  base_metal: Ta
+  base_metal_phase: alpha + beta (mixed)
+  substrate: c-plane sapphire
+  n_devices: 1
+  notes: Mixed-phase film (alpha (110) and beta (001) orientations), about 10% beta by volume from XRD (Supplement Sec. 2
+    gives 9.9%), with beta inclusions near the Ta-sapphire interface. One horseshoe-style lumped-element resonator (S1),
+    50 um capacitor gap, three resonators per 7 x 7 mm chip, measured in reflection in a 3D waveguide before and after a
+    15 min BOE. Sub-device S1-BOE is the same resonator after BOE. The paper also reports Tc, RRR, Hc(0) (388 +/- 17 mT
+    from magnetometry) and the gap (585 +/- 16 ueV, STM) of this film and the fitted kinetic inductance fraction, which
+    Q-Vault has no quantity for.
+  sub_devices:
+  - {label: S1, physical: S1}
+  - {label: S1-BOE, physical: S1, attributes: {surface_treatment: boe}}
+  fabrication:
+    data_location: Main text p. 1 to 3, Fig. 1, Supplement Sec. 1 (Tantalum deposition, Table S1), Sec. 3 (Resonator
+      fabrication), Sec. 5 (BOE post-processing)
+    facility: Film grown at ENS Paris, resonators patterned at KIT (KIT Nanostructure Service Laboratory acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane (0001)
+      wafer_diameter_mm: 50.8
+      preparation: [in_situ_bake, ar_ion_clean]
+      anneal_C: 360
+      details: 2 inch double-side-polished wafers (50.8 mm is the unit conversion). Baked overnight at 360 C in the
+        deposition chamber, then Ar plasma clean for 150 s (20 sccm Ar, 200 V, 34 W, 0.018 mbar).
+    base_film:
+      material: Ta
+      phase: alpha + beta (mixed)
+      deposition: dc_sputter
+      deposition_temp_C: 650
+      thickness_nm: 200
+      vendor_or_tool: ENS Paris
+      details: Thickness approximately 200 nm. Table S1 gives substrate temperature 650 C, 13 sccm Ar, 0.009 mbar, 500 W,
+        1 nm/s and a 3 h cool-down. The paper attributes the beta phase to a low initial substrate temperature and a high
+        rate.
+    patterning:
+      lithography: ebeam
+      etch: dry_fluorine
+      details: ma-N 2410 negative resist on 7 x 7 mm pieces, 350 uC/cm2 (Leo 1530 with Raith ElphyPlus), ma-D 525
+        develop, 100 C post-bake 15 min. 30 s O2 descum then SF6 RIE (SENTECH, 25 sccm, 21 Pa, 200 W, 90 to 150 s).
+    post_treatment:
+      details: After the first measurement the chip was cleaned of vacuum grease (xylene, acetone, IPA ultrasonic) and
+        dipped 15 min in BOE 7:1 at room temperature, three DI rinses and N2 dry (sub-device S1-BOE). The BOE is a
+        sub-device difference, so steps is left out.
+    packaging:
+      enclosure: Home-built copper 3D-waveguide sample holder, chip held with vacuum grease
+      enclosure_material: cu
+      magnetic_shield: true
+      details: Mu-metal shield drawn in Fig. S4. Fig. S4(b) shows an aluminium waveguide for the interdigitated test
+        resonators, while Fig. 1(c) calls the holder for the horseshoe resonators copper.
+- id: D2
+  type: resonator_lumped
+  architecture: 3D waveguide
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: c-plane sapphire
+  n_devices: 3
+  notes: Single-phase alpha (111) film grown at KIT, no beta phase in XRD. Horseshoe lumped-element resonators S2 (e-beam
+    lithography) and S3, S4 (optical lithography), each measured before and after a 15 min BOE (labels with -BOE).
+    Resonators S7 and S8 from the same wafer as S2 appear only in temperature sweeps (Fig. S1c) with fitted Tc and A_QP,
+    which Q-Vault has no quantity for. The paper reports Hc(0) 107 +/- 4 mT and gap 600 +/- 28 ueV for this film type.
+    S2 had several later treatments (storage, a second BOE, an 800 C anneal, Fig. S1d) that are not resolved as numbers.
+  sub_devices:
+  - {label: S2, physical: S2}
+  - {label: S2-BOE, physical: S2, attributes: {surface_treatment: boe}}
+  - {label: S3, physical: S3}
+  - {label: S3-BOE, physical: S3, attributes: {surface_treatment: boe}}
+  - {label: S4, physical: S4}
+  - {label: S4-BOE, physical: S4, attributes: {surface_treatment: boe}}
+  fabrication:
+    data_location: Supplement Sec. 1 (Tantalum deposition, Table S1), Sec. 3 (Resonator fabrication), Sec. 5 (BOE)
+    facility: Karlsruhe Institute of Technology
+    substrate:
+      material: sapphire
+      orientation: c-plane (0001)
+      wafer_diameter_mm: 50.8
+      preparation: [solvent_clean, in_situ_bake]
+      anneal_C: 300
+      details: 2 inch double-side-polished wafers (50.8 mm is the unit conversion). IPA ultrasonic clean 10 min, then baked
+        overnight at 300 C in the chamber.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      deposition_temp_C: 530
+      thickness_nm: 200
+      base_pressure_torr: 7.5e-10
+      vendor_or_tool: Createc Fischer sputter system at KIT
+      details: Thickness approximately 200 nm, (111) oriented. The holder was heated to 800 C by halogen lamps, which a
+        calibration with a thermocouple on a sapphire wafer puts at about 530 C on the sapphire surface (530 is stored).
+        44 sccm Ar, 0.003 mbar, 200 W, 0.06 nm/s, 7 h cool-down. Base pressure 1e-9 mbar (7.5e-10 Torr is the unit
+        conversion).
+    patterning:
+      etch: dry_fluorine
+      details: S2 by e-beam lithography (same recipe as D1), S3 and S4 by optical lithography (S1805 resist, 365 nm mask
+        aligner, MF 319 develop) on the 2 inch wafer, then diced to 7 x 7 mm. Both use a 30 s O2 descum and SF6 RIE. The
+        lithography differs between sub-devices, so it is left out.
+    post_treatment:
+      details: 15 min BOE 7:1 at room temperature after grease removal (sub-devices with -BOE). Left out of steps because it
+        is a sub-device difference.
+    packaging:
+      enclosure: Home-built copper 3D-waveguide sample holder, chip held with vacuum grease
+      enclosure_material: cu
+      magnetic_shield: true
+- id: D3
+  type: resonator_lumped
+  architecture: 3D waveguide
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: c-plane sapphire
+  n_devices: 2
+  labels: [S5, S6]
+  notes: Supplement-only resonators on alpha (110) films, S5 deposited at KIT at about 500 C and S6 a commercial Star
+    Cryoelectronics film, both patterned by e-beam lithography. They appear only in Fig. S1(a,b) and the ToF-SIMS data,
+    with no Qi printed as a number. The Supplement says every resonator except S6 after BOE lies at 2 to 5 million near
+    single photon after BOE (stored on D2).
+  fabrication:
+    data_location: Supplement Sec. 3 (Resonator fabrication) and Sec. 5 (BOE post-processing)
+    base_film:
+      material: Ta
+      phase: alpha
+      thickness_nm: 200
+      details: (110) oriented. S5 grown at KIT at a reduced substrate temperature of about 500 C, S6 bought from Star
+        Cryoelectronics, so the deposition temperature is left out. Thickness approximately 200 nm per Supplement Sec. 1,
+        and ToF-SIMS suggests S6 is thinner than S5.
+    patterning:
+      lithography: ebeam
+      etch: dry_fluorine
+      details: Same e-beam and SF6 RIE recipe as S1 and S2.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: BlueFors dilution cryostat
+  shielding: [mu_metal]
+  data_location: Supplement Sec. 9 (Microwave Measurement Setup), Fig. S4(a)
+  details: Reflection measurement through a circulator with a VNA. The text gives the input attenuation as 60 to 70 dB in
+    total, the figure draws 30, 10 and 20 dB. The Fig. S4 caption also names a second low-pass filter on the output after
+    the isolator that the drawing does not show, so its stage is not_stated. Base temperature about 10 mK (Fig. 4
+    caption). Attenuators drawn between plate lines were assigned to the plate above them.
+  lines:
+  - role: input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 30}
+    - {stage: still, part: attenuator, dB: 10, details: Plate labelled 700 mK}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator}
+  - role: output
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: not_stated, part: lowpass_filter, details: Named in the Fig. S4 caption only}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 5.0e+6
+  unit: '1'
+  statistic: single
+  uncertainty: 2.5e+6
+  labels: [S1-BOE]
+  data_location: Abstract; main text p. 5 (summary)
+  notes: Single-photon-regime Qi of the mixed-phase resonator. The paper gives 2.0e6 for the same resonator before BOE,
+    so this is the after-BOE value (consistent with Fig. 4a inset and Fig. S1b).
+- device: D1
+  quantity: Qi_SP
+  value: 2.0e+6
+  unit: '1'
+  statistic: single
+  uncertainty: 0.4e+6
+  labels: [S1]
+  data_location: Main text p. 4
+  notes: Mixed-phase resonator before BOE, single-photon regime, the highest of the four before BOE.
+- device: D2
+  quantity: Qi_SP
+  value: 5.0e+5
+  unit: '1'
+  statistic: min
+  n: 3
+  labels: [S2, S3, S4]
+  data_location: Main text p. 4
+  notes: Lower end of the stated single-photon Qi range of the single-phase resonators before BOE.
+- device: D2
+  quantity: Qi_SP
+  value: 1.0e+6
+  unit: '1'
+  statistic: max
+  n: 3
+  labels: [S2, S3, S4]
+  data_location: Main text p. 4
+  notes: Upper end of the stated single-photon Qi range of the single-phase resonators before BOE.
+- device: D2
+  quantity: Qi_SP
+  value: 2.0e+6
+  unit: '1'
+  statistic: min
+  labels: [S2-BOE, S3-BOE, S4-BOE]
+  data_location: Supplement Sec. 5 (Fig. S1b)
+  notes: Lower end of the range the Supplement gives near single photon after BOE for all resonators except S6, which
+    also covers S1 (D1) and S5 (D3).
+- device: D2
+  quantity: Qi_SP
+  value: 5.0e+6
+  unit: '1'
+  statistic: max
+  labels: [S2-BOE, S3-BOE, S4-BOE]
+  data_location: Supplement Sec. 5 (Fig. S1b)
+  notes: Upper end of the same after-BOE range (all resonators except S6, including S1 and S5).
+- device: D2
+  quantity: tan_delta
+  value: 5.0e-3
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Supplement Sec. 5, Fig. S3
+  notes: Metal-substrate interface loss tangent from a fit of BOE-treated low-power Qi against simulated p_MS (HFSS, 3
+    nm interface, relative permittivity 10), using horseshoe (50 um gap) and interdigitated (10 um gap) resonators of
+    S1 to S4. It mixes the mixed-phase S1 with the single-phase resonators.
+- device: D1
+  quantity: f_res
+  value: 5.62
+  unit: GHz
+  statistic: reported
+  labels: [S1]
+  data_location: Supplement Table S3 (f0 sim column)
+  notes: Simulated frequency (Ansys HFSS, zero thickness, no kinetic inductance), not measured.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [S1, 5.4315]
+  - [S1-BOE, 5.5079]
+  method: table
+  data_location: Supplement Table S3 (f0 meas column)
+  notes: Measured frequency at low power and base temperature, before and after BOE.
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [S2, 5.5124]
+  - [S2-BOE, 5.5091]
+  - [S3, 5.3086]
+  - [S3-BOE, 5.3087]
+  - [S4, 5.3146]
+  - [S4-BOE, 5.3147]
+  method: table
+  data_location: Supplement Table S3 (f0 meas column)
+  notes: Measured frequency at low power and base temperature, before and after BOE.
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [S2, 5.62]
+  - [S3, 5.43]
+  - [S4, 5.43]
+  method: table
+  data_location: Supplement Table S3 (f0 sim column)
+  notes: Simulated frequencies (Ansys HFSS, zero thickness, no kinetic inductance), matched to the as-fabricated pattern
+    of each lithography, not measured.
+pending_figures:
+- figure: Fig. 4(a)
+  what: Qi against mean photon number (1 to about 1e9) for S1 to S4 before and after BOE with Fano uncertainty bands, and inset of low-power Qi per sample
+- figure: Fig. 4(b)
+  what: Relative frequency shift against temperature for S1, S2, S4 with fitted Tc and kinetic inductance fraction
+- figure: Fig. 4(c)
+  what: Qi against temperature for S1, S2, S4 before and after BOE at about 1e3 photons
+- figure: Fig. S1(a)
+  what: Qi against photon number for S1 to S6 before BOE
+- figure: Fig. S1(b)
+  what: Qi against photon number for S1 to S6 after BOE
+- figure: Fig. S1(c)
+  what: Qi against temperature for S2, S7 and S8 from one wafer
+- figure: Fig. S1(d)
+  what: Qi against temperature for S2 over repeated BOE, storage and anneal steps
+- figure: Fig. S3
+  what: Low-power Qi after BOE against metal-substrate participation ratio for horseshoe and interdigitated resonators with the loss-tangent fit
+- figure: Fig. 2
+  what: Critical field against temperature and STM gap against field for the two film types

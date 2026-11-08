@@ -1,0 +1,338 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: smart2026highly
+institution: Forschungszentrum Juelich
+key_variable: Thermally reconstructed (R31) vs chemically cleaned sapphire under MBE TiN resonators
+curation:
+  source_read: arXiv PDF v3 (sha256 75a64dec), full text and appendices A to E
+  source_version: arXiv:2606.20317v3
+  tier: B
+  curated_by: Claude (intake batch 3)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: c-plane sapphire, thermally reconstructed (R31)
+  freq_GHz_min: 4.818
+  freq_GHz_max: 8.083
+  n_devices: 9
+  notes: >-
+    The R31-Al2O3 chip, one 10 x 10 mm chip of quarter-wave CPW resonators on one feedline with a fixed 50 um coupler.
+    Sub-devices are the rows of Table I, labelled by frequency in GHz, with center width w and gap s from the table.
+    Film properties reported for this substrate (106 nm TiN): Tc 5.11 K, RRR 2.62, room-temperature resistivity 19.8
+    uOhm cm, STS pairing gap 0.67 meV, TiN (111) rocking curve FWHM 0.048 degrees (0.047 in the Fig. 4 caption). The authors note the lowest-Qi
+    resonators on this chip are the narrow w = 3 um, s = 2 um ones.
+  fabrication:
+    data_location: Sec. II A (Growth), Sec. II B (Design and fabrication), Appendix A, Acknowledgments
+    facility: Helmholtz Nano Facility, Forschungszentrum Juelich
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: CrysTec GmbH, pre-diced 10 x 10 mm
+      preparation: [solvent_clean, anneal, in_situ_bake]
+      anneal_C: 1700
+      details: Acetone and isopropanol, 5 min each with sonication, then direct CO2 laser heating in a thermal laser epitaxy
+        chamber (about 1e-9 mbar) at 3 C per s to 1700 C, held for 200 s, which forms the (sqrt31 x sqrt31) R+-9 degree
+        reconstruction with about 0.4 nm terrace steps, confirmed by RHEED. Before growth, a 200 C bake for 45 min in the
+        MBE chamber. No acid treatment.
+    base_film:
+      material: TiN
+      phase: (111) epitaxial, face-centred cubic
+      deposition: mbe
+      deposition_temp_C: 1150
+      thickness_nm: 106
+      details: Plasma-assisted MBE, rf atomic N source at 400 W and 1.25 sccm (1.5e-4 mbar during growth, about 1e-10 mbar
+        base), Ti from an e-beam evaporator, about 0.4 Angstrom per s. After growth the film was held at 1100 C for 1 h in the
+        N atmosphere and cooled to room temperature over half an hour under N. Grown in the same run as the D2 film.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: ECI-3012 positive resist, 90 C soft bake, maskless aligner at 130 mJ per cm2, 110 C post-exposure bake, AZ-326
+        MIF develop for 65 s, then SF6 RIE (30 sccm, 25 W rf, 100 W ICP).
+    post_treatment:
+      steps: [solvent_clean]
+      details: Acetone and isopropanol, 10 min each, to remove the resist.
+    packaging:
+      enclosure: Custom PCB with SMA connectors
+      wirebonded: true
+      details: Aluminium wire bonds to the PCB.
+  sub_devices:
+  - label: '4.818'
+    attributes: {geometry: 'w 3 um, s 2 um', mode_freq_GHz: 4.818}
+    notes: Table row measured at -155 dBm, mean photon number 1.63.
+  - label: '5.777'
+    attributes: {geometry: 'w 10 um, s 6 um', mode_freq_GHz: 5.777}
+    notes: Table row measured at -150 dBm, mean photon number 1.28.
+  - label: '5.872'
+    attributes: {geometry: 'w 3 um, s 2 um', mode_freq_GHz: 5.872}
+    notes: Table row measured at -155 dBm, mean photon number 0.71.
+  - label: '6.797'
+    attributes: {geometry: 'w 10 um, s 6 um', mode_freq_GHz: 6.797}
+    notes: Table row measured at -150 dBm, mean photon number 0.76.
+  - label: '6.890'
+    attributes: {geometry: 'w 12 um, s 8 um', mode_freq_GHz: 6.890}
+    notes: Table row measured at -150 dBm, mean photon number 1.11.
+  - label: '6.941'
+    attributes: {geometry: 'w 3 um, s 2 um', mode_freq_GHz: 6.941}
+    notes: Table row measured at -145 dBm, mean photon number 1.35.
+  - label: '7.846'
+    attributes: {geometry: 'w 10 um, s 6 um', mode_freq_GHz: 7.846}
+    notes: Table row measured at -150 dBm, mean photon number 0.89.
+  - label: '7.946'
+    attributes: {geometry: 'w 12 um, s 8 um', mode_freq_GHz: 7.946}
+    notes: Table row measured at -150 dBm, mean photon number 0.96.
+  - label: '8.083'
+    attributes: {geometry: 'w 3 um, s 2 um', mode_freq_GHz: 8.083}
+    notes: Table row measured at -150 dBm, mean photon number 0.38.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: c-plane sapphire, chemically cleaned (B-Al2O3)
+  freq_GHz_min: 4.960
+  freq_GHz_max: 7.938
+  n_devices: 9
+  notes: >-
+    The B-Al2O3 (bare, chemically cleaned) chip, same design as D1. Sub-devices are the rows of Table II. Film
+    properties for this substrate (106 nm TiN): Tc 5.08 K, RRR 2.64, room-temperature resistivity 21.1 uOhm cm, STS
+    pairing gap 0.63 meV, rocking curve FWHM 0.098 degrees.
+  fabrication:
+    data_location: Sec. II A (Growth), Sec. II B (Design and fabrication), Acknowledgments
+    facility: Helmholtz Nano Facility, Forschungszentrum Juelich
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: CrysTec GmbH, pre-diced 10 x 10 mm
+      preparation: [solvent_clean, piranha, hf_dip, in_situ_bake]
+      anneal_C: 900
+      details: Acetone and isopropanol, 5 min each with sonication, 2:1 H2SO4:H2O2 piranha for 10 min, 1 percent HF for
+        1 min, 10 min DI water and 2 min isopropanol, then a 900 C bake for 45 min in a UHV preparation chamber, which
+        gives an epi-ready surface without reconstruction. Before growth, a 200 C bake for 45 min in the MBE chamber.
+    base_film:
+      material: TiN
+      phase: (111) epitaxial, face-centred cubic
+      deposition: mbe
+      deposition_temp_C: 1150
+      thickness_nm: 106
+      details: Same growth run and parameters as D1.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: As D1.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Acetone and isopropanol, 10 min each, to remove the resist.
+    packaging:
+      enclosure: Custom PCB with SMA connectors
+      wirebonded: true
+      details: Aluminium wire bonds to the PCB.
+  sub_devices:
+  - label: '4.960'
+    attributes: {geometry: 'w 12 um, s 8 um', mode_freq_GHz: 4.960}
+    notes: Table row measured at -155 dBm, mean photon number 1.21.
+  - label: '5.340'
+    attributes: {geometry: 'w 3 um, s 2 um', mode_freq_GHz: 5.340}
+    notes: Table row measured at -155 dBm, mean photon number 0.71.
+  - label: '5.762'
+    attributes: {geometry: 'w 10 um, s 6 um', mode_freq_GHz: 5.762}
+    notes: Table row measured at -150 dBm, mean photon number 1.24.
+  - label: '5.863'
+    attributes: {geometry: 'w 12 um, s 8 um', mode_freq_GHz: 5.863}
+    notes: Table row measured at -150 dBm, mean photon number 2.52.
+  - label: '5.971'
+    attributes: {geometry: 'w 3 um, s 2 um', mode_freq_GHz: 5.971}
+    notes: Table row measured at -135 dBm, mean photon number 138.41.
+  - label: '6.827'
+    attributes: {geometry: 'w 10 um, s 6 um', mode_freq_GHz: 6.827}
+    notes: Table row measured at -150 dBm, mean photon number 0.76.
+  - label: '6.908'
+    attributes: {geometry: 'w 3 um, s 2 um', mode_freq_GHz: 6.908}
+    notes: Table row measured at -155 dBm, mean photon number 0.57.
+  - label: '7.845'
+    attributes: {geometry: 'w 10 um, s 6 um', mode_freq_GHz: 7.845}
+    notes: Table row measured at -150 dBm, mean photon number 0.65.
+  - label: '7.938'
+    attributes: {geometry: 'w 12 um, s 8 um', mode_freq_GHz: 7.938}
+    notes: Table row measured at -150 dBm, mean photon number 0.96.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: BlueFors SD dilution refrigerator
+  base_temperature_mK: 20
+  data_location: Sec. II C (Cryogenic measurement setup)
+  details: Described in the text only. A Keysight N5222B VNA probes the samples through a total of 60 dB of attenuation
+    spread over the temperature stages. The output chain is not described. The example fit of a B-Al2O3 resonator
+    (Fig. E7) was taken at about 25 mK.
+  lines:
+  - role: input
+    label: Input
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: not_stated, part: attenuator, details: 'Attenuators on the various temperature stages, values not given'}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 1.13e+6
+  unit: '1'
+  statistic: median
+  data_location: Sec. III B
+  conditions: {temperature_mK: 20}
+  notes: Median single-photon Qi of the resonators on the chip with single-photon data. The one-standard-deviation
+    band at single photon levels is quoted as 0.35e6 to 1.31e6.
+- device: D2
+  quantity: Qi_SP
+  value: 1.33e+6
+  unit: '1'
+  statistic: median
+  data_location: Sec. III B
+  notes: Median single-photon Qi over the resonators on the chip with single-photon data. The one-standard-deviation
+    band at single photon levels is quoted as 1.19e6 to 1.73e6.
+- device: D1
+  quantity: Qi_HP
+  value: 1.0e+7
+  unit: '1'
+  qualifier: '>'
+  statistic: bound
+  data_location: Sec. III B (end), Sec. V
+  notes: The text says several resonators on each chip exceed 1e7 at high photon number, without naming them.
+- device: D2
+  quantity: Qi_HP
+  value: 1.0e+7
+  unit: '1'
+  qualifier: '>'
+  statistic: bound
+  data_location: Sec. III B (end), Sec. V
+  notes: The text says several resonators on each chip exceed 1e7 at high photon number, without naming them.
+- device: D2
+  quantity: Qi
+  value: 1.630e+6
+  unit: '1'
+  statistic: single
+  data_location: Appendix E, Table II
+  labels: ['5.971']
+  conditions: {photon_number: 138.41, power_dBm: -135, freq_GHz: 5.971}
+  notes: The one Table II row not measured near one photon, so it is kept out of the Qi_SP series.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - ['4.818', 4.818]
+  - ['5.777', 5.777]
+  - ['5.872', 5.872]
+  - ['6.797', 6.797]
+  - ['6.890', 6.890]
+  - ['6.941', 6.941]
+  - ['7.846', 7.846]
+  - ['7.946', 7.946]
+  - ['8.083', 8.083]
+  method: table
+  data_location: Appendix E, Table I
+  notes: Resonance frequencies as printed.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  columns: [label, value]
+  points:
+  - ['4.818', 1.581e+6]
+  - ['5.777', 1.149e+6]
+  - ['5.872', 1.582e+6]
+  - ['6.797', 1.156e+6]
+  - ['6.890', 0.618e+6]
+  - ['6.941', 0.218e+6]
+  - ['7.846', 1.123e+6]
+  - ['7.946', 1.125e+6]
+  - ['8.083', 0.383e+6]
+  method: table
+  data_location: Appendix E, Table I
+  conditions: {temperature_mK: 20}
+  notes: Internal Q at low power, printed in units of 10^6. Each row has its own drive power and mean photon number (0.38 to 2.52), given in the sub-device notes.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  columns: [label, value]
+  points:
+  - ['4.818', 0.367e+6]
+  - ['5.777', 0.106e+6]
+  - ['5.872', 0.207e+6]
+  - ['6.797', 0.085e+6]
+  - ['6.890', 0.185e+6]
+  - ['6.941', 0.626e+6]
+  - ['7.846', 0.146e+6]
+  - ['7.946', 0.167e+6]
+  - ['8.083', 0.222e+6]
+  method: table
+  data_location: Appendix E, Table I
+  conditions: {temperature_mK: 20}
+  notes: Coupling Q from the same low-power fits, printed in units of 10^6. Coupler length 50 um for all resonators.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - ['4.960', 4.960]
+  - ['5.340', 5.340]
+  - ['5.762', 5.762]
+  - ['5.863', 5.863]
+  - ['5.971', 5.971]
+  - ['6.827', 6.827]
+  - ['6.908', 6.908]
+  - ['7.845', 7.845]
+  - ['7.938', 7.938]
+  method: table
+  data_location: Appendix E, Table II
+  notes: Resonance frequencies as printed.
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  columns: [label, value]
+  points:
+  - ['4.960', 1.826e+6]
+  - ['5.340', 0.593e+6]
+  - ['5.762', 1.216e+6]
+  - ['5.863', 1.953e+6]
+  - ['6.827', 1.254e+6]
+  - ['6.908', 1.512e+6]
+  - ['7.845', 1.344e+6]
+  - ['7.938', 1.198e+6]
+  method: table
+  data_location: Appendix E, Table II
+  notes: Internal Q at low power, printed in units of 10^6. Each row has its own drive power and mean photon number (0.38 to 2.52), given in the sub-device notes. The 5.971 GHz row, measured at 138 photons, is stored as a separate measurement instead.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  columns: [label, value]
+  points:
+  - ['4.960', 0.254e+6]
+  - ['5.340', 1.143e+6]
+  - ['5.762', 0.101e+6]
+  - ['5.863', 0.207e+6]
+  - ['5.971', 0.617e+6]
+  - ['6.827', 0.083e+6]
+  - ['6.908', 0.243e+6]
+  - ['7.845', 0.096e+6]
+  - ['7.938', 0.164e+6]
+  method: table
+  data_location: Appendix E, Table II
+  notes: Coupling Q from the same low-power fits, printed in units of 10^6. Coupler length 50 um for all resonators.
+    The 5.971 GHz value comes from the fit at 138 photons.
+pending_figures:
+- {figure: Fig. E5, what: Qi vs mean photon number for every resonator on both chips, with the chip medians (raster image)}
+- {figure: Fig. 6(a), what: Median Qi vs photon number for each chip with a one-standard-deviation band, and literature values}
+- {figure: Fig. 6(b), what: Histogram of single-photon Qi of both chips}
+- {figure: Fig. C3, what: Resistivity vs temperature near Tc for both films}

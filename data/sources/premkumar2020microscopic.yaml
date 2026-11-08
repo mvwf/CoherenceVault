@@ -1,0 +1,362 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: premkumar2020microscopic
+institution: Princeton University and Brookhaven National Laboratory
+key_variable: Nb film deposition (dc sputter vs two HiPIMS processes) and film microstructure
+curation:
+  source_read: arXiv v1 PDF (sha ffc3546b), full text, Methods and Supplementary Information
+  source_version: arXiv:2004.02908v1
+  tier: B
+  curated_by: Claude (intake batch 4)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire, 530 um (CrysTec)
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 4.534
+  freq_GHz_max: 5.008
+  n_devices: 3
+  notes: Transmons with dc-sputtered Nb capacitor pads, resonator and ground plane, one per measurement round. Sub-devices
+    R1 to R3 are the rounds of Table S2. After round 1 the group switched to fresh e-beam resists and improved the
+    thermalization of the sample, which it credits for better performance in rounds 2 and 3. Film properties from Table I,
+    measured on pieces of the same chips as the qubits, are kept in the base_film details because the vocabulary has no
+    film quantities.
+  qubit:
+    junction_config: single_junction
+    readout: planar_resonator
+    details: Transmon with Nb capacitor pads and one Al Manhattan junction, capacitively coupled to one end of a CPW resonator
+      (about 7.2 to 7.4 GHz). Input couples to the far end of the resonator and output near the qubit end, read in
+      transmission. All qubits come from the same CAD files.
+    data_location: Fig. 1a,b; Supplementary Information (Qubit Fabrication, Device Interfacing and Packaging), Table S2
+  fabrication:
+    data_location: Methods (Niobium Deposition), Supplementary Information (Qubit Fabrication, Device Interfacing and Packaging),
+      Table I
+    facility: Princeton University
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: CrysTec GmbH Kristalltechnologie
+      thickness_um: 530
+      preparation: [solvent_clean, in_situ_bake]
+      anneal_C: 350
+      details: 2 min sonication each in toluene, acetone, methanol and isopropanol, DI rinse, N2 dry. In the AJA system the wafer
+        was heated to 350 C for 20 min and then cooled for 20 min before sputtering.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 185
+      vendor_or_tool: AJA hybrid deposition system
+      details: 1.1 Pa, 300 W, 60 s shutter delay, 252 s deposition. Table I gives RRR (295 K over 10 K) 8.9 +- 0.1, Tc 9.0 +-
+        0.1 K, mean grain surface area 1140 +- 70 nm2, and relative concentrations over the top 20 nm of Nb 61, NbOx 15.1,
+        NbO 0, NbO2 3.1, Nb2O5 20 and total suboxide 19 percent. About 5 nm of surface oxide by STEM and about 1 nm RMS
+        roughness by AFM.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: Diced to 1 inch chips under protective resist, AZ1505 patterned in a Heidelberg DWL66+, AZ300MIF develop, oxygen
+        plasma descum and fluorine etch in a PlasmaTherm APEX SLR.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB 550S
+      oxidation: 15 min at 2e4 Pa, with a final 20 min capping oxidation at 4e3 Pa after the top layer
+      details: MMA (8.5) MAA and 950 PMMA A2 with a 40 nm Al anticharge layer, Elionix ELS-F125, MIBK:IPA 1:3 develop.
+        Double-angle evaporation of 20 nm bottom and 70 nm top Al. Liftoff in Remover PG at 80 C for at least 3 h.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Solvent sonication (toluene, acetone, methanol, isopropanol) after stripping the patterning resist and again
+        before the junction resist.
+    packaging:
+      enclosure: Device sandwiched between a high-resistivity copper mount and a PCB, with a copper cap over the chip
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Inner indium-coated copper shield coated inside with Stycast and SiC grains, two outer mu-metal shields wrapped
+        in aluminized Mylar. Mount sunk to the mixing chamber at 30 mK.
+  sub_devices:
+  - {label: R1, notes: 'Sputtered #1, round 1, N = 50, T2E fit Exp'}
+  - {label: R2, notes: 'Sputtered #2, round 2, N = 23, T2E fit ExpCos'}
+  - {label: R3, notes: 'Sputtered #3, round 3, N = 50, T2E fit Exp'}
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire, 530 um (CrysTec)
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 4.515
+  freq_GHz_max: 4.762
+  n_devices: 3
+  notes: Same design and process as D1 with Nb from the "HiPIMS optimized" process (face-on geometry, higher peak current,
+    about three times the average power of the normal process). Sub-devices are the rounds of Table S2.
+  qubit:
+    junction_config: single_junction
+    readout: planar_resonator
+    details: As D1.
+    data_location: Fig. 1a,b; Supplementary Information (Qubit Fabrication), Table S2
+  fabrication:
+    data_location: Methods (HiPIMS Niobium), Supplementary Table S1, Supplementary Information (Qubit Fabrication), Table I
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: CrysTec GmbH Kristalltechnologie
+      thickness_um: 530
+      preparation: [solvent_clean]
+      details: Solvent sonication at Princeton, then shipped to Angstrom Engineering for deposition.
+    base_film:
+      material: Nb
+      deposition: hipims
+      thickness_nm: 135
+      vendor_or_tool: Angstrom Engineering
+      details: Table S1 settings, face-on geometry without rotation, 3.5 in source distance, initial pressure 1.3 Pa, process
+        pressure listed as 1300 Pa, 75 us pulses at 250 Hz, 640 V, 1565 mA, 1001 W, peak current 241 A, 20 sccm Ar, 230 s.
+        Table I gives RRR 5.0 +- 0.2, Tc 8.6 +- 0.1 K, mean grain surface area 500 +- 50 nm2, and relative concentrations
+        over the top 20 nm of Nb 64, NbOx 16, NbO 0, NbO2 3.5, Nb2O5 15.9 and total suboxide 20 percent.
+    patterning: {lithography: laser_direct_write, etch: dry_fluorine, details: Same as D1.}
+    junction: {stack: Al/AlOx/Al, method: manhattan, lithography: ebeam, deposition: ebeam_evaporation, tool: Plassys MEB 550S,
+               oxidation: 15 min at 2e4 Pa, details: Same as D1.}
+    post_treatment: {steps: [solvent_clean]}
+    packaging: {enclosure_material: cu, magnetic_shield: true, ir_shielding: true, wirebonded: true, details: Same as D1.}
+  sub_devices:
+  - {label: R1, notes: 'HiPIMS Opt #1, round 1, N = 19, T2E fit ExpCos'}
+  - {label: R2, notes: 'HiPIMS Opt #2, round 2, N = 50, T2E fit Exp'}
+  - {label: R3, notes: 'HiPIMS Opt #3, round 3, N = 50, T2E fit Exp'}
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire, 530 um (CrysTec)
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 4.444
+  freq_GHz_max: 5.300
+  n_devices: 3
+  notes: Same design and process as D1 with Nb from the "HiPIMS normal" process (confocal geometry, average power similar to dc
+    sputtering). This film has the smallest grains, voids at grain boundaries with oxide inside them near the surface, and
+    NbOx reaching beyond the 20 nm probed depth. Sub-devices are the rounds of Table S2.
+  qubit:
+    junction_config: single_junction
+    readout: planar_resonator
+    details: As D1.
+    data_location: Fig. 1a,b; Supplementary Information (Qubit Fabrication), Table S2
+  fabrication:
+    data_location: Methods (HiPIMS Niobium), Supplementary Table S1, Supplementary Information (Qubit Fabrication), Table I
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: CrysTec GmbH Kristalltechnologie
+      thickness_um: 530
+      preparation: [solvent_clean]
+      details: Solvent sonication at Princeton, then shipped to Angstrom Engineering for deposition.
+    base_film:
+      material: Nb
+      deposition: hipims
+      thickness_nm: 182
+      vendor_or_tool: Angstrom Engineering
+      details: Table S1 settings, confocal geometry rotating at 10 rpm, 4.5 in source distance, initial pressure 4.0 Pa, process
+        pressure listed as 4000 Pa, 50 us pulses at 250 Hz, 568 V, 678 mA, 385 W, peak current 78 A, 20 sccm Ar, 2667 s.
+        Table I gives RRR 2.9 +- 0.1, Tc 8.1 +- 0.1 K, mean grain surface area 180 +- 30 nm2, and relative concentrations over
+        the top 20 nm of Nb 45, NbOx 20.4, NbO 5, NbO2 10, Nb2O5 19 and total suboxide 36 percent.
+    patterning: {lithography: laser_direct_write, etch: dry_fluorine, details: Same as D1.}
+    junction: {stack: Al/AlOx/Al, method: manhattan, lithography: ebeam, deposition: ebeam_evaporation, tool: Plassys MEB 550S,
+               oxidation: 15 min at 2e4 Pa, details: Same as D1.}
+    post_treatment: {steps: [solvent_clean]}
+    packaging: {enclosure_material: cu, magnetic_shield: true, ir_shielding: true, wirebonded: true, details: Same as D1.}
+  sub_devices:
+  - {label: R1, notes: 'HiPIMS Norm #1, round 1, N = 30, T2E fit ExpCos'}
+  - {label: R2, notes: 'HiPIMS Norm #2, round 2, N = 30, T2E fit Exp'}
+  - {label: R3, notes: 'HiPIMS Norm #3, round 3, N = 30, T2E fit Exp'}
+measurements:
+- device: D1
+  quantity: T1
+  value: 56
+  unit: us
+  statistic: mean
+  uncertainty: 12
+  n: 3
+  per_device_statistic: time_avg
+  data_location: Table I
+  conditions: {temperature_mK: 30}
+  notes: Mean and standard deviation over the three rounds of the per-device average T1, dc-sputtered Nb.
+- device: D2
+  quantity: T1
+  value: 33
+  unit: us
+  statistic: mean
+  uncertainty: 2
+  n: 3
+  per_device_statistic: time_avg
+  data_location: Table I
+  conditions: {temperature_mK: 30}
+  notes: Mean and standard deviation over the three rounds, HiPIMS optimized Nb.
+- device: D3
+  quantity: T1
+  value: 17
+  unit: us
+  statistic: mean
+  uncertainty: 9
+  n: 3
+  per_device_statistic: time_avg
+  data_location: Table I
+  conditions: {temperature_mK: 30}
+  notes: Mean and standard deviation over the three rounds, HiPIMS normal Nb.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[R1, 44, 6], [R2, 58, 7], [R3, 67, 3]]
+  method: table
+  data_location: Supplementary Table S2
+  conditions: {temperature_mK: 30}
+  notes: Mean and standard deviation of N sequential T1 fits per device (N in the sub-device notes).
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[R1, 5.8, 0.4], [R2, 6.4, 1.0], [R3, 11.4, 0.4]]
+  method: table
+  data_location: Supplementary Table S2
+  conditions: {temperature_mK: 30}
+  notes: Mean and standard deviation of N sequential Ramsey fits per device.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[R1, 7, 1], [R2, 8.3, 0.5], [R3, 13.3, 0.5]]
+  method: table
+  data_location: Supplementary Table S2
+  conditions: {temperature_mK: 30}
+  notes: Mean and standard deviation of N sequential echo fits per device. The fit type (exponential or exponentially decaying sinusoid) is in the sub-device notes. For HiPIMS Norm #1 only one echo was taken and the error is the fit uncertainty.
+- {id: S4, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], points: [[R1, 4.534], [R2, 4.955], [R3, 5.008]], method: table, data_location: Supplementary Table S2}
+- {id: S5, device: D1, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], points: [[R1, 7.351], [R2, 7.331], [R3, 7.333]], method: table, data_location: Supplementary Table S2}
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[R1, 34, 4], [R2, 34, 2], [R3, 30, 5]]
+  method: table
+  data_location: Supplementary Table S2
+  conditions: {temperature_mK: 30}
+  notes: Mean and standard deviation of N sequential T1 fits per device (N in the sub-device notes).
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[R1, 4.2, 0.4], [R2, 11.9, 0.7], [R3, 12.8, 0.8]]
+  method: table
+  data_location: Supplementary Table S2
+  conditions: {temperature_mK: 30}
+  notes: Mean and standard deviation of N sequential Ramsey fits per device.
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[R1, 4.3, 0.2], [R2, 16.3, 0.7], [R3, 13.0, 0.9]]
+  method: table
+  data_location: Supplementary Table S2
+  conditions: {temperature_mK: 30}
+  notes: Mean and standard deviation of N sequential echo fits per device. The fit type (exponential or exponentially decaying sinusoid) is in the sub-device notes. For HiPIMS Norm #1 only one echo was taken and the error is the fit uncertainty.
+- {id: S9, device: D2, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], points: [[R1, 4.552], [R2, 4.515], [R3, 4.762]], method: table, data_location: Supplementary Table S2}
+- {id: S10, device: D2, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], points: [[R1, 7.249], [R2, 7.227], [R3, 7.229]], method: table, data_location: Supplementary Table S2}
+- id: S11
+  device: D3
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[R1, 7.3, 0.4], [R2, 26, 2], [R3, 18, 4]]
+  method: table
+  data_location: Supplementary Table S2
+  conditions: {temperature_mK: 30}
+  notes: Mean and standard deviation of N sequential T1 fits per device (N in the sub-device notes).
+- id: S12
+  device: D3
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[R1, 3.1, 0.2], [R2, 1.33, 0.04], [R3, 9, 1]]
+  method: table
+  data_location: Supplementary Table S2
+  conditions: {temperature_mK: 30}
+  notes: Mean and standard deviation of N sequential Ramsey fits per device.
+- id: S13
+  device: D3
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[R1, 4, 1], [R2, 1.4, 0.1], [R3, 12, 2]]
+  method: table
+  data_location: Supplementary Table S2
+  conditions: {temperature_mK: 30}
+  notes: Mean and standard deviation of N sequential echo fits per device. The fit type (exponential or exponentially decaying sinusoid) is in the sub-device notes. For HiPIMS Norm #1 only one echo was taken and the error is the fit uncertainty.
+- {id: S14, device: D3, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], points: [[R1, 4.444], [R2, 5.3], [R3, 4.66]], method: table, data_location: Supplementary Table S2}
+- {id: S15, device: D3, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], points: [[R1, 7.187], [R2, 7.201], [R3, 7.182]], method: table, data_location: Supplementary Table S2}
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  base_temperature_mK: 30
+  shielding: [mu_metal, ir_shield, other]
+  data_location: Supplementary Figure S2; Supplementary Information (Device Interfacing and Packaging, Measurement and Control)
+  details: Plate lines in Fig. S2 are labeled 300 K, 4 K, 760 mK and 30 mK. Parts drawn between two plate lines are assigned
+    to the colder plate below them (the 760 mK plate as still, the 30 mK plate as mxc), and the first 10 dB attenuator, drawn
+    above the 300 K line, to room temperature. The 12 GHz low-pass filters sit below the 30 mK line outside the shields
+    (mxc), the Eccosorb filters inside the shields (sample). Shields are two mu-metal cans wrapped in aluminized Mylar and an
+    inner indium-coated copper can lined with Stycast and SiC (other). Drive and readout tones are combined at room
+    temperature onto one input line. Room-temperature readout chain after the HEMT continues with a homodyne mixer, low-pass
+    filters, SRS SR445A amplifiers and an Agilent U1082A digitizer.
+  lines:
+  - role: input
+    label: input
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 10}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L 6L250-12000/T26000-0/0}
+    - {stage: sample, part: ir_filter, model: CR110 Eccosorb filter}
+  - role: output
+    label: output
+    parts:
+    - {stage: sample, part: ir_filter, model: CR110 Eccosorb filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L 6L250-12000/T26000-0/0}
+    - {stage: mxc, part: circulator, model: Quinstar XTE0812KCSD, details: Four-port circulator with two ports terminated in 50 Ohm}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: highpass_filter, model: VHF-6010+, details: 6.3 GHz high-pass to block the qubit pulse}
+    - {stage: room_temperature, part: amplifier, gain_dB: 35, model: Miteq AFS4-00101200 18-10P-4}
+    - {stage: room_temperature, part: amplifier, gain_dB: 20, model: Minicircuits ZX60-83LN-S+}
+pending_figures:
+- {figure: Fig. 1c, what: T1 of each device and round for the three Nb deposition methods, with standard deviations}
+- {figure: Supplementary Fig. S3, what: Sequential T1, T2R and T2E time traces for all nine devices}
+- {figure: Fig. 3, what: PES maximum-entropy depth profiles of Nb oxidation states for the three films}
+- {figure: Fig. 2c-d, what: Nb metal and Nb2O5 PES intensities versus photon energy for the three films}

@@ -1,0 +1,133 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: vallieres2024loss
+institution: Northwestern University and Fermi National Accelerator Laboratory (SQMS), with CU Boulder and NIST
+key_variable: Temporal fluctuations of low-power Qi and the TLS loss tangent of Nb CPW resonators
+curation:
+  source_read: arXiv PDF v2 (sha 6f1b8d1a), full text and appendices A to J
+  source_version: arXiv:2412.05482v2
+  tier: B
+  curated_by: Claude (intake batch 1)
+  curated_date: '2026-11-07'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si (001) and (111)
+  freq_GHz_min: 4.0
+  freq_GHz_max: 8.0
+  notes: Nb-on-Si quarter-wave CPW resonators, eight per 7.5 x 7.5 mm die, inductively coupled to a feedline, in the 4 to 8
+    GHz band (design band) with a target Qc of 5e5. Several resonators, chips and cooldowns were measured, but the paper
+    does not name them or give their number, so no sub-devices are listed. The paper reports Qi fluctuations as relative
+    standard deviations (13% at low power and 0.5% at high power from linear fits of sigma_Qi against Qi, and 14.5%, 7.0%,
+    0.2% at three powers and 8.4%, 4.1%, 2.8% at three temperatures for two representative resonators in Fig. 1), which
+    Q-Vault has no quantity for. Figs. 1 and 2 use one resonator for the power series and another for the temperature series.
+  fabrication:
+    data_location: Appendix A (Chip design)
+    substrate:
+      material: si
+      orientation: (001) and (111)
+      details: Both orientations were used, not resolved per resonator. Resistivity and cleaning not stated.
+    base_film:
+      material: Nb
+      deposition: sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 172
+      details: Thickness given as 172 +/- 5 nm. Chip design follows Kopas et al. (arXiv:2204.07202). Who deposited the films is
+        not stated.
+    patterning:
+      lithography: other
+      etch: dry_fluorine
+      details: Optical lithography (exposure tool not stated, so lithography is other) and SF6-based reactive ion etching.
+    packaging:
+      enclosure: Gold-plated copper package, die fixed with two dots of GE varnish at each corner
+      enclosure_material: other
+      wirebonded: true
+      details: Aluminium wedge bonds for ground plane and feedline. Gold-plated copper is stored as other.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 10
+  data_location: Appendix B (Measurement setup), Fig. A.2
+  details: Base temperature about 10 mK. The text gives 70 dB of input attenuators plus about 20 dB from room-temperature
+    and stainless steel cables, about 90 dB in total and possibly off by a few dB. Cryogenic switches let several samples
+    share the lines (not drawn). The JPA (NIST Boulder) was used only at the lower powers and was off for high-power points.
+    Parts were assigned to the plate whose box they are drawn in. The two circulator groups each have 50 Ohm loads on spare
+    ports. No fridge model or shielding is stated.
+  lines:
+  - role: input
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 50K, part: attenuator, dB: 20}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10, details: Plate labelled 1 K}
+    - {stage: cold_plate, part: attenuator, dB: 30, details: Plate labelled 100 mK}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+  - role: output
+    parts:
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: circulator, details: Three-port group with two 50 Ohm loads that routes the signal to the JPA}
+    - {stage: mxc, part: jpa, optional: true, details: Used at lower powers only}
+    - {stage: mxc, part: circulator, details: Two circulators with 50 Ohm loads}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: dc_block}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+    - {stage: room_temperature, part: dc_block}
+  - role: pump
+    label: Pump
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 50K, part: attenuator, dB: 10}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 10, details: Plate labelled 100 mK}
+    - {stage: mxc, part: bias_tee}
+  - role: other
+    label: Bias
+    details: JPA flux bias line from a current source, joining the pump at the bias tee
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.08}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+measurements:
+- device: D1
+  quantity: tan_delta
+  value: 9.0e-7
+  unit: '1'
+  statistic: time_avg
+  uncertainty: 2.2e-7
+  data_location: Main text p. 4, Fig. 3(a)
+  conditions: {temperature_mK: 10}
+  notes: Effective TLS loss tangent F times delta_TLS^0 of one resonator, estimated as 1/Q_LP minus 1/Q_HP from interleaved
+    low- and high-power measurements over 16 hours. The plus-minus is the stated spread of the 16-hour series, which is
+    log-normal with a tail toward low loss. Filling-factor weighted, not a material loss tangent.
+- device: D1
+  quantity: Qi_LP
+  value: 3.3e+5
+  unit: '1'
+  statistic: min
+  data_location: Main text p. 4, Fig. 3(b)
+  conditions: {temperature_mK: 10}
+  notes: Lowest low-power Qi of the interleaved 16-hour series of the same resonator (low power is -75 dBm at the VNA, photon
+    number not stated as a number).
+- device: D1
+  quantity: Qi_LP
+  value: 1.0e+6
+  unit: '1'
+  statistic: max
+  data_location: Main text p. 4, Fig. 3(b)
+  conditions: {temperature_mK: 10}
+  notes: Highest low-power Qi of the same 16-hour series. The paper notes that the high-power Qi stayed roughly constant
+    over that time.
+pending_figures:
+- {figure: Fig. 1(a)-(c), what: Low- medium- and high-power Qi time traces over 12 h with the Qi against photon number curve and noise spectra}
+- {figure: Fig. 1(d)-(f), what: Qi time traces at 10 400 and 800 mK with the Qi against temperature curve and noise spectra}
+- {figure: Fig. 2, what: Interleaved low- medium- and high-power Qi deviation over 16 h and signal coherence}
+- {figure: Fig. 3, what: Effective TLS loss tangent against time over 16 h and its histogram}
+- {figure: Fig. 4, what: Standard deviation of low-power Qi against mean Qi for several resonators}
+- {figure: Fig. A.7, what: 12 h low-power Qi time trace with a zoomed drop}
+- {figure: Fig. A.8, what: Standard deviation of Qi against mean Qi at high and low power for several resonators}
+- {figure: Fig. A.9, what: Relative Qi and Qc against time over 12 h}

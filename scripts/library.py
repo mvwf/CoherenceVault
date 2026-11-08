@@ -37,7 +37,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-from qvlib import BIB_PATH, LOG_DIR, read_bib
+from qvlib import BIB_PATH, CANDIDATES_PATH, LOG_DIR, read_bib
 
 LIBRARY = Path(os.environ.get("QVAULT_LIBRARY", "/mnt/jumbo/fitzlab/papers/qvault"))
 MANIFEST = LOG_DIR / "library_manifest.csv"
@@ -121,9 +121,18 @@ def write_manifest(rows: list[dict]) -> None:
         w.writerows(rows)
 
 
-def bib_dois() -> dict[str, str]:
+def bib_entries(candidates: bool = False) -> list[dict]:
+    """Entries of bib/qvault.bib, plus bib/candidates.bib with candidates=True (papers queued for curation)."""
+    out = list(read_bib(BIB_PATH)[1])
+    if candidates and CANDIDATES_PATH.exists():
+        have = {e["key"] for e in out}
+        out += [e for e in read_bib(CANDIDATES_PATH)[1] if e["key"] not in have]
+    return out
+
+
+def bib_dois(candidates: bool = False) -> dict[str, str]:
     from import_zotero import real_doi
-    return {e["key"]: real_doi(e["fields"]) for e in read_bib(BIB_PATH)[1]}
+    return {e["key"]: real_doi(e["fields"]) for e in bib_entries(candidates)}
 
 
 def target_name(citekey: str, info: dict, src: Path, taken: set[str]) -> str:
@@ -187,8 +196,8 @@ def get(url: str, dest: Path | None = None):
 
 def cmd_fetch_oa(a) -> int:
     """Open copies only. arXiv latest version, and a CC-licensed published version listed by OpenAlex."""
-    rows, dois = read_manifest(), bib_dois()
-    bib = {e["key"]: e["fields"] for e in read_bib(BIB_PATH)[1]}
+    rows, dois = read_manifest(), bib_dois(a.candidates)
+    bib = {e["key"]: e["fields"] for e in bib_entries(a.candidates)}
     keys = a.keys or sorted(bib)
     tmpdir = tempfile.TemporaryDirectory()                 # downloads land on local disk, only the result goes to the share
     tmp = Path(tmpdir.name)
@@ -241,7 +250,7 @@ def cmd_fetch_oa(a) -> int:
 
 
 def cmd_check(_a) -> int:
-    rows, dois, bad = read_manifest(), bib_dois(), 0
+    rows, dois, bad = read_manifest(), bib_dois(True), 0   # candidates too: their files may be fetched before curation
     for r in rows:
         p = LIBRARY / r["citekey"] / r["file"]
         if not p.exists():
@@ -288,6 +297,7 @@ def main() -> int:
     s.add_argument("--origin", default="added by hand"); s.add_argument("--license"); s.add_argument("--note", default="")
     s.add_argument("--force", action="store_true", help="add even when the DOI inside differs from the record")
     s = sub.add_parser("fetch-oa"); s.add_argument("keys", nargs="*")
+    s.add_argument("--candidates", action="store_true", help="also fetch papers queued in bib/candidates.bib, before they are curated")
     sub.add_parser("check"); sub.add_parser("status")
     s = sub.add_parser("path"); s.add_argument("citekey")
     a = ap.parse_args()

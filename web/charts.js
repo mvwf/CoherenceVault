@@ -302,8 +302,8 @@ function plot(opts) {
       enableBrush(svg, selItems, area, {
         zoomMode: () => st.zoomMode,
         onBox: b => { st.dom = { x0: x0 + (b.x0 - m.l) / (W - m.l - m.r) * (x1 - x0), x1: x0 + (b.x1 - m.l) / (W - m.l - m.r) * (x1 - x0),
-          y0: y0 + (H - m.b - b.y1) / (H - m.t - m.b) * (y1 - y0), y1: y0 + (H - m.b - b.y0) / (H - m.t - m.b) * (y1 - y0) }; draw(); },
-        onClick: pt => { if (onPick && !st.zoomMode) { const d = dataAt(pt); onPick(d.x, d.y); } },
+          y0: y0 + (H - m.b - b.y1) / (H - m.t - m.b) * (y1 - y0), y1: y0 + (H - m.b - b.y0) / (H - m.t - m.b) * (y1 - y0) }; draw(); window.QVUsage?.event(QVUsage.page(), "chart", { action: "zoom" }); },
+        onClick: pt => { if (onPick && !st.zoomMode) { const d = dataAt(pt); onPick(d.x, d.y); window.QVUsage?.event(QVUsage.page(), "chart", { action: "pick" }); } },
       });
     if (zoomable) svg.addEventListener("dblclick", e => { if (!e.target.closest(".dot") && st.dom) { st.dom = null; draw(); } });
     // Cursor readout: a crosshair and the data values under the pointer.
@@ -351,6 +351,7 @@ function plot(opts) {
       el.addEventListener("mouseleave", () => { box.classList.remove("dim-layers"); box.querySelectorAll("g.layer-hl").forEach(g => g.classList.remove("layer-hl")); });
       if (toggles) el.addEventListener("click", () => {
         if (st.hidden.has(i)) st.hidden.delete(i); else st.hidden.add(i);
+        window.QVUsage?.event(QVUsage.page(), "chart", { action: "legend" });
         el.setAttribute("aria-pressed", String(!st.hidden.has(i)));
         draw();
         box.querySelector(`g.layer[data-layer="${i}"]`)?.classList.add("layer-hl");

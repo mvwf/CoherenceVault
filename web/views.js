@@ -426,6 +426,8 @@ route("sql", (main, _args, params) => {
       if (!res.length) { out.replaceChildren(h("p.muted", {}, "The query returned no rows.")); return; }
       const { columns, values } = res[res.length - 1];
       const rows = values.map(v => Object.fromEntries(columns.map((c, i) => [c, v[i] ?? ""])));
+      // Usage count: only which saved query ran (or "custom") and a coarse row count, never the SQL itself.
+      window.QVUsage?.event("sql", "run", { saved: (saved.find(([, q]) => q.sql.trim() === ta.value.trim()) || ["custom"])[0], value: QVUsage.bucket(rows.length) });
       out.replaceChildren(
         h("div.row", {}, h("p", {}, h("b", {}, rows.length), " rows"),
           h("button", { onclick: () => download("qvault_query.csv", toCSV(rows, columns)) }, "Download (CSV)")),

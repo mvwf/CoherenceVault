@@ -988,3 +988,14 @@ button.legend-item[aria-pressed="false"] { opacity: 0.4; text-decoration: line-t
 .fl-share-bar i { display: block; height: 100%; }
 .fl-share-bar i.wall { background: repeating-linear-gradient(45deg, #8a5bb8 0 4px, #c79be8 4px 8px); }
 .fl-share-bar i.top { background: #8a5bb8; opacity: 0.6; }
+
+/* usage counts (usage.js, usage-page.js) */
+.foot .usage-note { flex-basis: 100%; font-size: 12px; color: var(--muted); }
+button.linklike { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; font: inherit; cursor: pointer; }
+.usage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; margin: 14px 0; }
+.usage-card h3 { margin: 0 0 8px; font-size: 1rem; }
+.usage-bars { display: grid; gap: 4px; }
+.usage-bar { display: grid; grid-template-columns: minmax(90px, 40%) 1fr 44px; gap: 8px; align-items: center; font-size: 13px; }
+.usage-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.usage-bar i { display: block; height: 10px; border-radius: 5px; background: var(--accent); min-width: 2px; }
+.usage-bar b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }

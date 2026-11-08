@@ -11,14 +11,14 @@ function skeleton(key, entry) {
   const f = entry?.fields || {};
   const today = new Date().toISOString().slice(0, 10);
   return `# Q-Vault source record. Format: schema/schema.md. Allowed words: schema/vocab.yaml.
-citekey: ${key || "familyYEARword"}
+citekey: ${key || "''           # lowercase family name + year of the first version + first title word, e.g. place2020new"}
 institution: ''
 key_variable: ''
 curation:
   source_read: ''            # for example: published PDF, arXiv HTML, abstract only
   source_version: ${f.doi ? "VoR" : f.eprint ? `arXiv:${f.eprint}v1` : "VoR"}       # VoR, or arXiv:XXXX.XXXXXvN
   tier: B                    # A raw data, B full text, C digitized figure, D abstract only
-  curated_by: ''
+  curated_by: ''             # your name or GitHub handle
   curated_date: '${today}'
   human_verified: false
 devices:
@@ -50,7 +50,7 @@ route("edit", (main, [key], params) => {
   const bibBox = h("div");
   const checkOut = h("div.check-out", { "aria-live": "polite" });
   const bibTa = h("textarea.code", { rows: 8, spellcheck: "false", "aria-label": "BibTeX entry", placeholder: "@article{familyYEARword,\n  author = {...},\n  title = {...},\n  journal = {...},\n  year = {...},\n  doi = {...}\n}" });
-  let parsed = null;
+  let parsed = null, lastQuick = [], lastCheck = null;   // the preview's own findings, and the last validate.py result
 
   const currentKey = () => (parsed && typeof parsed.citekey === "string" ? parsed.citekey : "");
   const bibStatus = k => QV.bib.some(e => e.key === k) ? "qvault" : QV.candidates.some(e => e.key === k) ? "candidates" : "none";
@@ -67,10 +67,12 @@ route("edit", (main, [key], params) => {
     const k = currentKey();
     const devs = parsed?.devices || [], meas = parsed?.measurements || [], ser = parsed?.series || [];
     const quick = [];
-    if (!/^[a-z]+\d{4}[a-z]+[a-z]?$/.test(k)) quick.push("citekey should look like familyYEARword, for example place2020new");
+    if (!k) quick.push("citekey is empty: the first author's family name in lowercase, the year of the first version and the first title word, for example place2020new");
+    else if (!/^[a-z]+\d{4}[a-z]+[a-z]?$/.test(k)) quick.push(`citekey must be lowercase family name, 4-digit year and first title word, for example place2020new (you have '${k}')`);
     if (key && k !== key) quick.push(`citekey changed from ${key}. Citekeys are permanent, so keep ${key}`);
     if (!key && QV.sourceMap[k]) quick.push(`${k} already has a record. Open it from its paper page to edit it`);
     meas.forEach((m, i) => { if (!m?.data_location) quick.push(`measurement ${i + 1} has no data_location`); });
+    lastQuick = quick;
     preview.replaceChildren(
       h("p", {}, h("b", {}, k || "no citekey"), ` · ${devs.length} devices · ${meas.length} headline values · ${ser.length} series · tier ${parsed?.curation?.tier ?? "?"}`),
       quick.length ? h("ul.quick", {}, quick.map(q => h("li", {}, q))) : h("p.muted", {}, "No obvious problems. Use Check for the full validator."),
@@ -91,11 +93,17 @@ route("edit", (main, [key], params) => {
       const k = currentKey();
       const mine = lines.filter(l => l.includes(`[${k}]`) || (!l.startsWith("WARN") && !l.startsWith("ERROR")) || !k);
       const errs = lines.filter(l => l.startsWith("ERROR")), warns = lines.filter(l => l.startsWith("WARN") && l.includes(`[${k}]`));
+      const changed = res.summary?.changes?.length > 0;
+      lastCheck = { errors: errs.length || (res.code ? 1 : 0), changed };
+      // The preview's checks (a missing data_location, for example) are listed with the validator's, so both agree.
+      const extra = lastQuick.filter(q => !lines.some(l => l.includes(q.slice(0, 30))));
       checkOut.replaceChildren(
-        h(`div.notice.${res.code ? "error" : "ok"}`, {},
-          h("p", {}, h("b", {}, res.code ? `${errs.length} error${errs.length === 1 ? "" : "s"}. ` : "validate.py passed. "),
-            res.code ? "Fix these before sending. GitHub runs the same check." : `${warns.length} warning${warns.length === 1 ? "" : "s"} for this record. You can send it for review.`),
-          res.summary?.changes?.length ? h("div", {}, h("p", {}, h("b", {}, "Values removed or changed. "), "Q-Vault never overwrites a number. Mark the old value superseded and add the new one, or explain the change in the review."), h("ul", {}, res.summary.changes.map(c => h("li", {}, c)))) : null,
+        h(`div.notice.${res.code ? "error" : changed || extra.length ? "" : "ok"}`, {},
+          h("p", {}, h("b", {}, res.code ? `${errs.length} error${errs.length === 1 ? "" : "s"}. ` : changed ? "validate.py passed, but a stored number changed. " : "validate.py passed. "),
+            res.code ? "Fix these before sending. GitHub runs the same check." : changed ? "See below before sending." : `${warns.length + extra.length} warning${warns.length + extra.length === 1 ? "" : "s"} for this record. You can send it for review.`),
+          extra.length ? h("ul.small", {}, extra.map(q => h("li", {}, `Also: ${q}`))) : null,
+          changed ? h("div", {}, h("p", {}, h("b", {}, "Values removed or changed. "), "Q-Vault never overwrites a number. Keep the old entry with ", h("code", {}, "status: superseded"), " and add the new one below it, with the version you read:"),
+            h("pre.code", {}, "- device: D1\n  quantity: T1\n  value: 958          # the old value, unchanged\n  unit: us\n  status: superseded\n  ...\n- device: D1\n  quantity: T1\n  value: 985          # the corrected value\n  unit: us\n  source_version: arXiv:XXXX.XXXXXvN\n  data_location: Fig. 1e\n  ..."), h("ul", {}, res.summary.changes.map(c => h("li", {}, c)))) : null,
           h("pre.code", {}, (errs.length ? errs : mine).concat(warns.filter(w => !mine.includes(w))).join("\n") || res.out)));
     } catch (err) {
       checkOut.replaceChildren(h("div.notice.error", {}, `The check could not run in this browser (${err.message || err}). Send the record anyway: GitHub runs the same check and replies on the submission.`));
@@ -105,6 +113,7 @@ route("edit", (main, [key], params) => {
   const send = async () => {
     const k = currentKey();
     if (!parsed || !k) { toast("Fix the YAML first"); return; }
+    if (lastCheck?.errors && !confirm("The last Check found errors. Send the record anyway? The reviewer and GitHub's check will see the same errors.")) return;
     const fields = {
       record: "```yaml\n" + ta.value.trimEnd() + "\n```",
       bibtex: bibStatus(k) === "none" && bibTa.value.trim() ? "```bibtex\n" + bibTa.value.trim() + "\n```" : "",
@@ -117,6 +126,10 @@ route("edit", (main, [key], params) => {
       toast(ok ? "The record is long, so it is on your clipboard. Paste it into the Record field." : "The record is long. Use Download, then paste the file into the Record field.");
     }
     window.open(url, "_blank", "noopener");
+    // What happens next stays on the page (a new tab can be blocked, and a toast disappears).
+    checkOut.prepend(h("div.notice", {}, h("p", {}, h("b", {}, "A GitHub issue opened in a new tab. "),
+      "Sign in, check that the Record field is filled (if it is empty, paste: the record is on your clipboard, or use Download YAML), then press Submit. A bot checks the record and opens a pull request, and a curator replies on the issue."),
+      h("p.small", {}, "No GitHub account? ", h("a", { href: mailtoURL(`Q-Vault record: ${k}`, { Record: ta.value, BibTeX: bibTa.value }) }, "Email the record instead"), " (long records may need the downloaded file attached).")));
   };
 
   ta.addEventListener("input", () => { clearTimeout(ta._t); ta._t = setTimeout(update, 250); });

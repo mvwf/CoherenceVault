@@ -17,6 +17,7 @@ Outputs (never edit these by hand):
 from __future__ import annotations
 
 import csv
+import re
 import sqlite3
 import statistics
 
@@ -57,8 +58,17 @@ SUMMARY_COLS = ["citekey", "series_id", "device_id", "quantity", "statistic", "u
 
 
 def first_author(author: str) -> str:
-    a = author.split(" and ")[0].strip("{} ")
-    return a.split(",")[0]
+    """Family name of the first author, from "Family, Given and ..." or "Given Family and ..." BibTeX author lists.
+    A stray leading "and" (a collaboration name dropped in an export) is ignored; particles such as "van" stay."""
+    names = [n.strip("{} ") for n in re.split(r"\s+and\s+", " " + author.strip()) if n.strip("{} ")]
+    a = names[0] if names else ""
+    if "," in a:
+        return a.split(",")[0].strip()
+    parts = a.split()
+    for i, w in enumerate(parts[:-1]):          # "Jasper van Schijndel" -> "van Schijndel"
+        if w.lower() in ("van", "von", "de", "der", "den", "da", "di", "le", "la", "du", "del"):
+            return " ".join(parts[i:])
+    return parts[-1] if parts else ""
 
 
 def main() -> None:

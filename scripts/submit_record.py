@@ -88,7 +88,7 @@ def prepare(record_text: str, bib_text: str = "", curator: str = "", date: str =
         raise RecordError("The record must be a YAML mapping that starts with `citekey:`.")
     key = str(rec.get("citekey") or "")
     if not KEY_RE.match(key):
-        raise RecordError(f"citekey '{key}' does not look like familyYEARword, for example place2020new.")
+        raise RecordError(f"citekey '{key}' must be the first author's family name in lowercase, the 4-digit year of the paper's first public version and the first significant title word, for example place2020new.")
     cur = rec.get("curation") or {}
     tier, version = cur.get("tier"), cur.get("source_version")
 

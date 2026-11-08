@@ -1035,3 +1035,7 @@ h2.foldable { cursor: pointer; }
   .fl-canvas svg.fl-section { min-width: 600px; }
   .fl-canvas::before { content: "Swipe sideways to see the whole drawing"; display: block; font-size: 11.5px; color: var(--muted); margin: 0 0 4px; }
 }
+.cite-box p:first-child { font-family: var(--mono, ui-monospace, monospace); font-size: 13px; overflow-wrap: anywhere; }
+a.chip[aria-current="true"]:hover { color: var(--accent-text); }   /* an active chip keeps readable text on hover */
+.demo-tag { color: var(--warn-border, #c98a00); font-weight: 600; font-size: .85em; }
+.ph-stats.is-demo div span::after { content: " (demo)"; color: var(--warn-border, #c98a00); }

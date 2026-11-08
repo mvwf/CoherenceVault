@@ -25,7 +25,13 @@ No install and no login. The site is rebuilt from `main` after every merge.
 
 Q-Vault collects T1, T2, quality factors and loss tangents from the superconducting-qubit literature. Each number comes with how the device was made, how it was measured, and **the exact page, table or figure it came from**. That context is what lets results from different labs, materials and years be compared fairly, and lets anyone check a number against its source.
 
-Q-Vault is part of the NSF **MARQUIS** Quantum Leap Challenge Institute (RC2c, hosted at Dartmouth). This is the Year-1 version, built from published papers. Data from MARQUIS testbeds and groups will enter the same way later.
+**Why it exists.** Q-Vault's goal is to encourage open-source, transparent scientific research. Every number names the paper version, table or figure it came from; every record, script and page of the website is in this repository; and the code and data are free to reuse (see [License](#license)). Anyone can check a value, reuse it, or propose a correction.
+
+Q-Vault is part of the NSF **MARQUIS** Quantum Leap Challenge Institute (Manufacturable and Resilient Superconducting Quantum Information Systems, [NSF award 2553633](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2553633)), and is developed at Dartmouth. This is the Year-1 version, built from published papers. Data from MARQUIS testbeds and groups will enter the same way later.
+
+### Feedback
+
+Comments, ideas, problems: **[send feedback](https://mvwf.github.io/MARQUIS_Q_VAULT/#/feedback)** ([open a feedback issue](https://github.com/mvwf/MARQUIS_Q_VAULT/issues/new?template=feedback.yml), or email [mattias.w.fitzpatrick@dartmouth.edu](mailto:mattias.w.fitzpatrick@dartmouth.edu?subject=Q-Vault%20feedback) for private feedback). A wrong number: [report it](https://mvwf.github.io/MARQUIS_Q_VAULT/#/report). A missing paper: [suggest it](https://mvwf.github.io/MARQUIS_Q_VAULT/#/suggest).
 
 ## What is in it
 
@@ -171,6 +177,22 @@ Nothing reaches the database without a pull request that a person approves.
 | [`ui/`](ui/) | Settings and saved questions for the Datasette query site |
 | [`.github/`](.github/) | Suggestion forms and the bots and checks that run on GitHub |
 | [`CLAUDE.md`](CLAUDE.md) | The curation rules, followed by people and by Claude Code alike |
+
+## License
+
+- **Code** (scripts, website, notebooks): [MIT](LICENSE).
+- **Data and documentation** (the records in `data/`, the generated tables, `bib/`, `logs/`, `schema/`, `docs/`): [CC BY 4.0](LICENSE-DATA.md). Reuse them freely with attribution to Q-Vault, and cite the original paper of each value you use.
+- How to cite Q-Vault: [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it).
+
+Q-Vault stores facts read from papers (numbers, process steps and where they appear), never the papers themselves or text copied from them.
+
+## Acknowledgement
+
+<img src="web/images/nsf-logo.png" alt="U.S. National Science Foundation" width="72" align="left">
+
+This material is based upon work supported by the U.S. National Science Foundation under Award No. [2553633](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2553633) (QLCI: Manufacturable and Resilient Superconducting Quantum Information Systems, MARQUIS). Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.
+
+<br clear="left">
 
 ## For developers
 

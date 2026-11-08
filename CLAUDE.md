@@ -1,7 +1,7 @@
 # CLAUDE.md, instructions for Claude Code working in Q-Vault
 
 Q-Vault is the open, curated database of superconducting-circuit coherence data for the NSF MARQUIS
-institute (RC2c, led by Mattias Fitzpatrick, Dartmouth). It links how a device was made to how it
+institute (NSF award 2553633; Q-Vault is led by Mattias Fitzpatrick, Dartmouth). It links how a device was made to how it
 performed and how that performance was measured. Read `HANDOFF.md` first for the current state,
 then `docs/QVAULT_DESIGN.md` for the full design. The schema is in `schema/schema.md` and
 `schema/vocab.yaml`.

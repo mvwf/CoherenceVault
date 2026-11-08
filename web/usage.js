@@ -75,7 +75,7 @@
   // into the address bar, can be sent. Each key has its own list.
   const ENUMS = {
     tab: ["effects", "groups", "setups", "intake", "curation", "versions"], style: ["strip", "ecdf"], scope: ["pinned", "all"],
-    kind: ["all", "qubits", "resonators", "transmon", "fluxonium", "t1", "ramsey", "echo", "s21"], weight: ["paper", "device"],
+    kind: ["all", "qubits", "resonators", "transmon", "fluxonium", "t1", "ramsey", "echo", "s21"], weight: ["paper", "all"],
     src: ["best", "all", "median"], jj: ["dolan", "manhattan", "overlap"], flag: ["1"], action: ["zoom", "unzoom", "legend", "pick"],
     section: ["loss", "dephasing", "purcell", "tls", "fluct", "progress", "hunt"], file: ["csv", "json", "bib", "sqlite", "yaml", "ipynb", "py", "zip", "txt", "other"],
     result: ["paper", "device", "page", "part", "material", "person", "place", "other"], saved: [], lab: ["resonator", "qubit-simulator", "fridge-noise"],

@@ -107,11 +107,14 @@ function phLoss(by) {
   const qs = rows.map(r => P.qFromT1(+r.T1_us, +r.f01_GHz));
   const qSlider = phLogSlider("Line of constant Q (or click the chart)", 1e4, 1e8, st.q, phSci, v => { st.q = v; draw(); }, "Every qubit on this line has the same quality factor, and so the same loss tangent. Click anywhere on the chart to put the line through that point.");
   const medQ = P.median(qs);
-  // Within each paper with at least five qubits: does T1 fall with frequency?
+  // The test of a frequency-independent loss tangent: a constant tan δ means Q, not T1, is flat in frequency. A falling T1
+  // fits almost any loss model, so the test uses Q = 2πf01·T1, within each paper (same fabrication), for transmons only
+  // (fluxonium and flux qubits relax through other channels and do not follow one tan δ). |ρ| below 0.3 counts as flat.
   const perPaper = {};
-  rows.forEach(r => (perPaper[r.citekey] ||= []).push(r));
-  const within = Object.entries(perPaper).filter(([, v]) => v.length >= 5).map(([k, v]) => ({ k, s: QVAnalyze.spearman(v.map(r => +r.f01_GHz), v.map(r => +r.T1_us)) })).filter(x => x.s && Number.isFinite(x.s.rho));
-  const falling = within.filter(x => x.s.rho < 0).length;
+  rows.filter(r => r.type === "transmon").forEach(r => (perPaper[r.citekey] ||= []).push(r));
+  const within = Object.entries(perPaper).filter(([, v]) => v.length >= 5).map(([k, v]) => ({ k, s: QVAnalyze.spearman(v.map(r => +r.f01_GHz), v.map(r => P.qFromT1(+r.T1_us, +r.f01_GHz))) })).filter(x => x.s && Number.isFinite(x.s.rho));
+  const FLAT = 0.3, flat = within.filter(x => Math.abs(x.s.rho) < FLAT), qFalls = within.filter(x => x.s.rho <= -FLAT), qRises = within.filter(x => x.s.rho >= FLAT);
+  const nonTransmon = rows.filter(r => r.type !== "transmon").length;
   const draw = () => {
     const fs = rows.map(r => +r.f01_GHz), flo = Math.min(...fs) * 0.9, fhi = Math.max(...fs) * 1.1;
     const pts = rows.map(r => {
@@ -127,11 +130,11 @@ function phLoss(by) {
       logx: fhi / flo > 30, logy: true, height: 340,
       readout: (f, y) => `Q here ${phSci(st.axis === "T1" ? P.qFromT1(y, f) : y)}`,
       onPick: (f, y) => { st.q = Math.min(1e8, Math.max(1e4, st.axis === "T1" ? P.qFromT1(y, f) : y)); qSlider.set(st.q); draw(); } }),
-    phNote("Click anywhere on the chart to put the line through that point; hover a dot to join it to the other qubits of its paper. Each dot is one qubit with a stored T1 and f01. Grey dashed lines are Q = 10⁵, 10⁶ and 10⁷. Q is computed here, never stored."));
+    phNote(`Click anywhere on the chart to put the line through that point; hover a dot to join it to the other qubits of its paper. Each dot is one qubit with a stored T1 and f01. Grey dashed lines are Q = 10⁵, 10⁶ and 10⁷. Q is computed here, never stored. ${nonTransmon ? `${nonTransmon} fluxonium and flux-qubit points are shown for context: they relax through other channels and do not follow one loss tangent (colour by device type to see them).` : ""}`));
     const above = qs.filter(q => q >= st.q).length;
     stats.replaceChildren(phStats([[`${above} of ${qs.length}`, `qubits (${phPct(above / qs.length)}) have Q above ${phSci(st.q)}`],
       [phSci(medQ), "median Q of all these qubits"], [phSci(1 / medQ), "median effective loss tangent 1/Q"],
-      within.length ? [`${falling} of ${within.length}`, "papers with 5 or more qubits where T1 falls as f01 rises (Spearman ρ < 0)"] : null]));
+      within.length ? [`${flat.length} of ${within.length}`, `transmon papers (5 or more qubits) where Q is flat in f01 (|ρ| < ${FLAT}), as a constant loss tangent predicts`] : null]));
   };
   const controls = h("div.ph-controls.filters", {},
     qSlider,
@@ -146,10 +149,11 @@ function phLoss(by) {
       "and switch the axis to Q to take the frequency out."),
     phPredict("loss", "What is the median quality factor Q = 2πf01·T1 of the qubits in Q-Vault?",
       ["below 10⁵", "10⁵ to 10⁶", "10⁶ to 10⁷", "above 10⁷"], P.bucketOf(medQ, buckets),
-      () => `The median is ${phSci(medQ)} over ${qs.length} qubits, an effective loss tangent of ${phSci(1 / medQ)}. Bulk sapphire and silicon have tan δ near 10⁻⁸ or below, so most of the loss comes from surfaces and interfaces, junctions and packaging.`,
-      h("div", {}, controls, chartBox, stats)),
-    within.length ? phNote(`Papers where T1 falls with frequency: ${within.filter(x => x.s.rho < 0).map(x => sourceLabel(x.k)).join(", ") || "none"}. `,
-      `Rises or is flat: ${within.filter(x => x.s.rho >= 0).map(x => sourceLabel(x.k)).join(", ") || "none"}. Within one paper the fabrication is the same, so this is the cleanest test of a frequency-independent loss tangent.`) : "");
+      () => `The median is ${phSci(medQ)} over ${qs.length} qubits, an effective loss tangent of ${phSci(1 / medQ)}. This 1/Q lumps every loss channel together: dielectric loss at surfaces and interfaces, which is likely the largest for most transmons (bulk sapphire is near 10⁻⁸ or below, bulk silicon around 10⁻⁷ at low power), but also Purcell decay, quasiparticles and radiation.`,
+      h("div", {}, controls, chartBox, stats,
+        within.length ? phNote(`Within each transmon paper (same fabrication), how Q = 2πf01·T1 varies with f01: flat (|ρ| < ${FLAT}) in ${flat.map(x => sourceLabel(x.k)).join(", ") || "none"}; `,
+          `falls in ${qFalls.map(x => sourceLabel(x.k)).join(", ") || "none"}; rises in ${qRises.map(x => sourceLabel(x.k)).join(", ") || "none"}. `,
+          "A constant loss tangent predicts a flat Q. Where Q still falls with frequency, the qubits on one chip probably differ in more than frequency (pad geometry, participation, coupling to TLS or to the readout). Switch the axis to Q to see it.") : "")));
   return box;
 }
 
@@ -170,8 +174,13 @@ function phDephasing(by) {
     const pick = st.kind === "echo" ? [["T2E_us", "echo", echo]] : st.kind === "ramsey" ? [["T2R_us", "Ramsey", ramsey]] : [["T2E_us", "echo", echo], ["T2R_us", "Ramsey", ramsey]];
     const mk = (r, c, name) => {
       const t1 = +r.T1_us, t2 = +r[c], tp = P.tphi(t1, t2);
-      return { x: t1, y: t2, sel: selKey(r.citekey, r.device_id), group: st.kind === "both" ? name : PH_COLOR_BY[st.by][1](r),
-        tip: paramTip(r, ["T1_us", c]) + `<br><span class="tip-model">T2/2T1 = ${esc(phN(t2 / 2 / t1, 3))}, Tφ = ${Number.isFinite(tp) ? esc(phN(tp, 3)) + " µs" : "none measurable (T2 at or above 2T1)"}</span>` };
+      // A T2 above 2T1 is impossible for one measurement. It comes from pairing values measured at different times or
+      // with different statistics (a time-averaged T1 with a single T2), or from a value the paper itself doubts. Such
+      // points are drawn hollow and say so, never hidden.
+      const over = t2 > 2 * t1 * 1.02;
+      return { x: t1, y: t2, sel: selKey(r.citekey, r.device_id), group: st.kind === "both" ? name : PH_COLOR_BY[st.by][1](r), hollow: over,
+        tip: paramTip(r, ["T1_us", c]) + `<br><span class="tip-model">T2/2T1 = ${esc(phN(t2 / 2 / t1, 3))}, Tφ = ${Number.isFinite(tp) ? esc(phN(tp, 3)) + " µs" : "none measurable (T2 at or above 2T1)"}</span>` +
+          (over ? `<br><b>Above the 2T1 limit:</b> these two stored values cannot come from one measurement. Check the record's notes: the values may come from different statistics or cooldowns, or the paper may flag them.` : "") };
     };
     const pts = pick.flatMap(([c, name, list]) => list.map(r => mk(r, c, name)));
     const t1s = pts.map(p => p.x), lo = Math.min(...t1s) * 0.8, hi = Math.max(...t1s) * 1.25;
@@ -182,7 +191,7 @@ function phDephasing(by) {
     chartBox.replaceChildren(plot({ layers, xlabel: "T1 (µs)", ylabel: "T2 (µs)", logx: true, logy: true, height: 340,
       readout: (t1, t2) => { const tp = P.tphi(t1, t2); return t2 > 2 * t1 ? "above the 2T1 limit" : `Tφ here ${Number.isFinite(tp) ? phN(tp, 3) + " µs" : "∞"}`; },
       onPick: (t1, t2) => { const tp = P.tphi(t1, t2); if (Number.isFinite(tp)) { st.tphi = Math.min(1e5, Math.max(1, tp)); tSlider.set(st.tphi); draw(); } } }),
-      phNote("The accent curve is 1/T2 = 1/2T1 + 1/Tφ for the Tφ you set: qubits on it share that pure dephasing time. Under the curve, dephasing is worse; above it, better."));
+      phNote(`The accent curve is 1/T2 = 1/2T1 + 1/Tφ for the Tφ you set: qubits on it share that pure dephasing time. Under the curve, dephasing is worse; above it, better. ${pts.some(p => p.hollow) ? `Hollow points (${pts.filter(p => p.hollow).length}) sit above the 2T1 limit: their T1 and T2 cannot be from one measurement (see their tooltips). ` : ""}${st.kind === "both" ? "With both kinds shown, colour marks echo against Ramsey, so the colour-by choice applies when one kind is shown." : ""}`));
     const cdf = pick.map(([c, name, list], i) => ({ type: "line", label: `${name} (${list.length})`, color: SERIES_COLORS[i], width: 2,
       points: P.ecdf(list.map(r => ratio(r, c))) }));
     cdfBox.replaceChildren(plot({ layers: [...cdf, { type: "line", label: "the 2T1 limit", color: "var(--text)", dash: "3 4", width: 1, points: [{ x: 1, y: 0 }, { x: 1, y: 1 }] }],
@@ -201,7 +210,8 @@ function phDephasing(by) {
     h("p", {}, "A qubit's superposition decays for two reasons: energy relaxation (T1) and random wandering of its frequency, pure dephasing (Tφ). ",
       "Together ", h("b", {}, "1/T2 = 1/2T1 + 1/Tφ"), ", so T2 can never exceed 2T1. A Ramsey experiment (T2R) feels all frequency noise. ",
       "An echo (T2E) flips the qubit halfway and cancels noise slower than the sequence, so the gap between echo and Ramsey shows how much of the noise is slow, ",
-      "such as flux noise or charge-parity switching."),
+      "such as flux noise or charge-parity switching. ",
+      "The sum of rates assumes exponential decays; under 1/f noise a Ramsey decay is often Gaussian, and papers fit it in different ways, so compare T2 values from different papers with care."),
     phPredict("dephasing", "What fraction of qubits have an echo T2 that reaches at least 80 % of the 2T1 limit?",
       ["fewer than a quarter", "a quarter to 60 %", "more than 60 %"], P.bucketOf(fracE, [{ hi: 0.25 }, { lo: 0.25, hi: 0.6 }, { lo: 0.6 }]),
       () => `${phPct(fracE)} of ${echo.length} echo values reach 80 % of 2T1. Even with an echo, most qubits keep measurable pure dephasing.${both.length ? ` On the ${both.length} qubits with both, the echo lengthens T2 by a median ${phN(gain, 2)}×, a sign that much of the frequency noise is slow.` : ""}`,
@@ -222,7 +232,7 @@ function phPurcell() {
     const t1p = P.purcellT1(st.g, st.delta, st.kappa);
     // Dispersive shift of a transmon below its resonator (Koch et al. 2007): chi = g^2/D * alpha/(D + alpha), D = f_q - f_r.
     const D = -st.delta, chi = st.g ** 2 / D * st.alpha / (D + st.alpha);
-    calcOut.replaceChildren(phStats([[`${phN(t1p, 3)} µs`, "Purcell limit T1 = (Δ/g)² / 2πκ"], [`${phN(Math.abs(chi), 3)} MHz`, "dispersive shift |χ|/2π (half the g-e shift)"],
+    calcOut.replaceChildren(phStats([[`${phN(t1p, 3)} µs`, "Purcell limit T1 = (Δ/g)² / κ, with κ = 2π × the linewidth κ/2π"], [`${phN(Math.abs(chi), 3)} MHz`, "dispersive shift |χ|/2π (half the g-e shift)"],
       [phN(2 * Math.abs(chi) / st.kappa, 2), "2χ / κ (readout is fastest near 1)"], [`${phN(1 / (2 * Math.PI * st.kappa) * 1e3, 3)} ns`, "resonator ring-down 1/κ"]]));
     if (!rows.length) { chartBox.replaceChildren(h("p.muted", {}, "No qubit has both a T1 and a stated Purcell limit yet.")); return; }
     const pts = rows.map(r => ({ x: +r.T1_purcell_us, y: +r.T1_us, group: sourceLabel(r.citekey), sel: selKey(r.citekey, r.device_id),
@@ -233,11 +243,11 @@ function phPurcell() {
       { type: "line", label: "T1 = Purcell limit", color: "var(--text)", width: 1.5, points: [{ x: lo, y: lo }, { x: hi, y: hi }] },
       { type: "line", label: "your design's limit", color: "var(--accent)", width: 2.5, points: [{ x: t1p, y: Math.min(...ys) * 0.8 }, { x: t1p, y: Math.max(...ys) * 1.2 }] }],
     xlabel: "Purcell limit stated by the paper (µs)", ylabel: "measured T1 (µs)", logx: true, logy: true, height: 320, readout: (x, y) => `T1 / limit ${phPct(y / x)}` }),
-    phNote("No point can sit above the black line. A point close under it is limited by its readout; far under it, something else limits T1."));
+    phNote(`Points should not sit above the diagonal line, where T1 equals its Purcell limit. ${pts.filter(p => p.y > p.x * 1.02).length ? `${pts.filter(p => p.y > p.x * 1.02).length} does: a stated limit is itself an estimate from the circuit model, and the paper may explain why it is exceeded (see the point's tooltip and the consistency checks on the Parameters page). ` : ""}A point close under the line is limited by its readout; far under it, something else limits T1.`));
   };
   const s = (key, label, lo, hi, step, unit, help) => phLinSlider(label, lo, hi, step, st[key], v => `${phN(v, 4)} ${unit}`, v => { st[key] = v; draw(); }, help);
   const calc = h("div.ph-controls.filters", {},
-    s("g", "Coupling g/2π", 5, 300, 1, "MHz", "Qubit-resonator coupling"), s("delta", "Detuning |f_r − f_q|", 100, 4000, 10, "MHz", "Resonator above the qubit"),
+    s("g", "Coupling g/2π", 5, 300, 1, "MHz", "Qubit-resonator coupling"), s("delta", "Detuning f_r − f_q (qubit below the resonator)", 100, 4000, 10, "MHz", "The χ shown assumes the qubit sits below its readout resonator, the usual layout"),
     s("kappa", "Resonator linewidth κ/2π", 0.1, 20, 0.1, "MHz", "How fast the readout resonator leaks to the line"), s("alpha", "Anharmonicity α/2π", -400, -50, 5, "MHz", "Transmon anharmonicity"));
   draw();
   box.append(
@@ -287,7 +297,7 @@ function phTLS() {
     if (!r) { fitOut.replaceChildren(h("p.muted", {}, "Needs at least three points.")); return; }
     Object.assign(st, { qtls0: r.qtls0, qother: r.qother, nc: r.nc, beta: r.beta });
     ["qtls0", "qother", "nc", "beta"].forEach(k => sliders[k].set(st[k]));
-    fitOut.replaceChildren(phNote(`Least-squares fit in log Q to ${r.n} points, at the temperature and frequency set above (the series does not store them): Q_TLS0 ${phSci(r.qtls0)}, Q_other ${phSci(r.qother)}, n_c ${phN(r.nc, 3)}, β ${phN(r.beta, 2)}, rms residual ${phN(r.rms, 2)} decades. Computed here, not a value from the paper.`));
+    fitOut.replaceChildren(phNote(`Least-squares fit in log Q to ${r.n} points, at the temperature and frequency set above (the series does not store them): Q_TLS0 ${phSci(r.qtls0)}, Q_other ${phSci(r.qother)}, n_c ${phN(r.nc, 3)}, β ${phN(r.beta, 2)}, rms residual ${phN(r.rms, 2)} decades. Computed here, not a value from the paper.${r.beta < 0.4 ? " A β well below 0.5 means the simple model of independent TLS does not describe this curve well (interacting TLS give a weaker power dependence), so read the numbers as a description, not an explanation." : ""}`));
     draw();
   };
   draw();
@@ -303,8 +313,8 @@ function phTLS() {
   });
   const pairs = Object.keys(tls).filter(k => other[k]).map(k => ({ t: tls[k], o: other[k] }));
   const tlsWins = pairs.filter(p => +p.t.value < +p.o.value).length;
-  const pairChart = pairs.length ? plot({ layers: [...phDotLayers(pairs.map(p => ({ x: +p.o.value, y: +p.t.value, group: words(phDev(p.t).type || "") || "resonator", sel: selKey(p.t.citekey, p.t.device_id),
-    tip: `<b>${esc(sourceLabel(p.t.citekey))} · ${esc(p.t.device_id)} · ${esc(p.t.label)}</b><br>Q_TLS0 ${esc(phSci(+p.t.value))}, Q_other ${esc(phSci(+p.o.value))}<br><span class="tip-muted">${esc(p.t.data_location)}</span>` }))),
+  const pairChart = pairs.length ? plot({ layers: [...phDotLayers(pairs.map(p => ({ x: +p.o.value, y: +p.t.value, group: words(phDev(p.t).type || "") || "resonator", sel: selKey(p.t.citekey, p.t.device_id), hollow: +p.o.value > 1e9,
+    tip: `<b>${esc(sourceLabel(p.t.citekey))} · ${esc(p.t.device_id)} · ${esc(p.t.label)}</b><br>Q_TLS0 ${esc(phSci(+p.t.value))}, Q_other ${esc(phSci(+p.o.value))}<br><span class="tip-muted">${esc(p.t.data_location)}</span>${+p.o.value > 1e9 ? "<br>Q_other above 10⁹: the fit barely constrains it, read it as a lower bound." : ""}` }))),
     { type: "line", label: "equal: TLS and other losses the same size", color: "var(--text)", width: 1.5, points: (() => { const v = pairs.flatMap(p => [+p.t.value, +p.o.value]); const lo = Math.min(...v) * 0.7, hi = Math.max(...v) * 1.4; return [{ x: lo, y: lo }, { x: hi, y: hi }]; })() }],
   xlabel: "Q_other (power-independent loss)", ylabel: "Q_TLS0 (TLS loss at low power)", logx: true, logy: true, height: 300 }) : h("p.muted", {}, "No resonator stores both Q_TLS0 and Q_other yet.");
 
@@ -320,7 +330,7 @@ function phTLS() {
       ...Object.values(sliders), h("button", { type: "button", onclick: fit }, "Fit the model to the points")), fitOut, chartBox)) : h("p.muted", {}, "No Qi against photon number sweep is stored yet."),
     h("h3", {}, "Which loss dominates at low power?"),
     pairChart,
-    pairs.length ? phNote(`${tlsWins} of ${pairs.length} resonators (${phPct(tlsWins / pairs.length)}) have Q_TLS0 below Q_other, so TLS are their largest loss at single-photon power. Both values are fits the papers report.`) : "");
+    pairs.length ? phNote(`${tlsWins} of ${pairs.length} resonators (${phPct(tlsWins / pairs.length)}) have Q_TLS0 below Q_other, so TLS are their largest loss at single-photon power. Both values are fits the papers report. Hollow points have Q_other above 10⁹, which the fits barely constrain: read those as lower bounds.`) : "");
   return box;
 }
 

@@ -122,7 +122,11 @@ function hStrip(rows, { xlabel = "", log = null, labelW = 240 } = {}) {
         }, true);
         c.addEventListener("keydown", e => { if (e.key === "Enter") { e.stopImmediatePropagation(); pointMenu(null, p.sel, c); } }, true);
       }
-      else if (p.selMany) items.push(...p.selMany.map(k => ({ x: X(p.v), y: Number(c.getAttribute("cy")), key: k })));
+      else if (p.selMany) {
+        items.push(...p.selMany.map(k => ({ x: X(p.v), y: Number(c.getAttribute("cy")), key: k })));
+        c.dataset.selMany = [...new Set(p.selMany)].join(" ");   // a paper's dot lights up when any of its devices is selected
+        c.addEventListener("click", e => { e.stopImmediatePropagation(); e.preventDefault(); QVSel.toggle([...new Set(p.selMany)]); }, true);
+      }
       g.append(c);
     });
     // The median goes on top of the dots, so it stays visible in a dense group.
@@ -405,6 +409,7 @@ const GROUP_BY = {
   fab_patterning_etch: ["Base-metal etch", d => [words(d.fab_patterning_etch)]],
   fab_substrate_preparation: ["Substrate preparation (each step)", d => QVAnalyze.tags(d.fab_substrate_preparation).map(words)],
   fab_post_treatment_steps: ["After patterning (each step)", d => QVAnalyze.tags(d.fab_post_treatment_steps).map(words)],
+  fab_junction_method: ["Junction method", d => [words(String(d.fab_junction_method || d.junction_method || "").toLowerCase())]],
   fab_junction_lithography: ["Junction lithography", d => [words(d.fab_junction_lithography)]],
   fab_junction_deposition: ["Junction deposition", d => [words(d.fab_junction_deposition)]],
   qubit_capacitor_geometry: ["Capacitor geometry", d => [words(d.qubit_capacitor_geometry)]],
@@ -416,7 +421,7 @@ const GROUP_BY = {
   year: ["Year (5-year bins)", d => [yearBin(QV.sourceMap[d.citekey]?.year)]],
 };
 // The table column behind each grouping, for the Python export (the page tidies some names, the column holds them as stored).
-const GROUP_COLUMN = { metal: "base_metal", substrate: "substrate", type: "type", architecture: "architecture", junction_stack: "junction_stack",
+const GROUP_COLUMN = { fab_junction_method: "fab_junction_method", metal: "base_metal", substrate: "substrate", type: "type", architecture: "architecture", junction_stack: "junction_stack",
   fab_base_film_deposition: "fab_base_film_deposition", dep_temp: "fab_base_film_deposition_temp_C", fab_patterning_lithography: "fab_patterning_lithography",
   fab_patterning_etch: "fab_patterning_etch", fab_substrate_preparation: "fab_substrate_preparation", fab_post_treatment_steps: "fab_post_treatment_steps",
   fab_junction_lithography: "fab_junction_lithography", fab_junction_deposition: "fab_junction_deposition", qubit_capacitor_geometry: "qubit_capacitor_geometry",
@@ -439,7 +444,11 @@ function groupsTab(box, state, redraw) {
     .map(({ r, label }) => {
       const d = devMap[`${r.citekey}|${r.device_id}`] || {};
       return { v: qVal(q, r.value_si), paper: r.citekey, dev: r.device_id, label, r, groups: GROUP_BY[by][1]({ ...d, citekey: r.citekey }).filter(Boolean) };
-    }).filter(x => x.v > 0);
+    }).filter(x => x.v > 0)
+    // Qubit coherence compared with qubits: resonators and cavities report T1-like lifetimes on another scale.
+    .filter(x => state.allTypes === "1" || !/^(T1|T2R|T2E|T2|T2CPMG|T2DD)$/.test(q) || QUBIT_TYPES().includes((devMap[`${x.paper}|${x.dev}`] || {}).type));
+  // Each paper counts once by default, so one paper with many qubits cannot set the order of the groups.
+  if (state.weight !== "all") state.weight = "paper";
   let groups = QVAnalyze.grouped(rows, { perPaper: state.weight === "paper" });
   if (!state.showNS) groups = groups.filter(g => g.group !== "not stated");
   const lower = QVAnalyze.LOWER_IS_BETTER.includes(q);
@@ -462,8 +471,9 @@ function groupsTab(box, state, redraw) {
       h("label", {}, "Quantity ", opt("q", quantities.sort().map(k => [k, k]), q)),
       h("label", {}, "Group by ", opt("by", Object.entries(GROUP_BY).map(([k, v]) => [k, v[0]]), by)),
       h("label", {}, "Values ", opt("src", [["qubits", "every qubit in the tables"], ["typical", "headline median or mean"], ["best", "headline best"]], src)),
-      src === "qubits" ? h("div.chips", {}, [["", "Every value"], ["paper", "One per paper"]].map(([k, label]) =>
-        h("button.chip", { type: "button", "aria-pressed": (state.weight || "") === k ? "true" : "false", title: k ? "Each paper counts once, with the median of its values in the group" : "", onclick: () => { state.weight = k; redraw(); } }, label))) : null,
+      src === "qubits" ? h("div.chips", {}, [["paper", "One per paper"], ["all", "Every value"]].map(([k, label]) =>
+        h("button.chip", { type: "button", "aria-pressed": state.weight === k ? "true" : "false", title: k === "paper" ? "Each paper counts once, with the median of its values in the group (the default, so one prolific paper cannot set the order)" : "Every qubit counts once: papers with many qubits dominate", onclick: () => { state.weight = k; redraw(); } }, label))) : null,
+      /^(T1|T2R|T2E|T2|T2CPMG|T2DD)$/.test(q) ? h("label.chip.check", { title: "Resonators and 3D cavities report lifetimes on another scale" }, h("input", { type: "checkbox", checked: state.allTypes === "1", onchange: e => { state.allTypes = e.target.checked ? "1" : ""; redraw(); } }), " Include resonators and cavities") : null,
       h("label.chip.check", {}, h("input", { type: "checkbox", checked: state.showNS, onchange: e => { state.showNS = e.target.checked; redraw(); } }), " Show “not stated”")),
     hStrip(stripRows, { xlabel: `${q}${qUnit(q) ? ` (${qUnit(q)})` : ""}` }),
     h("p.small.muted", {}, `${rows.length} values from ${new Set(rows.map(r => r.paper)).size} papers. `,

@@ -443,7 +443,8 @@ route("sql", (main, _args, params) => {
   ta.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
   main.append(
     h("h1", {}, "SQL"),
-    h("p.muted", {}, "The whole database runs in your browser, so nothing is sent anywhere. The tables have the same names and columns as the command-line build and the Datasette site, so a query works in all three."),
+    h("p.muted", {}, "The whole database runs in your browser, so nothing is sent anywhere. The tables have the same names and columns as the command-line build and the Datasette site, so a query carries over (MEDIAN works here but not in stock sqlite3)."),
+    h("div.notice", {}, h("b", {}, "Mind the statistic. "), h("code", {}, "measurements_flat"), " holds each paper's headline values, which mix best, mean, median, time-averaged and single values (the ", h("code", {}, "statistic"), " column says which). A median or maximum across them compares unlike numbers. Filter on ", h("code", {}, "statistic"), ", or use ", h("code", {}, "series_points_flat WHERE kind = 'per_device'"), " for one value per qubit. To compare groups across papers with each paper counted once, use ", h("a", { href: "#/analyze?tab=groups" }, "Analyze, by fabrication choice"), "."),
     h("div.sql-layout", {},
       h("div", {},
         h("label", {}, "Saved queries ", h("select", { onchange: e => { if (e.target.value) { ta.value = QV.queries[e.target.value].sql; run(); } } },

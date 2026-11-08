@@ -26,7 +26,10 @@ function qublitzTarget(r) {
   if (!f01 || !t1 || !(QUBIT_TYPES() || []).includes(r.type)) return null;
   const q = new URLSearchParams({ f01: String(f01), t1: String(t1), qv: qbId(r.citekey, r.device_id, r.label) });
   const t2e = qbNum(r.T2E_us), t2r = qbNum(r.T2R_us);
-  if (t2r) { q.set("t2", String(t2r)); q.set("t2kind", "r"); } else if (t2e) { q.set("t2", String(t2e)); q.set("t2kind", "e"); }
+  // A T2 above 2T1 cannot come from one measurement (see the audit's t2_over_2t1), so it is not sent; Qublitz then uses
+  // its own default and says T2 was not loaded.
+  const ok = v => v && v <= 2 * t1 * 1.02;
+  if (ok(t2r)) { q.set("t2", String(t2r)); q.set("t2kind", "r"); } else if (ok(t2e)) { q.set("t2", String(t2e)); q.set("t2kind", "e"); }
   return { page: "qubit-simulator.html", query: q, title: "Open this qubit in the Qublitz Virtual Qubit Lab, with its f01, T1 and T2 loaded" };
 }
 

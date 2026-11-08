@@ -1015,3 +1015,7 @@ button.linklike { background: none; border: 0; padding: 0; color: var(--accent);
 .feedback-grid .panel p { overflow-wrap: anywhere; }
 .about-nsf { display: flex; gap: 16px; align-items: center; }
 .about-nsf img { width: 72px; height: 72px; flex: none; }
+.fl-section .fl-beam-dot { fill: none; stroke: #7fd3ff; stroke-width: 1.6; }
+.fl-section .fl-beam-dot.fill { fill: #7fd3ff; }
+.fl-section .fl-jj-outer { fill: none; stroke: var(--rx-gold, #f5b73c); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: .8; }
+.hstrip-median { pointer-events: none; }   /* the median mark must not cover the dots under it */

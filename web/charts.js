@@ -50,8 +50,9 @@ const QVSel = (() => {
   const listeners = [];
   function paint(root = document) {
     const any = set.size > 0;
-    root.querySelectorAll("[data-sel]").forEach(el => {
-      const on = set.has(el.dataset.sel);
+    root.querySelectorAll("[data-sel], [data-sel-many]").forEach(el => {
+      // data-sel-many: an element standing for several devices (a paper's dot), lit when any of them is selected.
+      const on = el.dataset.sel != null ? set.has(el.dataset.sel) : el.dataset.selMany.split(" ").some(k => set.has(k));
       el.classList.toggle("sel-on", any && on);
       el.classList.toggle("sel-off", any && !on);
     });

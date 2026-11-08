@@ -373,7 +373,10 @@ route("fablab", (main, _args, params) => {
     const counts = TALLY_COL[s.id] ? tally(TALLY_COL[s.id]).slice(0, 6) : [];
     // Previous / Next sit in a fixed row above the drawing, so they stay put while flipping through steps
     // (the text card below changes length from step to step).
-    const go = (d, which) => { step = Math.min(FL_STEPS.length - 1, Math.max(0, step + d)); drawProc(); const b = procBox.querySelector(`.fl-nav [data-nav="${which}"]`); (b && !b.disabled ? b : procBox.querySelector(".fl-nav button:not([disabled])"))?.focus({ preventScroll: true }); };
+    const go = (d, which) => { step = Math.min(FL_STEPS.length - 1, Math.max(0, step + d)); drawProc(); const b = procBox.querySelector(`.fl-nav [data-nav="${which}"]`); (b && !b.disabled ? b : procBox.querySelector(".fl-nav button:not([disabled])"))?.focus({ preventScroll: true });
+      // On a small screen the drawing that just changed can sit below the fold: bring it into view.
+      const cv = procBox.querySelector(".fl-canvas"), rc = cv?.getBoundingClientRect();
+      if (rc && (rc.bottom > innerHeight || rc.top < 0)) cv.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
     const nav = h("div.fl-nav", {},
       h("button.secondary", { type: "button", "data-nav": "prev", disabled: step === 0, onclick: () => go(-1, "prev") }, "← Previous"),
       h("span.fl-nav-pos", { "aria-live": "polite" }, `Step ${step + 1} of ${FL_STEPS.length}`),
@@ -423,7 +426,7 @@ route("fablab", (main, _args, params) => {
           ? [jjSlider("h", "Resist height h", 0.2, 1.5, 0.01, "µm"), jjSlider("theta", "Evaporation angle θ", 0, 70, 0.5, "°"), jjSlider("w1", "Trench 1 width", 0.05, 0.6, 0.005, "µm"), jjSlider("w2", "Trench 2 width", 0.05, 0.6, 0.005, "µm")]
           : [jjSlider("w1", "Bottom electrode width", 0.1, 2, 0.01, "µm"), jjSlider("w2", "Top electrode width", 0.1, 2, 0.01, "µm")])),
       geoOut,
-      h("p.small.muted", {}, `Q-Vault papers that use this method (${users.length}): `, ...users.slice(0, 18).flatMap((k, i) => [i ? ", " : "", paperLink(k)]), users.length > 18 ? " and more" : ""));
+      h("p.small.muted", {}, `Q-Vault papers that use this method (${users.length}): `, ...users.slice(0, 18).flatMap((k, i) => [i ? ", " : "", h("a", { href: `#/paper/${encodeURIComponent(k)}`, title: k }, sourceLabel(k))]), users.length > 18 ? " and more" : ""));
     drawGeo();
   }
   function drawGeo() {

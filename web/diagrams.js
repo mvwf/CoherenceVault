@@ -254,7 +254,7 @@ function setupCard(key, w, s, cur, rec) {
     h("header", {}, h("h3", {}, `${w.id} · ${(w.lines || []).map(l => l.label || ROLE_LABEL[l.role] || l.role).join(", ")}`),
       h("p.small.muted", {}, w.fridge || "Fridge not stated"), qublitzSetupLink(key, w)),
     h("p.small.muted.diagram-hint", {}, "Hover over, tap or tab to any part, plate or line to see what it is",
-      nModel ? `. A small dot marks the ${nModel} parts whose model or part number the paper gives.` : "."),
+      nModel ? `. A small dot marks the ${nModel} part${nModel === 1 ? "" : "s"} whose model or part number the paper gives.` : "."),
     h("div.cryostat-wrap", {}, diagram),
     h("div.setup-facts", {},
       h("dl.fab-dl", {}, facts.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)])),
@@ -572,7 +572,7 @@ route("setups", (main, _args, params) => {
   const measured = new Set(QV.meas.map(m => `${m.citekey}/${m.device_id}`));
   const wired = new Set(setups.flatMap(({ key, w }) => (w.devices || []).map(d => `${key}/${d}`)));
   const best = {};
-  QV.meas.filter(m => m.quantity === "T1").forEach(m => { const k = `${m.citekey}/${m.device_id}`; if (!best[k] || +m.value_si > +best[k].value_si) best[k] = m; });
+  QV.meas.filter(m => m.quantity === "T1" && QUBIT_TYPES().includes(m.type)).forEach(m => { const k = `${m.citekey}/${m.device_id}`; if (!best[k] || +m.value_si > +best[k].value_si) best[k] = m; });
   const rows = setups.map(({ key, w }) => {
     const lines = w.lines || [];
     const inputs = lines.filter(l => !OUTPUT_ROLES.includes(l.role));
@@ -582,7 +582,7 @@ route("setups", (main, _args, params) => {
     const solo = (w.devices || []).filter(d => setups.filter(x => x.key === key && (x.w.devices || []).includes(d)).length === 1);
     const t1 = solo.map(d => best[`${key}/${d}`]).filter(Boolean).sort((a, b) => b.value_si - a.value_si)[0];
     return { citekey: key, setup: w.id, devices: (w.devices || []).join(" "), fridge: w.fridge || "",
-      att: inputs.map(l => `${l.label || ROLE_LABEL[l.role]}: ${l.stated_attenuation_dB != null ? fmt(l.stated_attenuation_dB) + " dB stated" : "Σ " + fmt(lineAttenuation(l)) + " dB"}`).join(", "),
+      att: inputs.map(l => `${l.label || ROLE_LABEL[l.role]}: ${l.stated_attenuation_dB != null ? fmt(l.stated_attenuation_dB) + " dB stated" : (l.parts || []).some(p => p.part === "attenuator" && p.dB > 0) ? "Σ " + fmt(lineAttenuation(l)) + " dB" : "no attenuators listed"}`).join(", "),
       isolators: outs.flatMap(l => l.parts || []).filter(p => ["isolator", "circulator"].includes(p.part) && !p.optional).reduce((a, p) => a + (p.count || 1), 0),
       amps: amps.join(" → ") || "", shielding: (w.shielding || []).map(words).join(", "),
       t1: t1 ? `${t1.qualifier || ""}${fmt(t1.value)} ${t1.unit}` : solo.length < (w.devices || []).length ? "device in several setups" : "" };
@@ -619,7 +619,7 @@ route("setups", (main, _args, params) => {
     rows.length ? table(rows, [
       ["citekey", "Paper", r => h("span", {}, paperLink(r.citekey), h("br"), h("small.muted", {}, sourceLabel(r.citekey)))],
       ["setup", "Setup"], ["devices", "Devices"], ["fridge", "Fridge"], ["att", "Input attenuation"],
-      ["isolators", "Isolators on output"], ["amps", "Amplifiers"], ["shielding", "Shielding"], ["t1", "Best T1 in it"]],
+      ["isolators", "Isolators on output"], ["amps", "Amplifiers"], ["shielding", "Shielding"], ["t1", "Best qubit T1 in it"]],
       { onRow: r => go(`paper/${r.citekey}`), limit: 15 }) : h("p.muted", {}, "No setups recorded yet."),
     h("p.small.muted", {}, "Σ sums the listed attenuators of a line, it is not stored. In SQL every part is a row of ",
       h("code", {}, "setup_parts"), "."),

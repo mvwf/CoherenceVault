@@ -33,7 +33,8 @@ function phDotLayers(points) {
   const layers = [];
   const others = points.filter(p => !top.includes(p.group));
   if (others.length) layers.push({ type: "dots", points: others, color: "var(--series-other)", label: top.length ? "Other" : (others[0].group || "all") });
-  top.forEach((g, i) => layers.push({ type: "dots", points: points.filter(p => p.group === g), color: SERIES_COLORS[i], label: `${g} (${counts[g]})` }));
+  const colors = groupColors(top);
+  top.forEach(g => layers.push({ type: "dots", points: points.filter(p => p.group === g), color: colors[g], label: `${g} (${counts[g]})` }));
   return layers;
 }
 const phLogSpace = (lo, hi, n = 48) => Array.from({ length: n }, (_, i) => 10 ** (Math.log10(lo) + (Math.log10(hi) - Math.log10(lo)) * i / (n - 1)));
@@ -130,7 +131,7 @@ function phLoss(by) {
       logx: fhi / flo > 30, logy: true, height: 340,
       readout: (f, y) => `Q here ${phSci(st.axis === "T1" ? P.qFromT1(y, f) : y)}`,
       onPick: (f, y) => { st.q = Math.min(1e8, Math.max(1e4, st.axis === "T1" ? P.qFromT1(y, f) : y)); qSlider.set(st.q); draw(); } }),
-    phNote(`Click anywhere on the chart to put the line through that point; hover a dot to join it to the other qubits of its paper. Each dot is one qubit with a stored T1 and f01. Grey dashed lines are Q = 10⁵, 10⁶ and 10⁷. Q is computed here, never stored. ${nonTransmon ? `${nonTransmon} fluxonium and flux-qubit points are shown for context: they relax through other channels and do not follow one loss tangent (colour by device type to see them).` : ""}`));
+    phNote(`${QV_TOUCH ? "Tap an empty spot on the chart to put the line through it; tap a dot to see its paper." : "Click anywhere on the chart to put the line through that point; hover a dot to join it to the other qubits of its paper."} Each dot is one qubit with a stored T1 and f01. Grey dashed lines are Q = 10⁵, 10⁶ and 10⁷. Q is computed here, never stored. ${nonTransmon ? `${nonTransmon} fluxonium and flux-qubit points are shown for context: they relax through other channels and do not follow one loss tangent (colour by device type to see them).` : ""}`));
     const above = qs.filter(q => q >= st.q).length;
     stats.replaceChildren(phStats([[`${above} of ${qs.length}`, `qubits (${phPct(above / qs.length)}) have Q above ${phSci(st.q)}`],
       [phSci(medQ), "median Q of all these qubits"], [phSci(1 / medQ), "median effective loss tangent 1/Q"],
@@ -539,7 +540,7 @@ function phHunt(by, params) {
   box.append(
     h("p", {}, "Pick any two quantities of the qubits in Q-Vault, stored or computed from stored values, and look for a pattern. ",
       "The page reports the trend over all papers together and inside each paper, because a trend across labs can come from how each lab works rather than from the physics. ",
-      "Hover a dot to join it to the other qubits of its paper, turn on each paper's own trend line, narrow the years, or drag a box with Zoom on to look closer."),
+      (QV_TOUCH ? "Tap a dot for its paper, turn on each paper's own trend line, narrow the years, or use Zoom to look closer." : "Hover a dot to join it to the other qubits of its paper, turn on each paper's own trend line, narrow the years, or drag a box with Zoom on to look closer.")),
     h("div.chips", {}, h("span.muted", {}, "Ideas: "), IDEAS.map(([a, b, t]) => h("button.chip", { type: "button", onclick: () => { st.x = a; st.y = b; draw(); } }, t))),
     h("div.ph-controls.filters", {}, h("label.ph-pick", {}, h("span", {}, "x"), pick("x")), h("label.ph-pick", {}, h("span", {}, "y"), pick("y")),
       h("button.secondary", { type: "button", onclick: () => { [st.x, st.y] = [st.y, st.x]; draw(); } }, "Swap axes"),

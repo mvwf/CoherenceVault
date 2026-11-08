@@ -42,7 +42,7 @@ function qublitzLink(r) {
 
 // A setup can go to the Fridge Noise Explorer when one of its drive lines lists at least one attenuator.
 function qublitzSetupLink(citekey, w) {
-  const lines = w.lines || [], ok = l => (l.parts || []).some(p => p.part === "attenuator");
+  const lines = w.lines || [], ok = l => (l.parts || []).some(p => p.part === "attenuator" && Number(p.dB) > 0);   // a modelled line needs a stated dB
   const idx = ["input", "readout_input", "drive", "flux"].map(role => lines.findIndex(l => l.role === role && ok(l))).find(i => i >= 0);
   if (idx == null) return null;
   // line is the 1-based line number, the `line` column of qvault_setup_parts.csv

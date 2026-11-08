@@ -37,7 +37,10 @@ function drawSelectionBar() {
     h("button.selbar-x", { type: "button", "aria-label": `Remove ${d.key} from the selection`, onclick: () => QVSel.remove(d.key) }, "×"))))) : null;
   bar.replaceChildren(list || "",
     h("div.selbar-row", {},
-      h("span.selbar-count", {}, h("i.selbar-dot"), h("b", {}, devs.length), ` device${devs.length === 1 ? "" : "s"} from ${papers} paper${papers === 1 ? "" : "s"} selected`),
+      // A device entry can hold many qubits or resonators, so the bar counts both.
+      h("span.selbar-count", {}, h("i.selbar-dot"), h("b", {}, devs.length), ` device entr${devs.length === 1 ? "y" : "ies"}`,
+        (() => { const n = QV.params.filter(r => QVSel.has(selKey(r.citekey, r.device_id))).length; return n ? ` (${n} qubit${n === 1 ? "" : "s"} or resonator${n === 1 ? "" : "s"})` : ""; })(),
+        ` from ${papers} paper${papers === 1 ? "" : "s"} selected`),
       h("button.link", { type: "button", "aria-expanded": selListOpen ? "true" : "false", onclick: () => { selListOpen = !selListOpen; drawSelectionBar(); } }, selListOpen ? "Hide list" : "List"),
       h("button.link", { type: "button", title: `Pin ${devs.length > CMP_MAX ? `the first ${CMP_MAX}` : "these devices"} and open Compare`, onclick: () => {
         if (devs.length > CMP_MAX) toast(`Compare holds ${CMP_MAX} devices, so the first ${CMP_MAX} were pinned.`);
@@ -81,3 +84,6 @@ window.addEventListener("load", drawSelectionBar);
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && QVSel.size() && !e.target.closest("input, textarea, select, [contenteditable]")) QVSel.clear();
 });
+
+// The selection list closes when the page changes, so it never covers the next page's controls.
+window.addEventListener("hashchange", () => { if (selListOpen) { selListOpen = false; drawSelectionBar(); } });

@@ -52,7 +52,7 @@ route("levels", (main, _args, params) => {
     const set = v => { st[key] = +v; num.value = v; rng.value = v; source = null; st.src = ""; update(); };
     rng.addEventListener("input", () => set(rng.value));
     num.addEventListener("change", () => set(num.value));
-    return h("label.lv-slider", { title: help }, h("span", {}, `${label}${unit ? " (" + unit + ")" : ""}`), rng, num);
+    return h("label.lv-slider", { title: help }, h("span", {}, `${label}${unit ? " (" + unit + ")" : ""}`), rng, num, help ? h("small.lv-help", {}, help) : null);
   };
   const drawControls = () => {
     const pick = h("select", { "aria-label": "Load a device from Q-Vault" },
@@ -88,17 +88,19 @@ route("levels", (main, _args, params) => {
       const s = QVLevels.transmonSummary(st.EJ, st.EC);
       const E = QVLevels.transmonLevels(st.EJ, st.EC, st.ng, 5);
       parts.push(h("div.stats", {},
-        tile(`${fmt(E[1] - E[0], 4)} GHz`, `f01 at ng = ${fmt(st.ng)}`, "Lowest transition at the chosen offset charge"),
-        tile(`${fmt((E[2] - E[1] - (E[1] - E[0])) * 1e3, 4)} MHz`, "anharmonicity α = f12 − f01"),
-        tile(fmt(st.EJ / st.EC, 4), "EJ / EC", "Above about 20 the qubit is a transmon, below it a Cooper-pair box"),
-        tile(`${fmt(s.chargeDispersion01 * 1e3, 3)} MHz`, "charge dispersion of f01", "How far f01 moves as ng goes from 0 to 0.5. It falls exponentially with √(8EJ/EC)"),
-        tile(`${fmt(s.f01_approx, 4)} GHz`, "√(8EJEC) − EC", "The transmon approximation of f01 (Koch et al. 2007), for comparison")));
+        // Four significant figures for the spectrum, three for the dispersion: more digits than that mean nothing here.
+        tile(`${fmt(E[1] - E[0], 2)} GHz`, `f01 at ng = ${fmt(st.ng)}`, "Lowest transition at the chosen offset charge"),
+        tile(`${fmt((E[2] - E[1] - (E[1] - E[0])) * 1e3, 2)} MHz`, "anharmonicity α = f12 − f01"),
+        tile(fmt(st.EJ / st.EC, 1), "EJ / EC", "Above about 20 the qubit is a transmon, below it a Cooper-pair box"),
+        tile(`${fmt(s.chargeDispersion01 * 1e3, 1)} MHz`, "charge dispersion of f01", "How far f01 moves as ng goes from 0 to 0.5. It falls exponentially with √(8EJ/EC)"),
+        st.EJ / st.EC >= 20 ? tile(`${fmt(s.f01_approx, 2)} GHz`, "√(8EJEC) − EC", "The transmon approximation of f01 (Koch et al. 2007), for comparison")
+          : tile("not valid here", "√(8EJEC) − EC", "The transmon approximation holds only for EJ/EC above about 20; below that, use the full model above")));
       // Levels against offset charge.
       const ngs = Array.from({ length: 101 }, (_, i) => i / 100);
       const sweep = ngs.map(ng => QVLevels.transmonLevels(st.EJ, st.EC, ng, 5));
       const ref = Math.min(...sweep.map(x => x[0]));
       parts.push(h("div.lv-charts", {},
-        h("figure.panel.lv-chart", {}, h("figcaption", {}, h("b", {}, "Levels against offset charge"), h("br"), h("small.muted", {}, "Flat bands mean the qubit ignores charge noise. Drag EJ/EC down to see the Cooper-pair box.")),
+        h("figure.panel.lv-chart", {}, h("figcaption", {}, h("b", {}, "Levels against offset charge"), h("br"), h("small.muted", {}, "Flat bands mean the qubit ignores charge noise. Lower EJ (or raise EC) to bring EJ/EC down and see the Cooper-pair box.")),
           plot({ xlabel: "offset charge ng (2e)", ylabel: "energy E − E0,min (GHz)", height: 300, aspect: 600, legend: true,
             layers: [0, 1, 2, 3, 4].map(i => ({ type: "line", color: levelColors[i], label: `level ${i}`, points: ngs.map((ng, j) => ({ x: ng, y: sweep[j][i] - ref })) }))
               .concat([{ type: "dots", color: "var(--rx-gold, #f5b73c)", r: 4, label: "chosen ng", points: E.map(y => ({ x: st.ng, y: y - ref, tip: `level at ng = ${fmt(st.ng)}: ${fmt(y - ref, 4)} GHz` })) }]) })),
@@ -150,13 +152,18 @@ route("levels", (main, _args, params) => {
         return { x, y: -Math.abs(+r.anharmonicity_MHz / 1e3) / ec, group: "Q-Vault", onclick: () => go(`paper/${r.citekey}`), sel: selKey(r.citekey, r.device_id),
           tip: `<b>${esc(sourceLabel(r.citekey))} ${esc(r.device_id)} ${esc(r.label)}</b><br>EJ/EC ${esc(fmt(x))}, EC ${esc(fmt(ec * 1e3))} MHz<br>|α| ${esc(fmt(Math.abs(+r.anharmonicity_MHz)))} MHz, α/EC ${esc(fmt(-Math.abs(+r.anharmonicity_MHz / 1e3) / ec))}<br><span class="muted">Click for options</span>` };
       });
-    return h("figure.panel.lv-chart", {}, h("figcaption", {}, h("b", {}, "Anharmonicity against EJ/EC"), h("br"),
-      h("small.muted", {}, `From EJ/EC = 5 up, α/EC (line, at the sweet spot) tends to −1 deep in the transmon regime, and the charge dispersion (dashed, /EC) falls exponentially. Dots are Q-Vault transmons that store α, EC and EJ/EC (${data.length} so far). The gold dot is your choice.`)),
+    const fig = h("figure.panel.lv-chart", {}, h("figcaption", {}, h("b", {}, "Anharmonicity against EJ/EC"), h("br"),
+      h("small.muted", {}, `From EJ/EC = 5 up, α/EC (at the sweet spot) tends to −1 deep in the transmon regime; the panel below shows the charge dispersion falling exponentially, on a log scale. Dots are Q-Vault transmons that store α, EC and EJ/EC (${data.length} so far). The gold dot is your choice.`)),
       plot({ xlabel: "EJ / EC", ylabel: "α / EC   ·   dispersion / EC", logx: true, height: 300, aspect: 600, legend: true,
         layers: [{ type: "line", color: "var(--series-1)", label: "α / EC", points: curve },
-          { type: "line", color: "var(--series-2)", dash: "5 4", label: "charge dispersion / EC", points: disp.filter(p => p.y > 1e-4) },
+
           { type: "dots", color: "var(--series-3)", label: "Q-Vault transmons", r: 5, points: data },
           { type: "dots", color: "var(--rx-gold, #f5b73c)", label: "your EJ/EC", r: 6, points: [{ x: st.EJ / st.EC, y: (() => { const E = QVLevels.transmonLevels(st.EJ, st.EC, 0.5, 3); return ((E[2] - E[1]) - (E[1] - E[0])) / st.EC; })(), tip: `EJ/EC ${fmt(st.EJ / st.EC)}` }] }] }));
+    // The charge dispersion on its own log axis, where its exponential fall with √(8EJ/EC) is a straight line.
+    fig.append(plot({ xlabel: "EJ / EC", ylabel: "charge dispersion / EC", logx: true, logy: true, height: 220, aspect: 600, legend: false,
+      layers: [{ type: "line", color: "var(--series-2)", label: "charge dispersion / EC", points: disp.filter(p => p.y > 1e-12) },
+        { type: "dots", color: "var(--rx-gold, #f5b73c)", label: "your EJ/EC", r: 6, points: [{ x: st.EJ / st.EC, y: QVLevels.transmonSummary(st.EJ, st.EC).chargeDispersion01 / st.EC }] }] }));
+    return fig;
   }
 
   main.append(

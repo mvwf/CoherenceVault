@@ -55,7 +55,7 @@ function fab3dViewer({ onStep } = {}) {
   const PH = v => Math.max(0.03, Math.min(Math.PI - 0.03, v));
   const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let spin = !reduced(), onScreen = true;
-  const hint = h("p.f3-hint", {}, "Drag to turn · scroll or pinch to zoom · shift-drag to pan");
+  const hint = h("p.f3-hint", {}, QV_TOUCH ? "Drag to turn · pinch to zoom · the view buttons reset the angle" : "Drag to turn · scroll or pinch to zoom · shift-drag to pan");
   const spinBtn = h("button.f3-hud-btn", { type: "button", title: "Turn the model slowly", "aria-pressed": String(spin), onclick: () => setSpin(!spin) }, "Auto-rotate");
   function setSpin(v) { spin = v; spinBtn.setAttribute("aria-pressed", String(v)); needs = true; }
   function touched() { if (spin) setSpin(false); hint.classList.add("gone"); }

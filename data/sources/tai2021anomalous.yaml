@@ -27,6 +27,15 @@ devices:
     delta_other of 1.29e-5 and a TLS-hosting volume of 10 um3, which are not stored because no vocabulary quantity fits.
     The frequency shift fit gives a gap of about 170 ueV and a kinetic inductance fraction of about 0.014 (not stored,
     no vocabulary quantity).
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: inline_transmission
+    center_width_um: 50
+    gap_um: 30
+    details: Symmetric inline resonator with a 5 um coupling gap in the center conductor at each end. Width and gap are the
+      meander values, and the center line tapers to 1 um wide with 12 um gaps at the resonator center.
+    data_location: Sec. 2 (Experimental Methods), Fig. 1 (circuit fields)
   fabrication:
     data_location: Sec. 2 (Experimental Methods), Fig. 1
     substrate:

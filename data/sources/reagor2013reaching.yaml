@@ -22,6 +22,14 @@ devices:
     coupling. The paper gives a surface dielectric participation of 2e-6 for the TE101 mode, for an assumed 1 nm surface
     layer with relative permittivity 10. Table I also lists the total Q of each row, which is not stored because Q-Vault
     has no loaded-Q quantity.
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: hanger
+    details: Rectangular waveguide cavities (TE101) coupled by an exposed coaxial centre pin through a small hole to the
+      mode's electric field. Measured in shunt configuration, the coupler and cavity terminating the third port of an
+      SMA tee placed in the through line, and read out in S21 transmission.
+    data_location: Main text p. 2 (coupling and shunt measurement paragraph), Fig. 1a (circuit fields)
   fabrication:
     data_location: Main text p. 3 (cavity preparation paragraph), Table I caption
     base_film:
@@ -63,6 +71,14 @@ devices:
     magnetic participation alpha of 6e-6, from a Mattis-Bardeen fit of Fig. 2a (no vocabulary entry, not stored). The
     Fig. 1c power decay gives a loaded lifetime of 3.7 ms (loaded Q 2.65e8) for a TE011 mode, not stored as an intrinsic
     lifetime.
+  resonator:
+    kind: cylindrical_3d
+    feedline_coupling: loop
+    port: hanger
+    details: Cylindrical cavities (TE011, TE111 and TM111 modes), coupled by a loop coupler through a sub-cutoff circular
+      hole of 3.5 mm in the lid. Measured in shunt configuration, the coupler and cavity terminating the third port of an
+      SMA tee placed in the through line, and read out in S21 transmission (Fig. 1a,b).
+    data_location: Main text p. 2 (TE011 coupling and shunt measurement paragraphs), Fig. 1a,b (circuit fields)
   fabrication:
     data_location: Main text p. 2 (TE011 coupling) and p. 3 (cavity preparation paragraph), Table I caption
     base_film:

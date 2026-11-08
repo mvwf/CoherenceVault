@@ -34,7 +34,11 @@ devices:
       separation kept equal (30 um pitch for samples A and B, 5 um for C and D, Table I). Qubits weakly coupled (g about
       40 to 50 MHz) to a 6.14 mm TiN CPW resonator with a lambda/2 resonance near 6.5 GHz. Comparison qubits with lift-off
       Al capacitors (Fig. 1d) are not part of this device entry.
-    data_location: Main text p. 1-2, Fig. 1 and Table I
+    junction_config: single_junction
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    ground_connection: floating
+    data_location: Main text p. 1-2, Fig. 1 and Table I; circuit fields from Fig. 1b,c, main text p. 2 and footnote 22
     source_version: arXiv:1303.4071v1
   fabrication:
     data_location: Main text p. 1-2 (TiN growth and qubit fabrication) and Fig. 1a
@@ -90,7 +94,8 @@ devices:
   qubit:
     capacitor_geometry: interdigitated
     readout: planar_resonator
-    data_location: Main text p. 1 and 2, Fig. 1d caption, footnote 22
+    readout_coupling: capacitive
+    data_location: Main text p. 1 and 2, Fig. 1d caption, footnote 22; circuit fields from footnote 22
   fabrication:
     data_location: Main text p. 1 and 2, footnote 22
     substrate:

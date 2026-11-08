@@ -34,6 +34,16 @@ devices:
   - {label: '#4', attributes: {film_thickness_nm: 150}, notes: "No 300 C substrate preheat"}
   - {label: '#5', attributes: {film_thickness_nm: 150}, notes: "No in-situ oxidation of the Al"}
   - {label: '#6', attributes: {film_thickness_nm: 150}, notes: "Short (4 h) pumping, base pressure 6e-8 mbar and substrate at 50 C before deposition"}
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    center_width_um: 20
+    gap_um: 10
+    details: Meandered quarter-wave CPW resonator side-coupled to a two-port feedline (notch configuration, S21), ground
+      plane perforated by 2 x 2 um flux-trapping holes. Each chip holds up to eight resonators between 4 and 8 GHz, so
+      n_per_feedline is left out. Length not stated.
+    data_location: Fig. 1 and caption, Method section, Results (first paragraph) (circuit fields)
   fabrication:
     data_location: Method section, Table 1
     facility: Chalmers Nanofabrication Laboratory
@@ -83,6 +93,16 @@ devices:
   - {label: '#10', notes: "Substrate preheated to 100 C for 10 min, deposition at 100 C"}
   - {label: '#11', notes: "Substrate annealed at 700 C for 25 min in the deposition chamber instead of 300 C"}
   - {label: '#12', notes: "As 11 plus SC1 before the HF dip"}
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    center_width_um: 20
+    gap_um: 10
+    details: Same design as D1 (the method describes one resonator design for all samples). Meandered quarter-wave CPW resonator side-coupled to a two-port feedline (notch configuration, S21), ground
+      plane perforated by 2 x 2 um flux-trapping holes. Each chip holds up to eight resonators between 4 and 8 GHz, so
+      n_per_feedline is left out. Length not stated.
+    data_location: Fig. 1 and caption, Method section, Results (first paragraph) (circuit fields)
   fabrication:
     data_location: Method section, Supplementary Materials (Sputtering parameter optimization)
     facility: Chalmers Nanofabrication Laboratory

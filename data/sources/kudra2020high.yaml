@@ -25,6 +25,13 @@ devices:
     Mattis-Bardeen fit of Fig. 4b and 4c for C10 gives Tc 1.18 K, a kinetic inductance ratio of 5.07e-5 and a
     penetration depth of 62 nm (no vocabulary entries, not stored). The TLS fit of Fig. 4a also gives a critical photon
     number of 1.3e6 and beta 0.11, and the paper attributes 63 percent of the low-power loss to TLS.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: reflection
+    details: Stub-geometry coaxial cavity, the post acting as a quarter-wave resonator, with a half sphere on top of the
+      post. One side connector with a coupling pin (drawing of Fig. 1a), measured in reflection through a circulator.
+    data_location: Main text p. 1 (geometry), Fig. 1a,b (circuit fields)
   fabrication:
     data_location: Main text p. 1 to 2 (treatments), Table I caption, Fig. 1a
     facility: Chalmers Myfab (treatments)
@@ -72,6 +79,12 @@ devices:
   freq_GHz_max: 7.431
   n_devices: 10
   notes: The 5N cavities C1 to C10 as machined, before any treatment (Figs. 2a and 3a). Only summary values are printed.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: reflection
+    details: Same stub cavities as D1 (C1 to C10) before treatment, one coupling pin, measured in reflection.
+    data_location: Main text p. 1 (geometry), Fig. 1a,b (circuit fields)
   fabrication:
     data_location: Main text p. 2 to 3 (5N results)
     base_film:
@@ -90,6 +103,12 @@ devices:
   n_devices: 10
   notes: The 5N cavities C1 to C10 after the Transene etch and before annealing (Figs. 2a and 3a). Only summary values are
     printed.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: reflection
+    details: Same stub cavities as D1 (C1 to C10) after etching only, one coupling pin, measured in reflection.
+    data_location: Main text p. 1 (geometry), Fig. 1a,b (circuit fields)
   fabrication:
     data_location: Main text p. 2 to 3 (treatments, 5N results)
     base_film:

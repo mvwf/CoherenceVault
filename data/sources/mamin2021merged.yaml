@@ -32,7 +32,13 @@ devices:
       junction to a quarter-wave coplanar waveguide resonator (about 7 GHz) and to the ground plane. Resonators are
       inductively coupled to a 50 ohm feedline for transmission-mode dispersive readout. A separate two-junction (SQUID)
       MET used for TLS spectroscopy is not part of this entry.
-    data_location: Sec. II, Fig. 1, Table I, Table II, Sec. IV (Qubit characterization)
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_readout_resonator
+    ground_connection: floating
+    data_location: Sec. II, Fig. 1, Table I, Table II, Sec. IV (Qubit characterization); circuit fields from Fig. 1a and its caption, Sec. II and Sec. IV
     source_version: arXiv:2103.09163v2
   fabrication:
     data_location: Sec. III (Fabrication), Acknowledgments
@@ -89,7 +95,13 @@ devices:
       junction to a quarter-wave coplanar waveguide resonator (about 7 GHz) and to the ground plane. Resonators are
       inductively coupled to a 50 ohm feedline for transmission-mode dispersive readout. A separate two-junction (SQUID)
       MET used for TLS spectroscopy is not part of this entry.
-    data_location: Sec. II, Fig. 1, Table I, Table II, Sec. IV (Qubit characterization)
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_readout_resonator
+    ground_connection: floating
+    data_location: Sec. II, Fig. 1, Table I, Table II, Sec. IV (Qubit characterization); circuit fields from Fig. 1a and its caption, Sec. II and Sec. IV
     source_version: arXiv:2103.09163v2
   fabrication:
     data_location: Sec. III (Fabrication), Acknowledgments

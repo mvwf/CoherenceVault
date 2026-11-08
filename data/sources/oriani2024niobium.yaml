@@ -23,6 +23,14 @@ devices:
     are that hydride cycling at 100 K lowered the single-photon Qint by 36 percent, and 22 days unsealed in air lowered it by
     about 22 percent while raising the TLS loss product by about 75 percent, with the oxide growing from 3.6 to 4.9 nm by
     XPS (no vocabulary entries, not stored). The number of cavities is not stated.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: reflection
+    details: Seamless coaxial quarter-wave cavity coupled to a circular waveguide. An antenna on a hermetic GPO feedthrough
+      in the cap couples to the cavity, set near critical coupling by its distance from the center pin, and the cavity is
+      measured in reflection (S11).
+    data_location: Sec. II, Appendix A and B, Fig. S2b,d (circuit fields)
   fabrication:
     data_location: Sec. II, Sec. III, Appendix A (Table I, Fig. S1), Fig. S2b
     base_film:
@@ -59,7 +67,11 @@ devices:
       inserted into the storage cavity and probed in reflection through a GPO pin. The readout coupling Q was raised from
       2400 to 20000 to cut photon shot-noise dephasing. Readout dispersive shift chi_rq about 1 MHz (convention not
       defined, not stored).
-    data_location: Sec. VI, Appendix C, Fig. S3a
+    readout_resonator: stripline
+    feedline_coupling: pin
+    readout_port: reflection
+    drive_line: readout_cavity_port
+    data_location: Sec. VI, Appendix C, Fig. S3a; circuit fields from Fig. S3a and Appendix C (stripline readout resonator, so readout_resonator is other)
   fabrication:
     data_location: Appendix C, Acknowledgments
     facility: Pritzker Nanofabrication Facility, University of Chicago
@@ -81,6 +93,12 @@ devices:
     about 300 ms, the readout at about 2 s and the drive pin at about 25 to 100 ms, so it attributes the remaining loss
     to the cavity and the qubit sapphire substrate. Inverse-Purcell limit stated as at least 500 ms for an assumed qubit
     T1 of about 100 us.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    details: Storage cavity with its own drive pin (an added cavity drive line), read out through the transmon D2 and its
+      stripline readout rather than directly.
+    data_location: Sec. VI, Appendix B and C, Fig. S2c (circuit fields)
   fabrication:
     data_location: Sec. VI, Appendix A and C
     base_film:

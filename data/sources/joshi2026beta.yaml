@@ -32,7 +32,14 @@ devices:
     regime: Qubits 1 to 5 offset-charge sensitive (EJ/EC 16 to 28), qubits 6 to 11 in the transmon regime (EJ/EC 74 to 122)
     details: Dispersive readout through a resonator (Table S2) with an on-chip Purcell filter. Purcell-limited T1 above
       5 ms in simulation.
-    data_location: Main text and Supporting Information Section S4, Table S2
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    qubits_per_resonator: 1
+    data_location: Main text and Supporting Information Section S4, Table S2; circuit fields from Fig. 1d and Section S4
   fabrication:
     data_location: Supporting Information Sections S1 and S2
     facility: Princeton Micro/Nano Fabrication Center (in part)
@@ -104,6 +111,12 @@ devices:
     with hyphens for its en dashes, film-type-gap. Table S4 also gives the kinetic inductance fraction alpha and
     the sheet kinetic inductance, which Q-Vault has no quantity for. The fitted penetration depth is (1.78 +/- 0.02)
     um.
+  resonator:
+    kind: cpw_unspecified
+    feedline_coupling: capacitive
+    port: hanger
+    details: CPW resonators with nominal gaps 2 to 16 um, center conductor length scaled per film to put the resonance in the 3.5 to 8.5 GHz band, several per chip on one transmission line (8 CPW in the layout of Fig. S5a, 6 CPW plus 4 LE in Fig. S5c). Quarter- or half-wave is not stated.
+    data_location: Section S5, Section S6, Fig. S5 (circuit fields)
   fabrication:
     data_location: Supporting Information Sections S1 and S2
     facility: Princeton Micro/Nano Fabrication Center (in part)
@@ -232,6 +245,14 @@ devices:
   n_devices: 16
   notes: Lumped-element hanger resonators on films F6, F8, F10 and F11, BOE treated. The number in the label is
     the nominal capacitor pad spacing in um.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: capacitive
+    port: hanger
+    lumped_capacitor: dipole_pads
+    lumped_inductor: meander
+    details: Lumped-element resonators made of two capacitor pads (nominal spacing 15 to 65 um) joined by a meander inductor whose length sets the frequency, 4 per chip in Fig. S5b and c.
+    data_location: Section S5, Section S6, Fig. S5b,c, Table S4 caption (circuit fields)
   fabrication:
     data_location: Supporting Information Sections S1 and S2
     facility: Princeton Micro/Nano Fabrication Center (in part)
@@ -297,6 +318,12 @@ devices:
   notes: Section S10. One 200 nm film (F17) on Si heated to 600 C before room-temperature deposition. The text says
     7 CPW resonators with gaps 2 to 16 um were measured, and Table S5 lists 7 and says the s = 14 um resonator was
     left out because it was strongly overcoupled.
+  resonator:
+    kind: cpw_unspecified
+    feedline_coupling: capacitive
+    port: hanger
+    details: Seven CPW resonators with gaps 2 to 16 um on film F17. Coupling and port taken from Section S6, which states it for all resonators.
+    data_location: Section S10, Section S6 (circuit fields)
   fabrication:
     data_location: Supporting Information Section S10, with Sections S1 and S2 for the shared steps
     facility: Princeton Micro/Nano Fabrication Center (in part)

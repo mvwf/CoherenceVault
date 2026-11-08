@@ -23,6 +23,17 @@ devices:
     CPW resonators with center width 16 um, gap 8 um and trench depth 0.68 um. Five resonators per 5 x 5 mm chip,
     multiplexed between 5 and 6 GHz about 200 MHz apart, coupled through a 300 um parallel section of CPW, with Qc
     designed to be comparable to Qi.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 5
+    center_width_um: 16
+    gap_um: 8
+    details: Quarter-wave CPW resonators shorted to ground at one end and open at the other, five per chip side-coupled
+      to a central 50 Ohm feedline through a section of about 300 um running parallel to the feedline gap, measured in
+      transmission. Lengths set the 5 to 6 GHz multiplexing.
+    data_location: Supplementary Sec. I, Fig. S1, Fig. 1(a) (circuit fields)
   fabrication:
     data_location: Main text (fabrication paragraph and the paragraph on the highest mean-Qi process) and supplementary Sec. I
     facility: MIT Lincoln Laboratory
@@ -73,6 +84,15 @@ devices:
     geometry and depth. At the shallowest trench (150 nm) about 100 nominally identical resonators were measured, of
     which more than 87 percent had Qi above 1e6. Sidewall angles from SEM range from 93 to 109 degrees depending on
     etch time and feature size. Per-geometry Qi values appear only in Figs. 2(b) and 2(c).
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 5
+    details: Same chip layout as D1 (Fig. S1), five quarter-wave resonators per chip side-coupled to a central feedline
+      through a parallel section of about 300 um. Centre width and gap vary from 3 and 1.5 um to 22 and 11 um between
+      geometries, so they are not stored here.
+    data_location: Supplementary Sec. I, Fig. S1, Fig. 1(a) (circuit fields)
   fabrication:
     data_location: Main text (fabrication paragraph and the paragraph on trenching to 2.2 um) and supplementary Sec. I
     facility: MIT Lincoln Laboratory

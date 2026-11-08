@@ -34,7 +34,15 @@ devices:
       junctions in series form the fluxonium inductances. The Hamiltonian has one EJ term per fluxonium, but the text does not
       describe the small junction, so junction_config is left out. A global coil
       biases both fluxoniums near 0.5 Phi0, local flux lines fine-tune. Device B is an identically designed second chip.
-    data_location: Sec. II (FTF architecture), Fig. 1 caption, Table I, Appendices A, B and L
+    purcell_filter: true
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    ground_connection: floating
+    coupler: tunable_coupler
+    data_location: Sec. II (FTF architecture), Fig. 1 caption, Table I, Appendices A, B and L; circuit fields from Fig. 1a,b, Sec. III (gate calibration, readout and Purcell filter paragraph), Appendix A and Fig. 6
     source_version: VoR
 - id: D2
   type: fluxonium
@@ -58,7 +66,15 @@ devices:
       junctions in series form the fluxonium inductances. The Hamiltonian has one EJ term per fluxonium, but the text does not
       describe the small junction, so junction_config is left out. A global coil
       biases both fluxoniums near 0.5 Phi0, local flux lines fine-tune. Device B is an identically designed second chip.
-    data_location: Sec. II (FTF architecture), Fig. 1 caption, Table I, Appendices A, B and L
+    purcell_filter: true
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    ground_connection: floating
+    coupler: tunable_coupler
+    data_location: Sec. II (FTF architecture), Fig. 1 caption, Table I, Appendices A, B and L; circuit fields from Fig. 1a,b, Sec. III (gate calibration, readout and Purcell filter paragraph), Appendix A and Fig. 6
     source_version: VoR
 measurements:
 - device: D1

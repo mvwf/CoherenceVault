@@ -23,7 +23,14 @@ devices:
     details: Qubit test design with eight transmon qubits per 5.3 x 5.3 mm2 device, each capacitively coupled to a
       coplanar waveguide resonator. Two sets of four resonators are inductively coupled to two parallel transmission
       lines. Qubit frequencies 3.8 to 4.2 GHz with a nominal 50 MHz detuning between neighbours. Control group Qd1 in Table I.
-    data_location: Supplementary Section I (Device design and measurement setup), Fig. S1b, Table I caption
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    qubits_per_resonator: 1
+    data_location: Supplementary Section I (Device design and measurement setup), Fig. S1b, Table I caption; circuit fields from arXiv v1 Fig. S1b
     source_version: arXiv:1901.08042v1
   fabrication:
     data_location: Main text Sec. II and Fig. 1, Table I (Qd1, control substrate, tapered etch, medium overlay), Supplementary Sections I and II
@@ -78,7 +85,14 @@ devices:
     details: Qubit test design with eight transmon qubits per 5.3 x 5.3 mm2 device, each capacitively coupled to a
       coplanar waveguide resonator. Two sets of four resonators are inductively coupled to two parallel transmission
       lines. Qubit frequencies 3.8 to 4.2 GHz with a nominal 50 MHz detuning between neighbours. HMDS group Qd2 to Qd4 in Table I.
-    data_location: Supplementary Section I (Device design and measurement setup), Fig. S1b, Table I caption
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    qubits_per_resonator: 1
+    data_location: Supplementary Section I (Device design and measurement setup), Fig. S1b, Table I caption; circuit fields from arXiv v1 Fig. S1b
     source_version: arXiv:1901.08042v1
   fabrication:
     data_location: Main text Sec. II and Fig. 1, Table I (Qd2 to Qd4, HMDS, tapered etch, medium overlay), Supplementary Sections I and II
@@ -134,7 +148,14 @@ devices:
       coplanar waveguide resonator. Two sets of four resonators are inductively coupled to two parallel transmission
       lines. Qubit frequencies 3.8 to 4.2 GHz with a nominal 50 MHz detuning between neighbours. This entry is matched to the HMDS bandage
       devices ion milled at 200 V (Table I Qd12 to Qd15), whose T1 = 76 +/- 13 us equals the end-to-end value.
-    data_location: Supplementary Section I (Device design and measurement setup), Fig. S1b, Table I caption
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    qubits_per_resonator: 1
+    data_location: Supplementary Section I (Device design and measurement setup), Fig. S1b, Table I caption; circuit fields from arXiv v1 Fig. S1b
     source_version: arXiv:1901.08042v1
   fabrication:
     data_location: Main text Sec. II and Fig. 1, Table I (Qd12 to Qd15, HMDS, tapered etch, bandage with 200 V ion mill), Supplementary Sections I and II
@@ -193,7 +214,14 @@ devices:
     readout: planar_resonator
     details: Same qubit test design as D1 to D3, eight transmons per 5.3 x 5.3 mm2 chip, each capacitively coupled to a
       CPW resonator, resonators inductively coupled to two feedlines.
-    data_location: Supplementary Section I, Fig. S1b, Table I caption
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    qubits_per_resonator: 1
+    data_location: Supplementary Section I, Fig. S1b, Table I caption; circuit fields from arXiv v1 Fig. S1b
   fabrication:
     data_location: Main text Sec. I and II, Fig. 1, Table I, Supplementary Section II
     substrate:
@@ -258,6 +286,14 @@ devices:
     feedlines. Each row is a chip; its value is the mean single-photon Qi over the chip's resonators with the standard
     deviation over resonators. Rd1 and Rd11 had only four resonators characterized. Process flags per row are in
     sub-device notes.
+  resonator:
+    kind: cpw_unspecified
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 4
+    details: Two parallel feedlines per chip, each capacitively coupled to four meandered CPW resonators. Quarter- or
+      half-wave is not stated.
+    data_location: Supplementary Section I, Fig. S1a (circuit fields)
   fabrication:
     data_location: Main text Sec. I and II, Fig. 1, Table I, Supplementary Section II
     substrate:

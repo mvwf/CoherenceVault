@@ -59,7 +59,7 @@ figure cannot show (λ/4 or λ/2, how the device is driven, flux bias).
 ```bash
 <python> scripts/log_pass.py --log figure_pass record --citekey <key> --status done|partial|skipped --worker "<name>" \
   --read "arxiv_v2.pdf Fig. 1, Fig. S3" --version arXiv:XXXX.XXXXXvN --vor-confirmed na \
-  --checked <devices covered> --added "D1 7 fields, D2 resonator block" --tier B \
+  --checked <number of devices covered> --added "D1 7 fields, D2 resonator block" --tier B \
   --flags "what a reviewer should check; existing values that look wrong; fields left out because not stated"
 ```
 

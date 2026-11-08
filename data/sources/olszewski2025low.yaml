@@ -23,6 +23,15 @@ devices:
     SU, McMahon, McMahon2, Fatemi). Table S2 gives film Tc and RRR per substrate preparation, which Q-Vault has no
     quantity for.
   labels: [DP1-BOE-1165-N, DP1-Anneal-1165-N, DP1-Thermal-1165-N, DP1-BOE-1165-HF, DP1-Anneal-1165-HF, DP1-Thermal-1165-HF, DP1-BOE-AZ-N, DP2-BOE-AZ-N, DP1-BOE-AZ-HF, DP2-BOE-AZ-HF, DP1-BOE-AZ-BOE, DP2-BOE-AZ-BOE, DP1-BOE-AZ-Aged, DP2-BOE-AZ-Aged, LPS-BOE-AZ-N, LPS-Anneal-AZ-N]
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    gap_um: 3
+    n_per_feedline: 8
+    details: Open-source resonator design of the Boulder Cryogenic Quantum Testbed, eight quarter-wave CPW resonators
+      between 4 and 8 GHz in a hanger configuration with a 3 um gap. No device figure is shown, and the coupling type and
+      center width are not stated.
+    data_location: Section II (Si preparation series), Fig. 4 caption (circuit fields)
   fabrication:
     data_location: Section II (Chamber Hygiene and Fabrication), Appendix A (Device Fabrication, A1 to A5), Appendix D1
       (Fridge setups)

@@ -35,7 +35,16 @@ devices:
       coupled to a lambda/4 CPW resonator (Qc about 2000, bare fr 8.182 GHz for Qubit A and 7.706 GHz for Qubit B),
       inductively coupled to a common transmission line. The Sn-InAs nanowire junction is tuned by the gate voltage over
       about 3 GHz.
-    data_location: Section II (Device design), Section III, Section VI, Fig. 1
+    ground_connection: floating
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_feedline
+    flux_bias: none
+    qubits_per_resonator: 1
+    data_location: Section II (Device design), Section III, Section VI, Fig. 1; circuit fields from arXiv v1 Fig. 1a,c and
+      Section II
   fabrication:
     data_location: Supplementary S1 (Nanowire growth), S2 (Device fabrication), S3 (Measurement setup), main text Sections
       II and VI, Acknowledgments
@@ -89,6 +98,12 @@ devices:
   notes: Supplement S4. Lambda/4 readout resonators made like the qubit chip but without nanowires, measured to
     separate the NbTiN-on-Si loss from the junction loss. Fig. S2 shows Qi vs photon number for eight resonators
     between 7.058 and 8.866 GHz, rising with power, which the authors attribute to surface TLS. No number is printed.
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    details: Quarter-wave CPW resonators fitted with a notch-type complex transmission model between the transmission
+      line ports. The coupling element of these test resonators is not described separately.
+    data_location: Supplement S4 (circuit fields)
   fabrication:
     data_location: Supplement S2 and S4
     facility: Nanoscale Fabrication and Characterization Facility (NFCF) at PINSE and Western Pennsylvania Quantum

@@ -36,7 +36,14 @@ devices:
       microwave environment. Each is capacitively coupled to a dedicated lambda/4 readout resonator measured in reflection,
       and the resonators couple inductively to a transmission line terminated to ground. Capacitor geometry differs between
       qubits, so it is left out.
-    data_location: Main text (paragraph after Fig. 2), Table I, Fig. 1b caption, Supplementary material (Microwave setup)
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: reflection
+    drive_line: through_feedline
+    ground_connection: floating
+    qubits_per_resonator: 1
+    data_location: Main text (paragraph after Fig. 2), Table I, Fig. 1b caption, Supplementary material (Microwave setup); circuit fields from Fig. 1b, Fig. S2a,b and the Microwave setup section
     source_version: arXiv:2006.16862v2
   fabrication:
     data_location: Main text (process description) and Fig. 1a, Supplementary material (Qubit fabrication), Acknowledgments

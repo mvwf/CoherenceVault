@@ -34,7 +34,9 @@ devices:
       700 nm from every metal edge, so the junction and its 1 um wide leads become fully suspended on Si pedestals.
       Design A dimensions are drawn in Fig. S1. Simulated surface participations (Table S2) are MS 6.16e-5, SA 6.40e-5 and
       MA 1.90e-6 for the regular qubit, and MS 1.25e-5, SA 2.90e-4 and MA 5.74e-6 for the suspended one.
-    data_location: Main text p. 1 and Fig. 1, Supplement Section I, Fig. S1, Table S2
+    readout_resonator: cavity_3d_unspecified
+    ground_connection: floating
+    data_location: Main text p. 1 and Fig. 1, Supplement Section I, Fig. S1, Table S2; circuit fields from Fig. 1a,b and Supplement Fig. S1
   fabrication:
     data_location: Supplement Section I (Qubit designs and fabrication procedures)
     facility: Yale SEAS cleanroom, YINQE
@@ -101,7 +103,9 @@ devices:
     readout: 3d_cavity
     details: Nested U-shaped meander lines around the junction leads, 455 um wide and 977 um long overall (Fig. S1,
       Design B).
-    data_location: Supplement Section I, Fig. S1, Table S2
+    readout_resonator: cavity_3d_unspecified
+    ground_connection: floating
+    data_location: Supplement Section I, Fig. S1, Table S2; circuit fields from Fig. 1a,b and Supplement Fig. S1
   fabrication:
     data_location: Supplement Section I
     substrate: {material: si, orientation: (100), resistivity_kohm_cm: 10}
@@ -125,7 +129,9 @@ devices:
     readout: 3d_cavity
     details: Thin antenna lines (6 um) to small end pads, about 940 um long, with a small planar capacitor of two parallel
       strips across a gap d between 1.5 and 30 um next to the junction (Fig. S1, Design C).
-    data_location: Supplement Section I, Fig. S1, Table S2
+    readout_resonator: cavity_3d_unspecified
+    ground_connection: floating
+    data_location: Supplement Section I, Fig. S1, Table S2; circuit fields from Fig. 1a,b and Supplement Fig. S1
   fabrication:
     data_location: Supplement Section I
     substrate: {material: si, orientation: (100), resistivity_kohm_cm: 10}
@@ -160,7 +166,12 @@ devices:
     readout: 3d_cavity
     details: Same as Design A with the single junction replaced by a 10 um x 10 um SQUID loop. The paper does not say
       whether the SQUID junctions are symmetric.
-    data_location: Main text p. 3, Fig. 3a
+    junction_config: squid
+    readout_resonator: cavity_3d_unspecified
+    ground_connection: floating
+    flux_bias: global_coil
+    qubits_per_resonator: 2
+    data_location: Main text p. 3, Fig. 3a; circuit fields from Fig. 3a and main text p. 3
   fabrication:
     data_location: Main text p. 3, Supplement Section I
     substrate: {material: si, orientation: (100), resistivity_kohm_cm: 10}

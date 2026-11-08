@@ -27,7 +27,11 @@ devices:
       ground, so capacitor geometry differs between devices and is left out. Qubits targeted at 3 to 4 GHz with readout
       resonators at 5 to 6 GHz and anharmonicities of 200 to 250 MHz. Excitation and readout pulses share the feedline, with
       no charge or flux line. Junction areas per device in Supplementary Table 1.
-    data_location: Methods (Qubit measurement setup), Results, Supplementary Fig. 5 and Supplementary Table 1
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    drive_line: through_feedline
+    flux_bias: none
+    data_location: Methods (Qubit measurement setup), Results, Supplementary Fig. 5 and Supplementary Table 1; circuit fields from Supplementary Fig. 5a and Methods (Qubit measurement setup)
     source_version: VoR
   fabrication:
     data_location: Methods (Overlap Josephson junction fabrication process, Qubit measurement setup), Results (Overlap junction
@@ -174,6 +178,13 @@ devices:
   - {label: BR, attributes: {geometry: RES, base_metal_etch: dry_chlorine, mode_freq_GHz: 5.889}, notes: 'die II, 20k wafer'}
   - {label: CR, attributes: {geometry: RES, base_metal_etch: dry_chlorine, mode_freq_GHz: 5.909}, notes: 'die II, 20k wafer'}
   - {label: DR, attributes: {geometry: RES, base_metal_etch: dry_chlorine, mode_freq_GHz: 5.76}, notes: 'die III, 3k wafer'}
+  resonator:
+    kind: cpw_unspecified
+    port: hanger
+    gap_um: 4.5
+    details: Meandered CPW resonator (RES design) side-coupled to a feedline in the layout of Supplementary Fig. 5a. The
+      paper does not say quarter- or half-wave, how the end couples to the feedline, or how many resonators share it.
+    data_location: Supplementary Fig. 5a, Supplementary Table 1 (circuit fields)
   fabrication:
     data_location: Methods (Overlap Josephson junction fabrication process), Supplementary Table 1
     source_version: VoR

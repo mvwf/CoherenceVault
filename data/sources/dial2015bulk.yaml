@@ -23,7 +23,11 @@ devices:
       metal islands in the gap between the two main capacitive pads), Fig. 1c. Some qubits share a capacitor design
       but have different junction areas, so their frequencies differ by a factor of two. Each device sits alone in an
       aluminum cavity (Fig. 1a).
-    data_location: Main text p. 1-2 and Fig. 1
+    readout_resonator: cavity_3d_rectangular
+    feedline_coupling: pin
+    ground_connection: floating
+    qubits_per_resonator: 1
+    data_location: Main text p. 1-2 and Fig. 1; circuit fields from arXiv v1 Fig. 1a,c and main text p. 1
     source_version: arXiv:1509.03859v1
   fabrication:
     data_location: Main text p. 2-3 and Fig. 1, Fig. 3 caption

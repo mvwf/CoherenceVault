@@ -23,6 +23,15 @@ devices:
     standard deviations (13% at low power and 0.5% at high power from linear fits of sigma_Qi against Qi, and 14.5%, 7.0%,
     0.2% at three powers and 8.4%, 4.1%, 2.8% at three temperatures for two representative resonators in Fig. 1), which
     Q-Vault has no quantity for. Figs. 1 and 2 use one resonator for the power series and another for the temperature series.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: inductive
+    port: hanger
+    n_per_feedline: 8
+    details: Eight inductively coupled quarter-wave CPW resonators per 7.5 x 7.5 mm die, side-coupled to one feedline
+      that runs across the die between two launch pads (Fig. A.1), measured in transmission with a VNA. CPW dimensions and
+      lengths are not stated.
+    data_location: Appendix A (Chip design), Fig. A.1, Appendix B (circuit fields)
   fabrication:
     data_location: Appendix A (Chip design)
     substrate:

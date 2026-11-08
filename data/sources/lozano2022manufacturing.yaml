@@ -21,6 +21,15 @@ devices:
   n_devices: 6
   notes: Six reference chips (as fabricated, no HF), one per film temperature and sample holder, eight hanger CPW
     resonators per chip (10 um centre trace, 4.5 um gap, 4 to 8 GHz).
+  resonator:
+    kind: cpw_unspecified
+    feedline_coupling: capacitive
+    port: hanger
+    center_width_um: 10
+    gap_um: 4.5
+    details: Eight CPW resonators per chip between 4 and 8 GHz, measured in S21 transmission. The Fig. 3a micrograph shows
+      the open end of a resonator running parallel to the feedline. Quarter- or half-wave and length are not stated.
+    data_location: Results (Resonator measurement), Fig. 3(a) inset (circuit fields)
   fabrication:
     data_location: Methods (Resonator fabrication), Results (Characterization of alpha tantalum films, Resonator measurement)
     source_version: arXiv:2211.16437v2
@@ -77,6 +86,14 @@ devices:
   n_devices: 6
   notes: Six HF-treated chips, same design and films as D1. XPS shows the HF step cuts the Ta oxide by 15 to 18% and removes
     the substrate-air SiO2.
+  resonator:
+    kind: cpw_unspecified
+    feedline_coupling: capacitive
+    port: hanger
+    center_width_um: 10
+    gap_um: 4.5
+    details: Same design as D1, eight CPW resonators per chip side-coupled to the feedline, measured in S21 transmission.
+    data_location: Results (Resonator measurement), Fig. 3(a) inset (circuit fields)
   fabrication:
     data_location: Methods (Resonator fabrication), Results (Characterization of alpha tantalum films, Resonator measurement)
     source_version: arXiv:2211.16437v2

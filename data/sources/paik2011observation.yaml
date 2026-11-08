@@ -27,7 +27,13 @@ devices:
       8 GHz. The electrodes also form the shunt capacitance (C_Sigma about 70 fF). The device entry also holds a SQUID
       qubit (S, Table I), so junction_config is left out. The qubits cannot be tuned into resonance with the cavity and
       are operated in the dispersive limit. Anharmonicity -200 to -300 MHz.
-    data_location: Main text p. 1-2, Fig. 1 and Table I caption
+    readout_resonator: cavity_3d_rectangular
+    readout_coupling: capacitive
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    ground_connection: floating
+    data_location: Main text p. 1-2, Fig. 1 and Table I caption; circuit fields from Fig. 1a,b,c and main text p. 2
     source_version: arXiv:1105.4652v4
   fabrication:
     data_location: Main text p. 1-2 and Fig. 1 caption
@@ -60,6 +66,12 @@ devices:
   n_devices: 4
   notes: Cavities A to D that host the qubits, TE101 mode near 8 GHz, mode volume about 3 cm3. Bare cavity frequencies from
     Table I.
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Rectangular waveguide cavity machined from 6061 aluminum in two halves, TE101 mode near 8 GHz used for readout and control, TE102 near 10 GHz. Two coupling pins on SMA connectors (Fig. 1a,b), measured in transmission (Fig. 1c).
+    data_location: Fig. 1a,b,c and main text p. 2 (circuit fields)
   fabrication:
     source_version: arXiv:1105.4652v4
     data_location: Main text p. 2 and Fig. 1b caption

@@ -39,7 +39,14 @@ devices:
       galvanically connected (M = 2.2 pH), XY line coupled with 60 aF. Quarter-wave readout resonator at 6.4 to 6.7 GHz,
       frequency-multiplexed on a readout line, and a quantum bus resonator. Six Xmons on two chips vary the centre line
       and gap width from 8,4 um to 24,24 um with arm length 130 or 165 um.
-    data_location: Main text and Fig. 1, Supplementary Material Fig. S1
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    ground_connection: grounded
+    coupler: bus_resonator
+    data_location: Main text and Fig. 1, Supplementary Material Fig. S1; circuit fields from Fig. 1a,c and Fig. S1
     source_version: arXiv:1304.2322v1
   fabrication:
     data_location: Supplementary Material (Device fabrication), main text, Acknowledgements

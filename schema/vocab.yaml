@@ -165,7 +165,7 @@ sub_device_attributes:
   junction_area_um2:     {type: number, meaning: "Junction area in um2, designed or estimated as the source states (say which in notes)"}
   film_thickness_nm:     {type: number, meaning: Base metal film thickness in nm as the source measured it}
   ej_ec:                 {type: number, meaning: Ratio EJ/EC of a transmon as the source states it}
-  resonator_kind:        {type: enum, values: [cpw_quarter_wave, cpw_half_wave, cpw_unspecified, lumped_lc, stripline, coaxial_quarter_wave, rectangular_3d, other], meaning: "Kind of resonator of this sub-device, when one device entry mixes kinds (as resonator.kind)"}
+  resonator_kind:        {type: enum, values: [cpw_quarter_wave, cpw_half_wave, cpw_unspecified, lumped_lc, stripline, coaxial_quarter_wave, rectangular_3d, cylindrical_3d, elliptical_srf, other], meaning: "Kind of resonator of this sub-device, when one device entry mixes kinds (as resonator.kind)"}
   junction_config:       {type: enum, values: [single_junction, squid, symmetric_squid, asymmetric_squid, multi_junction, nanowire_junction, other], meaning: "Junctions of this qubit, when one device entry mixes kinds (as qubit.junction_config)"}
   drive_line_filter:     {type: enum, values: [none, quarter_wave, half_wave, other], meaning: "Filter on this qubit's dedicated drive line (as qubit.drive_line_filter)"}
 
@@ -189,7 +189,7 @@ qubit_fields:
   n_loop_junctions:   {type: number, meaning: "Junctions in the qubit loop of a flux qubit (for example 3 for a capacitively shunted flux qubit)"}
   small_junction_ratio: {type: number, meaning: "Area ratio alpha of the small junction in a flux qubit loop, as stated"}
   ground_connection:  {type: enum, values: [floating, grounded], meaning: "Floating (both islands isolated from ground, as a double pad) or one side galvanically grounded (as an Xmon)"}
-  readout_resonator:  {type: enum, values: [cpw_quarter_wave, cpw_half_wave, cpw_unspecified, lumped_lc, cavity_3d_rectangular, cavity_3d_coaxial, cavity_3d_unspecified, none, other], meaning: "The readout element. cpw_unspecified when the source does not say quarter- or half-wave"}
+  readout_resonator:  {type: enum, values: [cpw_quarter_wave, cpw_half_wave, cpw_unspecified, stripline, microstrip, lumped_lc, cavity_3d_rectangular, cavity_3d_coaxial, cavity_3d_unspecified, none, other], meaning: "The readout element. cpw_unspecified when the source does not say quarter- or half-wave"}
   readout_coupling:   {type: enum, values: [capacitive, inductive, galvanic, other], meaning: Qubit to readout-resonator coupling}
   feedline_coupling:  {type: enum, values: [capacitive, inductive, mixed, pin, other], meaning: "Readout resonator to the feedline, filter or cavity port (pin for a 3D cavity coupling pin)"}
   readout_port:       {type: enum, values: [hanger, inline_transmission, reflection, other], meaning: "How the readout is measured: a resonator side-coupled to a two-port feedline (hanger), straight through (inline), or one port in reflection"}
@@ -207,8 +207,8 @@ qubit_fields:
 # with data_location, the same way as `qubit` on qubits. A difference between sub-devices (for example CPW and lumped
 # resonators on one chip) goes in their attributes (resonator_kind).
 resonator_fields:
-  kind:             {type: enum, values: [cpw_quarter_wave, cpw_half_wave, cpw_unspecified, lumped_lc, stripline, coaxial_quarter_wave, rectangular_3d, other], meaning: Kind of resonator}
-  feedline_coupling: {type: enum, values: [capacitive, inductive, pin, loop, other], meaning: How it couples to the feedline or port}
+  kind:             {type: enum, values: [cpw_quarter_wave, cpw_half_wave, cpw_unspecified, lumped_lc, stripline, coaxial_quarter_wave, rectangular_3d, cylindrical_3d, elliptical_srf, other], meaning: "Kind of resonator (elliptical_srf for an elliptical accelerator-style cavity cell)"}
+  feedline_coupling: {type: enum, values: [capacitive, inductive, pin, loop, cavity_mode, waveguide_mode, other], meaning: "How it couples to the feedline or port (cavity_mode or waveguide_mode when the resonator sits in a 3D cavity or waveguide and couples to its field, with no feedline)"}
   port:             {type: enum, values: [hanger, inline_transmission, reflection, other], meaning: How it is measured}
   lumped_capacitor: {type: enum, values: [interdigitated, dipole_pads, parallel_plate, other], meaning: Capacitor of a lumped resonator}
   lumped_inductor:  {type: enum, values: [meander, spiral, other], meaning: Inductor of a lumped resonator}

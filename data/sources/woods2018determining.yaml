@@ -24,6 +24,13 @@ devices:
     resonator count. QTLS here is the low-power loss minus the high-power loss, and the paper reports it only in Fig. 4
     and as a range of roughly 1e6 to 2.7e6 for the nine test geometries, which has no matching vocabulary quantity and
     is left out.
+  resonator:
+    kind: cpw_unspecified
+    details: CPW resonators, five frequency-multiplexed per 5 mm x 5 mm chip between 5 and 6 GHz with the same cross
+      section, measured in microwave transmission. The paper shows only cross-section SEM images, no layout, and does
+      not say whether the resonators are quarter- or half-wave, how they couple, or whether they hang off a common
+      feedline, so those fields are left out. Center width and gap vary between the 13 geometries.
+    data_location: Results (measurement paragraph), Fig. 1 and Fig. 2 (circuit fields)
   fabrication:
     data_location: Results (fabrication paragraph), Fig. 1 and Fig. 2 captions
     facility: MIT Lincoln Laboratory

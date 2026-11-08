@@ -22,6 +22,13 @@ devices:
   - {label: Cooldown I, physical: Nb cavity, cooldown: 1}
   - {label: Cooldown II, physical: Nb cavity, cooldown: 2}
   - {label: Cooldown III, physical: Nb cavity, cooldown: 3, notes: The cooldown of all main-text results}
+  resonator:
+    kind: elliptical_srf
+    feedline_coupling: pin
+    details: Bisected elliptical (TESLA-type) Nb cavity, a half-elliptical part welded to a flat part, used in its TM010
+      mode. Classical ring-down of the cavity is measured through an undercoupled pin coupler, which was disconnected
+      when the transmon chip was inserted. The transmon chip enters through a narrow waveguide at the cavity center.
+    data_location: Fig. 1, Fig. 6a, Sec. II, Appendix B (circuit fields)
   fabrication:
     data_location: Sec. II, Fig. 1, Fig. 6, Appendix B (3. Seam loss, 4. Conductive loss), Appendix C (Cavity manufacturing
       and surface preparation), Appendix D, Appendix E, Acknowledgments
@@ -60,7 +67,10 @@ devices:
     readout: planar_resonator
     details: Small circular antenna protruding about 1 mm into the cavity through a narrow waveguide, coupled to an on-chip
       stripline readout resonator (Fig. 1, Fig. 6b). Integration follows Axline et al. (ref. 32).
-    data_location: Sec. II, Sec. III, Fig. 1, Fig. 6, Appendix E
+    readout_resonator: stripline
+    feedline_coupling: pin
+    drive_line: dedicated
+    data_location: Sec. II, Sec. III, Fig. 1, Fig. 6, Appendix E; circuit fields from Fig. 1, Fig. 6a,b and Appendix E
     source_version: VoR
   fabrication:
     data_location: Appendix E (Transmon chip integration), Fig. 6

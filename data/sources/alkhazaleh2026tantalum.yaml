@@ -22,6 +22,17 @@ devices:
     strongly overcoupled to a feedline. Three chips (A, B, C) were measured in separate cooldowns (Fig. 8). Labels R0 to R7
     are the eight resonators of chip A, about 5.0 to 6.4 GHz in steps of about 200 MHz (approximate values from the text).
     The resonator count on chips B and C is not stated, so n_devices is left out.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 8
+    center_width_um: 15.0
+    gap_um: 7.5
+    details: Eight meandered quarter-wave CPW resonators, shorted at one end and open at the other, each side-coupled
+      through a coupling capacitance to one meandering feedline with a launch pad at each end, measured in S21
+      transmission. The count of eight is the chip A layout of Fig. 1a. Designed to be strongly overcoupled.
+    data_location: Sec. II, Fig. 1a,b, Sec. IV (circuit fields)
   fabrication:
     data_location: Sec. III (Devices fabrication), Figs. 2 to 5, Sec. I (layer thicknesses)
     substrate:
@@ -87,6 +98,15 @@ devices:
   substrate: high-resistivity FZ Si(100)
   labels: [R0, R1, R2, R3, R4, R5, R6, R7]
   notes: Chip A of D1 measured again after six months of storage, in the second cryostat. Storage conditions not stated.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 8
+    center_width_um: 15.0
+    gap_um: 7.5
+    details: Same physical chip as D1 chip A, so the same eight quarter-wave resonators side-coupled to one feedline.
+    data_location: Sec. II, Fig. 1a,b, Sec. V (circuit fields)
   fabrication:
     data_location: Sec. V (ageing test), Sec. III
     notes: Same physical chip as D1 chip A, see D1 for the full process.

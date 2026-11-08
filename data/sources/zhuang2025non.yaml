@@ -32,7 +32,11 @@ devices:
     readout: 3d_cavity
     details: Junction chain of 166 Al/AlOx junctions. Read out through a 3D copper cavity at 7.519 GHz. Flux from a
       superconducting coil driven by a Yokogawa 7651. Device details and fabrication are those of the paper's Ref. 13.
-    data_location: Main text (Device and system), Supplementary Sec. I and Table I
+    readout_resonator: cavity_3d_unspecified
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    flux_bias: global_coil
+    data_location: Main text (Device and system), Supplementary Sec. I and Table I; circuit fields from Supplementary Sec. I and Fig. S1a
   fabrication:
     data_location: Supplementary Sec. I
     notes: The paper refers to its Ref. 13 (somoroff2021millisecond) for fabrication and gives no recipe of its own.
@@ -63,7 +67,9 @@ devices:
     n_array_junctions: 300
     details: Chain of 300 large junctions, each 200 nm wide and 3 um long. Readout resonator at 6.993 GHz measured in
       transmission through a feedline, separate qubit drive line, flux from a coil.
-    data_location: Main text (Device and system), Supplementary Sec. I, Sec. V B, Table I
+    drive_line: dedicated
+    flux_bias: global_coil
+    data_location: Main text (Device and system), Supplementary Sec. I, Sec. V B, Table I; circuit fields from Supplementary Sec. I and Fig. S1b
   fabrication:
     data_location: Supplementary Sec. I
     facility: MIT Lincoln Laboratory SQUILL Foundry

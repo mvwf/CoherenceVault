@@ -26,7 +26,13 @@ devices:
       coupling) and leads (1 um or narrower, connecting the junction). Qubits sit in rectangular waveguide cavities and
       couple to the TE101 mode for control and readout. Qubit frequency about 6 GHz, cavity about 9 GHz. Junction size
       0.04 um2.
-    data_location: Main text (Fig. 1 and caption, p. 2-3), Supplementary Section I
+    ground_connection: floating
+    readout_resonator: cavity_3d_rectangular
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    data_location: Main text (Fig. 1 and caption, p. 2-3), Supplementary Section I; circuit fields from Fig. 1a-e and
+      caption
     source_version: arXiv:1509.01854v2
   fabrication:
     data_location: Supplementary Section II (Fabrication methods) and main text p. 2

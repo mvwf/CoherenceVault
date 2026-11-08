@@ -24,6 +24,15 @@ devices:
     analytical total surface participation for a 3 nm, permittivity 10 layer. The bulk participation from COMSOL is 0.904
     to 0.920. Single-photon Qi of each geometry appears only in Fig. 2b and Fig. S2. On undoped Si it scales inversely with
     surface participation, on doped Si it does not.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 8
+    details: Eight meandered quarter-wave resonators capacitively coupled to a shared feedline and measured side-coupled
+      in transmission (Fig. 2a, Fig. S1a). Trace and gap differ between the eight resonators (sub-device geometry), so
+      center_width_um and gap_um are left out of the block. Lengths swept for 4 to 7.5 GHz, values not stated.
+    data_location: Fig. 2a and caption, Supplemental Material Sec. D (Resonator design), Fig. S1a, Sec. E (circuit fields)
   fabrication:
     data_location: Supplemental Material Sec. I B (Device fabrication), Sec. I C and Table S-I
     facility: UC Berkeley NanoLab
@@ -75,6 +84,16 @@ devices:
     Average low-power Qi per wafer appears only in Fig. 3 (at mean photon number about 0.003 and 0.6) and per resonator in
     Fig. S3. The paper extrapolates a bulk-limited Qi of about 1e7 at [B] 1e12 cm-3 and 1e8 at 1e11 cm-3 from a linear fit,
     which is a projection and is not stored. The main text gives 4.5e12 cm-3 for boron doped wafer 1, Table S-I gives 4.6e12.
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    n_per_feedline: 8
+    center_width_um: 50
+    gap_um: 33.75
+    details: Eight meandered quarter-wave resonators side-coupled to one feedline per chip, lengths swept for a 1 GHz
+      band around 6 GHz (Fig. S1b). The coupling element (capacitive or inductive) is not stated for this chip, so
+      feedline_coupling is left out. Lengths not stated.
+    data_location: Supplemental Material Sec. D (Resonator design), Fig. S1b, Table III, Sec. E (circuit fields)
   fabrication:
     data_location: Supplemental Material Sec. I B (Device fabrication), Sec. I C and Table S-I
     facility: UC Berkeley NanoLab
@@ -106,6 +125,16 @@ devices:
     participation 9.8e-4, in a 1 GHz band around 6 GHz, designed coupling Q about 5e4. Main-text data (Fig. 4c to e) are on
     wafer 3, wafer 4 is in Fig. S4 and S5. A four-level saturation model of the field response gives an effective sample
     temperature of about 75 mK (Fig. S10), which is not stored because T_eff is defined for qubits.
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    n_per_feedline: 8
+    center_width_um: 10
+    gap_um: 40
+    details: Eight meandered quarter-wave resonators side-coupled to one feedline per chip, lengths swept for a 1 GHz
+      band around 6 GHz (Fig. S1c). The coupling element is not stated, so feedline_coupling is left out. Lengths not
+      stated.
+    data_location: Supplemental Material Sec. D (Resonator design), Fig. S1c, Table III, Sec. E (circuit fields)
   fabrication:
     data_location: Supplemental Material Sec. I B (Device fabrication), Sec. I D
     facility: UC Berkeley NanoLab
@@ -130,6 +159,16 @@ devices:
   notes: Half-wave resonators (trace 16.3 um, gap 10 um, surface participation 1.3e-3) at 4.8, 5.7 and 6.6 GHz, designed
     coupling Q about 3e5, with hydrogen silsesquioxane (HSQ) drop-cast on the chip after fabrication to add amorphous TLS.
     Their Qi shows no response to small magnetic fields (Fig. 4f).
+  resonator:
+    kind: cpw_half_wave
+    port: hanger
+    n_per_feedline: 3
+    center_width_um: 16.3
+    gap_um: 10
+    details: Three meandered half-wave resonators at 4.8, 5.7 and 6.6 GHz side-coupled to the chip feedline (Fig. S1d),
+      with HSQ drop-cast after fabrication. The coupling element is not stated, so feedline_coupling is left out.
+      Lengths not stated.
+    data_location: Supplemental Material Sec. D (Resonator design), Fig. S1d, Table III, Sec. E (circuit fields)
   fabrication:
     data_location: Supplemental Material Sec. I B and Sec. I D (Magnetic field study, surface loss)
     facility: UC Berkeley NanoLab

@@ -25,6 +25,13 @@ devices:
     the average residual surface resistance at 5 MV/m and below 0.001 MV/m, their difference, and the TLS-fit parameters
     Ec and beta. None of these has a vocabulary entry, so the table is not stored yet (see curation log). For a 5 nm
     Nb2O5 layer the simulated filling factor is about 3e-9, and about 6e-8 for the 100 nm anodized oxide.
+  resonator:
+    kind: elliptical_srf
+    port: inline_transmission
+    details: Single-cell elliptical bulk Nb accelerator cavity used in its TM010 mode (field map in Fig. 5). Driven
+      through an input coupler and read through a pickup probe, with both external Q values calibrated in CW, and the
+      transmitted power decay gives the loaded Q. The coupler and probe geometry is not described.
+    data_location: Main text p. 2 (measurement method), Fig. 1 caption, Fig. 5 (circuit fields)
   fabrication:
     data_location: Main text p. 2 (cavity set and treatments), p. 3 (anodizing experiment), Table I and footnotes
     base_film:

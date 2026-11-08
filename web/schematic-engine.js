@@ -9,7 +9,7 @@
   "use strict";
   const QUBIT_TYPES = ["transmon", "fluxonium", "flux_qubit", "gatemon"];
   const RESONATOR_TYPES = ["resonator_cpw", "resonator_lumped", "resonator_stripline", "cavity_3d"];
-  const is3D = v => /^cavity_3d|^rectangular_3d|^coaxial/.test(v || "");
+  const is3D = v => /^cavity_3d|^rectangular_3d|^cylindrical_3d|^elliptical|^coaxial/.test(v || "");
 
   // The qubit's nonlinear element and shunt, from type, junction_config, superinductance and the loop fields.
   function qubitCore(d) {

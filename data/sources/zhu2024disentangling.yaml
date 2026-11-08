@@ -36,7 +36,13 @@ devices:
       Qubits designed near 4 GHz, readout resonators between 7 and 8 GHz. Qubit A has 120 x 510 um pads with a 20 um gap,
       qubit B 150 x 720 um pads with a 150 um gap (sub-device attribute geometry). Single sub-micron junction, the same
       design on every qubit, with a junction volume of about 0.013 um3.
-    data_location: Main text p. 1 to 2, Supplementary Material (Qubit layout, Fig. S1)
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    ground_connection: floating
+    coupler: none
+    data_location: Main text p. 1 to 2, Supplementary Material (Qubit layout, Fig. S1); circuit fields from Supplementary Fig. 1 and Qubit layout section
   fabrication:
     data_location: Main text p. 1 to 2, Supplementary Material (Qubit layout)
     substrate:
@@ -73,7 +79,13 @@ devices:
     readout: planar_resonator
     details: Same layout as chip 1. 150 x 720 um pads with a 150 um gap. lambda/4 CPW readout resonator between 7 and 8 GHz,
       qubit designed near 4 GHz.
-    data_location: Main text p. 1 to 2, Supplementary Material (Qubit layout, Fig. S1)
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    ground_connection: floating
+    coupler: none
+    data_location: Main text p. 1 to 2, Supplementary Material (Qubit layout, Fig. S1); circuit fields from Supplementary Fig. 1 and Qubit layout section
   fabrication:
     data_location: Main text p. 1 to 2, Supplementary Material (Qubit layout)
     substrate:

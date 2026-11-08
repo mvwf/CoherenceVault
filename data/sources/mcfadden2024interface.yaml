@@ -40,6 +40,17 @@ devices:
   - label: Nb-730C
     attributes: {film_thickness_nm: 100}
     notes: Growth at 730 C (thermocouple), epitaxial Nb(111).
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: inductive
+    port: hanger
+    n_per_feedline: 8
+    center_width_um: 6
+    gap_um: 3
+    details: Each chip holds 8 inductively coupled quarter-wave CPW resonators in hanger configuration off a central
+      feedline, designed for 5.5 to 6.5 GHz, after a design of Kopas et al. The paper shows no device micrograph. Length
+      not stated.
+    data_location: Sec. II A (Materials Growth and Micro-fabrication) (circuit fields)
   fabrication:
     data_location: Sec. II A (Materials growth and micro-fabrication), Sec. II C (Electrical measurements)
     substrate:
@@ -125,6 +136,17 @@ devices:
   - label: III-VA-645C-2
     attributes: {film_thickness_nm: 195}
     notes: Table III, as III-VA-645C-1 but the wafer also went through Josephson junction processing steps.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: inductive
+    port: hanger
+    n_per_feedline: 8
+    center_width_um: 6
+    gap_um: 3
+    details: Same resonator design as D1. Each chip holds 8 inductively coupled quarter-wave CPW resonators in hanger configuration off a central
+      feedline, designed for 5.5 to 6.5 GHz, after a design of Kopas et al. The paper shows no device micrograph. Length
+      not stated.
+    data_location: Sec. II A (Materials Growth and Micro-fabrication) (circuit fields)
   fabrication:
     data_location: Sec. II A, Sec. III C (interface tests), Appendix A (Table III), Appendix B
     substrate:

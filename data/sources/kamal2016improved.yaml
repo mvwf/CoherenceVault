@@ -28,7 +28,8 @@ devices:
     readout: planar_resonator
     details: Frequency-tunable transmon with a SQUID loop and an interdigitated shunt capacitor in the standard 2D circuit-QED
       layout. Finger width and spacing per sample are in the sub-device geometry. Readout resonators near 8.5 GHz (Table S1).
-    data_location: Main text (introduction and Table I), Fig. 1a inset, Table S1
+    junction_config: squid
+    data_location: Main text (introduction and Table I), Fig. 1a inset, Table S1; circuit fields from Fig. 1a caption (SQUID loop)
   fabrication:
     data_location: Main text (fabrication paragraph, annealing test paragraph), Supplement Sec. IV
     facility: MIT Lincoln Laboratory
@@ -67,7 +68,8 @@ devices:
     capacitor_geometry: interdigitated
     readout: planar_resonator
     details: As D1.
-    data_location: Main text (introduction and Table I), Fig. 1a inset, Table S1
+    junction_config: squid
+    data_location: Main text (introduction and Table I), Fig. 1a inset, Table S1; circuit fields from Fig. 1a caption (SQUID loop)
   fabrication:
     data_location: Main text (fabrication paragraph), Supplement Sec. IV
     facility: MIT Lincoln Laboratory
@@ -108,7 +110,8 @@ devices:
     capacitor_geometry: interdigitated
     readout: planar_resonator
     details: As D1.
-    data_location: Main text (introduction and Table I), Fig. 1a inset, Table S1
+    junction_config: squid
+    data_location: Main text (introduction and Table I), Fig. 1a inset, Table S1; circuit fields from Fig. 1a caption (SQUID loop)
   fabrication:
     data_location: Main text (fabrication paragraph), Supplement Sec. IV
     facility: MIT Lincoln Laboratory
@@ -140,6 +143,11 @@ devices:
   substrate: furnace-annealed sapphire (evaporated Al wafers)
   notes: Witness CPW hanger resonators on the wafers of samples 3, 5 and 7 (conventional evaporator, annealed). Sub-devices are
     the two center-to-ground gaps of the Fig. S2 inset.
+  resonator:
+    kind: cpw_unspecified
+    port: hanger
+    details: CPW hanger resonators coupled to a feedline, center-to-ground gaps 3 and 8 um. Length and coupling element not stated.
+    data_location: Supplement Fig. S2 caption and inset (circuit fields)
   fabrication:
     data_location: Supplement Sec. III, main text (fabrication paragraph)
     substrate: {material: sapphire, wafer_diameter_mm: 50, preparation: [solvent_clean, anneal], anneal_C: 1100}
@@ -154,6 +162,11 @@ devices:
   substrate: sapphire annealed in the MBE chamber
   notes: Witness CPW hanger resonators on the wafers of samples 4 and 6 (MBE Al). Sub-devices are the two gaps of the Fig. S2
     inset.
+  resonator:
+    kind: cpw_unspecified
+    port: hanger
+    details: CPW hanger resonators coupled to a feedline, center-to-ground gaps 3 and 8 um. Length and coupling element not stated.
+    data_location: Supplement Fig. S2 caption and inset (circuit fields)
   fabrication:
     data_location: Supplement Sec. III, main text (fabrication paragraph)
     substrate: {material: sapphire, wafer_diameter_mm: 50, preparation: [solvent_clean, in_situ_bake], anneal_C: 900}

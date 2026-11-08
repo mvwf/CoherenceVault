@@ -32,7 +32,14 @@ devices:
       constant-geometry shunt capacitors (24 um wide, 30 um gap to ground, 631 to 684 um long, Cq 85 to 87 fF), each with
       XY and Z lines and a CPW readout resonator (5.55 to 6.56 GHz) on a transmission line. Capacitor geometry read from
       the Fig. SI-1(a) micrograph, a single bar. Junction configuration not stated.
-    data_location: Main text Section B, Supplementary Information Section I and Fig. SI-1
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    ground_connection: grounded
+    qubits_per_resonator: 1
+    data_location: Main text Section B, Supplementary Information Section I and Fig. SI-1; circuit fields from Fig. SI-1(a,b)
     source_version: arXiv:2506.17474v2
   fabrication:
     data_location: Methods B (Device Fabrication) and A (Surface Treatment, ALE and ALD process), Supplementary Section I
@@ -98,7 +105,14 @@ devices:
       constant-geometry shunt capacitors (24 um wide, 30 um gap to ground, 631 to 684 um long, Cq 85 to 87 fF), each with
       XY and Z lines and a CPW readout resonator (5.55 to 6.56 GHz) on a transmission line. Capacitor geometry read from
       the Fig. SI-1(a) micrograph, a single bar. Junction configuration not stated.
-    data_location: Main text Section B, Supplementary Information Section I and Fig. SI-1
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    ground_connection: grounded
+    qubits_per_resonator: 1
+    data_location: Main text Section B, Supplementary Information Section I and Fig. SI-1; circuit fields from Fig. SI-1(a,b)
     source_version: arXiv:2506.17474v2
   fabrication:
     data_location: Methods B (Device Fabrication) and A (Surface Treatment, ALE and ALD process), Supplementary Section I
@@ -155,6 +169,14 @@ devices:
     and ALE+ALD treated chips compared. The paper gives no Qi values in the text, only the TLS loss vs power of three
     representative pairs (Fig. 1), and says single-photon loss roughly halves after treatment. Quality factors come
     from three resonators on two devices per condition, fitted with PC-DCM (Methods C).
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: inductive
+    port: hanger
+    n_per_feedline: 12
+    center_width_um: 30
+    gap_um: 30
+    data_location: Main text Section II.A and Fig. 1 inset (circuit fields)
   fabrication:
     data_location: Main text Section II.A and Methods A and B
     source_version: arXiv:2506.17474v2

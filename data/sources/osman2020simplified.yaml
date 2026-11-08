@@ -27,7 +27,14 @@ devices:
     readout: planar_resonator
     details: Xmon capacitively coupled to a readout resonator that is inductively coupled to a transmission line. The
       junction area is a design value per qubit (sub-device attribute). Paired with the P chip qubit of the same design.
-    data_location: Fig. 1, Method section, Table I
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    ground_connection: grounded
+    data_location: Fig. 1, Method section, Table I; circuit fields from Fig. 1a,b and Method section
   fabrication:
     data_location: Method section and Fig. 1b
     base_film:
@@ -74,7 +81,14 @@ devices:
     readout: planar_resonator
     details: Xmon capacitively coupled to a readout resonator that is inductively coupled to a transmission line. The
       junction area is a design value per qubit (sub-device attribute).
-    data_location: Fig. 1, Method section, Table I
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    ground_connection: grounded
+    data_location: Fig. 1, Method section, Table I; circuit fields from Fig. 1a,b and Method section
   fabrication:
     data_location: Method section, Fig. 2
     base_film:

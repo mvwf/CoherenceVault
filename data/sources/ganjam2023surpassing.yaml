@@ -17,6 +17,12 @@ devices:
   substrate: HEMEX sapphire, annealed 1200 C in O2
   n_devices: 4
   notes: Hairpin stripline quantum memories QM1-QM4
+  resonator:
+    kind: stripline
+    feedline_coupling: pin
+    port: hanger
+    details: Hairpin stripline, a half-wave stripline of length 2L folded into itself, on a 40 mm x 4 mm chip in a coaxial tunnel package of 2.5 mm radius. Optimized strip width 800 um and arm spacing 1200 um (Supplementary Note 4). The fundamental mode is the memory, the second-order mode serves as the readout mode, and an ancilla transmon with staggered pads couples to both. A meandered stripline Purcell filter on the chip enhances the readout coupling. Driven through a transverse coupling pin, the same feedline carrying qubit, storage and readout drives, measured in a multiplexed hanger configuration.
+    data_location: Fig. 5a,b, Fig. 1a caption, Methods (Device packaging), Supplementary Note 4, Fig. S8 (circuit fields)
   fabrication:
     data_location: Main text (Optimized geometry to maximize coherence in a quantum memory), Methods (Device fabrication,
       Device packaging, Measurement setup), Supplementary Notes 4 and 7
@@ -88,6 +94,12 @@ devices:
   base_metal: Ta
   substrate: annealed sapphire
   notes: Tripole stripline, D2 mode
+  resonator:
+    kind: stripline
+    feedline_coupling: pin
+    port: hanger
+    details: Tripole stripline, three parallel strips of different widths and spacings on a 40 mm x 4 mm chip in a coaxial tunnel package, giving D1, D2 and C modes. In the TSL designs of Table S4 the narrow strip is 10 um wide, the wide strips 100 or 400 um, the narrow spacing 10 or 20 um, the wide spacing 1200 um and the length 12 or 14 mm. The design version of this device is not stated. Capacitively driven by a transversely oriented coupling pin in a hanger configuration.
+    data_location: Fig. 1a,b and caption, Methods (Device packaging), Supplementary Fig. S4 and Table S4 (circuit fields)
   fabrication:
     data_location: Main text (Characterizing microwave losses in thin films with tripole striplines), Methods (Device
       fabrication, Device packaging, Measurement setup), Supplementary Tables S1 and S5, Supplementary Note 7
@@ -145,6 +157,12 @@ devices:
     hyphens for spaces. Sapphire growth, anneal and film per row are in sub-device notes because the vocabulary has no
     attributes for them. Al devices were e-beam evaporated and patterned by liftoff, Ta devices sputtered at 800 C and
     dry etched (Methods). The D2 entry above is one Ta on annealed HEMEX tripole whose table row is not identified.
+  resonator:
+    kind: stripline
+    feedline_coupling: pin
+    port: hanger
+    details: Tripole striplines (TSLv1 to v3, Table S4) and adjacent striplines (ASLv1, two 150 um strips 10 um apart, 14 mm long and meandered) in coaxial tunnel packages, capacitively driven by a transversely oriented coupling pin and measured in a multiplexed hanger configuration.
+    data_location: Fig. 1a caption, Methods (Device packaging), Supplementary Fig. S4 and Table S4 (circuit fields)
   fabrication:
     data_location: Methods (Device fabrication, Device packaging), Supplementary Table S1
     substrate:

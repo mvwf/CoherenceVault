@@ -41,6 +41,39 @@ const FL_METHODS = {
 };
 
 // A schematic cross-section of the chip after step `upto` of FL_STEPS.
+// Draw the strips of a line-of-sight deposition (QVFab.lineOfSight). X and Y map model coordinates (y up) to the
+// SVG, k scales a thickness. under(strip) gives extra outward offset, so a second layer sits on the first.
+// A group clipped to a rectangle, so a deposit traced past the edge of a drawing does not show.
+function clipGroup(svg, x, y, w, hh) {
+  const id = `flc${Math.random().toString(36).slice(2, 9)}`, defs = svgEl("defs", {}), cp = svgEl("clipPath", { id });
+  cp.append(svgEl("rect", { x, y, width: w, height: hh })); defs.append(cp); svg.append(defs);
+  const g = svgEl("g", { "clip-path": `url(#${id})` }); svg.append(g);
+  return g;
+}
+function drawDeposit(svg, res, { X, Y, k = 1, fill, stroke, under = () => 0, onlyKept = false, cls = "" }) {
+  res.strips.forEach(st => {
+    if (onlyKept && st.on !== "floor" && st.on !== "solid-wall") return;
+    const th = Math.max(1.2, st.thick * k), off = under(st) * k;
+    let a;
+    if (st.face === "top") { if (st.x1 - st.x0 <= 0) return; a = { x: X(st.x0), y: Y(st.y1) - off - th, width: X(st.x1) - X(st.x0), height: th }; }
+    else {
+      if (st.y1 - st.y0 <= 0) return;
+      const x = X(st.x0), w = th;
+      a = { x: st.face === "left" ? x - off - w : x + off, y: Y(st.y1), width: w, height: Y(st.y0) - Y(st.y1) };
+    }
+    svg.append(svgEl("rect", { ...a, fill, stroke: stroke || "none", "stroke-width": stroke ? 0.6 : 0, class: `fl-dep ${cls} fl-dep-${st.on}` }));
+  });
+}
+// How much of one layer's metal sits where, from its strips: metal = strip length times film thickness.
+function depositShares(res) {
+  const m = { floor: 0, top: 0, wall: 0 };
+  res.strips.forEach(st => { const len = st.face === "top" ? st.x1 - st.x0 : st.y1 - st.y0; if (len > 0) m[st.on === "solid-wall" ? "floor" : st.on] += len * st.thick; });
+  const tot = m.floor + m.top + m.wall || 1;
+  return { ...m, tot, fFloor: m.floor / tot, fTop: m.top / tot, fWall: m.wall / tot, wallOfOpening: m.wall / ((m.wall + m.floor) || 1) };
+}
+// Where layer b sits on layer a: if a coated the same face, b starts a's thickness further out.
+const stackOn = a => st => (a.strips.some(q => q.edge === st.edge && (st.face === "top" ? q.x1 > st.x0 && q.x0 < st.x1 : q.y1 > st.y0 && q.y0 < st.y1)) ? a.strips.find(q => q.edge === st.edge).thick : 0);
+
 function processSection(upto, d, method) {
   const f = d?.fabrication || {};
   const M = filmColor(f.base_film?.material || d?.base_metal || "Al"), S = substrateColor(f.substrate?.material || d?.substrate || "Si");
@@ -81,26 +114,49 @@ function processSection(upto, d, method) {
     if (bridge) R(312, yB - film - hT, 16, hT, R2);
     T(110, yB - film - 14, method === "manhattan" ? "bilayer resist with two crossing trenches" : method === "overlap" ? "resist for the second electrode" : "bilayer resist with undercut and bridge", "fl-lbl small");
   }
-  // Junction electrodes.
-  const al1 = [278, 322], al2 = [318, 362], ty = base - 6;
+  // Junction electrodes, deposited by line of sight through the resist (QVFab.lineOfSight). The beam lands on whatever
+  // it meets first: the top resist, the sidewalls of the undercut, the bridge, and the floor. Only the metal on the floor
+  // stays; everything on the resist leaves with it at lift-off.
+  const ANG = 35, tAl = 5, mdl = y => base - y;
+  const ext = 400;   // the resist and wafer continue past the drawing; traced past it, clipped at its edge
+  const geo = [{ x: sx - ext, y: -(H - base), w: sw + 2 * ext, h: H - base, kind: "substrate" },
+    { x: padL[0], y: 0, w: padL[1] - padL[0], h: film, kind: "film" }, { x: padR[0], y: 0, w: padR[1] - padR[0], h: film, kind: "film" },
+    { x: sx - ext, y: 0, w: padL[0] - sx + ext, h: film, kind: "film" }, { x: padR[1], y: 0, w: ext, h: film, kind: "film" },
+    { x: sx - ext, y: film, w: jjL - 18 - sx + ext, h: hB, kind: "resist" }, { x: jjR + 18, y: film, w: sx + sw - jjR - 18 + ext, h: hB, kind: "resist" },
+    { x: sx - ext, y: film + hB, w: jjL - sx + ext, h: hT, kind: "resist" }, { x: jjR, y: film + hB, w: sx + sw - jjR + ext, h: hT, kind: "resist" },
+    ...(bridge ? [{ x: 312, y: film + hB, w: 16, h: hT, kind: "resist" }] : [])];
+  const dep1 = QVFab.lineOfSight(geo, ANG, { t: tAl, xa: sx, xb: sx + sw }), dep2 = QVFab.lineOfSight(geo, -ANG, { t: tAl, xa: sx, xb: sx + sw });
+  const depG = clipGroup(svg, sx, 0, sw, H);
+  const drawOpts = { X: x => x, Y: mdl, k: 1, onlyKept: at("liftoff") };
   if (at("dep1")) {
-    if (!at("dep2")) [-1, 1].forEach(k => svg.append(svgEl("path", { d: `M${260 + k * 18} 40 L${300 + k * 18} ${yB - 30}`, class: "fl-beam" })));
-    R(al1[0] - 12, ty, al1[1] - al1[0] + 12, 6, AL, alStroke); R(250, base - film - 6, 30, 6, AL, alStroke);
-    if (!at("dep2")) T(285, ty + 22, "Al, first layer", "fl-lbl small");
-    if (!at("liftoff") && at("jjlitho")) { R(sx, yB - film - hT - 5, jjL - sx, 5, AL, { opacity: 0.7 }); }
+    if (!at("dep2")) [-1, 1].forEach(k => svg.append(svgEl("path", { d: `M${250 + k * 22 - 120 * Math.tan(ANG * Math.PI / 180)} ${yB - 120} L${250 + k * 22} ${yB - film - hT}`, class: "fl-beam" })));
+    drawDeposit(depG, dep1, { ...drawOpts, fill: AL, stroke: "#5fb4ff" });
+    if (at("dep1") && !at("oxid")) {
+      const sh = depositShares(dep1);
+      T(W / 2, 22, `First Al at +${ANG}°: ${Math.round(sh.fFloor * 100)} % lands on the floor and stays; ${Math.round(sh.fWall * 100)} % coats the resist sidewalls and ${Math.round(sh.fTop * 100)} % the resist top, both lifted off`, "fl-lbl small");
+    }
   }
   if (at("oxid")) {
-    R(al1[0] - 12, ty - 2, al1[1] - al1[0] + 12, 2, OX);
-    if (!at("dep2")) T(330, ty - 8, "AlOx barrier, about 1 nm", "fl-lbl small");
-    if (!at("dep2")) for (let i = 0; i < 10; i++) svg.append(svgEl("circle", { cx: 280 + (i * 37) % 80, cy: 80 + (i * 23) % 60, r: 3, class: "fl-o2" }));
+    // The oxygen reaches every exposed surface of the first layer, on the resist as well as on the floor.
+    drawDeposit(depG, { strips: dep1.strips.map(st => ({ ...st, thick: 0.4 })) }, { ...drawOpts, fill: OX, under: st => dep1.strips.find(q => q.edge === st.edge)?.thick || 0, k: 1 });
+    if (!at("dep2")) T(W / 2, 22, "AlOx grows on all of the first aluminum, about 1 nm; only the part under the second layer becomes the barrier", "fl-lbl small");
+    if (!at("dep2")) for (let i = 0; i < 10; i++) svg.append(svgEl("circle", { cx: 280 + (i * 37) % 80, cy: 60 + (i * 23) % 50, r: 3, class: "fl-o2" }));
   }
   if (at("dep2")) {
-    if (!at("liftoff")) [-1, 1].forEach(k => svg.append(svgEl("path", { d: `M${380 + k * 18} 40 L${340 + k * 18} ${yB - 30}`, class: "fl-beam" })));
-    R(al2[0], ty - 8, al2[1] - al2[0] + 12, 6, "#c9ced4", alStroke); R(360, base - film - 6, 30, 6, "#c9ced4", alStroke);
-    svg.append(svgEl("rect", { x: al2[0], y: ty - 9, width: al1[1] - al2[0], height: 12, class: "fl-jj" }));
-    T(320, ty - 18, "junction", "fl-lbl jj");
-    if (!at("liftoff") && at("jjlitho")) R(jjR, yB - film - hT - 5, sx + sw - jjR, 5, "#c9ced4", { opacity: 0.7 });
+    if (!at("liftoff")) [-1, 1].forEach(k => svg.append(svgEl("path", { d: `M${390 + k * 22 + 120 * Math.tan(ANG * Math.PI / 180)} ${yB - 120} L${390 + k * 22} ${yB - film - hT}`, class: "fl-beam" })));
+    const below = stackOn(dep1);
+    drawDeposit(depG, dep2, { ...drawOpts, fill: "#c9ced4", stroke: "#5fb4ff", under: st => below(st) + 0.6 });
+    // The junction: where the second layer lands on the oxidised first layer on the floor.
+    const f1 = dep1.strips.filter(q => q.on === "floor"), f2 = dep2.strips.filter(q => q.on === "floor");
+    f1.forEach(a => f2.forEach(b2 => { if (a.edge !== b2.edge) return; const lo = Math.max(a.x0, b2.x0), hi = Math.min(a.x1, b2.x1);
+      if (hi - lo > 2) svg.append(svgEl("rect", { x: lo, y: mdl(a.y1) - 14, width: hi - lo, height: 16, class: "fl-jj" })); }));
+    if (!at("liftoff")) {
+      const s1 = depositShares(dep1), s2 = depositShares(dep2), wall = (s1.wall + s2.wall) / (s1.tot + s2.tot), top = (s1.top + s2.top) / (s1.tot + s2.tot);
+      T(W / 2, 22, `Both layers: ${Math.round((1 - wall - top) * 100)} % of the aluminum is on the floor, ${Math.round(wall * 100)} % on sidewalls, ${Math.round(top * 100)} % on the resist top`, "fl-lbl small");
+      T(W / 2, 38, "Junctions form wherever the second layer lands on the first on the floor", "fl-lbl small");
+    }
   }
+  if (at("liftoff") && !at("post")) T(W / 2, 22, "Lift-off: the resist dissolves and takes the aluminum on its top and sidewalls with it", "fl-lbl small");
   if (at("liftoff") && (f.junction?.bandage || method === "overlap")) {
     R(244, base - film - 9, 42, 5, "#f0d9a0"); R(354, base - film - 9, 42, 5, "#f0d9a0");
     T(265, base - film - 14, "bandage", "fl-lbl small");
@@ -120,31 +176,40 @@ function junctionGeometry(st) {
   R(0, 0, W, H, "var(--rx-bg-2, #0b1024)");
   const AL1 = "#dfe3e7", AL2 = "#b7bdc5", px = 160;          // pixels per micrometre
   if (st.method === "dolan") {
-    const base = 210, hpx = st.h * px, yTop = base - hpx, cx = W / 2, b = st.b * px, open = 0.9 * px;
-    R(20, base, W - 40, 30, "#3b3848");
-    // Bottom resist with undercut, top resist with the bridge.
-    R(20, yTop, cx - open - 60 - 20, hpx, "#8a5bb8", { opacity: 0.8 }); R(cx + open + 60, yTop, W - 20 - (cx + open + 60), hpx, "#8a5bb8", { opacity: 0.8 });
-    R(20, yTop - 10, cx - open - 20, 10, "#c79be8"); R(cx + open, yTop - 10, W - 20 - cx - open, 10, "#c79be8");
-    R(cx - b / 2, yTop - 10, b, 10, "#c79be8");
-    T(cx, yTop - 16, `bridge ${fmt(st.b)} µm`, "fl-lbl small");
-    T(60, yTop + hpx / 2, `h = ${fmt(st.h)} µm`, "fl-lbl small", "start");
-    const s = QVFab.shadowShift(st.h, st.theta) * px;
-    // Deposits on the floor: each opening (left and right of the bridge) projected by +s and -s.
-    const lo = [cx - open, cx - b / 2], ro = [cx + b / 2, cx + open];
-    const clip = ([a, c]) => [Math.max(a, cx - open - 60), Math.min(c, cx + open + 60)];
-    const d1 = [clip([lo[0] + s, lo[1] + s]), clip([ro[0] + s, ro[1] + s])], d2 = [clip([lo[0] - s, lo[1] - s]), clip([ro[0] - s, ro[1] - s])];
-    d1.forEach(([a, c]) => c > a && R(a, base - 8, c - a, 8, AL1));
-    d2.forEach(([a, c]) => c > a && R(a, base - 16, c - a, 8, AL2, { opacity: 0.95 }));
+    // Side view through the bridge, to scale. Both evaporations are traced by line of sight (QVFab.lineOfSight), so the
+    // drawing shows every place the aluminum lands, not only the electrodes.
+    const base = 214, cx = W / 2, open = 0.9, u = st.u ?? 0.35, tt = 0.07, tAl = st.t ?? 0.03, half = (W - 40) / 2 / px;
+    const X = x => cx + x * px, Y = y => base - y * px;
+    const far = half + 3;   // the resist continues past the drawing
+    const geo = [{ x: -far, y: -0.2, w: 2 * far, h: 0.2, kind: "substrate" },
+      { x: -far, y: 0, w: far - open - u, h: st.h, kind: "resist" }, { x: open + u, y: 0, w: far - open - u, h: st.h, kind: "resist" },
+      { x: -far, y: st.h, w: far - open, h: tt, kind: "resist" }, { x: open, y: st.h, w: far - open, h: tt, kind: "resist" },
+      { x: -st.b / 2, y: st.h, w: st.b, h: tt, kind: "resist" }];
+    const d1 = QVFab.lineOfSight(geo, st.theta, { t: tAl, xa: -half, xb: half, n: 1600 }), d2 = QVFab.lineOfSight(geo, -st.theta, { t: tAl, xa: -half, xb: half, n: 1600 });
+    R(20, base, W - 40, 0.2 * px, "#3b3848");
+    const g = clipGroup(svg, 20, 0, W - 40, H);
+    if (!st.liftoff) {
+      geo.slice(1).forEach(r => g.append(svgEl("rect", { x: X(r.x), y: Y(r.y + r.h), width: r.w * px, height: r.h * px, fill: r.h === tt ? "#c79be8" : "#8a5bb8", opacity: r.h === tt ? 1 : 0.8 })));
+      T(cx, Y(st.h + tt) - 26, `bridge ${fmt(st.b)} µm`, "fl-lbl small");
+      T(28, Y(st.h / 2), `h = ${fmt(st.h)} µm`, "fl-lbl small", "start");
+    }
+    const k = px * (st.exaggerate ? 3 : 1);
+    drawDeposit(g, d1, { X, Y, k, fill: "#7fd3ff", onlyKept: st.liftoff });
+    drawDeposit(g, d2, { X, Y, k, fill: "#ff9ad5", under: stackOn(d1), onlyKept: st.liftoff });
     const ov = QVFab.dolanOverlap(st.h, st.theta, st.b);
-    if (ov > 0) svg.append(svgEl("rect", { x: cx - ov * px / 2, y: base - 17, width: ov * px, height: 18, class: "fl-jj" }));
-    const tn = Math.tan(st.theta * Math.PI / 180);
-    [[1, "#7fd3ff"], [-1, "#ff9ad5"]].forEach(([k, c]) => [(lo[0] + lo[1]) / 2, (ro[0] + ro[1]) / 2].forEach(xc => {
-      const xf = xc + k * s, y0 = 64;
-      svg.append(svgEl("path", { d: `M${xf - k * (base - 8 - y0) * tn} ${y0} L${xf} ${base - 8}`, class: "fl-beam", style: `stroke:${c}` }));
-    }));
-    T(70, 58, "evaporation 1", "fl-lbl small", "start"); T(W - 70, 58, "evaporation 2", "fl-lbl small", "end");
-    T(cx, 26, `θ = ±${fmt(st.theta)}°   shift h·tanθ = ${fmt(QVFab.shadowShift(st.h, st.theta), 3)} µm   overlap = ${fmt(ov, 3)} µm`, "fl-lbl");
-    if (ov <= 0) T(cx, 44, "The shadows do not meet under the bridge: no junction. Tilt more or use a thicker bottom resist.", "fl-lbl warn");
+    if (ov > 0) svg.append(svgEl("rect", { x: cx - ov * px / 2, y: base - 2 * tAl * k - 6, width: ov * px, height: 2 * tAl * k + 8, class: "fl-jj" }));
+    if (!st.liftoff) {
+      const tn = Math.tan(st.theta * Math.PI / 180);
+      [[1, "#7fd3ff"], [-1, "#ff9ad5"]].forEach(([kk, c]) => [-open / 2, open / 2].forEach(xc => {
+        const yt = Math.min(st.h + tt + 0.3, (base - 70) / px), xs = xc - kk * (yt - st.h - tt) * tn;
+        if (yt > st.h + tt) svg.append(svgEl("path", { d: `M${X(xs)} ${Y(yt)} L${X(xc)} ${Y(st.h + tt)}`, class: "fl-beam", style: `stroke:${c}` }));
+      }));
+      T(40, 58, "evaporation 1", "fl-lbl small", "start"); T(W - 40, 58, "evaporation 2", "fl-lbl small", "end");
+    }
+    T(cx, 22, `θ = ±${fmt(st.theta)}°   shift h·tanθ = ${fmt(QVFab.shadowShift(st.h, st.theta), 3)} µm   overlap = ${fmt(ov, 3)} µm`, "fl-lbl");
+    if (st.liftoff) T(cx, 40, "After lift-off: only the metal that reached the floor is left", "fl-lbl small");
+    if (ov <= 0) T(cx, 40, "The shadows do not meet under the bridge: no junction. Tilt more or use a thicker bottom resist.", "fl-lbl warn");
+    svg.depShares = [depositShares(d1), depositShares(d2)];
   } else if (st.method === "manhattan") {
     const cx = W / 2, cy = 130, w1 = st.w1 * px, w2 = st.w2 * px, m = QVFab.manhattan(st.h, st.theta, st.w1, st.w2);
     R(40, cy - w1 / 2, W - 80, w1, "#3b3848"); R(cx - w2 / 2, 20, w2, H - 40, "#3b3848");
@@ -169,6 +234,37 @@ function junctionGeometry(st) {
   }
   svg.querySelectorAll("text").forEach(t => svg.append(t));
   return svg;
+}
+
+// Manhattan junction seen across each trench. The evaporation that runs along a trench looks vertical in its
+// cross-section and reaches the floor; the one that runs along the other trench crosses it at theta and, when the
+// resist is deep enough (h tan(theta) > w), lands only on the far wall and the resist top, all lifted off.
+function manhattanSections(st) {
+  const box = h("div.fl-msec");
+  [[st.w1, "trench 1", "#7fd3ff", "#ff9ad5"], [st.w2, "trench 2", "#ff9ad5", "#7fd3ff"]].forEach(([w, name, cAlong, cAcross], i) => {
+    const W = 400, H = 230, px = Math.min(150, 150 / Math.max(st.h, 0.8)), base = 200, half = W / 2 / px, tAl = 0.03, k = px * 2.5;
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "fl-section", role: "img", "aria-label": `Cross-section across ${name}` });
+    const R = (x, y, ww, hh, fill, extra = {}) => svg.append(svgEl("rect", { x, y, width: ww, height: hh, fill, ...extra }));
+    const T = (x, y, txt, cls = "fl-lbl small", anchor = "middle") => svg.append(svgEl("text", { x, y, "text-anchor": anchor, class: cls }, txt));
+    R(0, 0, W, H, "var(--rx-bg-2, #0b1024)");
+    const X = x => W / 2 + x * px, Y = y => base - y * px;
+    const far = half + 3;
+    const geo = [{ x: -far, y: -0.15, w: 2 * far, h: 0.15, kind: "substrate" }, { x: -far, y: 0, w: far - w / 2, h: st.h, kind: "resist" }, { x: w / 2, y: 0, w: far - w / 2, h: st.h, kind: "resist" }];
+    R(0, base, W, 0.15 * px, "#3b3848");
+    const g = clipGroup(svg, 0, 0, W, H);
+    if (!st.liftoff) geo.slice(1).forEach(r => g.append(svgEl("rect", { x: X(r.x), y: Y(r.y + r.h), width: r.w * px, height: r.h * px, fill: "#8a5bb8", opacity: 0.8 })));
+    const along = QVFab.lineOfSight(geo, 0, { t: tAl, xa: -half, xb: half }), across = QVFab.lineOfSight(geo, i ? -st.theta : st.theta, { t: tAl, xa: -half, xb: half });
+    const first = i ? across : along, second = i ? along : across;
+    drawDeposit(g, first, { X, Y, k, fill: i ? cAcross : cAlong, onlyKept: st.liftoff });
+    drawDeposit(g, second, { X, Y, k, fill: i ? cAlong : cAcross, under: stackOn(first), onlyKept: st.liftoff });
+    const sh = depositShares(across);
+    T(W / 2, 16, `Across ${name} (${fmt(w)} µm)`, "fl-lbl");
+    T(W / 2, 32, `the evaporation along it reaches the floor`, "fl-lbl small");
+    T(W / 2, 46, sh.fFloor > 0.001 ? `the other one: ${Math.round(sh.wallOfOpening * 100)} % of what enters hits the wall, ${Math.round((1 - sh.wallOfOpening) * 100)} % the floor` : "the other one lands only on the wall and the top", sh.fFloor > 0.001 ? "fl-lbl small warn" : "fl-lbl small");
+    svg.querySelectorAll("text").forEach(t => svg.append(t));
+    box.append(h("div.retro-panel.fl-canvas", {}, svg));
+  });
+  return box;
 }
 
 route("fablab", (main, _args, params) => {
@@ -232,7 +328,7 @@ route("fablab", (main, _args, params) => {
   }
 
   // ---------------------------------------------------------------- part 2: junction methods
-  const jst = { method: params.get("jj") || "dolan", h: 0.6, theta: 25, b: 0.15, w1: 0.2, w2: 0.2 };
+  const jst = { method: params.get("jj") || "dolan", h: 0.6, theta: 25, b: 0.15, w1: 0.2, w2: 0.2, u: 0.35, t: 0.03, liftoff: false, exaggerate: true };
   const jjBox = h("div.fl-jjbox");
   const geoOut = h("div");
   const areaUm2 = () => jst.method === "dolan" ? QVFab.dolanOverlap(jst.h, jst.theta, jst.b) * jst.w1 : jst.w1 * jst.w2;
@@ -253,7 +349,8 @@ route("fablab", (main, _args, params) => {
         h("button", { type: "button", role: "radio", "aria-checked": String(jst.method === k), onclick: () => { jst.method = k; setParams({ ...Object.fromEntries(parseHash().params), jj: k }); drawJJ(); drawChain(); } }, m.name))),
       h("p", {}, FL_METHODS[jst.method].text),
       h("div.filters.lv-controls", {}, ...(jst.method === "dolan"
-        ? [jjSlider("h", "Bottom resist height h", 0.2, 1.2, 0.01, "µm"), jjSlider("theta", "Evaporation angle θ", 0, 60, 0.5, "°"), jjSlider("b", "Bridge width b", 0.05, 0.5, 0.005, "µm"), jjSlider("w1", "Line width", 0.05, 1, 0.005, "µm")]
+        ? [jjSlider("h", "Bottom resist height h", 0.2, 1.2, 0.01, "µm"), jjSlider("theta", "Evaporation angle θ", 0, 60, 0.5, "°"), jjSlider("b", "Bridge width b", 0.05, 0.5, 0.005, "µm"),
+          jjSlider("u", "Undercut of the bottom resist", 0.05, 0.6, 0.005, "µm"), jjSlider("t", "Aluminum per layer", 0.01, 0.1, 0.001, "µm"), jjSlider("w1", "Line width", 0.05, 1, 0.005, "µm")]
         : jst.method === "manhattan"
           ? [jjSlider("h", "Resist height h", 0.2, 1.5, 0.01, "µm"), jjSlider("theta", "Evaporation angle θ", 0, 70, 0.5, "°"), jjSlider("w1", "Trench 1 width", 0.05, 0.6, 0.005, "µm"), jjSlider("w2", "Trench 2 width", 0.05, 0.6, 0.005, "µm")]
           : [jjSlider("w1", "Bottom electrode width", 0.1, 2, 0.01, "µm"), jjSlider("w2", "Top electrode width", 0.1, 2, 0.01, "µm")])),
@@ -262,7 +359,22 @@ route("fablab", (main, _args, params) => {
     drawGeo();
   }
   function drawGeo() {
-    geoOut.replaceChildren(h("div.retro-panel.fl-canvas", {}, junctionGeometry(jst)),
+    const svg = junctionGeometry(jst);
+    const toggles = jst.method === "overlap" ? null : h("div.chips.fl-dep-toggles", {},
+      h("button.chip", { type: "button", "aria-pressed": String(!jst.liftoff), onclick: () => { jst.liftoff = false; drawGeo(); } }, "During evaporation"),
+      h("button.chip", { type: "button", "aria-pressed": String(jst.liftoff), onclick: () => { jst.liftoff = true; drawGeo(); } }, "After lift-off"),
+      jst.method === "dolan" ? h("button.chip", { type: "button", "aria-pressed": String(jst.exaggerate), title: "At true scale a 30 nm film is a hairline", onclick: () => { jst.exaggerate = !jst.exaggerate; drawGeo(); } }, "Film thickness ×3") : null);
+    const sh = svg.depShares;
+    const bar = (s, name, c) => h("div.fl-share", {}, h("span.fl-share-name", {}, name),
+      h("span.fl-share-bar", { title: `${Math.round(s.fFloor * 100)} % floor, ${Math.round(s.fWall * 100)} % sidewalls, ${Math.round(s.fTop * 100)} % resist top` },
+        h("i.floor", { style: `width:${s.fFloor * 100}%;background:${c}` }), h("i.wall", { style: `width:${s.fWall * 100}%` }), h("i.top", { style: `width:${s.fTop * 100}%` })),
+      h("small", {}, `${Math.round(s.fFloor * 100)} % stays on the floor · ${Math.round(s.fWall * 100)} % on sidewalls · ${Math.round(s.fTop * 100)} % on the resist top`));
+    geoOut.replaceChildren(toggles || "", h("div.retro-panel.fl-canvas", {}, svg),
+      jst.method === "manhattan" ? manhattanSections(jst) : "",
+      sh ? h("div.fl-shares", {}, h("p.small", {}, h("b", {}, "Where the aluminum goes. "),
+        `Over this ${fmt(2 * 1.625, 3)} µm window, of the metal that falls through the openings ${Math.round((sh[0].wallOfOpening + sh[1].wallOfOpening) / 2 * 100)} % lands on the sidewalls of the undercut and the edges of the top resist, not on the floor. All of it, and all the metal on the resist top, is removed at lift-off.`),
+        bar(sh[0], "Evaporation 1", "#7fd3ff"), bar(sh[1], "Evaporation 2", "#ff9ad5"),
+        h("p.small.muted", {}, "Line-of-sight model: a distant source sends a parallel beam, metal sticks where it first lands, a surface tilted to the beam gets a thinner film (t cos θ on the floor, t sin θ on a wall). Film growth that narrows the openings during a deposition is left out.")) : "",
       h("p.small", {}, `Junction area ${fmt(areaUm2(), 3)} µm². This area feeds the calculator below.`));
   }
 

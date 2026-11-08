@@ -974,3 +974,17 @@ button.legend-item:hover { background: var(--panel); color: var(--text); }
 button.legend-item[aria-pressed="false"] { opacity: 0.4; text-decoration: line-through; }
 .chart.dim-layers g.layer { opacity: 0.18; transition: opacity .12s; }
 .chart.dim-layers g.layer.layer-hl { opacity: 1; }
+
+/* Fab Lab line-of-sight deposition */
+.fl-dep { shape-rendering: crispEdges; }
+.fl-dep-toggles { margin: 8px 0; }
+.fl-dep-toggles .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.fl-msec { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; margin-top: 10px; }
+.fl-shares { margin: 10px 0; display: grid; gap: 6px; }
+.fl-shares p { margin: 0; max-width: 820px; }
+.fl-share { display: grid; grid-template-columns: 110px minmax(120px, 1fr); gap: 2px 10px; align-items: center; font-size: 13px; }
+.fl-share small { grid-column: 2; color: var(--muted); }
+.fl-share-bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--panel); border: 1px solid var(--border); }
+.fl-share-bar i { display: block; height: 100%; }
+.fl-share-bar i.wall { background: repeating-linear-gradient(45deg, #8a5bb8 0 4px, #c79be8 4px 8px); }
+.fl-share-bar i.top { background: #8a5bb8; opacity: 0.6; }

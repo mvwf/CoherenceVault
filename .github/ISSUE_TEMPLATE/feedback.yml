@@ -1,0 +1,28 @@
+name: Feedback
+description: Comments, ideas, or something on the website or in the data that is hard to use or missing.
+title: "Feedback: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Q-Vault. This issue is public. For a wrong number, the "Report a data problem" form is quicker to act on; for a missing paper, use "Suggest a paper". Private feedback can go by email to mattias.w.fitzpatrick@dartmouth.edu.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - The website (a page, a chart, how to find something)
+        - The data (coverage, how values are stored, a missing field)
+        - Documentation or how to contribute
+        - An idea for something new
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Your feedback
+      description: What you tried, what happened, and what would have helped. A link to the page (the share button in the top bar copies one) is useful.
+    validations:
+      required: true

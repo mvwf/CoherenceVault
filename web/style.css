@@ -999,3 +999,19 @@ button.linklike { background: none; border: 0; padding: 0; color: var(--accent);
 .usage-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .usage-bar i { display: block; height: 10px; border-radius: 5px; background: var(--accent); min-width: 2px; }
 .usage-bar b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* launch: footer with NSF acknowledgement, mission panel, about and feedback pages (about.js) */
+.foot-main { display: flex; gap: 14px; align-items: center; flex-basis: 100%; }
+.foot-main p { margin: 2px 0; max-width: 900px; }
+.foot-nsf img { display: block; width: 48px; height: 48px; }
+.mission { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); gap: 18px; align-items: center; margin: 22px 0; border-left: 4px solid var(--accent); }
+.mission h2 { margin-top: 0; }
+.mission p { margin-bottom: 0; }
+.mission-actions { display: flex; flex-direction: column; gap: 8px; }
+.mission-actions .button { text-align: center; justify-content: center; }
+@media (max-width: 760px) { .mission { grid-template-columns: 1fr; } }
+.feedback-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; margin: 16px 0; }
+.feedback-grid h2 { margin-top: 0; font-size: 1.1rem; }
+.feedback-grid .panel p { overflow-wrap: anywhere; }
+.about-nsf { display: flex; gap: 16px; align-items: center; }
+.about-nsf img { width: 72px; height: 72px; flex: none; }

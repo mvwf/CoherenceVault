@@ -22,7 +22,9 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   "#/analyze?v=film_thickness_nm", "#/python",
   "#/physics", "#/physics?by=substrate&hx=detuning&hy=T1_us", "#/physics?hx=nope",
   "#/privacy", "#/usage", "#/usage?demo=1", "#/usage?demo=1&days=30", "#/about", "#/feedback",
-  "#/paper/sah2024decay", "#/paper/zhang2020universal", "#/paper/crowley2023disentangling", "#/paper/reagor2015quantum"];
+  "#/paper/sah2024decay", "#/paper/zhang2020universal", "#/paper/crowley2023disentangling", "#/paper/reagor2015quantum",
+  "#/benchmark", "#/benchmark?T1=85&metal=Ta&sub=sapphire", "#/benchmark?T1=72+85+91+64+110&mode=typical&f=4.8&metric=Q", "#/benchmark?T1=72+85+91&mode=each", "#/benchmark?dev=resonator&Qi=5M",
+  "#/benchmark?dev=fluxonium&T1=1000&T2E=2500", "#/benchmark?paper=place2020new", "#/benchmark?paper=nope", "#/benchmark?id=2003.00024", "#/benchmark?id=notanid", "#/benchmark?T1=abc", "#/benchmark?T1=85&T2E=500"];
 
 (async () => {
   const browser = await chromium.launch();
@@ -149,6 +151,78 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   if (pinnedN !== 1 || restored[0] !== 2 || restored[1] || !restored[2]) errors.push(`menu pin ${pinnedN}, shared selection ${restored}`);
   else console.log("ok Add to Compare from a point, and a shared link restores its selection");
   await page.evaluate(() => { QVSel.clear(); QV.tray = []; saveTray(); });
+
+  // Benchmark: typing a value ranks it and draws it, and nothing typed leaves the browser. A paper already in Q-Vault is
+  // recognised without any lookup and is not compared with itself, the T2 check fires, and the log survives a reload.
+  const outgoing = [];
+  const onRequest = req => { if (!req.url().startsWith("file:") && !req.url().startsWith("data:") && !req.url().startsWith("blob:")) outgoing.push(req.url()); };
+  await page.goto(base + "#/benchmark");
+  await page.waitForTimeout(300);
+  await page.evaluate(() => localStorage.removeItem("qvault-benchmark-log"));
+  await page.reload();
+  await page.waitForTimeout(300);
+  page.on("request", onRequest);
+  await page.fill('.bm-field[data-field="T1"] input', "85");
+  await page.selectOption('.bm-field:has-text("Base metal") select', "Ta");
+  await page.waitForSelector(".bm-verdict .bm-strip");
+  const bench = await page.evaluate(() => ({ head: document.querySelector(".bm-headline").innerText, groups: document.querySelectorAll(".bm-groups tbody tr").length,
+    you: [...document.querySelectorAll(".chart .legend-item")].some(l => l.textContent === "you"), hash: location.hash }));
+  page.off("request", onRequest);
+  if (outgoing.length) errors.push(`benchmark sent requests while typing: ${outgoing.join(", ")}`);
+  if (!/85 µs/.test(bench.head) || !/Better than \d+ %/.test(bench.head) || bench.groups < 2 || !bench.you || !bench.hash.includes("T1=85")) errors.push(`benchmark: ${JSON.stringify(bench)}`);
+  else console.log(`ok Benchmark ranks a typed value ("${bench.head.replace(/\s+/g, " ")}"), ${bench.groups} groups, nothing sent while typing`);
+  await page.click(".bm-verdict button:has-text('Save to my log')");
+  await page.reload();
+  await page.waitForTimeout(400);
+  const logged = await page.evaluate(() => [...document.querySelectorAll(".bm-results h2")].some(x => x.textContent.startsWith("My log")) && [...document.querySelectorAll(".bm-results .table-wrap tbody tr")].filter(tr => /Load/.test(tr.innerText)).length);
+  if (logged !== 1) errors.push(`benchmark log after reload: ${logged}`);
+  else console.log("ok Benchmark log survives a reload");
+  await page.evaluate(() => localStorage.removeItem("qvault-benchmark-log"));
+  await page.goto(base + "#/benchmark");
+  await page.waitForTimeout(300);
+  page.on("request", onRequest);
+  outgoing.length = 0;
+  await page.fill(".bm-lookup input", "https://arxiv.org/abs/2003.00024v3");
+  await page.click(".bm-lookup button");
+  await page.waitForSelector(".bm-paper a");
+  await page.waitForTimeout(300);
+  page.off("request", onRequest);
+  const known = await page.evaluate(() => ({ text: document.querySelector(".bm-paper").innerText, t1: document.querySelector('.bm-field[data-field="T1"] input').value, hash: location.hash,
+    self: [...document.querySelectorAll(".bm-results a")].some(a => a.getAttribute("href") === "#/paper/place2020new" && a.closest("table")) }));
+  if (outgoing.length || !/Already in Q-Vault/.test(known.text) || !(+known.t1 > 0) || !known.hash.includes("paper=place2020new") || known.self) errors.push(`benchmark duplicate: ${JSON.stringify(known)}, requests ${outgoing}`);
+  else console.log(`ok Benchmark recognises a paper already in Q-Vault with no lookup (T1 ${known.t1} µs loaded), and leaves it out of its own field`);
+  await page.goto(base + "#/benchmark?T1=85&T2E=500");
+  await page.waitForTimeout(400);
+  if (!await page.evaluate(() => /above 2 T1/.test(document.querySelector(".bm-verdict .bm-bad")?.innerText || ""))) errors.push("benchmark: T2 above 2 T1 not flagged");
+  else console.log("ok Benchmark flags T2 above 2 T1");
+  // A paper not in Q-Vault, with the lookup service stubbed so that this needs no network: the abstract fills the form and
+  // the paper can be suggested. An off-topic paper cannot be suggested until the visitor confirms it is in scope.
+  const datacite = "https://api.datacite.org/**";
+  const stub = (title, description) => route => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" },
+    body: JSON.stringify({ data: { attributes: { titles: [{ title }], creators: [{ name: "Testauthor, Ann" }], publicationYear: 2026, descriptions: [{ descriptionType: "Abstract", description }] } } }) });
+  const lookUp = async id => {
+    await page.click("button.bm-clear");
+    await page.fill(".bm-lookup input", id);
+    await page.click(".bm-lookup button");
+    await page.waitForFunction(() => { const n = document.querySelector(".bm-paper"); return n && !/Looking the paper up|One moment/.test(n.innerText); }, null, { timeout: 15000 });
+    await page.waitForTimeout(200);
+  };
+  const suggestShown = () => page.locator(".bm-paper a.button").first().isVisible();
+  await page.goto(base + "#/benchmark");
+  await page.waitForTimeout(300);
+  await page.route(datacite, stub("A tantalum transmon on sapphire", "We measure a maximum T1 of 412 us in a tantalum transmon on sapphire."));
+  await lookUp("2601.00001");
+  const fresh = await page.evaluate(() => ({ t1: document.querySelector('.bm-field[data-field="T1"] input').value, head: document.querySelector(".bm-headline")?.innerText || "", box: document.querySelector(".bm-paper").innerText }));
+  const freshSuggest = await suggestShown();
+  await page.unroute(datacite);
+  await page.route(datacite, stub("Spin qubits in a quantum dot", "A long coherence time in silicon."));
+  await lookUp("2601.00002");
+  const gated = await suggestShown();
+  await page.check(".bm-confirm input");
+  const ungated = await suggestShown();
+  await page.unroute(datacite);
+  if (fresh.t1 !== "412" || !/412 µs/.test(fresh.head) || !/Not in Q-Vault yet/.test(fresh.box) || !freshSuggest || gated || !ungated) errors.push(`benchmark lookup: ${JSON.stringify(fresh)}, suggest ${freshSuggest}, off-topic ${gated} then ${ungated}`);
+  else console.log("ok Benchmark reads a new paper's abstract, offers Suggest, and gates an off-topic paper");
 
   // Fab Lab 3D: the model draws (or says why it cannot), the cross-section through the junction shows both electrodes and
   // the barrier, and "step by step" follows the process steps.

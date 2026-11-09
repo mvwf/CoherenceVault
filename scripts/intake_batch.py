@@ -16,10 +16,16 @@ Each run rebuilds branch intake/queue from main:
 Because the branch is rebuilt from main every time, it never conflicts with main, and a run that was
 cancelled or failed is made good by the next one. Merging the pull request accepts the whole batch.
 This script never merges.
+
+Limits. A run looks up at most MAX_LOOKUPS_PER_RUN issues, so that a flood of suggestions cannot push a run
+past its time limit, and the rest wait for a later run. One person's suggestions are looked up at most
+MAX_PER_PERSON_PER_DAY times in 24 hours. Further ones are labelled rate-limited, told so once, and looked up
+when the allowance frees up, so nothing is lost. Curators adding many papers use scripts/suggest.py directly.
 """
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import subprocess
 import sys
@@ -30,10 +36,15 @@ from qvlib import CANDIDATES_PATH, ROOT, parse_bib, pr_link, write_bib
 from suggest import from_issue_form, reply, suggest
 
 BRANCH = "intake/queue"
-SUGGESTION, CHECKED, REJECT = "paper-suggestion", "intake-checked", "reject"
+SUGGESTION, CHECKED, REJECT, RATE_LIMITED = "paper-suggestion", "intake-checked", "reject", "rate-limited"
 LABELS = {SUGGESTION: ("1D76DB", "Paper suggested for Q-Vault"),
           CHECKED: ("C2E0C6", "The suggestion bot has looked this paper up"),
-          REJECT: ("B60205", "Curator: drop this paper from the intake batch")}
+          REJECT: ("B60205", "Curator: drop this paper from the intake batch"),
+          RATE_LIMITED: ("FBCA04", "Over the daily suggestion allowance, waits for a later run")}
+MAX_LOOKUPS_PER_RUN = 25         # at 3 s between arXiv calls plus Crossref, well inside the 30 minute job limit
+MAX_PER_PERSON_PER_DAY = 5
+MAX_HELD_NOTICES_PER_RUN = 10    # a flood must not turn into a flood of bot comments
+ISSUE_LIST_LIMIT = 2000
 BOT = ["-c", "user.name=github-actions[bot]",
        "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
 
@@ -55,6 +66,42 @@ def candidates_at(ref: str) -> tuple[str, list[dict]]:
 def issue_of(entry: dict) -> int | None:
     v = entry["fields"].get("qv_suggestion_issue", "")
     return int(v) if v.isdigit() else None
+
+
+def person_of(issue: dict) -> str:
+    """Who a suggestion counts against: the 'Suggested by' field of a Google Form issue, else the GitHub account."""
+    by = from_issue_form(issue.get("body") or "")[2]
+    return (by or issue["author"]["login"]).strip().lower()
+
+
+def apply_limits(todo: list[int], issues: dict[int, dict], recent: list[dict]) -> tuple[list[int], list[int], list[int]]:
+    """Split the issues waiting for a lookup into (look up now, held by the daily allowance, left for a later run).
+
+    `recent` is every suggestion opened in the last 24 hours, in any state, so closing an issue does not refill the
+    allowance. An issue the bot already looked up uses one unit of its person's allowance, except an issue waiting to be
+    looked up again because it was edited, so that fixing a typo costs nothing extra. Oldest issues go first.
+    """
+    used: dict[str, int] = {}
+    waiting = set(todo)
+    for i in recent:
+        if i.get("number") not in waiting and CHECKED in {lab["name"] if isinstance(lab, dict) else lab for lab in i["labels"]}:
+            used[person_of(i)] = used.get(person_of(i), 0) + 1
+    now, held, later = [], [], []
+    for n in sorted(todo):
+        who = person_of(issues[n])
+        if used.get(who, 0) >= MAX_PER_PERSON_PER_DAY:
+            held.append(n)
+        elif len(now) >= MAX_LOOKUPS_PER_RUN:
+            later.append(n)
+        else:
+            now.append(n)
+            used[who] = used.get(who, 0) + 1
+    return now, held, later
+
+
+def held_reply() -> str:
+    return (f"Thanks! Each person's suggestions are looked up at most {MAX_PER_PERSON_PER_DAY} times in 24 hours, so this "
+            "one is waiting. Nothing is lost, and the bot will look it up automatically once the allowance frees up.\n")
 
 
 def pr_body(batch: list[dict]) -> str:
@@ -94,7 +141,7 @@ def sync(recheck: int | None, dry_run: bool) -> int:
     previous = [e for e in candidates_at(f"origin/{BRANCH}")[1] if e["key"] not in main_keys] if have_branch else []
 
     issues = {i["number"]: i for i in json.loads(sh(
-        "gh", "issue", "list", "--label", SUGGESTION, "--state", "open", "--limit", "500",
+        "gh", "issue", "list", "--label", SUGGESTION, "--state", "open", "--limit", str(ISSUE_LIST_LIMIT),
         "--json", "number,body,author,labels"))}
     for i in issues.values():
         i["labels"] = {lab["name"] for lab in i["labels"]}
@@ -103,11 +150,18 @@ def sync(recheck: int | None, dry_run: bool) -> int:
     rejected = sorted(n for n, i in issues.items() if REJECT in i["labels"])
     live = {n for n in issues if n not in rejected}
     kept = [e for e in previous if issue_of(e) is None or (issue_of(e) in live and issue_of(e) != recheck)]
-    todo = sorted(n for n in live if CHECKED not in issues[n]["labels"])
-    print(f"batch: {len(kept)} kept of {len(previous)}, {len(todo)} to look up, {len(rejected)} rejected")
+    waiting = sorted(n for n in live if CHECKED not in issues[n]["labels"])
+    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    recent = json.loads(sh("gh", "issue", "list", "--label", SUGGESTION, "--state", "all", "--limit", str(ISSUE_LIST_LIMIT),
+                           "--search", f"created:>={since}", "--json", "number,body,author,labels")) if waiting else []
+    todo, held, later = apply_limits(waiting, issues, recent)
+    print(f"batch: {len(kept)} kept of {len(previous)}, {len(todo)} to look up, {len(held)} over the daily allowance, "
+          f"{len(later)} left for a later run, {len(rejected)} rejected")
     if dry_run:
         for n in todo:
             print(f"  #{n}: would look up {from_issue_form(issues[n]['body'] or '')[0]!r}")
+        for n in held:
+            print(f"  #{n}: over the daily allowance")
         for n in rejected:
             print(f"  #{n}: would close as rejected")
         return 0
@@ -167,6 +221,12 @@ def sync(recheck: int | None, dry_run: bool) -> int:
         link = f"\nIntake batch: #{open_pr}\n" if open_pr and n in {issue_of(e) for e in batch} else pr_note
         sh("gh", "issue", "comment", str(n), "--body", text + link)
         sh("gh", "issue", "edit", str(n), "--add-label", CHECKED)
+        if RATE_LIMITED in issues[n]["labels"]:
+            sh("gh", "issue", "edit", str(n), "--remove-label", RATE_LIMITED, check=False)
+    # Each held issue is told once. The label records that, and an issue not told this run is told by a later one.
+    for n in [n for n in held if RATE_LIMITED not in issues[n]["labels"]][:MAX_HELD_NOTICES_PER_RUN]:
+        sh("gh", "issue", "comment", str(n), "--body", held_reply())
+        sh("gh", "issue", "edit", str(n), "--add-label", RATE_LIMITED)
     for n in rejected:
         what = f"`{removed[n]}` was removed from the intake batch" if n in removed else "Nothing was added for it"
         sh("gh", "issue", "close", str(n), "--reason", "not planned",

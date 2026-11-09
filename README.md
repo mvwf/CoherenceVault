@@ -100,6 +100,7 @@ Zoom from the package to the qubit, cut through it, or build it step by step. Th
 </table>
 
 The site also has:
+- **Benchmark**: type what you just measured or paste an arXiv link, and see where it stands by material and by year. Your numbers stay in your browser.
 - **Explore**: filter every stored value.
 - **Figures**: every table and curve, replotted.
 - **Parameters**: circuit parameters, plotted against each other.

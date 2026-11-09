@@ -35,6 +35,12 @@ The bot rebuilds the batch from `main` on every suggestion and once a day, so it
 `main` and never needs fixing by hand. It never merges. The next suggestion after a merge starts a new
 batch.
 
+The bot limits how much it looks up, so that a flood of links cannot stall the queue. One run looks up at most
+25 suggestions, and one person's suggestions at most 5 times in 24 hours. A suggestion over the daily allowance
+gets the label `rate-limited` and a reply, and it is looked up automatically once the allowance frees up. Therefore
+nothing is lost. **Curators adding many papers at once use `scripts/suggest.py` or the Zotero import, which have no
+such limit.**
+
 From the command line, a single suggestion is added with
 
 ```bash

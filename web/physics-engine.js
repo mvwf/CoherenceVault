@@ -14,6 +14,15 @@
   const qFromT1 = (t1_us, f_GHz) => 2 * Math.PI * f_GHz * 1e9 * t1_us * 1e-6;
   const t1FromQ = (q, f_GHz) => q / (2 * Math.PI * f_GHz * 1e9) * 1e6;
 
+  // Participation model of dielectric loss: 1/Q = sum over regions of p_i tan delta_i, where p_i is the fraction of
+  // the electric-field energy stored in region i (Wenner et al. 2011, Wang et al. 2015). Two regions here: a lossy
+  // surface layer holding the fraction p_s of the energy and the bulk substrate holding the rest. Returns 1/Q, Q and
+  // the share of the loss that comes from the surface.
+  function participationQ(p_s, tanS, tanBulk) {
+    const invQ = p_s * tanS + (1 - p_s) * tanBulk;
+    return { invQ, q: 1 / invQ, surfaceShare: p_s * tanS / invQ };
+  }
+
   // Pure dephasing time from 1/T2 = 1/(2 T1) + 1/Tphi. When T2 reaches 2 T1 (within the numbers as printed) there is
   // no measurable pure dephasing and Tphi is Infinity.
   function tphi(t1_us, t2_us) {
@@ -34,9 +43,13 @@
   //   1/Qi(n, T) = (1/Q_TLS0) tanh(h f / 2 kB T) / (1 + n / n_c)^beta + 1/Q_other
   // Q_TLS0 = 1 / (F tan_delta_TLS) is the TLS-limited Q at low power and low temperature, Q_other collects every
   // power-independent loss, n_c is the critical photon number and beta about 0.5 for a uniform TLS bath.
+  // The thermal factor tanh(h f / 2 kB T): the population difference of a TLS resonant with the mode, 1 when cold
+  // (kB T << h f) and falling as T^-1 once kB T >> h f, which is what saturates the TLS thermally.
+  const tlsThermal = (f_GHz, T_mK) => Math.tanh(H * f_GHz * 1e9 / (2 * KB * T_mK * 1e-3));
+  // The temperature (mK) at which kB T = h f, the scale where thermal saturation sets in. 288 mK at 6 GHz.
+  const tlsTemperatureOf = f_GHz => H * f_GHz * 1e9 / KB * 1e3;
   function tlsQi(n, { qtls0, qother, nc, beta = 0.5, f_GHz = 6, T_mK = 10 }) {
-    const th = Math.tanh(H * f_GHz * 1e9 / (2 * KB * T_mK * 1e-3));
-    return 1 / (th / qtls0 / (1 + n / nc) ** beta + 1 / qother);
+    return 1 / (tlsThermal(f_GHz, T_mK) / qtls0 / (1 + n / nc) ** beta + 1 / qother);
   }
 
   // Least-squares fit of the TLS model to points [{n, q}] in log Q, by a coarse grid then a shrinking local search.
@@ -143,6 +156,16 @@
   // Numbers of a parameter-sheet row (strings, blank = missing) as numbers or null.
   const num = v => (v === "" || v == null || !Number.isFinite(Number(v)) ? null : Number(v));
 
+  // The leading-order Purcell limit of a parameter-sheet row, (delta/g)^2 / kappa with delta = f_readout - f01, from
+  // its stored g, kappa, f_readout and f01, in us, or null when one of them is missing. This is a computed model
+  // value, not the limit the paper states (T1_purcell_us), which may come from a fuller circuit model or include a
+  // Purcell filter.
+  function purcellModelT1(r) {
+    const g = num(r.g_qr_MHz), k = num(r.kappa_MHz), fr = num(r.f_readout_GHz), f = num(r.f01_GHz);
+    if (!(g > 0) || !(k > 0) || fr == null || f == null || fr === f) return null;
+    return purcellT1(g, (fr - f) * 1e3, k);
+  }
+
   // Derived quantities a reader can plot in the pattern hunt. Each takes a parameter-sheet row and returns a number or
   // null, and says how it is computed. Only rows whose stored values allow it get a value.
   const DERIVED = {
@@ -158,14 +181,16 @@
       f: r => { if (!num(r.T1_us) || !num(r.T2E_us)) return null; const v = tphi(num(r.T1_us), num(r.T2E_us)); return Number.isFinite(v) ? v : null; } },
     T1_over_purcell: { label: "T1 / Purcell limit", unit: "", how: "near 1 means readout coupling limits T1",
       f: r => (num(r.T1_us) && num(r.T1_purcell_us) ? num(r.T1_us) / num(r.T1_purcell_us) : null) },
+    T1_over_purcell_model: { label: "T1 / Purcell limit from g, κ, Δ", unit: "", how: "limit (Δ/g)²/κ computed from the stored g, κ, f_readout and f01",
+      f: r => { const m = purcellModelT1(r); return num(r.T1_us) && m ? num(r.T1_us) / m : null; } },
     detuning: { label: "Readout detuning f_r − f01", unit: "GHz", how: "computed from the stored f_readout and f01",
       f: r => (num(r.f_readout_GHz) && num(r.f01_GHz) ? num(r.f_readout_GHz) - num(r.f01_GHz) : null) },
     EJ_over_EC: { label: "EJ / EC", unit: "", how: "stored ratio, or EJ divided by EC",
       f: r => num(r.EJ_EC_x) ?? (num(r.EJ_GHz) && num(r.EC_MHz) ? num(r.EJ_GHz) / (num(r.EC_MHz) / 1e3) : null) },
   };
 
-  const api = { H, KB, qFromT1, t1FromQ, tphi, t2From, purcellT1, tlsQi, fitTLS, median, quantile, ecdf, rollingMedian,
-    spread, doubling, frontier, bucketOf, num, DERIVED };
+  const api = { H, KB, qFromT1, t1FromQ, participationQ, tphi, t2From, purcellT1, purcellModelT1, tlsThermal, tlsTemperatureOf,
+    tlsQi, fitTLS, median, quantile, ecdf, rollingMedian, spread, doubling, frontier, bucketOf, num, DERIVED };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QVPhysics = api;
 })(typeof window !== "undefined" ? window : globalThis);

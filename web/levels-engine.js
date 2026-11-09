@@ -49,8 +49,10 @@
     return out;
   }
 
-  // One eigenvector of a tridiagonal matrix for a known eigenvalue, by inverse iteration (Thomas algorithm).
-  function eigenvector(d, e, lambda, iters = 3) {
+  // One eigenvector of a tridiagonal matrix for a known eigenvalue, by inverse iteration (Thomas algorithm), normalised
+  // to sum v^2 = 1. Vectors in `ortho` (eigenvectors already found) are projected out after each sweep, so a nearly
+  // degenerate pair still comes out orthogonal; for a well separated spectrum this changes nothing.
+  function eigenvector(d, e, lambda, iters = 3, ortho = []) {
     const n = d.length, shift = lambda + 1e-10 * Math.max(1, Math.abs(lambda));
     let v = new Float64Array(n).fill(1 / Math.sqrt(n));
     for (let it = 0; it < iters; it++) {
@@ -64,10 +66,19 @@
         y[i] = (v[i] - e[i - 1] * y[i - 1]) / bet;
       }
       for (let i = n - 2; i >= 0; i--) y[i] -= c[i + 1] * y[i + 1];
-      const norm = Math.hypot(...y);
+      for (const u of ortho) { let dot = 0; for (let i = 0; i < n; i++) dot += u[i] * y[i]; for (let i = 0; i < n; i++) y[i] -= dot * u[i]; }
+      let norm = 0;
+      for (let i = 0; i < n; i++) norm += y[i] * y[i];
+      norm = Math.sqrt(norm);
       v = y.map(x => x / norm);
     }
     return v;
+  }
+  // The k lowest eigenpairs of a tridiagonal matrix: {E, psi}, psi[i] normalised to sum psi^2 = 1 (sign arbitrary).
+  function lowestEigenpairs(d, e, k) {
+    const E = lowestEigenvalues(d, e, k), psi = [];
+    E.forEach(lambda => psi.push(eigenvector(d, e, lambda, 3, psi)));
+    return { E, psi };
   }
 
   // ---------------------------------------------------------------- transmon (charge basis, as scqubits.Transmon)
@@ -80,6 +91,14 @@
   function transmonLevels(EJ, EC, ng = 0, k = 6, ncut = 30) {
     const { d, e } = transmonMatrix(EJ, EC, ng, ncut);
     return lowestEigenvalues(d, e, k);
+  }
+  // The k lowest transmon states in the charge basis: n[j] = j - ncut, psi[i][j] the amplitude of state i on charge
+  // state n[j] (real, sum_j psi^2 = 1). At ng = 0 the eigenstates have definite parity in n (psi_0 even, psi_1 odd);
+  // at ng = 1/2 the symmetry is n -> 1 - n instead, so |psi|^2 is mirrored about n = 1/2, not about n = 0.
+  function transmonStates(EJ, EC, ng = 0, k = 2, ncut = 30) {
+    const { d, e } = transmonMatrix(EJ, EC, ng, ncut);
+    const { E, psi } = lowestEigenpairs(d, e, k);
+    return { n: Array.from({ length: 2 * ncut + 1 }, (_, j) => j - ncut), E, psi };
   }
 
   // ---------------------------------------------------------------- fluxonium (phase grid)
@@ -103,6 +122,16 @@
     return Eb.map((x, i) => (4 * x - Ea[i]) / 3);           // Richardson: grid error goes as h^2
   }
   function fluxoniumPotential(EJ, EL, flux, phi) { return 0.5 * EL * phi * phi - EJ * Math.cos(phi - 2 * Math.PI * flux); }
+  // The k lowest fluxonium states on the phase grid: psi[i][j] at phi[j], normalised as a continuum wavefunction,
+  // sum_j psi^2 h = 1 (so psi^2 is a density per radian). E are the eigenvalues of this grid (not Richardson
+  // extrapolated, since the vectors belong to this matrix); they differ from fluxoniumLevels by order h^2.
+  // At flux = 1/2 (and 0) the potential is even in phi and the grid is symmetric, so psi_0 is even and psi_1 odd.
+  function fluxoniumStates(EJ, EC, EL, flux = 0.5, k = 3, N = 1201) {
+    const g = fluxoniumGrid(EJ, EC, EL, flux, N);
+    const { E, psi } = lowestEigenpairs(g.d, g.e, k);
+    const s = 1 / Math.sqrt(g.h);
+    return { phi: g.phi, h: g.h, E, psi: psi.map(v => v.map(x => x * s)) };
+  }
 
   // ---------------------------------------------------------------- summaries
   // Transition frequencies and anharmonicity from a list of levels.
@@ -136,8 +165,8 @@
   }
   function fluxoniumSummary(EJ, EC, EL, flux = 0.5) { return summary(fluxoniumLevels(EJ, EC, EL, flux, 4)); }
 
-  const api = { sturmCount, lowestEigenvalues, eigenvector, transmonMatrix, transmonLevels, transmonSummary,
-    fluxoniumGrid, fluxoniumLevels, fluxoniumPotential, fluxoniumSummary, summary };
+  const api = { sturmCount, lowestEigenvalues, eigenvector, lowestEigenpairs, transmonMatrix, transmonLevels, transmonStates, transmonSummary,
+    fluxoniumGrid, fluxoniumLevels, fluxoniumPotential, fluxoniumStates, fluxoniumSummary, summary };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QVLevels = api;
 })(typeof window !== "undefined" ? window : globalThis);

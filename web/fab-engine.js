@@ -103,8 +103,40 @@
     return { strips, area, total, kept: total ? (area.floor + area["solid-wall"]) / total : 0 };
   }
 
+  // Oxidation dose. The barrier grows with the oxygen exposure, pressure x time, and the resistance-area product follows
+  // it roughly as a power law, RA = RA0 (dose/dose0)^gamma. This is an empirical teaching model with the reference point
+  // (RA0 at dose0) and the exponent as inputs; it does not come from any Q-Vault record and nothing it gives is stored.
+  const raFromDose = (dose, { RA0, dose0, gamma }) => RA0 * Math.pow(dose / dose0, gamma);
+  const doseFromRA = (RA, { RA0, dose0, gamma }) => dose0 * Math.pow(RA / RA0, 1 / gamma);
+  // Pressure units to mbar (1 Torr = 101325/760 Pa = 1.33322 mbar) and times to minutes.
+  const MBAR = { mbar: 1, pa: 0.01, kpa: 10, torr: 101325 / 760 / 100, mtorr: 101325 / 760 / 100 / 1000, bar: 1000 };
+  const MIN = { s: 1 / 60, sec: 1 / 60, second: 1 / 60, seconds: 1 / 60, min: 1, mins: 1, minute: 1, minutes: 1, h: 60, hr: 60, hour: 60, hours: 60 };
+  const doseMbarMin = (pressureMbar, timeMin) => pressureMbar * timeMin;
+  // Reads the barrier oxidation out of a recipe written in the source's words (the fabrication.junction.oxidation text,
+  // for example "15 min at 200 mbar" or "85:15 Ar:O2 at 15 Torr for 12 minutes"). Only the first oxidation is read: the
+  // text is cut at "then", "and again" or "after the second/counter/top ..." so a capping oxidation is not mixed in.
+  // Returns {pressure_mbar, time_min, dose_mbar_min, pressure: {value, unit}, time: {value, unit}} when exactly one
+  // pressure and one time are stated for the barrier, else null (the recipe is then shown as text, never guessed).
+  function parseOxidation(text) {
+    if (!text) return null;
+    const first = String(text).split(/\bthen\b|,?\s*and again\b|,\s*after\b|,\s*(?:with|plus) a (?:final|second|further|controlled)\b|\bafter the (?:second|counter|top|final)\b|\bfollowed by\b/i)[0];
+    const pRe = /(\d+(?:\.\d+)?(?:e[+-]?\d+)?)\s*(mbar|mtorr|torr|kpa|pa|bar)\b/gi;
+    // A number directly before the unit, so a rate like "0.2 nm/s" or a flow like "12 sccm" is not read as a time or pressure.
+    const tRe = /(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?|min|seconds?|sec|s)\b(?!\s*\/)/gi;
+    const ps = [...first.matchAll(pRe)], ts = [...first.matchAll(tRe)];
+    if (ps.length !== 1 || ts.length !== 1) return null;
+    const p = { value: parseFloat(ps[0][1]), unit: ps[0][2] }, t = { value: parseFloat(ts[0][1]), unit: ts[0][2] };   // units as written
+    const pressure_mbar = p.value * MBAR[p.unit.toLowerCase()], time_min = t.value * MIN[t.unit.toLowerCase()];
+    if (!(pressure_mbar > 0) || !(time_min > 0)) return null;
+    return { pressure_mbar, time_min, dose_mbar_min: doseMbarMin(pressure_mbar, time_min), pressure: p, time: t };
+  }
+  // A stated critical current density (A/cm^2) as a resistance-area product (Ohm um^2) through Ambegaokar-Baratoff:
+  // RA = (Ic Rn) / Jc, with Ic Rn = pi Delta / 2e. A model conversion, labelled as such wherever it is shown.
+  const raFromJc = (JcAcm2, TcK = 1.2) => icRnProduct_uV(TcK) * 1e-6 / (JcAcm2 * 1e-8);
+
   const api = { e, hPl, hbar, kB, Phi0, gapFromTc, gap_ueV, icFromRn, ejGHzFromIc, ejGHzFromRn, rnFromEjGHz, ecGHzFromC, cFromEcGHz,
-    icRnProduct_uV, rnFromRA, freqSpreadFromRnSpread, freqShiftFromRnChange, shadowShift, dolanOverlap, manhattan, lineOfSight };
+    icRnProduct_uV, rnFromRA, freqSpreadFromRnSpread, freqShiftFromRnChange, shadowShift, dolanOverlap, manhattan, lineOfSight,
+    raFromDose, doseFromRA, doseMbarMin, parseOxidation, raFromJc, MBAR_PER_TORR: MBAR.torr };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QVFab = api;
 })(typeof window !== "undefined" ? window : globalThis);

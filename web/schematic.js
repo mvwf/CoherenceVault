@@ -8,7 +8,9 @@
 
 const SCH = { W: 760, H: 300, rail: 262 };
 
-function circuitSchematic(d, { key = null } = {}) {
+// envelope: "V" or "I", which standing-wave envelope to draw along a transmission-line resonator (the other one is
+// drawn fainter when the coupling to the line is inductive, so the coil's current antinode is visible too).
+function circuitSchematic(d, { key = null, envelope = "V" } = {}) {
   const t = QVSchematic.topology(d);
   if (!t) return null;
   const notes = [];   // facts that are not elements (how the drive enters, sharing, a neighbour), shown in the caption
@@ -51,6 +53,36 @@ function circuitSchematic(d, { key = null } = {}) {
   const tapAt = (kind, inductive, x1, x2) => (kind === "cpw_quarter_wave" ? (inductive ? x2 - 26 : x1 + 26)
     : kind === "cpw_half_wave" && inductive ? (x1 + x2) / 2 : x1 + 30);
   const mark = (x, y, s, anchor = "middle") => text(x, y, s, "sl val", anchor);
+  // The standing-wave envelope along a transmission-line resonator drawn as a bar from x1 to x2 at y (a quarter-wave's
+  // short at x2): |V| or |I| from the engine, as a faint filled curve inside the bar, the other envelope fainter and
+  // dashed when the coupling to the line is inductive (a coil sits at a current antinode). The ends are labelled
+  // "open" / "short". Nothing here is a stored value: it is the textbook mode shape of the stated resonator kind.
+  // shortLabelAt: where the "short" label of a quarter-wave goes (its grounded end differs between the drawings).
+  const drawEnvelope = (kind, x1, x2, y, couplingKind, shortLabelAt) => {
+    const ends = QVSchematic.envelopeEnds(kind);
+    if (!ends) return;
+    const other = envelope === "V" ? "I" : "V", inductive = QVSchematic.couplesTo(couplingKind) === "I";
+    const grp = svgEl("g", { class: "sch-env" }); g.append(grp);
+    const title = svgEl("title", {}, `|${envelope}| envelope along the ${kind === "cpw_quarter_wave" ? "λ/4" : "λ/2"} resonator (${envelope === "V"
+      ? kind === "cpw_quarter_wave" ? "voltage antinode at the open end, node at the short" : "voltage antinodes at both open ends, node in the middle"
+      : kind === "cpw_quarter_wave" ? "current antinode at the short, node at the open end" : "current antinode in the middle, nodes at the open ends"}). `
+      + "Capacitors couple where the voltage is largest, coils where the current is largest (current ∝ the other envelope).");
+    grp.append(title);
+    const amp = 12, base = y + 6, px = s => x1 + s.x * (x2 - x1), py = s => base - s.v * amp;
+    const curve = (which, faint) => {
+      const pts = QVSchematic.envelope(kind, which, 40);
+      const color = which === "V" ? "var(--text)" : "#e0a72e";
+      const d_ = pts.map((s, i) => `${i ? "L" : "M"}${px(s).toFixed(1)},${py(s).toFixed(1)}`).join(" ");
+      if (!faint) grp.append(svgEl("path", { d: `${d_} L${x2},${base} L${x1},${base} Z`, fill: color, "fill-opacity": "0.14", stroke: "none" }));
+      grp.append(svgEl("path", { d: d_, fill: "none", stroke: color, "stroke-width": faint ? 1 : 1.3, "stroke-opacity": faint ? 0.45 : 0.75,
+        "stroke-dasharray": faint ? "3 2" : null, "stroke-linejoin": "round" }));
+    };
+    if (inductive) curve(other, true);
+    curve(envelope, false);
+    const lbl = (x, yy, s, anchor) => S("text", { x, y: yy, "text-anchor": anchor, class: "sl small", "font-size": "10" }, s);
+    lbl(x1 + 2, y + 21, ends[0], "start");
+    if (ends[1] === "short") lbl(shortLabelAt[0], shortLabelAt[1], "short", "middle"); else lbl(x2 - 2, y + 21, ends[1], "end");
+  };
 
   // Stored parameters of this device (median and range when it has several qubits).
   const rows = key ? QV.params.filter(r => r.citekey === key && r.device_id === d.id) : [];
@@ -156,6 +188,7 @@ function circuitSchematic(d, { key = null } = {}) {
     S("rect", { x: rx1, y: nodeY - 7, width: rx2 - rx1, height: 14, rx: 2, class: "sw tl" });
     text((rx1 + rx2) / 2 + (q4cap ? 26 : 0), nodeY - 16, { cpw_quarter_wave: "λ/4 CPW resonator", cpw_half_wave: "λ/2 CPW resonator", stripline: "stripline resonator", microstrip: "microstrip resonator" }[rk] || "CPW resonator (λ/4 or λ/2 not stated)", "sl small");
     if (rk === "cpw_quarter_wave") { line(rx2, nodeY, rx2 + 8, nodeY); ground(rx2 + 8, nodeY); }   // shorted end
+    drawEnvelope(rk, rx1, rx2, nodeY, ro.feedCoupling.kind, [rx2 + 8, nodeY + 28]);
   } else if (rk === "lumped_lc") {
     S("rect", { x: rx1 + 30, y: nodeY - 26, width: 110, height: 150, rx: 6, class: "sw dash" });
     line(rx1, nodeY, rx2, nodeY); coilV(rx1 + 60, nodeY, nodeY + 110); capV(rx1 + 110, nodeY, nodeY + 110);
@@ -175,7 +208,8 @@ function circuitSchematic(d, { key = null } = {}) {
   const rtxt = [pv("f_readout_GHz", "GHz") && `f_r ${pv("f_readout_GHz", "GHz")}`, pv("kappa_MHz", "MHz") && `κ ${pv("kappa_MHz", "MHz")}`,
     pv("chi_MHz", "MHz") && `χ ${pv("chi_MHz", "MHz")}`, pv("two_chi_MHz", "MHz") && `2χ ${pv("two_chi_MHz", "MHz")}`].filter(Boolean);
   const lumpedOr3D = rk === "lumped_lc" || /cavity/.test(rk || "");
-  rtxt.forEach((s, i) => mark(lumpedOr3D ? rx2 + 4 : rx1 + 54, (lumpedOr3D ? nodeY + 40 : nodeY + 26) + i * 15, s, lumpedOr3D ? "start" : "middle"));
+  const envRow = QVSchematic.envelopeEnds(rk) ? 12 : 0;   // the envelope's end labels sit just under the bar
+  rtxt.forEach((s, i) => mark(lumpedOr3D ? rx2 + 4 : rx1 + 54, (lumpedOr3D ? nodeY + 40 : nodeY + 26 + envRow) + i * 15, s, lumpedOr3D ? "start" : "middle"));
 
   // Readout to the line, filter and port.
   let ox = rx2 + (rk === "cpw_quarter_wave" ? 30 : 14);   // clear of a quarter-wave's grounded end
@@ -256,6 +290,7 @@ function circuitSchematic(d, { key = null } = {}) {
       S("rect", { x: x1, y: y - 7, width: x2 - x1, height: 14, rx: 2, class: "sw tl" });
       text((x1 + x2) / 2, y - 16, k === "cpw_quarter_wave" ? "λ/4 CPW resonator" : k === "cpw_half_wave" ? "λ/2 CPW resonator" : k === "stripline" ? "stripline resonator" : "CPW resonator (λ/4 or λ/2 not stated)", "sl small");
       if (k === "cpw_quarter_wave") { line(x2, y, x2 + 10, y); line(x2 + 10, y, x2 + 10, SCH.rail); }
+      drawEnvelope(k, x1, x2, y, t.coupling.kind, [x2 + 10, y + 30]);
     }
     const fy = 212, indC = t.coupling.kind === "inductive";
     if (t.port.kind === "hanger") {
@@ -271,12 +306,25 @@ function circuitSchematic(d, { key = null } = {}) {
 }
 
 // The figure for a paper page: the schematic, with a caption that says what the record states and what is missing.
+// A transmission-line resonator gets a toggle between its voltage and current standing-wave envelopes.
 function schematicFigure(d, key) {
-  const svg = circuitSchematic(d, { key });
+  let env = "V";
+  let svg = circuitSchematic(d, { key, envelope: env });
   if (!svg) return null;
   const t = QVSchematic.topology(d), c = QVSchematic.completeness(t);
-  return h("figure.sketch-fig.schematic-fig", {}, svg,
+  const rkind = t.kind === "qubit" ? t.readout.resonator.kind : t.resonator.kind;
+  const hasEnv = !!QVSchematic.envelopeEnds(rkind);
+  const fig = h("figure.sketch-fig.schematic-fig", {});
+  const envBtn = which => h("button.chip", { type: "button", "aria-pressed": String(env === which),
+    title: which === "V" ? "Where the voltage is largest a capacitor couples best" : "Where the current is largest a coil (mutual inductance) couples best",
+    onclick: () => { if (env === which) return; env = which; const next = circuitSchematic(d, { key, envelope: env }); fig.replaceChild(next, svg); svg = next;
+      fig.querySelectorAll(".sch-env-toggle .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.env === env))); } }, which === "V" ? "voltage |V|" : "current |I|");
+  const toggle = hasEnv ? h("div.chips.sch-env-toggle", { role: "group", "aria-label": "Standing-wave envelope", style: "margin:4px 0 0" },
+    h("span.small.muted", { style: "align-self:center" }, "Envelope along the resonator:"), ...["V", "I"].map(w => { const b = envBtn(w); b.dataset.env = w; return b; })) : null;
+  fig.append(...[svg, toggle,
     svg.notes?.length ? h("ul.schematic-notes.small", {}, svg.notes.map(n => h("li", {}, n))) : null,
     h("figcaption.small.muted", {}, "Circuit schematic drawn from the record. Dashed parts are not stated in the record",
-      c.missing.length ? ` (${c.missing.join(", ")})` : "", ". Values next to elements are stored parameters; ranges span the device's qubits."));
+      c.missing.length ? ` (${c.missing.join(", ")})` : "", ". Values next to elements are stored parameters; ranges span the device's qubits.",
+      hasEnv ? ` The faint curve along the resonator is the standing-wave envelope of the stated resonator kind (${rkind === "cpw_quarter_wave" ? "λ/4: open end on the left, short on the right" : "λ/2: open at both ends"}), a textbook mode shape, not a stored value. Hover over it for how it places the couplers.` : "")].filter(Boolean));
+  return fig;
 }

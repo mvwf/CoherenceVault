@@ -370,6 +370,88 @@ route("fablab", (main, _args, params) => {
     strip: { title: "After lift-off", text: "Lift-off has already removed the resist; a solvent or oxygen-plasma clean takes off what is left. The gap between two pads is where the junction will go." },
   };
   const stepFor = i => (cur?.d.fabrication?.patterning?.etch === "liftoff" && FL_LIFTOFF[FL_STEPS[i].id] ? { ...FL_STEPS[i], ...FL_LIFTOFF[FL_STEPS[i].id] } : FL_STEPS[i]);
+
+  // ---- the oxidation dose model, shown next to the oxidation step. RA = RA0 (dose/dose0)^gamma is an empirical teaching
+  // model: the reference point and the exponent are inputs, and the curve is never stored. Stored recipes are read
+  // from fabrication.junction.oxidation (QVFab.parseOxidation, pressure and time only, the barrier oxidation before any
+  // capping step) and plotted only when at least three devices also store an RA or Jc.
+  const ox = { logDose: 2, gamma: 0.4, RA0: 800, dose0: 100, torr: false };   // dose in mbar.min internally
+  const TORR = QVFab.MBAR_PER_TORR;
+  const doseUnit = () => ox.torr ? "Torr·min" : "mbar·min";
+  const inUnit = mbarMin => ox.torr ? mbarMin / TORR : mbarMin;
+  const recipeRows = (() => {
+    const meas = QV.meas.filter(m => (m.quantity === "RA" || m.quantity === "Jc") && Number(m.value) > 0);
+    return QV.devices.filter(d => d.fab_junction_oxidation).map(d => {
+      const p = QVFab.parseOxidation(d.fab_junction_oxidation);
+      const own = meas.filter(m => m.citekey === d.citekey && m.device_id === d.device_id);
+      return { citekey: d.citekey, device_id: d.device_id, text: d.fab_junction_oxidation, parsed: p, meas: own };
+    });
+  })();
+  const parsedRows = recipeRows.filter(r => r.parsed);
+  // One point per stored RA (or Jc, converted through Ambegaokar-Baratoff at Tc = 1.2 K, a model step) with a parsed dose.
+  const dataPoints = parsedRows.flatMap(r => r.meas.map(m => {
+    const RA = m.quantity === "RA" ? Number(m.value) : QVFab.raFromJc(Number(m.value), 1.2);
+    return { x: r.parsed.dose_mbar_min, y: RA, citekey: r.citekey, device_id: r.device_id, quantity: m.quantity, value: m.value, unit: m.unit, statistic: m.statistic,
+      tip: `<b>${sourceLabel(r.citekey)}</b> · ${r.device_id}<br>${m.quantity} ${m.qualifier || ""}${f3(m.value)} ${m.unit}${m.statistic ? ` (${m.statistic})` : ""}${m.quantity === "Jc" ? "<br>RA from Jc through Ambegaokar-Baratoff at Tc = 1.2 K (model)" : ""}<br>recipe: ${r.text}` };
+  }));
+  const pointDevices = new Set(dataPoints.map(p => `${p.citekey}/${p.device_id}`));
+  function doseModel() {
+    const out = h("div");
+    const slider = (key, label, min, max, step, show, parse) => {
+      const num = h("input", { type: "number", step: "any", value: show(ox[key]), "aria-label": label });
+      const rng = h("input", { type: "range", min, max, step, value: ox[key], "aria-label": label });
+      rng.addEventListener("input", () => { ox[key] = +rng.value; num.value = show(ox[key]); drawOut(); });
+      num.addEventListener("change", () => { const v = parse(+num.value); if (!Number.isFinite(v)) return; ox[key] = Math.min(max, Math.max(min, v)); rng.value = ox[key]; num.value = show(ox[key]); drawOut(); });
+      return h("label.lv-slider", {}, h("span", {}, label), rng, num);
+    };
+    const doseSlider = slider("logDose", `Oxidation dose, pressure × time (${doseUnit()}, log scale)`, -1, 5.5, 0.01, v => +(inUnit(10 ** v)).toPrecision(3), v => Math.log10(v * (ox.torr ? TORR : 1)));
+    const gammaSlider = slider("gamma", "Exponent γ (published fits: about 0.3 to 0.5)", 0.1, 1, 0.01, v => v, v => v);
+    const refInput = (key, label, min) => { const i = h("input", { type: "number", min, step: "any", value: ox[key], "aria-label": label,
+      onchange: e => { const v = +e.target.value; if (v > 0) { ox[key] = v; drawOut(); } else e.target.value = ox[key]; } }); return h("label.lv-slider", {}, h("span", {}, label), i); };
+    const ra0 = refInput("RA0", "Reference RA₀ (Ω·µm²), your own calibration point", 1);
+    const dose0 = refInput("dose0", "Reference dose₀ (mbar·min)", 1e-3);
+    const unitBtn = torr => h("button.chip", { type: "button", "aria-pressed": String(ox.torr === torr), onclick: () => { ox.torr = torr; box.replaceWith(doseModel()); } }, torr ? "Torr·min" : "mbar·min");
+    const box = h("div.panel.fl-dose", { style: "margin:12px 0 16px; padding:12px 14px" },
+      h("h4", { style: "margin:0 0 6px" }, "Model: oxidation dose and the barrier's RA"),
+      h("p.small", {}, "Pressure times time is the oxygen dose. In an empirical model the resistance-area product grows as a power of it, ",
+        h("b", {}, "RA = RA₀ (dose / dose₀)^γ"), ", with exponents of roughly 0.3 to 0.5 in published fits. The reference point RA₀ at dose₀ is a calibration of one chamber, not a universal constant, so it is an input here. Everything below is a model for teaching, labelled as such, and never stored."),
+      h("div.chips", { style: "margin:6px 0" }, h("span.small.muted", { style: "align-self:center" }, "Dose unit:"), unitBtn(false), unitBtn(true)),
+      h("div.filters.lv-controls", {}, doseSlider, gammaSlider, ra0, dose0),
+      out);
+    function drawOut() {
+      const dose = 10 ** ox.logDose, pw = { RA0: ox.RA0, dose0: ox.dose0, gamma: ox.gamma };
+      const RA = QVFab.raFromDose(dose, pw);
+      const curve = Array.from({ length: 66 }, (_, i) => { const lg = -1 + i * 6.5 / 65, d_ = 10 ** lg; return { x: inUnit(d_), y: QVFab.raFromDose(d_, pw) }; });
+      const enough = pointDevices.size >= 3;
+      const layers = [{ type: "line", color: "var(--series-1)", label: "model RA(dose)", points: curve },
+        { type: "dots", color: "var(--rx-gold, #f5b73c)", r: 6, label: "your dose", points: [{ x: inUnit(dose), y: RA, tip: `model: dose ${f3(inUnit(dose))} ${doseUnit()}, RA ${f3(RA)} Ω·µm²` }] }];
+      if (enough) layers.push({ type: "dots", color: "var(--series-2, #e0a72e)", r: 5, label: "Q-Vault records (stored RA or Jc, stored recipe)", points: dataPoints.map(p => ({ ...p, x: inUnit(p.x) })) });
+      const sendRA = () => { cst.RA = +RA.toPrecision(4); chainControls.querySelectorAll('input[aria-label="Barrier RA"]').forEach(i => { i.value = cst.RA; }); drawChain();
+        document.getElementById("resistance")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+      out.replaceChildren(
+        h("div.fl-flow", { style: "margin:8px 0" },
+          h("div.fl-link", {}, h("span", {}, "Dose"), h("b", {}, `${f3(inUnit(dose))} ${doseUnit()}`), h("small", {}, ox.torr ? `${f3(dose)} mbar·min` : `${f3(dose / TORR)} Torr·min`)),
+          h("div.fl-link", {}, h("span", {}, "RA (model)"), h("b", {}, `${f3(RA)} Ω·µm²`), h("small", {}, `RA₀ (dose/dose₀)^γ with γ = ${f3(ox.gamma)}`)),
+          h("div.fl-link", {}, h("span", {}, "Slope"), h("b", {}, `×${f3(2 ** ox.gamma)} per doubling`), h("small", {}, "doubling the dose multiplies RA by 2^γ"))),
+        h("p.small", {}, h("button.secondary", { type: "button", onclick: sendRA }, "Use this RA in the calculator below"), " ",
+          h("span.muted", {}, "so the dose runs through Rn, EJ and f01.")),
+        h("figure.panel.lv-chart", {}, h("figcaption", {}, h("b", {}, "RA against oxidation dose (model)"), h("br"),
+          h("small.muted", {}, enough ? `The line is the empirical power law with your settings. Points are Q-Vault devices that store both a recipe with pressure and time and an RA or Jc (${pointDevices.size} devices).`
+            : `The line is the empirical power law with your settings. Only ${pointDevices.size} device${pointDevices.size === 1 ? "" : "s"} in Q-Vault store${pointDevices.size === 1 ? "s" : ""} both a recipe with pressure and time and an RA or Jc${pointDevices.size ? ` (${[...pointDevices].join(", ")})` : ""}, too few to plot against the model, so the curve stands alone.`)),
+          plot({ xlabel: `oxidation dose (${doseUnit()})`, ylabel: "RA (Ω·µm²)", logx: true, logy: true, height: 280, aspect: 600, legend: enough, zoom: false, layers })),
+        h("details", { style: "margin-top:6px" }, h("summary.small", {}, `Stored recipes with a pressure and a time (${parsedRows.length} of ${recipeRows.length} recorded oxidation recipes)`),
+          h("p.small.muted", {}, "The dose is pressure × time of the barrier oxidation as the paper states it (capping oxidations left out). It is computed for display from the stored text and is not stored. RA or Jc is listed only when the same device stores one."),
+          table(parsedRows.map(r => ({ citekey: r.citekey, device_id: r.device_id, p: r.parsed, dose: inUnit(r.parsed.dose_mbar_min), ra: r.meas, text: r.text })), [
+            ["citekey", "Paper", r => paperLink(r.citekey)], ["device_id", "Device"],
+            ["p", "Pressure, time (as stated)", r => `${r.p.pressure.value} ${r.p.pressure.unit}, ${r.p.time.value} ${r.p.time.unit}`],
+            ["dose", `Dose (${doseUnit()})`, r => f3(r.dose)],
+            ["ra", "Stored RA or Jc", r => r.ra.length ? r.ra.map(m => `${m.quantity} ${m.qualifier || ""}${f3(m.value)} ${m.unit}`).join("; ") : h("span.muted", {}, "none")],
+            ["text", "Recipe", r => h("small", {}, r.text)]], { limit: 40 })));
+    }
+    drawOut();
+    return box;
+  }
+
   function drawProc() {
     const s = stepFor(step);
     if (cur && viewerDev !== cur) { viewerDev = cur; viewer.setDevice(cur.d, `${sourceLabel(cur.key)} · ${cur.d.id}`); }
@@ -402,6 +484,7 @@ route("fablab", (main, _args, params) => {
           h("h4", {}, cur ? `In ${sourceLabel(cur.key)}, ${cur.d.id}` : "In this paper"),
           ...recordLines(s),
           counts.length ? h("div", {}, h("h4", {}, "Across Q-Vault"), h("div.chips", {}, counts.map(([k, n]) => h("span.chip", {}, `${words(k)} · ${n}`)))) : null)),
+      s.id === "oxid" ? doseModel() : null,
       h("p.small.muted", {}, "Schematic cross-section, not to scale. Colours of the film and substrate follow the record. Steps the paper does not describe still show the generic step."));
   }
 

@@ -42,4 +42,16 @@ yes("other device types draw nothing", S.topology({ type: "josephson_junction" }
 yes("double pad: dipole between the islands", flx.core.dipole === "island_to_island");
 yes("xmon: dipole from island to ground", xmon.core.dipole === "island_to_ground");
 yes("unknown grounding: no dipole drawn", bare.core.dipole === null);
+// Standing-wave envelopes along a transmission-line resonator (drawn with the open end of a lambda/4 on the left).
+const close = (a, b) => Math.abs(a - b) < 1e-9;
+yes("lambda/4: voltage antinode at the open end, node at the short", close(S.envelopeAt("cpw_quarter_wave", "V", 0), 1) && close(S.envelopeAt("cpw_quarter_wave", "V", 1), 0));
+yes("lambda/4: current node at the open end, antinode at the short", close(S.envelopeAt("cpw_quarter_wave", "I", 0), 0) && close(S.envelopeAt("cpw_quarter_wave", "I", 1), 1));
+yes("lambda/2: voltage antinodes at both ends, node in the middle", close(S.envelopeAt("cpw_half_wave", "V", 0), 1) && close(S.envelopeAt("cpw_half_wave", "V", 1), 1) && close(S.envelopeAt("cpw_half_wave", "V", 0.5), 0));
+yes("lambda/2: current antinode in the middle", close(S.envelopeAt("cpw_half_wave", "I", 0.5), 1) && close(S.envelopeAt("cpw_half_wave", "I", 0), 0));
+yes("V and I envelopes are in quadrature (V^2 + I^2 = 1)", [0, 0.2, 0.5, 0.8, 1].every(x => ["cpw_quarter_wave", "cpw_half_wave"].every(k => close(S.envelopeAt(k, "V", x) ** 2 + S.envelopeAt(k, "I", x) ** 2, 1))));
+const samp = S.envelope("cpw_quarter_wave", "V", 10);
+yes("envelope sampling: n + 1 points from x = 0 to 1, values in [0, 1]", samp.length === 11 && samp[0].x === 0 && samp[10].x === 1 && samp.every(p => p.v >= 0 && p.v <= 1) && close(samp[5].v, Math.cos(Math.PI / 4)));
+yes("no envelope for a lumped or 3D resonator", S.envelope("lumped_lc", "V") === null && S.envelopeAt("cavity_3d_rectangular", "I", 0.5) === null && S.envelopeEnds("lumped_lc") === null);
+yes("end labels: open/short for lambda/4, open/open for lambda/2", S.envelopeEnds("cpw_quarter_wave").join("-") === "open-short" && S.envelopeEnds("cpw_half_wave").join("-") === "open-open");
+yes("a coil couples to the current, a capacitor to the voltage", S.couplesTo("inductive") === "I" && S.couplesTo("mixed") === "I" && S.couplesTo("capacitive") === "V" && S.couplesTo(null) === "V");
 process.exit(fails ? 1 : 0);

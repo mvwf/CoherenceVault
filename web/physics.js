@@ -103,9 +103,11 @@ const phNote = (...kids) => h("p.small.muted", {}, ...kids);
 function phLoss(by) {
   const P = QVPhysics, QT = QUBIT_TYPES();
   const rows = QV.params.filter(r => QT.includes(r.type) && P.num(r.T1_us) > 0 && P.num(r.f01_GHz) > 0);
-  const st = { q: 1e6, axis: "T1", by };
-  const box = h("div"), stats = h("div"), chartBox = h("div");
+  // ps, tanS, tanB: the participation model the reader builds, 1/Q = p_s tan δ_s + (1 − p_s) tan δ_bulk.
+  const st = { q: 1e6, axis: "T1", by, ps: 1e-3, tanS: 1e-3, tanB: 1e-7 };
+  const box = h("div"), stats = h("div"), chartBox = h("div"), partStats = h("div");
   const qs = rows.map(r => P.qFromT1(+r.T1_us, +r.f01_GHz));
+  const medF = P.median(rows.map(r => +r.f01_GHz));
   const qSlider = phLogSlider("Line of constant Q (or click the chart)", 1e4, 1e8, st.q, phSci, v => { st.q = v; draw(); }, "Every qubit on this line has the same quality factor, and so the same loss tangent. Click anywhere on the chart to put the line through that point.");
   const medQ = P.median(qs);
   // The test of a frequency-independent loss tangent: a constant tan δ means Q, not T1, is flat in frequency. A falling T1
@@ -124,8 +126,10 @@ function phLoss(by) {
         tip: paramTip(r, ["f01_GHz", "T1_us"]) + `<br><span class="tip-model">Q = 2πf01T1 = ${esc(phSci(q))}, loss tangent 1/Q = ${esc(phSci(1 / q))}</span>` };
     });
     const iso = (q, label, extra) => ({ type: "line", label, ...extra, points: phLogSpace(flo, fhi).map(f => ({ x: f, y: st.axis === "T1" ? P.t1FromQ(q, f) : q })) });
+    const pm = P.participationQ(st.ps, st.tanS, st.tanB);
     const layers = [...phDotLayers(pts),
       ...[1e5, 1e6, 1e7].filter(q => Math.abs(Math.log10(q / st.q)) > 0.05).map(q => iso(q, null, { color: "var(--muted)", dash: "3 4", width: 1, opacity: 0.6 })),
+      iso(pm.q, `participation model: Q = ${phSci(pm.q)} from p_s tan δ_s + (1 − p_s) tan δ_bulk`, { color: "var(--series-2)", width: 2, dash: "8 4" }),
       iso(st.q, `Q = ${phSci(st.q)} (tan δ = ${phSci(1 / st.q)})`, { color: "var(--accent)", width: 2.5 })];
     chartBox.replaceChildren(plot({ layers, xlabel: "Qubit frequency f01 (GHz)", ylabel: st.axis === "T1" ? "T1 (µs)" : "Q = 2π f01 T1 (computed)",
       logx: fhi / flo > 30, logy: true, height: 340,
@@ -136,11 +140,22 @@ function phLoss(by) {
     stats.replaceChildren(phStats([[`${above} of ${qs.length}`, `qubits (${phPct(above / qs.length)}) have Q above ${phSci(st.q)}`],
       [phSci(medQ), "median Q of all these qubits"], [phSci(1 / medQ), "median effective loss tangent 1/Q"],
       within.length ? [`${flat.length} of ${within.length}`, `transmon papers (5 or more qubits) where Q is flat in f01 (|ρ| < ${FLAT}), as a constant loss tangent predicts`] : null]));
+    // The participation model's own numbers. Its Q is the dashed line on the chart; T1 is quoted at the median f01 of
+    // the qubits shown, so it can be compared with their T1 directly. All computed from the sliders, nothing stored.
+    const beat = qs.filter(q => q > pm.q).length;
+    partStats.replaceChildren(phStats([[phSci(pm.q), `Q = 1 / (p_s tan δ_s + (1 − p_s) tan δ_bulk) with 1/Q = ${phSci(pm.invQ)}`],
+      [`${phN(P.t1FromQ(pm.q, medF), 3)} µs`, `T1 = Q / 2πf at the median f01 of these qubits, ${phN(medF, 3)} GHz`],
+      [phPct(pm.surfaceShare), "of the loss comes from the surface layer"],
+      [`${beat} of ${qs.length}`, `stored qubits have a Q above this model's: a surface this lossy cannot explain them`]]));
   };
   const controls = h("div.ph-controls.filters", {},
     qSlider,
     h("div.ph-pick", {}, h("span", {}, "Vertical axis"), phSeg([["T1", "T1"], ["Q", "Q"]], st.axis, v => { st.axis = v; draw(); }, "Vertical axis")),
     phColorPick(st.by, v => { st.by = v; draw(); }));
+  const partControls = h("div.ph-controls.filters", {},
+    phLogSlider("Surface participation p_s", 1e-4, 1e-2, st.ps, v => `${phN(v * 100, 2)} %`, v => { st.ps = v; draw(); }, "Fraction of the electric-field energy stored in the lossy surface layers (metal-air, metal-substrate, substrate-air). Simulated participations for planar transmons are typically 10⁻⁴ to 10⁻²."),
+    phLogSlider("Surface loss tangent tan δ_s", 1e-4, 1e-2, st.tanS, phSci, v => { st.tanS = v; draw(); }, "Loss tangent of the amorphous surface oxides, where the TLS live"),
+    phLogSlider("Bulk loss tangent tan δ_bulk", 1e-8, 1e-6, st.tanB, phSci, v => { st.tanB = v; draw(); }, "Loss tangent of the substrate, which holds the rest of the energy. Reported low-power values are a few 10⁻⁸ for sapphire and around 10⁻⁷ for high-resistivity silicon."));
   draw();
   const buckets = [{ hi: 1e5 }, { lo: 1e5, hi: 1e6 }, { lo: 1e6, hi: 1e7 }, { lo: 1e7 }];
   box.append(
@@ -155,7 +170,12 @@ function phLoss(by) {
       h("div", {}, controls, chartBox, stats,
         within.length ? phNote(`Within each transmon paper (same fabrication), how Q = 2πf01·T1 varies with f01: flat (|ρ| < ${FLAT}) in ${flat.map(x => sourceLabel(x.k)).join(", ") || "none"}; `,
           `falls in ${qFalls.map(x => sourceLabel(x.k)).join(", ") || "none"}; rises in ${qRises.map(x => sourceLabel(x.k)).join(", ") || "none"}. `,
-          "A constant loss tangent predicts a flat Q. Where Q still falls with frequency, the qubits on one chip probably differ in more than frequency (pad geometry, participation, coupling to TLS or to the readout). Switch the axis to Q to see it.") : "")));
+          "A constant loss tangent predicts a flat Q. Where Q still falls with frequency, the qubits on one chip probably differ in more than frequency (pad geometry, participation, coupling to TLS or to the readout). Switch the axis to Q to see it.") : "",
+        h("h3", {}, "Build a loss tangent from its parts"),
+        h("p", {}, "Split the energy between a thin lossy surface and the bulk: ", h("b", {}, "1/Q = p_s tan δ_s + (1 − p_s) tan δ_bulk"), ". ",
+          "The result is the dashed line on the chart. Set p_s to 0.1 %, tan δ_s to 10⁻³ and the bulk to its lowest value to reproduce the claim above: a surface that holds a thousandth of the energy sets Q near 10⁶. ",
+          "Then raise the bulk loss tangent and watch how little it matters until the surface term is beaten. These are model numbers, computed here, not values from any paper."),
+        partControls, partStats)));
   return box;
 }
 
@@ -226,10 +246,36 @@ function phDephasing(by) {
 function phPurcell() {
   const P = QVPhysics;
   const rows = QV.params.filter(r => P.num(r.T1_us) > 0 && P.num(r.T1_purcell_us) > 0);
-  const st = { g: 80, delta: 1500, kappa: 2, alpha: -220 };
-  const box = h("div"), chartBox = h("div"), calcOut = h("div");
+  // Qubits whose sheet stores g, kappa, f_readout and f01 as well as T1: the calculator can be run on them.
+  const modelRows = QV.params.filter(r => P.num(r.T1_us) > 0 && P.purcellModelT1(r) > 0);
+  // loaded: the sheet row whose g, kappa and detuning the sliders currently hold, or null when the reader has moved one.
+  const st = { g: 80, delta: 1500, kappa: 2, alpha: -220, loaded: null };
+  const box = h("div"), chartBox = h("div"), calcOut = h("div"), modelBox = h("div");
   const ratios = rows.map(r => +r.T1_us / +r.T1_purcell_us);
   const near2 = ratios.filter(x => x > 0.5).length;
+  const sliders = {};
+  let loadPick = null;
+  const drawModelChart = t1p => {
+    if (!modelRows.length) { modelBox.replaceChildren(h("p.muted", {}, "No qubit stores g, κ, f_readout and f01 together yet.")); return; }
+    const pts = modelRows.map(r => {
+      const m = P.purcellModelT1(r), t1 = +r.T1_us, ratio = t1 / m, over = t1 > m * 1.02;
+      const d = (+r.f_readout_GHz - +r.f01_GHz) * 1e3, stated = P.num(r.T1_purcell_us), pf = phDev(r).qubit_purcell_filter;
+      return { x: m, y: t1, group: sourceLabel(r.citekey), sel: selKey(r.citekey, r.device_id), hollow: over,
+        tip: paramTip(r, ["T1_us", "g_qr_MHz", "kappa_MHz", "f_readout_GHz", "f01_GHz"]) +
+          `<br><span class="tip-model">Model Purcell limit (Δ/g)²/κ = ${esc(phN(m, 3))} µs, computed here from the stored g, κ and Δ = f_readout − f01 = ${esc(phN(d, 4))} MHz, not stated by the paper.<br>Stored T1 / model limit = ${esc(phN(ratio, 3))}${stated ? `. The paper itself states a limit of ${esc(phN(stated, 3))} µs` : ""}</span>` +
+          (over ? `<br><b>T1 above the leading-order limit:</b> the formula κ(g/Δ)² does not describe this circuit${pf ? " (it stores a Purcell filter)" : ""}. A Purcell filter, a resonator that is far from a single mode, or a κ defined differently in the paper all raise the real limit.` : "") +
+          `<br><span class="tip-muted">Pick this qubit in the list above to load its g, κ and Δ into the calculator.</span>` };
+    });
+    const xs = pts.map(p => p.x).concat(t1p), lo = Math.min(...xs) * 0.7, hi = Math.max(...xs) * 1.4;
+    const ys = pts.map(p => p.y), nOver = pts.filter(p => p.hollow).length;
+    modelBox.replaceChildren(plot({ layers: [...phDotLayers(pts),
+      { type: "line", label: "T1 = model limit", color: "var(--text)", width: 1.5, points: [{ x: lo, y: lo }, { x: hi, y: hi }] },
+      { type: "line", label: "your design's limit", color: "var(--accent)", width: 2.5, points: [{ x: t1p, y: Math.min(...ys) * 0.8 }, { x: t1p, y: Math.max(...ys) * 1.2 }] }],
+    xlabel: "Purcell limit (Δ/g)²/κ computed from the stored g, κ, f_readout and f01 (µs)", ylabel: "stored T1 (µs)", logx: true, logy: true, height: 320, readout: (x, y) => `T1 / model limit ${phPct(y / x)}` }),
+    phNote(`${modelRows.length} qubits from ${new Set(modelRows.map(r => r.citekey)).size} papers store g, κ, f_readout and f01, so the calculator's formula can be run on each: the horizontal position is computed here, never stated. ` +
+      `A point near the diagonal is limited by its readout according to this simplest model. ${nOver ? `${nOver} hollow point${nOver > 1 ? "s sit" : " sits"} above the diagonal: a measured T1 longer than κ(g/Δ)² allows, so the leading-order formula is wrong for that circuit (a Purcell filter, or a limit the paper computed with a fuller model; hover for its stated limit). ` : ""}` +
+      `The chart above uses the limit the paper states; this one uses the limit the formula gives from the same sheet, and the two can differ.`));
+  };
   const draw = () => {
     const t1p = P.purcellT1(st.g, st.delta, st.kappa);
     // Dispersive shift of a transmon below its resonator (Koch et al. 2007): chi = g^2/D * alpha/(D + alpha), D = f_q - f_r.
@@ -238,7 +284,15 @@ function phPurcell() {
     calcOut.replaceChildren(phStats([[`${phN(t1p, 3)} µs`, "Purcell limit T1 = (Δ/g)² / κ, with κ = 2π × the linewidth κ/2π"], [`${phN(Math.abs(chi), 3)} MHz`, "dispersive shift |χ|/2π (half the g-e shift)"],
       [phN(2 * Math.abs(chi) / st.kappa, 2), "2χ / κ (readout is fastest near 1)"], [`${phN(1 / (2 * Math.PI * st.kappa) * 1e3, 3)} ns`, "resonator ring-down 1/κ"],
       [phN(ncrit, 3), "critical photon number n_crit = (Δ/2g)²; the formulas hold for g ≪ Δ and far fewer photons than this"]]),
-      st.g / st.delta > 0.2 ? phNote(`g/Δ = ${phN(st.g / st.delta, 2)}: this is outside the dispersive regime (g ≪ Δ), where these leading-order formulas no longer apply. Lower g or raise Δ.`) : "");
+      st.g / st.delta > 0.2 ? phNote(`g/Δ = ${phN(st.g / st.delta, 2)}: this is outside the dispersive regime (g ≪ Δ), where these leading-order formulas no longer apply. Lower g or raise Δ.`) : "",
+      st.loaded ? (() => {
+        const r = st.loaded, stated = P.num(r.T1_purcell_us), d = (+r.f_readout_GHz - +r.f01_GHz) * 1e3;
+        return phNote(h("b", {}, `${sourceLabel(r.citekey)} ${r.device_id}${r.label ? " " + r.label : ""} loaded. `),
+          `g, κ and Δ = f_readout − f01 = ${phN(d, 4)} MHz come from its parameter sheet${d < 0 ? " (the qubit sits above its resonator; the model uses |Δ|, and the χ shown assumes the usual layout, so read χ with care)" : ""}; α ${P.num(r.anharmonicity_MHz) ? "too" : "is unchanged, the sheet does not store it"}. ` +
+          `Its stored T1 is ${phN(+r.T1_us, 3)} µs, ${phPct(+r.T1_us / t1p)} of the model limit computed here${stated ? `; the paper states a limit of ${phN(stated, 3)} µs` : ""}. ` +
+          (r.type !== "transmon" ? `This is a ${words(r.type)}, so the transmon formula for χ does not apply to it. ` : "") + "Move any slider to leave the stored values.");
+      })() : "");
+    drawModelChart(t1p);
     if (!rows.length) { chartBox.replaceChildren(h("p.muted", {}, "No qubit has both a T1 and a stated Purcell limit yet.")); return; }
     const pts = rows.map(r => ({ x: +r.T1_purcell_us, y: +r.T1_us, group: sourceLabel(r.citekey), sel: selKey(r.citekey, r.device_id),
       tip: paramTip(r, ["T1_purcell_us", "T1_us"]) + `<br><span class="tip-model">T1 is ${esc(phPct(+r.T1_us / +r.T1_purcell_us))} of its Purcell limit</span>` }));
@@ -250,10 +304,23 @@ function phPurcell() {
     xlabel: "Purcell limit stated by the paper (µs)", ylabel: "measured T1 (µs)", logx: true, logy: true, height: 320, readout: (x, y) => `T1 / limit ${phPct(y / x)}` }),
     phNote(`Points should not sit above the diagonal line, where T1 equals its Purcell limit. ${pts.filter(p => p.y > p.x * 1.02).length ? `${pts.filter(p => p.y > p.x * 1.02).length} does: a stated limit is itself an estimate from the circuit model, and the paper may explain why it is exceeded (see the point's tooltip and the consistency checks on the Parameters page). ` : ""}A point close under the line is limited by its readout; far under it, something else limits T1.`));
   };
-  const s = (key, label, lo, hi, step, unit, help) => phLinSlider(label, lo, hi, step, st[key], v => `${phN(v, 4)} ${unit}`, v => { st[key] = v; draw(); }, help);
+  const s = (key, label, lo, hi, step, unit, help) => (sliders[key] = phLinSlider(label, lo, hi, step, st[key], v => `${phN(v, 4)} ${unit}`, v => { st[key] = v; if (st.loaded) { st.loaded = null; if (loadPick) loadPick.value = ""; } draw(); }, help));
+  // Load a stored qubit: its g, kappa and |f_readout - f01| go into the sliders (and alpha when the sheet stores it), so
+  // the calculator shows the leading-order limit of a real device next to its stored T1.
+  const load = r => {
+    st.loaded = r; st.g = +r.g_qr_MHz; st.kappa = +r.kappa_MHz; st.delta = Math.abs(+r.f_readout_GHz - +r.f01_GHz) * 1e3;
+    if (P.num(r.anharmonicity_MHz)) st.alpha = -Math.abs(+r.anharmonicity_MHz);
+    ["g", "kappa", "delta", "alpha"].forEach(k => sliders[k].set(st[k]));
+    window.QVUsage?.event("physics", "purcell_load", { citekey: r.citekey });
+    draw();
+  };
+  loadPick = h("select", { "aria-label": "Load a stored qubit into the calculator", onchange: e => { const r = modelRows[+e.target.value]; if (r) load(r); } },
+    h("option", { value: "" }, "choose a qubit…"),
+    modelRows.map((r, i) => h("option", { value: i }, `${sourceLabel(r.citekey)} ${r.device_id}${r.label ? " " + r.label : ""}: g ${phN(+r.g_qr_MHz, 3)}, κ ${phN(+r.kappa_MHz, 3)}, Δ ${phN((+r.f_readout_GHz - +r.f01_GHz) * 1e3, 4)} MHz`)));
   const calc = h("div.ph-controls.filters", {},
-    s("g", "Coupling g/2π", 5, 300, 1, "MHz", "Qubit-resonator coupling"), s("delta", "Detuning f_r − f_q (qubit below the resonator)", 100, 4000, 10, "MHz", "The χ shown assumes the qubit sits below its readout resonator, the usual layout"),
-    s("kappa", "Resonator linewidth κ/2π", 0.1, 20, 0.1, "MHz", "How fast the readout resonator leaks to the line"), s("alpha", "Anharmonicity α/2π", -400, -50, 5, "MHz", "Transmon anharmonicity"));
+    s("g", "Coupling g/2π", 5, 300, 1, "MHz", "Qubit-resonator coupling"), s("delta", "Detuning f_r − f_q (qubit below the resonator)", 100, 8000, 10, "MHz", "The χ shown assumes the qubit sits below its readout resonator, the usual layout"),
+    s("kappa", "Resonator linewidth κ/2π", 0.1, 20, 0.1, "MHz", "How fast the readout resonator leaks to the line"), s("alpha", "Anharmonicity α/2π", -400, -50, 5, "MHz", "Transmon anharmonicity"),
+    modelRows.length ? h("label.ph-pick", {}, h("span", {}, `Load a stored qubit (${modelRows.length} store g, κ, f_readout and f01)`), loadPick) : null);
   draw();
   box.append(
     h("p", {}, "To read a qubit out it is coupled to a resonator that leaks into the measurement line. The qubit then leaks through the resonator too: ",
@@ -262,7 +329,8 @@ function phPurcell() {
     phPredict("purcell", "Is readout through the resonator what limits most of these qubits' T1?",
       ["yes, most are within a factor 2 of their Purcell limit", "no, most are far below it"], near2 / (rows.length || 1) >= 0.5 ? 0 : 1,
       () => `${near2} of ${rows.length} qubits reach half their Purcell limit, and the median T1 is ${phPct(P.median(ratios))} of it. The Purcell limit is a design ceiling that papers usually keep well above their T1, though only ${new Set(rows.map(r => r.citekey)).size} papers state one per qubit.`,
-      h("div", {}, h("h3", {}, "Design a readout"), calc, calcOut, h("h3", {}, "Measured T1 against the Purcell limit"), chartBox)));
+      h("div", {}, h("h3", {}, "Design a readout"), calc, calcOut, h("h3", {}, "Measured T1 against the Purcell limit the paper states"), chartBox,
+        h("h3", {}, "The same qubits on the calculator's own terms"), modelBox)));
   return box;
 }
 
@@ -274,37 +342,73 @@ function phTLS() {
   QV.points.filter(r => r.status === "current" && r.kind === "sweep" && r.x_variable === "photon_number" && /^Qi/.test(r.quantity))
     .forEach(r => (sweeps[`${r.citekey}|${r.series_id}`] ||= []).push(r));
   const keys = Object.keys(sweeps);
-  const st = { key: keys[0] || "", qtls0: 1e6, qother: 5e7, nc: 1, beta: 0.5, T: 10, f: 6 };
+  // view: Qi against photon number (with the stored points) or against temperature at the fixed photon number nfix.
+  // fFrom, TFrom: whether the model's frequency and temperature come from the series' stored metadata or the sliders.
+  const st = { key: keys[0] || "", qtls0: 1e6, qother: 5e7, nc: 1, beta: 0.5, T: 10, f: 6, view: "n", nfix: 1, fFrom: "slider", TFrom: "slider" };
   const box = h("div"), chartBox = h("div"), fitOut = h("div");
   const data = () => (sweeps[st.key] || []).map(r => ({ n: +r.x, q: +r.value_si || +r.value, r })).filter(p => p.n > 0 && p.q > 0);
+  // What the series itself stores about its conditions: the resonator frequency (freq_GHz, else the device's mode
+  // frequency) and the temperature, when the points carry them.
+  const seriesMeta = () => { const r = (sweeps[st.key] || [])[0] || {}; return { f: P.num(r.freq_GHz) ?? P.num(r.mode_freq_GHz), T: P.num(r.temperature_mK) }; };
   const sliders = {};
   const draw = () => {
     const d = data(), ns = d.map(p => p.n);
-    const lo = Math.min(1e-3, ...ns) / 3, hi = Math.max(1e7, ...ns) * 3;
     const m = { qtls0: st.qtls0, qother: st.qother, nc: st.nc, beta: st.beta, f_GHz: st.f, T_mK: st.T };
+    const condition = `${st.fFrom === "series" ? "the series' stored" : "the slider's"} ${phN(st.f, 4)} GHz`;
+    if (st.view === "T") {
+      // Qi against temperature at fixed n: only the thermal factor tanh(hf / 2kT) changes, so Qi can only rise with T in
+      // this model. Real resonators turn over above a few hundred mK when thermal quasiparticles appear, a loss this
+      // model does not contain.
+      const Tlo = 1, Thi = 1000, Tf = P.tlsTemperatureOf(st.f);
+      const curve = phLogSpace(Tlo, Thi, 80).map(T => ({ x: T, y: P.tlsQi(st.nfix, { ...m, T_mK: T }) }));
+      const ys = curve.map(p => p.y), yl = Math.min(...ys) / 1.5, yh = Math.max(...ys, st.qother) * 1.5;
+      chartBox.replaceChildren(plot({ layers: [
+        { type: "line", label: `TLS model at n = ${phN(st.nfix, 3)}, ${condition}`, color: "var(--accent)", width: 2.5, points: curve },
+        { type: "line", label: "Q_other alone", color: "var(--muted)", dash: "3 4", width: 1, points: [{ x: Tlo, y: st.qother }, { x: Thi, y: st.qother }] },
+        { type: "line", label: `kB T = h f at ${phN(Tf, 3)} mK`, color: "var(--text)", dash: "2 3", width: 1, points: [{ x: Tf, y: yl }, { x: Tf, y: yh }] },
+        { type: "dots", label: `the temperature set below (${phN(st.T, 3)} mK${st.TFrom === "series" ? ", stored with the series" : ""})`, color: "var(--series-2)", r: 6,
+          points: [{ x: st.T, y: P.tlsQi(st.nfix, m), tip: `<b>T = ${esc(phN(st.T, 3))} mK</b><br>model Qi = ${esc(phSci(P.tlsQi(st.nfix, m)))} at n = ${esc(phN(st.nfix, 3))}<br>tanh(hf/2kT) = ${esc(phN(P.tlsThermal(st.f, st.T), 3))}` }] }],
+      xlabel: "temperature (mK)", ylabel: `internal Q at n = ${phN(st.nfix, 3)} (model)`, logx: true, logy: true, height: 320, ydomain: [yl, yh], selectHint: false,
+        readout: T => `model Qi ${phSci(P.tlsQi(st.nfix, { ...m, T_mK: T }))}, tanh(hf/2kT) = ${phN(P.tlsThermal(st.f, T), 3)}` }),
+      phNote(`Only the thermal factor tanh(hf / 2kB T) changes along this curve: cold TLS sit in their ground state and absorb, warm ones are as likely to emit as to absorb, so their loss fades once kB T passes h f (${phN(Tf, 3)} mK at ${phN(st.f, 4)} GHz). ` +
+        "Therefore Qi can only rise with temperature in this model. Real resonators turn over above a few hundred mK, because thermal quasiparticles in the superconductor add a loss that grows as exp(−Δ/kB T), which this model leaves out. No stored sweep is drawn here: the points in Q-Vault are against photon number, each at one stored temperature."));
+      return;
+    }
+    const lo = Math.min(1e-3, ...ns) / 3, hi = Math.max(1e7, ...ns) * 3;
     const layers = [
       { type: "dots", label: d.length ? `${sourceLabel(d[0].r.citekey)}, ${d[0].r.data_location}` : "", color: "var(--series-1)",
         points: d.map(p => ({ x: p.n, y: p.q, sel: selKey(p.r.citekey, p.r.device_id), tip: `<b>${esc(sourceLabel(p.r.citekey))} · ${esc(p.r.device_id)}</b><br>n = ${esc(phN(p.n, 3))}, Qi = ${esc(phSci(p.q))}<br><span class="tip-muted">${esc(p.r.data_location)}</span>` })) },
       { type: "line", label: "TLS model", color: "var(--accent)", width: 2.5, points: phLogSpace(lo, hi, 80).map(n => ({ x: n, y: P.tlsQi(n, m) })) },
       { type: "line", label: "Q_other alone", color: "var(--muted)", dash: "3 4", width: 1, points: [{ x: lo, y: st.qother }, { x: hi, y: st.qother }] }];
     chartBox.replaceChildren(plot({ layers, xlabel: "average photon number n in the resonator", ylabel: "internal Q", logx: true, logy: true, height: 320,
-      readout: n => `model Qi at this n ${phSci(P.tlsQi(n, m))}` }));
+      readout: n => `model Qi at this n ${phSci(P.tlsQi(n, m))}` }),
+    phNote(`Model at ${condition} and ${st.TFrom === "series" ? "the series' stored" : "the slider's"} ${phN(st.T, 3)} mK. Switch the view to temperature to see the same model, at one photon number, warmed from 1 mK to 1 K.`));
   };
-  const set = (k, v) => { st[k] = v; draw(); };
+  const set = (k, v) => { st[k] = v; if (k === "f") st.fFrom = "slider"; if (k === "T") st.TFrom = "slider"; draw(); };
   sliders.qtls0 = phLogSlider("Q_TLS0, TLS-limited Q", 1e4, 1e9, st.qtls0, phSci, v => set("qtls0", v), "1 / (participation × TLS loss tangent)");
   sliders.qother = phLogSlider("Q_other, every other loss", 1e5, 1e10, st.qother, phSci, v => set("qother", v), "Power-independent losses: radiation, quasiparticles, vortices, bulk dielectric");
   sliders.nc = phLogSlider("Critical photon number n_c", 1e-3, 1e5, st.nc, v => phN(v, 3), v => set("nc", v), "Photon number where the TLS start to saturate");
   sliders.beta = phLinSlider("Exponent β", 0.1, 1, 0.01, st.beta, v => phN(v, 2), v => set("beta", v), "0.5 for a uniform bath of TLS, smaller when TLS interact");
-  sliders.T = phLogSlider("Temperature", 5, 500, st.T, v => `${phN(v, 3)} mK`, v => set("T", v), "Thermal saturation through tanh(hf / 2kT)");
-  sliders.f = phLinSlider("Resonator frequency", 1, 12, 0.1, st.f, v => `${phN(v, 3)} GHz`, v => set("f", v));
+  sliders.T = phLogSlider("Temperature", 5, 500, st.T, v => `${phN(v, 3)} mK`, v => set("T", v), "Thermal saturation through tanh(hf / 2kT). Set from the series when its points store a temperature.");
+  sliders.f = phLinSlider("Resonator frequency", 1, 12, 0.1, st.f, v => `${phN(v, 3)} GHz`, v => set("f", v), "Set from the series when its points store a frequency.");
+  sliders.nfix = phLogSlider("Photon number for the temperature view", 1e-3, 1e7, st.nfix, v => phN(v, 3), v => set("nfix", v), "The temperature view holds n fixed at this value. Qubits see their resonators near n = 1.");
+  // Take the frequency and temperature the series stores, when it does, so the model is drawn under the conditions of
+  // the points. The sliders then show the stored values and a moved slider overrides them.
+  const applySeries = () => {
+    const meta = seriesMeta();
+    if (meta.f) { st.f = meta.f; st.fFrom = "series"; sliders.f.set(st.f); }
+    if (meta.T) { st.T = meta.T; st.TFrom = "series"; sliders.T.set(st.T); }
+  };
   const fit = () => {
     const r = P.fitTLS(data(), { f_GHz: st.f, T_mK: st.T, beta: st.beta, fitBeta: true });
     if (!r) { fitOut.replaceChildren(h("p.muted", {}, "Needs at least three points.")); return; }
     Object.assign(st, { qtls0: r.qtls0, qother: r.qother, nc: r.nc, beta: r.beta });
     ["qtls0", "qother", "nc", "beta"].forEach(k => sliders[k].set(st[k]));
-    fitOut.replaceChildren(phNote(`Least-squares fit in log Q to ${r.n} points, at the temperature and frequency set above (the series does not store them): Q_TLS0 ${phSci(r.qtls0)}, Q_other ${phSci(r.qother)}, n_c ${phN(r.nc, 3)}, β ${phN(r.beta, 2)}, rms residual ${phN(r.rms, 2)} decades. Computed here, not a value from the paper.${r.beta < 0.4 ? " A β well below 0.5 means the simple model of independent TLS does not describe this curve well (interacting TLS give a weaker power dependence), so read the numbers as a description, not an explanation." : ""}`));
+    const cond = `${phN(st.T, 3)} mK (${st.TFrom === "series" ? "stored with the series" : "slider, the series does not store it"}) and ${phN(st.f, 4)} GHz (${st.fFrom === "series" ? "stored with the series" : "slider, the series does not store it"})`;
+    fitOut.replaceChildren(phNote(`Least-squares fit in log Q to ${r.n} points, at ${cond}: Q_TLS0 ${phSci(r.qtls0)}, Q_other ${phSci(r.qother)}, n_c ${phN(r.nc, 3)}, β ${phN(r.beta, 2)}, rms residual ${phN(r.rms, 2)} decades. Computed here, not a value from the paper.${r.beta < 0.4 ? " A β well below 0.5 means the simple model of independent TLS does not describe this curve well (interacting TLS give a weaker power dependence), so read the numbers as a description, not an explanation." : ""}`));
     draw();
   };
+  applySeries();
   draw();
   const d0 = data();
   const rises = d0.length >= 2 ? d0.slice().sort((a, b) => a.n - b.n) : [];
@@ -330,8 +434,9 @@ function phTLS() {
     keys.length ? phPredict("tls", "As the drive power rises across this sweep, from the lowest to the highest photon number, what happens to the resonator's internal Q?",
       ["it rises", "it stays about the same", "it falls"], change > 1.5 ? 0 : change < 1 / 1.5 ? 2 : 1,
       () => `Across this sweep Q changes by ${phN(change, 2)}× from the lowest to the highest photon number. Saturating the TLS removes their loss, so the low-power Q is the hard one to raise. Press Fit to find the TLS and other losses that explain the curve.`,
-      h("div", {}, h("div.ph-controls.filters", {}, keys.length > 1 ? h("label.ph-pick", {}, h("span", {}, "Power sweep"), h("select", { onchange: e => { st.key = e.target.value; draw(); } },
+      h("div", {}, h("div.ph-controls.filters", {}, keys.length > 1 ? h("label.ph-pick", {}, h("span", {}, "Power sweep"), h("select", { onchange: e => { st.key = e.target.value; fitOut.replaceChildren(); applySeries(); draw(); } },
         keys.map(k => h("option", { value: k }, `${sourceLabel(k.split("|")[0])} ${k.split("|")[1]}`)))) : null,
+      h("div.ph-pick", {}, h("span", {}, "View"), phSeg([["n", "Qi against photon number"], ["T", "Qi against temperature"]], st.view, v => { st.view = v; draw(); }, "View")),
       ...Object.values(sliders), h("button", { type: "button", onclick: fit }, "Fit the model to the points")), fitOut, chartBox)) : h("p.muted", {}, "No Qi against photon number sweep is stored yet."),
     h("h3", {}, "Which loss dominates at low power?"),
     pairChart,

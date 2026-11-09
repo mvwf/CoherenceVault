@@ -1,0 +1,100 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: mallek2021fabrication
+institution: MIT Lincoln Laboratory
+key_variable: Superconducting TiN-lined through-silicon vias embedded in quarter-wave CPW resonators
+curation:
+  source_read: arXiv v1 full text (paper.pdf, sha256 f3922c52), Fig. 7 page rendered and digitized
+  source_version: arXiv:2103.08536v1
+  tier: C
+  curated_by: Claude (intake labs2 batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN (side A) and Al (side B)
+  substrate: high-resistivity Si, thinned to 200 um
+  n_devices: 14
+  notes: Quarter-wave CPW resonators split between the two faces of a TSV interposer chip, side A in CVD TiN and side B
+    in evaporated Al, joined by a transition of two TSVs on the centre trace and eight on the ground planes. The
+    transition sits at 0.17, 0.49 or 1.0 of lambda/4 from the shorted end (sub-device geometry), from near the voltage
+    antinode to the current antinode. Single-photon Qi shows no trend with position and matches planar resonators on
+    each side, so the TSVs add no significant microwave loss. Resonator frequencies are not given. DC results on the TSVs
+    (no vocabulary quantity) are, single-TSV room-temperature resistance 30.3 Ohm average (sd 1.9) over 1,248 test
+    structures, 36.8 Ohm per link (sd 1.7) for 400-link chains, TSV TiN Tc about 1.6 K, Ic 22 mA (sd 2.2) for four single
+    TSVs and 14 mA (sd 1.0) for five 400-link chains, and below 100 nOhm per link when superconducting.
+  sub_devices:
+  - {label: A1, attributes: {geometry: TSV transition at 0.17 lambda/4}}
+  - {label: A2, attributes: {geometry: TSV transition at 0.17 lambda/4}}
+  - {label: A3, attributes: {geometry: TSV transition at 0.17 lambda/4}}
+  - {label: A4, attributes: {geometry: TSV transition at 0.17 lambda/4}}
+  - {label: B1, attributes: {geometry: TSV transition at 0.49 lambda/4}}
+  - {label: B2, attributes: {geometry: TSV transition at 0.49 lambda/4}}
+  - {label: B3, attributes: {geometry: TSV transition at 0.49 lambda/4}}
+  - {label: B4, attributes: {geometry: TSV transition at 0.49 lambda/4}}
+  - {label: B5, attributes: {geometry: TSV transition at 0.49 lambda/4}}
+  - {label: C1, attributes: {geometry: TSV transition at lambda/4}}
+  - {label: C2, attributes: {geometry: TSV transition at lambda/4}}
+  - {label: C3, attributes: {geometry: TSV transition at lambda/4}}
+  - {label: C4, attributes: {geometry: TSV transition at lambda/4}}
+  - {label: C5, attributes: {geometry: TSV transition at lambda/4}}
+  resonator:
+    kind: cpw_quarter_wave
+    details: Two or more CPW sections on opposite faces of the chip, connected through a TSV transition shaped to minimise
+      reflections.
+    data_location: Sec. TSV-interrupted resonators, Fig. 6
+  fabrication:
+    data_location: Sec. Interposer fabrication, Fig. 2
+    facility: MIT Lincoln Laboratory
+    substrate:
+      material: si
+      grade: high resistivity
+      thickness_um: 200
+      wafer_diameter_mm: 200
+      preparation: [rca]
+      details: 725 um wafers thinned to 200 um by grinding and CMP to reveal the vias. Blind vias about 210 um deep etched
+        through an SiO2 hard mask with a deep Si etch, sidewalls smoothed by a sacrificial oxide stripped in BOE, final
+        openings 10 um x 24 um, sidewalls near 89.7 degrees.
+    base_film:
+      material: TiN (side A) and Al (side B)
+      deposition: cvd
+      thickness_nm: 360
+      details: Conformal CVD TiN, 360 nm on the surface, 165 nm at 100 um depth and 150 nm at the via base, patterned by
+        lithography and dry etch on side A. Side B traces are evaporated Al patterned by liftoff after thinning.
+    packaging:
+      details: Side A is temporarily bonded to a Si handle wafer for thinning; resonator chips were debonded before
+        packaging.
+measurements: []
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [A1, 173000]
+  - [A2, 139000]
+  - [A3, 161000]
+  - [A4, 90000]
+  - [B1, 174000]
+  - [B2, 127000]
+  - [B3, 186000]
+  - [B4, 164000]
+  - [B5, 207000]
+  - [C1, 155000]
+  - [C2, 100000]
+  - [C3, 139000]
+  - [C4, 127000]
+  - [C5, 94000]
+  method: digitized
+  digitization: {figure: Fig. 7, tool: pixel reading of a 200 dpi render (Claude), page: 11}
+  data_location: Fig. 7
+  conditions: {photon_number: 1}
+  notes: Single-photon internal Q, points within each group in left-to-right order of the figure (spread out for clarity,
+    all at the group's tick position). Error bars not digitized. Reviewer must check the points.
+pending_figures:
+- {figure: Fig. 4, what: Wafer map and histogram of single-TSV room-temperature resistance}
+- {figure: Fig. 5, what: Superconducting transitions of a single TSV and a 400-link chain}

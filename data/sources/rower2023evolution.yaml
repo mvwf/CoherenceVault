@@ -1,0 +1,104 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: rower2023evolution
+institution: Massachusetts Institute of Technology and MIT Lincoln Laboratory
+key_variable: In-plane magnetic field (0 to 100 G) vs 1/f flux noise and dephasing of a capacitively shunted flux qubit
+curation:
+  source_read: arXiv v1 full text and supplemental material Sec. I to III (paper.pdf, sha256 9344a23f), Fig. S1 rendered
+  source_version: arXiv:2301.07804v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  notes: One capacitively shunted flux qubit from the ten-qubit chip first characterized in braumuller2020characterizing
+    (arXiv 2002.09372), with a rectangular SQUID of inner size 18.32 um x 90.51 um and 1 um wire width. Its flux noise
+    amplitude at zero field, about (4.95 micro Phi0)^2, agrees within 10% with that earlier measurement. Relaxation and
+    Ramsey and echo pure dephasing rates at the sweet spot and at 26.0 GHz/Phi0, and the flux noise spectra, are given
+    only as figures versus field. The low-frequency PSD turns from 1/f at 0 G to roughly Lorentzian above 20 G
+    (fit parameters in Table S2), and the noise above 1 MHz falls with field, the lowest being about 4.7e-17 Phi0^2/Hz
+    at 8.3 MHz and 20 G. No vocabulary holds flux noise amplitudes or a magnetic-field sweep variable, so nothing is
+    stored as a number.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    readout: planar_resonator
+    readout_port: hanger
+    drive_line: through_readout_resonator
+    flux_bias: global_coil
+    coupler: none
+    qubits_per_resonator: 1
+    details: Each of the ten uncoupled qubits has its own dispersively coupled resonator used for control and readout,
+      multiplexed on one transmission line. A 500-turn bobbin on the package lid gives a common DC flux. Two NbTi Helmholtz
+      coils apply an approximately in-plane field up to 100 G, with the chip rotated 45 degrees to the field and an
+      out-of-plane misalignment of about 0.2%.
+    data_location: Main text p. 2, Supplement Sec. I A and B
+  fabrication:
+    data_location: Main text p. 2, Supplement Sec. I A
+    substrate:
+      material: si
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+      details: Shadow evaporation, which also forms large parasitic junctions whose critical current responds to the field
+        (Supplement Sec. II A). Full process in braumuller2020characterizing.
+    packaging:
+      magnetic_shield: true
+      details: Cold finger with the magnet inside a superconducting Al shield, with a mu-metal can around the base stage.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Leiden CF-650
+  shielding: [superconducting_shield, mu_metal]
+  data_location: Fig. S1, Supplement Sec. I
+  details: Base temperature 30 to 40 mK. Plates drawn at 300 K, 50 K, 3 K, 800 mK, 100 mK and 30 mK; attenuators below a
+    plate line are assigned to it, the 800 mK plate is stored as still and 30 mK as mxc. The two output isolators drawn
+    between the 100 mK and 30 mK plates are assigned to cold_plate. Qubit and resonator tones are combined at room
+    temperature into one input line.
+  lines:
+  - role: input
+    label: QB and Res input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, details: Its other port ends in a 20 dB attenuator and a 50 Ohm load}
+  - role: other
+    label: Magnet input
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, count: 3}
+    - {stage: room_temperature, part: other, details: 40 Ohm resistor}
+    details: Current bias of the two NbTi coils from four Yokogawa GS200 in parallel, 540 mA for 100 G.
+  - role: flux
+    label: Flux bias
+    parts:
+    - {stage: sample, part: other, details: 500-turn bobbin on the package lid driven by a QDevil QDAC}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: twpa}
+    - {stage: cold_plate, part: isolator, count: 2}
+    - {stage: 4K, part: amplifier, details: 'Drawn as an amplifier below the 3 K plate, type not named'}
+    - {stage: room_temperature, part: amplifier}
+measurements: []
+pending_figures:
+- {figure: Fig. 2, what: Gamma1 and Ramsey and echo pure dephasing rates at the sweet spot and off it vs in-plane field 0 to 100 G}
+- {figure: Fig. 3, what: Low-frequency (single-shot Ramsey) and high-frequency (spin-locking) flux noise PSDs vs field}
+- {figure: Fig. S2, what: Sweet-spot frequency of the qubit vs field and its field susceptibility}
+- {figure: Fig. S5, what: Sweet-spot noise spectra and hysteresis of the PSD with field sweeps}

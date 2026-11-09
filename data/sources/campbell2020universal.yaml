@@ -1,0 +1,268 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: campbell2020universal
+institution: Massachusetts Institute of Technology and MIT Lincoln Laboratory
+key_variable: Baseband non-adiabatic control of a small-gap composite qubit made of two coupled transmons
+curation:
+  source_read: arXiv v3 full text and supplementary material Sec. I to VIII (paper.pdf, sha256 90cda21d), Table S1 rendered
+  source_version: arXiv:2003.13154v3
+  tier: B
+  curated_by: Claude (intake labs2 batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 3.536
+  freq_GHz_max: 4.381
+  n_devices: 4
+  labels: [Q1, Q2, Q3, Q4]
+  notes: Four flux-tunable Xmon-style transmons with highly asymmetric SQUIDs and fixed nearest-neighbour capacitive
+    coupling. Q1 and Q2 form composite qubit CQB-A, Q3 and Q4 form CQB-B (device D2). Values in Table S1 are given at
+    the upper (f_max) or lower (f_min) flux sweet spot as marked in each series. The individual transmons have Hahn echo
+    times around 3 us at the composite-qubit operating point (main text). Materials and fabrication are not described.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_port: hanger
+    drive_line: through_readout_resonator
+    coupler: direct_capacitive
+    qubits_per_resonator: 1
+    details: Hanging resonators on one feedline give multiplexed readout of each transmon. There are no local microwave
+      drive lines; a global microwave tone through the feedline and resonators is used only for initialization and
+      readout, and gates use baseband flux pulses. How flux reaches each SQUID is not stated.
+    data_location: Fig. 1a caption, main text p. 2, Supplement Sec. I and III
+- id: D2
+  type: other
+  architecture: 2D
+  n_devices: 2
+  labels: [CQB-A, CQB-B]
+  notes: Composite qubits (CQB), each the pair of degenerate, capacitively coupled transmons of D1 (A from Q1 and Q2,
+    B from Q3 and Q4). The qubit states are the two hybridized single-excitation states split by Delta = 2g (65.4 MHz
+    for A, 70.2 MHz for B), operated at target frequencies 3.610 GHz (A) and 4.120 GHz (B). Leakage out of the CQB
+    subspace has times of 27(1) us from |1> and 41(1) us from |0> for CQB-A, and the echo time counting only leakage is
+    31(3) us; these have no vocabulary quantity. Monte Carlo simulation matches the coherence with a flux noise
+    amplitude of about 5 micro Phi0 per root Hz per transmon.
+measurements:
+- device: D2
+  quantity: T1
+  value: 2
+  unit: ms
+  statistic: bound
+  qualifier: '>'
+  labels: [CQB-A]
+  data_location: Table S1, main text p. 4, Supplement Sec. VI
+  notes: Relaxation within the CQB subspace was not detected; the bound is statistical.
+- device: D2
+  quantity: T2R
+  value: 7.7
+  unit: us
+  uncertainty: 0.5
+  statistic: single
+  labels: [CQB-A]
+  data_location: Table S1
+  notes: Main text gives about 8 us.
+- device: D2
+  quantity: T2E
+  value: 23
+  unit: us
+  uncertainty: 2
+  statistic: single
+  labels: [CQB-A]
+  data_location: Table S1
+  notes: Main text gives about 25 us and says the CQB echo time exceeds 23 us.
+- device: D2
+  quantity: F1Q
+  value: 99.83
+  unit: percent
+  uncertainty: 0.01
+  statistic: single
+  labels: [CQB-A]
+  data_location: Table S1, Fig. 2d
+  notes: Average Clifford fidelity within the CQB subspace from simultaneous randomized benchmarking of both CQBs. Fidelity
+    counting only leakage errors is 0.9990(2) in Table S1.
+- device: D2
+  quantity: F1Q
+  value: 99.73
+  unit: percent
+  uncertainty: 0.01
+  statistic: single
+  labels: [CQB-B]
+  data_location: Table S1, Fig. 2d
+  notes: Simultaneous randomized benchmarking. Leakage fidelity 0.9974(2) in Table S1.
+- device: D2
+  quantity: F2Q
+  value: 77
+  unit: percent
+  statistic: single
+  data_location: Main text p. 5, Fig. 4c
+  notes: CZ gate between CQB-A and CQB-B by interleaved randomized benchmarking, 290 ns gate. The authors attribute the
+    moderate value mainly to calibration.
+- device: D2
+  quantity: f01
+  value: 65.4
+  unit: MHz
+  statistic: reported
+  labels: [CQB-A]
+  data_location: Table S1
+  notes: The CQB gap Delta/2pi (splitting of the two hybridized states), not a transmon frequency.
+- device: D2
+  quantity: f01
+  value: 70.2
+  unit: MHz
+  statistic: reported
+  labels: [CQB-B]
+  data_location: Table S1
+  notes: The CQB gap Delta/2pi of CQB-B.
+- device: D1
+  quantity: T2E
+  value: 3.2
+  unit: us
+  uncertainty: 0.3
+  statistic: single
+  labels: [Q2]
+  data_location: Table S1
+  conditions: {freq_GHz: 3.68}
+  notes: Echo of transmon Q2 away from its sweet spots.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points: [[Q1, 40, 10], [Q2, 50, 13], [Q3, 18, 4], [Q4, 1.68, 0.05]]
+  method: table
+  data_location: Table S1
+  conditions: {flux_Phi0: sweet_spot}
+  notes: At the upper sweet spot f_max.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points: [[Q3, 44, 7], [Q4, 7.0, 0.6]]
+  method: table
+  data_location: Table S1
+  conditions: {flux_Phi0: sweet_spot}
+  notes: At the lower sweet spot f_min.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points: [[Q1, 28.2, 0.9], [Q3, 11, 2]]
+  method: table
+  data_location: Table S1
+  conditions: {flux_Phi0: sweet_spot}
+  notes: At f_max.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points: [[Q2, 24, 1]]
+  method: table
+  data_location: Table S1
+  conditions: {flux_Phi0: sweet_spot}
+  notes: At f_min.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points: [[Q1, 60, 1]]
+  method: table
+  data_location: Table S1
+  conditions: {flux_Phi0: sweet_spot}
+  notes: At f_max.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points: [[Q2, 17, 1]]
+  method: table
+  data_location: Table S1
+  conditions: {flux_Phi0: sweet_spot}
+  notes: At f_min.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: max
+  columns: [label, value]
+  points: [[Q1, 3.825], [Q2, 3.822], [Q3, 4.381], [Q4, 4.338]]
+  method: table
+  data_location: Table S1
+  notes: Upper sweet-spot frequency f_max.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: min
+  columns: [label, value]
+  points: [[Q1, 3.540], [Q2, 3.536], [Q3, 4.0427], [Q4, 4.010]]
+  method: table
+  data_location: Table S1
+  notes: Lower sweet-spot frequency f_min (asymmetric SQUID).
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[Q1, 7.173], [Q2, 7.203], [Q3, 7.231], [Q4, 7.262]]
+  method: table
+  data_location: Table S1
+  notes: With the qubit at f_max.
+- id: S10
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points: [[Q1, 0.26], [Q2, 0.29], [Q3, 0.32], [Q4, 0.40]]
+  method: table
+  data_location: Table S1
+- id: S11
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  columns: [label, value, err]
+  points: [[Q1, 0.28, 0.03], [Q2, 0.31, 0.02]]
+  method: table
+  data_location: Table S1
+  notes: chi/2pi at f_max, convention not stated, sign not given.
+- id: S12
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: MHz
+  columns: [label, value, err]
+  points: [[Q1, 199.5, 0.1], [Q2, 199.5, 0.1], [Q3, 199.5, 0.1], [Q4, 199.5, 0.1]]
+  method: table
+  data_location: Table S1
+pending_figures:
+- {figure: Fig. 1c, what: CQB-A excited-state spectroscopy vs flux detuning around the avoided crossing}
+- {figure: Fig. 2d, what: Simultaneous randomized benchmarking traces of both CQBs in and out of the CQB manifold}
+- {figure: Fig. 3, what: Ramsey decoherence rate and Clifford fidelity vs readout resonator photon number for CQB and bare transmons}
+- {figure: Fig. 4, what: CZ spectrum, pulse sequence and interleaved RB}
+- {figure: Fig. S5, what: CQB state populations vs time for energy relaxation and leakage fits}

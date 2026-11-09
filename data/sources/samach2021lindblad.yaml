@@ -1,0 +1,177 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: samach2021lindblad
+institution: Massachusetts Institute of Technology and MIT Lincoln Laboratory
+key_variable: Lindblad tomography of one- and two-qubit Markovian noise on a transmon processor
+curation:
+  source_read: arXiv v5 full text and appendices A to F (paper.pdf, sha256 7472f9b7), Fig. 6 and Table I rendered
+  source_version: arXiv:2105.02338v5
+  tier: B
+  curated_by: Claude (intake labs2 batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 4.222
+  freq_GHz_max: 4.744
+  n_devices: 2
+  labels: [A, B]
+  notes: Three capacitively coupled flux-tunable Xmon-style transmons in a linear chain; qubits A (left) and B (middle)
+    are studied, the third is parked at its minimum frequency. The SEM in Fig. 6a is of an identically fabricated copy.
+    Device fabrication and further characterization are by reference to an earlier paper. Single-qubit fiducial gates
+    (30 ns) have interleaved RB fidelities above 99.9% (Appendix B, Fig. 7). Measurement POVMs show 10 to 20%
+    readout errors. The main results are Lindbladians reconstructed from tomography, which show T1 and T2 models describe
+    single-qubit noise well but reveal correlated and non-Markovian effects when the neighbour is in a superposition.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    coupler: direct_capacitive
+    qubits_per_resonator: 1
+    details: Junction asymmetry 1:5 (A) and 1:10 (B). Each qubit has its own meandered readout resonator on a shared
+      feedline, its own drive line and flux line; a coil gives a global flux and qubit B's flux line also takes a static
+      voltage through a bias tee (Fig. 6b).
+    data_location: Appendix A, Table I, Fig. 6
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 11
+  data_location: Fig. 6b, Appendix C
+  details: Plates drawn at 300 K, 50 K, 3 K, still and M/C. Attenuators drawn just below a plate line are assigned to that
+    plate. Attenuator values from the legend symbols (20 dB tall, 10 dB short). Filter models from the legend, where
+    VLF-7200 and VLFX-300 are told apart by the step position of their icons. RC filters drawn between the 3 K and still
+    plates are assigned to 3K. Fridge model not given.
+  lines:
+  - role: readout_input
+    label: Readout IN
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4, model: RLC Electronics}
+  - role: drive
+    label: Microwave drive
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLF-7200}
+  - role: flux
+    label: Flux AWG (qubit A)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLFX-300}
+  - role: flux
+    label: Flux AWG with static voltage (qubit B)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: bias_tee, details: DC port fed by a static voltage through an RC filter at 3 K and twisted pair}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLFX-300}
+  - role: flux
+    label: Global flux bias
+    parts:
+    - {stage: 4K, part: lowpass_filter, details: RC filter}
+    details: Static voltage over twisted pair to a coil.
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler}
+  - role: output
+    label: Readout OUT
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4, model: RLC Electronics}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 3, model: RLC Electronics}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+measurements:
+- device: D1
+  quantity: g_qq
+  value: 12
+  unit: MHz
+  statistic: reported
+  labels: [A, B]
+  data_location: Table I
+- device: D1
+  quantity: F1Q
+  value: 99.9
+  unit: percent
+  statistic: bound
+  qualifier: '>'
+  data_location: Appendix B, Fig. 7
+  notes: Interleaved Clifford RB of each fiducial gate (identity, X pi, Y and X half-pi rotations) on both qubits.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points: [[A, 26], [B, 35]]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 11}
+  notes: Fit of the T1-type subset of the single-qubit LT sequence with no pulses on the neighbour, at the idling frequency.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points: [[A, 25], [B, 24]]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 11}
+  notes: Ramsey decay time from the T2-type subset of the LT sequence.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 4.744], [B, 4.222]]
+  method: table
+  data_location: Table I
+  notes: Idling frequency.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points: [[A, -175], [B, -190]]
+  method: table
+  data_location: Table I
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 7.252], [B, 7.285]]
+  method: table
+  data_location: Table I
+pending_figures:
+- {figure: Fig. 3, what: Single-qubit LT data and fitted Lindbladian decay for qubit A with the neighbour in 0, 1 or +}
+- {figure: Fig. 4, what: Two-qubit Lindbladian reconstruction and error matrix}
+- {figure: Fig. 7, what: Interleaved RB of the single-qubit fiducial gates}

@@ -1,0 +1,287 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: hida2025flux
+institution: The University of Tokyo
+key_variable: Gradiometric fluxonium biased at its sweet spot by a flux quantum trapped in an outer TiN ring
+curation:
+  source_read: arXiv v1 PDF (2505.02416v1, sha256 dff21c04) downloaded from arXiv, full text and Appendices A to E,
+    Table A1 and Fig. A1 rendered
+  source_version: arXiv:2505.02416v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: TiN
+  substrate: Si, 300 um
+  junction_stack: Al/AlOx/Al (Al double-angle evaporation, oxidation not stated)
+  junction_method: double-angle
+  n_devices: 2
+  notes: Two flux-trapping fluxoniums (devices 1 and 2) in one sample package. A concentric capacitor is shunted by a
+    small junction and a 91-junction array, and the circuit is mirror symmetric inside a 20 um wide, 100 nm thick TiN ring
+    of about 100 um radius. Cooling through Tc with a prebias coil current of about 540 nA per flux quantum traps one flux
+    quantum and puts the qubit at its sweet spot without bias current. Coherence data are only in figures (Fig. 4 device
+    1, Fig. E1 device 2), so no T1 or T2 number is stored. Not stored for lack of vocabulary - phase-bias deviation
+    Delta phi_trap/2pi of (-0.1 +/- 0.9)e-3 for device 1 and (-3.2 +/- 0.8)e-3 for device 2, stable at 0.5 + 9.0e-4 over a
+    week for device 1; 1/f flux-noise amplitudes from Ramsey and echo fits (device 1 4.6 and 6.6, device 2 5.5 and 7.5
+    micro Phi0 per root Hz); flux-independent dephasing rates Gamma/2pi 14 kHz (Ramsey) and 4.4 kHz (echo) for device 1
+    and 12 kHz (echo) for device 2 (Sec. III, Appendix E).
+  sub_devices:
+  - {label: Device 1}
+  - {label: Device 2}
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    n_array_junctions: 91
+    capacitor_geometry: concentric
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_port: reflection
+    drive_line: through_readout_resonator
+    flux_bias: line_and_coil
+    details: Small junction about 200 x 270 nm2, array junctions about 1.5 x 0.5 um2 each. The readout-resonator pad and the
+      on-chip bias line are laid out mirror symmetric about the qubit axis, and the bias line threads opposite flux through
+      the two halves of the gradiometric loop without changing the total ring flux. A NbTi superconducting coil around the
+      package does the flux trapping. Drive and readout tones are combined with a directional coupler into the resonator
+      port and read in reflection. Device 2 has no bias line in the wiring and is tuned by the coil.
+    data_location: Sec. II, Fig. 1(a),(c), Appendix A, Fig. A1
+  fabrication:
+    data_location: Appendix D (Device fabrication), Fig. 1(c) caption, Acknowledgments
+    substrate:
+      material: si
+      thickness_um: 300
+    base_film:
+      material: TiN
+      thickness_nm: 100
+      vendor_or_tool: Wafer prepared by H. Terai and Y. Hishida (acknowledged)
+      details: Bulk Tc about 5.6 K (Appendix B). Deposition method not stated.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: AZ1500 positive resist written on a Heidelberg MLA 150, developed, reactive ion etched with CF4, resist removed
+        in NMP-DMSO, then O2 plasma ashing and BHF clean before the junction step.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Raith EBPG5150, Plassys e-beam evaporator
+      details: EL-11 MMA-MAA and 495 PMMA A4 bilayer, developed in IPA-DI, O2 descum, double-angle Al evaporation. Oxidation
+        not stated.
+    post_treatment:
+      steps: [solvent_clean]
+      details: NMP-DMSO clean after evaporation, then diced to 2.5 x 5 mm2 chips.
+    packaging:
+      enclosure: Sample package holding both devices, surrounded by a NbTi superconducting coil, inside a magnetic shield
+      magnetic_shield: true
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: TiN
+  substrate: Si, 300 um
+  n_devices: 1
+  notes: Calibration SQUID transmon with the same 100 um ring radius, used to find the coil current per flux quantum
+    (about 540 nA). An inner pad mimics the fluxonium structure but is not connected.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    readout: planar_resonator
+    readout_coupling: capacitive
+    flux_bias: global_coil
+    details: Two junctions of different area across gaps in the ring, capacitively coupled to a resonator pad.
+    data_location: Appendix C, Fig. C1(a)
+  fabrication:
+    data_location: Appendix D
+    substrate:
+      material: si
+      thickness_um: 300
+    base_film:
+      material: TiN
+      thickness_nm: 100
+      details: Same process as D1 is implied by the shared fabrication appendix.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Oxford Triton200
+  shielding: [magnetic_shield]
+  data_location: Appendix A, Fig. A1
+  details: Stage bands in Fig. A1 are labelled 50 K, 4 K, 0.9 K, 120 mK and 35 mK, stored as 50K, 4K, still, cold_plate
+    and mxc. Each device has its own readout and drive inputs, combined by a 20 dB directional coupler into its resonator
+    port, and its own output, so every RF line is listed with count 2. The paper gives 52 dB of cold attenuation per RF
+    input. At room temperature 20 to 30 dB attenuators are typically added to the inputs and a low-noise amplifier to the
+    outputs, and each dc line has a 1 MHz pi filter. Which setup measured D2 is not stated, it is listed here by assumption
+    of the same fridge.
+  lines:
+  - role: readout_input
+    label: RF in (Readout)
+    count: 2
+    stated_attenuation_dB: 52
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Strong Eccosorb filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Combines readout and drive}
+    - {stage: mxc, part: circulator}
+  - role: drive
+    label: RF in (Drive)
+    count: 2
+    stated_attenuation_dB: 52
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Strong Eccosorb filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Coupled port into the readout line}
+  - role: output
+    label: RF out
+    count: 2
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: ir_filter, details: Weak Eccosorb filter}
+    - {stage: mxc, part: attenuator, details: Labelled 0 dB and used as a thermal contact}
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: 4K, part: attenuator, details: Labelled 0 dB and used as a thermal contact}
+    - {stage: 4K, part: hemt}
+    details: The circulator at the device port (listed on the readout input) is the first of the three circulators the text names.
+  - role: flux
+    label: DC in
+    count: 2
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, details: 1 MHz cutoff (pi filter)}
+    - {stage: 4K, part: lowpass_filter, details: 2 kHz cutoff}
+    details: Twisted pairs, one to the superconducting coil and one to the on-chip bias line of device 1.
+measurements:
+- device: D1
+  quantity: tan_delta
+  value: 2.0e-6
+  unit: '1'
+  statistic: fit_parameter
+  labels: [Device 1]
+  data_location: Sec. III, Fig. 4, Appendix E
+  notes: Capacitive (dielectric) loss tangent from fitting T1 against flux offset near the sweet spot with a dielectric
+    loss model, taking T = 50 mK.
+- device: D1
+  quantity: tan_delta
+  value: 3.2e-6
+  unit: '1'
+  statistic: fit_parameter
+  labels: [Device 2]
+  data_location: Appendix E, Fig. E1
+  notes: Same dielectric loss model fitted to device 2.
+- device: D1
+  quantity: T_eff
+  value: 50
+  unit: mK
+  statistic: reported
+  labels: [Device 1]
+  data_location: Appendix E
+  notes: Temperature the authors take for the loss fit, based on the measured equilibrium excited-state population.
+- device: D1
+  quantity: P_excited
+  value: 30
+  unit: percent
+  statistic: single
+  labels: [Device 1]
+  data_location: Appendix E
+  notes: Printed as an equilibrium excited-state population of 0.30 at the sweet spot, stored in percent.
+- device: D2
+  quantity: EJ
+  value: 39.0
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. C1(b) caption
+  notes: Larger junction EJ1 of the SQUID transmon.
+- device: D2
+  quantity: EJ
+  value: 3.3
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. C1(b) caption
+  notes: Smaller junction EJ2 of the SQUID transmon.
+- device: D2
+  quantity: EC
+  value: 0.35
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. C1(b) caption
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[Device 1, 3.54], [Device 2, 3.52]]
+  method: table
+  data_location: Table A1 (device 1 also in the Fig. 2 caption)
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[Device 1, 1.32], [Device 2, 1.31]]
+  method: table
+  data_location: Table A1
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[Device 1, 0.81], [Device 2, 0.66]]
+  method: table
+  data_location: Table A1
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points: [[Device 1, 7.988], [Device 2, 7.405]]
+  method: table
+  data_location: Table A1
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points: [[Device 1, 0.4], [Device 2, 0.7]]
+  method: table
+  data_location: Table A1
+  notes: The paper's dispersive shift chi_01, convention (half or full g-e shift) not stated, stored as printed.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points: [[Device 1, 10.8], [Device 2, 11.4]]
+  method: table
+  data_location: Table A1
+pending_figures:
+- {figure: Fig. 2, what: Fluxonium transition spectra against bias-line current with and without a trapped flux quantum}
+- {figure: Fig. 3, what: "Trapped phase bias and its deviation against prebias current for devices 1 and 2, and over one week"}
+- {figure: Fig. 4, what: "T1, T2 Ramsey and T2 echo of device 1 against flux offset from the sweet spot"}
+- {figure: Fig. E1, what: "T1, T2 Ramsey and T2 echo of device 2 against flux offset from the sweet spot"}
+- {figure: Fig. B1, what: Resonator response and mixing-chamber temperature during warm-up through Tc}
+- {figure: Fig. C1(b), what: SQUID-transmon frequency against coil current}

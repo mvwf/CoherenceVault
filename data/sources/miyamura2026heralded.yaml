@@ -1,0 +1,164 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: miyamura2026heralded
+institution: The University of Tokyo and RIKEN Center for Quantum Computing
+key_variable: Leakage detection by dispersive readout during a strong Rabi drive on the computational transition
+curation:
+  source_read: arXiv v1 PDF (2607.17204v1, sha256 cb33dbc5) downloaded from arXiv, main text and Supplemental Material
+    Secs. I to IX, Fig. S1 and Tables I to IV rendered
+  source_version: arXiv:2607.17204v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 8.0355
+  freq_GHz_max: 8.0355
+  n_devices: 1
+  notes: One fixed-frequency transmon with two independent readout resonator and band-pass filter pairs, the same chip as
+    the group's earlier photon-generation work (Refs. 18 and 36 of the paper). This work uses the resonator-filter pair not
+    used before. Materials and fabrication are not described here. Not stored for lack of vocabulary - leakage-detection
+    fidelity 97.1(3) percent with a false-flag rate of 2.3(3) percent in an 80 ns window; post-detection average state
+    fidelity 92.9(5) percent for an equal mixture; e-f relaxation time 16.3 +/- 3.0 us (Supp. Table I); filter frequency
+    9.286 GHz, resonator-filter coupling J/2pi 50.8 MHz and filter external coupling kappa_f/2pi 184 MHz (Supp. Table II).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: none
+    details: Readout through a resonator coupled to a band-pass filter resonator, read in reflection. The qubit has its own
+      drive line. A second resonator-filter pair on the chip is not used here.
+    data_location: Main text, Supp. Sec. I, Fig. S1
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 7
+  shielding: [magnetic_shield]
+  data_location: Supp. Sec. I, Fig. S1
+  details: Plate labels 53 K, 4 K, 0.88 K, 100 mK and 7 mK are stored as 50K, 4K, still, cold_plate and mxc, parts drawn
+    below the 7 mK line at mxc. The qubit line carries tones up-converted from 7.850 GHz and 6.330 GHz local oscillators,
+    combined at room temperature. The readout uses a single-sideband mixer on a 9.370 GHz source, whose doubled output
+    pumps the JPA. Three drive lines are named in the text (qubit g-e and e-f, readout, Raman reset).
+  lines:
+  - role: drive
+    label: Qubit drive
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9}
+  - role: readout_input
+    label: Readout
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: mxc, part: circulator, details: Routes the probe to the filter port and the reflection to the output}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator, count: 2, details: Drawn as circulators with terminated ports}
+    - {stage: mxc, part: jpa, details: Flux-driven JPA in reflection on a circulator and run in degenerate mode}
+    - {stage: mxc, part: isolator, count: 2, details: Drawn as circulators with terminated ports}
+    - {stage: mxc, part: attenuator, details: Labelled 0 dB}
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: 4K, part: attenuator, details: Labelled 0 dB}
+    - {stage: 4K, part: hemt}
+    - {stage: 50K, part: attenuator, dB: 1}
+    details: NbTi cable between the mixing chamber and 4 K. A room-temperature amplifier follows.
+  - role: pump
+    label: JPA pump
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: bandpass_filter, details: 18 to 22 GHz passband}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: bias_tee, details: Combines the pump with the JPA flux bias}
+  - role: flux
+    label: JPA flux bias
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, details: 1 MHz cutoff}
+    - {stage: 4K, part: lowpass_filter, details: 2 kHz cutoff}
+measurements:
+- device: D1
+  quantity: T1
+  value: 26.7
+  unit: us
+  statistic: reported
+  uncertainty: 7.1
+  data_location: Supp. Table I (main text gives about 27 us)
+  conditions: {freq_GHz: 8.0355}
+  notes: g-e relaxation time. The spread suggests repeated measurements but the statistic is not stated.
+- device: D1
+  quantity: T2R
+  value: 8.0
+  unit: us
+  statistic: reported
+  uncertainty: 1.2
+  data_location: Supp. Table I
+  conditions: {freq_GHz: 8.0355}
+- device: D1
+  quantity: T2E
+  value: 18.1
+  unit: us
+  statistic: reported
+  uncertainty: 3.7
+  data_location: Supp. Table I
+  conditions: {freq_GHz: 8.0355}
+- device: D1
+  quantity: f01
+  value: 8.0355
+  unit: GHz
+  statistic: reported
+  data_location: Supp. Table II
+- device: D1
+  quantity: anharmonicity
+  value: -318.0
+  unit: MHz
+  statistic: reported
+  data_location: Supp. Table II
+- device: D1
+  quantity: f_readout
+  value: 9.2631
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supp. Table II, Supp. Sec. I
+  notes: From the ac-Stark-shift method of Fig. S2.
+- device: D1
+  quantity: two_chi
+  value: -10.3
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Supp. Table II
+  notes: The paper's qubit-resonator full dispersive shift, with its sign.
+- device: D1
+  quantity: kappa
+  value: 53
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (outlook) and Supplemental section on projected performance versus resonator linewidth
+  notes: Effective resonator linewidth set by the band-pass Purcell filter.
+pending_figures:
+- {figure: Fig. 2(c), what: Rabi decay time under readout against drive detuning for several drive strengths}
+- {figure: Fig. 3(b), what: Single-shot leakage-detection histograms for prepared g and e and f states}
+- {figure: Fig. 4, what: Post-detection state tomography and average infidelity against leakage population}
+- {figure: Fig. S2(b), what: Mean intracavity photon number against probe frequency}

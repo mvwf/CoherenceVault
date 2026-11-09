@@ -1,0 +1,193 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sung2020multi
+institution: Massachusetts Institute of Technology and MIT Lincoln Laboratory
+key_variable: Multi-level spin-locking noise spectroscopy with a flux-tunable transmon sensor
+curation:
+  source_read: arXiv v2 full text and Supplementary Notes 1 to 8 (paper.pdf, sha256 462deb61), Fig. 2 and Fig. S2 rendered
+  source_version: arXiv:2003.02782v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 3.5435
+  freq_GHz_max: 3.5435
+  n_devices: 1
+  notes: An Xmon-style flux-tunable transmon used as the noise sensor, one of three transmons on the chip. The two other
+    transmons are detuned (nearest neighbour by 1.6 GHz, next-nearest by 230 MHz) and not used. The sensor is biased at
+    0.17 Phi0, a flux-sensitive point, where engineered flux noise and coherent photon shot noise are applied to test
+    the protocol. The 1-2 transition at 3.3362 GHz has T1 of 31 us (Table S1), about half the 0-1 value. Materials and
+    process are not described; the chip was fabricated at MIT Lincoln Laboratory (author contributions).
+  qubit:
+    tunability: flux_tunable
+    junction_config: symmetric_squid
+    capacitor_geometry: xmon
+    ground_connection: grounded
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    coupler: direct_capacitive
+    qubits_per_resonator: 1
+    details: Junction asymmetry d = 0.0 (Table S1). Each transmon has a meandered CPW readout resonator, drawn shorted at
+      the feedline end through an inductive coupling and capacitively coupled to the qubit. The sensor has a capacitively
+      coupled drive line and an on-chip flux line (used for engineered flux noise), and a coil gives a global DC flux
+      (Fig. S2). Neighbouring transmons couple through direct capacitors.
+    data_location: Fig. 2a,b, Supplementary Note 1, Table S1, Fig. S2
+  fabrication:
+    data_location: Supplementary Note 2.1
+    packaging:
+      magnetic_shield: true
+      details: Superconducting can inside a Cryoperm-10 cylinder.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Leiden CF-450
+  base_temperature_mK: 20
+  shielding: [superconducting_shield, cryoperm]
+  data_location: Supplementary Note 2.1, Fig. S2
+  details: Plates in the figure are 300 K, 3 K, still 0.8 K, cold plate 0.05 K and mixing chamber 20 mK; parts drawn on
+    a plate line are assigned to that plate and parts below the mixing-chamber line to mxc. All cryogenic attenuators are
+    XMA. Room-temperature parts drawn above the 300 K line are listed with stage room_temperature. The TWPA sits in its
+    own Cryoperm-10 shield with two Teledyne CCR-33S60-N switches that can bypass it.
+  lines:
+  - role: readout_input
+    label: Readout and photon-shot noise
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 20}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: lowpass_filter, model: RLC Electronics F-30-12.4-R}
+    - {stage: mxc, part: attenuator, dB: 3}
+    details: Readout pulses and the photon-shot-noise tone are combined at room temperature with a Marki splitter.
+  - role: flux
+    label: DC global flux
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, model: Mini Circuits BLP-1.9+}
+    - {stage: room_temperature, part: other, details: 1 kOhm series resistor}
+    - {stage: still, part: lowpass_filter, model: Custom-made RC filter}
+    details: Yokogawa GS200 source, twisted pair from the still to the coil at the sample.
+  - role: flux
+    label: Flux noise
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 6}
+    - {stage: room_temperature, part: attenuator, dB: 20}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: lowpass_filter, details: 'The figure labels this filter 7, which the component list gives as the
+        R&S source, so its model is unclear'}
+    details: AWG-generated engineered flux noise to the on-chip flux line.
+  - role: drive
+    label: Control
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: lowpass_filter, model: Mini Circuits VLF-7200+}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: directional_coupler, dB: 20, model: Marki C20-0116}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator, model: Quinstar QCI-075900XM00}
+    - {stage: mxc, part: switch, model: Teledyne CCR-33S60-N}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: switch, model: Teledyne CCR-33S60-N}
+    - {stage: mxc, part: isolator, count: 2, model: Quinstar QCI-075900XM00}
+    - {stage: mxc, part: lowpass_filter, model: RLC Electronics F-30-12.4-R}
+    - {stage: mxc, part: other, model: RLC Electronics F-18948, details: 'Filter, type not stated'}
+    - {stage: 4K, part: hemt, model: Caltech Cryo-1-12 SN508D}
+    - {stage: room_temperature, part: amplifier, model: MITEQ AMF-5D-00101200-23-10P}
+    details: The isolator between sample and TWPA keeps the pump away from the sample. The pump enters through the
+      directional coupler before the TWPA.
+measurements:
+- device: D1
+  quantity: T1
+  value: 58
+  unit: us
+  statistic: reported
+  data_location: Table S1, main text (Experimental Validation)
+  conditions: {flux_Phi0: 0.17, freq_GHz: 3.5435, temperature_mK: 20}
+  notes: T1 of the 0-1 transition at the operating point (about 58 us in the main text). The 1-2 transition has 31 us.
+- device: D1
+  quantity: f01
+  value: 3.5435
+  unit: GHz
+  statistic: reported
+  data_location: Table S1
+  conditions: {flux_Phi0: 0.17}
+- device: D1
+  quantity: anharmonicity
+  value: -207.3
+  unit: MHz
+  statistic: reported
+  data_location: Main text (Experimental Validation), Table S1
+  conditions: {flux_Phi0: 0.17}
+  notes: f12 - f01 at the operating point, with f12 3.3362 GHz.
+- device: D1
+  quantity: EJ
+  value: 11.16
+  unit: GHz
+  statistic: reported
+  data_location: Table S1
+  notes: Total Josephson energy of the two SQUID junctions.
+- device: D1
+  quantity: EC
+  value: 181.5
+  unit: MHz
+  statistic: reported
+  data_location: Table S1
+- device: D1
+  quantity: f_readout
+  value: 7.249
+  unit: GHz
+  statistic: reported
+  data_location: Table S1
+- device: D1
+  quantity: kappa
+  value: 4.18
+  unit: MHz
+  statistic: reported
+  data_location: Table S1
+- device: D1
+  quantity: chi
+  value: 115
+  unit: kHz
+  statistic: reported
+  data_location: Table S1
+  notes: Effective dispersive coupling for the 0-1 transition, convention not stated. The 1-2 value is 146 kHz.
+- device: D1
+  quantity: g_qq
+  value: 15
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary Note 1
+  notes: Effective coupling to the nearest-neighbour transmon, detuned by 1.6 GHz.
+- device: D1
+  quantity: g_qq
+  value: 1.4
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary Note 1
+  notes: Effective coupling to the next-nearest-neighbour transmon, detuned by 230 MHz.
+pending_figures:
+- {figure: Fig. 2d, what: f01 and f12 of the sensor vs external flux with simulation}
+- {figure: Fig. 3, what: Rabi frequencies and participation ratios vs drive amplitude, and reconstructed engineered flux noise PSDs from 50 to 300 MHz}
+- {figure: Fig. 4, what: Transverse flux and photon-shot noise PSDs from SL(0,1) and SL(1,2), and their separation}
+- {figure: Fig. S1, what: Qubit spectroscopy vs flux}
+- {figure: Fig. S5, what: Pump-probe spectroscopy of dressed-state transitions vs pump amplitude}

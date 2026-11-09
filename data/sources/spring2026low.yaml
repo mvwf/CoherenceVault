@@ -1,0 +1,264 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: spring2026low
+institution: RIKEN Center for Quantum Computing
+key_variable: Fast (sub-100 ns) low-leakage dispersive readout at small qubit-resonator detuning with a dedicated filter
+curation:
+  source_read: arXiv v1 PDF (2608.25484v1, sha256 204cc5ee) downloaded from arXiv, full text and Appendices A to H,
+    Tables I to IV and Fig. 10 rendered
+  source_version: arXiv:2608.25484v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  substrate: Si (through-silicon vias)
+  freq_GHz_min: 8.2597
+  freq_GHz_max: 8.2597
+  n_devices: 1
+  notes: Qubit Q16 of a 64-qubit chip built as tileable four-qubit unit cells with through-silicon vias, the platform of
+    spring2024fast. Its quarter-wave readout resonator couples to a dedicated filter resonator through a multiconductor
+    transmission-line section, giving a Purcell notch close to the qubit frequency. Base metal is not named in this paper.
+    Not stored for lack of vocabulary - filter frequency 10230 MHz, readout-filter coupling J/2pi 24.4 MHz and filter
+    linewidth kappa_f/2pi 88 MHz (Table I); higher transition frequencies 7899.5, 7497.2 and 7039.4 MHz for 1-2, 2-3 and 3-4
+    (Table III); echo pure dephasing time 81 us (Table III); quantum efficiency 5 and 38 percent with the IMPA off and on;
+    per-measurement transition probabilities of Table II, with a mean leakage per measurement of 2.7(2)e-5 with the readout
+    on and 1.3(3)e-5 off; total measurement duration 97(1) ns. From the transition rates the paper derives T1 about 20.3 us
+    and a measurement-induced relaxation time of 12.7 us, which are not stored as they are computed from Table II.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_resonator: cpw_quarter_wave
+    feedline_coupling: mixed
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: none
+    coupler: direct_capacitive
+    details: Readout and filter resonators coupled through a multiconductor transmission-line section (capacitive and
+      inductive), the filter reached through an Al-lined TSV from a backside feedline and read in reflection. Qubit
+      frequencies set by Josephson-junction laser annealing. A qubit-qubit coupler is highlighted in Fig. 9(b), type not
+      described beyond that, stored as direct_capacitive following the unit cell of spring2024fast.
+    data_location: Sec. II, Appendix A, Fig. 9, Fig. 10
+  fabrication:
+    data_location: Appendix A
+    substrate:
+      material: si
+      details: Superconducting through-silicon vias metallized with Al route the readout feedline to the chip front.
+    junction:
+      details: Qubit frequencies trimmed after fabrication by Josephson-junction laser annealing. Junction process not described.
+- id: D2
+  type: transmon
+  architecture: 2D
+  substrate: Si (through-silicon vias)
+  n_devices: 52
+  notes: The 52 operational qubits of the same 64-qubit chip, stated only as a population mean with spread.
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    data_location: Appendix A
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors XLD1000
+  base_temperature_mK: 20
+  data_location: Appendix A, Fig. 10
+  details: Parts hang below the plate line they are drawn under (50 K, 4 K, still 700 mK, 100 mK, MXC 20 mK), stored as 50K,
+    4K, still, cold_plate and mxc. The device sits at about 20 mK. A QuEL-1 controller generates the drives and the IMPA
+    pump and digitizes the output. Two qubit-drive outputs (one auxiliary, used for the 3-4 pi pulse) are combined in a
+    Wilkinson combiner at room temperature.
+  lines:
+  - role: drive
+    label: qubit drive
+    count: 64
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 10}
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4}
+  - role: readout_input
+    label: readout drive
+    count: 16
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 15}
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: mxc, part: circulator, details: Routes the drive to the device and the reflection to the output}
+  - role: output
+    label: output
+    count: 16
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: jpa, details: Flux-driven impedance-matched parametric amplifier (IMPA) on a circulator}
+    - {stage: cold_plate, part: isolator}
+    - {stage: cold_plate, part: bandpass_filter, details: 8 to 12 GHz passband}
+    - {stage: 4K, part: isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: 50K, part: attenuator, dB: 2}
+    details: NbTi cable between the cold plate and 4 K. A room-temperature amplifier follows.
+  - role: pump
+    label: pump drive
+    count: 16
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: flux
+    label: flux
+    count: 16
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, details: 1 MHz cutoff}
+    - {stage: 4K, part: lowpass_filter, details: 2 kHz cutoff}
+    details: NbTi twisted pair to the IMPA flux coil.
+measurements:
+- device: D1
+  quantity: T1
+  value: 19
+  unit: us
+  statistic: reported
+  data_location: Table III, Appendix G
+  conditions: {freq_GHz: 8.2597}
+  notes: From a standard T1 experiment (Appendix G says 19 us).
+- device: D1
+  quantity: T2R
+  value: 19
+  unit: us
+  statistic: reported
+  data_location: Table III
+  conditions: {freq_GHz: 8.2597}
+- device: D1
+  quantity: T2E
+  value: 26
+  unit: us
+  statistic: reported
+  data_location: Table III
+  conditions: {freq_GHz: 8.2597}
+- device: D1
+  quantity: T1_purcell
+  value: 3.5
+  unit: s
+  statistic: reported
+  data_location: Table III, Appendix A
+  notes: Simulated in COMSOL, with the qubit close to the filter notch frequency.
+- device: D1
+  quantity: P_excited
+  value: 0.35
+  unit: percent
+  statistic: reported
+  uncertainty: 0.03
+  data_location: Table III
+  notes: Excited-state population before state preparation.
+- device: D1
+  quantity: f01
+  value: 8259.7
+  unit: MHz
+  statistic: reported
+  data_location: Table I, Table III
+- device: D1
+  quantity: anharmonicity
+  value: -360.2
+  unit: MHz
+  statistic: reported
+  data_location: Table I
+- device: D1
+  quantity: f_readout
+  value: 10233
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Table I
+  notes: Readout-resonator frequency with the qubit in 0, from the Stark-shift (chi-kappa-power) fit.
+- device: D1
+  quantity: chi
+  value: -9.0
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Table I
+  notes: Defined so the resonator frequency with the qubit in 1 is the 0-state frequency plus 2 chi (half the g-e shift).
+- device: D1
+  quantity: f_readout
+  value: 10191
+  unit: MHz
+  statistic: reported
+  data_location: Table IV
+  notes: Bare readout-resonator frequency of the Hamiltonian model.
+- device: D1
+  quantity: g_qr
+  value: 243
+  unit: MHz
+  statistic: reported
+  data_location: Table IV
+- device: D1
+  quantity: EJ
+  value: 27487
+  unit: MHz
+  statistic: reported
+  data_location: Table IV
+- device: D1
+  quantity: EC
+  value: 342
+  unit: MHz
+  statistic: reported
+  data_location: Table IV
+- device: D1
+  quantity: EJ_EC
+  value: 80.5
+  unit: '1'
+  statistic: reported
+  data_location: Table IV
+- device: D1
+  quantity: readout_error
+  value: 0.17
+  unit: percent
+  statistic: single
+  uncertainty: 0.01
+  data_location: Sec. IV, Abstract
+  notes: Two-state assignment error of the 58 ns measurement (72 ns integration window, 96 ns total with the photon-decay
+    wait), heralded in 0, with the IMPA.
+- device: D1
+  quantity: readout_error
+  value: 0.18
+  unit: percent
+  statistic: time_avg
+  uncertainty: 0.01
+  data_location: Sec. IV, Fig. 5(e)
+  notes: Mean assignment error over a 7.5-hour period.
+- device: D2
+  quantity: T1
+  value: 19
+  unit: us
+  statistic: mean
+  n: 52
+  data_location: Appendix A
+  notes: Mean over the 52 operational qubits, spread 9 us as printed 19(9).
+- device: D2
+  quantity: T2E
+  value: 23
+  unit: us
+  statistic: mean
+  n: 52
+  data_location: Appendix A
+  notes: Mean Hahn-echo time over the 52 operational qubits, spread 8 us as printed 23(8).
+pending_figures:
+- {figure: Fig. 2(d), what: Qubit Stark shift and resonator photon number against measurement-pulse frequency}
+- {figure: Fig. 3, what: Readout-resonator photon ringdown after the measurement pulse}
+- {figure: Fig. 4, what: Pi-pulse flip error against delay after the measurement}
+- {figure: Fig. 5(e), what: Assignment error over 7.5 hours}
+- {figure: Fig. 7, what: MIST benchmarking populations against number of measurements}

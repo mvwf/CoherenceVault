@@ -1,0 +1,126 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: huang2020microwave
+institution: Massachusetts Institute of Technology and MIT Lincoln Laboratory
+key_variable: 24-port microwave package design, hidden package modes probed with a transmon sensor
+curation:
+  source_read: arXiv v3 full text and appendices A to D (paper.pdf, sha256 e8126573), Table II page rendered
+  source_version: arXiv:2012.01438v3
+  tier: B
+  curated_by: Claude (intake labs2 batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si (001), 275 um, 5 mm x 5 mm chip
+  freq_GHz_min: 2.8883
+  freq_GHz_max: 3.2572
+  n_devices: 6
+  labels: [Q1, Q2, Q3, Q4, Q5, Q6]
+  notes: Six fixed-frequency transmons on a two-port test chip in the paper's 24-port copper package, used as sensors
+    in a hidden-mode survey (Q2 in the main text, four qubits in Appendix D; Q5 and Q6 were not operational). Four
+    package modes between 2 and 20 GHz are found (11.65, 12.94, 14.30, 17.18 GHz, linewidths 25 to 81 MHz, couplings
+    13 to 18 MHz, Table II), whose Purcell limits combine to 384 us; package material loss is simulated to limit T1 at
+    9.87 s. The abstract's 350 us is this package limit, not a measured T1.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_readout_resonator
+    flux_bias: none
+    qubits_per_resonator: 1
+    details: Individual quarter-wave resonators (6.69 to 6.81 GHz, about 25 MHz apart) on a central 50 Ohm feedline,
+      qubits 1, 3, 5 on one side and 2, 4, 6 on the other. Control, readout and probe tones share the one input line
+      and reach the qubit through the readout resonator.
+    data_location: Appendix A and C, Table IV, Fig. 5a
+  fabrication:
+    data_location: Appendix C, Sec. II and III
+    substrate:
+      material: si
+      orientation: (001)
+      resistivity_kohm_cm: 3.5
+      thickness_um: 275
+      details: More than 3500 Ohm cm.
+    base_film:
+      material: Al
+      details: Aluminum CPW; the process follows the group's earlier reference (not described here).
+    packaging:
+      enclosure: Base and lid milled from OFHC copper, three-layer Rogers 4350 interposer with buried striplines and via
+        fences, 24 SMP connectors, chip suspended at least 3 mm above surfaces
+      enclosure_material: cu
+      wirebonded: true
+      details: 25 um Al wirebonds, chip pressed on copper posts at its corners. Simulated fundamental package modes at 11.1
+        and 18.1 GHz.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 10
+  data_location: Appendix A, Fig. 8
+  details: Only totals and amplifiers are given. TWPA gain up to 30 dB, bypassed for the probe-tone survey.
+  lines:
+  - role: input
+    label: Control, readout and probe
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: not_stated, part: attenuator, details: 'Attenuators totalling 60 dB, distributed over the stages, not shown'}
+  - role: pump
+    label: TWPA pump
+    stated_attenuation_dB: 50
+    parts:
+    - {stage: mxc, part: directional_coupler}
+    - {stage: mxc, part: isolator}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: twpa, optional: true}
+    - {stage: 4K, part: hemt, model: Low Noise Factory, details: Anchored at the 3 K stage}
+    - {stage: room_temperature, part: amplifier, details: Low-noise amplifier before down-conversion}
+measurements:
+- device: D1
+  quantity: T1
+  value: 121.4
+  unit: us
+  statistic: time_avg
+  qualifier: '~'
+  labels: [Q2]
+  data_location: Fig. 5b caption
+  notes: Average over repeated measurements during 12 hours. Abstract and introduction say lifetimes reach 120 us.
+- device: D1
+  quantity: T2R
+  value: 53.2
+  unit: us
+  statistic: time_avg
+  qualifier: '~'
+  labels: [Q2]
+  data_location: Fig. 5b caption
+  notes: Ramsey T2* over the same 12 hours.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[Q1, 2.8883], [Q2, 2.9531], [Q3, 3.0527], [Q4, 3.1600], [Q5, 3.2402], [Q6, 3.2572]]
+  method: table
+  data_location: Table IV
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[Q1, 6.6874], [Q2, 6.7094], [Q3, 6.7367], [Q4, 6.7599], [Q5, 6.7805], [Q6, 6.8066]]
+  method: table
+  data_location: Table IV
+pending_figures:
+- {figure: Fig. 5b, what: T1 and T2* of qubit 2 over 12 hours}
+- {figure: Fig. 5c-h, what: Hidden-mode Ramsey survey 2 to 20 GHz and the power sweep of mode IV}
+- {figure: Fig. 4, what: Package transmission spectrum at 77 K and simulated eigenmodes}
+- {figure: Fig. 8, what: Four-qubit hidden-mode survey showing spatially dependent modes}

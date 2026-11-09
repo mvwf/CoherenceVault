@@ -1,0 +1,250 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: houck2008controlling
+institution: Yale University
+key_variable: T1 versus frequency of seven transmons, Purcell decay through cavity harmonics versus intrinsic Q, Al on Si versus Nb on sapphire
+curation:
+  source_read: arXiv v1 full text (4 pages, no supplement), downloaded from arxiv.org, Table I and Fig. 3 rendered
+  source_version: arXiv:0803.4490v1
+  tier: B
+  curated_by: Claude (intake labs batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: oxidized high-resistivity Si
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation
+  n_devices: 3
+  notes: Three transmons with lifted-off Al cavities on oxidized high-resistivity silicon. Sample 1 holds one qubit,
+    sample 2 two qubits (2L at the input end, 2R at the output end). Above the cavity resonance their T1 stays below
+    100 ns because of Purcell decay through the higher cavity modes. Some deviation from the circuit model is seen for
+    the lowest-frequency silicon qubits, and the paper does not say whether that is an intrinsic limit.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: global_coil
+    details: Qubits capacitively coupled to either end of a transmission line cavity whose input and output capacitors
+      connect to 50 Ohm environments, the output capacitance larger than the input (Fig. 1c). A single cavity serves
+      both control and readout. Frequencies are tuned with an applied magnetic field. Two lithography layers only.
+    data_location: Fig. 1c and caption, main text p. 1 and p. 3, Table I (circuit fields from Fig. 1c)
+  fabrication:
+    data_location: Main text p. 3 (Table I paragraph) and Table I
+    substrate:
+      material: si
+      grade: oxidized high-resistivity silicon
+    base_film:
+      material: Al
+    patterning:
+      etch: liftoff
+      details: Cavities patterned by optical lithography with lifted-off Al, following Frunzio et al. 2005. The paper
+        does not name the exposure tool, so the lithography field is left out.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: Electron-beam lithography and double-angle evaporation, 25 nm and 80 nm aluminum layers.
+  sub_devices:
+  - label: '1'
+    notes: Single-qubit sample 1, qubit at the input end.
+  - label: 2L
+    notes: Two-qubit sample 2, input end.
+  - label: 2R
+    notes: Two-qubit sample 2, output end.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation
+  n_devices: 4
+  notes: Four transmons on two two-qubit samples (3 and 4) with dry-etched Nb cavities on sapphire. All four reach a
+    shared intrinsic limit of Q about 70,000 when not Purcell limited, with a constant-Q frequency dependence that
+    suggests dielectric loss. Sample 4 has a high-Q cavity (kappa/2pi 0.7 MHz). In Fig. 3 the longest lifetimes
+    sit at the low-frequency end of the axis, near 3 GHz, and are the blue squares of sample 3L. Fig. 4 shows T1 and T2R versus frequency for these four
+    qubits, with T2R close to T1 and dropping at low EJ/EC where charge noise returns.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: global_coil
+    qubits_per_resonator: 2
+    details: As D1, two qubits per cavity at the input (L) and output (R) ends. Cavities around 6.7 and 6.9 GHz.
+    data_location: Fig. 1c and caption, main text p. 3, Table I (circuit fields from Fig. 1c)
+  fabrication:
+    data_location: Main text p. 3 (Table I paragraph) and Table I
+    substrate:
+      material: sapphire
+    base_film:
+      material: Nb
+    patterning:
+      details: Dry-etched Nb cavities patterned by optical lithography, following Frunzio et al. 2005. The etch
+        chemistry and exposure tool are not named, so the lithography and etch fields are left out.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: Electron-beam lithography and double-angle evaporation, 25 nm and 80 nm aluminum layers.
+  sub_devices:
+  - label: 3L
+    notes: Sample 3, input end.
+  - label: 3R
+    notes: Sample 3, output end.
+  - label: 4L
+    notes: Sample 4 (high-Q cavity), input end.
+  - label: 4R
+    notes: Sample 4 (high-Q cavity), output end.
+measurements:
+- device: D2
+  quantity: Q
+  value: 70000
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 3, Fig. 3 caption
+  notes: Shared intrinsic quality factor reached by all four sapphire qubits when not Purcell limited (black line in
+    Fig. 3). Not a fit to one device, so stored as reported.
+- device: D2
+  quantity: T1
+  value: 4
+  unit: us
+  statistic: max
+  data_location: Main text p. 3 (negative detuning paragraph), Fig. 3
+  notes: Longest relaxation time observed, at negative detuning from the cavity. The text does not name the qubit;
+    in Fig. 3 the highest points, near 3 GHz, are the blue squares of sample 3L.
+- device: D2
+  quantity: T2R
+  value: 2
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 4 (first paragraph), Fig. 4
+  notes: Largest Ramsey time without echo among the sapphire qubits exceeds 2 us.
+- device: D2
+  quantity: T2R
+  value: 1
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 4 (first paragraph), Fig. 4
+  notes: Consistently long Ramsey times of nearly a microsecond across the sapphire samples.
+- device: D2
+  quantity: tan_delta
+  value: 1.0e-5
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 3
+  notes: Loss tangent implied by the constant-Q intrinsic limit, attributed to dielectric loss (surface dopants on
+    sapphire suggested). Not a direct fit.
+- device: D1
+  quantity: T1
+  value: 100
+  unit: ns
+  statistic: bound
+  qualifier: '<'
+  data_location: Main text p. 3
+  notes: Coherence times of no more than 100 ns for the silicon qubits above the cavity resonance, explained by
+    Purcell decay through higher cavity modes.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - ['1', 5.17]
+  - [2L, 5.19]
+  - [2R, 5.19]
+  method: table
+  data_location: Table I
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - ['1', 44]
+  - [2L, 33]
+  - [2R, 33]
+  method: table
+  data_location: Table I
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - ['1', 107]
+  - [2L, 105]
+  - [2R, 105]
+  method: table
+  data_location: Table I
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [3L, 6.69]
+  - [3R, 6.69]
+  - [4L, 6.905]
+  - [4R, 6.905]
+  method: table
+  data_location: Table I
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [3L, 40]
+  - [3R, 40]
+  - [4L, 0.7]
+  - [4R, 0.7]
+  method: table
+  data_location: Table I
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [3L, 166]
+  - [3R, 50]
+  - [4L, 150]
+  - [4R, 55]
+  method: table
+  data_location: Table I
+pending_figures:
+- figure: 'Fig. 2'
+  what: 'T1 versus frequency for three similar qubits with single-mode and circuit-model predictions'
+- figure: 'Fig. 3'
+  what: 'T1 versus frequency for all seven qubits (samples 1, 2L, 2R, 3L, 3R, 4L, 4R) with circuit-model lines and the Q = 70,000 limit'
+- figure: 'Fig. 4'
+  what: 'T1 and T2R versus frequency (and EJ/EC) for the four sapphire qubits'

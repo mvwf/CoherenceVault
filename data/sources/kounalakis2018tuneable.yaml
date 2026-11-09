@@ -1,0 +1,140 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: kounalakis2018tuneable
+institution: Delft University of Technology (Kavli Institute of Nanoscience and QuTech)
+key_variable: Coupler SQUID flux (tuneable hopping and cross-Kerr) versus qubit coherence in two NbTiN transmons
+curation:
+  source_read: arXiv PDF v2 (sha 646c02b4), full text, Methods and Supplementary Information, Figs. 1, 4 and S5 rendered
+  source_version: arXiv:1802.10037v2
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: high-resistivity Si
+  junction_stack: Al/AlOx/Al
+  junction_method: shadow evaporation
+  n_devices: 2
+  notes: Two flux-tunable transmons on one 2 x 7 mm chip, galvanically joined by a nonlinear coupler (capacitor in parallel
+    with a flux-tunable SQUID). Coherence was measured against coupler flux with the qubits about 1.8 GHz apart, qubit 1 at
+    its top sweet spot (near 6.7 to 6.9 GHz in Fig. 4e) and qubit 2 at its bottom sweet spot (near 4.8 to 5.0 GHz in Fig.
+    4f); those frequencies are read off the figure and not stored. Coupler parameters from the fits (Table I) are a maximum
+    coupler Josephson energy of 7.33 GHz (7.75 GHz in the full model), a minimum of 0.37 GHz (0.39 GHz) and a coupling
+    capacitance of 18 fF (20 fF); each transmon's interdigitated capacitance is 39 fF and its capacitances to ground 60.5
+    and 87 fF. The cross-Kerr coupling reaches about 0 to 10 MHz, which has no clean vocabulary match and is not stored.
+  labels: [Q1, Q2]
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: interdigitated
+    ground_connection: floating
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    coupler: tunable_coupler
+    details: Each transmon is two superconducting islands joined by an interdigitated capacitor and a flux-tunable SQUID.
+      Readout through dedicated resonators R1 and R2 on a common feedline, with dedicated drive lines and on-chip flux lines
+      for each qubit and for the coupler SQUID. Qubit 2 is operated at the bottom sweet spot (half a flux quantum), so its
+      SQUID is asymmetric in effect, but the paper does not say so. Al airbridges cross all lines.
+    data_location: Main text Fig. 1b,c and Results, Supplementary Fig. S5
+  fabrication:
+    data_location: Methods (Chip fabrication)
+    substrate:
+      material: si
+      details: High-resistivity silicon.
+    base_film:
+      material: NbTiN
+      vendor_or_tool: D. J. Thoen (acknowledged for the film)
+      details: Thin NbTiN film; thickness not given, process cited to an earlier paper.
+    patterning:
+      lithography: ebeam
+      etch: dry_fluorine
+      details: E-beam lithography on ARN7700 resist and SF6/O2 reactive-ion etching of islands, ground plane, readout and
+        control lines.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: Shadow evaporation through a PMGI/PMMA lift-off mask after e-beam patterning, with an HF dip to remove the
+        surface oxide on the NbTiN contact pads. Then e-beam patterning with PMGI reflow and a MAA/PMMA stack for
+        evaporated Al airbridges.
+    packaging:
+      enclosure: Printed circuit board at the mixing chamber plate
+      magnetic_shield: true
+      ir_shielding: true
+      details: A pair of cryogenic mu-metal shields with aluminum layers, and a copper can coated with SiC and Stycast 2850.
+measurements:
+- {device: D1, quantity: T1, value: 15, unit: us, statistic: min, data_location: Abstract, main text (Qubit coherence) and Fig. 4a,b, labels: [Q1, Q2],
+   notes: Lower end of the T1 range over the whole coupler flux range, both qubits at their sweet spots.}
+- {device: D1, quantity: T1, value: 40, unit: us, statistic: max, data_location: Abstract, main text (Qubit coherence) and Fig. 4a,b, labels: [Q1, Q2],
+   notes: Upper end of the T1 range over the coupler flux range.}
+- {device: D1, quantity: T2E, value: 40, unit: us, statistic: max, data_location: Main text (Qubit coherence) and Fig. 4c,d, labels: [Q1, Q2],
+   notes: Spin-echo times reach up to this value, except where the qubits hybridise with the low-frequency sloshing mode.}
+- {device: D1, quantity: T2R, value: 10, unit: us, statistic: min, data_location: Main text (Qubit coherence), labels: [Q1], conditions: {flux_Phi0: sweet_spot},
+   notes: From repeated long Ramsey traces at zero coupler flux, fitted with a two-frequency decay because of charge dispersion.}
+- {device: D1, quantity: T2R, value: 30, unit: us, statistic: max, data_location: Main text (Qubit coherence), labels: [Q1], conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, quantity: T2R, value: 25, unit: us, statistic: min, data_location: Main text (Qubit coherence), labels: [Q2], conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, quantity: T2R, value: 40, unit: us, statistic: max, data_location: Main text (Qubit coherence), labels: [Q2], conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, quantity: EJ, value: 22.99, unit: GHz, statistic: fit_parameter, data_location: Methods Table I (first column),
+   notes: Transmon Josephson energy from the fit of the single-excitation spectrum; the full nonlinear model uses 23.01 GHz.}
+- {device: D1, quantity: g_qq, value: 8, unit: MHz, statistic: min, qualifier: '~', data_location: Discussion, labels: [Q1, Q2],
+   notes: Range of the tuneable hopping J between the two qubits available in this device.}
+- {device: D1, quantity: g_qq, value: 140, unit: MHz, statistic: max, qualifier: '~', data_location: Discussion and main text (Tuneable single-photon hopping), labels: [Q1, Q2],
+   notes: Largest hopping, measured with the qubits near 5.4 GHz (Supplementary Fig. S3).}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  shielding: [mu_metal, superconducting_shield, ir_shield]
+  data_location: Supplementary Section II and Fig. S5
+  details: Fridge temperature about 20 mK, in the DiCarlo group at QuTech. The text gives about 60 dB total attenuation per
+    microwave line including the home-built Eccosorb filters. Flux lines use VLFX low-pass filters with a 1.35 GHz cutoff.
+    The figure draws the 30 dB attenuator and Eccosorb filter as one box below the 20 mK plate, assigned to mxc. A dc block
+    at the top of the drive and readout input lines is drawn above the 4K plate and not stored.
+  lines:
+  - role: readout_input
+    label: RF
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: ir_filter, model: home-built Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: KNL}
+  - role: drive
+    label: drive Q1, Q2
+    count: 2
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: ir_filter, model: home-built Eccosorb}
+  - role: flux
+    label: flux Q1, Q2, coupler
+    count: 3
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1.35, model: Mini-Circuits VLFX}
+    - {stage: mxc, part: ir_filter, model: home-built Eccosorb}
+  - role: output
+    label: readout out
+    parts:
+    - {stage: mxc, part: circulator, count: 3}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Experimental data and numerical code available from the corresponding author on reasonable request
+  data_location: Data availability statement
+pending_figures:
+- {figure: Fig. 4a-d, what: T1 and spin-echo T2 of both qubits against coupler flux}
+- {figure: Fig. 2d, what: Hopping strength against coupler flux}
+- {figure: Fig. 3b, what: Cross-Kerr shift of the 11 level against hopping strength}
+- {figure: Supplementary Fig. S6, what: Qubit frequency against flux for both qubits}

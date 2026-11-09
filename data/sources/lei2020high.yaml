@@ -1,0 +1,201 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: lei2020high
+institution: Yale University
+key_variable: Indium bump-bonded joints, micromachined cavity depth and number of bonds
+curation:
+  source_read: arXiv v1 full text and supplement (11 pages), downloaded from arxiv.org, Figs. 1 to 3 and S1 to S3 rendered
+  source_version: arXiv:2001.09216v1
+  tier: B
+  curated_by: Claude (intake labs batch 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: Micromachined rectangular cavity (TE101 mode) from two indium-coated silicon chips, bump bonded
+  base_metal: In (1.2 um thermally evaporated film)
+  substrate: Si (100)
+  notes: Micromachined cavities of depth 100 to 1500 um (Fig. 2d, two fabrication batches, two cooldowns more than
+    3 months apart). The internal Q grows linearly with depth, so the paper only bounds the loss channels from the
+    linear fit of Fig. 2d. Surface resistance of the indium at most 261 nOhm, surface dielectric loss tangent at most
+    1.2e-2, seam conductance at least 3.4e8 /(Ohm m), each when the whole loss is given to that one channel (no
+    vocabulary for Rs or g_seam, so only tan_delta is stored). The TLS fit of Fig. 3b assumes a 3 nm dielectric layer
+    with relative permittivity 10. Qint rises by less than 60 percent from a few photons to 1e10 photons and the TLS
+    critical photon number is about 1e9. Table S1 gives Tc 3.17 to 3.35 K and penetration depth 32 to 68 nm of the
+    indium film from Mattis-Bardeen fits of the deepest cavity (no vocabulary, not stored). Lifetimes from heterodyne
+    ringdown and power ringdown agree (T2* about 2 T1). No Q change after more than 3 months in air.
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: reflection
+    details: Rectangular micromachined cavity. The top chip carries a coupling aperture, and an SMA pin in the sample
+      holder couples through it, with the pin length set for near critical coupling to the TE101 mode. Measured in
+      reflection.
+    data_location: Sec. III, Fig. 2a inset, Supplement Sec. I and Fig. S2 (circuit fields)
+  fabrication:
+    data_location: Sec. II and III, Supplement Sec. I and Fig. S1
+    facility: Yale university cleanroom and YINQE (acknowledgments)
+    substrate:
+      material: si
+      orientation: (100)
+      preparation: [solvent_clean]
+      details: Bottom chip, 300 nm PECVD silicon nitride mask patterned by photolithography and CHF3/O2 RIE, then a
+        KOH anisotropic etch forms the recess with 54.7 degree sidewalls, then the nitride is removed. The top chip is
+        a solvent-cleaned silicon substrate with a photolithographically patterned coupling aperture.
+    base_film:
+      material: In
+      deposition: thermal_evaporation
+      thickness_nm: 1200
+      details: 1.2 um of indium thermally evaporated on the bottom chip and lifted off on the top chip. Indium bump
+        arrays along the contact region of the top chip, patterned on the existing indium, argon ion milled in high
+        vacuum to remove indium oxide, then 8 um of indium deposited without breaking vacuum and lifted off.
+    patterning:
+      lithography: contact_optical
+      etch: liftoff
+      details: Photolithography, lithography tool not stated.
+    post_treatment:
+      steps: [other]
+      details: Both indium surfaces treated with a downstream atmospheric plasma of helium, nitrogen and hydrogen (OES
+        Ontos7) right before bonding to remove the oxide and passivate the surface, then bonded at room temperature
+        and 2 kN (several hundred MPa) in a flip-chip wafer bonder.
+    packaging:
+      enclosure: OFHC copper sample holder whose inner surface is coated with 10 um of indium, with an SMA pin coupler
+      enclosure_material: other
+      magnetic_shield: true
+      details: Cryoperm magnetic shield around the sample at the base stage of a cryogen-free dilution refrigerator.
+- id: D2
+  type: resonator_stripline
+  architecture: Indium stripline in several sections joined by indium bump bonds between two sapphire chips (Fig. 1a)
+  base_metal: In
+  substrate: sapphire
+  notes: Bump-bonded stripline resonators with different numbers of bumps (Series C of Fig. 1c, about nine devices with
+    seam admittances from about 1e2 to 3e4 /(Ohm m)) and one control device with the whole stripline on one chip (seam
+    admittance 0). Internal Q of about 1e6 for most devices, two lower, read only from Fig. 1c (pending). The spread
+    gives the lower bound on the seam conductance of 2e10 /(Ohm m) (no vocabulary, not stored). Bumps about 15 x 15 x
+    10 um of thermally evaporated indium made by liftoff, the other chip keeps a uniform evaporated indium layer, both
+    plasma treated and bonded at room temperature in a commercial wafer bonder.
+  resonator:
+    kind: stripline
+    port: hanger
+    details: Multiplexed package in hanger configuration, several resonators per package.
+    data_location: Sec. II, Fig. 1a,b (circuit fields)
+  fabrication:
+    data_location: Sec. II, Fig. 1a,b
+    substrate:
+      material: sapphire
+    base_film:
+      material: In
+      deposition: thermal_evaporation
+      details: Indium bumps of about 15 um x 15 um x 10 um by photolithography and liftoff of thermally evaporated
+        indium on the daughter chip, uniform evaporated indium on the other chip. Mechanical support bumps at the
+        stripline edges.
+    patterning:
+      lithography: contact_optical
+      etch: liftoff
+    post_treatment:
+      steps: [other]
+      details: Plasma surface treatment of both chips to remove oxide and passivate, then room-temperature bonding in
+        a commercial wafer bonder.
+    packaging:
+      details: Multiplexed package, hanger configuration, about 15 mK.
+measurements:
+- device: D1
+  quantity: Qi_LP
+  value: 3.4e+8
+  unit: '1'
+  statistic: best
+  data_location: Sec. III (p. 3) and Fig. 2d
+  notes: Highest internal Q of the study, cavity depth 1.5 mm. Photon number of this value not stated, the abstract calls
+    it a single-photon quality factor.
+- device: D1
+  quantity: Qi_LP
+  value: 3.0e+8
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract and Sec. IV
+  notes: Single-photon internal quality factor above 300 million.
+- device: D1
+  quantity: T1
+  value: 5
+  unit: ms
+  statistic: best
+  qualifier: '~'
+  data_location: Abstract and Sec. IV
+  notes: Stated as a single-photon lifetime approaching 5 ms, the intrinsic T1 that goes with the Q above 300 million.
+    Stored with a tilde because the paper gives no exact number.
+- device: D1
+  quantity: Qi_SP
+  value: 3.39e+8
+  unit: '1'
+  statistic: single
+  data_location: Fig. 2e legend
+  conditions: {photon_number: 4.4, freq_GHz: 9.669104539}
+  notes: Circle fit of the reflection spectrum of the 1500 um deep cavity at 4.4 photons (the fit legend is in the colour
+    of the low-power trace). The 4.6e10 photon trace in the same panel is nearly identical.
+- device: D1
+  quantity: Qc
+  value: 2.72e+8
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Fig. 2e legend
+  conditions: {photon_number: 4.4, freq_GHz: 9.669104539}
+  notes: Coupling Q from the same fit as the 3.39e8 internal Q.
+- device: D1
+  quantity: Ql
+  value: 1.43e+8
+  unit: '1'
+  statistic: single
+  data_location: Fig. 2f legend
+  notes: Total Q from the exponential fit of the power ringdown, decay constant 2.35 ms (a loaded lifetime, so not stored
+    as T1). The paper does not say which cavity this is.
+- device: D1
+  quantity: tan_delta
+  value: 5.6e-3
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 1.6e-3
+  data_location: Sec. III (p. 4), Fig. 3b
+  notes: Zero-temperature, zero-field TLS loss tangent of the surface dielectric on the indium, from the fit of Qint
+    against temperature below 500 mK with a 3 nm layer of relative permittivity 10. The paper compares it with about
+    1.0e-3 for aluminium oxide from the literature.
+- device: D1
+  quantity: tan_delta
+  value: 1.2e-2
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Sec. III (p. 3), Supplement Sec. II
+  notes: Upper bound on the surface dielectric loss tangent when all the loss of the linear fit of Qint against depth
+    (Fig. 2d) is given to the surface dielectric, 3 nm layer assumed.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Cryogen-free dilution refrigerator, make not stated
+  base_temperature_mK: 20
+  shielding: [cryoperm]
+  data_location: Supplement Sec. I and Fig. S2
+  details: Reflection measurement of the micromachined cavities. The input passes 20 dB at 4 K and 30 dB at the base
+    stage, then the coupled port (10 dB) of a directional coupler whose stage is not drawn in the text, to the sample.
+    The reflected signal leaves through the coupler's through port, two isolators at 20 mK, a HEMT at 4 K and a
+    room-temperature low-noise amplifier. The 20 mK isolators are taken as the mixing chamber stage. The stripline
+    resonators (D2) were measured in a multiplexed hanger package at about 15 mK, wiring not described.
+  lines:
+  - role: input
+    label: input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: not_stated, part: directional_coupler, dB: 10}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: Room-temperature low-noise amplifier}
+pending_figures:
+- {figure: Fig. 1c, what: Internal Q against simulated seam admittance for machined Al cavities (Series A, from Brecht 2015), micromachined cavities of different depths (Series B) and the bump-bonded stripline resonators with different numbers of bumps (Series C)}
+- {figure: Fig. 2d, what: Internal Q of micromachined cavities against depth (100 to 1500 um), two batches and two cooldowns, with linear fit}
+- {figure: Fig. 3a, what: Internal Q against mean photon number (1 to 1e11) for micromachined cavities of six depths}
+- {figure: Fig. 3b, what: Internal Q against temperature (10 mK to 1 K) for micromachined cavities of six depths with TLS fits below 500 mK}
+- {figure: Fig. S3, what: Resonance frequency and internal Q against temperature of the 1490 um deep cavity with Mattis-Bardeen fits}

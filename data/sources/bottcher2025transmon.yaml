@@ -1,0 +1,198 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: bottcher2025transmon
+institution: Yale University
+pi_lab: Tang and Devoret
+key_variable: Monolithic NbN weak link made by locally thinning an ALD film toward the superconductor-insulator transition with
+  atomic layer etching, used in a transmon (planaron) and in CPW resonators
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 c4e1a52e, 19 pages, stamp arXiv:2510.19983v1), main text and
+    supplemental information
+  source_version: arXiv:2510.19983v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: NbN
+  substrate: annealed HEMEX sapphire
+  junction_stack: NbN weak link (locally thinned NbN)
+  junction_method: other
+  freq_GHz_min: 7.945
+  freq_GHz_max: 7.945
+  n_devices: 1
+  notes: The planaron, a transmon whose junction is a 1 um wide, about 30 nm long strip of NbN thinned by ALE to near the
+    superconductor-insulator transition. Measured only by spectroscopy through a transmission line, without a readout
+    resonator. Its total linewidth is about 15 MHz (kappa_t/2pi), far above its coupling to the line of about 75 kHz, so
+    the qubit is strongly dissipative; the paper does not report T1 or T2, and no vocabulary quantity fits a qubit linewidth,
+    so these are kept here. The measured anharmonicity is below the 306 MHz predicted for a tunnel junction of the same
+    inductance, which the authors attribute to transparent channels in the link (lead inductance accounts for only about
+    12 MHz). Autler-Townes sidebands calibrate the input attenuation to 135 dB. A different weak-link geometry gives an
+    almost linear lumped resonator (anharmonicity about 10 Hz, Fig. S7 of the paper's supplement), not stored.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: other
+    readout: other
+    readout_resonator: none
+    readout_port: hanger
+    drive_line: through_feedline
+    regime: Transmon, EJ/EC about 90
+    details: Capacitor pads joined by the planar NbN weak link, coupled directly to a transmission line in hanger geometry;
+      spectroscopy reads the line transmission S21 with the background taken at high power subtracted.
+    data_location: Main text Sec. III, Fig. 3a
+  fabrication:
+    data_location: Main text Sec. II, Supplement A (fabrication) and Measurement Setup
+    substrate:
+      material: sapphire
+      grade: HEMEX
+      thickness_um: 650
+      preparation: [anneal]
+      details: 2-inch wafer, preparation and anneal by reference to the group's earlier recipe.
+    base_film:
+      material: NbN
+      deposition: ald
+      deposition_temp_C: 400
+      thickness_nm: 20
+      details: Plasma-enhanced ALD from TBTDEN precursor with H2/N2 plasma at 400 C chamber and chuck temperature, typically
+        20 nm. A global ALE step then removes about 3 nm of NbN and oxide, which smooths the surface.
+    patterning:
+      lithography: ebeam
+      etch: other
+      details: Fully subtractive. Atomic layer etching in an RIE-ICP tool, cycles of SF6 diluted in H2 with a 30 W, 10 s
+        low-power plasma at 15 C, under one nanometer per cycle. No liftoff.
+    junction:
+      stack: NbN weak link
+      method: other
+      lithography: ebeam
+      details: Sample type S1 first partially etches a narrow strip to the insulating-side thickness (link length l), then
+        defines the link width w and the leads by etching the film away; sample type S2 reverses the order. Planaron link
+        about 1 um by 30 nm.
+    post_treatment:
+      steps: [boe]
+      details: Final buffered oxide etch to remove carbon and fluoride residues, possible because the devices are NbN only.
+    packaging:
+      enclosure: Copper package with air gaps above and below the 7 mm chip on gold-plated copper brackets, inside an
+        indium-sealed light-tight shield and a mu-metal shield
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbN
+  substrate: annealed HEMEX sapphire
+  notes: Three to four quarter-wave CPW resonators per patch, four ALE-thinned patches per chip with kinetic inductance from
+    10 to 250 pH per square, gaps of 6, 24, 48 and 72 um, designed between 5 and 9 GHz about 200 MHz apart, plus an over-coupled 6 um gap
+    resonator. Design Qc about 1e6 (over-coupled about 1e4). Qi above 1e6 at single-photon power for all geometries,
+    including 250 pH per square; films without the ALE step show lower Qi (Fig. 1d, Fig. S7b). Per-resonator Qi values are
+    only plotted. Hall bars on each patch give sheet resistance and Tc against thickness (Fig. 1a-b), not stored.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    details: Frequencies targeted with Sonnet from geometry and kinetic inductance; the design frequency band is given, not
+      measured frequencies.
+    data_location: Supplement B (Microwave CPW Resonators), Fig. S6d, Fig. 1c
+  fabrication:
+    data_location: Supplement A and B
+    notes: Same NbN ALD film, ALE patch thinning and e-beam plus ALE patterning as D1; the CPW gaps are etched through the
+      film with a long ALE step.
+- id: D3
+  type: josephson_junction
+  base_metal: NbN
+  substrate: annealed HEMEX sapphire
+  junction_stack: NbN weak link
+  junction_method: other
+  notes: DC weak links of several widths and lengths for both process orders, measured at about 20 mK with filtered lines.
+    The IcRN product is about 0.3 of the Ambegaokar-Baratoff value (NbN gap 2.03 meV from Tc), and links about 50 nm long
+    show no critical current and insulating behavior with differential resistance above 100 MOhm. Half-integer Shapiro
+    features appear under 6.8 and 12.75 GHz irradiation.
+  fabrication:
+    data_location: Main text Sec. II, Supplement A
+    notes: As for D1 with DC leads in place of capacitor pads.
+measurements:
+- device: D1
+  quantity: f01
+  value: 7.945
+  unit: GHz
+  statistic: single
+  data_location: Main text Sec. III, Fig. 3
+- device: D1
+  quantity: anharmonicity
+  value: -235
+  unit: MHz
+  statistic: single
+  data_location: Abstract, main text Sec. III, Fig. 3d-e
+  notes: The 1-2 transition appears 235 MHz below the 0-1 transition; the abstract gives the magnitude.
+- device: D1
+  quantity: EC
+  value: 293
+  unit: MHz
+  statistic: reported
+  data_location: Main text Sec. III
+  notes: Designed charging energy.
+- device: D1
+  quantity: EJ
+  value: 26.15
+  unit: GHz
+  statistic: reported
+  data_location: Main text Sec. III
+  notes: Estimated from the designed EC and the measured frequency.
+- device: D1
+  quantity: EJ_EC
+  value: 90
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text Sec. III
+- device: D2
+  quantity: Qi_SP
+  value: 1.0e+6
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text Sec. I and Fig. 1d, Supplement B and Fig. S7a
+  conditions: {photon_number: 1, temperature_mK: 23}
+  notes: All ALE-treated resonators exceed 1e6 at single-photon power at about 23 mK base temperature.
+- device: D3
+  quantity: Ic
+  value: 20
+  unit: nA
+  statistic: min
+  qualifier: '~'
+  data_location: Main text Sec. II, Supplement Fig. S9
+  notes: Lower end of the critical currents measured over link widths and lengths.
+- device: D3
+  quantity: Ic
+  value: 100
+  unit: uA
+  statistic: max
+  qualifier: '~'
+  data_location: Main text Sec. II, Supplement Fig. S9
+setups:
+- id: W1
+  devices: [D1, D2]
+  shielding: [light_tight, mu_metal]
+  data_location: Supplement Measurement Setup, Fig. S6a; main text Sec. III
+  details: The figure is a sketch without values. The input carries Eccosorb filters in series with attenuators, the output
+    HERD filters. The 135 dB total input attenuation is the paper's calibration from Autler-Townes sidebands. Stages are not
+    given.
+  lines:
+  - role: input
+    label: IN
+    stated_attenuation_dB: 135
+    parts:
+    - {stage: not_stated, part: attenuator}
+    - {stage: not_stated, part: ir_filter, details: Eccosorb filters in series with the attenuators}
+  - role: output
+    label: OUT
+    parts:
+    - {stage: not_stated, part: ir_filter, model: HERD}
+pending_figures:
+- {figure: Fig. 1a-b, what: Sheet resistance against temperature for ALD and ALE films of several thicknesses}
+- {figure: Fig. 1d and Fig. S7, what: Single-photon Qi of NbN CPW resonators against gap and normal-state resistance with and without ALE}
+- {figure: Fig. 2 and Fig. S9, what: I-V curves and critical current against weak-link width and length}
+- {figure: Fig. 3, what: Planaron single- and two-tone spectroscopy against drive power}
+- {figure: Fig. 5, what: Integer and half-integer Shapiro features}

@@ -1,0 +1,186 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: diamond2022distinguishing
+institution: Yale University
+key_variable: Flux dependence of charge-parity switching in an offset-charge-sensitive SQUID transmon to separate photon-assisted and quasiparticle tunneling
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org to work/w1 (sha256 7668237a, 22 pages, stamp arXiv:2204.07458v1),
+    main text with Table I and Appendices A to H, page 14 (Fig. 11 wiring) rendered
+  source_version: arXiv:2204.07458v1
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire, 3 mm x 15 mm chip
+  junction_stack: Al/AlOx/Al (20 nm and 30 nm films)
+  junction_method: bridge-free double-angle evaporation
+  freq_GHz_min: 3.5624
+  freq_GHz_max: 5.0594
+  n_devices: 1
+  notes: Offset-charge-sensitive transmon with an asymmetric SQUID (EJ1/h 2.465 GHz, EJ2/h 8.045 GHz, EC/h 0.352 GHz), so
+    the even-odd splitting varies from 0.7 to 14.5 MHz over flux. The two Al films (20 and 30 nm) have different gaps,
+    fitted as delta-Delta/h = 4860 +/- 5 MHz (Fig. 3b cooldown) and 4844 +/- 3 MHz (Fig. 4 cooldown), so the
+    parity-switching rate peaks where the qubit frequency matches the gap difference (about 4.12 GHz). The model fit gives
+    QP densities in the junction films of about 6.2e-9 (low gap) and 0.1e-9 (high gap) at zero flux, QP-induced
+    excitation and relaxation rates of 134 and 247 per second, and a QP-limited T1 of 2.2 ms (the paper's computed limit,
+    not stored). Photon-assisted switching accounts for 53 to 83 percent of the parity switching, with an effective
+    photon frequency of 109 to 125 GHz, and generates QPs at 0.37 times the rate of all other sources. Without
+    photon-assisted processes the floor would be about 81 per second. A manganin lamp resistor in the shield raised the
+    switching rate 25 times at 12.6 uW. QP bursts were seen at about 1 per 75 s, 60 of 209 with offset-charge jumps. The
+    parity-switching rates themselves are in figures only. Phonon temperature taken as about 50 mK.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    capacitor_geometry: double_pad
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_port: reflection
+    drive_line: readout_cavity_port
+    regime: Offset-charge sensitive, EJ/EC below about 30
+    details: Qubit in a 3D Cu readout cavity measured in reflection with a SNAIL parametric amplifier. A dc voltage on the
+      readout pin, added through bias tees on the RF input, sets the offset charge. Flux bias source not described.
+    data_location: Sec. II A, Appendix A (coupling parameters), Appendix D, Figs. 10 and 11
+  fabrication:
+    data_location: Appendix D1, Fig. 10 caption, reference note 46
+    substrate:
+      material: sapphire
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: E-beam evaporated Al on sapphire, bridge-free junctions in a liftoff process, the process as in Serniak et
+        al. 2018 and 2019. Films of 20 nm and 30 nm, the second deposited thicker to climb the first.
+    packaging:
+      enclosure: 3D copper readout cavity on a copper bracket with a RuOx thermometer
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Eccosorb CR-110 filter inside the aluminum and magnetic shields just before the cavity. Lines enter the
+        shields through a narrow slot sealed with copper tape to be light tight.
+measurements:
+- device: D1
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: min
+  qualifier: '~'
+  data_location: Sec. III B
+  notes: T1 varied between about 20 and 70 us over flux.
+- device: D1
+  quantity: T1
+  value: 70
+  unit: us
+  statistic: max
+  qualifier: '~'
+  data_location: Sec. III B
+- device: D1
+  quantity: f01
+  value: 5.0594
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II A, Appendix A
+  conditions: {flux_Phi0: 0}
+  notes: Mean of the even and odd parity frequencies.
+- device: D1
+  quantity: f01
+  value: 3.5624
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II A
+  conditions: {flux_Phi0: 0.5}
+- device: D1
+  quantity: EC
+  value: 0.352
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II A
+- device: D1
+  quantity: x_qp
+  value: 6.2e-9
+  unit: '1'
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Sec. IV A, Fig. 3(b)
+  conditions: {flux_Phi0: 0}
+  notes: QP density in the low-gap film of the junction from the self-consistent model fit (about 65 QPs). The high-gap
+    film has about 0.1e-9 (0.7 QPs).
+- device: D1
+  quantity: g_qr
+  value: 331
+  unit: MHz
+  statistic: reported
+  data_location: Appendix A
+  notes: Geometric coupling rate used in the photon-assisted rate calculation.
+- device: D1
+  quantity: f_readout
+  value: 9.126
+  unit: GHz
+  statistic: reported
+  data_location: Appendix A
+- device: D1
+  quantity: kappa
+  value: 3.5
+  unit: MHz
+  statistic: reported
+  data_location: Appendix D2
+- device: D1
+  quantity: EJ
+  value: 2.465
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II A
+  notes: Josephson energy of the smaller SQUID junction (JJ1) as fabricated.
+- device: D1
+  quantity: EJ
+  value: 8.045
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II A
+  notes: Josephson energy of the larger SQUID junction (JJ2) as fabricated.
+pending_figures:
+- {figure: Fig. 2(a), what: Parity-switching rate against flux and qubit-state-conditioned rates}
+- {figure: Fig. 3(b), what: Parity-switching rate against flux with the photon-assisted and quasiparticle model components}
+- {figure: Fig. 4(b-c), what: Parity-switching rate against lamp power and against flux at four lamp powers}
+- {figure: Fig. 15, what: Quasiparticle burst traces with and without offset-charge jumps}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 30
+  shielding: [superconducting_shield, magnetic_shield, light_tight, ir_shield]
+  data_location: Appendix D2, Fig. 11
+  details: Base temperature about 30 mK (introduction). A dc offset-charge voltage on a filtered twisted pair joins the RF
+    input through an Anritsu bias tee, and a matching bias tee sits on the output. A manganin lamp resistor hangs inside
+    the aluminum shield.
+  lines:
+  - role: input
+    label: RF input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: bias_tee, model: Anritsu}
+    - {stage: mxc, part: circulator, model: Pamtech}
+    - {stage: sample, part: ir_filter, model: Eccosorb CR-110}
+  - role: pump
+    label: SPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 30}
+  - role: output
+    label: RF output
+    parts:
+    - {stage: mxc, part: circulator, count: 2, model: Pamtech}
+    - {stage: mxc, part: jpa, details: SNAIL parametric amplifier (SPA)}
+    - {stage: mxc, part: bias_tee}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: isolator, count: 2, model: Pamtech}
+    - {stage: 4K, part: hemt, model: 'LNF 4-16 GHz'}

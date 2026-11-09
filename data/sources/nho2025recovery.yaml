@@ -1,0 +1,256 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: nho2025recovery
+institution: Yale University
+key_variable: Superconducting gap difference at the junction (Al film thicknesses) and quasiparticle bursts in 3D offset-charge-sensitive
+  transmons
+curation:
+  source_read: arXiv v3 PDF downloaded from arxiv.org (sha256 b8969745, 31 pages, stamp arXiv:2505.08104v3), main text and
+    supplementary information, Table S1 and Fig. S1 rendered
+  source_version: arXiv:2505.08104v3
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge_free
+  freq_GHz_min: 3.57
+  freq_GHz_max: 4.84
+  n_devices: 7
+  notes: Gap-engineered offset-charge-sensitive 3D Al transmons in three classes, big gap difference (B1 to B4, about 8 to
+    11 GHz), medium (M2, M3, about 3 to 6 GHz) and small (S1, S2, zero within error). Sub-devices are the rows of Supplement
+    Table S1, one per device and cooldown. Row M1 of the table is the device of connolly2023coexistence, quoted from that
+    paper, and is not repeated here. Table S1 also lists the fitted gap difference, gap and photon-assisted parity-switching
+    rates of each row (no vocabulary quantity). The main-text measurements use B4, M3 and S2 (Table I equals their 2024.04
+    rows). Headline results without a vocabulary quantity are burst detection rates of 0.57 per minute (big gap difference)
+    against 2.76 per minute (small), a recovery of the relaxation rate after a burst with a time constant of about 0.7 ms
+    for both, and an effective qubit temperature that jumps from a 50 mK background to about 90 mK for over 5 ms after a
+    burst. Steady-state T1 during the burst runs was about 100 us. The authors find no correlation between film thickness and
+    qubit quality factor (Fig. S8b).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: stripline
+    feedline_coupling: capacitive
+    readout_port: hanger
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    regime: Offset-charge sensitive, charge dispersion of order MHz, EC about 0.35 GHz
+    details: Each 4 cm by 4 mm by 0.5 mm sapphire chip carries a 3D transmon, a stripline readout resonator and a stripline
+      Purcell filter, and sits in a tunnel of a multiplexed package with a common feedline underneath in hanger geometry; up
+      to four chips are measured per cooldown. The offset charge is stabilized with a DC voltage on the feedline through a
+      bias tee.
+    data_location: Main text p. 2-3, Supplement I B, Figs. S1, S3 and S5
+  fabrication:
+    data_location: Supplement I B, II D, Fig. S5 and S7
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 500
+    base_film:
+      material: Al
+      details: Transmon pads and junction from two Al films of different thickness in a double-angle deposition; the thinner
+        film has the larger gap. Thickness pairs per device are in the sub-device notes. Films thinner than 15 nm were avoided
+        because of low junction yield. Process otherwise follows the group's earlier work (their Ref. 5).
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      details: Junction formed at the overlap of the two films; the thin bottom film is the high-gap side.
+    packaging:
+      enclosure: Multiplexed metal package with tunnels for the chips, aluminum or copper (copper for the 2024 cooldowns),
+        chips clamped at both ends by beryllium-copper leaf springs, inside an indium-sealed light-tight shield coated with
+        carbon-loaded Stycast, inside a mu-metal shield
+      magnetic_shield: true
+      ir_shielding: true
+      details: In-line IR filters inside the shield differ by cooldown (Eccosorb CR-112, XMA, HERD1 or HERD2); the main text data
+        use two HERD1 filters thermalized with copper braids.
+  sub_devices:
+  - label: B1-2022.10
+    physical: B1
+    attributes: {packaging: aluminum multiplexed package, mode_freq_GHz: 3.68}
+    notes: Films 16 nm and 94 nm (AFM); cooldown 2022.10; in-shield IR filter Eccosorb CR-112
+  - label: B2-2022.12
+    physical: B2
+    attributes: {packaging: aluminum multiplexed package, mode_freq_GHz: 4.12}
+    notes: Films 17 nm and 91 nm (AFM); cooldown 2022.12; in-shield IR filter Eccosorb CR-112
+  - label: B2-2023.01
+    physical: B2
+    attributes: {packaging: aluminum multiplexed package, mode_freq_GHz: 4.10}
+    notes: Films 17 nm and 91 nm (AFM); cooldown 2023.01; in-shield IR filter Eccosorb CR-112
+  - label: B3-2023.02
+    physical: B3
+    attributes: {packaging: aluminum multiplexed package, mode_freq_GHz: 4.23}
+    notes: Films 18 nm and 92 nm (AFM, wafer average); cooldown 2023.02; in-shield IR filter Eccosorb CR-112
+  - label: B4-2024.04
+    physical: B4
+    attributes: {packaging: copper multiplexed package, mode_freq_GHz: 3.57}
+    notes: Films 19 nm and 99 nm (AFM); cooldown 2024.04; in-shield IR filter HERD1
+  - label: M2-2022.11
+    physical: M2
+    attributes: {packaging: aluminum multiplexed package, mode_freq_GHz: 3.62}
+    notes: Films 51 nm and 57 nm (AFM); cooldown 2022.11; in-shield IR filter Eccosorb CR-112
+  - label: M2-2022.12
+    physical: M2
+    attributes: {packaging: aluminum multiplexed package, mode_freq_GHz: 3.64}
+    notes: Films 51 nm and 57 nm (AFM); cooldown 2022.12; in-shield IR filter Eccosorb CR-112
+  - label: M3-2023.03
+    physical: M3
+    attributes: {packaging: aluminum multiplexed package, mode_freq_GHz: 4.84}
+    notes: Films 23 nm and 122 nm (AFM); cooldown 2023.03; in-shield IR filter Eccosorb CR-112
+  - label: M3-2023.04
+    physical: M3
+    attributes: {packaging: aluminum multiplexed package, mode_freq_GHz: 4.84}
+    notes: Films 23 nm and 122 nm (AFM); cooldown 2023.04; in-shield IR filter XMA IR filter
+  - label: M3-2023.06
+    physical: M3
+    attributes: {packaging: aluminum multiplexed package, mode_freq_GHz: 4.84}
+    notes: Films 23 nm and 122 nm (AFM); cooldown 2023.06; in-shield IR filter Eccosorb CR-112
+  - label: M3-2024.03
+    physical: M3
+    attributes: {packaging: copper multiplexed package, mode_freq_GHz: 4.79}
+    notes: Films 23 nm and 122 nm (AFM); cooldown 2024.03; in-shield IR filter HERD1
+  - label: M3-2024.04
+    physical: M3
+    attributes: {packaging: copper multiplexed package, mode_freq_GHz: 4.78}
+    notes: Films 23 nm and 122 nm (AFM); cooldown 2024.04; in-shield IR filter HERD1
+  - label: S1-2023.02
+    physical: S1
+    attributes: {packaging: aluminum multiplexed package, mode_freq_GHz: 4.40}
+    notes: Films 87 nm and 108 nm (AFM, wafer average); cooldown 2023.02; in-shield IR filter Eccosorb CR-112
+  - label: S1-2023.04
+    physical: S1
+    attributes: {packaging: aluminum multiplexed package, mode_freq_GHz: 4.35}
+    notes: Films 87 nm and 108 nm (AFM, wafer average); cooldown 2023.04; in-shield IR filter XMA IR filter
+  - label: S1-2023.05
+    physical: S1
+    attributes: {packaging: aluminum multiplexed package, mode_freq_GHz: 4.34}
+    notes: Films 87 nm and 108 nm (AFM, wafer average); cooldown 2023.05; in-shield IR filter Eccosorb CR-112
+  - label: S2-2024.03
+    physical: S2
+    attributes: {packaging: copper multiplexed package, mode_freq_GHz: 4.27}
+    notes: Films 88 nm and 108 nm (AFM); cooldown 2024.03; in-shield IR filter HERD1
+  - label: S2-2024.04
+    physical: S2
+    attributes: {packaging: copper multiplexed package, mode_freq_GHz: 4.27}
+    notes: Films 88 nm and 108 nm (AFM); cooldown 2024.04; in-shield IR filter HERD1
+measurements:
+- device: D1
+  quantity: T1
+  value: 100
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Fig. 2c caption
+  notes: Steady-state T1 of the big- and small-gap-difference devices during the burst measurements, which used a separate
+    cooldown not listed in Table S1.
+- device: D1
+  quantity: T_eff
+  value: 50
+  unit: mK
+  statistic: reported
+  data_location: Fig. 2e caption
+  notes: Background qubit temperature of the big-gap device (B4) in the burst cooldown, which the authors say likely overstates
+    the sample temperature because of measurement errors. During bursts it rises to about 90 mK.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: 'GHz'
+  columns: [label, value]
+  points: [[B1-2022.10, 5.89], [B2-2022.12, 7.26], [B2-2023.01, 7.22], [B3-2023.02, 7.44], [B4-2024.04, 5.78], [M2-2022.11, 5.70], [M2-2022.12, 5.75], [M3-2023.03, 9.77], [M3-2023.04, 9.75], [M3-2023.06, 9.77], [M3-2024.03, 9.56], [M3-2024.04, 9.55], [S1-2023.02, 8.14], [S1-2023.04, 7.98], [S1-2023.05, 7.90], [S2-2024.03, 7.69], [S2-2024.04, 7.71]]
+  method: table
+  data_location: Supplement Table S1
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: 'GHz'
+  columns: [label, value]
+  points: [[B1-2022.10, 0.35], [B2-2022.12, 0.35], [B2-2023.01, 0.35], [B3-2023.02, 0.36], [B4-2024.04, 0.34], [M2-2022.11, 0.35], [M2-2022.12, 0.35], [M3-2023.03, 0.35], [M3-2023.04, 0.35], [M3-2023.06, 0.35], [M3-2024.03, 0.35], [M3-2024.04, 0.35], [S1-2023.02, 0.35], [S1-2023.04, 0.35], [S1-2023.05, 0.35], [S2-2024.03, 0.35], [S2-2024.04, 0.35]]
+  method: table
+  data_location: Supplement Table S1
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: 'GHz'
+  columns: [label, value]
+  points: [[B1-2022.10, 3.68], [B2-2022.12, 4.12], [B2-2023.01, 4.10], [B3-2023.02, 4.23], [B4-2024.04, 3.57], [M2-2022.11, 3.62], [M2-2022.12, 3.64], [M3-2023.03, 4.84], [M3-2023.04, 4.84], [M3-2023.06, 4.84], [M3-2024.03, 4.79], [M3-2024.04, 4.78], [S1-2023.02, 4.40], [S1-2023.04, 4.35], [S1-2023.05, 4.34], [S2-2024.03, 4.27], [S2-2024.04, 4.27]]
+  method: table
+  data_location: Supplement Table S1
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: 'us'
+  columns: [label, value]
+  points: [[B1-2022.10, 197], [B2-2022.12, 150], [B2-2023.01, 124], [B3-2023.02, 127], [B4-2024.04, 115], [M2-2022.11, 237], [M2-2022.12, 222], [M3-2023.03, 142], [M3-2023.04, 94], [M3-2023.06, 118], [M3-2024.03, 89], [M3-2024.04, 82], [S1-2023.02, 118], [S1-2023.04, 107], [S1-2023.05, 134], [S2-2024.03, 92], [S2-2024.04, 88]]
+  method: table
+  data_location: Supplement Table S1
+  conditions: {temperature_mK: 25}
+  notes: Base temperature 25 mK stated in the main text.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: x_qp
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err]
+  points: [[B1-2022.10, 198.0e-10, 65.0e-10], [B2-2022.12, 220.0e-10, 22.0e-10], [B2-2023.01, 121.0e-10, 16.0e-10], [B3-2023.02, 137.0e-10, 49.0e-10], [B4-2024.04, 6.3e-10, 1.8e-10], [M2-2022.11, 7.1e-10, 0.5e-10], [M2-2022.12, 11.2e-10, 0.9e-10], [M3-2023.03, 3.1e-10, 0.3e-10], [M3-2023.04, 12.8e-10, 1.9e-10], [M3-2023.06, 2.1e-10, 0.3e-10], [M3-2024.03, 1.5e-10, 0.1e-10], [M3-2024.04, 1.1e-10, 0.1e-10], [S1-2023.02, 16.9e-10, 0.7e-10], [S1-2023.04, 13.5e-10, 0.6e-10], [S1-2023.05, 1.7e-10, 0.1e-10], [S2-2024.03, 2.8e-10, 0.1e-10], [S2-2024.04, 1.9e-10, 0.1e-10]]
+  method: table
+  data_location: Supplement Table S1
+  notes: Non-equilibrium quasiparticle density from the fit of parity-switching rate against temperature; the table prints it in units of 1e-10.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 25
+  shielding: [light_tight, mu_metal, ir_shield]
+  data_location: Supplement Fig. S1, Sec. I A
+  details: One transmission line through the common feedline (RF input to RF output). The offset-charge gate voltage passes a
+    copper-powder low-pass filter and enters the input through a bias tee. Outside the shield the input carries an Eccosorb
+    CR-112 filter and the output an Eccosorb CR-110 filter; inside the shield each line has an Eccosorb or HERD filter
+    depending on the cooldown (two HERD1 for the main-text data). The output circulator next to the diplexer has one port
+    capped with 50 Ohm. The SPA is used in reflection through a second circulator.
+  lines:
+  - role: input
+    label: RF input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: bias_tee, details: Adds the offset-charge gate voltage}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CR-112}
+    - {stage: sample, part: ir_filter, model: HERD1, details: Eccosorb or HERD by cooldown}
+  - role: output
+    label: RF output
+    parts:
+    - {stage: sample, part: ir_filter, model: HERD1, details: Eccosorb or HERD by cooldown}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CR-110}
+    - {stage: mxc, part: dc_block}
+    - {stage: mxc, part: other, details: 'Diplexer, low-pass DC to 11 GHz and high-pass 14 to 30 GHz'}
+    - {stage: mxc, part: circulator, details: One port capped with 50 Ohm}
+    - {stage: mxc, part: circulator, details: Routes the signal to the SPA in reflection}
+    - {stage: mxc, part: jpa, details: SNAIL parametric amplifier}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+  - role: pump
+    label: SPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 3}
+pending_figures:
+- {figure: Fig. 1a, what: Parity-switching rates in ground and excited state against temperature for three gap differences}
+- {figure: Fig. 2c, what: Histograms of relaxation events per 1 ms window for big and small gap difference}
+- {figure: Fig. 2e, what: Excess relaxation rate against time after a burst and qubit temperature during bursts}
+- {figure: Fig. S2, what: Parity-switching rate for each shield and filter configuration}
+- {figure: Fig. S6 and Fig. S8, what: 'Normalized QP tunneling rate against activation energy over temperature, gap against film thickness, Q against gap difference'}

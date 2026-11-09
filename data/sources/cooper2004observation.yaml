@@ -1,0 +1,56 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: cooper2004observation
+institution: NIST Boulder
+key_variable: Few-nanosecond current-pulse readout of a phase qubit, used to resolve coherent oscillations with a junction
+  critical-current fluctuator
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 da999b77, 5 pages, stamp arXiv:cond-mat/0405710v1), full text
+  source_version: arXiv:cond-mat/0405710v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  n_devices: 1
+  notes: Phase qubit used for the readout-fidelity data of Fig. 2, a single junction in a superconducting loop with I0 about
+    10 uA and C about 2 pF. The fast pulse readout lasts an effective 2 to 4 ns; the fitted maximum measurement fidelity is
+    0.63 against a predicted 0.96, which the authors attribute to Landau-Zener transfer into many junction TLS during the
+    pulse (rms splitting about 30 MHz over 45 visible splittings). No vocabulary quantity for this fidelity. Device type
+    other for lack of a phase qubit type. On-chip parts are near 25 mK.
+  fabrication:
+    data_location: Main text p. 1
+    notes: Design and fabrication by reference to the group's earlier phase qubits (their Refs. 2 and 10); not described here.
+- id: D2
+  type: other
+  architecture: 2D
+  n_devices: 1
+  notes: Phase qubit of Figs. 3 and 4, with critical current and capacitance about five times smaller than D1 and fidelity
+    about 0.5. Away from TLS, the excited state decays with T1 of roughly 25 ns at a well depth of 3.50 plasma quanta. On a
+    44 MHz splitting at 9.62 GHz the population beats with a 24 ns period, close to the inverse splitting (23 ns), and the
+    beating envelope decays over one to two T1. Splittings up to about 70 MHz appear in its spectroscopy.
+  fabrication:
+    data_location: Main text p. 1
+    notes: By reference to the group's earlier phase qubits; not described here.
+measurements:
+- device: D1
+  quantity: Ic
+  value: 10
+  unit: uA
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 1 caption
+- device: D2
+  quantity: T1
+  value: 25
+  unit: ns
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 3, Fig. 4b
+  notes: Off-resonant decay after a pi pulse at a well depth of 3.50 plasma quanta, near 9.6 GHz.
+pending_figures:
+- {figure: Fig. 2b, what: Tunneling probability against readout pulse amplitude for state 0 and a 0-1 mixture}
+- {figure: Fig. 3, what: Spectroscopy of the 0-1 transition against well depth with TLS splittings}
+- {figure: Fig. 4, what: Excited-state decay on and off a TLS resonance and beating against well depth and delay}

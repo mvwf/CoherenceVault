@@ -1,0 +1,186 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chiaro2016dielectric
+institution: University of California, Santa Barbara, with Google
+key_variable: Distance of a flux-trapping hole array from the CPW resonator edge against TLS and magnetic loss
+curation:
+  source_read: arXiv v2 PDF downloaded from arXiv (sha256 1d38fbed), main text and supplementary information (Table S1 and Fig. 1d checked on rendered pages)
+  source_version: arXiv:1607.05841v2
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  freq_GHz_min: 4.6
+  freq_GHz_max: 5.5
+  n_devices: 11
+  notes: Quarter-wave Al CPW resonators from an MBE-grown film, ten per chip on one feedline, some with no ground-plane holes
+    and some embedded in arrays of 2 um square holes with edge-to-edge spacing d of 2, 6 or 10 um, d also being the gap
+    from the resonator to the first hole. Labels are the MBE rows of Table S1 in order (two circuits), where the table
+    gives only the hole density 1/d (0 or 0.5 per um), so geometry holes_d2um marks the densest pattern. Each sub-device note
+    carries the table's power-independent loss 1/Q0, saturation photon number and exponent alpha, which have no vocabulary
+    quantity. The densest pattern raises TLS loss by about 25 percent, a regression over both films gives an added TLS
+    loss of 2.5 +- 1.3e-7 (p = 0.07), and spacings of 6 um or more add no measurable loss. The residual magnetic loss of
+    resonators with holes cooled in 1.4 to 6.4 uT is 8.6 +- 1.3e-10 per uT (Supplement Fig. S2).
+  sub_devices:
+  - {label: M01, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 3.55e-08, Nsat 21.8, alpha 0.81'}
+  - {label: M02, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 4.92e-08, Nsat 35.4, alpha 0.73'}
+  - {label: M03, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 5e-08, Nsat 10.7, alpha 0.71'}
+  - {label: M04, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 5.82e-08, Nsat 71.3, alpha 0.73'}
+  - {label: M05, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 3.32e-08, Nsat 54.1, alpha 0.82'}
+  - {label: M06, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 4.44e-08, Nsat 34.1, alpha 0.79'}
+  - {label: M07, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 6.64e-08, Nsat 52.7, alpha 0.75'}
+  - {label: M08, attributes: {geometry: holes_d2um}, notes: '1/d 0.5 per um; 1/Q0 4.01e-08, Nsat 24.6, alpha 0.71'}
+  - {label: M09, attributes: {geometry: holes_d2um}, notes: '1/d 0.5 per um; 1/Q0 5.29e-08, Nsat 16.4, alpha 0.68'}
+  - {label: M10, attributes: {geometry: holes_d2um}, notes: '1/d 0.5 per um; 1/Q0 4.23e-08, Nsat 39.1, alpha 0.81'}
+  - {label: M11, attributes: {geometry: holes_d2um}, notes: '1/d 0.5 per um; 1/Q0 5.35e-08, Nsat 36.4, alpha 0.86'}
+  resonator: &res
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 10
+    center_width_um: 15
+    gap_um: 10
+    data_location: p. 1 and Fig. 1a-c
+  fabrication:
+    data_location: p. 1-2
+    facility: UCSB Nanofabrication Facility
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      preparation: [oxygen_plasma]
+      anneal_C: 650
+      details: In-situ O2 plasma clean of the substrate at 650 C in the MBE system.
+    base_film: {material: Al, deposition: mbe, thickness_nm: 100, base_pressure_torr: 1.0e-11}
+    patterning: &pat
+      etch: dry_chlorine
+      details: Resonators and holes etched together in an ICP at 0.7 Pa, BCl3 20 sccm and Cl2 40 sccm, 70 W bias.
+    packaging: &pack
+      enclosure: Al sample mount inside a 40 mK IR shield, magnetic shield and 4 K shield, with a solenoid around the sample compartment
+      enclosure_material: al
+      wirebonded: true
+      magnetic_shield: true
+      ir_shielding: true
+      details: Non-magnetic SMA connectors and cables (EZ Form), brass screws, ambient field at the device about 1.5 uT or less.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  freq_GHz_min: 4.6
+  freq_GHz_max: 5.5
+  n_devices: 12
+  notes: Same resonator design as D1 from a conventional e-beam evaporated film (base pressure 3e-8 Torr). Labels are the
+    e-beam rows of Table S1 in order (two circuits), with the same per-row notes as D1.
+  sub_devices:
+  - {label: E01, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 3.77e-08, Nsat 20.1, alpha 0.75'}
+  - {label: E02, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 5.61e-08, Nsat 9.7, alpha 0.69'}
+  - {label: E03, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 7.21e-08, Nsat 34.8, alpha 0.74'}
+  - {label: E04, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 8.55e-08, Nsat 37.3, alpha 0.80'}
+  - {label: E05, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 4.18e-08, Nsat 8.0, alpha 0.78'}
+  - {label: E06, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 5.24e-08, Nsat 10.6, alpha 0.64'}
+  - {label: E07, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 5.92e-08, Nsat 20.5, alpha 0.70'}
+  - {label: E08, attributes: {geometry: no_holes}, notes: '1/d 0 per um; 1/Q0 8.75e-08, Nsat 30.5, alpha 0.61'}
+  - {label: E09, attributes: {geometry: holes_d2um}, notes: '1/d 0.5 per um; 1/Q0 5.25e-08, Nsat 50.8, alpha 0.82'}
+  - {label: E10, attributes: {geometry: holes_d2um}, notes: '1/d 0.5 per um; 1/Q0 7.52e-08, Nsat 30.8, alpha 0.80'}
+  - {label: E11, attributes: {geometry: holes_d2um}, notes: '1/d 0.5 per um; 1/Q0 5.06e-08, Nsat 25.8, alpha 0.74'}
+  - {label: E12, attributes: {geometry: holes_d2um}, notes: '1/d 0.5 per um; 1/Q0 7.83e-08, Nsat 12.6, alpha 0.77'}
+  resonator: *res
+  fabrication:
+    data_location: p. 1-2
+    facility: UCSB Nanofabrication Facility
+    substrate: {material: sapphire, orientation: c-plane}
+    base_film: {material: Al, deposition: ebeam_evaporation, thickness_nm: 100, base_pressure_torr: 3.0e-8}
+    patterning: *pat
+    packaging: *pack
+measurements:
+- {device: D1, quantity: Qi_SP, value: 1.5e+6, unit: '1', statistic: typical, qualifier: '~', data_location: p. 2, conditions: {photon_number: 1},
+    notes: Typical single-photon Qi of MBE-film resonators.}
+- {device: D2, quantity: Qi_SP, value: 8.0e+5, unit: '1', statistic: typical, qualifier: '~', data_location: p. 1-2, conditions: {photon_number: 1},
+    notes: Typical single-photon Qi of e-beam-film resonators.}
+- {device: D1, quantity: Qi_HP, value: 1.86e+7, unit: '1', statistic: single, uncertainty: 2.58e+5, data_location: Supplement Fig. S1 text,
+    notes: Example high-power fit of an MBE resonator with holes, said to be representative of Fig. S2.}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [M01, 7.3e-07]
+  - [M02, 6.59e-07]
+  - [M03, 1.19e-06]
+  - [M04, 7.44e-07]
+  - [M05, 7.3e-07]
+  - [M06, 8.73e-07]
+  - [M07, 9.4e-07]
+  - [M08, 8.9e-07]
+  - [M09, 9.26e-07]
+  - [M10, 1.03e-06]
+  - [M11, 1.56e-06]
+  method: table
+  data_location: Supplement Table S1, 1/Qtls column
+  conditions: {temperature_mK: 40}
+  notes: TLS loss 1/QTLS from fits of Qi against photon number at zero cooling field, a participation-weighted TLS loss of the
+    resonator stored as tan_delta (not a material loss tangent).
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [E01, 1.1e-06]
+  - [E02, 1.26e-06]
+  - [E03, 1.2e-06]
+  - [E04, 1.63e-06]
+  - [E05, 1.88e-06]
+  - [E06, 1.23e-06]
+  - [E07, 1.63e-06]
+  - [E08, 1.18e-06]
+  - [E09, 1.06e-06]
+  - [E10, 1.54e-06]
+  - [E11, 1.55e-06]
+  - [E12, 2.3e-06]
+  method: table
+  data_location: Supplement Table S1, 1/Qtls column
+  conditions: {temperature_mK: 40}
+  notes: As S1, for the e-beam film.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Adiabatic demagnetization refrigerator
+  base_temperature_mK: 40
+  shielding: [ir_shield, magnetic_shield, light_tight]
+  data_location: Fig. 1d and p. 2
+  details: Fig. 1d draws a 300 K box, a 1 K thermalization line, a 40 mK IR shield, a magnetic shield and a 4 K shield. Parts
+    above the 1 K line inside the 300 K box are given stage 4K, the -20 dB attenuator below that line stage not_stated, and
+    the IR filters inside the 40 mK shield stage sample. A solenoid around the sample compartment applies the cooling field
+    with 50 nT resolution. Measured with a VNA.
+  lines:
+  - role: readout_input
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 10}
+    - {stage: 4K, part: attenuator, dB: 40}
+    - {stage: not_stated, part: attenuator, dB: 20, details: Below the 1 K thermalization line}
+    - {stage: sample, part: ir_filter}
+  - role: output
+    parts:
+    - {stage: sample, part: ir_filter}
+    - {stage: 4K, part: circulator}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: attenuator, dB: 3}
+    - {stage: room_temperature, part: amplifier, gain_dB: 50}
+pending_figures:
+- {figure: Fig. 2a,b, what: Loss and fractional frequency shift against cooling field for MBE resonators by hole spacing}
+- {figure: Fig. 2c, what: Qi against photon number for MBE resonators with TLS model fits}
+- {figure: Fig. 2d-g, what: Mean TLS and power-independent quality factors against hole spacing for both films}
+- {figure: Supplement Fig. S2, what: Loss against cooling field from 1.4 to 6.4 uT for 11 resonators with holes}
+- {figure: Supplement Fig. S4, what: Qi against positive and negative cooling field for four resonators without holes}

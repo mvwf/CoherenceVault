@@ -1,0 +1,527 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: geerlings2012improving
+institution: Yale University
+pi_lab: Schoelkopf and Devoret
+key_variable: Geometry of compact Nb on sapphire resonators (gaps, trace width, impedance) and Ar ion mill of the substrate
+curation:
+  source_read: arXiv v3 PDF left in the scratch folder by the earlier worker (sha256 6a3ea190, 8 pages, stamp arXiv:1204.0742v3;
+    the lab library mount was not available), full text, Figs. 1 to 4 rendered
+  source_version: arXiv:1204.0742v3
+  tier: B
+  curated_by: Claude (intake labs batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire
+  freq_GHz_min: 5.0
+  freq_GHz_max: 8.0
+  n_devices: 49
+  notes: Design A with substrate ion mill. The paper counts 49 Design A resonators in total, of which 25 form the benchmark.
+    The 15 mK remeasurement in another fridge lowered Qi by roughly a factor of 2 (no absolute value given), and the design
+    ordering persisted.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: inductive
+    port: hanger
+    lumped_capacitor: interdigitated
+    lumped_inductor: meander
+    n_per_feedline: 6
+    details: Design A benchmark parameters, gC 10 um, gL 20 um, gR 10 um, w 5 um, Z0 100 Ohm. gC is the capacitor finger
+      gap, gL the inductor meander spacing, gR the distance to ground, w the trace width. Designed Qc typically 20,000 to
+      150,000, and controls with Qc up to 1.6e6 showed no change in Qi. Resonators sit in a ground-plane cutout of a CPW
+      feedline and couple through mutual inductance to the meander.
+    data_location: Fig. 1 and main text pp. 2 to 6
+  fabrication:
+    data_location: Main text p. 4 (fabrication paragraph)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      preparation:
+      - ar_ion_clean
+      details: Ion mill of the sapphire surface for 60 s before deposition, 3 cm Kaufmann source, 500 eV Ar ions, 4.25 sccm,
+        about 10 uTorr, current density 0.67 mA/cm2.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 200
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: S1808 resist written with a 365 nm laser. Nb etched in a 1:2 Ar:SF6 mixture at 10 mTorr for 3 min. Wafer
+        then diced into chips.
+    packaging:
+      enclosure: Copper sample box with a printed circuit board of Arlon dielectric
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Box mounted inside an Amuneal A4K magnetic shield.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire
+  freq_GHz_min: 5.0
+  freq_GHz_max: 8.0
+  n_devices: 73
+  notes: Design B with substrate ion mill.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: inductive
+    port: hanger
+    lumped_capacitor: interdigitated
+    lumped_inductor: meander
+    n_per_feedline: 6
+    details: Design B parameters, gC 20 um, gL 5 um, gR 10 um, w 10 um, Z0 200 Ohm, footprint limited to roughly 700 by
+      500 um. gL was reduced despite a possible 10 percent Qi cost to keep the size down.
+    data_location: Fig. 1 and main text pp. 2 to 6
+  fabrication:
+    data_location: Main text p. 4 (fabrication paragraph)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      preparation:
+      - ar_ion_clean
+      details: Ion mill of the sapphire surface for 60 s before deposition, 3 cm Kaufmann source, 500 eV Ar ions, 4.25 sccm,
+        about 10 uTorr, current density 0.67 mA/cm2.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 200
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: S1808 resist written with a 365 nm laser. Nb etched in a 1:2 Ar:SF6 mixture at 10 mTorr for 3 min. Wafer
+        then diced into chips.
+    packaging:
+      enclosure: Copper sample box with a printed circuit board of Arlon dielectric
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Box mounted inside an Amuneal A4K magnetic shield.
+- id: D3
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire
+  freq_GHz_min: 5.0
+  freq_GHz_max: 8.0
+  n_devices: 28
+  notes: Design C with substrate ion mill.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: inductive
+    port: hanger
+    lumped_capacitor: interdigitated
+    lumped_inductor: meander
+    n_per_feedline: 6
+    details: Design C parameters, gC 80 um, gL 10 um, gR 10 um, Z0 300 Ohm, trace width 40 um in the capacitor half and
+      10 um in the inductor half, footprint under 1000 by 1000 um. gC lies beyond the tested mutant range.
+    data_location: Fig. 1 and main text pp. 2 to 6
+  fabrication:
+    data_location: Main text p. 4 (fabrication paragraph)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      preparation:
+      - ar_ion_clean
+      details: Ion mill of the sapphire surface for 60 s before deposition, 3 cm Kaufmann source, 500 eV Ar ions, 4.25 sccm,
+        about 10 uTorr, current density 0.67 mA/cm2.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 200
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: S1808 resist written with a 365 nm laser. Nb etched in a 1:2 Ar:SF6 mixture at 10 mTorr for 3 min. Wafer
+        then diced into chips.
+    packaging:
+      enclosure: Copper sample box with a printed circuit board of Arlon dielectric
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Box mounted inside an Amuneal A4K magnetic shield.
+- id: D4
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire
+  freq_GHz_min: 5.0
+  freq_GHz_max: 8.0
+  notes: Design A without the substrate ion mill.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: inductive
+    port: hanger
+    lumped_capacitor: interdigitated
+    lumped_inductor: meander
+    n_per_feedline: 6
+    details: Design A benchmark parameters, gC 10 um, gL 20 um, gR 10 um, w 5 um, Z0 100 Ohm. gC is the capacitor finger
+      gap, gL the inductor meander spacing, gR the distance to ground, w the trace width. Designed Qc typically 20,000 to
+      150,000, and controls with Qc up to 1.6e6 showed no change in Qi. Resonators sit in a ground-plane cutout of a CPW
+      feedline and couple through mutual inductance to the meander.
+    data_location: Fig. 1 and main text pp. 2 to 6
+  fabrication:
+    data_location: Main text p. 4 (fabrication paragraph)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      details: The ion mill step was left out before deposition.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 200
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: S1808 resist written with a 365 nm laser. Nb etched in a 1:2 Ar:SF6 mixture at 10 mTorr for 3 min. Wafer
+        then diced into chips.
+    packaging:
+      enclosure: Copper sample box with a printed circuit board of Arlon dielectric
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Box mounted inside an Amuneal A4K magnetic shield.
+- id: D5
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire
+  freq_GHz_min: 5.0
+  freq_GHz_max: 8.0
+  notes: Design B without the substrate ion mill.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: inductive
+    port: hanger
+    lumped_capacitor: interdigitated
+    lumped_inductor: meander
+    n_per_feedline: 6
+    details: Design B parameters, gC 20 um, gL 5 um, gR 10 um, w 10 um, Z0 200 Ohm, footprint limited to roughly 700 by
+      500 um. gL was reduced despite a possible 10 percent Qi cost to keep the size down.
+    data_location: Fig. 1 and main text pp. 2 to 6
+  fabrication:
+    data_location: Main text p. 4 (fabrication paragraph)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      details: The ion mill step was left out before deposition.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 200
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: S1808 resist written with a 365 nm laser. Nb etched in a 1:2 Ar:SF6 mixture at 10 mTorr for 3 min. Wafer
+        then diced into chips.
+    packaging:
+      enclosure: Copper sample box with a printed circuit board of Arlon dielectric
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Box mounted inside an Amuneal A4K magnetic shield.
+- id: D6
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire
+  freq_GHz_min: 5.0
+  freq_GHz_max: 8.0
+  n_devices: 6
+  notes: One Design A chip of 6 resonators with unexplained low Qi, kept out of the benchmark by the authors. Whether this chip
+    was ion milled is not stated, so the fabrication block leaves the substrate preparation out.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: inductive
+    port: hanger
+    lumped_capacitor: interdigitated
+    lumped_inductor: meander
+    n_per_feedline: 6
+    details: Design A benchmark parameters, gC 10 um, gL 20 um, gR 10 um, w 5 um, Z0 100 Ohm. gC is the capacitor finger
+      gap, gL the inductor meander spacing, gR the distance to ground, w the trace width. Designed Qc typically 20,000 to
+      150,000, and controls with Qc up to 1.6e6 showed no change in Qi. Resonators sit in a ground-plane cutout of a CPW
+      feedline and couple through mutual inductance to the meander.
+    data_location: Fig. 1 and main text pp. 2 to 6
+  fabrication:
+    data_location: Main text p. 4 (fabrication paragraph)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      details: Ion mill status of this chip is not stated. The Fig. 4 Design A with ion-milling histogram has a few counts
+        in the 40,000 to 70,000 range, which may be this chip, but the paper does not say so.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 200
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: S1808 resist written with a 365 nm laser. Nb etched in a 1:2 Ar:SF6 mixture at 10 mTorr for 3 min. Wafer
+        then diced into chips.
+    packaging:
+      enclosure: Copper sample box with a printed circuit board of Arlon dielectric
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Box mounted inside an Amuneal A4K magnetic shield.
+- id: D7
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire
+  labels:
+  - Fig2a
+  - Fig2b
+  notes: The two example response curves of Fig. 2, a symmetric one (a, asymmetry parameter -35 kHz) and a strongly asymmetric
+    one (b, -163 kHz). The paper does not say which design or process they belong to.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: inductive
+    port: hanger
+    lumped_capacitor: interdigitated
+    lumped_inductor: meander
+    data_location: Fig. 1, Fig. 2
+  fabrication:
+    data_location: Main text p. 4 (fabrication paragraph)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      details: Whether these two were ion milled is not stated.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 200
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 160000.0
+  unit: '1'
+  statistic: mean
+  data_location: Main text pp. 4 to 5
+  uncertainty: 20000.0
+  n: 25
+  conditions:
+    temperature_mK: 200
+  notes: Benchmark average of 25 Design A resonators. The 200 mK is the sample temperature the authors quote, with the fridge
+    base at 80 mK.
+- device: D1
+  quantity: Qi_SP
+  value: 210000.0
+  unit: '1'
+  statistic: max
+  data_location: Main text pp. 4 to 5 and p. 6
+  conditions:
+    temperature_mK: 200
+  notes: Maximum at single-photon power, also the quoted Design A maximum. The 200 mK is the sample temperature the authors
+    quote, with the fridge base at 80 mK.
+- device: D1
+  quantity: Qi_SP
+  value: 160000.0
+  unit: '1'
+  statistic: median
+  data_location: Main text p. 6
+  n: 49
+  conditions:
+    temperature_mK: 200
+  notes: Median of all Design A resonators in the Fig. 4 comparison. The paper does not say whether this count includes
+    the outlier chip. The 200 mK is the sample temperature the authors quote, with the fridge base at 80 mK.
+- device: D1
+  quantity: Qi_HP
+  value: 1000000.0
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 5
+  conditions:
+    photon_number: 100000000.0
+    temperature_mK: 200
+  notes: Typical high-power Qi at an average of 1e8 photons, written as around 1e6 in the paper. The 200 mK is the sample
+    temperature the authors quote, with the fridge base at 80 mK.
+- device: D2
+  quantity: Qi_SP
+  value: 370000.0
+  unit: '1'
+  statistic: max
+  data_location: Main text p. 6, Fig. 4
+  conditions:
+    temperature_mK: 200
+  notes: The 200 mK is the sample temperature the authors quote, with the fridge base at 80 mK.
+- device: D2
+  quantity: Qi_SP
+  value: 280000.0
+  unit: '1'
+  statistic: median
+  data_location: Main text p. 6, Fig. 4
+  n: 73
+  conditions:
+    temperature_mK: 200
+  notes: The 200 mK is the sample temperature the authors quote, with the fridge base at 80 mK.
+- device: D3
+  quantity: Qi_SP
+  value: 500000.0
+  unit: '1'
+  statistic: max
+  data_location: Abstract, main text p. 6, Fig. 4
+  conditions:
+    temperature_mK: 200
+  notes: The 200 mK is the sample temperature the authors quote, with the fridge base at 80 mK.
+- device: D3
+  quantity: Qi_SP
+  value: 380000.0
+  unit: '1'
+  statistic: median
+  data_location: Main text p. 6, Fig. 4
+  n: 28
+  conditions:
+    temperature_mK: 200
+  notes: The 200 mK is the sample temperature the authors quote, with the fridge base at 80 mK.
+- device: D4
+  quantity: Qi_SP
+  value: 50000.0
+  unit: '1'
+  statistic: max
+  data_location: Main text p. 6, Fig. 4
+  conditions:
+    temperature_mK: 200
+  notes: The 200 mK is the sample temperature the authors quote, with the fridge base at 80 mK.
+- device: D4
+  quantity: Qi_SP
+  value: 30000.0
+  unit: '1'
+  statistic: median
+  data_location: Main text p. 6, Fig. 4
+  conditions:
+    temperature_mK: 200
+  notes: The 200 mK is the sample temperature the authors quote, with the fridge base at 80 mK.
+- device: D5
+  quantity: Qi_SP
+  value: 190000.0
+  unit: '1'
+  statistic: max
+  data_location: Main text p. 6, Fig. 4
+  conditions:
+    temperature_mK: 200
+  notes: The 200 mK is the sample temperature the authors quote, with the fridge base at 80 mK.
+- device: D5
+  quantity: Qi_SP
+  value: 80000.0
+  unit: '1'
+  statistic: median
+  data_location: Main text p. 6, Fig. 4
+  conditions:
+    temperature_mK: 200
+  notes: The 200 mK is the sample temperature the authors quote, with the fridge base at 80 mK.
+- device: D6
+  quantity: Qi_SP
+  value: 40000.0
+  unit: '1'
+  statistic: min
+  data_location: Main text p. 5
+  n: 6
+  conditions:
+    temperature_mK: 200
+  notes: Stated range of the excluded chip. The 200 mK is the sample temperature the authors quote, with the fridge base
+    at 80 mK.
+- device: D6
+  quantity: Qi_SP
+  value: 70000.0
+  unit: '1'
+  statistic: max
+  data_location: Main text p. 5
+  n: 6
+  conditions:
+    temperature_mK: 200
+  notes: Stated range of the excluded chip. The 200 mK is the sample temperature the authors quote, with the fridge base
+    at 80 mK.
+series:
+- id: S1
+  device: D7
+  kind: per_device
+  quantity: Qi
+  unit: '1'
+  columns:
+  - label
+  - value
+  points:
+  - - Fig2a
+    - 348000.0
+  - - Fig2b
+    - 41000.0
+  method: text
+  data_location: Fig. 2a,b (fit values printed on the panels)
+  notes: Fit to Eq. 1. Temperature and power of these two traces are not stated.
+- id: S2
+  device: D7
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  columns:
+  - label
+  - value
+  points:
+  - - Fig2a
+    - 43000.0
+  - - Fig2b
+    - 129000.0
+  method: text
+  data_location: Fig. 2a,b (fit values printed on the panels)
+setups:
+- id: W1
+  devices:
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  - D6
+  - D7
+  base_temperature_mK: 80
+  shielding:
+  - magnetic_shield
+  data_location: Main text p. 3 (measurement setup paragraph)
+  details: Four chips cooled together, 24 resonators per cooldown. The sample itself is at about 200 mK per the authors.
+    Some resonators were later remeasured in another fridge with a 15 mK base. The text gives the MXC output parts without
+    their order, so the switch is listed first only because it selects the chip. The 700 mK stage is mapped to still.
+  lines:
+  - role: input
+    label: Input
+    stated_attenuation_dB: 50
+    details: Input line attenuators total 50 dB as stated, stages not given. A passive 4-way microwave splitter excites
+      all four chips at once.
+    parts:
+    - stage: not_stated
+      part: attenuator
+      details: Total only, see stated_attenuation_dB.
+    - stage: not_stated
+      part: other
+      details: Passive 4-way microwave splitter feeding the four chips.
+  - role: output
+    label: Output
+    parts:
+    - stage: mxc
+      part: switch
+      model: Radiall R573423600
+      details: Selects which of the 4 chips is measured.
+    - stage: mxc
+      part: isolator
+      count: 2
+      model: Pamtech 4-8 GHz
+    - stage: still
+      part: lowpass_filter
+      cutoff_GHz: 12.0
+      details: On the 700 mK stage.
+    - stage: 4K
+      part: hemt
+      model: Caltech
+pending_figures:
+- figure: Fig. 3
+  what: Printed table of percent changes in Qi (relative to the 160,000 Design A average) for the 24 mutant resonators
+    (gC, gL, gR, w, Z0 variants), not stored because no vocabulary quantity takes a signed percent change of Qi and the
+    absolute mutant Qi would have to be computed
+- figure: Fig. 4
+  what: Histograms of single-photon Qi for Designs A, B, C with ion mill and A, B without

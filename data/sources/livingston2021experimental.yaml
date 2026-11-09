@@ -1,0 +1,312 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: livingston2021experimental
+institution: University of California, Berkeley
+key_variable: Continuous three-qubit bit-flip code with direct joint-resonator parity measurements and FPGA feedback
+curation:
+  source_read: arXiv PDF 2107.11398v1 (sha256 24eef5da), full text with Methods, Supplementary Materials A to E and Extended Data Figs. 1 to 3
+  source_version: arXiv:2107.11398v1
+  tier: B
+  curated_by: Claude (intake labs wave2 12)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 5.182
+  freq_GHz_max: 5.392
+  n_devices: 3
+  notes: >-
+    Three transmons in a line, Q0 and Q1 sharing readout resonator R0 and Q1 and Q2 sharing R1, each resonator giving the
+    two qubits the same dispersive shift so that its reflection measures their ZZ parity. Q1 is fixed frequency, Q0 and Q2
+    are tunable over 260 and 220 MHz. The bare qubits relax in 20 to 24 us, while the logical computational states under
+    continuous correction decay in 32 to 66 us depending on the parity subspace (Extended Data Fig. 3 fits 38.0, 66.3,
+    59.5 and 32.9 us for states 011, 101, 110 and 111), 2.7 times the bare value at best. Error detection efficiencies
+    90, 86 and 91 percent for flips on Q0, Q1, Q2, dark-count rates 3.4, 1.0 and 4.0 per ms, and estimated thermal
+    excitation rates 1.8, 1.0 and 2.0 per ms. Q0 and Q2 switch between two frequencies about 80 kHz apart on 0.1 to 10 s
+    time scales, so data were heralded on the frequency state. Measurement quantum efficiency 0.62 (R0) and 0.56 (R1).
+  sub_devices:
+  - label: Q0
+  - label: Q1
+  - label: Q2
+  qubit:
+    tunability: mixed
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: reflection
+    qubits_per_resonator: 2
+    coupler: bus_resonator
+    drive_line: dedicated
+    flux_bias: global_coil
+    details: Each meandered CPW readout resonator sits between two qubits and also acts as their coupler. Each resonator has
+      its own port, measured in reflection through circulators. Each qubit has its own control line (Extended Data Fig. 1).
+      Q0 and Q2 are tuned with off-chip superconducting coils. Static ZZ coupling is set by the shared resonators.
+    data_location: Fig. 1b micrograph, Methods (Design and fabrication, Measurement setup), Extended Data Fig. 1
+  fabrication:
+    data_location: Methods (Design and fabrication)
+    substrate:
+      material: si
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 200
+    patterning:
+      etch: reactive_ion
+      details: Resonators, transmission lines and qubit capacitors defined by reactive ion etching of the Nb.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      bandage: true
+      details: Bridge-free Manhattan junctions connected galvanically to the capacitor pads with a bandage process.
+    packaging:
+      wirebonded: true
+      magnetic_shield: true
+      details: Wire bonds join the ground planes across resonators and bus lines. Sample box inside a copper shield and a
+        Cryoperm shield (Extended Data Fig. 1).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q0, 5355]
+  - [Q1, 5182]
+  - [Q2, 5392]
+  method: table
+  data_location: Supplementary Table I
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q0, 307]
+  - [Q1, 310]
+  - [Q2, 310]
+  method: table
+  data_location: Supplementary Table I
+  notes: Printed as positive magnitudes without a sign convention.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: typical
+  columns: [label, value]
+  points:
+  - [Q0, 22]
+  - [Q1, 23]
+  - [Q2, 23]
+  method: table
+  data_location: Supplementary Table I
+  notes: The table is introduced as typical qubit lifetimes.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: typical
+  columns: [label, value]
+  points:
+  - [Q0, 18]
+  - [Q1, 26]
+  - [Q2, 20]
+  method: table
+  data_location: Supplementary Table I
+  notes: Printed as T2*.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: typical
+  columns: [label, value]
+  points:
+  - [Q0, 31]
+  - [Q1, 31]
+  - [Q2, 35]
+  method: table
+  data_location: Supplementary Table I
+  notes: Printed as T2echo.
+measurements:
+- device: D1
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: min
+  labels: [Q0, Q1, Q2]
+  data_location: Main text p. 3
+  notes: Low end of the bare-qubit T1 range.
+- device: D1
+  quantity: T1
+  value: 24
+  unit: us
+  statistic: max
+  labels: [Q0, Q1, Q2]
+  data_location: Main text p. 3, Extended Data Fig. 3 caption
+  notes: High end of the bare-qubit T1 range, the bare lifetime drawn in Extended Data Fig. 3.
+- device: D1
+  quantity: zz
+  value: 0.49
+  unit: MHz
+  statistic: single
+  labels: [Q0, Q1]
+  data_location: Main text p. 4
+  notes: beta_01 in H_ZZ = (1/2) sum over i not j of beta_ij Z_i Z_j, from Ramsey with the partner in g or e.
+- device: D1
+  quantity: zz
+  value: 1.05
+  unit: MHz
+  statistic: single
+  labels: [Q1, Q2]
+  data_location: Main text p. 4
+  notes: beta_12, same convention.
+- device: D1
+  quantity: zz
+  value: 2
+  unit: kHz
+  statistic: bound
+  qualifier: '<'
+  labels: [Q0, Q2]
+  data_location: Main text p. 4
+  notes: beta_02, the non-neighbouring pair.
+- device: D1
+  quantity: f_readout
+  value: 6314
+  unit: MHz
+  statistic: single
+  labels: [Q0, Q1]
+  data_location: Supplementary Table II
+  notes: Resonator R0, shared by Q0 and Q1.
+- device: D1
+  quantity: f_readout
+  value: 6405
+  unit: MHz
+  statistic: single
+  labels: [Q1, Q2]
+  data_location: Supplementary Table II
+  notes: Resonator R1, shared by Q1 and Q2.
+- device: D1
+  quantity: kappa
+  value: 636
+  unit: kHz
+  statistic: single
+  labels: [Q0, Q1]
+  data_location: Supplementary Table II, main text p. 1
+  notes: Resonator R0.
+- device: D1
+  quantity: kappa
+  value: 810
+  unit: kHz
+  statistic: single
+  labels: [Q1, Q2]
+  data_location: Supplementary Table II, main text p. 1
+  notes: Resonator R1.
+- device: D1
+  quantity: chi
+  value: 2.02
+  unit: MHz
+  statistic: single
+  labels: [Q0, Q1]
+  data_location: Supplementary Table II, main text p. 1
+  notes: Resonator R0, the same shift for both of its qubits. The supplement writes the resonator detuning as chi times the
+    sum of the two Z operators, so the odd and even resonances sit 2 chi apart, which is the chi convention. Printed unsigned.
+- device: D1
+  quantity: chi
+  value: 2.34
+  unit: MHz
+  statistic: single
+  labels: [Q1, Q2]
+  data_location: Supplementary Table II, main text p. 1
+  notes: Resonator R1, same convention.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 10
+  shielding: [cryoperm, other]
+  data_location: Methods (Measurement setup), Extended Data Fig. 1
+  details: Plates drawn at 55 K, 4 K, 700 mK, 100 mK and 10 mK. Each part is assigned to the plate it is drawn on, with
+    700 mK entered as still and 100 mK as cold_plate. Parts drawn below the 10 mK plate (circulators, isolators, JPAs,
+    TWPA, IR filters next to the sample box) are entered as mxc. The sample sits in a copper shield inside a Cryoperm
+    shield. Two JPAs with Dolan junctions, flux pumped at twice their resonance and operated in reflection with off-chip
+    coils, then two LNF 4-8 HEMTs. Only the R0 chain has a TWPA, so that its JPA runs at lower gain. Readout chains are
+    combined at room temperature.
+  lines:
+  - role: drive
+    label: Q0, Q1, Q2 drive
+    count: 3
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter}
+  - role: readout_input
+    label: R0 and R1 input
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: still, part: ir_filter}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10, count: 2}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: circulator, details: '4-8 GHz, routes the reflected signal from the resonator to the JPA'}
+  - role: pump
+    label: JPA pump
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: bandpass_filter, details: 14.5 GHz band-pass}
+    - {stage: mxc, part: attenuator, dB: 3}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Joins the pump to the R0 output ahead of the TWPA}
+  - role: output
+    label: R0 output
+    parts:
+    - {stage: mxc, part: circulator, details: Shared with the R0 input}
+    - {stage: mxc, part: circulator, details: JPA port}
+    - {stage: mxc, part: jpa, details: Flux-pumped JPA in reflection}
+    - {stage: mxc, part: isolator, count: 2, details: 4-10.5 GHz double isolator}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: K&L}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: isolator, count: 2, details: 4-10.5 GHz double isolator}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: 4K, part: hemt, model: LNF 4-8}
+  - role: output
+    label: R1 output
+    parts:
+    - {stage: mxc, part: circulator, details: Shared with the R1 input}
+    - {stage: mxc, part: circulator, details: JPA port}
+    - {stage: mxc, part: jpa, details: Flux-pumped JPA in reflection}
+    - {stage: mxc, part: isolator, count: 2, details: 4-10.5 GHz double isolator}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: 4K, part: hemt, model: LNF 4-8}
+  - role: flux
+    label: DC coils
+    count: 2
+    details: Twisted-pair DC lines to superconducting coils on the sample box. A short copper wire across each coil's leads
+      forms an RL filter below 1 Hz.
+    parts:
+    - {stage: sample, part: other, details: Resistive copper jumper across the coil leads}
+pending_figures:
+- {figure: Extended Data Fig. 3, what: Population decay of the four logical parity subspaces with and without feedback}
+- {figure: Fig. 3a, what: Histogram of time from an induced flip to the correction pulse for each qubit}
+- {figure: Fig. 4, what: State distinguishability and relative logical coherence under parity measurement}

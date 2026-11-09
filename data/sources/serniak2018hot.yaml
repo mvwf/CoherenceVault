@@ -1,0 +1,183 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: serniak2018hot
+institution: Yale University
+key_variable: Correlating charge-parity switches with qubit transitions in offset-charge-sensitive 3D transmons
+curation:
+  source_read: arXiv v3 PDF downloaded from arxiv.org to work/w1 (sha256 34a0e774, 12 pages, stamp arXiv:1803.00476v3),
+    main text and Supplemental Material with Table S1, page 8 (Fig. S1) rendered
+  source_version: arXiv:1803.00476v3
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle evaporation
+  freq_GHz_min: 4.255
+  freq_GHz_max: 4.400
+  n_devices: 2
+  notes: Two offset-charge-sensitive transmons (samples A and B, separate cooldowns under nominally identical conditions)
+    in a superconducting Al 3D readout cavity. Sample A has EJ/EC = 23 and a maximum even-odd splitting 2 delta f01 of
+    3.18 MHz (4.96 MHz for B, no vocabulary entry). Repeated Ramsey-based parity mapping every 10 us gives the
+    parity-switching time TP of 77 +/- 1 us (A) and 96 +/- 1 us (B), with a parity-mapping fidelity of 0.91. Fits of the
+    conditioned transition probabilities give, for A, 1/Gamma10^eo = 447 +/- 7 us, 1/Gamma01^eo = 400 +/- 5 us,
+    1/Gamma10^ee = 182 +/- 1 us and 1/Gamma01^ee = 6500 +/- 900 us, and parity switching without a qubit transition of
+    110 +/- 1 us (from g) and 77 +/- 1 us (from e). For B the same rates are 920 +/- 80, 400 +/- 10, 61 +/- 1, 10000 +/-
+    4000, 135 +/- 2 and 92 +/- 2 us. The paper's quasiparticle-limited T1 is 211 +/- 3 us (A) and 278 +/- 8 us (B),
+    against 177 +/- 2 us and 61 +/- 1 us from all other losses. Quasiparticles cause 29 percent (A) of relaxation and 94
+    percent of excitation events, and the ratio of QP-induced excitation to relaxation (1.12 for A) implies a negative
+    effective QP temperature of about -2 K. Above about 140 mK all parity-switching rates rise. These inverse rates are
+    left in notes because they are reported as times for single channels, not as T1. The superconducting gap used is 205
+    ueV.
+  sub_devices:
+  - {label: A, attributes: {mode_freq_GHz: 4.400, ej_ec: 23}, notes: Device of the main text}
+  - {label: B, attributes: {mode_freq_GHz: 4.255}, notes: 'Measured in a separate cooldown, temperature dependence not studied'}
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_port: reflection
+    regime: Offset-charge sensitive, EJ/EC = 23 for sample A
+    details: Chips mounted in a superconducting Al 3D rectangular readout cavity, measured dispersively in reflection
+      through a circulator, the cavity's second port terminated through a Marki 9.05 GHz band-pass filter into 50 Ohm
+      (Fig. S1). Readout fidelity about 0.97 in 3.84 us with about 3 photons, using a JPC.
+    data_location: Main text p. 2, Supplemental Material (experimental setup), Fig. S1
+  fabrication:
+    data_location: Supplemental Material (device fabrication)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Vistec EBPG 5000+ at 100 keV, Plassys UMS300 evaporator
+      details: Bilayer of Microposit A4 PMMA and EL13 PMMA-MAA, bridge-free junction mask. Junction electrodes of 20 and
+        30 nm Al evaporated at +/-20 degrees. Oxidation not stated.
+    packaging:
+      enclosure: Superconducting Al 3D rectangular readout cavity on a copper bracket (brass screws, molybdenum washers),
+        with a copper braid to the mixing chamber
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Transmon in its own Cryoperm shield, separate from the JPC, with no strongly magnetic materials inside. A
+        copper plate coated with carbon black in Stycast inside the shield absorbs stray photons.
+measurements:
+- device: D1
+  quantity: T1
+  value: 95
+  unit: us
+  statistic: mean
+  labels: [A]
+  data_location: Main text p. 2
+  conditions: {temperature_mK: 20, freq_GHz: 4.400}
+  notes: Average measured relaxation time of sample A (Table S1 gives 95 +/- 5 us from free decay).
+- device: D1
+  quantity: T_eff
+  value: 160
+  unit: mK
+  statistic: single
+  labels: [A]
+  data_location: Main text p. 2
+  conditions: {temperature_mK: 20}
+  notes: Effective qubit temperature from the equilibrium ground-state population of 0.74.
+- device: D1
+  quantity: x_qp
+  value: 1.0e-7
+  unit: '1'
+  statistic: fit_parameter
+  qualifier: '~'
+  labels: [A]
+  data_location: Main text p. 4, Fig. 5b caption
+  notes: Nonequilibrium quasiparticle density from a fit of the temperature dependence of the QP-induced relaxation rate,
+    assuming thermal plus constant nonequilibrium populations.
+- device: D1
+  quantity: f_readout
+  value: 9.204
+  unit: GHz
+  statistic: reported
+  data_location: Supplemental Material (experimental setup)
+- device: D1
+  quantity: kappa
+  value: 1.8
+  unit: MHz
+  statistic: reported
+  data_location: Supplemental Material (experimental setup)
+- device: D1
+  quantity: chi
+  value: 3.8
+  unit: MHz
+  statistic: reported
+  data_location: Supplemental Material (experimental setup)
+  notes: Printed as chi_qr/2pi = 3.8 MHz without a Hamiltonian convention, so it may be the full shift. Not said for which
+    sample.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[A, 95, 5], [B, 44, 2]]
+  method: table
+  data_location: Supplemental Table S1
+  conditions: {temperature_mK: 20}
+  notes: Free-decay T1, independent of the parity-correlation experiment.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: mean
+  columns: [label, value]
+  points: [[A, 4.400], [B, 4.255]]
+  method: table
+  data_location: Supplemental Table S1
+  notes: Average over the two charge-parity branches.
+pending_figures:
+- {figure: Fig. 3, what: Power spectrum of charge-parity fluctuations with Lorentzian fit}
+- {figure: Fig. 4, what: Conditioned transition probabilities and parity autocorrelations against delay}
+- {figure: Fig. 5, what: Parity-switching rates and QP-induced relaxation against mixing-chamber temperature}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  shielding: [cryoperm, ir_shield]
+  data_location: Supplemental Material (experimental setup), Fig. S1
+  details: Dilution refrigerator at 20 mK. Transmon and JPC each in a Cryoperm shield. The JPC is fed through a Krytar 180
+    degree hybrid. The cavity's second port goes through a Marki 9.05 GHz band-pass filter to a 50 Ohm load at the mixing
+    chamber. Input and output share Pamtech circulators at the mixing chamber.
+  lines:
+  - role: input
+    label: input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: circulator, model: Pamtech}
+  - role: pump
+    label: JPC pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: other, model: Krytar 180 degree hybrid}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: circulator, count: 2, model: Pamtech}
+    - {stage: mxc, part: jpa, details: JPC reached through the second circulator and the hybrid}
+    - {stage: mxc, part: lowpass_filter, model: K&L}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: isolator, count: 2, model: Pamtech}
+    - {stage: 4K, part: hemt, model: 'LNF 4-16 GHz'}

@@ -1,0 +1,115 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chow2008randomized
+institution: Yale University
+key_variable: Single-qubit gate error of a transmon by double pi pulse, process tomography and randomized benchmarking
+curation:
+  source_read: arXiv v1 PDF (sha256 67c409cc) downloaded from arxiv.org, full text (4 pages) and supplementary material
+    (2 pages), Table I read from the text layer
+  source_version: arXiv:0811.4387v1
+  tier: B
+  curated_by: Claude (intake labs resume 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 1
+  freq_GHz_min: 5.96
+  freq_GHz_max: 5.96
+  notes: One transmon coupled to a coplanar waveguide resonator (circuit QED), operated about 1.5 GHz below its flux sweet
+    spot. The paper states the coupling as g0/pi = 94.4 MHz (written with pi, not 2 pi), which is left out because the
+    vocabulary stores g/2pi and the value would need a conversion. Measurement fidelity in this experiment was about 5
+    percent (readout not optimized). The supplement gives the drive carrier at 5.95 GHz. Gate errors from the double pi
+    pulse (0.7 +- 0.4 percent), process tomography (2.4, 2.6, 2.2 percent) and randomized benchmarking (1.1 +- 0.3 percent
+    per gate at sigma 3 ns, optimum gate length 20 ns) are stated as errors, which have no vocabulary quantity, so only the
+    process fidelities stated as fidelities are stored.
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    details: Transmon in a coplanar waveguide resonator, sample fabrication and measurement similar to earlier Yale
+      circuit QED work (Refs. 13, 14, 18 of the paper). Detuned from the flux sweet spot, so the qubit is flux tunable.
+      Gaussian drive pulses with sigma 1 to 12 ns truncated at 2 sigma, with an 8 ns buffer.
+    data_location: Main text p. 2 (sample paragraph)
+  fabrication:
+    data_location: Main text p. 2 (sample paragraph)
+    notes: The paper says the fabrication follows Refs. 13, 14 and 18 (Schreier 2008, Houck 2008, Majer 2007) and gives no
+      process of its own.
+measurements:
+- device: D1
+  quantity: T1
+  value: 2.2
+  unit: us
+  statistic: reported
+  data_location: Main text p. 2 (sample paragraph)
+  conditions: {freq_GHz: 5.96}
+- device: D1
+  quantity: T2R
+  value: 1.3
+  unit: us
+  statistic: reported
+  data_location: Main text p. 2 (sample paragraph)
+  conditions: {freq_GHz: 5.96}
+  notes: Stated as T2*.
+- device: D1
+  quantity: f01
+  value: 5.96
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 2 (sample paragraph)
+  notes: About 1.5 GHz detuned from the flux sweet spot.
+- device: D1
+  quantity: f_readout
+  value: 6.92
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 2 (sample paragraph)
+- device: D1
+  quantity: kappa
+  value: 300
+  unit: kHz
+  statistic: reported
+  data_location: Main text p. 2 (sample paragraph)
+  notes: Resonator photon decay rate kappa/2pi.
+- device: D1
+  quantity: EC
+  value: 340
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 2 (sample paragraph)
+  notes: Qubit charging energy EC/2pi as stated.
+- device: D1
+  quantity: F1Q
+  value: 96
+  unit: percent
+  statistic: single
+  uncertainty: 1
+  data_location: Main text p. 3 (process tomography paragraph), Fig. 2a
+  notes: Process fidelity Fp = Tr(chi_ideal chi) from quantum process tomography of the identity process, sigma 2 ns,
+    printed as 0.96 +- 0.01. This is a process fidelity, not an average gate fidelity, and includes preparation and
+    measurement errors.
+- device: D1
+  quantity: F1Q
+  value: 95
+  unit: percent
+  statistic: single
+  uncertainty: 1
+  data_location: Main text p. 3 (process tomography paragraph), Fig. 2b
+  notes: Process fidelity Fp from quantum process tomography of Rx(pi/2), sigma 2 ns, printed as 0.95 +- 0.01. Process
+    fidelity, not average gate fidelity.
+- device: D1
+  quantity: F1Q
+  value: 95
+  unit: percent
+  statistic: single
+  uncertainty: 1
+  data_location: Main text p. 3 (process tomography paragraph), Fig. 2c
+  notes: Process fidelity Fp from quantum process tomography of Ry(pi/2), sigma 2 ns, printed as 0.95 +- 0.01. Process
+    fidelity, not average gate fidelity.
+pending_figures:
+- {figure: Fig. 1a, what: Excited-state population after two pi pulses vs separation time with relaxation and dephasing simulation}
+- {figure: Fig. 3, what: Gate error from process tomography vs total pulse length for the identity, Rx(pi/2) and Ry(pi/2)}
+- {figure: Fig. 4a, what: Randomized benchmarking sequence fidelity vs number of computational gates at sigma 3 ns}
+- {figure: Fig. 4b, what: Average error per gate vs total gate length (experiment and theory)}

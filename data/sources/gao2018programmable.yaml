@@ -1,0 +1,228 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: gao2018programmable
+institution: Yale University
+key_variable: RF-driven bilinear coupling (beamsplitter) between two detuned 3D coaxial cavity memories through a Y-shaped
+  transmon
+curation:
+  source_read: arXiv PDF v3 (the newest arXiv version, 16 pages), main text and supplement, Tables S1 and S2 and Fig. S8
+    rendered and checked. Copy left by an earlier worker in the scratch folder (sha256 e6f58890), library not reachable.
+    The published PRX version is openly licensed but was not available here, so numbers are from arXiv v3
+  source_version: arXiv:1802.08510v3
+  tier: B
+  curated_by: Claude (intake labs resume 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D, transmons on sapphire chips in tunnels of a 4N Al block holding two coaxial cavities
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  n_devices: 2
+  freq_GHz_min: 4.989
+  freq_GHz_max: 5.901
+  sub_devices:
+  - label: qA
+    notes: Ancilla coupled only to Alice, used for fast single-cavity manipulation and the differential phase shifts, read
+      out through stripline RA at 7.724 GHz.
+  - label: qC
+    attributes: {geometry: Y-shaped antenna reaching into both cavities, junction_config: single_junction}
+    notes: Y-shaped transmon coupled to both cavities whose single junction provides the four-wave mixing for the
+      beamsplitter, also the meter of the joint photon number. Read out through stripline RC at 8.062 GHz.
+  notes: The coherence values are stated as ranges or single values because the device fluctuates, and the paper attributes
+    the low T2 of qA and qC to low-frequency mechanical vibrations. The excitation probability of qC after one beamsplitter
+    rises from 0.6 to 2 percent with drive strength. This package extends the device of the earlier two-cavity cat
+    experiment, with extra tunnels for individual ancillae. A third tunnel can hold another ancilla that is not used here.
+  qubit:
+    capacitor_geometry: 3d_antenna
+    readout: planar_resonator
+    readout_resonator: stripline
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    details: Each transmon chip carries a strip of the junction tri-layer film that forms a hybrid planar-3D lambda/2 stripline
+      with the tunnel wall, capacitively coupled to the transmon. The antenna protrudes into the cavities to set the
+      capacitive coupling. Fig. S8 draws separate input and output couplers on each readout. The beamsplitter drives enter
+      through the drive port of qC.
+    data_location: Supplement (Device architecture and system parameters), Fig. S1, Fig. S8
+  fabrication:
+    data_location: Supplement (Device architecture and system parameters)
+    substrate:
+      material: sapphire
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: Electron-beam lithography and the standard shadow-mask evaporation. The stripline strip is deposited in the same
+        process.
+    packaging:
+      enclosure: Tunnels in a single block of 4N aluminum that holds the two cavities, transmons and readout striplines
+      enclosure_material: al
+      magnetic_shield: true
+      details: Cryoperm magnetic shield on the base plate of a dilution refrigerator at about 15 mK.
+- id: D2
+  type: cavity_3d
+  architecture: 3D coaxial transmission line cavities, shorted at one end and open at the other through a narrow circular waveguide
+  base_metal: Al (bulk, 4N)
+  n_devices: 2
+  freq_GHz_min: 5.554
+  freq_GHz_max: 6.543
+  sub_devices:
+  - {label: Alice, attributes: {mode_freq_GHz: 5.554}, notes: 'Coaxial line length 4.8 mm'}
+  - {label: Bob, attributes: {mode_freq_GHz: 6.543}, notes: 'Coaxial line length 5.6 mm'}
+  notes: The two bosonic memories, detuned by about 1 GHz to keep the residual cross-Kerr (at most about 1 kHz) small.
+    Self-Kerr 4 kHz (Alice) and 2 kHz (Bob) from Table S1 have no vocabulary quantity and are not stored. The engineered
+    bilinear coupling reached g/2pi 34 kHz (beamsplitter in about 3.6 us) in Fig. 2b, where a single excitation shows an
+    effective relaxation time of about 400 us and dephasing time of about 800 us, consistent with the separately measured
+    cavity coherence, and the paper infers about 1 percent beamsplitter infidelity. HOM contrast 98 +/- 1 percent. These
+    are kept here because they describe the driven pair rather than one cavity.
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Coaxial transmission line cavities shorted at one end and open through a narrow circular waveguide at the other,
+      with lengths 4.8 and 5.6 mm. An elliptical tunnel between them holds the qC chip. Each mode couples to the fridge lines
+      through standard SMA couplers.
+    data_location: Supplement (Device architecture and system parameters), Fig. S1
+  fabrication:
+    data_location: Supplement (Device architecture and system parameters)
+    base_film:
+      material: Al
+      details: Cavities machined in a single block of high-purity 4N aluminum.
+    post_treatment:
+      steps: [other]
+      details: The package is chemically etched after machining, chemistry not given.
+    packaging:
+      enclosure: Single 4N Al block
+      enclosure_material: al
+      magnetic_shield: true
+measurements:
+- {device: D1, quantity: T1, value: 70, unit: us, statistic: reported, labels: [qA], data_location: Table S2, conditions: {temperature_mK: 15, freq_GHz: 4.989}}
+- {device: D1, quantity: T2, value: 15, unit: us, statistic: min, labels: [qA], data_location: Table S2, conditions: {temperature_mK: 15}, notes: 'Table S2 column T2, listed next to a separate echo column, protocol not stated (probably Ramsey).'}
+- {device: D1, quantity: T2, value: 20, unit: us, statistic: max, labels: [qA], data_location: Table S2, conditions: {temperature_mK: 15}}
+- {device: D1, quantity: T2E, value: 30, unit: us, statistic: min, labels: [qA], data_location: Table S2, conditions: {temperature_mK: 15}}
+- {device: D1, quantity: T2E, value: 40, unit: us, statistic: max, labels: [qA], data_location: Table S2, conditions: {temperature_mK: 15}}
+- {device: D1, quantity: T1, value: 50, unit: us, statistic: reported, labels: [qC], data_location: Table S2, conditions: {temperature_mK: 15, freq_GHz: 5.901}}
+- {device: D1, quantity: T2, value: 10, unit: us, statistic: min, labels: [qC], data_location: Table S2, conditions: {temperature_mK: 15}, notes: Protocol not stated.}
+- {device: D1, quantity: T2, value: 15, unit: us, statistic: max, labels: [qC], data_location: Table S2, conditions: {temperature_mK: 15}}
+- {device: D1, quantity: T2E, value: 25, unit: us, statistic: min, labels: [qC], data_location: Table S2, conditions: {temperature_mK: 15}}
+- {device: D1, quantity: T2E, value: 40, unit: us, statistic: max, labels: [qC], data_location: Table S2, conditions: {temperature_mK: 15}}
+- {device: D1, quantity: P_excited, value: 2, unit: percent, statistic: min, labels: [qA, qC], data_location: Table S2, notes: 'Thermal population, stated as 2 to 3 percent for each transmon.'}
+- {device: D1, quantity: P_excited, value: 3, unit: percent, statistic: max, labels: [qA, qC], data_location: Table S2}
+- {device: D1, quantity: two_chi, value: 1.01, unit: MHz, statistic: single, labels: [qA], data_location: Table S1, notes: 'Dispersive coupling between qA and Alice. Stored as two_chi because the qubit frequency moves by chi per cavity photon (main text and supplement expression for omega_ge with n photons). Printed unsigned.'}
+- {device: D1, quantity: two_chi, value: 0.62, unit: MHz, statistic: single, labels: [qC], data_location: Table S1, notes: 'chi_ac, dispersive coupling between qC and Alice, same convention.'}
+- {device: D1, quantity: two_chi, value: 0.26, unit: MHz, statistic: single, labels: [qC], data_location: Table S1, notes: 'chi_bc, dispersive coupling between qC and Bob, same convention.'}
+- {device: D2, quantity: T1, value: 400, unit: us, statistic: min, labels: [Alice, Bob], data_location: Table S2, conditions: {temperature_mK: 15}, notes: 'Stated as 400 to 500 us for each cavity.'}
+- {device: D2, quantity: T1, value: 500, unit: us, statistic: max, labels: [Alice, Bob], data_location: Table S2, conditions: {temperature_mK: 15}}
+- {device: D2, quantity: T2, value: 400, unit: us, statistic: min, labels: [Alice, Bob], data_location: Table S2, conditions: {temperature_mK: 15}, notes: 'Stated as 400 to 600 us for each cavity, protocol not stated.'}
+- {device: D2, quantity: T2, value: 600, unit: us, statistic: max, labels: [Alice, Bob], data_location: Table S2, conditions: {temperature_mK: 15}}
+- {device: D2, quantity: P_excited, value: 1, unit: percent, statistic: bound, qualifier: '<', labels: [Alice, Bob], data_location: Table S2, notes: Thermal population of each cavity.}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], points: [[qA, 4.989], [qC, 5.901]], method: table, data_location: Table S1}
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points: [[qA, 185], [qC, 74]]
+  method: table
+  data_location: Table S1
+  notes: Diagonal (self) nonlinearity entries of Table S1, printed as bare magnitudes without a sign.
+- {id: S3, device: D1, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], points: [[qA, 7.724], [qC, 8.062]], method: table, data_location: Table S1, notes: Frequencies of the readout striplines RA and RC.}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  columns: [label, value]
+  points: [[qA, 1.2], [qC, 1.1]]
+  method: table
+  data_location: Table S1
+  notes: Dispersive coupling of each transmon to its own readout stripline (qA with RA, qC with RC), same convention as the
+    cavity values, printed unsigned.
+- {id: S5, device: D2, kind: per_device, quantity: f_res, unit: GHz, columns: [label, value], points: [[Alice, 5.554], [Bob, 6.543]], method: table, data_location: Table S1}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 15
+  shielding: [cryoperm, ir_shield]
+  data_location: Supplement (Experiment wiring), Fig. S8
+  details: Fig. S8 draws a 4 K stage and a 15 mK base stage (stored as mxc). Parts inside the grey box around the package
+    are stored at the sample stage. The two readout chains (RA for qA, RC for qC) are identical and stored once with count
+    2, as are the two JPC pump lines and the two JPC diagnostic lines. The beamsplitter drives are combined and band-pass
+    filtered at room temperature (noise near qC suppressed by at least 50 dB), go down a dedicated line with a custom 10 dB
+    reflective attenuator at base, and join the qC input through a directional coupler with 6 dB insertion loss. Room
+    temperature amplifiers are ZVE on the inputs and MTQ on the outputs, and fast switches gate every input line.
+  lines:
+  - role: input
+    label: qA and RA input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: Ecco}
+    - {stage: sample, part: ir_filter, details: Ecco}
+  - role: drive
+    label: Alice
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: Ecco}
+    - {stage: sample, part: ir_filter, details: Ecco}
+  - role: drive
+    label: Bob
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: Ecco}
+    - {stage: sample, part: ir_filter, details: Ecco}
+  - role: input
+    label: qC and RC input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: directional_coupler, details: 'Joins the beamsplitter drive line, 6 dB insertion loss stated in the text'}
+    - {stage: mxc, part: ir_filter, details: Ecco}
+    - {stage: sample, part: ir_filter, details: Ecco}
+  - role: pump
+    label: Beamsplitter drives
+    parts:
+    - {stage: room_temperature, part: bandpass_filter, details: BPF after combining the two drive tones}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 10, details: Custom reflective attenuator that sends most of the power back to warmer stages}
+    - {stage: mxc, part: directional_coupler, details: 'Into the coupled port, joining the qC input line'}
+  - role: pump
+    label: JPC pump
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: ir_filter, details: Ecco}
+  - role: other
+    label: JPC diag.
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 50}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: Ecco}
+    - {stage: mxc, part: circulator, details: Enters the JPC signal path}
+  - role: output
+    label: RA and RC output
+    count: 2
+    parts:
+    - {stage: sample, part: ir_filter, details: Ecco}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: circulator, count: 2, details: Route the signal to and from the JPC signal port}
+    - {stage: mxc, part: jpa, details: Josephson parametric converter}
+    - {stage: mxc, part: isolator, count: 2, details: Circulators drawn with terminated ports}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: MTQ}
+pending_figures:
+- {figure: Fig. 2c, what: Engineered coupling g versus drive amplitude product with theory}
+- {figure: Fig. 2d, what: Beamsplitter infidelity versus drive amplitude product}
+- {figure: Fig. S3, what: Effective relaxation and dephasing times of a single excitation under the beamsplitter and qC excitation versus drive}
+- {figure: Fig. 3, what: HOM interference populations versus beamsplitter time}

@@ -1,0 +1,257 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: ni2022beating
+institution: Southern University of Science and Technology (Shenzhen)
+key_variable: Binomial-code QEC in a 3D coaxial Al storage cavity with a Ta transmon ancilla, beyond break-even
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org (sha256 063dceab, 20 pages, stamp arXiv:2211.09319v2), main text,
+    Methods and Supplementary Information; Table S1 and Fig. S1 rendered
+  source_version: arXiv:2211.09319v2
+  tier: B
+  curated_by: Claude (intake labs resume 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: double angle
+  freq_GHz_min: 4.962
+  freq_GHz_max: 4.962
+  n_devices: 1
+  notes: Ancilla transmon of a hybrid 3D-planar device, in a tunnel of the storage cavity block, with a stripline readout
+    resonator and a stripline Purcell filter on the same chip. Pure dephasing time 968 us. Readout of about 600 ns gives
+    average fidelity 0.993 (0.998 g, 0.988 e) and QNDness 0.985. Parity detection errors are 1.1% (code space) and 2.5%
+    (error space). Logical results are process-fidelity decay times, kept here because no vocabulary quantity fits. Two-
+    layer QEC reaches 805 +- 18 us and one-layer 755 +- 9 us, against 694 +- 10 us for the Fock 0/1 break-even encoding,
+    273 +- 2 us for the uncorrected binomial code and 91 +- 1 us for the uncorrected transmon (Fig. 3e, Table I).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: planar_resonator
+    readout_resonator: stripline
+    readout_coupling: capacitive
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_port: inline_transmission
+    details: Two antenna pads couple the transmon to the storage cavity mode and to the stripline readout resonator. Readout
+      and Purcell filter are quasi-planar half-wave lines formed by Ta strips on the chip and the tunnel wall, with wiggles to
+      save space. Readout is measured in transmission. In Fig. S1 the ancilla drive enters through a circulator on the
+      output side. Qubit-readout coupling type taken from the antenna-pad description.
+    data_location: Methods (Experimental device and setup), Supplement Sec. I A, Fig. S1
+  fabrication:
+    data_location: Methods (Experimental device and setup), Supplement Sec. I A
+    substrate:
+      material: sapphire
+    base_film:
+      material: Ta
+      phase: alpha
+      details: Antenna pads and readout striplines are thin-film BCC alpha tantalum following refs. 37 and 38. Deposition
+        details not given.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      details: Single Al/AlOx/Al trilayer junction by double-angle evaporation.
+    packaging:
+      enclosure: Single block of 5N5 (99.9995%) aluminum machined into the coaxial storage cavity and the chip tunnel,
+        chemically etched
+      enclosure_material: al
+      magnetic_shield: true
+- id: D2
+  type: cavity_3d
+  architecture: 3D
+  base_metal: Al (5N5)
+  freq_GHz_min: 6.532
+  freq_GHz_max: 6.532
+  n_devices: 1
+  notes: Storage cavity holding the binomial code. Pure dephasing time 4389 us, thermal population 0.6%. Self-Kerr Kc/2pi =
+    9.7 kHz with a higher-order term of 0.32 kHz, and a higher-order qubit-cavity cross-Kerr of 5.41 kHz (no vocabulary
+    quantities).
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Cylindrical re-entrant quarter-wave coaxial stub cavity machined from one block of 5N5 Al and chemically etched.
+    data_location: Methods (Experimental device and setup), Supplement Sec. I A
+  fabrication:
+    data_location: Methods (Experimental device and setup), Supplement Sec. I A
+    base_film:
+      material: Al
+      details: Bulk 99.9995% aluminum, machined and chemically etched.
+- id: D3
+  type: resonator_stripline
+  architecture: 3D
+  base_metal: Ta
+  substrate: sapphire
+  freq_GHz_min: 8.562
+  freq_GHz_max: 8.562
+  n_devices: 1
+  notes: Stripline readout resonator of D1, on the qubit chip, coupled out through a stripline Purcell filter resonator.
+    Thermal population below 0.1%, bounded by the authors from the qubit dephasing time.
+  resonator:
+    kind: stripline
+    details: Quasi-planar half-wave line formed by a Ta strip and the tunnel wall, read in transmission through the Purcell
+      filter resonator.
+    data_location: Supplement Sec. I A
+measurements:
+- device: D1
+  quantity: T1
+  value: 98
+  unit: us
+  statistic: time_avg
+  data_location: Supplement Table S1 and Sec. I D, main text p. 2
+  conditions: {temperature_mK: 10, freq_GHz: 4.962}
+  notes: The text calls it an average energy relaxation time. The main text says about 98 us.
+- device: D1
+  quantity: T2R
+  value: 163
+  unit: us
+  statistic: single
+  data_location: Supplement Sec. I D
+  conditions: {temperature_mK: 10, freq_GHz: 4.962}
+- device: D1
+  quantity: f01
+  value: 4.962
+  unit: GHz
+  statistic: single
+  data_location: Supplement Table S1
+- device: D1
+  quantity: anharmonicity
+  value: -216
+  unit: MHz
+  statistic: single
+  data_location: Supplement Table S1 and Eq. S1
+  notes: Self-Kerr Kq/2pi of 216 MHz, entering Eq. S1 as -Kq/2 a^dag^2 a^2.
+- device: D1
+  quantity: f_readout
+  value: 8.562
+  unit: GHz
+  statistic: single
+  data_location: Supplement Table S1
+- device: D1
+  quantity: two_chi
+  value: 1.9
+  unit: MHz
+  statistic: single
+  data_location: Supplement Table S1, Eq. S1 and Sec. I D
+  notes: chi_qr between qubit and readout resonator. Eq. S1 writes -chi a_q^dag a_q a_r^dag a_r, so it is the full shift per
+    qubit excitation.
+- device: D1
+  quantity: two_chi
+  value: 2.59
+  unit: MHz
+  statistic: single
+  data_location: Supplement Table S1 and Eq. S2
+  notes: chi_qc between the qubit and the storage cavity D2, the full qubit shift per photon as Eq. S2 shows.
+- device: D1
+  quantity: P_excited
+  value: 1.3
+  unit: percent
+  statistic: single
+  data_location: Supplement Table S1 and Sec. I D
+- device: D2
+  quantity: T1
+  value: 578
+  unit: us
+  statistic: single
+  data_location: Supplement Table S1 and Sec. I D, main text p. 2
+  conditions: {temperature_mK: 10, freq_GHz: 6.532}
+  notes: Single-photon lifetime of the storage cavity.
+- device: D2
+  quantity: kappa
+  value: 0.28
+  unit: kHz
+  statistic: single
+  data_location: Supplement Sec. I D, main text p. 2
+- device: D2
+  quantity: T2R
+  value: 915
+  unit: us
+  statistic: single
+  data_location: Supplement Sec. I D
+  conditions: {temperature_mK: 10, freq_GHz: 6.532}
+- device: D2
+  quantity: f_res
+  value: 6.532
+  unit: GHz
+  statistic: single
+  data_location: Supplement Table S1
+- device: D3
+  quantity: f_res
+  value: 8.562
+  unit: GHz
+  statistic: single
+  data_location: Supplement Table S1
+- device: D3
+  quantity: T1
+  value: 58
+  unit: ns
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplement Table S1 and Sec. I D
+  notes: The text says the readout resonator is designed for about 58 ns. Table S1 lists it among the measured parameters.
+- device: D3
+  quantity: kappa
+  value: 2.7
+  unit: MHz
+  statistic: single
+  data_location: Supplement Sec. I D
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  data_location: Supplement Sec. I B, Fig. S1
+  details: Cryogen-free dilution refrigerator below 10 mK, device in a magnetic shield. Fig. S1 draws nested boxes for 4 K,
+    800 mK, 100 mK and 10 mK, and each attenuator is stored at the box it sits in (800 mK as still). Room-temperature 0 dB
+    attenuators and isolators sit on the storage and ancilla inputs. The ancilla drive joins the output chain at a
+    circulator next to the device. Zurich Instruments UHFQA and HDAWG with a DIO link give a feedback latency of about
+    511 ns.
+  shielding: [magnetic_shield]
+  lines:
+  - role: drive
+    label: Storage in
+    parts:
+    - {stage: room_temperature, part: isolator}
+    - {stage: room_temperature, part: attenuator, dB: 0}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: readout_input
+    label: Read in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: drive
+    label: Ancilla in
+    parts:
+    - {stage: room_temperature, part: isolator}
+    - {stage: room_temperature, part: attenuator, dB: 0}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: circulator}
+  - role: pump
+    label: JPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler}
+  - role: output
+    label: Read out
+    parts:
+    - {stage: mxc, part: circulator, count: 3, details: "the first also injects the ancilla drive, the second is terminated in 50 Ohm"}
+    - {stage: mxc, part: jpa, details: in reflection behind the directional coupler that adds the pump}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+pending_figures:
+- {figure: Fig. 3e, what: "Process fidelity decay for one- and two-layer QEC, uncorrected binomial, Fock 0/1 and transmon encodings"}
+- {figure: Fig. 2, what: "Parity detection results for code and error space states"}
+- {figure: Fig. S2b, what: "Parity mapping fidelity against comb pulse delay"}

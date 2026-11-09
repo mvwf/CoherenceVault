@@ -1,0 +1,117 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: dane2025performance
+institution: IBM Quantum
+key_variable: Voltage applied to a TLS control electrode during T1 measurements (none, fast-random DC, AC triangle wave)
+curation:
+  source_read: arXiv v1 PDF, full text and Supplementary Information (only version)
+  source_version: arXiv:2503.12514v1
+  tier: B
+  curated_by: Claude (intake pass, intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 4.25
+  freq_GHz_max: 5.25
+  n_devices: 11
+  notes: Fixed-frequency transmons weakly coupled to readout resonators. Eleven qubits (Q0 to Q10 in Supplementary Fig. S1) were measured with interleaved no-control, fast-random and AC TLS control for 72 to 93 hours of
+    data over more than 26 days. A further qubit (or one of the same set, the paper does not say) was used for the T1 optimization
+    of Fig. 2a to 2c, and the longest T1 of Fig. 2d is the best over all qubits. The paper gives no materials, substrate or junction
+    process. The AC T1 is measured with a 0.1 Hz, 16 V peak-to-peak triangle wave on the electrode, fast-random T1 with a random
+    DC voltage between -8 and +8 V held for each 2.5 min measurement, and no-control with 0 V.
+  qubit:
+    tunability: fixed_frequency
+    details: A TLS control electrode sits on an interposer wafer facing the qubit wafer (flip-chip sketch in the Fig. 1 inset), so a
+      voltage between electrode and ground tunes TLS near the qubit. Readout resonators lie between 6.5 and 7.5 GHz.
+    data_location: Main text p. 2 to 3 and Fig. 1 inset
+  fabrication:
+    data_location: Acknowledgements
+    facility: IBM Microelectronics Laboratory and IBM Central Scientific Services
+    notes: The paper gives only the fabrication facilities, no process.
+measurements:
+- device: D1
+  quantity: T1
+  value: 2.72
+  unit: ms
+  statistic: max_single
+  uncertainty: 0.08
+  data_location: Fig. 2d
+  conditions: {freq_GHz: 4.459}
+  notes: Longest T1 seen over all qubits, one exponential fit taken with a randomly chosen DC electrode voltage held after a
+    fast-random T1 above 2 ms (Supplementary Information, T1 optimization protocol).
+- device: D1
+  quantity: Q
+  value: 7.61e+7
+  unit: '1'
+  statistic: max_single
+  data_location: Fig. 2d
+  conditions: {freq_GHz: 4.459}
+  notes: Printed as Q = 76.1 M in Fig. 2d for the same fit as the 2.72 ms T1. The text calls it about 76 million and a lower
+    bound on the Q possible with the controlled TLS removed.
+- device: D1
+  quantity: T1
+  value: 2.5
+  unit: ms
+  statistic: bound
+  qualifier: '>'
+  data_location: Opening summary (p. 1) and Conclusions
+  notes: The paper says its transmons show T1 exceeding 2.5 ms. Headline claim, the single best fit is the 2.72 ms value of Fig. 2d.
+- device: D1
+  quantity: f01
+  value: 4.459
+  unit: GHz
+  statistic: single
+  data_location: Fig. 2d
+  notes: Frequency of the qubit with the longest T1.
+- device: D1
+  quantity: f01
+  value: 4.25
+  unit: GHz
+  statistic: min
+  data_location: Main text p. 3
+- device: D1
+  quantity: f01
+  value: 5.25
+  unit: GHz
+  statistic: max
+  data_location: Main text p. 3
+- device: D1
+  quantity: f_readout
+  value: 6.5
+  unit: GHz
+  statistic: min
+  data_location: Main text p. 3
+- device: D1
+  quantity: f_readout
+  value: 7.5
+  unit: GHz
+  statistic: max
+  data_location: Main text p. 3
+- device: D1
+  quantity: chi
+  value: 200
+  unit: kHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 3
+  notes: Written as chi/2pi of about 200 kHz with no Hamiltonian, so whether this is chi or the full 2chi shift is not stated.
+- device: D1
+  quantity: kappa
+  value: 100
+  unit: kHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 3
+pending_figures:
+- {figure: Fig. 1, what: T1 vs time for one qubit (Q9 of Fig. S1) with no TLS control and with AC control, about 240 values each over 24 h plus 48 h after a 23.3-day gap}
+- {figure: Fig. 2a-c, what: T1 vs time under the voltage optimization protocol over about 65 h, applied voltage vs time, and the T1 histogram}
+- {figure: Fig. 3a-b, what: Interleaved AC, fast-random and no-control T1 vs time for one qubit and their cumulative harmonic means}
+- {figure: Fig. 3c, what: Q vs qubit frequency for 11 qubits from the AC harmonic mean, no-control harmonic mean, and min and max fast-random T1, with linear fits}
+- {figure: Fig. 4a-b, what: T1 histograms for each control scheme for the qubits with the shortest and longest mean AC T1}
+- {figure: Fig. 4c, what: Standard deviation of T1 for each control scheme vs mean AC T1 for 11 qubits (fitted slope 1.0)}
+- {figure: Fig. 4d, what: Effective number of qubits n_eff vs mean AC T1 for 11 qubits}
+- {figure: Fig. 5a-b, what: AC T1 vs AC frequency for several peak-to-peak voltages, and vs their product}
+- {figure: Fig. 5c-d, what: T1 vs mixing chamber temperature for the three control schemes on one qubit, and AC T1 vs temperature for three qubits with quasiparticle fits}
+- {figure: Fig. S1, what: Full T1 vs time datasets with AC, fast-random and no control for all 11 qubits Q0 to Q10}

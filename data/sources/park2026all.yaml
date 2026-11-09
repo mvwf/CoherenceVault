@@ -1,0 +1,189 @@
+# Q-Vault source record. Written in the six-lab intake pass (batch 2).
+citekey: park2026all
+institution: Massachusetts Institute of Technology
+key_variable: All van der Waals merged-element transmon (NbSe2-hBN-NbSe2 junction)
+curation:
+  source_read: arXiv v2 PDF, full main text (18 pages, 4 figures). The supplementary material the text cites (Figs. S1 to S8,
+    Table S2, Sec. 6) is not part of the arXiv posting and was not read.
+  source_version: arXiv:2609.14230v2
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: NbSe2
+  substrate: Si
+  junction_stack: NbSe2/hBN/NbSe2
+  junction_method: merged-element van der Waals heterostructure
+  freq_GHz_min: 2.00
+  freq_GHz_max: 2.00
+  n_devices: 1
+  notes: The one qubit all main-text data come from (Fig. 1C). A thin hBN flake between two exfoliated NbSe2 flakes acts as
+    both the tunnel barrier and the shunt capacitor dielectric. The chip of Fig. 1D carries three vdW qubits and one
+    conventional Al transmon, and a SQUID-based tunable vdW device is shown only in the supplement (Figs. S2, S3, Table S2),
+    which was not available, so those devices are not recorded.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: merged_element
+    readout: planar_resonator
+    regime: offset-charge sensitive, EJ/EC about 33, calculated f01 charge dispersion about 160 kHz
+    ground_connection: grounded
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_feedline
+    flux_bias: none
+    details: Readout and drive tones share the feedline and the transmitted signal is detected. The schematic of Fig. 1A draws
+      one NbSe2 lead tied to ground and the other coupled through a capacitor to a meandered resonator. Fig. 1D shows four
+      resonators on one feedline, one per qubit. Detailed circuitry is in Supplementary Fig. S1 (not read).
+    data_location: Fig. 1A, Fig. 1D, main text (Device Fabrication and Circuits), Table 1
+  fabrication:
+    data_location: Main text (Device Fabrication and Circuits), Fig. 1B caption
+    facility: MIT.nano (in part), packaging by MIT Lincoln Laboratory
+    substrate:
+      material: si
+      details: The vdW stack is released onto an Al-based circuit-QED silicon chip carrying feedline and resonators.
+    base_film:
+      material: NbSe2
+      deposition: other
+      details: Qubit electrodes are exfoliated NbSe2 flakes (exfoliated on PDMS and picked up with an Elvacite stamp). The
+        surrounding circuit (feedline, resonators) is Al, with no deposition details given in the main text.
+    junction:
+      stack: NbSe2/hBN/NbSe2
+      method: merged_element
+      deposition: other
+      details: Dry polymer transfer. A thin hBN flake exfoliated on SiO2/Si is picked up with PDMS at 160 K and flipped, then
+        NbSe2, hBN and NbSe2 are picked up in turn with Elvacite and the stack is released onto the chip. All exfoliation and
+        transfer in argon. The text gives the barrier as three-layer hBN in one place and 2 to 3 layers in others. hBN
+        crystals grown at NIMS.
+    packaging:
+      details: Packaging by the MIT Lincoln Laboratory team per the acknowledgments. Enclosure, shielding and bonding are
+        not described in the main text.
+measurements:
+- device: D1
+  quantity: T1
+  value: 55
+  unit: us
+  statistic: time_avg
+  data_location: Abstract, main text, Fig. 3D
+  conditions: {freq_GHz: 2.00}
+  notes: Average of 50 consecutive fits over 10 hours, standard deviation 16 us.
+- device: D1
+  quantity: T1
+  value: 78
+  unit: us
+  statistic: single
+  uncertainty: 3
+  data_location: Main text, Fig. 3A
+  conditions: {freq_GHz: 2.00}
+  notes: One trace the authors call representative of the Fig. 3D distribution, uncertainty is the fit error.
+- device: D1
+  quantity: T2E
+  value: 21
+  unit: us
+  statistic: time_avg
+  data_location: Abstract, main text, Fig. 3F
+  conditions: {freq_GHz: 2.00}
+  notes: Average of 50 interleaved Hahn-echo fits over 10 hours, standard deviation 3 us.
+- device: D1
+  quantity: T2E
+  value: 28
+  unit: us
+  statistic: max_single
+  uncertainty: 1
+  data_location: Main text, Fig. 3C
+  conditions: {freq_GHz: 2.00}
+  notes: Largest value of the Fig. 3F distribution, uncertainty is the fit error.
+- device: D1
+  quantity: T2R
+  value: 1.9
+  unit: us
+  statistic: time_avg
+  data_location: Abstract, main text, Fig. 3E
+  conditions: {freq_GHz: 2.00}
+  notes: Average of 50 interleaved Ramsey fits over 10 hours, standard deviation 0.7 us. Limited by charge-parity switching
+    and offset-charge drift.
+- device: D1
+  quantity: T2R
+  value: 3.9
+  unit: us
+  statistic: max_single
+  uncertainty: 0.2
+  data_location: Main text, Fig. 3B
+  conditions: {freq_GHz: 2.00}
+  notes: Largest value of the Fig. 3E distribution, uncertainty is the fit error.
+- device: D1
+  quantity: T2R
+  value: 6
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (Even-odd charge parity and coherence), Conclusion
+  notes: Ramsey time when the offset charge sits near 0.25 (parity branches nearly degenerate), from the interleaved
+    measurements of the fourth cooldown. Near offset charge 0 or 0.5 the text gives about 1 to 2 us.
+- device: D1
+  quantity: f01
+  value: 2.00
+  unit: GHz
+  statistic: single
+  data_location: Table 1, Fig. 2A
+- device: D1
+  quantity: f_readout
+  value: 6.27
+  unit: GHz
+  statistic: single
+  data_location: Table 1
+- device: D1
+  quantity: EJ
+  value: 4.29
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table 1, main text
+  notes: From a Cooper-pair-box fit of f01 and the two-photon f02/2 transition.
+- device: D1
+  quantity: EC
+  value: 0.13
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table 1, main text
+  notes: From the same fit as EJ.
+- device: D1
+  quantity: EJ_EC
+  value: 33
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text
+- device: D1
+  quantity: kappa
+  value: 454
+  unit: kHz
+  statistic: single
+  data_location: Table 1
+- device: D1
+  quantity: two_chi
+  value: 34
+  unit: kHz
+  statistic: reported
+  data_location: Table 1
+  notes: Table 1 lists it as the dispersive shift between qubit states 0 and 1 (chi01/2pi), next to a Lamb shift referenced
+    to the ground state (chi0/2pi 155 kHz, not stored). Read as the resonator frequency difference between 0 and 1, so stored
+    as two_chi with the sign left positive because the table gives no sign. The paper's Hamiltonian is in Supplementary Sec. 6,
+    not read.
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Data behind the findings, from the corresponding authors on reasonable request with the cognizance of the US
+    government sponsors
+  data_location: Data and materials availability statement
+pending_figures:
+- {figure: Fig. 3D-F, what: Histograms of 50 T1, T2R and T2E fits over 10 hours (counts per bin)}
+- {figure: Fig. 3G, what: T1, T2R and T2E for each of five cooldowns with error bars}
+- {figure: Fig. 4B-C, what: Repeated f03 spectroscopy and interleaved T2R and T2E versus time (fourth cooldown)}
+- {figure: Fig. 2A, what: Two-tone spectroscopy versus drive power showing f01, f02/2 and f12}

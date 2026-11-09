@@ -1,0 +1,508 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: molinelli2026chiral
+institution: Princeton University
+key_variable: Eight-transmon triangular-ladder Bose-Hubbard simulator with tunable-coupler legs setting the sign and size of the leg hopping (synthetic flux)
+curation:
+  source_read: arXiv PDF 2603.16993v1 (sha256 6b20ce44), full text, Methods and Supplementary Information S1 to S10
+  source_version: arXiv:2603.16993v1
+  tier: B
+  curated_by: Claude (intake labs wave2 12)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  substrate: c-plane HEMEX sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 3.448
+  freq_GHz_max: 4.434
+  n_devices: 8
+  labels: [Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8]
+  notes: >-
+    Eight flux-tunable transmon sites in a triangular ladder. Rungs couple directly (average J 6.1 MHz), legs couple through
+    six flux-tunable transmon couplers that set the leg hopping between 2.5 and 20.4 MHz, or between -17.3 and -7.0 MHz
+    with the coupler below the qubits. The lattice runs at 3.80 GHz (J_par/J = -3.5, -2.0, -1.0, +1.0) or 4.295 GHz (+2.0,
+    +3.5), and T1 and T2R in Table S1 were measured there for each coupler setting, so they move with the coupler
+    configuration. The paper attributes low and frequency-dependent T1 to strongly coupled TLSs and chooses operating
+    frequencies to avoid them (Fig. S6). Single-shot readout fidelity typically exceeds 90 percent with couplers far
+    detuned and falls to 70 to 90 percent in the operating configurations, which the paper links to qubit-coupler
+    hybridization and shorter coupler T1. The couplers have no listed coherence and are not a separate device entry.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_readout_resonator
+    flux_bias: on_chip_line
+    coupler: tunable_coupler
+    details: Each qubit has its own quarter-wave readout resonator, inductively coupled to one transmission line that carries
+      both readout and drive tones. Qubits and couplers each have an on-chip flux line fed by DC plus (qubits only) fast
+      flux. Frequencies are fitted with an asymmetric-junction tunable transmon model. Al airbridges join ground planes and
+      carry flux lines across the transmission line.
+    data_location: Main text (Device and model), Fig. 1a, Methods (Wiring and setup), Supplementary S3
+  fabrication:
+    data_location: Methods (Device fabrication)
+    facility: Princeton University Micro and Nano Fabrication Center
+    substrate:
+      material: sapphire
+      orientation: c-axis
+      grade: HEMEX, Crystal Systems
+      details: Cleaned as in the group's earlier tantalum process (cited reference) before deposition.
+    base_film:
+      material: Ta
+      thickness_nm: 200
+    patterning:
+      lithography: other
+      etch: dry_chlorine
+      details: Optical lithography, chlorine-based dry etch.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: custom UHV Plassys
+      uhv: true
+      oxidation: 40 min in pure O2 at 50 mbar
+      details: Suspended resist bridge, double-angle evaporation of 20 nm then 70 nm Al.
+    post_treatment:
+      steps: [other]
+      details: Al airbridges patterned in two optical lithography steps and deposited in a Plassys MEB550S.
+    packaging:
+      enclosure: Scalinq LINQER package
+      wirebonded: true
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1, -188]
+  - [Q2, -187]
+  - [Q3, -184]
+  - [Q4, -187]
+  - [Q5, -183]
+  - [Q6, -186]
+  - [Q7, -187]
+  - [Q8, -187]
+  method: table
+  data_location: Supplementary Table S1
+  notes: The table defines alpha = omega01 - omega12 and prints positive values, so each is stored as f12 - f01 with a minus sign, consistent with the negative onsite U in the main text.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  statistic: max
+  columns: [label, value]
+  points:
+  - [Q1, 4409]
+  - [Q2, 4418]
+  - [Q3, 4378]
+  - [Q4, 4434]
+  - [Q5, 4402]
+  - [Q6, 4380]
+  - [Q7, 4324]
+  - [Q8, 4417]
+  method: table
+  data_location: Supplementary Table S1
+  notes: Maximum tunable bare qubit frequency.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  statistic: min
+  columns: [label, value]
+  points:
+  - [Q1, 3524]
+  - [Q2, 3516]
+  - [Q3, 3473]
+  - [Q4, 3517]
+  - [Q5, 3512]
+  - [Q6, 3513]
+  - [Q7, 3448]
+  - [Q8, 3512]
+  method: table
+  data_location: Supplementary Table S1
+  notes: Minimum tunable bare qubit frequency.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1, 0.59]
+  - [Q2, 1.05]
+  - [Q3, 0.93]
+  - [Q4, 1.07]
+  - [Q5, 1.06]
+  - [Q6, 0.88]
+  - [Q7, 0.73]
+  - [Q8, 0.87]
+  method: table
+  data_location: Supplementary Table S1
+  notes: Readout resonator linewidth.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1, 0.53]
+  - [Q2, 0.41]
+  - [Q3, 1.1]
+  - [Q4, 0.56]
+  - [Q5, 0.41]
+  - [Q6, 0.36]
+  - [Q7, 0.68]
+  - [Q8, 0.52]
+  method: table
+  data_location: Supplementary Table S1
+  notes: Printed as chi/2pi but defined as the change of resonator frequency between qubit e and g, which is the full shift.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1, 7121]
+  - [Q2, 7077]
+  - [Q3, 7511]
+  - [Q4, 7568]
+  - [Q5, 7363]
+  - [Q6, 7441]
+  - [Q7, 7255]
+  - [Q8, 7309]
+  method: table
+  data_location: Supplementary Table S1
+  notes: Resonator frequency with the qubit in g, which varies by 1 to 2 MHz with qubit frequency.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1, 37.5]
+  - [Q2, 38.1]
+  - [Q3, 33.5]
+  - [Q4, 24.5]
+  - [Q5, 16.1]
+  - [Q6, 19.4]
+  - [Q7, 21.4]
+  - [Q8, 28.8]
+  method: table
+  data_location: Supplementary Table S1 (row J_par/J = -3.5)
+  conditions: {freq_GHz: 3.8}
+  notes: Measured at the lattice point for the coupler setting J_par/J = -3.5, with other qubits far detuned.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1, 39.3]
+  - [Q2, 51.5]
+  - [Q3, 39.3]
+  - [Q4, 30.5]
+  - [Q5, 19.2]
+  - [Q6, 32.8]
+  - [Q7, 24.5]
+  - [Q8, 33.6]
+  method: table
+  data_location: Supplementary Table S1 (row J_par/J = -2.0)
+  conditions: {freq_GHz: 3.8}
+  notes: Measured at the lattice point for the coupler setting J_par/J = -2.0, with other qubits far detuned.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1, 31.1]
+  - [Q2, 42.7]
+  - [Q3, 26.6]
+  - [Q4, 16.9]
+  - [Q5, 19.4]
+  - [Q6, 23.3]
+  - [Q7, 23.2]
+  - [Q8, 33.6]
+  method: table
+  data_location: Supplementary Table S1 (row J_par/J = -1.0)
+  conditions: {freq_GHz: 3.8}
+  notes: Measured at the lattice point for the coupler setting J_par/J = -1.0, with other qubits far detuned.
+- id: S10
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1, 32.8]
+  - [Q2, 45.2]
+  - [Q3, 39.5]
+  - [Q4, 37.8]
+  - [Q5, 15.7]
+  - [Q6, 28.5]
+  - [Q7, 23.7]
+  - [Q8, 24.1]
+  method: table
+  data_location: Supplementary Table S1 (row J_par/J = +1.0)
+  conditions: {freq_GHz: 3.8}
+  notes: Measured at the lattice point for the coupler setting J_par/J = +1.0, with other qubits far detuned.
+- id: S11
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1, 25.6]
+  - [Q2, 33.9]
+  - [Q3, 26.1]
+  - [Q4, 28.4]
+  - [Q5, 15.6]
+  - [Q6, 23.9]
+  - [Q7, 21.4]
+  - [Q8, 30.0]
+  method: table
+  data_location: Supplementary Table S1 (row J_par/J = +2.0)
+  conditions: {freq_GHz: 4.295}
+  notes: Measured at the lattice point for the coupler setting J_par/J = +2.0, with other qubits far detuned.
+- id: S12
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1, 16.5]
+  - [Q2, 19.3]
+  - [Q3, 15.8]
+  - [Q4, 21.0]
+  - [Q5, 9.4]
+  - [Q6, 14.9]
+  - [Q7, 14.7]
+  - [Q8, 16.8]
+  method: table
+  data_location: Supplementary Table S1 (row J_par/J = +3.5)
+  conditions: {freq_GHz: 4.295}
+  notes: Measured at the lattice point for the coupler setting J_par/J = +3.5, with other qubits far detuned.
+- id: S13
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1, 1.47]
+  - [Q2, 0.53]
+  - [Q3, 1.54]
+  - [Q4, 0.42]
+  - [Q5, 2.4]
+  - [Q6, 2.04]
+  - [Q7, 1.37]
+  - [Q8, 1.62]
+  method: table
+  data_location: Supplementary Table S1 (row J_par/J = -3.5)
+  conditions: {freq_GHz: 3.8}
+  notes: Ramsey, at the lattice point for the coupler setting J_par/J = -3.5, with other qubits far detuned.
+- id: S14
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1, 1.77]
+  - [Q2, 0.48]
+  - [Q3, 2.6]
+  - [Q4, 0.51]
+  - [Q5, 3.18]
+  - [Q6, 2.62]
+  - [Q7, 2.21]
+  - [Q8, 2.23]
+  method: table
+  data_location: Supplementary Table S1 (row J_par/J = -2.0)
+  conditions: {freq_GHz: 3.8}
+  notes: Ramsey, at the lattice point for the coupler setting J_par/J = -2.0, with other qubits far detuned.
+- id: S15
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1, 1.04]
+  - [Q2, 0.96]
+  - [Q3, 0.53]
+  - [Q4, 1.0]
+  - [Q5, 0.65]
+  - [Q6, 0.59]
+  - [Q7, 1.48]
+  - [Q8, 0.84]
+  method: table
+  data_location: Supplementary Table S1 (row J_par/J = -1.0)
+  conditions: {freq_GHz: 3.8}
+  notes: Ramsey, at the lattice point for the coupler setting J_par/J = -1.0, with other qubits far detuned.
+- id: S16
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1, 2.19]
+  - [Q2, 0.74]
+  - [Q3, 2.6]
+  - [Q4, 1.49]
+  - [Q5, 2.08]
+  - [Q6, 2.52]
+  - [Q7, 2.33]
+  - [Q8, 1.93]
+  method: table
+  data_location: Supplementary Table S1 (row J_par/J = +1.0)
+  conditions: {freq_GHz: 3.8}
+  notes: Ramsey, at the lattice point for the coupler setting J_par/J = +1.0, with other qubits far detuned.
+- id: S17
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1, 3.31]
+  - [Q2, 1.07]
+  - [Q3, 4.15]
+  - [Q4, 1.0]
+  - [Q5, 5.12]
+  - [Q6, 3.74]
+  - [Q7, 5.69]
+  - [Q8, 3.5]
+  method: table
+  data_location: Supplementary Table S1 (row J_par/J = +2.0)
+  conditions: {freq_GHz: 4.295}
+  notes: Ramsey, at the lattice point for the coupler setting J_par/J = +2.0, with other qubits far detuned.
+- id: S18
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1, 2.09]
+  - [Q2, 0.22]
+  - [Q3, 3.4]
+  - [Q4, 0.27]
+  - [Q5, 3.53]
+  - [Q6, 2.94]
+  - [Q7, 5.45]
+  - [Q8, 2.5]
+  method: table
+  data_location: Supplementary Table S1 (row J_par/J = +3.5)
+  conditions: {freq_GHz: 4.295}
+  notes: Ramsey, at the lattice point for the coupler setting J_par/J = +3.5, with other qubits far detuned.
+measurements:
+- device: D1
+  quantity: anharmonicity
+  value: -186.1
+  unit: MHz
+  statistic: mean
+  n: 8
+  data_location: Main text (Device and model)
+  notes: Average onsite interaction U/2pi from the transmon anharmonicity, printed with a negative sign.
+- device: D1
+  quantity: g_qq
+  value: 6.1
+  unit: MHz
+  statistic: mean
+  data_location: Main text (Device and model)
+  notes: Average direct rung hopping J/2pi between neighbouring qubits.
+- device: D1
+  quantity: g_qq
+  value: 2.5
+  unit: MHz
+  statistic: min
+  data_location: Main text (Device and model)
+  notes: Smallest positive coupler-mediated leg hopping. Negative leg hopping from -17.3 to -7.0 MHz (coupler below the
+    qubits) is not stored because g_qq is unsigned.
+- device: D1
+  quantity: g_qq
+  value: 20.4
+  unit: MHz
+  statistic: max
+  data_location: Main text (Device and model)
+  notes: Largest positive coupler-mediated leg hopping.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors
+  base_temperature_mK: 10
+  data_location: Methods (Wiring and setup), Supplementary S2, Fig. S1
+  details: Fig. S1 draws plate lines at 300 K, 50 K, 4 K, 1 K, 100 mK and 10 mK. Each attenuator is assigned to the plate line
+    it touches (the 20 dB parts and the HEMT on the 4 K line, the 10 and 15 dB parts on the 100 mK line as cold_plate), and
+    parts below the 10 mK line are mxc. Control and readout by a Xilinx RFSoC ZCU216 with QICK. Readout tones and qubit drive
+    are combined at room temperature in a 6 dB directional coupler (Mini-Circuits ZUDC6-0283-S+). The bias tees have
+    their capacitor replaced with a short. DC sources are a Qblox D5a rack (14 channels, 8 qubits and 6 couplers). The
+    TWPA pump comes from a Windfreak SynthHDv2. Room-temperature parts on the input and output are not itemized below
+    except the output amplifiers.
+  lines:
+  - role: input
+    label: Resonator probe and qubit drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 15}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 6}
+    - {stage: mxc, part: ir_filter, model: SCALINQ CliQ10, details: Low-pass infrared filter}
+  - role: flux
+    label: Fast flux (qubits)
+    count: 8
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 4}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLPX-500}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZFBT-6GW+ (modified), details: Joins the DC flux bias}
+    - {stage: mxc, part: ir_filter, model: SCALINQ CliQ10, details: Low-pass infrared filter}
+  - role: flux
+    label: DC flux bias
+    count: 14
+    details: Eight lines join the qubit fast-flux lines at the bias tees, six go straight to the couplers.
+    parts:
+    - {stage: room_temperature, part: other, details: 1 kOhm series resistor}
+    - {stage: mxc, part: lowpass_filter, model: Quantum Machines QFilter-II}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, model: Mini-Circuits ZUDC20-0283-S+}
+  - role: output
+    label: Readout
+    parts:
+    - {stage: mxc, part: isolator, count: 2, model: Pamtech}
+    - {stage: mxc, part: directional_coupler, model: Mini-Circuits ZUDC20-0283-S+}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: isolator, count: 2, model: Pamtech}
+    - {stage: 4K, part: hemt, model: LNF-LNC4-8C}
+    - {stage: room_temperature, part: bandpass_filter, model: Mini-Circuits VBF-7331+}
+    - {stage: room_temperature, part: highpass_filter, model: Mini-Circuits VHF-5500+}
+    - {stage: room_temperature, part: amplifier, model: Narda-MITEQ AFS3}
+    - {stage: room_temperature, part: amplifier, count: 2, model: Mini-Circuits TB-994+}
+pending_figures:
+- {figure: Fig. S6, what: Qubit population after a short delay vs frequency showing TLS-induced decay}
+- {figure: Fig. S3, what: Coupler-qubit avoided crossings used to model coupler frequencies}

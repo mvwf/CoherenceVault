@@ -1,0 +1,141 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: vepsalainen2021improving
+institution: Massachusetts Institute of Technology and MIT Lincoln Laboratory
+key_variable: Closed-loop Ramsey feedback on the flux bias of a tunable transmon, feedback off vs on
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 3fce8720, 15 pages, stamp arXiv:2105.01107v1), full text
+    and supplementary material; Fig. S2 rendered for the wiring
+  source_version: arXiv:2105.01107v1
+  tier: B
+  curated_by: Claude (intake labs resume 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  junction_stack: not stated
+  freq_GHz_min: 4.44
+  freq_GHz_max: 4.69
+  n_devices: 1
+  notes: One flux-tunable transmon with a SQUID loop, mostly operated 0.11 Phi0 from its sweet spot at 4.69 GHz, where
+    it is flux-noise sensitive. Randomized benchmarking was done 400 MHz below the sweet spot at 4.44 GHz. Feedback
+    estimates the frequency from 20 Ramsey shots (tau 1.25 us, 70 us per estimate) and corrects the flux through an AWG
+    channel with gain 0.35. The qubit frequency noise follows a power law with amplitude about 27.3e6 Hz^2/Hz at 1 Hz
+    and exponent 0.8. The fitted flux-noise sensitivity coefficient k of the dephasing rate drops from 58 +- 1.1 to
+    48 +- 1.4 micro Phi0 with feedback, and the echo value is 17 +- 0.5 micro Phi0, giving a 1/f flux-noise amplitude
+    of 3.3 +- 0.1 micro Phi0 (2.8 without and 2.4 with feedback from Ramsey). Single-qubit average error per gate falls
+    from (8.5 +- 2.1)e-4 to (5.9 +- 0.7)e-4 at 4.44 GHz with 40 ns gates (no vocabulary quantity for an error per gate,
+    and converting it to a fidelity would be a computed value, so it stays here). Fabrication is not described, the
+    authors include MIT Lincoln Laboratory staff.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_feedline
+    details: Fig. S2 draws the readout resonator R1 inductively coupled to a feedline that carries both XY and readout
+      tones, and the qubit capacitively coupled to R1, with the flux applied through an inductor next to the SQUID loop
+      (whether on chip or a coil is not stated). Gates are 30 ns cosine pulses plus 10 ns spacing.
+    data_location: Main text Sec. II, Fig. 1a, Supplement Sec. D and Fig. S2
+measurements:
+- device: D1
+  quantity: T2R
+  value: 6.2
+  unit: us
+  statistic: single
+  data_location: Fig. 2a legend, Sec. II B
+  conditions: {freq_GHz: 4.69, flux_Phi0: 0.11}
+  notes: Feedback off. Ramsey envelope fitted with a 1/f-noise decay, T2 taken where it drops to 1/e. Flux is the offset
+    from the sweet spot.
+- device: D1
+  quantity: T2R
+  value: 7.7
+  unit: us
+  statistic: single
+  data_location: Fig. 2a legend, Sec. II B
+  conditions: {freq_GHz: 4.69, flux_Phi0: 0.11}
+  notes: Feedback on, a 26% improvement over 6.2 us. The authors say the gain held across repeated runs.
+- device: D1
+  quantity: T2R
+  value: 2.1
+  unit: us
+  statistic: single
+  data_location: Fig. 2d, Sec. II B
+  notes: Feedback off, coherence from the average of Ramsey runs repeated over more than four hours, so slow drift washes
+    out the fringes. Bias point taken to be the same as Fig. 2a but not restated.
+- device: D1
+  quantity: T2R
+  value: 6.9
+  unit: us
+  statistic: single
+  data_location: Fig. 2d, Sec. II B
+  notes: Feedback on, average over more than four hours of Ramsey runs. Slightly below 7.7 us because the feedback used tau
+    = 500 ns here.
+- device: D1
+  quantity: T1
+  value: 26
+  unit: us
+  statistic: min
+  data_location: Supplement Sec. E
+  notes: Range of T1 over the 11 bias points used for randomized benchmarking.
+- device: D1
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: max
+  data_location: Supplement Sec. E
+  notes: Range of T1 over the 11 bias points used for randomized benchmarking. Higher T1 at lower frequency.
+- device: D1
+  quantity: f01
+  value: 4.69
+  unit: GHz
+  statistic: single
+  data_location: Sec. II A
+  conditions: {flux_Phi0: 0.11}
+  notes: Operating point for the noise spectroscopy and coherence data, 0.11 Phi0 from the sweet spot.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Leiden Cryogenics dilution refrigerator
+  data_location: Supplement Sec. D, Fig. S2
+  details: Fig. S2 draws dashed plate lines with a label above each (room temperature, 50 K, 3 K, 1 K, 10 mK). Parts hanging
+    below the 3 K line are stored at 4K, below the 1 K line at still, and below the 10 mK line at mxc. Keysight PXI AWGs and
+    digitizer with FPGAs close the loop, R&S SGMA sources with internal IQ mixers do the upconversion.
+  lines:
+  - role: flux
+    label: Qubit flux control
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 30, details: on the feedback AWG channel only before it joins the bias channel}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.3}
+  - role: input
+    label: Qubit XY control and readout
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 7.2}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 40}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: joins the pump to the output line ahead of the TWPA}
+  - role: output
+    label: Readout out
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 14}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: amplifier, details: "amplifier symbol, type not named"}
+    - {stage: room_temperature, part: amplifier}
+pending_figures:
+- {figure: Fig. 1d, what: "Power spectral density of qubit frequency fluctuations with feedback off and on"}
+- {figure: Fig. 2b, what: "T2 against total Ramsey experiment duration with feedback off and on, inset frequency deviation"}
+- {figure: Fig. 3, what: "Pure dephasing rate against flux sensitivity at 11 bias points, feedback off, on and echo"}
+- {figure: Fig. 4b, what: "Gate error over 250 repeated randomized benchmarking runs with and without feedback"}
+- {figure: Fig. 4d, what: "Gate error at several flux bias points with T1 coherence limits"}

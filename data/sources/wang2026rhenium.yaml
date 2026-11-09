@@ -1,0 +1,420 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wang2026rhenium
+institution: Yale University
+key_variable: Rhenium base film on annealed HEM sapphire, with a loss budget from tripole and segmented stripline resonators
+curation:
+  source_read: arXiv v1 full text (main text and Appendices A to E), read as wang_2603.11188v1.pdf (sha256 b8354d45) from the
+    worker scratch folder because the lab library was not reachable, pages 3 and 16 rendered and checked
+  source_version: arXiv:2603.11188v1
+  tier: B
+  curated_by: Claude (intake labs batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D, transmon chip in a machined aluminum tunnel package
+  base_metal: Re (pads), Al junction leads
+  substrate: c-plane HEM sapphire, 650 um, annealed at 1200 C
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 5.00
+  freq_GHz_max: 5.48
+  n_devices: 5
+  notes: Five transmons with sputtered Re pads and Al/AlOx/Al Dolan junctions measured at 20 mK. Junction inductance about 9 nH.
+    The loss budget in Table II and Fig. 3(e) predicts Qint (9.2 +/- 1.4)e6, which the paper converts to T1 (292 +/- 44) us at 5
+    GHz. It is a model prediction, so it is not stored as a measurement. The budget gives surface contributions from Re surface
+    (36 percent, loss factor (3.6 +/- 0.6)e-4) and Al surface (38 percent, (8.7 +/- 2.4)e-4 transferred from Ref. 24), bulk 23
+    percent, Re-Al interface 2 percent, package less than 1 percent. Junction dimensions 300 nm by 230 nm (Appendix D). The wiring
+    is not drawn in this paper, which refers to the setup of its Ref. 24, so no setup is stored.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout: planar_resonator
+    purcell_filter: true
+    readout_resonator: stripline
+    feedline_coupling: capacitive
+    readout_port: hanger
+    drive_line: through_feedline
+    pad_length_um: 1000
+    pad_width_um: 500
+    pad_gap_um: 300
+    details: Two pads joined by a single 300 um long, 10 um wide lead with the junction at its centre. The lead ends 4.5 um from the
+      junction in a notch geometry, with a 10 by 10 um aluminum contact region spanning 7.5 to 12.5 um from the junction. Wide
+      junction lead 1 um, narrow lead 0.23 um. Dispersively coupled to a stripline readout resonator and Purcell filter on the chip,
+      in hanger configuration in a tunnel package. Control and readout use capacitive coupling to a coaxial line. Readout frequencies
+      are varied between chips for multiplexing. No flux bias is described, and the single junction implies a fixed frequency.
+    data_location: Sec. II, Fig. 1(a), Appendix C 3, Fig. 5(c) (circuit fields)
+  fabrication: &fab
+    data_location: Sec. II, Appendix A, Appendix C
+    facility: Yale University Cleanroom and Yale Institute for Nanoscience and Quantum Engineering (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: HEM (heat-exchanger method)
+      thickness_um: 650
+      wafer_diameter_mm: 101.6
+      preparation: [piranha, anneal, in_situ_bake]
+      anneal_C: 1200
+      details: 4 inch wafers (101.6 mm is the unit conversion). Piranha 2 to 1 concentrated sulfuric acid to 30 percent hydrogen
+        peroxide for 20 min, DI rinse 20 min, then 1 h anneal at 1200 C in an oxygen-rich ambient in a FirstNano EasyTube 6000.
+        Dehydration bake at 400 C for 15 min in the sputter chamber before deposition. Substrate 0.65 mm thick (Appendix C).
+    base_film:
+      material: Re
+      deposition: sputter
+      deposition_temp_C: 900
+      thickness_nm: 150
+      base_pressure_torr: 1.0e-9
+      vendor_or_tool: Kurt J. Lesker CMS-18
+      details: Thermalized at 900 C for 15 min, then deposited at 900 C for 30 min at about 0.8 Angstrom per s in 2 mTorr Ar. Onset of
+        the superconducting transition at about 1.9 K and RRR of 19 in a transport sample (Appendix B, Fig. 4a). TEM and EDS show
+        no native oxide layer at the metal-air interface (Appendix B, Fig. 4b-f).
+    patterning:
+      lithography: laser_direct_write
+      etch: reactive_ion
+      details: HMDS prime (25 min, YES 310TA), S1827 resist, Heidelberg MLA 150, MF-319 develop, 120 C 1 min hard bake, oxygen plasma
+        300 mTorr 150 W 2 min (Autoglow 200), then RIE with SF6 at 20 sccm, 10 mTorr, 50 W for 13 min (Oxford Plasmalab 80 Plus).
+        Resist stripped by sonication in NMP, acetone and IPA with a DI rinse.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Raith EBPG 5200 writer, Plassys UMS 300 evaporator
+      ion_clean: true
+      oxidation: 30 Torr for 10 min between layers, then a 50 Torr capping oxidation for 5 min
+      details: Vacuum dehydration bake 150 C 25 min, MMA(8.5)MAA EL13 and PMMA A4 bilayer, develop 3 to 1 IPA to DI water at 6 C.
+        Evaporator reaches 1e-10 Torr. Ar ion mill at +/-45 degrees 20 s each, 20 nm Al at -25 degrees, oxidation, 30 nm Al at +25
+        degrees, oxidation. Liftoff in NMP at 80 C for 1 h, sonication in NMP, acetone and IPA, DI rinse. Dicing protected by HMDS
+        and S1827, diced on ADT Provectus 7100, resist removed with NMP at 80 C for 10 min and sonication.
+    post_treatment:
+      steps: [solvent_clean, other, boe]
+      details: Before junction fabrication the patterned Re wafer gets concentrated sulfuric acid at 100 C for 20 min, DI rinse 20 min,
+        10 to 1 BOE for 5 min and DI rinse 20 min. Re does not survive piranha, which is why sulfuric acid replaces it (Sec. IV).
+    packaging:
+      enclosure: Tunnel package machined from 6061 aluminum alloy, the package serving as electrical ground
+      enclosure_material: al
+      details: Devices measured in hanger configuration, with capacitive coupling to a coaxial transmission line.
+  sub_devices:
+  - {label: Transmon 1, attributes: {mode_freq_GHz: 5.00}}
+  - {label: Transmon 2, attributes: {mode_freq_GHz: 5.45}}
+  - {label: Transmon 3, attributes: {mode_freq_GHz: 5.48}}
+  - {label: Transmon 4, attributes: {mode_freq_GHz: 5.26}}
+  - {label: Transmon 5, attributes: {mode_freq_GHz: 5.06}, notes: Best-performing transmon shown in Fig. 1(b) and (c)}
+- id: D2
+  type: resonator_stripline
+  architecture: 3D, tripole stripline resonator chip in a machined aluminum tunnel package
+  base_metal: Re
+  substrate: c-plane HEM sapphire, 650 um, annealed at 1200 C
+  n_devices: 4
+  notes: Four tripole stripline resonators on the transmon wafer, each with three lambda/2 modes (D1 narrow-gap differential, D2
+    wide-gap differential, C common) used to separate surface, bulk and package loss. Sub-devices are named by tripole and mode as in
+    Table VI, and the tripole-level loss factors use the labels Tripole 1 to 4. Simulated participations (Table V) are bulk 0.91 for
+    D1, 0.80 for D2, 0.45 for C. Mode frequencies are not given. Table VI also lists a package seam loss factor per device (19.6 +/- 4.4,
+    below 7.4, below 8.7 and 16.8 +/- 4.6, in units of 1e-3 Ohm m for Tripole 1 to 4), which has no vocabulary quantity and is not
+    stored as a value. Table II gives the sample average seam loss factor (1.1 +/- 0.8)e-2 Ohm m.
+  resonator:
+    kind: stripline
+    port: hanger
+    details: Three Re strips on sapphire, 400, 400 and 10 um wide, gaps 1200 um between strips 1 and 2 and 10 um between strips 2 and
+      3, fillet radii 50, 50 and 4 um. Broad strips 11.95 to 12.10 mm long to separate frequencies, the narrow strip 0.5 mm longer to
+      lower the Qext of the D1 mode. Substrate 30 by 4 by 0.65 mm. Measured in S21 hanger configuration in the tunnel package.
+    data_location: Sec. III, Fig. 2(a), Appendix C 1, Fig. 5(a), Table VI (circuit fields)
+  fabrication:
+    <<: *fab
+    data_location: Sec. III (same wafer and process as the transmons), Appendix A, Appendix C 1
+    junction:
+      details: No junction on these resonators. Same wafer and process as the transmons.
+  sub_devices:
+  - {label: Tripole 1, physical: Tripole 1, notes: Device-level loss factors of Tripole 1 (broad strips 11.95 mm)}
+  - {label: Tripole 2, physical: Tripole 2, notes: Device-level loss factors of Tripole 2 (12.00 mm)}
+  - {label: Tripole 3, physical: Tripole 3, notes: Device-level loss factors of Tripole 3 (12.05 mm)}
+  - {label: Tripole 4, physical: Tripole 4, notes: Device-level loss factors of Tripole 4 (12.10 mm)}
+  - {label: Tripole 1-D1, physical: Tripole 1, notes: 'narrow-gap differential mode, surface sensitive'}
+  - {label: Tripole 1-D2, physical: Tripole 1, notes: 'wide-gap differential mode, bulk sensitive'}
+  - {label: Tripole 1-C, physical: Tripole 1, notes: 'common mode, package sensitive'}
+  - {label: Tripole 2-D1, physical: Tripole 2}
+  - {label: Tripole 2-D2, physical: Tripole 2}
+  - {label: Tripole 2-C, physical: Tripole 2}
+  - {label: Tripole 3-D1, physical: Tripole 3}
+  - {label: Tripole 3-D2, physical: Tripole 3}
+  - {label: Tripole 3-C, physical: Tripole 3}
+  - {label: Tripole 4-D1, physical: Tripole 4}
+  - {label: Tripole 4-D2, physical: Tripole 4}
+  - {label: Tripole 4-C, physical: Tripole 4}
+- id: D3
+  type: resonator_stripline
+  architecture: 3D, segmented Re and Al stripline resonator chip in a machined aluminum tunnel package
+  base_metal: Re and Al segments
+  substrate: c-plane HEM sapphire, 650 um, annealed at 1200 C
+  n_devices: 2
+  notes: Two segmented stripline resonators whose strip alternates Re and Al segments, on the same wafer and in the same package as
+    the transmons, with 311 or 314 segment pairs to magnify loss at the Re-Al interface. Table VII also gives a Re-Al loss factor per
+    device of 2.4 +/- 0.9 and 3.5 +/- 0.9 in units of 1e-12 Ohm m, and Table II gives the mean (2.9 +/- 0.8)e-12 Ohm m. These have no
+    vocabulary quantity and are not stored as values.
+  resonator:
+    kind: stripline
+    port: hanger
+    details: Single 10 um wide strip of alternating Al segments (36 um) and Re segments (20 um, with the transmon notch geometry at
+      each end), 12.46 mm (311 pairs) or 12.58 mm (314 pairs) long. Substrate 40 by 4 by 0.65 mm. Measured in hanger configuration in
+      the tunnel package.
+    data_location: Sec. III, Fig. 3(a,b), Appendix C 2, Fig. 5(b), Table VII (circuit fields)
+  fabrication:
+    <<: *fab
+    data_location: Sec. III (same wafer and process as the transmons), Appendix A, Appendix C 2
+    junction:
+      details: No junction on these resonators. Al segments made in the junction lift-off step (same wafer and process).
+  sub_devices:
+  - {label: Segmented 1, notes: 12.46 mm strip with 311 pairs of segments}
+  - {label: Segmented 2, notes: 12.58 mm strip with 314 pairs of segments}
+measurements:
+- device: D1
+  quantity: T1
+  value: 407
+  unit: us
+  statistic: best
+  uncertainty: 34
+  data_location: Abstract, Table I, Fig. 1(b)
+  labels: [Transmon 5]
+  conditions: {temperature_mK: 20, freq_GHz: 5.06}
+  notes: Mean over about 24 h of Transmon 5, the uncertainty being the temporal standard deviation. The abstract rounds the
+    frequency to 5 GHz.
+- device: D1
+  quantity: T1
+  value: 451
+  unit: us
+  statistic: single
+  data_location: Fig. 1(c)
+  labels: [Transmon 5]
+  conditions: {temperature_mK: 20, freq_GHz: 5.06}
+  notes: One averaged T1 trace of Transmon 5, the point highlighted in Fig. 1(b), fit by an exponential decay.
+- device: D1
+  quantity: Q
+  value: 1.30e+7
+  unit: '1'
+  statistic: best
+  uncertainty: 1.1e+6
+  data_location: Table I
+  labels: [Transmon 5]
+  conditions: {temperature_mK: 20, freq_GHz: 5.06}
+  notes: Qint of Transmon 5 from its temporal mean T1.
+- device: D1
+  quantity: Q
+  value: 9.1e+6
+  unit: '1'
+  statistic: mean
+  uncertainty: 2.5e+6
+  n: 5
+  per_device_statistic: time_avg
+  data_location: Sec. II, Sec. III
+  conditions: {temperature_mK: 20}
+  notes: Sample average Qint of the five transmons. The uncertainty is the paper's plus or minus value.
+- device: D1
+  quantity: T1
+  value: 289
+  unit: us
+  statistic: mean
+  uncertainty: 80
+  n: 5
+  per_device_statistic: time_avg
+  data_location: Sec. II
+  conditions: {temperature_mK: 20, freq_GHz: 5.0}
+  notes: The paper's conversion of the mean Qint to T1 at a common 5 GHz, so it is not the mean of the Table I T1 column.
+- device: D1
+  quantity: L_J
+  value: 9
+  unit: nH
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. II, Appendix D 2
+  notes: Approximate junction inductance, also the value used in the lumped-element simulation model.
+- device: D2
+  quantity: tan_delta
+  value: 3.6e-4
+  unit: '1'
+  statistic: mean
+  uncertainty: 6.0e-5
+  n: 4
+  labels: [Tripole 1, Tripole 2, Tripole 3, Tripole 4]
+  data_location: Table II, Table III, Sec. IV
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Sample average surface loss factor of Re on sapphire at n=1, an average of the MA, MS and SA interfaces weighted by
+    participation, for 3 nm interfaces with relative permittivity 10. The value depends on the simulated participations. It is the
+    mean of series S7 (the surface loss factors). The validator also compares it with S8 (bulk loss, same quantity and labels), which is
+    a different loss channel, so that warning is expected.
+- device: D2
+  quantity: tan_delta
+  value: 2.9e-8
+  unit: '1'
+  statistic: mean
+  uncertainty: 1.1e-8
+  n: 4
+  labels: [Tripole 1, Tripole 2, Tripole 3, Tripole 4]
+  data_location: Table II, Table III
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Sample average bulk dielectric loss tangent of the annealed HEM sapphire at n=1. It is the mean of series S8. The validator also
+    compares it with S7 (surface loss, same quantity and labels), a different loss channel, so that warning is expected.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Transmon 1, 297, 22]
+  - [Transmon 2, 277, 18]
+  - [Transmon 3, 201, 17]
+  - [Transmon 4, 205, 40]
+  - [Transmon 5, 407, 34]
+  method: table
+  data_location: Table I, Table VIII
+  conditions: {temperature_mK: 20}
+  notes: Temporal mean and standard deviation over about 24 h.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Transmon 1, 9.3e+6, 7.0e+5]
+  - [Transmon 2, 9.5e+6, 6.0e+5]
+  - [Transmon 3, 6.9e+6, 6.0e+5]
+  - [Transmon 4, 6.8e+6, 1.3e+6]
+  - [Transmon 5, 1.30e+7, 1.1e+6]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 20}
+  notes: Qint printed in units of 1e6 in the table.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Transmon 1, 5.00]
+  - [Transmon 2, 5.45]
+  - [Transmon 3, 5.48]
+  - [Transmon 4, 5.26]
+  - [Transmon 5, 5.06]
+  method: table
+  data_location: Table I, Table VIII
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Transmon 1, 42, 19]
+  - [Transmon 2, 21, 4]
+  - [Transmon 3, 135, 44]
+  - [Transmon 4, 62, 24]
+  - [Transmon 5, 410, 60]
+  method: table
+  data_location: Table VIII
+  conditions: {temperature_mK: 20}
+  notes: Temporal mean and standard deviation over the same timescale as T1.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Transmon 1, 459, 33]
+  - [Transmon 2, 51, 1]
+  - [Transmon 3, 272, 17]
+  - [Transmon 4, 110, 12]
+  - [Transmon 5, 656, 28]
+  method: table
+  data_location: Table VIII
+  conditions: {temperature_mK: 20}
+  notes: Hahn echo, temporal mean and standard deviation over the same timescale as T1.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Tripole 1-D1, 1.7e+6]
+  - [Tripole 1-D2, 1.72e+7]
+  - [Tripole 1-C, 8.2e+6]
+  - [Tripole 2-D1, 1.6e+6]
+  - [Tripole 2-D2, 2.19e+7]
+  - [Tripole 2-C, 1.58e+7]
+  - [Tripole 3-D1, 1.9e+6]
+  - [Tripole 3-D2, 1.64e+7]
+  - [Tripole 3-C, 1.32e+7]
+  - [Tripole 4-D1, 2.2e+6]
+  - [Tripole 4-D2, 2.01e+7]
+  - [Tripole 4-C, 9.2e+6]
+  method: table
+  data_location: Table VI
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Qint at n=1 from the TLS fit of the power sweep (interpolation), for the D1, D2 and C modes of each tripole. Printed in
+    units of 1e6.
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [Tripole 1, 3.9e-4, 1.0e-5]
+  - [Tripole 2, 4.3e-4, 3.0e-5]
+  - [Tripole 3, 3.3e-4, 2.0e-5]
+  - [Tripole 4, 3.0e-4, 1.0e-5]
+  method: table
+  data_location: Table VI
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Surface loss factor (participation-weighted average of the MA, MS and SA interfaces) extracted by inverting the
+    participation matrix. Printed in units of 1e-4.
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [Tripole 1, 3.3e-8, 5.0e-9]
+  - [Tripole 2, 1.5e-8, 6.0e-9]
+  - [Tripole 3, 4.0e-8, 5.0e-9]
+  - [Tripole 4, 2.9e-8, 5.0e-9]
+  method: table
+  data_location: Table VI
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Bulk loss factor of the annealed HEM sapphire. Printed in units of 1e-8.
+- id: S9
+  device: D3
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Segmented 1, 2.0e+6]
+  - [Segmented 2, 1.7e+6]
+  method: table
+  data_location: Table VII
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Qint at n=1 from the TLS fit of the power sweep (interpolation), printed in units of 1e6.
+pending_figures:
+- {figure: Fig. 1(b), what: T1 of Transmon 5 against time over 24 h}
+- {figure: Fig. 2(e), what: 'Qint vs circulating photon number for the D1, D2 and C modes of Tripole 1'}
+- {figure: Fig. 2(f), what: Power dependence of the extracted loss factors of Tripole 1}
+- {figure: Fig. 3(c), what: Qint vs circulating photon number for the fundamental mode of Segmented 1}
+- {figure: Fig. 4(a), what: 'Resistance vs temperature of the Re film, superconducting onset and RRR'}

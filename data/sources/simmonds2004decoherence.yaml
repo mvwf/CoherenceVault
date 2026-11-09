@@ -1,0 +1,63 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: simmonds2004decoherence
+institution: NIST Boulder
+key_variable: Spurious microwave resonators from two-level states in the AlOx tunnel barrier of a phase qubit, seen as level
+  splittings and loss of Rabi amplitude
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 b476ee9e, 4 pages, stamp arXiv:cond-mat/0402470v1), full text
+  source_version: arXiv:cond-mat/0402470v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  notes: Current-biased phase qubit placed in a superconducting loop (L about 168 pH, flux-biased through a transformer with L/M
+    about 81) and read out by flux tunneling detected with a separate SQUID, measured at 20 mK. Device type other because the
+    vocabulary has no phase qubit. Junction area 32 um2, capacitance about 1.2 pF. Rabi oscillations away from resonances
+    decay roughly exponentially with a time constant of 41 ns (no vocabulary quantity for a Rabi decay time, so not stored
+    as T2). Spectroscopy shows splittings from junction TLS, the largest about 25 MHz, with roughly one major splitting per 60
+    MHz; near them the Rabi amplitude rather than its decay time is lost. Over 10 devices each qubit had its own pattern of
+    resonances, which changed after cycling to room temperature but not to 4 K. The authors infer an average transmission
+    of about 4e-3 per conduction channel from the I-V characteristic.
+  fabrication:
+    data_location: Main text p. 1
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+      ion_clean: true
+      oxidation: Thermal oxidation after an ion-mill clean
+      details: Aluminum metallization with an aluminum oxide barrier. The authors attribute part of the subgap current to
+        surface inhomogeneities from the ion-mill clean.
+measurements:
+- device: D1
+  quantity: Ic
+  value: 11.659
+  unit: uA
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 1 caption
+- device: D1
+  quantity: Rn
+  value: 29
+  unit: Ohm
+  statistic: single
+  data_location: Main text p. 3
+  notes: Normal-state resistance of the qubit junction (measurement temperature not stated).
+- device: D1
+  quantity: Jc
+  value: 40
+  unit: A/cm2
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 3
+pending_figures:
+- {figure: Fig. 2, what: Spectroscopy of the 0-1 transition against bias current with TLS splittings and Rabi oscillations against bias}
+- {figure: Fig. 3, what: Rabi oscillations at three powers (41 ns decay) and Rabi frequency against microwave amplitude}
+- {figure: Fig. 4, what: Rabi oscillations near TLS resonances at six biases}

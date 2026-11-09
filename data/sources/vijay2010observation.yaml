@@ -1,0 +1,191 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: vijay2010observation
+institution: University of California, Berkeley
+key_variable: Continuous single-shot dispersive readout of a transmon with a low-Q lumped Josephson paramp, resolving quantum jumps
+curation:
+  source_read: arXiv PDF 1009.2969v3 (sha256 63127e5d), full text and supplement
+  source_version: arXiv:1009.2969v3
+  tier: B
+  curated_by: Claude (intake labs wave2 12)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation
+  freq_GHz_min: 4.753
+  freq_GHz_max: 4.753
+  n_devices: 1
+  notes: >-
+    One flux-tunable transmon (tunable from 4 to 5.8 GHz) capacitively coupled to a quasi-lumped readout resonator
+    (meander inductor 1.25 nH in parallel with an interdigitated capacitor 575 fF), operated at 4.753 GHz, detuned 1.170 GHz
+    from the readout. Mixing chamber at 30 mK. The paper attributes T1 versus frequency to Purcell decay through the single
+    readout mode plus an unknown channel with an effective Q of 11,500. A small pump leakage from the paramp back into the
+    readout cavity caused extra dephasing, which was cancelled with a coherent tone on the input. Maximum single-shot
+    readout fidelity was about 70 percent, limited by T1 against the 65 ns cavity rise time. Readout used about 47 photons
+    with the qubit in g and 13 in e (mean about 30).
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: readout_cavity_port
+    details: Fig. 1 draws the qubit as a SQUID shunted by a capacitor and coupled through capacitors to both nodes of the
+      lumped readout resonator, which is driven differentially through a 180 degree hybrid. Qubit pulses come in through the
+      same input port as the readout. How flux reaches the SQUID is not stated.
+    data_location: Fig. 1, main text p. 1-2, Supplement (Sample fabrication and characterization)
+  fabrication:
+    data_location: Supplement (Sample fabrication and characterization)
+    substrate:
+      material: si
+      grade: high resistivity, bare wafer
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: Qubit and readout resonator made in one double-angle Al evaporation, films 35 and 80 nm thick.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: Double-angle Al evaporation with an oxidation step in between, 35 nm then 80 nm.
+measurements:
+- device: D1
+  quantity: T1
+  value: 320
+  unit: ns
+  statistic: single
+  data_location: Main text p. 2, and p. 4
+  conditions: {freq_GHz: 4.753, temperature_mK: 30}
+  notes: Lifetime at the operating point, comparable to the cavity rise time.
+- device: D1
+  quantity: T2R
+  value: 290
+  unit: ns
+  statistic: single
+  data_location: Main text p. 2 (T2*), Supplement (Ramsey fringes)
+  conditions: {freq_GHz: 4.753, temperature_mK: 30}
+  notes: Printed as T2* in the main text and as Ramsey T2 in the supplement.
+- device: D1
+  quantity: T1
+  value: 290
+  unit: ns
+  statistic: single
+  data_location: Fig. 4b inset and caption, main text p. 4
+  conditions: {freq_GHz: 4.753, photon_number: 30}
+  notes: Decay constant of the excited-state population under continuous measurement, from 2e4 single-shot traces after
+    a pi pulse. The paper says it agrees with the measured T1.
+- device: D1
+  quantity: T1
+  value: 270
+  unit: ns
+  statistic: single
+  data_location: Fig. 4b and caption, main text p. 4
+  conditions: {freq_GHz: 4.753, photon_number: 30}
+  notes: Exponential time constant of the histogram of individual excited-to-ground jump times (tau_jump), under
+    continuous measurement.
+- device: D1
+  quantity: Q
+  value: 11500
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Supplement (Sample fabrication and characterization)
+  notes: Effective Q of an unknown relaxation channel added to the single-mode Purcell decay to describe T1 versus qubit
+    frequency. Not the Q of the operating point.
+- device: D1
+  quantity: f01
+  value: 4.753
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2
+- device: D1
+  quantity: EJ
+  value: 11.4
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 1, Supplement
+  notes: Measured at the 4.753 GHz operating point.
+- device: D1
+  quantity: EJ
+  value: 17.9
+  unit: GHz
+  statistic: max
+  data_location: Supplement (Sample fabrication and characterization)
+  conditions: {flux_Phi0: 0}
+  notes: Maximum EJ at zero flux bias, as the paper states it.
+- device: D1
+  quantity: EC
+  value: 280
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 1, Supplement
+- device: D1
+  quantity: f_readout
+  value: 5.923
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2, Supplement
+  notes: Bare readout resonator frequency. With the qubit in g the resonator sits at 5.932 GHz (main text) or 5.933 GHz
+    (supplement).
+- device: D1
+  quantity: kappa
+  value: 4.9
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2, Supplement
+- device: D1
+  quantity: g_qr
+  value: 109
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2
+- device: D1
+  quantity: two_chi
+  value: 4.3
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2
+  notes: Printed as 2 chi/2pi.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 30
+  data_location: Fig. 1, main text p. 1, Supplement
+  details: Fig. 1 is a schematic without temperature stages, so every part has stage not_stated. The paramp is a lumped
+    nonlinear resonator, a two-junction SQUID (maximum critical current 4 uA) shunted by two series parallel-plate
+    capacitors (6.5 pF total) over a sputtered Nb ground plane with 125 nm PECVD SiNx, tunable 4 to 6.2 GHz with a loaded Q
+    of about 25, operated as a phase-sensitive amplifier in reflection. The amplifier chain after the paramp has a noise
+    temperature of about 25 K. Three circulators sit between the readout cavity and the paramp.
+  lines:
+  - role: input
+    label: INPUT
+    details: Readout and qubit pulses.
+    parts:
+    - {stage: not_stated, part: circulator}
+    - {stage: not_stated, part: other, details: 180 degree hybrid converting the single-ended signal into a differential drive of the readout cavity}
+  - role: pump
+    label: DRIVE
+    parts:
+    - {stage: not_stated, part: directional_coupler, details: Combines the pump with the reflected readout signal ahead of the paramp}
+  - role: output
+    label: OUTPUT
+    parts:
+    - {stage: not_stated, part: circulator, details: Shared with the input line}
+    - {stage: not_stated, part: circulator}
+    - {stage: not_stated, part: directional_coupler}
+    - {stage: not_stated, part: other, details: 180 degree hybrid feeding the paramp}
+    - {stage: not_stated, part: jpa, details: Lumped low-Q Josephson paramp operated in reflection}
+    - {stage: not_stated, part: circulator, details: Sends the amplified signal to the output}
+    - {stage: not_stated, part: amplifier, details: 'Cryogenic and room-temperature amplifiers, not itemized'}
+pending_figures:
+- {figure: Fig. 4b, what: Histogram of quantum-jump times with exponential fit and inset of ensemble decay}
+- {figure: Fig. 2, what: Reflected pump phase vs pump power with the qubit in g and e at mean photon numbers 1 and 30}

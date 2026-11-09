@@ -1,0 +1,204 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: chen2025scalable
+institution: University of California, Berkeley and Lawrence Berkeley National Laboratory
+key_variable: Site-specific electric-field tuning of TLS defects through each qubit's control line (TIC-TAQ), local vs global voltage bias
+curation:
+  source_read: arXiv PDF 2503.04702v1 (main text and Appendices), full text
+  source_version: arXiv:2503.04702v1
+  tier: B
+  curated_by: Claude (intake labs batch 9, checked by intake labs resume 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: High-resistivity double-side polished Si
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  n_devices: 12
+  labels: [A1, A2, A3, A4, A5, A6, B1, B2, B3, B4, B5, B7]
+  notes: >-
+    16 fixed-frequency transmon chip with 12 working qubits, because A0, A7, B0 and B6 did not survive fabrication. Each qubit has its own control line used for both XY drive
+    and a DC bias that tunes TLS defects near the qubit (TIC-TAQ). The Josephson energies came out 17 to 28 percent above design, which raises the readout Purcell loss.
+    Single-qubit randomized benchmarking errors in the text have no Q-Vault fidelity value without converting and are kept here as text. Qubit B1 over about 38 h gives a mean error
+    of 1.8e-3 at the baseline 0 V bias and 6.8e-4 with periodically optimized voltages (Sec. III), with outliers 36 and 1.3 percent of the time for a threshold of 1.26e-3. Over 6 qubits and about 40 h the average error is 11.9e-4 at 0 V and 7.6e-4 with optimized voltages (Sec. IV), the source of the 36 percent improvement. One or more outlier qubits occur 67 percent of the time at 0 V and 8.2 percent with optimization, and
+    two or more simultaneous outliers occur 18 percent of the time at 0 V and never with optimization. Measured TLS tuning sensitivities range from 9 to 330 MHz per V (Sec. II), 11 TLS fitted in Fig. S6. For one qubit a TLS on resonance at -0.15 V reduces T1 by 60 percent and T2 echo by 35 percent compared with 3.525 V, and raises the RB error 35 fold (Fig. 2f). DC crosstalk is seen on 7 of 132 unintended qubit and control line pairs (Appendix E).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    purcell_filter: true
+    drive_line: dedicated
+    flux_bias: none
+    qubits_per_resonator: 1
+    details: Floating transmon with two capacitor pads. The control line couples to each pad with about 0.5 fF so that its coupling to TLS on the pads is large while its coupling to the qubit differential mode stays small. Half-wave CPW readout resonators are coupled to a shared readout line by an interdigitated capacitor, with an intrinsic Purcell filter from the quarter-wave open stub and the distance to the feedline end, forming a 2-pole bandstop. Two groups A and B each share a readout bus.
+    data_location: Sec. II, Fig. 1c,d (readout coupling pad RR), Appendix A, Fig. S1, Appendix C
+  fabrication:
+    data_location: Appendix A
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      preparation: [piranha, hf_dip]
+      details: High-resistivity double-side polished wafer, resistivity above 10 kOhm cm. Piranha at 120 C and HF to remove organics and silicon oxide. Recipe based on a cited paper.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 200
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: 1 um MiR701 photoresist written with a direct-write maskless aligner, developed 60 s in MF26A. ICP-RIE in BCl3/Cl2 with endpoint detection and about 70 nm overetch into the Si. Cleaned in a high pressure NMP jet at 80 C.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      bandage: true
+      ion_clean: true
+      details: BOE before junctions. MicroChem MMA-EL 13 under AllResist AR-P 6200.9 bilayer, developed in n-Amyl acetate at 0 C and 3 to 1 IPA to DI water at 10 C. Triple-angle e-beam evaporation of Al in Manhattan style, liftoff in acetone at 67 C, then gentle oxygen plasma. Ar ion milled bandage connects junctions to pads, bandage lifted off in NMP jet at 80 C. Oxidation recipe not given.
+    post_treatment:
+      steps: [boe, solvent_clean, oxygen_plasma]
+      details: BOE before junctions. Gentle oxygen plasma after junction liftoff. Airbridges by 2 um MiR701 reflowed at 180 C, 500 nm Al at 45 degrees, patterned and wet etched at 60 C. Diced wafer, chips soaked in NMP at 80 C and rinsed in DI water, acetone, IPA.
+    packaging:
+      enclosure: Copper box
+      enclosure_material: cu
+      wirebonded: true
+      magnetic_shield: true
+      ir_shielding: true
+      details: Wirebonded to a printed circuit board in a copper box. Copper IR shield coated with Sn/Pb solder on the outside and outer Mu-metal magnetic shield.
+measurements:
+- device: D1
+  quantity: T1
+  value: 52.5
+  unit: us
+  statistic: time_avg
+  uncertainty: 8.4
+  labels: [B1]
+  data_location: Sec. III (Temporal Stability), Fig. 3c
+  notes: Mean of 500 repeated T1 measurements over about 22 h at the periodically optimized voltage on qubit B1. The uncertainty is the standard deviation of the distribution. The paper says this is 14 and 38 percent above the best and worst mean T1 over 51 static voltages from -10 to 10 V, whose standard deviations span 7.7 to 14.4 us. Fig. 3a names B1 as the optimized qubit, and this separate experiment of Fig. 3c is read as the same qubit, which the text implies but does not restate.
+- device: D1
+  quantity: T1
+  value: 44.3
+  unit: us
+  statistic: mean
+  n: 12
+  per_device_statistic: time_avg
+  data_location: Sec. IV (Device-wide Performance), Fig. 4b
+  notes: Mean over 12 qubits with locally optimized voltage biases, each qubit measured for about 105 minutes after a 26 minute optimization.
+- device: D1
+  quantity: T1
+  value: 41.6
+  unit: us
+  statistic: mean
+  n: 12
+  per_device_statistic: time_avg
+  data_location: Sec. IV (Device-wide Performance), Fig. 4b
+  notes: Best mean over 12 qubits among 51 global voltage biases from -10 to 10 V.
+- device: D1
+  quantity: T1
+  value: 34.1
+  unit: us
+  statistic: mean
+  n: 12
+  per_device_statistic: time_avg
+  data_location: Sec. IV (Device-wide Performance), Fig. 4b
+  notes: Worst mean over 12 qubits among 51 global voltage biases from -10 to 10 V.
+- device: D1
+  quantity: T1
+  value: 43.3
+  unit: us
+  statistic: mean
+  n: 6
+  per_device_statistic: time_avg
+  labels: [A1, A2, A5, A6, B1, B7]
+  data_location: Sec. IV (Device-wide Performance), Fig. 4g
+  notes: Average over 6 qubits and about 40 h with periodically optimized local voltage biases.
+- device: D1
+  quantity: T1
+  value: 36.9
+  unit: us
+  statistic: mean
+  n: 6
+  per_device_statistic: time_avg
+  labels: [A1, A2, A5, A6, B1, B7]
+  data_location: Sec. IV (Device-wide Performance), Fig. 4g
+  notes: Average over 6 qubits and about 40 h at the static baseline voltage 0 V. The 6 qubits were chosen to minimize DC crosstalk.
+- device: D1
+  quantity: T1_purcell
+  value: 1
+  unit: ms
+  statistic: bound
+  qualifier: '>'
+  data_location: Sec. II
+  notes: Purcell limit through the control line as designed, from the circuit analysis of Appendix C. The fabricated Josephson energies being higher than designed adds readout Purcell loss (Appendix A).
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors XLD1000
+  base_temperature_mK: 12
+  shielding: [mu_metal, ir_shield]
+  data_location: Appendix B and Fig. S2
+  details: Base temperature is approximately 12 mK. Copper IR shield coated with Sn/Pb solder on the outside, outer Mu-metal shield. Control and readout by the FPGA-based QuBiC platform, TWPA pump from a Holzworth HS9000B, TLS voltages from a Yokogawa G200. Fig. S2 draws one set of lines for a generic qubit.
+  lines:
+  - role: drive
+    label: Qubit XY
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: highpass_filter}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZX85-12G, details: Combines the DC TLS bias with the XY drive}
+  - role: other
+    label: TLS DC bias
+    details: Phosphor-bronze wire loom of 12 twisted pairs, thermally anchored at 4 K and at the mixing chamber.
+    parts:
+    - {stage: 4K, part: lowpass_filter, details: 10 kHz differential filter}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZX85-12G, details: Combines the DC bias with the XY drive}
+  - role: readout_input
+    label: Readout In
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10, count: 2}
+    - {stage: mxc, part: highpass_filter}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: circulator, details: Routes the input to the device and the returning signal to the Readout Out line}
+    - {stage: mxc, part: lowpass_filter, details: 'On the device side of the circulator, shared by input and output'}
+  - role: pump
+    label: TWPA Pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter}
+    details: Ends at the directional coupler listed on the Readout Out line, which feeds the pump into the TWPA.
+  - role: output
+    label: Readout Out
+    details: The device port is shared with Readout In through the circulator and the low-pass filter listed on that line (Fig. S2), so they are not repeated here. The 4 K isolator and HEMT are drawn between the 4 K and 50 K plates and assigned to 4 K, which the text gives for the HEMT.
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler, details: Joins the TWPA pump}
+    - {stage: mxc, part: twpa}
+    - {stage: 4K, part: isolator}
+    - {stage: 4K, part: hemt, model: LNF}
+pending_figures:
+- {figure: Fig. 2a, what: T1 spectroscopy of TLS frequency against bias voltage for one qubit}
+- {figure: Fig. 2d, what: Qubit frequency against bias voltage}
+- {figure: Fig. 2e, what: RB error against bias voltage}
+- {figure: Fig. 2f, what: T1 T2E and RB error at two bias voltages (bar chart)}
+- {figure: Fig. 3b, what: Optimal voltage and RB error over about 38 h on qubit B1}
+- {figure: Fig. 3c, what: Cumulative T1 distributions on B1 at 51 static voltages and the dynamic bias}
+- {figure: Fig. 4b, what: Cumulative T1 distribution over 12 qubits for local and global biases}
+- {figure: Fig. 4c,d, what: RB error and T1 against time on qubit A5}
+- {figure: Fig. 4e, what: Number of outlier qubits against time}
+- {figure: Fig. 4f,g, what: RB error and T1 distributions per qubit over 40 h (6 qubits, boxplots)}
+- {figure: Fig. S6, what: TLS tuning curves and fitted sensitivities and tunneling energies}

@@ -1,0 +1,621 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: krayzman2024superconducting
+institution: Yale University
+key_variable: Scaffold material (lasercut Si vs sapphire) and package aluminum (6061 vs etched 5N) of a suspended thin-film coaxial resonator
+curation:
+  source_read: arXiv v1 full text (main text, Tables I to VI, Appendices A to G), downloaded from arxiv.org as
+    krayzman_2402.09504v1.pdf (sha256 fa4a2d36), pages 3, 4 and 6 rendered and checked
+  source_version: arXiv:2402.09504v1
+  tier: B
+  curated_by: Claude (intake labs batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_stripline
+  architecture: 3D, half-wave suspended coaxial (stripline) resonator in a machined aluminum tunnel package
+  base_metal: Al (evaporated thin film on a lasercut dielectric scaffold)
+  substrate: lasercut silicon (500 um) or sapphire (100 um) scaffold, see sub-device notes
+  freq_GHz_min: 5.4
+  freq_GHz_max: 5.4
+  n_devices: 3
+  notes: Quantum memory in which the centre conductor of a half-wave coaxial resonator is an evaporated Al film on a cross-shaped
+    lasercut dielectric scaffold, held by PTFE rods and BeCu springs inside a tunnel machined into bulk aluminum. The 3 lambda/2
+    mode of the same resonator is used for readout through a Purcell filter cavity in a side volume. Three centre-conductor chips
+    (silicon 1, silicon 2, sapphire) were measured in a 6061 alloy package and an etched 5N package in the combinations of
+    Table II, always with the same transmon chip (device D2). The storage mode frequency is given only as about 5.4 GHz (Table II
+    caption), the HFSS eigenmode simulation of Appendix B gives 5.1 GHz. Table I lists the simulated participations of the storage
+    mode for the 100 um sapphire scaffold (chip bulk 5e-5, chip SA 5e-10, qubit chip bulk 1e-3, stripline conductor 2.5e-5,
+    stripline MA 2e-7, package conductor 3.5e-6, package MA 1.5e-8, Purcell seam 3e-7) with an expected total Qi of 8e7 (6061)
+    or 3e8 (5N); these are predictions, not measurements, and are not stored as values. Table II also gives the residual thermal
+    occupation nbar of the storage mode per row (0.08, 0.03, 0.05, 0.08, 0.11 for Si1-6061, Si1-5N, Sap-6061a, Sap-5N, Sap-6061b),
+    which has no vocabulary quantity yet. Table II ranges are spreads over repeated measurements of the same sample.
+  resonator:
+    kind: other
+    feedline_coupling: pin
+    port: reflection
+    details: Half-wave coaxial resonator whose centre conductor is a metallized lasercut dielectric cross inside a machined
+      tunnel (the outer conductor). Three coupling pins (resonator, transmon, readout) enter the package (Fig. 1 side view and
+      Fig. 4). Readout of the 3 lambda/2 mode goes through a Purcell filter cavity in a side volume and is measured in reflection
+      through a circulator (Fig. 4). The vocabulary has no coaxial half-wave kind, so kind is other.
+    data_location: Main text p. 1 to 2, Fig. 1, Fig. 4 (circuit fields)
+  fabrication:
+    data_location: Main text p. 2 to 3, Fig. 2, Appendix E 1 (stripline chips) and E 2 (high-purity aluminum etching)
+    facility: Yale Institute for Nanoscience and Quantum Engineering (YINQE) and Yale SEAS Cleanroom (acknowledged)
+    substrate:
+      preparation: [solvent_clean]
+      details: Cross-shaped scaffolds lasercut by an outside company from 500 um silicon or 100 um sapphire wafers, some wafers
+        first coated with positive photoresist to protect them from debris, then solvent cleaned. The material differs between
+        sub-devices (see their notes), so material is left out. Lasercut sidewalls are rough with micron-sized sharp points
+        (Appendix C, Fig. 6).
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: Evaporated Al covering the long cross beam from all sides, the scaffold held at 45 degrees to the evaporation axis
+        in a BeCu clamp and rotated during deposition, the mechanical support beam shadowed with aluminum foil. Total evaporated
+        thickness 600 nm for silicon 1, 1800 nm for silicon 2 and 1000 nm for the sapphire chip (sub-device attribute
+        film_thickness_nm). An optional oxide capping layer can be grown in the evaporator by exposing the chip to oxygen. Fig. 2c
+        labels the film e-beam Al.
+    patterning:
+      etch: other
+      details: No lithography, the metallized region is defined by the aluminum foil shadow mask during evaporation.
+    packaging:
+      enclosure: Machined aluminum tunnel package in three pieces (main piece, second half of the Purcell cavity, endcap), the
+        chips held in wire-EDM slots by PTFE rods pushed by BeCu springs
+      enclosure_material: al
+      magnetic_shield: true
+      details: Package aluminum is 6061 alloy or high-purity 5N (sub-device attribute packaging). The 5N package was etched in
+        Transene Aluminum etchant type A at 50 C with stirring at about 600 rpm in three or four baths of about 30 min each after
+        a solvent sonication, with PTFE screws in the tapped holes, then rinsed in DI water and dried with nitrogen (Appendix E 2),
+        and had to be re-milled and etched again after an unremovable PTFE clamp on its first use. The package sits in a mu-metal
+        shield (Fig. 4).
+  sub_devices:
+  - label: Si2-6061
+    physical: silicon-2
+    attributes: {packaging: 6061 Al tunnel package, film_thickness_nm: 1800}
+    notes: Silicon 2 scaffold (500 um Si, 1800 nm Al) in the 6061 package. Only the Fock-state T1 was measured on the resonator.
+  - label: Si1-6061
+    physical: silicon-1
+    attributes: {packaging: 6061 Al tunnel package, film_thickness_nm: 600}
+    notes: Silicon 1 scaffold (500 um Si, 600 nm Al) in the 6061 package.
+  - label: Si1-5N
+    physical: silicon-1
+    attributes: {packaging: etched 5N Al tunnel package, film_thickness_nm: 600}
+    notes: Silicon 1 scaffold (500 um Si, 600 nm Al) in the etched 5N package.
+  - label: Sap-6061a
+    physical: sapphire
+    attributes: {packaging: 6061 Al tunnel package, film_thickness_nm: 1000}
+    notes: Sapphire scaffold (100 um, 1000 nm Al) in the 6061 package, first of two such rows in Table II.
+  - label: Sap-5N
+    physical: sapphire
+    attributes: {packaging: etched 5N Al tunnel package, film_thickness_nm: 1000}
+    notes: Sapphire scaffold (100 um, 1000 nm Al) in the etched 5N package.
+  - label: Sap-6061b
+    physical: sapphire
+    attributes: {packaging: 6061 Al tunnel package, film_thickness_nm: 1000}
+    notes: Sapphire scaffold (100 um, 1000 nm Al) in the 6061 package, second such row in Table II. The text says one case of T2 not
+      limited by T1 came with an anomalously high transmon excited-state population, without naming the row. This row (resonator
+      T2 0.2 ms, transmon Pe 4 percent) fits that description.
+- id: D2
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire, 100 um
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation (bridge geometry not named)
+  freq_GHz_min: 6.3
+  freq_GHz_max: 6.3
+  n_devices: 1
+  notes: One electron-beam-fabricated 3D transmon on a 100 um sapphire chip, used as the ancilla in every row of Table II. Its
+    sub-devices are the same six configurations as D1 (one physical transmon). Transmon frequency about 6.3 GHz and readout about
+    8.9 GHz (Table II caption); the HFSS simulation of Appendix B gives 6.5 GHz for the transmon, 9.0 GHz for the readout mode and
+    9.4 GHz for the Purcell filter mode. Ramsey T2 could sometimes not be measured because of beating in the g-e transition.
+  qubit:
+    tunability: fixed_frequency
+    readout: 3d_cavity
+    purcell_filter: true
+    readout_resonator: cavity_3d_coaxial
+    feedline_coupling: pin
+    readout_port: reflection
+    drive_line: cavity_port
+    details: The transmon chip sits in its own slot of the same tunnel as the storage resonator. Readout uses the 3 lambda/2 mode of
+      the suspended coaxial resonator through a Purcell filter cavity, both strongly overcoupled to the readout pin, measured in
+      reflection through a circulator. The transmon has its own drive pin (Fig. 4). No flux bias is described. Chi/2pi between
+      transmon and storage mode about 700 kHz (silicon scaffolds) or 500 kHz (sapphire), attributed to the scaffold thickness.
+    data_location: Main text p. 2 to 3, Table II caption, Fig. 1, Fig. 4 (circuit fields)
+  fabrication:
+    data_location: Appendix E 3, Table IV
+    facility: Yale Institute for Nanoscience and Quantum Engineering (YINQE) and Yale SEAS Cleanroom (acknowledged)
+    substrate:
+      material: sapphire
+      thickness_um: 100
+      preparation: [solvent_clean]
+      details: NMP, acetone, methanol and DI water clean, 5 min dehydration bake at 180 C.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      oxidation: 15 min at 15 Torr between the two Al layers, then a 5 min capping oxidation at 50 Torr
+      details: MAA EL13 and PMMA A4 bilayer with a PSSA layer and sputtered gold anticharge layer, written on a Raith EBPG 5000+
+        (up to 100 nA), gold removed in KI, developed 2 min in 3 to 1 IPA to water at 6 C. 30 s ion mill in 3.5 to 1 Ar to O2 at
+        250 V and 5 mA, then 20 nm Al at +20 degrees and 30 nm Al at -20 degrees. Liftoff in NMP at 80 C for 2 h with sonication.
+        Room-temperature resistances probed, SC1827 dicing resist, diced, resist removed in acetone and methanol.
+    packaging:
+      enclosure: Same aluminum tunnel package as the resonator, in its own wire-EDM slot held by a PTFE rod and BeCu spring
+      enclosure_material: al
+      magnetic_shield: true
+  sub_devices:
+  - label: Si2-6061
+    physical: transmon
+    notes: Transmon measured with silicon 2 in the 6061 package.
+  - label: Si1-6061
+    physical: transmon
+    notes: Transmon measured with silicon 1 in the 6061 package.
+  - label: Si1-5N
+    physical: transmon
+    notes: Transmon measured with silicon 1 in the 5N package.
+  - label: Sap-6061a
+    physical: transmon
+    notes: Transmon measured with the sapphire scaffold in the 6061 package, first row.
+  - label: Sap-5N
+    physical: transmon
+    notes: Transmon measured with the sapphire scaffold in the 5N package.
+  - label: Sap-6061b
+    physical: transmon
+    notes: Transmon measured with the sapphire scaffold in the 6061 package, second row, with an anomalously high excited-state
+      population.
+- id: D3
+  type: resonator_stripline
+  architecture: 3D, suspended stripline centre conductor in a two-piece 6061 aluminum package with a seam
+  base_metal: Al (evaporated thin film on a lasercut scaffold, package walls also coated with evaporated Al)
+  substrate: lasercut silicon (500 um) or sapphire (100 um) scaffold, see sub-device notes
+  n_devices: 8
+  notes: Alternative package of Appendix F, two 6061 aluminum halves with grooves and BeCu clamps holding the chips, a coupling port
+    over the centre of the stripline, sloped cavity walls so that 200 or 400 nm of Al could be evaporated onto the package. The
+    seam participation yseam of the storage mode is about 1e-4 per Ohm m (Appendix F text, 1.1e-4 in Table V). Measured by microwave
+    spectroscopy in reflection, three devices also by ringdown. A space is left for a transmon chip but no transmon is mentioned for
+    these measurements. Many devices showed resonance jitter on the VNA (shaking), which
+    improved with the pulse tube off. Mode frequency and drive power are not stated.
+  resonator:
+    kind: stripline
+    port: reflection
+    details: Suspended thin-film stripline on a lasercut scaffold held by BeCu clamps in a grooved two-piece package, one coupling
+      port directly over the centre of the stripline, measured in reflection (Appendix F, Fig. 7, Table VI).
+    data_location: Appendix F, Fig. 7 (circuit fields)
+  fabrication:
+    data_location: Appendix E 1, Appendix F, Table VI
+    substrate:
+      details: Lasercut silicon (500 um) or sapphire (100 um) scaffolds as for D1, see sub-device notes.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: Evaporated Al on the scaffold, 600 nm to 2 um (sub-device attribute film_thickness_nm). All but the first two chips
+        got a capping oxidation in the evaporator, one chip was not rotated during evaporation (sub-device notes).
+    packaging:
+      enclosure: Two-piece 6061 aluminum seam package with 200 or 400 nm of evaporated Al on the cavity walls
+      enclosure_material: al
+      details: Cavity walls mechanically polished with sandpaper and Pikal care, mating surfaces diamond turned. Package film
+        thickness in the sub-device packaging attribute.
+  sub_devices:
+  - label: SP1
+    attributes: {packaging: 6061 Al seam package with 400 nm evaporated Al, film_thickness_nm: 2000}
+    notes: 500 um Si scaffold, 2 um Al, no capping oxidation, no jitter.
+  - label: SP2
+    attributes: {packaging: 6061 Al seam package with 400 nm evaporated Al, film_thickness_nm: 2000}
+    notes: 500 um Si scaffold, 2 um Al, no capping oxidation, no jitter.
+  - label: SP3
+    attributes: {packaging: 6061 Al seam package with 200 nm evaporated Al, film_thickness_nm: 600}
+    notes: 500 um Si scaffold, 600 nm Al with capping oxidation, jitter.
+  - label: SP4
+    attributes: {packaging: 6061 Al seam package with 400 nm evaporated Al, film_thickness_nm: 800}
+    notes: 500 um Si scaffold, 800 nm Al with capping oxidation, no jitter. Qi only 3.7e4.
+  - label: SP5
+    attributes: {packaging: 6061 Al seam package with 400 nm evaporated Al, film_thickness_nm: 600}
+    notes: 100 um sapphire scaffold, 600 nm Al with capping oxidation, jitter.
+  - label: SP6
+    attributes: {packaging: 6061 Al seam package with 200 nm evaporated Al, film_thickness_nm: 600}
+    notes: 100 um sapphire scaffold, 600 nm Al with capping oxidation, jitter.
+  - label: SP7
+    attributes: {packaging: 6061 Al seam package with 200 nm evaporated Al, film_thickness_nm: 600}
+    notes: 100 um sapphire scaffold, 600 nm Al evaporated without rotation, with capping oxidation, jitter.
+  - label: SP8
+    attributes: {packaging: 6061 Al seam package with 200 nm evaporated Al, film_thickness_nm: 800}
+    notes: 100 um sapphire scaffold, 800 nm Al with capping oxidation, no jitter.
+setups:
+- id: W1
+  devices: [D1, D2]
+  shielding: [mu_metal]
+  data_location: Appendix A, Fig. 4
+  details: Fridge make and base temperature are not stated. Three input lines (resonator drive, transmon drive, readout) each carry
+    a DC block at room temperature and a 20 dB attenuator at 4 K. The figure draws two plate lines labelled 4 K and Base, the
+    parts below the Base line are assigned to mxc and the parts inside the dashed mu-metal box to sample. The two isolators on the
+    output are drawn between the 4 K and Base lines with no plate label, so their stage is not_stated. The readout signal reflects
+    off the readout pin, leaves through the first circulator, passes a second circulator to a SNAIL parametric amplifier (SPA) and
+    returns through that circulator to the isolators and the HEMT. Room-temperature chain (DC blocks, 10 dB and 3 dB attenuators,
+    a 40 dB LNA, mixers, 50 MHz band-pass filter, SRS amplifiers, FPGA DACs and ADC) is not stored. Pump for the SPA on its own
+    line.
+  lines:
+  - role: drive
+    label: resonator
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter inside the mu-metal shield}
+  - role: drive
+    label: transmon
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter inside the mu-metal shield}
+  - role: readout_input
+    label: readout
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb low-pass filter}
+    - {stage: mxc, part: circulator, details: Routes the input to the readout pin and the reflected signal to the output chain}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter inside the mu-metal shield}
+  - role: output
+    label: Signal
+    parts:
+    - {stage: mxc, part: circulator, details: 'The readout-line circulator, shared with the input'}
+    - {stage: mxc, part: circulator, details: Second circulator that sends the signal to the SPA and its reflection onward}
+    - {stage: mxc, part: jpa, model: SPA (SNAIL parametric amplifier), details: Operated in reflection off the second circulator}
+    - {stage: not_stated, part: isolator, count: 2, details: Drawn between the 4 K and Base plate lines}
+    - {stage: 4K, part: hemt}
+  - role: pump
+    label: Pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 3}
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.54
+  unit: ms
+  statistic: single
+  uncertainty: 0.02
+  data_location: Fig. 3a
+  notes: Decay of the Fock state 1 prepared with SNAP, one trace of a suspended stripline resonator. The caption does not say which
+    Table II row it is.
+- device: D1
+  quantity: T1
+  value: 1.51
+  unit: ms
+  statistic: single
+  uncertainty: 0.06
+  data_location: Fig. 3b
+  notes: Decay of a displaced state with alpha squared of 2, the overlap with vacuum fitted as a double exponential, same device
+    as Fig. 3a.
+- device: D1
+  quantity: T2R
+  value: 2.27
+  unit: ms
+  statistic: single
+  uncertainty: 0.07
+  data_location: Fig. 3c
+  notes: Ramsey-like fringes of an equal superposition of 0 and 1 photons prepared with SNAP and read back with a detuned
+    displacement, same device as Fig. 3a.
+- device: D1
+  quantity: T1
+  value: 0.5
+  unit: ms
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 3 (results paragraph), Table II
+  notes: Every measured configuration had a storage T1 of at least half a millisecond.
+- device: D1
+  quantity: T1
+  value: 1
+  unit: ms
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract, main text p. 3
+  labels: [Sap-6061a, Sap-6061b]
+  notes: Single-photon lifetime above one millisecond for the sapphire scaffold in the 6061 package. Table II has two such rows and the text does not separate them.
+- device: D1
+  quantity: f_res
+  value: 5.4
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Table II caption
+  notes: Storage mode frequency given as around 5.4 GHz for all configurations.
+- device: D1
+  quantity: chi
+  value: 700
+  unit: kHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Table II caption
+  labels: [Si2-6061, Si1-6061, Si1-5N]
+  notes: Dispersive shift chi/2pi between the transmon and the storage mode for the silicon scaffolds, as the paper writes it. The
+    paper does not say whether chi is the full or half photon-number shift of the transmon.
+- device: D1
+  quantity: chi
+  value: 500
+  unit: kHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Table II caption
+  labels: [Sap-6061a, Sap-5N, Sap-6061b]
+  notes: Dispersive shift chi/2pi between the transmon and the storage mode for the sapphire scaffold, same convention caveat.
+- device: D2
+  quantity: f01
+  value: 6.3
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Table II caption
+- device: D2
+  quantity: f_readout
+  value: 8.9
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Table II caption
+  notes: Readout mode (3 lambda/2 mode of the suspended coaxial resonator) around 8.9 GHz.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: ms
+  statistic: min
+  columns: [label, value]
+  points:
+  - [Si2-6061, 0.6]
+  - [Si1-6061, 0.6]
+  - [Si1-5N, 0.6]
+  - [Sap-6061a, 1.3]
+  - [Sap-5N, 0.7]
+  - [Sap-6061b, 1.0]
+  method: table
+  data_location: Table II (T1F column)
+  notes: Lower end of the Fock-state decay T1 range of each row. Rows printed as one number (Si2-6061, Si1-5N upper end, Sap-5N)
+    have the same value in S1 and S2.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: ms
+  statistic: max
+  columns: [label, value]
+  points:
+  - [Si2-6061, 0.6]
+  - [Si1-6061, 0.8]
+  - [Si1-5N, 0.7]
+  - [Sap-6061a, 1.5]
+  - [Sap-5N, 0.7]
+  - [Sap-6061b, 1.4]
+  method: table
+  data_location: Table II (T1F column)
+  notes: Upper end of the Fock-state decay T1 range of each row.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: ms
+  statistic: min
+  columns: [label, value]
+  points:
+  - [Si1-6061, 0.5]
+  - [Si1-5N, 0.6]
+  - [Sap-6061a, 1.5]
+  - [Sap-5N, 0.6]
+  - [Sap-6061b, 1.3]
+  method: table
+  data_location: Table II (T1C column)
+  notes: Lower end of the coherent-state decay T1 range of each row (Si2-6061 not measured this way).
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: ms
+  statistic: max
+  columns: [label, value]
+  points:
+  - [Si1-6061, 0.8]
+  - [Si1-5N, 0.7]
+  - [Sap-6061a, 1.6]
+  - [Sap-5N, 0.8]
+  - [Sap-6061b, 1.6]
+  method: table
+  data_location: Table II (T1C column)
+  notes: Upper end of the coherent-state decay T1 range of each row.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: ms
+  statistic: min
+  columns: [label, value]
+  points:
+  - [Si1-6061, 0.9]
+  - [Si1-5N, 0.7]
+  - [Sap-6061a, 2.1]
+  - [Sap-5N, 0.9]
+  - [Sap-6061b, 0.2]
+  method: table
+  data_location: Table II (resonator T2 column)
+  notes: Lower end of the Ramsey-like T2 range of the storage mode. Sap-5N and Sap-6061b are printed as one number and appear in
+    S5 and S6 with the same value. Sap-6061b fits the one case the text ties to a high transmon excited-state population (the text does not name the row).
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: ms
+  statistic: max
+  columns: [label, value]
+  points:
+  - [Si1-6061, 1.2]
+  - [Si1-5N, 0.9]
+  - [Sap-6061a, 2.4]
+  - [Sap-5N, 0.9]
+  - [Sap-6061b, 0.2]
+  method: table
+  data_location: Table II (resonator T2 column)
+  notes: Upper end of the Ramsey-like T2 range of the storage mode.
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: min
+  columns: [label, value]
+  points:
+  - [Si2-6061, 42]
+  - [Si1-6061, 15]
+  - [Si1-5N, 34]
+  - [Sap-6061a, 23]
+  - [Sap-5N, 38]
+  - [Sap-6061b, 22]
+  method: table
+  data_location: Table II (transmon T1 column)
+  notes: Lower end of the transmon T1 range in each configuration. Si2-6061 is printed as one number and has the same value in S8.
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: max
+  columns: [label, value]
+  points:
+  - [Si2-6061, 42]
+  - [Si1-6061, 31]
+  - [Si1-5N, 51]
+  - [Sap-6061a, 51]
+  - [Sap-5N, 40]
+  - [Sap-6061b, 31]
+  method: table
+  data_location: Table II (transmon T1 column)
+  notes: Upper end of the transmon T1 range in each configuration.
+- id: S9
+  device: D2
+  kind: per_device
+  quantity: T2
+  unit: us
+  statistic: min
+  columns: [label, value]
+  points:
+  - [Si2-6061, 14]
+  - [Sap-6061a, 12]
+  - [Sap-6061b, 5]
+  method: table
+  data_location: Table II (transmon T2 column)
+  notes: Lower end of the transmon T2 range, measured with standard techniques (protocol not named, presumably Ramsey). Not
+    measurable in the other rows because of beating in the g-e transition. Si2-6061 and Sap-6061b are single numbers repeated in S10.
+- id: S10
+  device: D2
+  kind: per_device
+  quantity: T2
+  unit: us
+  statistic: max
+  columns: [label, value]
+  points:
+  - [Si2-6061, 14]
+  - [Sap-6061a, 41]
+  - [Sap-6061b, 5]
+  method: table
+  data_location: Table II (transmon T2 column)
+  notes: Upper end of the transmon T2 range.
+- id: S11
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: min
+  columns: [label, value]
+  points:
+  - [Si2-6061, 52]
+  - [Si1-6061, 15]
+  - [Si1-5N, 34]
+  - [Sap-6061a, 24]
+  - [Sap-5N, 48]
+  - [Sap-6061b, 10]
+  method: table
+  data_location: Table II (transmon T2E column)
+  notes: Lower end of the transmon echo T2 range. Si2-6061 and Sap-5N are single numbers repeated in S12.
+- id: S12
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: max
+  columns: [label, value]
+  points:
+  - [Si2-6061, 52]
+  - [Si1-6061, 45]
+  - [Si1-5N, 68]
+  - [Sap-6061a, 58]
+  - [Sap-5N, 48]
+  - [Sap-6061b, 13]
+  method: table
+  data_location: Table II (transmon T2E column)
+  notes: Upper end of the transmon echo T2 range.
+- id: S13
+  device: D2
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Si2-6061, 5]
+  - [Si1-6061, 0.3]
+  - [Si1-5N, 1]
+  - [Sap-6061a, 0.5]
+  - [Sap-5N, 1.6]
+  - [Sap-6061b, 4]
+  method: table
+  data_location: Table II (Pe column)
+  notes: Transmon excited-state population in each configuration.
+- id: S14
+  device: D3
+  kind: per_device
+  quantity: Qi
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [SP1, 4.4e+7]
+  - [SP2, 4.8e+7]
+  - [SP3, 3.7e+7]
+  - [SP4, 3.7e+4]
+  - [SP5, 1.08e+8]
+  - [SP6, 1.27e+8]
+  - [SP7, 9.6e+6]
+  - [SP8, 3.7e+7]
+  method: table
+  data_location: Table VI (Qi spectroscopy column)
+  notes: Internal Q from frequency-domain microwave spectroscopy in reflection, printed in units of 1e6 (SP4 in units of 1e3). Drive
+    power and photon number are not stated, so the quantity is Qi without a power qualifier.
+- id: S15
+  device: D3
+  kind: per_device
+  quantity: Qi
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [SP5, 1.40e+8]
+  - [SP6, 1.45e+8]
+  - [SP8, 3.3e+7]
+  method: table
+  data_location: Table VI (Qi ringdown column)
+  notes: Internal Q from time-domain ringdown for the three devices measured that way, printed in units of 1e6. Power not stated.
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Data available on reasonable request to the corresponding authors.
+  data_location: Data availability statement

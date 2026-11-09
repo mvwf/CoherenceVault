@@ -1,0 +1,379 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: zhang2023tunable
+institution: University of Chicago
+key_variable: Two heavy fluxonium qubits on Ta with a tunable inductive coupler, parametric sqrt-iSWAP and sqrt-bSWAP gates
+curation:
+  source_read: arXiv v2 PDF (sha256 047ea4ed, copy left by an earlier worker and copied to w9), full text with
+    Appendices A to J, Table I, Fig. 1 and Fig. 7 rendered and checked
+  source_version: arXiv:2309.05720v2
+  tier: B
+  curated_by: Claude (intake labs resume 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Ta
+  substrate: c-plane sapphire, 430 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 0.0484
+  freq_GHz_max: 0.0618
+  n_devices: 2
+  labels: [A, B]
+  notes: Two heavy fluxonium qubits (a and b, called A and B in the text) linked galvanically by a tunable inductive
+    coupler made of a small junction and a 17-junction array, with coupler modes at 9.52 GHz (phi minus, anharmonicity
+    0.93 GHz, EJ 4.246 GHz, EC 8 GHz, EL 3.52 GHz) and 15.6 GHz (phi plus, EC 12 GHz, EL 3.52 GHz) from Table I. The
+    coupler is not a qubit and is kept in these notes. All Table I values were taken with both qubits at their half-flux
+    sweet spots and the coupler phi minus mode at 0.3 Phi0 (the off position), and the T2 values with the other qubit in
+    its ground state. Table I gives f10 of 0.0618 GHz for qubit a and 0.0484 GHz for qubit b, while the main text (Sec.
+    II) and Fig. 1c give 48 MHz for qubit A and 61 MHz for qubit B, and anharmonicities 4.6 and 5.2 GHz against 4.41 and
+    5.06 GHz in the table. Only the table is stored. The XX coupling J was tuned from -20 to 15 MHz in the measured
+    coupler range (-35 to 70 MHz in simulation over the full range), not stored because it changes sign. Readout
+    dispersive shifts of about 0.7 MHz from the computational levels are not stored because the paper does not say
+    whether this is chi or the full shift. Active reset fidelities are 93 and 95 percent.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    n_array_junctions: 205
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: on_chip_line
+    coupler: tunable_coupler
+    ground_connection: grounded
+    regime: Heavy fluxonium, about 50 MHz qubits with about 5 GHz anharmonicity
+    details: Each qubit is a small junction shunted by a 205-junction array and a capacitor. Each has its own lumped LC
+      readout resonator, capacitively coupled, with linewidth about 1.1 MHz. Each resonator has its own charge input and
+      output line (Fig. 7), and the qubits are charge driven through the readout resonator. Three dedicated flux lines
+      (qubit a, qubit b, coupler) carry both DC bias and RF flux drives, which make the single-qubit gates and the
+      parametric two-qubit gates. Fig. 1b draws the common node of both qubits and the coupler tied to ground. About 20
+      percent geometric DC and RF flux crosstalk.
+    data_location: Sec. II, Sec. III, Fig. 1a,b, Appendix E Fig. 7, Appendix B
+  fabrication:
+    data_location: Appendix F (Device fabrication), Acknowledgments
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      preparation: [anneal, solvent_clean, sulfuric_acid_etch]
+      details: Annealed sapphire given a standard TAMI clean, then nanostrip etch at 50 C for 10 min and sulfuric acid
+        etch at 140 C for 10 min.
+    base_film:
+      material: Ta
+      deposition: sputter
+      deposition_temp_C: 800
+      thickness_nm: 200
+      vendor_or_tool: AJA ATC 2200 sputtering tool
+    patterning:
+      lithography: laser_direct_write
+      etch: wet
+      details: 2000 nm AZ 1518 positive resist written on a Heidelberg MLA 150, developed 60 s in MIF 300, baked 10 min at
+        120 C, then 20 s in Transene Tantalum Etchant 111 (HF based), at wafer scale.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Raith EBPG5000 Plus 100 kV e-beam writer, Plassys e-beam evaporator
+      oxidation: static oxidation (recipe not given)
+      details: MMA EL11 and 495PMMA A6 bilayer spun at 4000 rpm, developed 2 min in 3:1 DI:IPA at 6 C. Double-angle
+        evaporation at plus and minus 21 degrees, 70 nm Al, static oxidation, then 90 nm Al. All junctions, including the
+        arrays, by this Dolan bridge process.
+    packaging:
+      enclosure: Printed circuit board heat sunk by an OFHC copper post, inside a lead shield and two mu-metal cans
+      wirebonded: true
+      magnetic_shield: true
+      ir_shielding: true
+      details: Diced to 7 x 7 mm, mounted on a PCB and wire bonded. Inner lead shield thermalized by a welded copper ring,
+        two cylindrical MuShield cans anchored with a copper shim, sample shield made light tight, Eccosorb filters on the
+        lines (Appendix E).
+measurements:
+- device: D1
+  quantity: T1
+  value: 180
+  unit: us
+  statistic: single
+  labels: [A]
+  data_location: Sec. III, Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Qubit A at the coupler off position.
+- device: D1
+  quantity: T1
+  value: 300
+  unit: us
+  statistic: single
+  labels: [B]
+  data_location: Sec. III, Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Qubit B at the coupler off position.
+- device: D1
+  quantity: T2E
+  value: 250
+  unit: us
+  statistic: single
+  labels: [A]
+  data_location: Sec. III, Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Qubit A at the coupler off position, other qubit in its ground state.
+- device: D1
+  quantity: T2E
+  value: 300
+  unit: us
+  statistic: single
+  labels: [B]
+  data_location: Sec. III, Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Qubit B at the coupler off position, other qubit in its ground state.
+- device: D1
+  quantity: zz
+  value: 100
+  unit: Hz
+  statistic: bound
+  qualifier: '<'
+  data_location: Abstract, Sec. III, Fig. 2b
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Static ZZ between A and B at the coupler off position, from Ramsey on qubit B with qubit A in 0 or 1.
+- device: D1
+  quantity: zz
+  value: 3
+  unit: kHz
+  statistic: bound
+  qualifier: '<'
+  data_location: Abstract, Fig. 2a caption
+  notes: Static ZZ across the whole measured coupler bias range along the sweet-spot contour.
+- device: D1
+  quantity: kappa
+  value: 1.1
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Sec. III (readout paragraph)
+  notes: Linewidth of both lumped readout resonators.
+- device: D1
+  quantity: T_eff
+  value: 50
+  unit: mK
+  statistic: typical
+  qualifier: '~'
+  data_location: Appendix G
+  notes: Qubit temperatures from double-Gaussian fits of the readout histograms after active reset.
+- device: D1
+  quantity: F1Q
+  value: 99.94
+  unit: percent
+  statistic: mean
+  labels: [A]
+  data_location: Sec. IV, Fig. 4a
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Average Clifford gate fidelity of qubit A from simultaneous randomized benchmarking with DRAG pulses, 83.3 ns
+    pi/2 pulses. Before DRAG it was 99.90 percent.
+- device: D1
+  quantity: F1Q
+  value: 99.95
+  unit: percent
+  statistic: mean
+  labels: [B]
+  data_location: Sec. IV, Fig. 4a
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Average Clifford gate fidelity of qubit B from simultaneous randomized benchmarking with DRAG pulses, 65.1 ns
+    pi/2 pulses. Before DRAG it was 99.88 percent.
+- device: D1
+  quantity: F2Q
+  value: 99.72
+  unit: percent
+  statistic: mean
+  uncertainty: 0.04
+  data_location: Abstract, Sec. IV, Fig. 4c
+  notes: sqrt-iSWAP gate of 257.8 ns from cross-entropy benchmarking, averaged over more than 25 hours of consecutive
+    runs. Drift (2 sigma) below 0.08 percent.
+- device: D1
+  quantity: F2Q
+  value: 99.91
+  unit: percent
+  statistic: mean
+  uncertainty: 0.01
+  data_location: Abstract, Sec. IV, Fig. 4d
+  notes: sqrt-bSWAP gate of 101.6 ns from cross-entropy benchmarking, averaged over more than 20 hours. Drift (2 sigma)
+    below 0.02 percent.
+- device: D1
+  quantity: F2Q
+  value: 99.93
+  unit: percent
+  statistic: single
+  data_location: Fig. 4b caption
+  notes: sqrt-bSWAP fidelity from one XEB run (reference 99.90, interleaved 99.83 percent).
+- device: D1
+  quantity: F2Q
+  value: 99.5
+  unit: percent
+  statistic: reported
+  data_location: Sec. IV (last paragraph)
+  notes: CNOT built from two sqrt-bSWAP gates and five single-qubit gates, two-qubit interleaved randomized benchmarking.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 0.0618]
+  - [B, 0.0484]
+  method: table
+  data_location: Table I (f10)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Bare f10 at the half-flux sweet spot as printed. The main text and Fig. 1c give the opposite assignment (A 48
+    MHz, B 61 MHz), see the device notes.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 4.41]
+  - [B, 5.06]
+  method: table
+  data_location: Table I (alpha)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: alpha = f21 - f10, positive for a fluxonium. The main text gives 4.6 and 5.2 GHz.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [A, 180]
+  - [B, 300]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [A, 150]
+  - [B, 200]
+  method: table
+  data_location: Table I (T2*)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Other qubit in its ground state.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value]
+  points:
+  - [A, 250]
+  - [B, 300]
+  method: table
+  data_location: Table I (T2e)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Other qubit in its ground state.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [A, 5.65]
+  - [B, 4.88]
+  method: table
+  data_location: Table I (EJ), Appendix B
+  notes: Circuit parameters from the scqubits fit of plasmon spectroscopy (Fig. 5).
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [A, 0.95]
+  - [B, 0.905]
+  method: table
+  data_location: Table I (EC), Appendix B
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [A, 0.292]
+  - [B, 0.286]
+  method: table
+  data_location: Table I (EL), Appendix B
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors LD-250
+  base_temperature_mK: 15
+  shielding: [mu_metal, superconducting_shield, ir_shield, light_tight]
+  data_location: Appendix E, Fig. 7
+  details: Base stage stabilized at 15 mK (Fig. 7 labels the mixing chamber 10-20 mK). Attenuators and the HEMTs are drawn
+    in the 4 K band, everything else inside the mixing-chamber box. Outside the fridge the RF flux line has 13 to 20 dB of
+    attenuation and a DC block, and the DC flux line an RC low-pass below 1 Hz. The text says the final 20 dB attenuator
+    of the charge line is threaded copper and the rest are XMA, and that the RF flux and output lines carry K and L
+    low-pass filters with an 8 GHz cutoff, while Fig. 7 labels them LP 6 GHz. The figure value is stored. The coupler
+    bias tee has its capacitor replaced by a short to lower the high-pass cutoff. Lead shield inside a mu-metal shield.
+  lines:
+  - role: flux
+    label: DC flux
+    count: 3
+    details: One each for qubit a, qubit b and the coupler, joined to the RF flux line in a bias tee at the mixing chamber
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLF-2350}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits SLP-1.9+}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter (strong)}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZFBT-4R2GW+, details: DC port. The coupler bias tee has no capacitor}
+  - role: flux
+    label: RF flux
+    count: 3
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 6, model: K and L}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLF-2350}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter (weak)}
+    - {stage: mxc, part: bias_tee, details: RF port}
+  - role: input
+    label: RF charge
+    count: 2
+    details: Charge and readout input of each readout resonator, the qubit is charge driven through it
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20, details: Threaded copper attenuator}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter (weak)}
+  - role: output
+    label: RF output
+    count: 2
+    parts:
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter (weak)}
+    - {stage: mxc, part: circulator, count: 3, details: Each with a 50 Ohm termination}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 6, model: K and L}
+    - {stage: mxc, part: dc_block}
+    - {stage: 4K, part: hemt, gain_dB: 30}
+pending_figures:
+- {figure: Fig. 2a, what: Measured 01 10 and 11 frequencies and extracted XX and ZZ coupling vs coupler flux along the sweet-spot contour}
+- {figure: Fig. 2b-c, what: Ramsey traces of qubit B with A in 0 or 1 and ZZ vs qubit A flux offset}
+- {figure: Fig. 4a, what: Simultaneous single-qubit randomized benchmarking decays}
+- {figure: Fig. 4c-d, what: Cross-entropy benchmarking fidelity of sqrt-iSWAP and sqrt-bSWAP over more than 20 h}
+- {figure: Fig. 5, what: Plasmon transition frequencies vs qubit flux with scqubits fit}
+- {figure: Fig. 8, what: Readout histograms after active reset used for qubit temperature}

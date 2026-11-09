@@ -1,0 +1,233 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: schreier2007suppressing
+institution: Yale University
+key_variable: Charge dispersion versus EJ/EC in the first transmons, low-Q versus high-Q cavity
+curation:
+  source_read: arXiv v1 full text (5 pages, no supplement), downloaded from arxiv.org
+  source_version: arXiv:0712.3581v1
+  tier: B
+  curated_by: Claude (intake labs batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: single-crystal sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation
+  n_devices: 2
+  notes: Two-qubit sample in a low-Q cavity (6.84 GHz) used for fast spectroscopy over about 2.5 GHz of tuning per
+    qubit. Qubit 1 shows one spurious avoided crossing of 3.8 MHz at 4.988 GHz, the only one found. Charge dispersion
+    of qubit 2 falls from 74 MHz at EJ/EC = 10.4 to 0.8 MHz at EJ/EC = 28.6 (Fig. 3, no vocabulary quantity).
+    Anharmonicity of qubit 1 measured at EJ/EC = 40. Ramsey times of both qubits approach a microsecond and are
+    Purcell limited by the low-Q cavity (no number given). Fabrication is shared with D2.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_port: inline_transmission
+    flux_bias: global_coil
+    ground_connection: floating
+    qubits_per_resonator: 2
+    regime: EJ/EC from about 10 to 40 by flux tuning
+    details: Two superconducting islands joined by a pair of parallel junctions (each 0.18 um by 0.25 um) so that EJ
+      is tuned by an external magnetic field. Coupled to a transmission line cavity measured in transmission. The paper
+      does not draw the circuit, so the readout element is only known to be a transmission line cavity and the kind of
+      qubit-cavity coupling is not stated.
+    data_location: Main text p. 1 (fabrication paragraph) and Fig. 1 caption
+  fabrication:
+    data_location: Main text p. 1 (fabrication paragraph)
+    substrate:
+      material: sapphire
+      details: Single-crystal sapphire, two metal layers only, no crossovers or deposited dielectrics.
+    base_film:
+      material: Nb
+      thickness_nm: 180
+    patterning:
+      details: Cavity of 180 nm dry-etched niobium patterned by optical lithography. The paper names neither the
+        exposure tool nor the etch chemistry, so the lithography and etch fields are left out.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: Double-angle evaporated aluminum, 100 nm and 20 nm layers, patterned by electron-beam lithography,
+        following Frunzio et al. 2005. The evaporation source is not stated, so the deposition field is left out.
+  sub_devices:
+  - label: Q1
+    notes: EC/h 386 MHz (from charge dispersion), EJmax/h 17.45 GHz, g/2pi 47 MHz.
+  - label: Q2
+    notes: EC/h 332 MHz, EJmax/h 18.06 GHz, g/2pi 169 MHz.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: single-crystal sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation
+  n_devices: 1
+  notes: Third qubit on a separate sample in a higher-Q cavity to limit Purcell decay, measured at the flux sweet
+    spot with EC about 380 MHz and EJ/EC about 50, where the residual charge dispersion is about 15 kHz. Rabi
+    visibility 100.5 +/- 2 percent. The extracted pure dephasing time T_phi = 5.5 +/- 0.2 us (no vocabulary quantity).
+    Ten electrons of charge noise were deliberately applied to the gate during the coherence measurements.
+    Fabrication as for D1 (same process description).
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_port: inline_transmission
+    flux_bias: global_coil
+    ground_connection: floating
+    qubits_per_resonator: 1
+    regime: EJ/EC about 50 at the sweet spot
+    details: Same design as D1 in a higher-Q cavity (Q not given).
+    data_location: Main text p. 1 and Fig. 4 caption
+  fabrication:
+    data_location: Main text p. 1 (fabrication paragraph)
+    substrate:
+      material: sapphire
+    base_film:
+      material: Nb
+      thickness_nm: 180
+    patterning:
+      details: As for D1, the paper gives only optical lithography and dry etching.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: Double-angle evaporated Al, 100 nm and 20 nm.
+  labels: [Q3]
+measurements:
+- device: D2
+  quantity: T1
+  value: 1.87
+  unit: us
+  statistic: single
+  uncertainty: 0.02
+  data_location: Main text p. 4 and Fig. 4b caption
+  labels: [Q3]
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Exponential fit of the excited-state decay after a pi pulse.
+- device: D2
+  quantity: T2R
+  value: 2.22
+  unit: us
+  statistic: single
+  uncertainty: 0.03
+  data_location: Main text p. 4 and Fig. 4c caption
+  labels: [Q3]
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Ramsey fringes without echo, fit to an exponentially damped sinusoid.
+- device: D2
+  quantity: T1
+  value: 1.35
+  unit: us
+  statistic: single
+  uncertainty: 0.07
+  data_location: Main text p. 4 (first paragraph)
+  labels: [Q3]
+  conditions: {flux_Phi0: 0.23}
+  notes: Measured 1 GHz below the sweet spot at a flux of 0.23 Phi_0.
+- device: D2
+  quantity: T2R
+  value: 1.75
+  unit: us
+  statistic: single
+  uncertainty: 0.05
+  data_location: Main text p. 4 (first paragraph)
+  labels: [Q3]
+  conditions: {flux_Phi0: 0.23}
+  notes: Ramsey time 1 GHz away from the sweet spot, without echo.
+- device: D2
+  quantity: EC
+  value: 380
+  unit: MHz
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 4 caption
+  labels: [Q3]
+- device: D2
+  quantity: EJ_EC
+  value: 50
+  unit: '1'
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 4 caption
+  labels: [Q3]
+  conditions: {flux_Phi0: sweet_spot}
+- device: D1
+  quantity: T2R
+  value: 1
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 4 (second paragraph)
+  labels: [Q1, Q2]
+  notes: The paper says the Ramsey times of both qubits on the two-qubit sample approach a microsecond, limited by
+    Purcell decay through the low-Q cavity. No exact value is given.
+- device: D1
+  quantity: f_readout
+  value: 6.84
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. 1 caption
+  notes: Cavity frequency from the fit of the two-qubit spectrum.
+- device: D1
+  quantity: anharmonicity
+  value: -455
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2 and Fig. 2 caption
+  labels: [Q1]
+  notes: alpha/2pi = nu_12 - nu_01 of qubit 1 at EJ/EC = 40.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 386]
+  - [Q2, 332]
+  method: text
+  data_location: Fig. 1 caption
+  notes: Charging energies from the charge dispersion, held fixed in the spectrum fit.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: max
+  columns: [label, value]
+  points:
+  - [Q1, 17.45]
+  - [Q2, 18.06]
+  method: text
+  data_location: Fig. 1 caption
+  notes: Maximum Josephson energies from the spectrum fit.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [Q1, 47]
+  - [Q2, 169]
+  method: text
+  data_location: Fig. 1 caption
+pending_figures:
+- figure: 'Fig. 1'
+  what: 'Two-qubit and cavity spectrum versus magnetic field with fit residuals'
+- figure: 'Fig. 2'
+  what: 'Spectroscopy of the 01, 02 and 12 transitions of qubit 1'
+- figure: 'Fig. 3'
+  what: 'Charge dispersion (qubit frequency versus gate charge) at EJ/EC = 28.6, 16.3, 13.3 and 10.4 with theory'
+- figure: 'Fig. 4'
+  what: 'Rabi oscillations, T1 decay and Ramsey fringes of qubit 3'

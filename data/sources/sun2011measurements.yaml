@@ -1,0 +1,273 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: sun2011measurements
+institution: Yale University
+key_variable: Bandgap engineering of transmons with oxygen-doped Al electrodes and clean-Al quasiparticle traps, charge-parity switching
+curation:
+  source_read: arXiv v1 full text and the Supplemental Material in the same file (11 pages), downloaded from arxiv.org, Table I rendered
+  source_version: arXiv:1112.2621v1
+  tier: B
+  curated_by: Claude (intake labs batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: sapphire
+  junction_method: double-angle evaporation
+  n_devices: 7
+  notes: Seven transmons A to G in Table I. A has clean Al electrodes. B to G have oxygen-doped Al electrodes (gap about 280
+    ueV, Tc about 1.9 K, against about 180 ueV and 1.2 K for clean Al). C to G also have a third layer of clean Al as
+    quasiparticle traps, covering the doped layers to within about 100 nm of the junction. No vocabulary attribute
+    holds the electrode material or the trap, so sub-device notes carry them. T1 is reported as insensitive to the
+    gap and the traps. On qubit G operated at EJ/EC about 12.5, the charge dispersion is 60 MHz, the parity switching times have an upper bound
+    of 10 us, and with a theoretical ratio of about 30 the quasiparticle-induced relaxation time has an upper bound of
+    about 300 us (no vocabulary quantity for these). Single-shot readout fidelity of qubit G is 42 percent.
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    details: Transmons measured through a coplanar waveguide cavity. C to F share one readout resonator and each has its own
+      flux bias line. G has an on-chip Purcell filter and is flux-pulsed to about 7 GHz for readout. The flux bias of A
+      and B and the qubit-cavity coupling are not stated.
+    data_location: Main text p. 2 to 3, Supplemental Material Section A and Table I
+  fabrication:
+    data_location: Supplemental Material Section A, main text p. 2
+    substrate:
+      material: sapphire
+    base_film:
+      material: Nb
+      deposition: sputter
+    patterning:
+      etch: dry_fluorine
+      details: Coplanar waveguide structure patterned by optical lithography (tool not named, so the lithography field
+        is left out) and fluorine-based reactive ion etching of sputtered Nb.
+    junction:
+      method: double_angle
+      lithography: ebeam
+      details: Transmons patterned by electron-beam lithography and deposited by double-angle evaporation. For oxygen-doped
+        electrodes a continuous O2 flow runs during the Al deposition. Trapped devices receive a third clean Al layer
+        (Fig. 1b, labelled 200 nm). The stack differs between sub-devices, so the stack field is left out.
+  sub_devices:
+  - label: A
+    notes: Clean Al electrodes, gap 180 ueV, no quasiparticle trap (Fig. 2a).
+  - label: B
+    notes: Oxygen-doped Al electrodes, gap 280 ueV, no quasiparticle trap (Fig. 2a).
+  - label: C
+    notes: Oxygen-doped Al electrodes, gap 280 ueV, with quasiparticle trap (Fig. 2b), same chip and resonator as D, E and F.
+  - label: D
+    notes: Oxygen-doped Al electrodes, gap 280 ueV, with quasiparticle trap (Fig. 2b), same chip and resonator as C, E and F.
+  - label: E
+    notes: Oxygen-doped Al electrodes, gap 280 ueV, with quasiparticle trap (Fig. 2b), same chip and resonator as C, D and F.
+  - label: F
+    notes: Oxygen-doped Al electrodes, gap 280 ueV, with quasiparticle trap (Fig. 2b), same chip and resonator as C, D and E.
+  - label: G
+    attributes: {purcell_filter: true}
+    notes: Oxygen-doped Al electrodes, gap 280 ueV, with quasiparticle trap (Figs. 3 to 5), low-Q cavity with on-chip Purcell filter.
+measurements:
+- device: D1
+  quantity: T1
+  value: 2
+  unit: us
+  statistic: single
+  data_location: Main text p. 3
+  labels: [G]
+  conditions: {freq_GHz: 4.5, temperature_mK: 20}
+  notes: T1 of qubit G at about 4.5 GHz, where EJ/EC is about 12.5, used to set the repetition time of the parity experiment.
+- device: D1
+  quantity: EJ_EC
+  value: 12.5
+  unit: '1'
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 3
+  labels: [G]
+  conditions: {freq_GHz: 4.5}
+- device: D1
+  quantity: Q
+  value: 65000
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 2 and Fig. 2b caption
+  labels: [C, D, E, F]
+  notes: Quality factor that limits the saturated T1 of these four qubits against frequency.
+- device: D1
+  quantity: Q
+  value: 50000
+  unit: '1'
+  statistic: min
+  n: 7
+  data_location: Supplemental Material Section A
+  notes: Lower end of the stated range of Qf over all qubits.
+- device: D1
+  quantity: Q
+  value: 90000
+  unit: '1'
+  statistic: max
+  n: 7
+  data_location: Supplemental Material Section A
+  notes: Upper end of the stated range of Qf over all qubits.
+- device: D1
+  quantity: f01
+  value: 4.25
+  unit: GHz
+  statistic: single
+  data_location: Fig. 2a caption
+  labels: [A]
+  notes: Transition frequency of qubit A in the T1 versus temperature measurement, below its Table I maximum.
+- device: D1
+  quantity: f01
+  value: 5.16
+  unit: GHz
+  statistic: single
+  data_location: Fig. 2a caption
+  labels: [B]
+  notes: Transition frequency of qubit B in the T1 versus temperature measurement.
+- device: D1
+  quantity: f01
+  value: 4.5
+  unit: GHz
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 3
+  labels: [G]
+  notes: Operating frequency of qubit G for the parity experiment.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: max
+  columns: [label, value]
+  points:
+  - [A, 8.250]
+  - [B, 5.158]
+  - [C, 10.680]
+  - [D, 10.112]
+  - [E, 10.490]
+  - [F, 10.560]
+  - [G, 10.558]
+  method: table
+  data_location: Supplemental Material Table I
+  notes: Maximum qubit transition frequency.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: max
+  columns: [label, value]
+  points:
+  - [A, 36.4]
+  - [B, 12.4]
+  - [C, 47.3]
+  - [D, 42.5]
+  - [E, 45.6]
+  - [F, 46.2]
+  - [G, 30.6]
+  method: table
+  data_location: Supplemental Material Table I
+  notes: Maximum Josephson energy.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [A, 248]
+  - [B, 300]
+  - [C, 320]
+  - [D, 320]
+  - [E, 320]
+  - [F, 320]
+  - [G, 500]
+  method: table
+  data_location: Supplemental Material Table I
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [A, 145]
+  - [B, 190]
+  - [C, 219]
+  - [D, 237]
+  - [E, 236]
+  - [F, 215]
+  - [G, 280]
+  method: table
+  data_location: Supplemental Material Table I
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [A, 6.810]
+  - [B, 6.912]
+  - [C, 7.999]
+  - [D, 7.999]
+  - [E, 7.999]
+  - [F, 7.999]
+  - [G, 8.072]
+  method: table
+  data_location: Supplemental Material Table I
+  notes: Bare cavity frequency.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: Ql
+  unit: '1'
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [A, 1670]
+  - [B, 6900]
+  - [C, 4100]
+  - [D, 4100]
+  - [E, 4100]
+  - [F, 4100]
+  - [G, 500]
+  method: table
+  data_location: Supplemental Material Table I
+  notes: Printed as Qc and defined by the caption as the quality factor of the cavity, without separating internal and coupling
+    loss, so stored as the loaded Q. Q-Vault's Qc would claim coupling Q.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: Q
+  unit: '1'
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [A, 58000]
+  - [B, 85000]
+  - [C, 65000]
+  - [D, 65000]
+  - [E, 65000]
+  - [F, 65000]
+  - [G, 57000]
+  method: table
+  data_location: Supplemental Material Table I
+  notes: Quality factor of the qubit, printed as Qf.
+pending_figures:
+- figure: 'Fig. 2a'
+  what: 'T1 versus temperature for qubit A (clean Al) and qubit B (oxygen-doped Al) with thermal quasiparticle theory'
+- figure: 'Fig. 2b'
+  what: 'Saturated T1 versus frequency for the four trapped qubits C to F with Purcell and constant-Q curves'
+- figure: 'Fig. 3'
+  what: 'Spectroscopy versus gate charge showing the parity eye pattern, and its cross-section at ng = 0.5'
+- figure: 'Fig. 4b'
+  what: 'Readout histograms at the odd parity peak'
+- figure: 'Fig. 5'
+  what: 'Power spectral densities of the pi-mask control experiments and of the parity-switching measurement'

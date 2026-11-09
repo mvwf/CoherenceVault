@@ -1,0 +1,227 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: touzard2018gated
+institution: Yale University
+key_variable: Gated conditional displacement readout of a weakly dispersive 3D transmon through a parametrically driven filter mode
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org to work/w1 (sha256 4d14467e, 17 pages, stamp arXiv:1809.06964v1),
+    main text and Supplementary Methods with Tables S1 and S2, page 10 (Fig. S1 wiring) rendered
+  source_version: arXiv:1809.06964v1
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  freq_GHz_min: 4.686
+  freq_GHz_max: 4.982
+  n_devices: 5
+  notes: Three transmon chips placed around the field of an aluminum post cavity (the cavity reused from an earlier
+    experiment), the target qubit coupled weakly to the readout mode (chi about kappa/16) and strongly to a stripline
+    filter mode through which it is driven at the cavity frequency to create a longitudinal coupling. Two further qubits
+    (Extra-1 and Extra-2) were measured in earlier cooldowns. T1 values range from 90 to 190 us and stay within 10 us over
+    cooldowns, while echo T2 varies from 30 to 170 us between cooldowns (30 to 70 us over three cooldowns for the main
+    qubits) for unidentified reasons. Readout with a 750 ns pulse separates the states by 5.8 standard deviations
+    (discrimination 99.5 percent), with fidelities Fg 99.3 and Fe 98.5 percent, total fidelity 97.8 percent and QND-ness
+    98.4 percent (no vocabulary entry). The fitted coupling strength is 1.28 MHz for 2.6 photons of signal. Measuring the
+    target adds at most 10 percent dephasing to the unread qubits without decoupling. Chip materials and fabrication are
+    not described.
+  sub_devices:
+  - {label: Target, attributes: {mode_freq_GHz: 4.982}, notes: The qubit that is read out}
+  - {label: Unread-1, attributes: {mode_freq_GHz: 4.686}}
+  - {label: Unread-2, attributes: {mode_freq_GHz: 4.728}}
+  - {label: Extra-1, notes: 'Measured in an earlier cooldown, stopped working after warming up'}
+  - {label: Extra-2, notes: 'Measured in an earlier cooldown, not measured in the last cooldown'}
+  qubit:
+    tunability: fixed_frequency
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_coaxial
+    readout_port: reflection
+    drive_line: dedicated
+    qubits_per_resonator: 3
+    details: Aluminum cylindrical post cavity (readout mode 7.995 GHz) with three transmon chips. The target qubit is also
+      coupled to a stripline filter mode (6.339 GHz) that couples to the drive pin (about 8 kHz), and a cancellation port
+      (about 5 kHz) removes the leakage of the drive into the readout cavity. The readout cavity output pin is set for an
+      emission time of 100 ns and leads to a SNAIL parametric amplifier. Qubit drive is combined with the strong readout
+      drive through a directional coupler at 20 mK.
+    data_location: Main text p. 2, Fig. 1b, Supplementary Methods (characterization and wiring), Fig. S1
+  fabrication:
+    data_location: Supplementary Methods (driving the unmeasured qubits), Fig. S1
+    packaging:
+      enclosure: Aluminum cylindrical post cavity from a previous experiment (photograph in Blumoff et al. 2016)
+      enclosure_material: al
+      magnetic_shield: true
+      details: Cavity inside a Cryoperm shield at 20 mK.
+- id: D2
+  type: cavity_3d
+  architecture: 3D coaxial post cavity
+  base_metal: Al
+  freq_GHz_min: 7.995
+  freq_GHz_max: 7.995
+  n_devices: 1
+  notes: Low-Q readout mode shared by the three qubits, strongly coupled to the output port.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: reflection
+    details: Cylindrical post cavity with a strongly coupled output pin, a drive pin through the filter mode and a cancellation
+      port.
+    data_location: Main text p. 2, Fig. 1b
+- id: D3
+  type: resonator_stripline
+  architecture: On-chip stripline in the 3D cavity
+  freq_GHz_min: 6.339
+  freq_GHz_max: 6.339
+  n_devices: 1
+  notes: Filter mode coupled on one side to the target qubit (chi_qf 2.5 MHz) and to the drive input pin (about 8 kHz),
+    which keeps the strong drive from Purcell-limiting the qubit. The paper's estimate of the Purcell-type limit through
+    it exceeds 1 ms.
+  resonator:
+    kind: stripline
+    feedline_coupling: pin
+    details: Stripline resonator coupled to the drive input pin and to the target qubit.
+    data_location: Main text p. 2, Fig. 1b
+measurements:
+- device: D1
+  quantity: anharmonicity
+  value: -221
+  unit: MHz
+  statistic: reported
+  labels: [Target]
+  data_location: Main text p. 2, Supplementary Table S2
+  notes: Printed as alpha/2pi = 221 MHz with the Hamiltonian term -(alpha/2) q^dag2 q^2, so f12 - f01 is negative. Sign
+    from the Hamiltonian.
+- device: D1
+  quantity: two_chi
+  value: 0.1
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  labels: [Target]
+  data_location: Main text p. 2, Supplementary Table S2
+  notes: Dispersive coupling to the readout mode in H = -chi_qc q^dag q c^dag c, so it is the full shift. Only the order of
+    magnitude is reported, a two-tone measurement gave 70 kHz. The unread qubits have similar values.
+- device: D1
+  quantity: two_chi
+  value: 2.5
+  unit: MHz
+  statistic: reported
+  labels: [Target]
+  data_location: Main text p. 2, Supplementary Table S2
+  notes: Dispersive coupling chi_qf of the target qubit to the filter mode, same Hamiltonian convention. Not the readout
+    shift.
+- device: D2
+  quantity: f_res
+  value: 7.995
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table S1
+- device: D2
+  quantity: T1
+  value: 0.1
+  unit: us
+  statistic: reported
+  data_location: Supplementary Table S1, main text p. 2
+  notes: Readout mode lifetime, the emission time kappa^-1 = 100 ns set by the output pin.
+- device: D3
+  quantity: f_res
+  value: 6.339
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table S1
+- device: D3
+  quantity: T1
+  value: 19
+  unit: us
+  statistic: reported
+  data_location: Supplementary Table S1
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [[Target, 90], [Unread-1, 140], [Unread-2, 130], [Extra-1, 160], [Extra-2, 190]]
+  method: table
+  data_location: Supplementary Table S1 (Target, Unread-1, Unread-2), Supplementary Methods text (Extra-1, Extra-2)
+  notes: Main qubits from the cooldown of the main data. The extra qubits come from earlier cooldowns.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value]
+  points: [[Target, 30], [Unread-1, 30], [Unread-2, 30], [Extra-1, 170], [Extra-2, 40]]
+  method: table
+  data_location: Supplementary Table S1 (Target, Unread-1, Unread-2), Supplementary Methods text (Extra-1, Extra-2)
+  notes: Table S1 heads the column T2 and the main text calls the coherence T2-echo, so stored as T2E.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[Target, 4.982], [Unread-1, 4.686], [Unread-2, 4.728]]
+  method: table
+  data_location: Supplementary Table S1
+pending_figures:
+- {figure: Fig. 2, what: Readout signal separation against time compared with dispersive readout and the single-shot histogram}
+- {figure: Fig. 3, what: Repeated single-shot measurement record and post-selected histograms}
+- {figure: Fig. 4, what: Ramsey contrast of the unread qubits with and without measuring the target against echo number}
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  base_temperature_mK: 20
+  shielding: [cryoperm]
+  data_location: Supplementary Methods (strong drive wiring), Fig. S1
+  details: The 1 K stage is taken as the still. The drive line passes a cold band-pass filter (8 GHz center, 200 MHz wide,
+    30 dB rejection at 6.4 GHz at room temperature) and the coupled arm of a 10 dB directional coupler at 20 mK, whose
+    through arm carries the qubit drive, so 90 percent of the drive power goes back up to a 50 Ohm load on a separate
+    line (20 dB at 4 K, Eccosorb and band-pass filter at the mixing chamber). Two more qubit lines, without the coupler,
+    serve the unread qubits. Eccosorb filters sit on the cavity ports inside the Cryoperm shield. The SPA has 24 dB gain,
+    12 MHz bandwidth and 9 dB noise visibility, and runs as a phase-sensitive amplifier pumped at twice the cavity
+    frequency.
+  lines:
+  - role: input
+    label: Drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: bandpass_filter}
+    - {stage: mxc, part: directional_coupler, dB: 10}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: other
+    label: Cancellation
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: drive
+    label: Qubit
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: still, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 50}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: directional_coupler, dB: 10, details: Through arm of the coupler shared with the drive line}
+  - role: pump
+    label: SPA Pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: jpa, gain_dB: 24, details: 'SNAIL parametric amplifier (SPA), in reflection'}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: 4K, part: hemt, gain_dB: 35}

@@ -1,0 +1,271 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: axline2017demand
+institution: Yale University
+key_variable: On-demand quantum state transfer between two 3D cavity memories over a coaxial link by parametric conversion
+curation:
+  source_read: arXiv:1712.05832v1 PDF (sha 2ae69d92), main text and Supplemental Material, Table S1 and Fig. S1 rendered
+    and checked, theory appendices read only for what they measure, downloaded from arXiv (lab library not reachable and holds no copy)
+  source_version: arXiv:1712.05832v1
+  tier: B
+  curated_by: Claude (intake pass, intake labs batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  n_devices: 2
+  labels: [sender, receiver]
+  freq_GHz_min: 6.1561
+  freq_GHz_max: 6.4176
+  notes: The ancilla transmons of the two identically built modules. Table S1 gives Hamiltonian terms without restating their
+    convention (the paper points to ref. 19 of the paper for it), so the transmon self-Kerr chi_tt (-183.43 and -196.17 MHz)
+    and the cross-Kerr chi_at (-2.86 and -2.29 MHz) and chi_bt (-2.4 and -2.18 MHz) are not stored as anharmonicity or chi
+    to avoid a factor-of-two error. Readout fidelity per transmon is stated as above 0.99 for discrimination and at least 0.93
+    with state jumps, in Sec. I B, with no matching stored quantity.
+  qubit:
+    readout: planar_resonator
+    readout_resonator: stripline
+    feedline_coupling: pin
+    details: Each module has a 3D coaxial stub cavity, a transmon and an on-chip stripline resonator that serves as both output
+      and readout mode. The output resonator couples strongly to a pin that goes to the transmission line, and inputs enter
+      through weakly coupled pins. Its output mode is tunable by a small superconducting pin moved with an Attocube stage,
+      over about 300 MHz.
+    data_location: Main text p. 2, Supplemental Sec. I A, Fig. S1
+  fabrication:
+    data_location: Supplemental Sec. I A
+    notes: The devices are described as of the type in refs. 19 and 24 of the paper, with no fabrication process given here.
+- id: D2
+  type: cavity_3d
+  architecture: 3D coaxial stub cavity, memory mode
+  n_devices: 2
+  labels: [sender, receiver]
+  freq_GHz_min: 4.2193
+  freq_GHz_max: 4.2696
+  notes: The memories. Table S1 gives cross-Kerr chi_ab (-16 and -12 kHz) and self-Kerr chi_aa (-8 and -5 kHz) and has no
+    convention, so they are not stored. Steady-state mean cavity photon numbers are 0.166 and 0.172 (Table S1) and after the
+    cooling protocol about 0.023 and 0.033 (Supplemental Sec. I B, sender and receiver).
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: other
+    details: The high-Q coaxial stub cavity of ref. 35 of the paper with a weakly coupled input pin. Stub length is not stated,
+      the kind follows the coaxial stub description.
+    data_location: Supplemental Sec. I A, Fig. S1
+  fabrication:
+    data_location: Supplemental Sec. I A
+    notes: Not described in this paper.
+- id: D3
+  type: resonator_stripline
+  architecture: On-chip stripline resonator, the communication and readout mode of each module
+  n_devices: 2
+  labels: [sender, receiver]
+  freq_GHz_min: 10.0315
+  freq_GHz_max: 10.0315
+  notes: The Table S1 receiver frequency is the value set by the in situ tuning used in all phases of the experiment, marked by
+    an asterisk. Table S1 also gives self-Kerr chi_bb (-8 and -6 kHz), not stored.
+  resonator:
+    kind: stripline
+    feedline_coupling: pin
+    port: other
+    details: On-chip stripline strongly coupled through a pin to the transmission line. The modules are linked through 60 cm of
+      coaxial cable with a circulator.
+    data_location: Main text p. 2, Fig. S1
+  fabrication:
+    data_location: Supplemental Sec. I A
+    notes: Not described in this paper.
+measurements:
+- device: D3
+  quantity: kappa_ext
+  value: 1
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 2
+  notes: Output coupling rate kappa_out/2pi of the communication modes, stated for both modules (sender and receiver) as
+    about 1 MHz and called their bandwidth. The modes are strongly coupled to their output pins, so this is close to the total
+    linewidth, but the paper names it the output coupling.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [sender, 26, 3]
+  - [receiver, 27, 3]
+  method: table
+  data_location: Table S1 (Transmon relaxation time T1t)
+  notes: The stated uncertainty is the typical fluctuation over one day.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [sender, 12, 2]
+  - [receiver, 12, 2]
+  method: table
+  data_location: Table S1 (Transmon Ramsey decay time)
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [sender, 15, 2]
+  - [receiver, 15, 2]
+  method: table
+  data_location: Table S1 (Transmon Hahn echo decay time)
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [sender, 6156.1]
+  - [receiver, 6417.6]
+  method: table
+  data_location: Table S1 (omega_t)
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [sender, 19.5]
+  - [receiver, 20.9]
+  method: table
+  data_location: Table S1 (Steady-state excitation, Transmon 1 minus P(g))
+  notes: Steady-state population outside the ground state as printed, 0.195 and 0.209, without separating the e and f states.
+    The authors attribute it to non-equilibrium quasiparticles and a weakly thermalized circulator.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  statistic: reported
+  columns: [label, value, qualifier]
+  points:
+  - [sender, 4.7, '~']
+  - [receiver, 5.2, '~']
+  method: text
+  data_location: Supplemental Sec. I B (Transmon and cavity cooling)
+  notes: Average population of |e> at the start of each run after the QND and Q-switching cooling protocol, printed as 0.047 and 0.052.
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [sender, 460, 10]
+  - [receiver, 770, 10]
+  method: table
+  data_location: Table S1 (Cavity single-photon energy decay time)
+  notes: The stated uncertainty is the typical fluctuation over one day.
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [sender, 102, 3]
+  - [receiver, 130, 4]
+  method: table
+  data_location: Table S1 (Cavity Ramsey decay time)
+- id: S9
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [sender, 4219.3]
+  - [receiver, 4269.6]
+  method: table
+  data_location: Table S1 (omega_a)
+- id: S10
+  device: D3
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [sender, 0.14, 0.01]
+  - [receiver, 0.11, 0.01]
+  method: table
+  data_location: Table S1 (Output mode energy decay time)
+- id: S11
+  device: D3
+  kind: per_device
+  quantity: f_res
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [sender, 10031.5]
+  - [receiver, 10031.5]
+  method: table
+  data_location: Table S1 (omega_b)
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Oxford Instruments Triton 200
+  base_temperature_mK: 20
+  shielding: [magnetic_shield]
+  data_location: Fig. S1 and caption, Supplemental Sec. I A
+  details: The figure draws only 300 K, 4 K and 20 mK levels, and the 20 mK level is taken as the mixing chamber. Lines 2 to 5 share
+    the inset drawing, and carry sample inputs through weak pins. Line 6 is a diagnostic tone used to probe in reflection and tune
+    the JPC. Line 1 carries the JPC pump and omits the low-pass filter. Circulators sit outside the magnetic shield, and
+    samples are inside. The HEMT sits at 4 K per the caption. The middle circulator connects the two modules.
+  lines:
+  - role: drive
+    label: Lines 2 to 5 (sample inputs)
+    count: 4
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: other
+    label: Line 6 (diagnostic tone)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: attenuator, dB: 20, details: The additional 20 dB of line 6 per the Fig. S1 caption}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: pump
+    label: Line 1 (JPC pump)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: output
+    label: Line 7 (output)
+    parts:
+    - {stage: mxc, part: circulator, count: 3, details: "Includes the intersystem circulator, outside the magnetic shield"}
+    - {stage: mxc, part: jpa, gain_dB: 22, details: "Josephson parametric converter in amplification mode, bandwidth about 17 MHz, noise visibility ratio 4 to 5 dB"}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNC7_10A}
+pending_figures:
+- {figure: Fig. 2, what: Emitted and captured wavepacket amplitudes and transfer efficiency}
+- {figure: Fig. 3, what: Measured Wigner functions of prepared and received states}
+- {figure: Fig. 4, what: Transferred error-correctable states}
+- {figure: Fig. S5, what: Cavity populations over time for prepared states}
+- {figure: Fig. S9, what: Estimation of transmission loss}

@@ -1,0 +1,70 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chen2014qubit
+institution: University of California, Santa Barbara, with University of Georgia
+key_variable: Gmon architecture, Xmon-style transmons with an inductive tunable coupler at a low-voltage node
+curation:
+  source_read: arXiv v1 PDF downloaded from arXiv (sha256 a46414f3), main text and supplementary information (10 pages)
+  source_version: arXiv:1402.7367v1
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 2
+  notes: Two gmon qubits (Q1, Q2), each an Xmon cross capacitor in series with a SQUID (LJ 9.0 nH) and a 200 pH linear
+    inductor Lg to ground. The two Lg nodes are joined by a coupler junction (critical current 330 nA) whose flux bias
+    sets the coupling g continuously through zero. Placing the coupler at the low-voltage node reduces capacitive loss
+    by more than 2000 times. The coupler bias line has 1 pH mutual inductance to the junction loop, which the authors put
+    at a T1 limit above 200 us at 80 MHz coupling. The splitting 2g reaches 110 MHz with both qubits at 5.67 GHz and swaps
+    take 5 ns. With the frequency compensation on, the qubit frequency stays within a 110 kHz standard deviation as the
+    coupler is swept, against more than 60 MHz without it. A 20 ns idle gate has fidelity 99.56 percent by interleaved
+    benchmarking, giving about 0.66 percent decoherence error in the CZ, and leakage to the 02 state is about 0.25 percent.
+    The readout is not described in this paper.
+  sub_devices:
+  - {label: Q1}
+  - {label: Q2}
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: xmon
+    ground_connection: grounded
+    flux_bias: on_chip_line
+    coupler: tunable_coupler
+    details: Cross-shaped capacitor with 8 um centre trace and 4 um gap, SQUID in series with a 200 pH inductor to ground.
+      Separate on-chip bias lines for the qubit SQUID and the coupler junction (Fig. 1c).
+    data_location: Fig. 1 and p. 2
+  fabrication:
+    data_location: p. 2 and Acknowledgements
+    facility: UCSB Nanofabrication Facility and NanoStructures Cleanroom Facility
+    substrate: {material: sapphire}
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: High-vacuum e-beam evaporated Al, cuts exposing the sapphire define the circuit. The authors note MBE films
+        with an optimized capacitor have given over 40 us in earlier work.
+measurements:
+- {device: D1, quantity: T1, value: 7, unit: us, statistic: min, qualifier: '~', labels: [Q1], data_location: p. 2 and Supplement Fig. 2,
+    notes: T1 stated as about 7 to 10 us, independent of the coupling strength.}
+- {device: D1, quantity: T1, value: 10, unit: us, statistic: max, qualifier: '~', labels: [Q1], data_location: p. 2 and Supplement Fig. 2}
+- {device: D1, quantity: F1Q, value: 99.86, unit: percent, statistic: single, labels: [Q1], data_location: p. 3 and Fig. 3a, notes: Average
+    single-qubit gate fidelity from simplified randomized benchmarking with Pauli gates (the authors call it indicative), Q2 far
+    detuned. With both qubits on resonance at zero coupling it drops by less than 0.1 percent.}
+- {device: D1, quantity: F2Q, value: 99.07, unit: percent, statistic: single, data_location: p. 4 and Fig. 4c, notes: Adiabatic CZ gate
+    of 30 ns from interleaved randomized benchmarking with Pauli gates.}
+- {device: D1, quantity: g_qq, value: 55, unit: MHz, statistic: max, data_location: p. 2-3 and Fig. 2, notes: Q1-Q2 coupling, half of
+    the largest 110 MHz splitting, at 5.67 GHz.}
+- {device: D1, quantity: g_qq, value: 50, unit: kHz, statistic: bound, qualifier: '<', data_location: p. 3 and Supplement Fig. 3b, notes: Residual
+    Q1-Q2 coupling at the off bias (about 0.32 Phi0 of coupler flux), from no swapping after 6 us.}
+- {device: D1, quantity: anharmonicity, value: 220, unit: MHz, statistic: reported, data_location: p. 4, notes: Qubit nonlinearity
+    stated as a magnitude.}
+- {device: D1, quantity: L_J, value: 9.0, unit: nH, statistic: reported, data_location: p. 2, notes: SQUID inductance as stated.}
+pending_figures:
+- {figure: Supplement Fig. 2a, what: T1 of Q1 against qubit frequency at zero coupling}
+- {figure: Supplement Fig. 2b, what: T1 of Q1 against coupler bias at 5.3 GHz}
+- {figure: Fig. 3b, what: Single-qubit error against qubit detuning at zero and 20 MHz coupling}
+- {figure: Fig. 2, what: Coupling spectroscopy against coupler bias and swap chevron}

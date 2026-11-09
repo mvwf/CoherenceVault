@@ -1,0 +1,82 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: cleland2023studying
+institution: Stanford University
+key_variable: Phonon-number-resolved decay and dephasing of coherent states in a lithium niobate phononic crystal resonator
+curation:
+  source_read: arXiv PDF v1 (sha 68922bf7), full text and Supplementary Information including Table S1
+  source_version: arXiv:2302.00221v1
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D, flip-chip with a mechanics chip
+  base_metal: Al
+  freq_GHz_min: 2.262
+  freq_GHz_max: 2.443
+  n_devices: 1
+  notes: Frequency-tunable planar transmon on the bottom chip of a flip-chip assembly, used as a sensor of the mechanical
+    mode. Maximum frequency 2.443 GHz, operated at 2.262 GHz for the dispersive phonon measurements, about 8 g below the
+    mechanics. Its fabrication is described only by reference to earlier papers.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    details: Coplanar waveguide readout resonator, an XY control line and an on-chip flux line for static and pulsed tuning,
+      as shown in Fig. 1b. The qubit couples capacitively to the mechanics across the roughly 1 um flip-chip vacuum gap.
+    data_location: Main text p. 2 and Fig. 1b,e
+  fabrication:
+    data_location: Main text p. 2 and Acknowledgements
+    facility: Stanford Nano Shared Facilities and Stanford Nanofabrication Facility
+    notes: The qubit chip process is not described here; the paper refers to its Refs. 11, 16 and 36.
+- id: D2
+  type: other
+  architecture: Suspended phononic crystal cavity in thin-film lithium niobate, flip-chip coupled to D1
+  base_metal: Al electrodes on X-cut MgO-doped LiNbO3
+  substrate: thin-film lithium niobate on silicon (released)
+  freq_GHz_min: 2.339
+  freq_GHz_max: 2.339
+  n_devices: 1
+  notes: Piezoelectric nanomechanical resonator, coupled to the qubit with g/2 pi = 10.5 +/- 0.1 MHz (from resonant Rabi
+    oscillations; no vocabulary quantity for a qubit-mechanics coupling). Energy ringdown of coherent states is
+    double-exponential, a fast decay with kappa1/2 pi of about 30 to 70 kHz and a slow one with kappa2/2 pi of about 1 to 3
+    kHz depending on the initial phonon number (not stored, given as ordinary frequency ranges). Dephasing is slower for
+    larger coherent states. The authors attribute the behaviour to a few rapidly dephasing TLS. Simulated Butterworth-van
+    Dyke parameters, effective mass 440 fg and zero-point displacement 2.9 fm are in the supplement.
+  fabrication:
+    data_location: Main text p. 2 (mechanics fabrication) and Fig. 1c, Supplementary Section I
+    substrate:
+      material: si
+      details: Thin-film X-cut, MgO-doped lithium niobate on a silicon substrate, the LN thinned to a target of 250 nm.
+    base_film:
+      material: Al
+      details: Al electrodes defined by a combination of e-beam and photolithography, with bandages to the coupling capacitor
+        pad and the ground plane, and an oxygen plasma descum before each deposition.
+    patterning:
+      lithography: ebeam
+      etch: ion_mill
+      details: LN annealed 8 h at 500 C, thinned by Ar ion milling, patterned by e-beam lithography with an HSQ mask and Ar ion
+        milling, redeposition removed in heated dilute HF then piranha. Structures released by a masked XeF2 etch of the
+        silicon.
+    packaging:
+      enclosure: Flip-chip assembly bonded with a submicron die bonder and fixed with polymer adhesive
+measurements:
+- {device: D1, quantity: T1, value: 4.9, unit: us, statistic: mean, uncertainty: 2.3, data_location: Main text p. 2,
+   notes: Mean over a wide tuning range of the qubit frequency below its maximum; the plus-minus is given without saying whether it is a spread or an error.}
+- {device: D1, quantity: T2, value: 1.4, unit: us, statistic: reported, data_location: Main text p. 2, conditions: {flux_Phi0: sweet_spot},
+   notes: Protocol not stated.}
+- {device: D1, quantity: f01, value: 2.443, unit: GHz, statistic: reported, data_location: Main text p. 2, conditions: {flux_Phi0: sweet_spot}, notes: Maximum qubit frequency.}
+- {device: D2, quantity: f_res, value: 2.339, unit: GHz, statistic: reported, data_location: Main text p. 2}
+- {device: D2, quantity: T2, value: 2.2, unit: us, statistic: fit_parameter, uncertainty: 0.2, data_location: Main text p. 4 and Fig. 3e,
+   notes: Mechanical dephasing time T2m from displacement interferometry of coherent states with an initial mean phonon number of 2.29; the paper finds it longer for larger states.}
+- {device: D2, quantity: two_chi, value: -1.48, unit: MHz, statistic: reported, uncertainty: 0.05, data_location: Main text p. 3,
+   conditions: {freq_GHz: 2.262}, notes: Measured qubit frequency shift per phonon (2 chi) with the qubit biased at 2.262 GHz, in the dispersive Hamiltonian with chi b^dag b sigma_z.}
+pending_figures:
+- {figure: Fig. 2d,e, what: Phonon-number-resolved ringdown of mechanical coherent states for several initial sizes}
+- {figure: Fig. 3d-f, what: Displacement interferometry fringes and dephasing fits, phonon distributions after delay}
+- {figure: Fig. S2-S4, what: Phonon distributions over time and bootstrap distributions of T2m, kappa1 and kappa2}

@@ -1,0 +1,176 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: murch2011f
+institution: University of California, Berkeley
+key_variable: Josephson junction embedded in a linear resonator versus the co-fabricated linear resonator (1/f frequency noise)
+curation:
+  source_read: arXiv v2 PDF (sha 3fd26693, 3 pages, full text, Table I and Figs. 1 to 2 rendered), no supplement
+  source_version: arXiv:1112.3584v2
+  tier: B
+  curated_by: Claude (intake labs batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D lumped element, parallel-plate capacitors with a single-crystal Si dielectric
+  base_metal: Al
+  substrate: single crystal silicon dielectric (capacitors follow Weber et al., APL 98, 172510)
+  freq_GHz_min: 4.483
+  freq_GHz_max: 6.34
+  labels: [A]
+  notes: Linear lumped-element resonators without a junction. Sample A (Table I, participation 0) is the typical co-fabricated
+    linear resonator. Fig. 1b also shows frequency noise of LE resonators at 5.277, 4.992 and 4.483 GHz (legend), which have
+    no other stated values. No internal Q is stated for any resonator; the coupled Q was chosen between 1e3 and 1e4 for the
+    noise measurement. Frequency noise is the main result and has no vocabulary quantity.
+  resonator:
+    kind: lumped_lc
+    lumped_capacitor: parallel_plate
+    lumped_inductor: meander
+    details: About pF parallel-plate capacitors with a single-crystal Si dielectric, shunted with a meander inductor. Measured
+      in transmission or reflection; the text does not say which for each sample.
+    data_location: Main text p. 1 (device paragraph)
+  fabrication:
+    data_location: Main text p. 1 (device paragraph)
+    substrate:
+      material: si
+      details: Single-crystal Si dielectric of the parallel-plate capacitors, process as in the Weber et al. reference, not repeated here.
+    base_film:
+      material: Al
+    junction:
+      details: The linear resonator is co-fabricated with the same metal deposition and oxidation sequence used for the
+        junctions, so that the only difference to the junction devices is the junction itself.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D coplanar waveguide
+  base_metal: Al
+  substrate: high-resistivity silicon
+  freq_GHz_min: 6.328
+  freq_GHz_max: 6.372
+  n_devices: 3
+  notes: Linear CPW resonators of Fig. 1b (legend 6.328, 6.372 and 6.372 GHz). Only their frequency noise is shown, so the
+    entry holds design and fabrication and no measurements.
+  resonator:
+    kind: cpw_unspecified
+    feedline_coupling: capacitive
+    center_width_um: 20
+    details: Capacitively isolated section of 50 Ohm transmission line.
+    data_location: Main text p. 1 (device paragraph)
+  fabrication:
+    data_location: Main text p. 1 (device paragraph)
+    substrate:
+      material: si
+      details: High-resistivity silicon, resistivity value not stated.
+    base_film:
+      material: Al
+    patterning:
+      etch: liftoff
+- id: D3
+  type: other
+  architecture: 2D lumped element resonators with one or two embedded Josephson junctions
+  base_metal: Al
+  freq_GHz_min: 5.41
+  freq_GHz_max: 7.68
+  n_devices: 5
+  notes: Josephson-junction-embedded lumped-element resonators, Table I samples B to F. Junction participation ratio p
+    (LJ/Ltot, no vocabulary entry) is kept in the sub-device notes. Junction areas up to 0.44 um2 and critical currents near
+    1 uA are stated for the set. The junctions are shunted with 1.1 pF. The paper reports frequency noise only; it bounds the
+    fractional critical current noise below 1e-8 per root Hz at 1 Hz, and with the analysis of Van Harlingen et al. estimates
+    lower limits on dephasing time for hypothetical 6 GHz phase, flux and transmon qubits of 40, 80 and 1400 us (abstract gives 40 to
+    1400 us). Those are bounds for hypothetical qubits, not a coherence measurement of a device here, so they are in these
+    notes and not stored as T2 values.
+  sub_devices:
+  - {label: B, attributes: {junction_config: squid}, notes: p 0.50}
+  - {label: C, attributes: {junction_config: squid}, notes: p 0.55}
+  - {label: D, attributes: {junction_config: single_junction}, notes: p 0.52}
+  - {label: E, attributes: {junction_config: squid}, notes: p 0.40}
+  - {label: F, attributes: {junction_config: squid}, notes: p 0.33}
+  fabrication:
+    data_location: Main text p. 1 (device paragraph) and Table I caption
+    base_film:
+      material: Al
+    junction:
+      method: double_angle
+      deposition: other
+      details: Double-angle evaporation process forming either one junction or two junctions in a SQUID loop. Deposition kind and
+        oxidation are not stated.
+measurements:
+- device: D1
+  quantity: f_res
+  value: 6.34
+  unit: GHz
+  statistic: single
+  labels: [A]
+  data_location: Table I
+series:
+- id: S1
+  device: D3
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [B, 6.45]
+  - [C, 5.41]
+  - [D, 6.38]
+  - [E, 7.20]
+  - [F, 7.68]
+  method: table
+  data_location: Table I, column f0
+- id: S2
+  device: D3
+  kind: per_device
+  quantity: Ic
+  unit: uA
+  statistic: single
+  columns: [label, value]
+  points:
+  - [B, 1.2]
+  - [C, 1.2]
+  - [D, 1.1]
+  - [E, 1.8]
+  - [F, 2.5]
+  method: table
+  data_location: Table I, column I0
+  notes: For the SQUID samples the table does not say whether I0 is the total of both junctions or per junction.
+- id: S3
+  device: D3
+  kind: per_device
+  quantity: Jc
+  unit: A/cm2
+  statistic: single
+  columns: [label, value]
+  points:
+  - [B, 270]
+  - [C, 270]
+  - [D, 390]
+  - [E, 1200]
+  - [F, 1200]
+  method: table
+  data_location: Table I, column Jc
+pending_figures:
+- {figure: Fig. 1b, what: Spectral density of fractional frequency noise at 0.1 Hz versus photon number for CPW and LE linear resonators}
+- {figure: Fig. 1c, what: Critical current noise sensitivity versus participation ratio for CPW and LE geometries}
+- {figure: Fig. 2a-b, what: Measured frequency noise and inferred critical current noise of junction-embedded samples and the linear resonator}
+- {figure: Fig. 2c-d, what: Temperature dependence of frequency noise and the single-fluctuator spectra of sample F up to 250 mK}
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  base_temperature_mK: 25
+  shielding: [superconducting_shield, magnetic_shield]
+  data_location: Fig. 1a and Main text p. 1 (measurement paragraph)
+  details: Homodyne phase measurement, local oscillator relative phase chopped at 1 kHz and synchronously detected, digitized at
+    100 MS/s, 30 s records. Fig. 1a draws a -40 dB attenuator outside the 25 mK box and a -20 dB attenuator inside it, and three
+    boxes labeled C inside the 25 mK box (one on the input to the sample, two on the output), and an amplifier triangle above
+    the output inside the outer box. The C boxes are taken as circulators or isolators because the text does not name them.
+    The outer box has no temperature label in the figure.
+  lines:
+  - role: input
+    parts:
+    - {stage: not_stated, part: attenuator, dB: 40, details: Inside the outer box and above the 25 mK box in Fig. 1a}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: other, details: Box labeled C in Fig. 1a next to the sample}
+  - role: output
+    parts:
+    - {stage: mxc, part: other, count: 2, details: Boxes labeled C in Fig. 1a on the output above the sample}
+    - {stage: not_stated, part: amplifier, details: 'Triangle in the outer box of Fig. 1a, type not stated'}

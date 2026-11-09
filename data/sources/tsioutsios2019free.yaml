@@ -1,0 +1,520 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: tsioutsios2019free
+institution: Yale University
+pi_lab: Schoelkopf and Devoret
+key_variable: Silicon-on-insulator stencil shadow mask in place of organic resist for Al 3D transmon fabrication
+curation:
+  source_read: arXiv v2 PDF left in the scratch folder by the earlier worker (sha256 9762e09a, 8 pages, stamp arXiv:1911.05924v2;
+    the lab library mount was not available), full text and Supplementary Material, Table I and Fig. S1 rendered or extracted
+  source_version: arXiv:1911.05924v2
+  tier: B
+  curated_by: Claude (intake labs batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: c-plane sapphire, 200 um, 100 mm wafers
+  junction_stack: Al/AlOx/Al
+  junction_method: other
+  freq_GHz_min: 4.29
+  freq_GHz_max: 6.01
+  n_devices: 6
+  notes: Six Al 3D transmons from two sapphire wafers, all made with the same silicon shadow mask. Transmon A is the representative
+    device, with 13 h interleaved monitoring. Transmons B to F were measured in another fridge at least three times each,
+    without Al shielding and without the parametric amplifier, so the authors say their coherence is not directly comparable
+    to A. The paper states that all measured devices had T1 above 16 us. Deposition through the mask enlarges features,
+    with an estimated mask-substrate separation of 37 um against 1 um spacers, attributed to membrane buckling.
+  sub_devices:
+  - label: A
+    attributes:
+      junction_area_um2: 0.12
+    notes: Representative device, measured in setup W1 with Al shield and JAMPA. Junction area is the authors' estimate
+      from the full width at half maximum of the AFM lead profiles (Fig. 5c), not a design value. Mask slit width about
+      200 nm for this device.
+  - label: B
+    notes: Measured in setup W2 (other fridge, no Al shield, no parametric amplifier), at least three repeats.
+  - label: C
+    notes: Measured in setup W2 (other fridge, no Al shield, no parametric amplifier), at least three repeats.
+  - label: D
+    notes: Measured in setup W2. Coherence fluctuated strongly, so Table I gives ranges, stored as min and max measurements.
+  - label: E
+    notes: Measured in setup W2 (other fridge, no Al shield, no parametric amplifier), at least three repeats.
+  - label: F
+    notes: Measured in setup W2 (other fridge, no Al shield, no parametric amplifier), at least three repeats.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_port: reflection
+    drive_line: cavity_port
+    details: 3D transmon with two capacitor pads, mask apertures of 530 by 480 um and a junction formed where two leads
+      cross. Single-port cavity, with the 9.1 GHz fundamental mode used for readout and all pulses sent through the input
+      line.
+    data_location: Figs. 3 to 5, main text pp. 3 to 4, Supplementary A
+  fabrication:
+    data_location: Main text pp. 2 to 3, Figs. 1 to 3, Supplementary A
+    facility: Yale SEAS cleanroom (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 200
+      wafer_diameter_mm: 100
+      preparation:
+      - solvent_clean
+      details: NMP at 90 C for 10 min, then sonication in NMP, acetone and IPA for 3 min each, N2 dry. The mask is prepared
+        separately and contains no organic material during deposition.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      vendor_or_tool: Plassys UMS300UHV multichamber
+      base_pressure_torr: 5.0e-09
+      details: Base pressure below 5e-9 Torr. First layer 21.3 nm at 1 nm/min with phi = -45 degrees and tilt 20 degrees,
+        second 31.9 nm at phi = 45 degrees and the same tilt, no vacuum break. Both layers cover the capacitor pads.
+    patterning:
+      lithography: other
+      details: Stencil through a free-standing silicon membrane, no resist on the device wafer during deposition. Mask from
+        a 100 mm SOI wafer with 500 um substrate, 200 nm SiO2 and 5 um Si top layer, 60 prefabricated suspended membranes
+        of 2.7 by 8.6 mm, HSQ FOx16 spacers of 200 by 200 um and 1 um height written at 100 keV in a Vistec EBPG-5000+,
+        apertures written in PMMA 950 A7 and DRIE Bosch etched, O2 plasma clean. Slits 200 to 400 nm wide. The same mask
+        was reused on different wafers.
+    junction:
+      stack: Al/AlOx/Al
+      method: other
+      deposition: ebeam_evaporation
+      tool: Plassys UMS300UHV multichamber
+      oxidation: In situ O2/Ar 3:17 for 15 min at 100 Torr for the barrier; capping oxidation O2/Ar 3:17 for 5 min at 50
+        Torr after the second Al layer
+      details: Crossed-slit shadow evaporation similar to a Manhattan process but through a stencil. Tilt must exceed arctan
+        of slit width over membrane thickness. Lead slits stop before the crossing and overlap comes from two rotated depositions.
+    post_treatment:
+      steps:
+      - solvent_clean
+      details: Protective SC-1827 resist spun at 1500 rpm and baked at 90 C for 9 min for dicing into 8 by 3 mm chips, then
+        stripped in NMP, acetone and IPA, which the authors note reintroduces organic residue at this step.
+    packaging:
+      enclosure: Aluminum 3D rectangular-waveguide readout cavity
+      enclosure_material: al
+      magnetic_shield: true
+      details: Fig. S1 draws a Cryoperm and an aluminum shield around the transmon and cavity. The Al shield is absent for
+        transmons B to F.
+measurements:
+- device: D1
+  quantity: T1
+  value: 95.0
+  unit: us
+  statistic: time_avg
+  data_location: Main text p. 4, Fig. 6, Table I
+  uncertainty: 5.0
+  labels:
+  - A
+  conditions:
+    temperature_mK: 20
+  notes: Mean over about 13 h of interleaved repeats, sampled every 64 s. The uncertainty is the stated standard deviation.
+- device: D1
+  quantity: T2R
+  value: 50.0
+  unit: us
+  statistic: time_avg
+  data_location: Main text p. 4, Fig. 6
+  uncertainty: 3.0
+  labels:
+  - A
+  conditions:
+    temperature_mK: 20
+  notes: Text and Fig. 6 give 50 us, but Table I gives 45 us for transmon A, see series S2. Both are stored, and the authors
+    do not explain the difference.
+- device: D1
+  quantity: T2E
+  value: 85.0
+  unit: us
+  statistic: time_avg
+  data_location: Main text p. 4, Fig. 6, Table I
+  uncertainty: 5.0
+  labels:
+  - A
+  conditions:
+    temperature_mK: 20
+  notes: Mean over about 13 h, sampled every 65 s. The uncertainty is the stated standard deviation.
+- device: D1
+  quantity: Q
+  value: 3500000.0
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 4
+  labels:
+  - A
+  notes: Quality factor the paper gives from the mean T1 of transmon A.
+- device: D1
+  quantity: T1
+  value: 105.0
+  unit: us
+  statistic: min
+  data_location: Supplementary Table I
+  labels:
+  - D
+  notes: Lower end of the range given for transmon D, whose coherence fluctuated strongly.
+- device: D1
+  quantity: T1
+  value: 240.0
+  unit: us
+  statistic: max
+  data_location: Supplementary Table I
+  labels:
+  - D
+  notes: Upper end of the range given for transmon D.
+- device: D1
+  quantity: T2R
+  value: 7.0
+  unit: us
+  statistic: min
+  data_location: Supplementary Table I
+  labels:
+  - D
+  notes: Lower end of the range given for transmon D.
+- device: D1
+  quantity: T2R
+  value: 15.0
+  unit: us
+  statistic: max
+  data_location: Supplementary Table I
+  labels:
+  - D
+  notes: Upper end of the range given for transmon D.
+- device: D1
+  quantity: T2E
+  value: 24.0
+  unit: us
+  statistic: min
+  data_location: Supplementary Table I
+  labels:
+  - D
+  notes: Lower end of the range given for transmon D.
+- device: D1
+  quantity: T2E
+  value: 26.0
+  unit: us
+  statistic: max
+  data_location: Supplementary Table I
+  labels:
+  - D
+  notes: Upper end of the range given for transmon D.
+- device: D1
+  quantity: Rn
+  value: 6.9
+  unit: kOhm
+  statistic: single
+  data_location: Main text p. 4
+  labels:
+  - A
+  notes: Two-probe DC measurement of transmon A.
+- device: D1
+  quantity: Ic
+  value: 41.0
+  unit: nA
+  statistic: reported
+  data_location: Main text p. 4
+  labels:
+  - A
+  notes: Paper estimate from the Ambegaokar-Baratoff relation with gap 180 ueV, not measured directly.
+- device: D1
+  quantity: Jc
+  value: 33.0
+  unit: A/cm2
+  statistic: reported
+  data_location: Main text p. 4
+  labels:
+  - A
+  notes: From the estimated Ic and an area of 0.12 um2 taken from AFM lead profiles.
+- device: D1
+  quantity: Jc
+  value: 42.0
+  unit: A/cm2
+  statistic: mean
+  data_location: Main text p. 4
+  uncertainty: 10.0
+  notes: Average over all devices made with the same mask on the same sapphire substrate. The count is not stated.
+- device: D1
+  quantity: f_readout
+  value: 9.1
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 4, Supplementary A
+  labels:
+  - A
+  notes: Fundamental mode of the 3D readout cavity of transmon A.
+- device: D1
+  quantity: kappa_ext
+  value: 2.5
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 4, Supplementary A
+  labels:
+  - A
+  notes: External coupling rate of the single port.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns:
+  - label
+  - value
+  points:
+  - - A
+    - 95.0
+  - - B
+    - 16.0
+  - - C
+    - 29.0
+  - - E
+    - 61.0
+  - - F
+    - 21.0
+  method: table
+  data_location: Supplementary Table I
+  statistic: time_avg
+  notes: Table I lists means of repeated measurements for A, B, C, E, F. Transmon D fluctuated strongly and the table gives
+    ranges instead, which are stored as min and max measurements with labels D rather than here.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns:
+  - label
+  - value
+  points:
+  - - A
+    - 45.0
+  - - B
+    - 10.0
+  - - C
+    - 5.0
+  - - E
+    - 28.0
+  - - F
+    - 0.3
+  method: table
+  data_location: Supplementary Table I
+  statistic: time_avg
+  notes: Table I lists means of repeated measurements for A, B, C, E, F. Transmon D fluctuated strongly and the table gives
+    ranges instead, which are stored as min and max measurements with labels D rather than here. Transmon A differs from
+    the 50 us in the text.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns:
+  - label
+  - value
+  points:
+  - - A
+    - 85.0
+  - - B
+    - 14.0
+  - - C
+    - 19.0
+  - - E
+    - 29.0
+  - - F
+    - 5.0
+  method: table
+  data_location: Supplementary Table I
+  statistic: time_avg
+  notes: Table I lists means of repeated measurements for A, B, C, E, F. Transmon D fluctuated strongly and the table gives
+    ranges instead, which are stored as min and max measurements with labels D rather than here.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns:
+  - label
+  - value
+  points:
+  - - A
+    - 6.01
+  - - B
+    - 5.87
+  - - C
+    - 5.16
+  - - D
+    - 4.29
+  - - E
+    - 5.31
+  - - F
+    - 5.5
+  method: table
+  data_location: Supplementary Table I
+  statistic: reported
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: GHz
+  columns:
+  - label
+  - value
+  points:
+  - - A
+    - 0.23
+  - - B
+    - 0.25
+  - - C
+    - 0.26
+  - - D
+    - 0.25
+  - - E
+    - 0.26
+  - - F
+    - 0.24
+  method: table
+  data_location: Supplementary Table I
+  statistic: reported
+  notes: Paper defines alpha as f_ge minus f_ef, so the positive values here are the paper sign and magnitude, opposite
+    to the f12 minus f01 convention of the vocabulary.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  columns:
+  - label
+  - value
+  points:
+  - - A
+    - 1.2
+  - - B
+    - 1.7
+  - - C
+    - 0.7
+  - - D
+    - 0.9
+  - - E
+    - 1.6
+  - - F
+    - 0.9
+  method: table
+  data_location: Supplementary Table I
+  statistic: reported
+  notes: The paper calls this the qubit-cavity cross-Kerr and gives no Hamiltonian. Whether it is the half or the full shift
+    is not stated, a reviewer should decide between chi and two_chi.
+setups:
+- id: W1
+  devices:
+  - D1
+  base_temperature_mK: 20
+  shielding:
+  - cryoperm
+  - superconducting_shield
+  data_location: Fig. S1, Supplementary A
+  details: Used for transmon A. Attenuators printed in Fig. S1 are given in the figure as negative dB and stored positive.
+    Filters and isolators are drawn at the mixing chamber except the Eccosorb inside the shields. Output parts from the
+    lower circulator up are read off Fig. S1.
+  lines:
+  - role: input
+    label: Input
+    parts:
+    - stage: 4K
+      part: attenuator
+      dB: 20
+    - stage: still
+      part: attenuator
+      dB: 10
+    - stage: mxc
+      part: ir_filter
+      details: Eccosorb low-pass filter per the legend.
+    - stage: mxc
+      part: attenuator
+      dB: 10
+    - stage: mxc
+      part: attenuator
+      dB: 20
+    - stage: mxc
+      part: attenuator
+      dB: 10
+    - stage: mxc
+      part: lowpass_filter
+      cutoff_GHz: 12.0
+      model: K and L 0-12 GHz
+    - stage: mxc
+      part: circulator
+      model: 8-12 GHz
+    - stage: mxc
+      part: circulator
+      model: 8-12 GHz
+    - stage: sample
+      part: ir_filter
+      details: Eccosorb low-pass filter inside the shields, shared with the output.
+  - role: pump
+    label: JAMPA pump
+    parts:
+    - stage: 4K
+      part: attenuator
+      dB: 20
+    - stage: mxc
+      part: ir_filter
+      details: Eccosorb low-pass filter per the legend.
+    - stage: mxc
+      part: attenuator
+      dB: 3
+  - role: output
+    label: Output
+    parts:
+    - stage: sample
+      part: ir_filter
+      details: Eccosorb low-pass filter inside the shields, shared with the input.
+    - stage: mxc
+      part: circulator
+      model: 8-12 GHz
+      details: Lower circulator, routes to JAMPA.
+    - stage: mxc
+      part: jpa
+      model: JAMPA
+      details: Josephson array-mode parametric amplifier, reflection.
+    - stage: mxc
+      part: circulator
+      model: 8-12 GHz
+      details: Upper circulator, routes to output.
+    - stage: mxc
+      part: ir_filter
+      details: Eccosorb low-pass filter per the legend.
+    - stage: mxc
+      part: lowpass_filter
+      cutoff_GHz: 12.0
+      model: K and L 0-12 GHz
+    - stage: mxc
+      part: isolator
+      count: 2
+      model: Pamtech 4-12 GHz
+    - stage: 4K
+      part: hemt
+      model: LNF 7-10 GHz
+- id: W2
+  devices:
+  - D1
+  data_location: Supplementary B
+  details: Transmons B to F, in a different dilution refrigerator with wiring similar to W1. The input line has 10 dB less
+    attenuation at base, there is no aluminum shielding, and no parametric amplifier is used, the reflected signal going
+    straight to the output.
+  lines:
+  - role: input
+    label: Input
+    parts:
+    - stage: not_stated
+      part: other
+      details: Only stated as similar to W1 with 10 dB less at base temperature.
+pending_figures:
+- figure: Fig. 6a,b
+  what: T1 vs time and histogram for transmon A, not digitized
+- figure: Fig. 6c,d
+  what: T2R and T2E vs time and histograms for transmon A, not digitized
+- figure: Fig. 5c
+  what: AFM height profiles of the junction leads

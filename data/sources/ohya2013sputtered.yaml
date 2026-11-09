@@ -1,0 +1,92 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: ohya2013sputtered
+institution: University of California, Santa Barbara
+key_variable: Deposition pressure of reactively sputtered stoichiometric TiN (film strain and oxygen content) against resonator Qi
+curation:
+  source_read: arXiv v1 PDF downloaded from arXiv (sha256 219e2c19), full text (9 pages, Table I checked)
+  source_version: arXiv:1306.2966v1
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: high-resistivity Si(001)
+  notes: Quarter-wave TiN CPW resonators from nearly stoichiometric films sputtered at 2, 4, 5 and 7 mTorr (N2 flow 3.5,
+    3.5, 3.5 and 2.5 sccm), with compressive film strain of 3800, 800, 1500 and 150 MPa. The 5 mTorr film was slightly
+    nitrogen rich, which the authors take to explain its out-of-order strain. Oxygen content (relative to Ti plus N, from
+    SIMS calibrated by RBS, Table I) is 0.1 percent at 2 mTorr, 0.6 at 4, 8 at 7 and 11 at 9 mTorr, and carbon 0.2, 0.9, 3.6
+    and 2.5 percent. Only the best resonator of each film appears in Fig. 9. Low-power Qi rises from about 1e4 to about 1e6
+    from the 2 to the 7 mTorr film. The record 3.8e6 resonator could not be reproduced with a nominally identical film,
+    while Qi above 1e6 is reproducible for low-strain films. Film properties (resistivity minimum 34.2 uOhm cm, Tc
+    saturating at 4.5 K, a 70 percent radial rise of sheet resistance on a 7 mTorr 3-inch wafer) are in Sections III to VI.
+  sub_devices:
+  - {label: 2mTorr, notes: 'compressive strain 3800 MPa, O 0.1 percent'}
+  - {label: 4mTorr, notes: 'compressive strain 800 MPa, O 0.6 percent'}
+  - {label: 5mTorr, notes: 'compressive strain 1500 MPa, slightly N rich'}
+  - {label: 7mTorr, notes: 'compressive strain 150 MPa, O 8 percent'}
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    data_location: Section VII
+  fabrication:
+    data_location: Section II (film preparation) and Section VII (resonator fabrication and packaging)
+    substrate:
+      material: si
+      orientation: (001)
+      grade: Addison Engineering
+      resistivity_kohm_cm: 10
+      preparation: [other, boe]
+      details: NanoStrip clean for 10 min then buffered HF for 1 min to strip the native oxide and hydrogen-terminate the
+        surface, loaded within about 45 min.
+    base_film:
+      material: TiN
+      deposition: dc_sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 100
+      vendor_or_tool: AJA International UHV reactive magnetron sputter system
+      details: DC reactive sputtering from a 4-inch 99.995 percent Ti target, 600 W, Ar 15 sccm, N2 flow set at the resistivity
+        minimum for each pressure, background pressure in the low 1e-10 Torr range, target-substrate distance 88 mm,
+        substrate rotated at about 30 rpm with no bias. Resonator films nominally 100 nm.
+    patterning:
+      lithography: contact_optical
+      etch: dry_chlorine
+      details: Single optical lithography step (the paper does not say contact or stepper), Cl2 inductively coupled plasma etch
+        at about 5.5 nm/s followed by a 5 s SF6 etch, leaving a Si trench of 56 +- 11 nm. Chips 6.25 mm square from the wafer centre.
+    packaging:
+      enclosure: Al sample box
+      enclosure_material: al
+      wirebonded: true
+      magnetic_shield: true
+      ir_shielding: true
+      details: About 3 wirebonds per mm from box to ground plane. The cold plate is shielded in stages from infrared and
+        magnetic fields as in Ref. 34.
+measurements:
+- {device: D1, quantity: Qi_SP, value: 3.8e+6, unit: '1', statistic: best, labels: [7mTorr], data_location: Section VII and Fig. 9b,
+    conditions: {photon_number: 1}, notes: Lowest-strain film. A reproduction with a nominally identical film did not reach this value.}
+- {device: D1, quantity: Qi_SP, value: 1.0e+6, unit: '1', statistic: bound, qualifier: '>', data_location: Section I and Section VII,
+    conditions: {photon_number: 1}, notes: Low-power Qi above 1e6 reached reliably with low-strain TiN.}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Adiabatic demagnetization refrigerator
+  base_temperature_mK: 70
+  shielding: [magnetic_shield, ir_shield]
+  data_location: Section VII
+  details: Sample box on the ADR cold plate (about 70 mK). Transmission S21 measured with an Agilent 5230A or 5242A network
+    analyzer. The input line is not described.
+  lines:
+  - role: output
+    parts:
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: Room-temperature amplifier chain}
+pending_figures:
+- {figure: Fig. 9a, what: Qi against photon number for the best resonator from the 2, 4, 5 and 7 mTorr films}
+- {figure: Fig. 9b, what: Low-power Qi near one photon against film strain}
+- {figure: Fig. 1, what: Resistivity, Tc and composition against N2 flow at each pressure}
+- {figure: Fig. 3a, what: Film stress against deposition pressure}
+- {figure: Fig. 6b, what: Sheet resistance and thickness against radial position on a 7 mTorr wafer}

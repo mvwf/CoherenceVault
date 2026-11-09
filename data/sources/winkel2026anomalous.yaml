@@ -1,0 +1,181 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: winkel2026anomalous
+institution: Yale University
+key_variable: Normal-state resistivity and sapphire type of lumped-element grAl resonators, temperature and power dependence of frequency and loss
+curation:
+  source_read: arXiv v1 full text (main text and Appendices A to D), read as winkel_2608.29282v1.pdf (sha256 ebecc649) from the
+    worker scratch folder because the lab library was not reachable, page 12 (Table I) rendered and checked
+  source_version: arXiv:2608.29282v1
+  tier: B
+  curated_by: Claude (intake labs batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D lumped-element resonators on sapphire, two-pad capacitor shunted by a central grAl strip
+  base_metal: grAl (five devices all grAl, two hybrid with Al capacitor electrodes)
+  substrate: EFG or HEM sapphire, see sub-device notes
+  freq_GHz_min: 5.31
+  freq_GHz_max: 7.53
+  n_devices: 7
+  notes: Seven lumped-element grAl resonators measured in three cooldowns (CD 5, 11 and 15) at lowest fridge temperatures of 23 to 27
+    mK, film thickness 91 +/- 1 nm for all. Four of the seven (batches FO23 and I24) are the same samples reported in the group's
+    earlier paper (the paper's Ref. 22, gupta2024low). The Table I kinetic inductance fractions are estimated, 1 minus the simulated
+    Lg Cs omega0 squared, listed per sub-device in its notes. Qi at low temperature and n near 1 is on the order of 1e6 for all devices.
+    The paper reports a Mattis-Bardeen fit of the 7.53 GHz device with Delta/h 88 GHz (Sec. V A) and a Josephson-array ensemble fit
+    with mean Delta/h 87 GHz and gap width 10.5 GHz (Sec. V C), a Kerr slope K0/2pi of -0.54 Hz per photon from the high-power branch of
+    the 7.53 GHz device (Sec. III, V D, Fig. 8a), critical temperatures 1.7 to 2.4 K from the fits (Sec. II), a Duffing fit with K+ of
+    2 pi (23.1 +/- 3.0) Hz, |K-| of 2 pi (1.06 +/- 0.05) Hz, nc 180 +/- 50 photons and lambda 1.32 +/- 0.04 (Appendix C, Fig. 12b),
+    and high-energy event relaxation times, for example T- about 1 to 2 ms and T+ about 50 ms for the 5.31 GHz device (Appendix D,
+    Fig. 13, Fig. 14) and T+,1 0.22 +/- 0.1 ms and T+,2 5.0 +/- 0.3 ms for the 7.53 GHz device (Appendix D, Fig. 15). Kerr, gap and
+    event-time values have no vocabulary quantity and are not stored as values. The text gives room-temperature resistivity of about
+    820 uOhm cm for the 7.53 GHz device, 819 in Table I. The measurement setup and fabrication recipe are referred to Ref. 22, so no
+    setup is stored.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: capacitive
+    port: hanger
+    lumped_capacitor: dipole_pads
+    lumped_inductor: other
+    details: Planar millimeter-scale two-pad capacitor connected by a central inductive grAl strip 30 to 500 um long and 2 to 10 um
+      wide (strip dimensions per sub-device in Table I), coupled to a feedline through a capacitance Cc in hanger configuration.
+    data_location: Sec. I, Fig. 1, Appendix A, Table I (circuit fields)
+  fabrication:
+    data_location: Appendix A, Table I
+    facility: Yale University Cleanroom (acknowledged)
+    substrate:
+      material: sapphire
+      details: Edge-fed film growth (EFG) or heat exchanger method (HEM) sapphire, which differs between sub-devices (see their notes),
+        so grade is left out. Further details are given in Ref. 22 of the paper.
+    base_film:
+      material: grAl
+      thickness_nm: 91
+      details: Granular aluminum film, nominally 91 +/- 1 nm thick (Table I caption), thickness measured with a Tecor P-7 stylus
+        profiler. Normal-state resistivity differs between sub-devices. The fabrication recipe is referred to Ref. 22 of the paper
+        (Appendices B and D there). Batch FN23 used an additional in-situ Ar milling clean before grAl deposition, later dropped
+        because of possible substrate roughening.
+    patterning:
+      details: Patterned using photolithography (kind not stated). The recipe is referred to Ref. 22 of the paper.
+  sub_devices:
+  - label: FN23-5.91
+    cooldown: 5
+    attributes: {mode_freq_GHz: 5.91, film_thickness_nm: 91, geometry: 'all-grAl, strip 30 um by 2 um'}
+    notes: Batch FN23, EFG sapphire, Rsq 421 Ohm, rho_n 3831 uOhm cm, kinetic inductance fraction > 0.95.
+  - label: FN23-5.95
+    cooldown: 5
+    attributes: {mode_freq_GHz: 5.95, film_thickness_nm: 91, geometry: 'all-grAl, strip 34 um by 2 um'}
+    notes: Batch FN23, EFG sapphire, Rsq 404 Ohm, rho_n 3676 uOhm cm, kinetic inductance fraction > 0.95.
+  - label: FO23-6.04
+    cooldown: 11
+    attributes: {mode_freq_GHz: 6.04, film_thickness_nm: 91, geometry: 'all-grAl, strip 150 um by 3 um'}
+    notes: Batch FO23, EFG sapphire, Rsq 232 Ohm, rho_n 2111 uOhm cm, kinetic inductance fraction 0.94. Also in gupta2024low.
+  - label: I24-5.31
+    cooldown: 11
+    attributes: {mode_freq_GHz: 5.31, film_thickness_nm: 91, geometry: 'all-grAl, strip 500 um by 10 um'}
+    notes: Batch I24, EFG sapphire, Rsq 283 Ohm, rho_n 2575 uOhm cm, kinetic inductance fraction 0.92. Also in gupta2024low. High-energy events analyzed in Appendix D.
+  - label: I24-5.70
+    cooldown: 11
+    attributes: {mode_freq_GHz: 5.70, film_thickness_nm: 91, geometry: 'hybrid grAl strip with Al capacitor electrodes, strip 400 um by 8 um'}
+    notes: Batch I24, EFG sapphire, Rsq 265 Ohm, rho_n 2412 uOhm cm, kinetic inductance fraction 0.94. Also in gupta2024low.
+  - label: I24-7.29
+    cooldown: 11
+    attributes: {mode_freq_GHz: 7.29, film_thickness_nm: 91, geometry: 'hybrid grAl strip with Al capacitor electrodes, strip 294 um by 10 um'}
+    notes: Batch I24, EFG sapphire, Rsq 247 Ohm, rho_n 2247 uOhm cm, kinetic inductance fraction 0.90. Also in gupta2024low.
+  - label: BM24-7.53
+    cooldown: 15
+    attributes: {mode_freq_GHz: 7.53, film_thickness_nm: 91, geometry: 'all-grAl, strip 160 um by 2 um'}
+    notes: Batch BM24, HEM sapphire, Rsq 90 Ohm, rho_n 819 uOhm cm, kinetic inductance fraction 0.90. Studied in detail in Sec. III to V and Appendix C.
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 1.0e+6
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Sec. III
+  notes: Internal and external quality factors are said to be on the order of 1e6 for all devices. Table I holds the per-device values (S1).
+- device: D1
+  quantity: kappa_int
+  value: 3
+  unit: kHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. I, Sec. VI
+  notes: Internal loss contribution f0/Qi to the linewidth at temperatures below about 200 mK, stated as approximately 3 kHz.
+- device: D1
+  quantity: x_qp
+  value: 2.0e-5
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Sec. V C, Fig. 5(a)
+  labels: [BM24-7.53]
+  notes: Residual quasiparticle density from the Josephson-junction array ensemble fit of the frequency shift of the 7.53 GHz device,
+    with mean gap 87 GHz and box width 10.5 GHz. The same fit overestimates the internal loss by about two orders of magnitude at low
+    temperature, so this is a model value, not an independent measurement.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [FN23-5.91, 3.5e+5]
+  - [FN23-5.95, 3.5e+5]
+  - [FO23-6.04, 1.78e+6]
+  - [I24-5.31, 1.45e+6]
+  - [I24-5.70, 2.5e+6]
+  - [I24-7.29, 2.11e+6]
+  - [BM24-7.53, 1.85e+6]
+  method: table
+  data_location: Table I
+  conditions: {photon_number: 1}
+  notes: Internal quality factor in the single-photon regime at the lowest fridge temperature of each cooldown (about 23 to 27 mK), printed in units of 1e6.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [FN23-5.91, 1.55e+6]
+  - [FN23-5.95, 5.1e+5]
+  - [FO23-6.04, 1.30e+6]
+  - [I24-5.31, 1.08e+6]
+  - [I24-5.70, 5.7e+5]
+  - [I24-7.29, 1.71e+6]
+  - [BM24-7.53, 6.0e+5]
+  method: table
+  data_location: Table I
+  notes: External quality factor Qe, printed in units of 1e6.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [FN23-5.91, 5.91]
+  - [FN23-5.95, 5.95]
+  - [FO23-6.04, 6.04]
+  - [I24-5.31, 5.31]
+  - [I24-5.70, 5.70]
+  - [I24-7.29, 7.29]
+  - [BM24-7.53, 7.53]
+  method: table
+  data_location: Table I
+pending_figures:
+- {figure: Fig. 2(a), what: Frequency shift vs temperature at n near 1 for seven devices}
+- {figure: Fig. 2(b), what: Internal loss 1/Qi vs temperature at n near 1 for seven devices}
+- {figure: Fig. 2(c), what: Turn-around temperature Tmax vs normal-state resistivity}
+- {figure: Fig. 3(b), what: Frequency shift vs photon number at five temperatures for the 7.53 GHz device}
+- {figure: Fig. 3(c), what: Internal loss 1/Qi vs photon number at five temperatures for the 7.53 GHz device}
+- {figure: Fig. 4, what: Frequency shift vs time after high-energy events at various temperatures in the 7.53 and 5.31 GHz devices}
+- {figure: Fig. 5, what: Measured frequency shift and internal linewidth vs temperature with Mattis-Bardeen and TLS fits for the 7.53 GHz device}
+- {figure: Fig. 8(a), what: Frequency shift vs photon number at fridge temperatures from 27 to 180 mK for the 7.53 GHz device}
+- {figure: Fig. 12, what: Duffing fit parameters including Qi and Qe vs photon number for the 7.53 GHz device}
+- {figure: Fig. 14, what: Statistics of high-energy event amplitudes and relaxation times for the 5.31 GHz device (308 events)}

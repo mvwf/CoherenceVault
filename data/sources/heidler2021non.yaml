@@ -1,0 +1,244 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: heidler2021non
+institution: University of Innsbruck and IQOQI Innsbruck (Austrian Academy of Sciences)
+key_variable: Bulk Nb coaxial quarter-wave cavity after buffered chemical polishing, TLS dynamics from ring-down
+curation:
+  source_read: arXiv v3 full text with Appendices A to D (12 pages, Fig. 1 rendered and checked), downloaded from arxiv.org
+  source_version: arXiv:2102.10016v3
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: 3D coaxial quarter-wave (stub) cavity
+  base_metal: Nb (bulk, 3N5)
+  freq_GHz_min: 7.9
+  freq_GHz_max: 7.9
+  n_devices: 1
+  notes: One Nb coaxial quarter-wave cavity, overcoupled, measured in reflection with a VNA (circle fit) and in the time
+    domain (ring-up and ring-down of a 40 ms resonant pulse recorded on a spectrum analyzer). The paper fits the ring-down
+    with a model of the cavity coupled to seven classes of TLS with a power-law coupling distribution, giving a mean TLS
+    coherence time of 286 +/- 18 ns, beta 3.26 and N of about 1e9 TLS, and from the temperature dependence a TLS T1 of
+    723 +/- 160 ns, a TLS dephasing time of 484 +/- 111 ns and T2* 363 +/- 65 ns (no vocabulary entry for TLS properties,
+    not stored as measurements). A Mattis-Bardeen fit of the frequency shift versus temperature gives a kinetic inductance
+    ratio of 3.3e-5, a gap 2Delta of 3.06 meV (Tc 10.1 K), a skin depth of 39.6 nm and a normal-state conductivity of
+    4.0e7 S/m. The simulated geometry factor is 74.4 Ohm and the electric surface participation 0.8e-7. A TLS density of
+    about 8300 per GHz per um3 is estimated for an assumed 3 nm oxide.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: reflection
+    details: Coaxial quarter-wave stub cavity with inner radius a 2.2 mm and outer radius b 5.8 mm (chosen for a 3 to 1 ratio
+      after etching), an 8 mm long stub and a 36 mm circular waveguide section above it in which the mode decays
+      exponentially. Driven through a coupling pin and measured in reflection through a circulator, overcoupled.
+    data_location: Appendix D.1, Fig. 1 and Sec. II
+  fabrication:
+    data_location: Appendix D.1 (Cavity design and surface treatment), Sec. I
+    base_film:
+      material: Nb
+      details: Machined from bulk high-purity 3N5 niobium (cavity fabricated by A. Strasser, Innsbruck).
+    post_treatment:
+      steps: [other]
+      details: Buffered chemical polishing in about 555 ml of roughly 1 to 1 to 1 BCP mixture in a Teflon container at about
+        0 to 5 C with magnetic stirring, switched after 1 h to the milder 1 to 1 to 2 composition by adding phosphoric acid,
+        2 h in total, then rinsed in deionized water and acetone. About 150 um of surface removed in total.
+    packaging:
+      enclosure: The cavity itself, on the dilution refrigerator base plate
+      magnetic_shield: true
+      details: Mounted inside a magnetic shield on the mixing-chamber plate at about 20 mK.
+- id: D2
+  type: cavity_3d
+  architecture: 3D coaxial quarter-wave (stub) cavity
+  base_metal: Nb (bulk, 3N5)
+  n_devices: 1
+  notes: The same physical cavity as D1, remeasured in a later cooldown after several months in air. The paper attributes
+    the lower Qint to oxide regrowth, adding TLS that could no longer be saturated with the available power.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: reflection
+    data_location: Appendix D.2, Fig. 10
+  fabrication:
+    data_location: Appendix D.2
+    base_film:
+      material: Nb
+    post_treatment:
+      steps: [other]
+      details: Same BCP-treated cavity as D1, then several months of exposure to air before this cooldown.
+- id: D3
+  type: cavity_3d
+  architecture: 3D coaxial quarter-wave (stub) cavity, same design
+  base_metal: Al (bulk, 5N)
+  n_devices: 1
+  notes: Earlier test of the same coaxial design in high-purity aluminium. The paper sees a weak power dependence and names
+    quasiparticles (finite surface resistance) or a non-saturable dielectric layer as the likely main loss.
+  resonator:
+    kind: coaxial_quarter_wave
+    data_location: Appendix D.3
+  fabrication:
+    data_location: Appendix D.3
+    base_film:
+      material: Al
+      details: High-purity 5N aluminium.
+    post_treatment:
+      steps: [other]
+      details: More than 150 um of surface removed (method not stated for this cavity).
+- id: D4
+  type: cavity_3d
+  architecture: 3D coaxial quarter-wave (stub) cavity, same design
+  base_metal: Cu (bulk, 2N, 4N5 and 6N)
+  n_devices: 3
+  notes: Normal-conducting copper cavities of three purity grades, tried first because they allow applied magnetic fields.
+    After cupric chloride etching and/or annealing at reduced oxygen pressure, Qint reached about 1e4 and the purity no
+    longer mattered.
+  resonator:
+    kind: coaxial_quarter_wave
+    data_location: Appendix D.3
+  fabrication:
+    data_location: Appendix D.3
+    base_film:
+      material: Cu
+      details: Three purity grades, 2N, 4N5 and 6N.
+    post_treatment:
+      steps: [other, anneal]
+      details: Etching in cupric chloride and annealing under reduced oxygen pressure, one or both.
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 5.0e+8
+  unit: '1'
+  statistic: single
+  data_location: Abstract, Sec. I, Sec. III.A
+  conditions: {photon_number: 1, temperature_mK: 20, freq_GHz: 7.9}
+  notes: Internal Q at the single-photon level from the VNA circle fit, written 0.5e9 and 5e8 in the text.
+- device: D1
+  quantity: Qi
+  value: 5.3e+8
+  unit: '1'
+  statistic: single
+  data_location: Appendix C.1, Fig. 5 caption
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Circle fit of the single-photon-level VNA trace shown in Fig. 5.
+- device: D1
+  quantity: Qi
+  value: 9.4e+8
+  unit: '1'
+  statistic: single
+  data_location: Appendix C.1, Fig. 5 caption
+  conditions: {photon_number: 1.0e+10, temperature_mK: 20}
+  notes: Circle fit of the VNA trace at about 1e10 photons, 100 dB above the single-photon trace.
+- device: D1
+  quantity: Qi_HP
+  value: 1.2e+9
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Appendix C.1
+  conditions: {temperature_mK: 20}
+  notes: Qint rises above this value at high power (TLS saturation).
+- device: D1
+  quantity: T1
+  value: 10
+  unit: ms
+  statistic: single
+  data_location: Title, Sec. III.A, Appendix C.1
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Single-photon internal photon lifetime, as stated by the paper alongside Qint 5e8.
+- device: D1
+  quantity: f_res
+  value: 7.9
+  unit: GHz
+  statistic: reported
+  data_location: Appendix D.1
+- device: D1
+  quantity: tan_delta
+  value: 1.5e-3
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. III.A
+  notes: Surface TLS loss tangent the paper estimates from the fitted TLS classes and dipole moments, for an assumed 3 nm
+    oxide spread over the whole cavity surface. A model estimate, not a direct measurement.
+- device: D1
+  quantity: tan_delta
+  value: 2.2e-2
+  unit: '1'
+  statistic: reported
+  data_location: Sec. III.A
+  notes: Loss tangent the paper estimates instead from the electric participation ratio 0.8e-7 and the low-power Qint. The
+    authors argue it overestimates the oxide loss by about ten times.
+- device: D2
+  quantity: Qi
+  value: 2.6e+8
+  unit: '1'
+  statistic: min
+  data_location: Appendix D.2, Fig. 10
+  notes: Lower end of the stated range 0.26e9 to 0.38e9 over drive power after months in air.
+- device: D2
+  quantity: Qi
+  value: 3.8e+8
+  unit: '1'
+  statistic: max
+  data_location: Appendix D.2, Fig. 10
+  notes: Upper end of the stated range 0.26e9 to 0.38e9 over drive power after months in air.
+- device: D3
+  quantity: Qi_LP
+  value: 1.3e+7
+  unit: '1'
+  statistic: reported
+  data_location: Appendix D.3
+  notes: Written 13e6. Power not stated, weakly power dependent.
+- device: D4
+  quantity: Qi_LP
+  value: 1.0e+4
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Appendix D.3
+  notes: Approximate level reached by all three copper purities after surface treatment. Power not stated.
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 20
+  shielding: [magnetic_shield]
+  data_location: Sec. II, Fig. 1
+  details: Stages read from the dashed plate lines of Fig. 1 (20 mK, 4 K, 300 K). The text names a 12 GHz low-pass filter
+    on the input where Fig. 1 labels the filter BPF, stored as a low-pass filter per the text. The two output isolators
+    are given as 20 dB each in the text, read as isolation. Room-temperature amplifier after the HEMT. Pulsed
+    measurements use a signal generator and spectrum analyzer in zero span, continuous ones a VNA, on the same lines.
+  lines:
+  - role: input
+    label: input
+    stated_attenuation_dB: 50
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: ir_filter, details: home-built Eccosorb filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: circulator, details: separates input from the reflected signal next to the cavity}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator, count: 2, details: 20 dB isolation each}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: room-temperature amplifier}
+resources:
+- id: R1
+  kind: raw_data
+  availability: open
+  url: https://doi.org/10.5281/zenodo.5266586
+  license: not_stated
+  devices: [D1]
+  description: Dataset deposited with the paper, the data behind the figures
+  data_location: Data statement before the acknowledgments, Ref. 32
+pending_figures:
+- {figure: Fig. 2a, what: Qint vs average cavity population from VNA, ring-up and ring-down for ten pulse powers (D1)}
+- {figure: Fig. 2b, what: Time-dependent cavity linewidth kappa during ring-down for ten pulse powers with model fit (D1)}
+- {figure: Fig. 2d, what: Fitted total TLS number vs pulse power (D1)}
+- {figure: Fig. 3a, what: Normalized frequency shift vs mixing-chamber temperature with Mattis-Bardeen fit (D1)}
+- {figure: Fig. 3b, what: Qint vs temperature 0 to 4 K with TLS plus quasiparticle model (D1)}
+- {figure: Fig. 9, what: Qint and Qc vs photon number from steady-state and ring-up fits (D1)}
+- {figure: Fig. 10, what: Qint vs photon number of the aged cavity, VNA and ring-down (D2)}

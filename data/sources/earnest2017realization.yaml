@@ -1,0 +1,246 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: earnest2017realization
+institution: University of Chicago
+key_variable: Heavy (capacitively shunted) fluxonium with metastable fluxon states, T1 vs flux
+curation:
+  source_read: arXiv v2 full text and supplementary information (11 pages), downloaded from arxiv.org (sha256 9d37b7fa),
+    Fig. 1, Fig. 4 and Fig. S1 rendered and checked
+  source_version: arXiv:1707.00656v2
+  tier: B
+  curated_by: Claude (intake labs batch 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire, 430 um
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free (bridgeless)
+  freq_GHz_min: 3.0
+  freq_GHz_max: 4.65
+  n_devices: 1
+  notes: One heavy fluxonium, a small junction shunted by a 43 fF capacitance and a 100-junction array, with EJ/EC of
+    about 18. The qubit states are the ground states of neighbouring wells (fluxon states g0 and g1), whose direct
+    transition is exponentially suppressed, so the fluxon (qubit) transition runs from 4.65 GHz at its maximum down to
+    about 3 GHz over the flux range measured and T1 is read with direct saturation, plasmon pumping or Raman drives.
+    The plasmon (g0 to e0) transition sits near 5.04 GHz at zero flux and hybridizes with the 4.95 GHz readout resonator
+    (detuning up to 155 MHz). Tunnel couplings te of about 7 MHz and tg of about 0.42 MHz, flux slope 9.59 GHz per Phi0.
+    From the 500 to 550 ns T2* and a 1/f spectrum the paper infers a flux noise of 1.3 micro-Phi0 per root Hz at 1 Hz
+    (no vocabulary quantity, not stored). A Raman pi pulse of about 400 ns reaches about 90 percent contrast (not a
+    gate fidelity, not stored). The fit rate constants of the steady-state simulation (Gamma 0.5 MHz, kappa 40 MHz) are
+    model parameters and are not stored.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    n_array_junctions: 100
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    regime: Heavy fluxonium, EJ/EC about 18, quasi-localized fluxon states in separate wells
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    ground_connection: grounded
+    details: Fig. 1a draws the readout resonator as a lumped LR and CR, with input and output capacitors Cin and Cout, so
+      it is measured in transmission, and the fluxonium couples to it through CC. The SEM of Fig. 1b shows the shunt
+      capacitance as two pads (dashed red squares) beside the junction and the array as a 100-junction chain. The
+      resonator is deliberately lossy (Q about 500) for fast readout. Qubit drive and readout both enter through the
+      resonator input port Cin. One rail of the circuit in Fig. 1a and Fig. S2a is the common ground node of resonator
+      and qubit (reviewer please check the floating or grounded reading). Flux reaches the device through a flux line
+      drawn into the sample box in Fig. S1, but the paper does not say whether it is on chip, so flux_bias is left out.
+    data_location: Sec. I (circuit paragraph), Fig. 1a,b, Fig. S1, Fig. S2a and the Device design and fabrication section (circuit fields)
+  fabrication:
+    data_location: Supplementary Information, Device design and fabrication
+    facility: Center for Nanoscale Materials, Argonne (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      thickness_nm: 150
+      details: Deposited at 0.9 nm per second. Holds the whole circuit except the junctions. Deposition temperature not stated.
+    patterning:
+      lithography: contact_optical
+      etch: reactive_ion
+      details: Optical lithography and reactive ion etch at wafer scale (the kind of optical lithography is not named, so
+        contact_optical is the closest reading and should be checked), then diced into 7 x 7 mm chips.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      oxidation: 50 mbar O2 for 45 min
+      details: MMA-PMMA bilayer in the bridgeless pattern of Lecocq et al., with overlap pads for galvanic contact to the
+        optically defined capacitors, the overlap regions argon ion milled in situ before deposition. 30 nm Al at 1 nm/s
+        at 29 degrees from normal, oxidation 50 mbar high-purity O2 for 45 min, 60 nm Al at 1 nm/s at 29 degrees, then a
+        second oxidation at 3 mbar for 5 min to cap the aluminum. Liftoff in NMP at 80 C for 6 h, then 15 min under an
+        ionizing fan after evaporation and after liftoff against electrostatic discharge.
+    packaging:
+      enclosure: Pocketed OFHC copper fixture pressing the chip against a multilayer copper PCB launcher board
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Extra wirebonds tie separated parts of the ground plane together. An air pocket below the chip moves the
+        chip-enclosure cavity modes well above the working band. Mu-metal shield around the sample (Fig. S1).
+measurements:
+- device: D1
+  quantity: T1
+  value: 8
+  unit: ms
+  statistic: max_single
+  data_location: Abstract, Sec. I, Fig. 4a (red star)
+  notes: Longest metastable-state (fluxon) lifetime of the flux sweep, at the point marked by the red star in Fig. 4a (about
+    0.35 Phi0 from the plot, the text gives no flux value). The inset shows its decay after a long Raman drive to a mixed
+    state. T1 rises toward half flux and follows the inverse square of the fluxon charge matrix element, which the
+    authors read as a charge-based loss limit.
+- device: D1
+  quantity: T2R
+  value: 500
+  unit: ns
+  statistic: min
+  data_location: Sec. I (Ramsey paragraph), Fig. 4c caption
+  conditions: {flux_Phi0: 0.078, freq_GHz: 4.21}
+  notes: Lower end of the stated 500 to 550 ns T2* of the fluxon transition, from a Ramsey sequence with Raman pi/2 pulses
+    at 0.078 Phi0. The fluxon frequency at this flux (4.21 GHz) is taken from the Fig. S3 caption.
+- device: D1
+  quantity: T2R
+  value: 550
+  unit: ns
+  statistic: max
+  data_location: Sec. I (Ramsey paragraph), Fig. 4c caption
+  conditions: {flux_Phi0: 0.078, freq_GHz: 4.21}
+  notes: Upper end of the stated 500 to 550 ns T2* range at 0.078 Phi0.
+- device: D1
+  quantity: T2E
+  value: 1.3
+  unit: us
+  statistic: single
+  data_location: Sec. I (Ramsey paragraph)
+  conditions: {n_pulses: 1}
+  notes: Spin echo with Raman-transition pi/2 and pi pulses and one inserted pi pulse. The flux point is not stated for the
+    echo (the Ramsey next to it is at 0.078 Phi0).
+- device: D1
+  quantity: EC
+  value: 0.46
+  unit: GHz
+  statistic: reported
+  data_location: Sec. I (circuit paragraph)
+  notes: EC/h with EC = e^2/2Cq, from the 43 fF shunt.
+- device: D1
+  quantity: EJ
+  value: 8.11
+  unit: GHz
+  statistic: reported
+  data_location: Sec. I (circuit paragraph)
+  notes: EJ/h of the small junction, from fits to the spectra.
+- device: D1
+  quantity: EL
+  value: 0.24
+  unit: GHz
+  statistic: reported
+  data_location: Sec. I (circuit paragraph)
+  notes: EL/h of the 100-junction array.
+- device: D1
+  quantity: EJ_EC
+  value: 18
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. I
+- device: D1
+  quantity: C_sigma
+  value: 43
+  unit: fF
+  statistic: reported
+  data_location: Sec. I (circuit paragraph), Fig. 1b
+  notes: The capacitance Cq shunting the small junction (the paper's added shunt), which sets EC. Whether it is designed or
+    fitted is not stated.
+- device: D1
+  quantity: f_readout
+  value: 4.95
+  unit: GHz
+  statistic: reported
+  data_location: Sec. I (Hamiltonian paragraph), Fig. S4
+  notes: Bare readout resonator frequency, seen directly at high drive power where the qubit is saturated. The dressed
+    resonator at low power sits about 33 MHz below it near zero flux.
+- device: D1
+  quantity: g_qr
+  value: 76
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Sec. I (Hamiltonian paragraph), Fig. S4 caption
+  notes: Fluxonium to resonator coupling g from a global fit to the spectra, consistent with the three-frequency estimate of
+    the supplement.
+- device: D1
+  quantity: f01
+  value: 4.65
+  unit: GHz
+  statistic: max
+  data_location: Sec. I (state preparation paragraph)
+  notes: Highest frequency of the fluxon (g0 to g1) transition, from which T1 was measured by direct driving down to about
+    3 GHz, below which plasmon pumping was used.
+- device: D1
+  quantity: f01
+  value: 4.21
+  unit: GHz
+  statistic: single
+  data_location: Fig. S3 caption
+  conditions: {flux_Phi0: 0.078}
+  notes: Fluxon transition frequency at the flux point of the Rabi, Ramsey and direct-drive experiments.
+pending_figures:
+- {figure: Fig. 4a, what: T1 of the fluxon state vs external flux from 0 to 0.45 Phi0 (about 25 points) with the inverse-square charge matrix element}
+- {figure: Fig. 4a inset, what: T1 decay trace of the red-star point over 45 ms}
+- {figure: Fig. 4c, what: Ramsey fringes of the fluxon transition at 0.078 Phi0 over 1 us}
+- {figure: Fig. S3b, what: Population under a direct fluxon drive saturating to a mixture in about 100 us}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 10
+  shielding: [mu_metal]
+  data_location: Fig. S1
+  details: The mixing chamber is labelled 10 to 30 mK and the still 700 mK, so the lower end is stored as the base
+    temperature. The fridge model is not given. A Keysight N5242A PNA-X drives the charge-and-readout line (its ports 1
+    and 2 combined) and receives the output on port 3, and a Yokogawa GS200A sources the dc flux. Each of the three input
+    lines has one 20 dB attenuator at 4 K and nothing drawn at the still or 50 K plates. Dc and rf flux join in a
+    Mini-Circuits ZFBT-4R2GW+ bias tee at the mixing chamber and reach the sample through an Eccosorb filter. The
+    isolation of the two circulators is not stated.
+  lines:
+  - role: input
+    label: Charge + Readout drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+  - role: flux
+    label: RF flux
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: highpass_filter, model: Mini-Circuits SHP-48}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 6, model: K&L LP-6 GHz}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZFBT-4R2GW+, details: 'RF port, shared with the dc flux line'}
+    - {stage: mxc, part: ir_filter, model: Eccosorb, details: 'After the bias tee, shared with the dc flux line'}
+  - role: flux
+    label: DC flux
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1.8, model: Mini-Circuits VLF-1800}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1.9, model: Mini-Circuits SLP-1.9+}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZFBT-4R2GW+, details: 'DC port, shared with the rf flux line'}
+    - {stage: mxc, part: ir_filter, model: Eccosorb, details: 'After the bias tee, shared with the rf flux line'}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: circulator, count: 2, details: Each terminated in 50 Ohm}
+    - {stage: mxc, part: dc_block}
+    - {stage: 4K, part: hemt, gain_dB: 30}
+    - {stage: room_temperature, part: amplifier, gain_dB: 25, model: Miteq}
+    - {stage: room_temperature, part: bandpass_filter, model: Micro Lambda YIG filter}
+    - {stage: room_temperature, part: amplifier, gain_dB: 16, count: 2, model: Mini-Circuits ZX60-83LN-S+}

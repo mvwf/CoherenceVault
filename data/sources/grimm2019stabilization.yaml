@@ -1,0 +1,235 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: grimm2019stabilization
+institution: Yale University
+key_variable: Kerr-cat qubit stabilized by a squeezing drive on a SNAIL-based nonlinear resonator in a 3D cavity
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org to work/w1 (sha256 dd13c7e5, 24 pages, stamp arXiv:1907.12131v2),
+    main text and Supplementary Information with Tables I and II, page 15 (Fig. 8 wiring) rendered
+  source_version: arXiv:1907.12131v2
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  freq_GHz_min: 6
+  freq_GHz_max: 6
+  n_devices: 1
+  notes: Nonlinear resonator (the "Fock qubit") made of a SNAIL, a small junction (7.27 nH) in parallel with three large
+    junctions (0.8 nH each, from room-temperature test junctions), shunted by two 2.2 x 0.6 mm pads, operated at a SNAIL
+    flux of about 0.26 Phi0. Stored as a transmon with a SNAIL nonlinear element. Kerr K/2pi = 6.7 MHz in the term -K
+    a^dag2 a^2 (no Kerr quantity, the transmon anharmonicity would be -2K but is not stated as such), third-order
+    nonlinearity about 20 MHz. A two-photon squeezing drive (17.5 to 18 MHz) stabilizes cat states of about 2.6 photons,
+    the Kerr-cat qubit. Its X-component (bit-flip) decay times are 105 +/- 1 us (+X) and 106 +/- 1 us (-X), against Y and
+    Z decay times of 2.51 +/- 0.06, 2.60 +/- 0.05, 2.60 +/- 0.07 and 2.56 +/- 0.07 us, close to the expected T1/2n of 2.98
+    us (no vocabulary entry for encoded-qubit decay times, so kept here). The Fock-qubit times vary by about 3 us (T1) and 1 us (T2)
+    between cooldowns, and T2 is flux-noise limited. Substrate and junction process are not stated.
+  qubit:
+    tunability: flux_tunable
+    junction_config: other
+    capacitor_geometry: double_pad
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: global_coil
+    details: SNAIL loop shunted by large pads, oriented perpendicular to the lowest cavity mode field and offset by 0.22 mm
+      to give a small cross-Kerr for dispersive readout. The readout cavity has a copper lower half (to let in the flux
+      bias field) and an aluminum upper half aperture-coupled to an Al WR-90 waveguide, which acts as a high-pass Purcell
+      filter with an 8.2 GHz cutoff and carries readout (8.9 GHz) and the 12 GHz squeezing pump. A weakly coupled pin drives
+      the resonator at 6 GHz and applies the 2.9 GHz conversion drive.
+    data_location: Supplementary Sec. VI A, Fig. 1d to f, Fig. 8
+  fabrication:
+    data_location: Supplementary Sec. VI A
+    packaging:
+      enclosure: Two-half readout cavity, copper lower half and aluminum upper half, aperture-coupled to an Al WR-90
+        waveguide
+      enclosure_material: other
+      magnetic_shield: true
+      details: Inside aluminum and Cryoperm shields on the base stage at about 18 mK. Couplings tuned at room temperature with
+        a vector network analyzer.
+measurements:
+- device: D1
+  quantity: T1
+  value: 15.5
+  unit: us
+  statistic: single
+  data_location: Main text p. 2, Supplementary Table II
+  conditions: {temperature_mK: 18, freq_GHz: 6}
+  notes: Single-photon decay time of the nonlinear resonator at the operating flux.
+- device: D1
+  quantity: T2R
+  value: 3.4
+  unit: us
+  statistic: single
+  data_location: Main text p. 2, Supplementary Table II
+  conditions: {temperature_mK: 18, freq_GHz: 6}
+- device: D1
+  quantity: T2E
+  value: 13.7
+  unit: us
+  statistic: single
+  data_location: Supplementary Table II
+  conditions: {temperature_mK: 18, freq_GHz: 6}
+- device: D1
+  quantity: f01
+  value: 6
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table II
+  notes: Nonlinear resonator frequency from two-tone spectroscopy, given to one digit.
+- device: D1
+  quantity: f_readout
+  value: 8.9
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table II
+- device: D1
+  quantity: kappa_ext
+  value: 1.4
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Supplementary Table II, Sec. VII
+  notes: Readout cavity coupling to the waveguide.
+- device: D1
+  quantity: kappa_int
+  value: 0.5
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Supplementary Table II, Sec. VII
+  notes: Other losses of the readout cavity, of which the weak pin accounts for about 80 kHz.
+- device: D1
+  quantity: kappa
+  value: 1.9
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Sec. IX
+  notes: Total readout cavity linewidth.
+- device: D1
+  quantity: two_chi
+  value: 200
+  unit: kHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary Table II, Sec. VII, Eq. (9)
+  notes: Cross-Kerr with the readout cavity in the term -chi_ab a^dag a b^dag b (full shift), given as about 200 to 250
+    kHz (design 250 kHz, measurement-induced dephasing about 200 kHz).
+- device: D1
+  quantity: F1Q
+  value: 98.6
+  unit: percent
+  statistic: single
+  data_location: Supplementary Sec. V C, Fig. 7
+  notes: X(theta) gate on the Kerr-cat qubit from random sequences of X(pi/2) and X(pi) (decay constant 35.7 gates), includes
+    over-rotation, leakage and decoherence.
+- device: D1
+  quantity: F1Q
+  value: 85.7
+  unit: percent
+  statistic: single
+  uncertainty: 0.4
+  data_location: Supplementary Table I
+  notes: X(pi/2) on the Kerr-cat qubit by Pauli-transfer-matrix process tomography, limited by preparation and measurement
+    (the mapping alone gives 85.5 +/- 0.5 percent). Error is 3 sigma.
+- device: D1
+  quantity: F1Q
+  value: 81.1
+  unit: percent
+  statistic: single
+  uncertainty: 0.4
+  data_location: Supplementary Table I
+  notes: Z(pi/2) on the Kerr-cat qubit (38 ns of free Kerr evolution) by process tomography. Error is 3 sigma.
+- device: D1
+  quantity: readout_error
+  value: 13
+  unit: percent
+  statistic: single
+  data_location: Main text p. 4, Fig. 4a,b
+  notes: Cat-quadrature readout of the Kerr-cat qubit, printed as p(-alpha|+alpha) = p(+alpha|-alpha) = 0.13 (total fidelity
+    0.74, a lower bound including preparation errors). QND metric 0.85.
+- device: D1
+  quantity: P_excited
+  value: 4
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 4
+  notes: Thermal population of the Fock qubit excited state, named as contributing about 2 x 4 percent to the readout
+    infidelity.
+pending_figures:
+- {figure: Fig. 2, what: Rabi oscillations of the Kerr-cat qubit and Rabi frequency against squeezing drive}
+- {figure: Fig. 4c,e,g, what: "Decay of the X, Y and Z components of the Kerr-cat qubit"}
+- {figure: Fig. 5, what: Gap spectroscopy of the stabilized Kerr-cat manifold}
+- {figure: Fig. 10, what: Fock-qubit decay under the frequency-conversion drive}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 18
+  shielding: [superconducting_shield, cryoperm]
+  data_location: Supplementary Sec. VI B, Fig. 8
+  details: The 1 K stage is taken as the still. A DC current line through a twisted pair drives the flux coil. The squeeze
+    pump line (12 GHz) joins the waveguide input through a 10 dB directional coupler after the readout circulator, and the
+    two weak-pin lines (qubit drive and conversion drive) combine in a 10 dB directional coupler at base. Eccosorb filters
+    sit on the waveguide and weak-pin inputs inside the shields. A room-temperature amplifier follows the HEMT.
+  lines:
+  - role: readout_input
+    label: '4'
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: circulator}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: pump
+    label: '5'
+    details: Squeezing drive near 12 GHz
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: highpass_filter}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, dB: 10}
+  - role: drive
+    label: '6'
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 6}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: highpass_filter}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: directional_coupler, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: drive
+    label: '7'
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 3}
+  - role: pump
+    label: '2'
+    details: JPC pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+  - role: flux
+    label: '1'
+    parts:
+    - {stage: not_stated, part: other, details: DC current through a twisted pair to the flux coil}
+  - role: output
+    label: '3'
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: jpa, details: JPC in reflection}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}

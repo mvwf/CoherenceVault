@@ -1,0 +1,118 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: reed2011realization
+institution: Yale University
+key_variable: Four-transmon cavity-bus processor running three-qubit bit-flip and phase-flip error correction with a three-qubit gate
+curation:
+  source_read: arXiv v1 full text with Methods and the supplement in the same file (10 pages), downloaded from arxiv.org
+  source_version: arXiv:1109.4948v1
+  tier: B
+  curated_by: Claude (intake labs batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 4
+  notes: Four transmons on one cavity bus, of which Q1 to Q3 are used and Q4 is parked near 13 GHz and unused. The paper
+    refers to DiCarlo et al. 2010 for device details and describes no materials or fabrication itself. Process, gate and state
+    fidelities are not stored because they have no vocabulary quantity. Avoided-crossing couplings of 67 and 121 MHz in the
+    supplement also have no vocabulary quantity.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout_port: inline_transmission
+    flux_bias: on_chip_line
+    qubits_per_resonator: 4
+    coupler: bus_resonator
+    details: Transmons on a single microwave cavity bus, collectively read out through transmission of the cavity, each with
+      an individual flux bias line for nanosecond tuning. The form of the cavity and how the qubits are driven are not
+      stated in this paper.
+    data_location: Main text p. 1, Methods (Hamiltonian parameters)
+  sub_devices:
+  - label: Q1
+    notes: EJmax/h 33 GHz, ancilla, tuned to 6 GHz.
+  - label: Q2
+    notes: EJmax/h 35 GHz, primary qubit, tuned to 7 GHz.
+  - label: Q3
+    notes: EJmax/h 26 GHz, ancilla, tuned to 7.85 GHz.
+  - label: Q4
+    notes: EJmax/h 57 GHz, unused, parked near 13 GHz.
+measurements:
+- {device: D1, quantity: T1, value: 1.3, unit: us, statistic: single, data_location: Methods (Hamiltonian parameters), labels: [Q1]}
+- {device: D1, quantity: T1, value: 0.9, unit: us, statistic: single, data_location: Methods (Hamiltonian parameters), labels: [Q2]}
+- {device: D1, quantity: T1, value: 0.7, unit: us, statistic: single, data_location: Methods (Hamiltonian parameters), labels: [Q3]}
+- {device: D1, quantity: T2R, value: 0.5, unit: us, statistic: single, data_location: Methods (Hamiltonian parameters), labels: [Q1], notes: Coherence time written T2*.}
+- {device: D1, quantity: T2R, value: 0.6, unit: us, statistic: single, data_location: Methods (Hamiltonian parameters), labels: [Q2], notes: Coherence time written T2*.}
+- {device: D1, quantity: T2R, value: 1.3, unit: us, statistic: single, data_location: Methods (Hamiltonian parameters), labels: [Q3], notes: Coherence time written T2*.}
+- device: D1
+  quantity: f_readout
+  value: 9.07
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Methods (Hamiltonian parameters)
+  notes: Bare cavity frequency, 9.070 GHz as printed.
+- device: D1
+  quantity: g_qr
+  value: 220
+  unit: MHz
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Methods (Hamiltonian parameters)
+  notes: One value for all qubits.
+- device: D1
+  quantity: EC
+  value: 330
+  unit: MHz
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Methods (Hamiltonian parameters)
+  notes: One value for all qubits.
+- device: D1
+  quantity: f01
+  value: 13
+  unit: GHz
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 1
+  labels: [Q4]
+  notes: Parking frequency of the unused fourth qubit.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 6]
+  - [Q2, 7]
+  - [Q3, 7.85]
+  method: text
+  data_location: Main text p. 1
+  notes: Operating frequencies. The Methods do not say explicitly that the T1 and T2* values were taken at these frequencies.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [Q1, 33]
+  - [Q2, 35]
+  - [Q3, 26]
+  - [Q4, 57]
+  method: text
+  data_location: Methods (Hamiltonian parameters)
+  notes: Maximum Josephson energy EJmax/h.
+pending_figures:
+- figure: 'Fig. 1'
+  what: 'Calculated spectra and time-domain chevrons of the 011 to 002 and 102 to 003 avoided crossings'
+- figure: 'Fig. 2b'
+  what: 'Measured truth table of the CCNot gate'
+- figure: 'Fig. 4b'
+  what: 'Process fidelity of phase-flip correction versus error probability, with and without correction'
+- figure: 'Fig. S3b'
+  what: 'State fidelity after bit-flip errors with and without correction'

@@ -1,0 +1,192 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: holland2015single
+institution: Yale University
+key_variable: Single-photon-resolved cross-Kerr between two 3D cavities through one transmon, used to stabilize a one-photon Fock state
+curation:
+  source_read: arXiv:1504.03382v1 PDF (sha 5a139e2e), main text and supplemental material (8 pages), Supplement Fig. 1 and
+    the parameter table rendered and checked, downloaded from arXiv (lab library not reachable)
+  source_version: arXiv:1504.03382v1
+  tier: B
+  curated_by: Claude (intake pass, intake labs resume 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D (vertical transmon in a trough between two Al waveguide cavities)
+  substrate: c-plane sapphire
+  n_devices: 1
+  freq_GHz_min: 7.249
+  freq_GHz_max: 7.249
+  notes: One transmon with an antenna into each cavity. It supplies the nonlinearity of both cavities and is used for
+    photon-number-selective tomography of the storage cavity. The paper gives no qubit T1 or T2. The sample sits in a
+    dilution refrigerator at a 20 mK base temperature (Supplement Sec. I). The headline results (steady-state polarization
+    -0.26 +- 0.04, effective temperature -0.77 +- 0.06 K, P(1) = 0.63) are outside the coherence scope and are not stored.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    feedline_coupling: pin
+    readout_cavities: 1
+    details: Vertical transmon whose antennas reach into a storage cavity and a cooling cavity machined side by side. The
+      qubit is read out with the high-power readout technique through the cooling cavity, which also serves as the lossy
+      element of the stabilization protocol and has a coupler to the cold bath. Rectangular cavity kind taken from the
+      sample photograph.
+    data_location: Main text p. 2, Supplement Sec. I and Supplement Fig. 1
+  fabrication:
+    data_location: Main text p. 2, Supplement Sec. I
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      details: High-purity c-plane sapphire.
+    junction:
+      details: Fabrication follows ref. 36 (Frunzio et al. 2005), not restated.
+    packaging:
+      enclosure: High-purity etched aluminum block with the two cavities and a trough for the transmon
+      enclosure_material: al
+      details: Filtering, magnetic protection and mounting are stated to be identical to Vlastakis et al. 2013 and are not
+        restated.
+- id: D2
+  type: cavity_3d
+  architecture: Two 3D waveguide cavities (storage and cooling) machined in one high-purity aluminum block
+  base_metal: Al (99.99 percent, etched)
+  n_devices: 2
+  freq_GHz_min: 8.493
+  freq_GHz_max: 9.320
+  notes: The storage cavity is weakly coupled to a drive port, the cooling cavity has a stronger coupler to the cold bath.
+    The paper gives each cavity's linewidth for two coupler settings, a first one (stated in the supplement as used for
+    the Fig. 2 measurements, though Fig. 2 is a schematic and the main text discusses the Fig. 1b spectrum, where the text
+    gives kappa_c/kappa_s of about 4 while the supplement values give 16) and a second one with the cooling cavity more
+    strongly coupled for the stabilization (Figs. 3 and 4). The cavity-cavity cross-Kerr chi_sc/2pi = 2.59 +- 0.06 MHz,
+    the main result, has no vocabulary quantity and is not stored. Linewidths include the coupling to the ports, so they
+    are loaded linewidths, not internal loss.
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    details: Two rectangular waveguide cavities with a transmon trough between them, each with a coaxial coupler
+      (Supplement Fig. 1). The cooling cavity coupler sets its dissipation rate, the storage cavity coupler is weak.
+    data_location: Main text p. 2, Supplement Fig. 1
+  fabrication:
+    data_location: Main text p. 2
+    base_film:
+      material: Al
+      details: Cavities machined from high-purity (99.99 percent) aluminum and etched, following Reagor et al. 2013.
+    packaging:
+      enclosure: The cavity block itself
+      enclosure_material: al
+  sub_devices:
+  - {label: storage, attributes: {mode_freq_GHz: 8.493}, notes: 'Storage cavity, in which the Fock state is stabilized'}
+  - {label: cooling, attributes: {mode_freq_GHz: 9.320}, notes: 'Cooling cavity, lossy, coupled to the cold bath and used for readout'}
+measurements:
+- device: D1
+  quantity: f01
+  value: 7249
+  uncertainty: 0.013
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Sec. I parameter table (omega_q)
+  notes: The table prints the uncertainty as .013 in MHz.
+- device: D1
+  quantity: anharmonicity
+  value: -26
+  uncertainty: 0.3
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Sec. I parameter table (A_q)
+  notes: The table prints A_q/2pi = 26 MHz with the Hamiltonian term minus A_q/2 a-dagger a-dagger a a, so it is stored
+    negative in the f12 minus f01 convention.
+- device: D2
+  quantity: f_res
+  value: 8493
+  uncertainty: 0.017
+  unit: MHz
+  statistic: reported
+  labels: [storage]
+  data_location: Supplement Sec. I parameter table (omega_s)
+- device: D2
+  quantity: f_res
+  value: 9320
+  uncertainty: 0.024
+  unit: MHz
+  statistic: reported
+  labels: [cooling]
+  data_location: Supplement Sec. I parameter table (omega_c)
+- device: D2
+  quantity: anharmonicity
+  value: -4.0
+  uncertainty: 0.1
+  unit: MHz
+  statistic: reported
+  labels: [storage]
+  data_location: Main text p. 2, Fig. 1a caption, Supplement Sec. I parameter table (A_s)
+  notes: Self-Kerr of the storage cavity inherited from the transmon, from the two-photon transition in strongly driven
+    spectroscopy. Stored negative from the Hamiltonian sign, as for the qubit.
+- device: D2
+  quantity: anharmonicity
+  value: -0.300
+  uncertainty: 0.079
+  unit: MHz
+  statistic: reported
+  labels: [cooling]
+  data_location: Main text p. 2, Supplement Sec. I parameter table (A_c)
+  notes: Self-Kerr of the cooling cavity, printed as 300 +- 79 kHz. Same sign convention as the storage value.
+- device: D2
+  quantity: two_chi
+  value: 21.1
+  uncertainty: 0.05
+  unit: MHz
+  statistic: reported
+  labels: [storage]
+  data_location: Main text p. 2, Supplement Sec. I parameter table (chi_qs)
+  notes: Qubit to storage cavity state-dependent shift. Eq. 1 writes the term as minus chi a-dagger a b-dagger b, so chi is
+    the full shift per excitation and is stored as two_chi.
+- device: D2
+  quantity: two_chi
+  value: 4.9
+  uncertainty: 0.04
+  unit: MHz
+  statistic: reported
+  labels: [cooling]
+  data_location: Main text p. 2, Supplement Sec. I parameter table (chi_qc)
+  notes: Qubit to cooling cavity state-dependent shift, same full-shift convention.
+- device: D2
+  quantity: kappa
+  value: 7.5
+  unit: kHz
+  statistic: reported
+  labels: [storage]
+  data_location: Supplement Sec. I (text below the parameter table)
+  notes: Storage cavity linewidth in the first coupler setting (the supplement ties it to the Fig. 2 measurements). The
+    supplement writes kappa without 2pi, the main text writes the matching quantity as kappa/2pi, so it is read as an
+    ordinary-frequency linewidth.
+- device: D2
+  quantity: kappa
+  value: 120
+  unit: kHz
+  statistic: reported
+  labels: [cooling]
+  data_location: Supplement Sec. I (text below the parameter table)
+  notes: Cooling cavity linewidth in the first coupler setting.
+- device: D2
+  quantity: kappa
+  value: 65
+  unit: kHz
+  statistic: reported
+  labels: [storage]
+  data_location: Main text p. 2, Supplement Sec. I
+  notes: Storage cavity linewidth kappa_s/2pi in the stabilization setting (Figs. 3 and 4).
+- device: D2
+  quantity: kappa
+  value: 1.7
+  unit: MHz
+  statistic: reported
+  labels: [cooling]
+  data_location: Main text p. 2, Supplement Sec. I
+  notes: Cooling cavity linewidth kappa_c/2pi in the stabilization setting, made larger by a stronger coupler to the cold
+    bath so that kappa_c/kappa_s is about 25.
+pending_figures:
+- {figure: Fig. 1, what: "Storage cavity spectroscopy with the two-photon transition and cooling cavity spectrum resolving storage photon numbers 0 to 3"}
+- {figure: Fig. 3, what: "Storage cavity polarization versus cooling drive amplitude and detuning, line cuts, and versus stabilization time"}
+- {figure: Fig. 4, what: "Measured and simulated Wigner function of the stabilized steady state with line cuts"}

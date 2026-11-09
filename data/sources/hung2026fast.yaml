@@ -1,0 +1,171 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: hung2026fast
+institution: Amazon Center for Quantum Computing, Pasadena (AWS)
+key_variable: Symmetric dispersive readout of a tunable-transmon dual-rail qubit, chi-matched operating point
+curation:
+  source_read: arXiv v1 full text (17 pages, main text and Appendices A to I, Tables I and II, Figs. 4 and 9 rendered)
+  source_version: arXiv:2604.16292v1
+  tier: B
+  curated_by: Claude (intake labs batch 14)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  n_devices: 1
+  notes: Dual-rail logical qubit formed from two strongly coupled tunable transmons (device D2) tuned into resonance, encoded in
+    the single-excitation states, measured at the chi-matched operating point near 4.5 GHz. Stored as device type other
+    because logical T1 and T2 are of the encoded qubit, not of a single transmon. Logical splitting Omega_DR/2pi 94.150(2)
+    MHz is not stored because the Q-Vault coupling quantity g_qq is a coupling g and the paper writes the splitting as 2g.
+    Erasure and residual error per check, X90 residual error, measurement efficiency and SNR have no quantity and are not
+    stored, nor is the chi mismatch chi_DR/2pi of -0.7(5) kHz (Table II), which is a difference of dispersive shifts rather than a transmon dispersive shift. Table II coherence and fidelity values are medians over 5 days without recalibration.
+  labels: [DR]
+- id: D2
+  type: transmon
+  architecture: 2D
+  n_devices: 2
+  freq_GHz_min: 2.5
+  freq_GHz_max: 5.5
+  notes: The two tunable transmons of the dual-rail qubit, biased into resonance. Each is coupled to the same readout resonator
+    with equal strength. The Terasure values stored here as T1 are the lifetime against leaving the dual-rail manifold
+    from the logical states |0L> and |1L>, measured by inversion recovery, which the paper calls the erasure lifetime and
+    the T1 of the underlying transmons. Labels 0L and 1L refer to the logical state from which the decay is measured. No
+    materials or fabrication appear in the paper.
+  labels: ['0L', '1L']
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    purcell_filter: true
+    qubits_per_resonator: 2
+    details: Two tunable transmons (tuning range about 2.5 to 5.5 GHz) strongly coupled to each other and symmetrically and
+      dispersively coupled to one readout resonator, which is read through a single-mode Purcell filter on the transmission line.
+    data_location: Appendix A, Fig. 1a,b
+measurements:
+- device: D1
+  quantity: T1
+  value: 2176
+  unit: us
+  statistic: median
+  data_location: Table II
+  labels: [DR]
+  conditions: {freq_GHz: 4.5}
+  notes: Logical T1 of the dual-rail qubit, median over 779 samples in a 5 day run without recalibration. Fig. 9c gives 2.18e-3 s.
+- device: D1
+  quantity: T2CPMG
+  value: 1116
+  unit: us
+  statistic: median
+  data_location: Table II
+  labels: [DR]
+  conditions: {freq_GHz: 4.5, n_pulses: 16}
+  notes: Logical CPMG-16, median over 810 samples. Fig. 9c gives 1.12e-3 s.
+- device: D1
+  quantity: T2CPMG
+  value: 471
+  unit: us
+  statistic: median
+  data_location: Table II
+  labels: [DR]
+  conditions: {freq_GHz: 4.5, n_pulses: 1}
+  notes: Logical CPMG-1, median over 809 samples. Fig. 9c gives 4.71e-4 s.
+- device: D2
+  quantity: T1
+  value: 27
+  unit: us
+  statistic: median
+  data_location: Table II
+  labels: ['0L']
+  conditions: {freq_GHz: 4.5}
+  notes: Erasure lifetime from |0L>, median over 779 samples in the 5 day run. Fig. 9c gives 3.02e-5 s for this state.
+- device: D2
+  quantity: T1
+  value: 24
+  unit: us
+  statistic: median
+  data_location: Table II
+  labels: ['1L']
+  conditions: {freq_GHz: 4.5}
+  notes: Erasure lifetime from |1L>, median over 779 samples in the 5 day run. Fig. 9c gives 2.76e-5 s for this state, whereas Table II gives 24 us.
+- device: D2
+  quantity: T1
+  value: 24.4
+  unit: us
+  statistic: median
+  data_location: Main text p. 6, Fig. 4b
+  labels: ['0L']
+  conditions: {freq_GHz: 4.5}
+  notes: Idle erasure lifetime from |0L>, median over a 48 hour monitoring run. Not the same run as Table II.
+- device: D2
+  quantity: T1
+  value: 21.0
+  unit: us
+  statistic: median
+  data_location: Main text p. 6, Fig. 4b
+  labels: ['1L']
+  conditions: {freq_GHz: 4.5}
+  notes: Idle erasure lifetime from |1L>, median over a 48 hour monitoring run. Not the same run as Table II.
+- device: D2
+  quantity: T1
+  value: 12.2
+  unit: us
+  statistic: median
+  data_location: Fig. 4b
+  labels: ['0L']
+  conditions: {freq_GHz: 4.5}
+  notes: Effective erasure lifetime from |0L> under a continuous-wave readout probe at the calibrated amplitude, median over the 48 hour run.
+- device: D2
+  quantity: T1
+  value: 11.3
+  unit: us
+  statistic: median
+  data_location: Fig. 4b
+  labels: ['1L']
+  conditions: {freq_GHz: 4.5}
+  notes: Effective erasure lifetime from |1L> under a continuous-wave readout probe at the calibrated amplitude, median over the 48 hour run.
+- device: D2
+  quantity: P_excited
+  value: 0.23
+  unit: percent
+  statistic: reported
+  uncertainty: 0.04
+  data_location: Appendix E
+  notes: Equilibrium thermal population of the individual transmons. The paper quotes a related heating timescale of about 13 ms.
+- device: D2
+  quantity: f_readout
+  value: 6.7916
+  unit: GHz
+  statistic: reported
+  uncertainty: 0.0006
+  data_location: Table II
+  notes: Readout resonator frequency with the dual-rail in |gg>, at the chi-matched operating point.
+- device: D2
+  quantity: kappa
+  value: 12.4
+  unit: MHz
+  statistic: reported
+  uncertainty: 0.2
+  data_location: Table II
+  notes: Effective readout linewidth with the dual-rail in |gg>.
+- device: D2
+  quantity: kappa
+  value: 10.5
+  unit: MHz
+  statistic: reported
+  uncertainty: 0.1
+  data_location: Table II
+  notes: Effective readout linewidth with the dual-rail in |1L>, smaller than in |gg> because of the readout-Purcell regime.
+- device: D2
+  quantity: chi
+  value: -4.25
+  unit: MHz
+  statistic: reported
+  uncertainty: 0.03
+  data_location: Table II
+  notes: The paper defines the dispersive shift of the logical states relative to |gg> as 2 chi0 and 2 chi1, and chi as (chi0 + chi1)/2, so this is the half-shift convention of the vocabulary.
+pending_figures:
+- {figure: Fig. 2a, what: chi_DR against dual-rail operating point over 600 MHz}
+- {figure: Fig. 4c, what: Time series of erasure lifetime idle and under readout over 48 hours}
+- {figure: Fig. 7, what: Erasure lifetime under readout probe with TLS spectroscopy over 50 hours}
+- {figure: Fig. 9c, what: Cumulative distributions of T1 and T2 CPMG and erasure lifetime over 5 days}

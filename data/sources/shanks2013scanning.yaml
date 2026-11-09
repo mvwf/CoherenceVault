@@ -1,0 +1,197 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: shanks2013scanning
+institution: Princeton University
+key_variable: Transmon on a movable chip scanned over a separate CPW resonator (position-dependent coupling)
+curation:
+  source_read: arXiv v1 PDF downloaded from arXiv (sha256 57501a92), main text, Methods, Supplementary Methods and
+    Supplementary Discussion (Figs. S1 to S4)
+  source_version: arXiv:1303.0874v1
+  tier: B
+  curated_by: Claude (intake labs wave2 13)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire, 4 x 4 mm chip
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle shadow evaporation
+  freq_GHz_max: 12.1
+  n_devices: 1
+  notes: One flux-tunable transmon on its own sapphire chip, mounted face down on a three-axis cryogenic positioner and
+    scanned over a separate Nb CPW resonator chip (D2). 7 um thick photoresist pads on the chip corners keep the two
+    chips apart. Coherence was measured once, after a warm-up to 20 K and recooling, at y = -113 um (g about 31 MHz) with
+    the qubit tuned 700 MHz below the resonator. Most data were taken with the fridge between 25 and 35 mK because moving
+    the stage heats it.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    ground_connection: floating
+    flux_bias: global_coil
+    pad_gap_um: 60
+    details: Two identical Al islands of 40 x 500 um with a 60 um gap, joined by a thin wire with a two-junction loop in
+      its middle. Coupling to the resonator is purely capacitive through the gap between the chips, set by the qubit
+      position; it vanishes by symmetry when the qubit is centred over the centre pin and peaks when one island sits over
+      it. The flux coil is built into the positioner. Extra symmetric metal on the qubit chip caused spurious modes.
+    data_location: Fig. 1 caption, main text p. 2, Supplementary Discussion
+  fabrication:
+    data_location: Methods
+    substrate:
+      material: sapphire
+      details: 4 x 4 mm chip. 0.5 x 1.0 mm SU-8 2005 crash pads patterned by photolithography on the corners.
+    base_film:
+      material: Al
+      details: The whole qubit is made in the junction step, 30 nm and 100 nm Al layers.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: Double-angle shadow evaporation with controlled oxidation, Al layers of 30 and 100 nm. Oxidation recipe not
+        stated.
+    packaging:
+      enclosure: Glued with methyl methacrylate to the tip of a copper rod on an Attocube ANPx340/RES and ANPz101/RES
+        positioning stage
+      details: The qubit chip is not wired, it couples to the resonator chip only capacitively.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: sapphire, 14 x 14 mm chip
+  freq_GHz_min: 7.6
+  freq_GHz_max: 7.6
+  n_devices: 1
+  notes: Half-wave Nb CPW resonator measured in transmission, design resonance 7.6 GHz without the qubit chip. The qubit
+    chip pulls its frequency (8.342 GHz in the fit of Fig. S1). The large linewidth was chosen on purpose for fast
+    acquisition.
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: inline_transmission
+    center_width_um: 21
+    gap_um: 12
+    length_mm: 7.872
+    details: Ends formed by gaps in the centre pin. The centre pin runs straight for over half its length so the qubit
+      stays aligned while scanning. Length printed as 7,872 um (7.872 mm is the unit conversion).
+    data_location: Fig. 1 caption, Supplementary Methods (Coupling strength versus x)
+  fabrication:
+    data_location: Methods
+    substrate:
+      material: sapphire
+      details: 14 x 14 mm chip.
+    base_film:
+      material: Nb
+      thickness_nm: 200
+    patterning:
+      etch: wet
+      details: Photolithography and an acid etch of H2O, HF and HNO3 in a 7.5 to 4 to 1 ratio.
+    packaging:
+      enclosure: Copper patterned circuit board
+      wirebonded: true
+      details: Mounted with silver paste, Al wire bonds to the input and output lines, bonds only around the chip edge
+        outside the qubit chip footprint.
+measurements:
+- device: D1
+  quantity: T1
+  value: 2.6
+  unit: us
+  statistic: single
+  uncertainty: 0.3
+  data_location: Main text p. 2, Supplementary Methods (Coherence measurements)
+  notes: Measured at y = -113 um (g = 31 MHz) with the qubit 700 MHz below the resonator, after a warm-up to 20 K and
+    recooling. Also used as a fixed input in the transmission fits.
+- device: D1
+  quantity: T2R
+  value: 1.0
+  unit: us
+  statistic: single
+  uncertainty: 0.2
+  data_location: Supplementary Methods (Coherence measurements)
+  notes: The paper's T2*, same conditions as T1.
+- device: D1
+  quantity: f01
+  value: 12.1
+  unit: GHz
+  statistic: max
+  qualifier: '~'
+  data_location: Main text p. 2, Supplementary Discussion
+  notes: Maximum qubit frequency of the flux-tunable transmon (tunable down to near zero).
+- device: D1
+  quantity: g_qr
+  value: 140
+  unit: MHz
+  statistic: max
+  qualifier: '~'
+  data_location: Main text p. 2 (Fig. 2)
+  notes: Largest coupling in the y scan of Fig. 2, where one island is centred over the resonator (y about +-50 um).
+- device: D1
+  quantity: g_qr
+  value: 185
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Fig. 4a caption
+  notes: Fitted maximum coupling at the end (voltage antinode) of the resonator from the sinusoidal fit of maximum g
+    against x position. Not a measured point.
+- device: D1
+  quantity: g_qr
+  value: 20.4
+  unit: MHz
+  statistic: time_avg
+  uncertainty: 0.3
+  data_location: Fig. S1 caption
+  notes: Average over fits at each flux value at y = 146 um of Fig. 2, uncertainty is the standard deviation of the fits.
+- device: D1
+  quantity: EC
+  value: 388
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Methods (Coupling strength versus y)
+  notes: Calculated from the finite element capacitances at the fitted qubit height z = 11.0 um, not measured.
+- device: D1
+  quantity: EJ_EC
+  value: 59
+  unit: '1'
+  statistic: reported
+  data_location: Supplementary Methods (Coupling strength versus y)
+  notes: Ratio that goes with the calculated EC of 388 MHz with the qubit at the resonator frequency.
+- device: D2
+  quantity: kappa
+  value: 13
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 2, Supplementary Discussion
+  notes: Photon escape rate from the resonator linewidth, chosen large on purpose.
+- device: D2
+  quantity: kappa
+  value: 12.8
+  unit: MHz
+  statistic: time_avg
+  uncertainty: 0.8
+  data_location: Fig. S1 caption
+  notes: Average over fits at each flux value at y = 146 um, uncertainty is the standard deviation of the fits.
+- device: D2
+  quantity: f_res
+  value: 7.6
+  unit: GHz
+  statistic: reported
+  data_location: Fig. 1 caption, main text p. 2
+  notes: Half-wave resonance without the qubit chip present.
+- device: D2
+  quantity: f_res
+  value: 8.342
+  unit: GHz
+  statistic: time_avg
+  uncertainty: 0.001
+  data_location: Fig. S1 caption
+  notes: Resonator frequency with the qubit chip in place at y = 146 um, from the average of fits at each flux value.
+pending_figures:
+- {figure: Fig. 2, what: Resonant transmission spectra (vacuum Rabi splitting) against qubit y position}
+- {figure: Fig. 3, what: Coupling strength g against qubit y position for five x positions 600 um apart}
+- {figure: Fig. 4, what: Maximum g against x with sinusoidal fit, and g against y with finite element fit}
+- {figure: Fig. S2, what: Resonator frequency and resonant coil flux against qubit y position}
+- {figure: Fig. S4, what: Resonator frequency against positioner z reading, phase and displacement noise spectra}

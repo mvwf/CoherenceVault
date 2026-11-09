@@ -1,0 +1,235 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wang2016schrodinger
+institution: Yale University
+key_variable: Two-mode cat state shared by two coaxial stub cavities bridged by one Y-shaped transmon ancilla
+curation:
+  source_read: arXiv PDF v1 (the only arXiv version), main text and supplementary material (21 pages), Tables I, S1 and S2
+    and Fig. S2 rendered and checked. Downloaded from arXiv into the worker scratch folder (sha256 9caa1ab3), library not
+    reachable
+  source_version: arXiv:1601.05505v1
+  tier: B
+  curated_by: Claude (intake labs resume 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D, Y-shaped transmon on a sapphire chip in a tunnel joining two coaxial cavities
+  base_metal: Al
+  substrate: c-plane sapphire, 430 um
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  freq_GHz_min: 4.87805
+  freq_GHz_max: 4.87805
+  sub_devices:
+  - label: ge
+    notes: The g-e transition of the ancilla at 4.87805 GHz (values of the e level in Tables I and S2).
+  - label: ef
+    notes: The e-f transition at 4.76288 GHz (values of the f level in Tables I and S2).
+  - label: gf
+    notes: The g-f coherence measured by Ramsey and echo from a g plus f superposition (Table S2 footnote).
+  notes: Fixed-frequency transmon used as a three-level ancilla (g, e, f). Its antenna pads reach slightly into both cavities.
+    The pure dephasing of the cavities (1.1 +/- 0.2 ms for Alice, 0.9 +/- 0.2 ms for Bob, from T1 and T2*) is explained by
+    thermal excitation of the ancilla, whose upward rate the paper gives as 1/(0.9 ms) from its T1 and 7.5 percent excited
+    population. The stated thermal populations are about 8 percent for the ancilla in the main supplement text and 7.5
+    percent in Table S2. About 80 percent of runs pass the ground state post-selection.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: planar_resonator
+    readout_resonator: stripline
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    details: Y-shaped transmon whose antenna pads intrude into the two coaxial stub cavities. Read out through a hybrid
+      planar-3D lambda/2 stripline (a 100 um by 9.8 mm Al strip on the same chip with the tunnel wall), capacitively
+      coupled to the transmon and strongly coupled to a 50 Ohm line, measured in transmission through its two ports.
+    data_location: Main text p. 2, Supplement A, C, Fig. 1A,B, Fig. S1
+  fabrication:
+    data_location: Supplement A (Device Architecture)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      details: Chip of 5.5 mm by 27.5 mm diced after fabrication.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: Electron-beam lithography and the standard shadow-mask evaporation. The readout strip is deposited in the same
+        step.
+    packaging:
+      enclosure: Tunnel in the 5N5 Al cavity block, chip held at one end by an Al clamp with an indium seal
+      enclosure_material: al
+      magnetic_shield: true
+      details: Cryoperm magnetic shield, thermalized to the mixing chamber at a base temperature of 20 mK.
+- id: D2
+  type: cavity_3d
+  architecture: 3D coaxial lambda/4 stub cavities (Alice and Bob) machined in one Al block
+  base_metal: Al (bulk 5N5)
+  n_devices: 2
+  freq_GHz_min: 4.2196612
+  freq_GHz_max: 5.4467679
+  sub_devices:
+  - {label: Alice, attributes: {mode_freq_GHz: 4.2196612}, notes: 'Stub height about 12.2 mm'}
+  - {label: Bob, attributes: {mode_freq_GHz: 5.4467679}, notes: 'Stub height about 16.3 mm'}
+  notes: The two storage cavities that hold the cat state. Measured self-Kerr KA/2pi 0.83 kHz and KB/2pi 5.6 kHz and the
+    cross-Kerr KAB/2pi -9 kHz (Table S1) have no vocabulary quantity and are not stored. The cavity pure dephasing times
+    1.1 +/- 0.2 ms (Alice) and 0.9 +/- 0.2 ms (Bob) are kept here because Q-Vault stores dephasing only as a rate. The
+    paper reports no drift of cavity frequency beyond the linewidth (about 200 Hz) over 8 months at 20 mK. The two-mode
+    cat joint parity decays with a fitted time of 152 us (about 150 us in the text) at alpha 1.92 (Fig. S15, Supplement K), not stored.
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Each cavity is a 3D lambda/4 transmission line resonator between a centre stub of 3.2 mm diameter and a
+      cylindrical outer wall of 9.5 mm diameter. A tunnel (up to 5.8 mm wide, 3.9 mm high) runs to the wall between them,
+      forming a three-way joint where the transmon chip sits.
+    data_location: Supplement A (Device Architecture), Fig. S1
+  fabrication:
+    data_location: Supplement A (Device Architecture)
+    base_film:
+      material: Al
+      details: Single block of 5N5 aluminum machined to form both cavities and the chip package.
+    post_treatment:
+      steps: [other]
+      details: The whole package is chemically etched by about 80 um after machining, chemistry not given here.
+    packaging:
+      enclosure: The machined Al block itself
+      enclosure_material: al
+      magnetic_shield: true
+- id: D3
+  type: resonator_stripline
+  architecture: Hybrid planar-3D lambda/2 stripline readout resonator (on-chip Al strip with the tunnel wall)
+  base_metal: Al
+  substrate: c-plane sapphire, 430 um
+  n_devices: 1
+  freq_GHz_min: 7.6970
+  freq_GHz_max: 7.6970
+  notes: Readout resonator of the ancilla. Its Kerr terms and chi to the e-f transition in Table S1 are theoretical estimates.
+  resonator:
+    kind: stripline
+    port: inline_transmission
+    details: 100 um by 9.8 mm Al strip deposited with the junction, forming a lambda/2 stripline with the tunnel wall,
+      strongly coupled to a 50 Ohm line and read in transmission through its two ports.
+    data_location: Supplement A and C
+  fabrication:
+    data_location: Supplement A (Device Architecture)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+    base_film:
+      material: Al
+      details: Deposited in the transmon fabrication step.
+measurements:
+- {device: D1, quantity: T1, value: 65, unit: us, statistic: min, labels: [ge], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20, freq_GHz: 4.87805}, notes: 'Lower end of the stated T1 range of the e level.'}
+- {device: D1, quantity: T1, value: 75, unit: us, statistic: max, labels: [ge], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20, freq_GHz: 4.87805}, notes: 'Upper end of the stated T1 range of the e level.'}
+- {device: D1, quantity: T2R, value: 30, unit: us, statistic: min, labels: [ge], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20, freq_GHz: 4.87805}, notes: 'Ramsey T2* range of the g-e transition, lower end.'}
+- {device: D1, quantity: T2R, value: 45, unit: us, statistic: max, labels: [ge], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20, freq_GHz: 4.87805}}
+- {device: D1, quantity: T2E, value: 55, unit: us, statistic: min, labels: [ge], data_location: Table S2, conditions: {temperature_mK: 20, freq_GHz: 4.87805}, notes: 'Hahn echo range of the g-e transition, lower end.'}
+- {device: D1, quantity: T2E, value: 65, unit: us, statistic: max, labels: [ge], data_location: Table S2, conditions: {temperature_mK: 20, freq_GHz: 4.87805}}
+- {device: D1, quantity: T1, value: 28, unit: us, statistic: min, labels: [ef], data_location: Table I, conditions: {temperature_mK: 20}, notes: 'f to e relaxation, lower end as printed in main-text Table I (Table S2 prints 26).'}
+- {device: D1, quantity: T1, value: 26, unit: us, statistic: min, labels: [ef], data_location: Table S2, conditions: {temperature_mK: 20}, notes: 'f level T1, lower end as printed in Table S2 (Table I prints 28).'}
+- {device: D1, quantity: T1, value: 32, unit: us, statistic: max, labels: [ef], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20}, notes: 'f level T1 range, upper end.'}
+- {device: D1, quantity: T2R, value: 12, unit: us, statistic: min, labels: [ef], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20}, notes: 'Ramsey T2* between f and e.'}
+- {device: D1, quantity: T2R, value: 24, unit: us, statistic: max, labels: [ef], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20}}
+- {device: D1, quantity: T2E, value: 20, unit: us, statistic: min, labels: [ef], data_location: Table S2, conditions: {temperature_mK: 20}, notes: 'Hahn echo between f and e.'}
+- {device: D1, quantity: T2E, value: 30, unit: us, statistic: max, labels: [ef], data_location: Table S2, conditions: {temperature_mK: 20}}
+- {device: D1, quantity: T2R, value: 11, unit: us, statistic: min, labels: [gf], data_location: Table S2 footnote, conditions: {temperature_mK: 20}, notes: 'Ramsey T2* between f and g.'}
+- {device: D1, quantity: T2R, value: 19, unit: us, statistic: max, labels: [gf], data_location: Table S2 footnote, conditions: {temperature_mK: 20}}
+- {device: D1, quantity: T2E, value: 18, unit: us, statistic: min, labels: [gf], data_location: Table S2 footnote, conditions: {temperature_mK: 20}, notes: 'Hahn echo between f and g.'}
+- {device: D1, quantity: T2E, value: 26, unit: us, statistic: max, labels: [gf], data_location: Table S2 footnote, conditions: {temperature_mK: 20}}
+- {device: D1, quantity: P_excited, value: 7.5, unit: percent, statistic: reported, labels: [ge], data_location: Table S2, conditions: {temperature_mK: 20}, notes: 'Thermal population of e. The supplement text says about 8 percent.'}
+- {device: D1, quantity: P_excited, value: 0.5, unit: percent, statistic: reported, labels: [ef], data_location: Table S2, conditions: {temperature_mK: 20}, notes: 'Thermal population of the f level (stored on the ef label).'}
+- {device: D1, quantity: f01, value: 4.87805, unit: GHz, statistic: single, data_location: 'Table I, Table S1', notes: 'g-e transition. The e-f transition is at 4.76288 GHz.'}
+- {device: D1, quantity: anharmonicity, value: -115.17, unit: MHz, statistic: single, data_location: Supplement B (text after Eq. S1), notes: 'Written as omega_ge minus omega_ef = 115.17 MHz. With omega_ef below omega_ge in the Hamiltonian, f12 minus f01 is negative, so the sign is set from the Hamiltonian.'}
+- {device: D1, quantity: two_chi, value: 0.71, unit: MHz, statistic: single, labels: [ge], data_location: 'Table I, Table S1', notes: 'chi_A^ge, dispersive shift between Alice and the g-e transition. Stored as two_chi because the Hamiltonian term is minus chi a^dag a |e><e|, the full shift per excitation. Printed positive with the minus sign in the Hamiltonian.'}
+- {device: D1, quantity: two_chi, value: 1.41, unit: MHz, statistic: single, labels: [ge], data_location: 'Table I, Table S1', notes: 'chi_B^ge, shift between Bob and the g-e transition, same convention.'}
+- {device: D1, quantity: two_chi, value: 1.74, unit: MHz, statistic: single, labels: [ge], data_location: Table S1, notes: 'chi_R^ge, shift between the readout resonator and the g-e transition, same convention.'}
+- {device: D1, quantity: two_chi, value: 1.54, unit: MHz, statistic: single, labels: [ef], data_location: 'Table I, Table S1', notes: 'chi_A^ef, the additional shift of Alice for the e-f transition (the f level shifts Alice by chi^ge plus chi^ef).'}
+- {device: D1, quantity: two_chi, value: 0.93, unit: MHz, statistic: single, labels: [ef], data_location: 'Table I, Table S1', notes: 'chi_B^ef, the additional shift of Bob for the e-f transition.'}
+- {device: D1, quantity: two_chi, value: 1.63, unit: MHz, statistic: reported, labels: [ef], data_location: Table S1, notes: 'chi_R^ef of the readout resonator, a theoretical estimate per the Table S1 caption.'}
+- {device: D1, quantity: f_readout, value: 7.6970, unit: GHz, statistic: single, data_location: Table S1}
+- {device: D2, quantity: T1, value: 2.2, unit: ms, statistic: min, labels: [Alice], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20, freq_GHz: 4.2196612}, notes: 'Alice single-photon lifetime range, lower end.'}
+- {device: D2, quantity: T1, value: 3.3, unit: ms, statistic: max, labels: [Alice], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20, freq_GHz: 4.2196612}}
+- {device: D2, quantity: T2R, value: 0.8, unit: ms, statistic: min, labels: [Alice], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20, freq_GHz: 4.2196612}, notes: 'Cavity T2* from Ramsey of a 0 plus 1 Fock superposition prepared with a SNAP gate.'}
+- {device: D2, quantity: T2R, value: 1.1, unit: ms, statistic: max, labels: [Alice], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20, freq_GHz: 4.2196612}}
+- {device: D2, quantity: T1, value: 1.2, unit: ms, statistic: min, labels: [Bob], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20, freq_GHz: 5.4467679}, notes: 'Bob single-photon lifetime range, lower end.'}
+- {device: D2, quantity: T1, value: 1.7, unit: ms, statistic: max, labels: [Bob], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20, freq_GHz: 5.4467679}}
+- {device: D2, quantity: T2R, value: 0.6, unit: ms, statistic: min, labels: [Bob], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20, freq_GHz: 5.4467679}}
+- {device: D2, quantity: T2R, value: 0.8, unit: ms, statistic: max, labels: [Bob], data_location: 'Table I, Table S2', conditions: {temperature_mK: 20, freq_GHz: 5.4467679}}
+- {device: D2, quantity: T1, value: 2.6, unit: ms, statistic: time_avg, labels: [Alice], data_location: Supplement K (parity decay), conditions: {temperature_mK: 20}, notes: 'Average measured Alice lifetime used to model the cat parity decay.'}
+- {device: D2, quantity: T1, value: 1.5, unit: ms, statistic: time_avg, labels: [Bob], data_location: Supplement K (parity decay), conditions: {temperature_mK: 20}, notes: 'Average measured Bob lifetime used to model the cat parity decay.'}
+- {device: D2, quantity: T1, value: 3, unit: ms, statistic: typical, qualifier: '~', labels: [Alice], data_location: Supplement C, notes: 'Stated as T1 about 3 ms for Alice when explaining the slow natural reset.'}
+- {device: D2, quantity: P_excited, value: 2, unit: percent, statistic: min, labels: [Alice, Bob], data_location: 'Supplement C, Table S2', notes: 'Thermal excitation of Alice and Bob, stated as 2 to 3 percent for both.'}
+- {device: D2, quantity: P_excited, value: 3, unit: percent, statistic: max, labels: [Alice, Bob], data_location: 'Supplement C, Table S2'}
+- {device: D3, quantity: T1, value: 260, unit: ns, statistic: min, data_location: Table S2, conditions: {freq_GHz: 7.6970}, notes: 'Readout resonator lifetime range, lower end.'}
+- {device: D3, quantity: T1, value: 290, unit: ns, statistic: max, data_location: Table S2, conditions: {freq_GHz: 7.6970}}
+- {device: D3, quantity: P_excited, value: 0.2, unit: percent, statistic: bound, qualifier: '<', data_location: Table S2, notes: 'Thermal population of the readout resonator.'}
+- {device: D3, quantity: f_res, value: 7.6970, unit: GHz, statistic: single, data_location: Table S1}
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Alice, 4.2196612]
+  - [Bob, 5.4467679]
+  method: table
+  data_location: Table I
+  notes: Cavity frequencies with a stated precision of +/- 100 Hz. Table S1 prints Bob as 5.4467677 GHz.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 20
+  shielding: [cryoperm, ir_shield]
+  data_location: Supplement C, Fig. S2
+  details: Fig. S2 draws a 4 K stage and a 15 mK stage (stored as mxc). The text calls the mixing chamber 20 mK and the
+    figure caption puts the JPC at 15 mK. The tan box drawn around the device and its Eccosorb filters is taken as the sample
+    stage. Three drive lines enter the package, one for Alice, one for Bob, and one combining the ancilla drive, the readout
+    tone and the readout pump through room-temperature switches. The JPC gives 20 dB of gain over a 5 MHz bandwidth and is
+    pumped through its hybrid. The figure also draws a room-temperature amplifier (Mini-Circuits) before the mixer.
+  lines:
+  - role: drive
+    label: Alice
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+  - role: drive
+    label: Bob
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+  - role: input
+    label: Ancilla, RO and RO pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+  - role: pump
+    label: JPC pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: jpa, gain_dB: 20, details: Josephson parametric converter with a hybrid on its pump port}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: Mini-Circuits RF amplifier}
+pending_figures:
+- {figure: Fig. S4, what: 'Cavity relaxation and Fock-state Ramsey traces of Alice and Bob, and Bob frequency from Ramsey over time'}
+- {figure: Fig. S5, what: Dispersive shift measurements by spectroscopy and ancilla revival}
+- {figure: Fig. S15, what: Joint parity decay of the two-mode cat with exponential fit (152 us)}

@@ -1,0 +1,272 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chen2025broadband
+institution: AWS Center for Quantum Computing
+key_variable: Multi-wave (N lambda/4) against quarter-wave Al CPW resonators for TLS loss and its fluctuations
+curation:
+  source_read: arXiv PDF 2506.08130v1 (sha256 744eafcc), full text and Supplementary Information (Appendices A to E), Fig. 2 and Table III rendered
+  source_version: arXiv:2506.08130v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  freq_GHz_min: 5.23
+  freq_GHz_max: 6.18
+  n_devices: 11
+  notes: >-
+    Quarter-wave device. A 1 cm chip with twelve lambda/4 CPW resonators (30 um centre strip and 30 um gaps) inductively
+    coupled to one feedline as hangers. The resonator near 5.19 GHz had unusually high power-independent loss, which the
+    authors attribute to trapped flux in the ground plane, and was left out, so eleven are studied. Made on the same wafer
+    as the multi-wave device, on an adjacent die. Sub-device labels are Q-Vault names from the Table III frequency.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: inductive
+    port: hanger
+    n_per_feedline: 12
+    center_width_um: 30
+    gap_um: 30
+    data_location: Sec. III, Fig. 2a, Appendix A, Fig. 6a
+  fabrication:
+    data_location: Sec. III and Appendix A
+    substrate:
+      material: si
+      grade: high resistivity
+      resistivity_kohm_cm: 10
+      details: The text gives the resistivity as about 10 kOhm cm with the comparison symbol lost in the PDF.
+    base_film:
+      material: Al
+      thickness_nm: 100
+      details: Deposition method not stated.
+  sub_devices:
+  - {label: QW-5.23, attributes: {mode_freq_GHz: 5.23}}
+  - {label: QW-5.28, attributes: {mode_freq_GHz: 5.28}}
+  - {label: QW-5.39, attributes: {mode_freq_GHz: 5.39}}
+  - {label: QW-5.43, attributes: {mode_freq_GHz: 5.43}}
+  - {label: QW-5.48, attributes: {mode_freq_GHz: 5.48}}
+  - {label: QW-5.88, attributes: {mode_freq_GHz: 5.88}}
+  - {label: QW-5.93, attributes: {mode_freq_GHz: 5.93}}
+  - {label: QW-5.98, attributes: {mode_freq_GHz: 5.98}}
+  - {label: QW-6.08, attributes: {mode_freq_GHz: 6.08}}
+  - {label: QW-6.13, attributes: {mode_freq_GHz: 6.13}}
+  - {label: QW-6.18, attributes: {mode_freq_GHz: 6.18}}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  freq_GHz_min: 4.45
+  freq_GHz_max: 6.42
+  n_devices: 1
+  notes: >-
+    Multi-wave device. One 18.1 cm long CPW resonator (30 um centre strip and gaps) meandered on a 1 cm chip and
+    capacitively coupled to a feedline, fundamental 165 MHz. Its odd harmonics N = 27 to 39 (N lambda/4) fall between
+    4.25 and 6.5 GHz with 0.33 GHz spacing, and each harmonic is a sub-device of the same physical resonator. A spurious
+    resonance at 5.65 GHz that is not a harmonic was seen and not studied. Table III prints the N = 31 frequency as 510,
+    an evident typo, so its mode_freq_GHz is left out.
+  resonator:
+    kind: other
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 1
+    center_width_um: 30
+    gap_um: 30
+    length_mm: 181
+    details: Open-ended transmission-line resonator of N quarter wavelengths, used at its harmonics N = 27 to 39.
+    data_location: Sec. III, Fig. 2b, Appendix A, Fig. 6b
+  fabrication:
+    data_location: Sec. III and Appendix A
+    substrate:
+      material: si
+      grade: high resistivity
+      resistivity_kohm_cm: 10
+      details: Same wafer as the quarter-wave device, adjacent die.
+    base_film:
+      material: Al
+      thickness_nm: 100
+      details: Deposition method not stated.
+  sub_devices:
+  - {label: N27, physical: MW, attributes: {mode_freq_GHz: 4.45}}
+  - {label: N29, physical: MW, attributes: {mode_freq_GHz: 4.77}}
+  - {label: N31, physical: MW, notes: 'Frequency printed as 510 in Table III, a typo, so left out'}
+  - {label: N33, physical: MW, attributes: {mode_freq_GHz: 5.43}}
+  - {label: N35, physical: MW, attributes: {mode_freq_GHz: 5.76}}
+  - {label: N37, physical: MW, attributes: {mode_freq_GHz: 6.08}}
+  - {label: N39, physical: MW, attributes: {mode_freq_GHz: 6.42}}
+setups:
+- id: W1
+  devices: [D1, D2]
+  data_location: Sec. III, Fig. 2c
+  details: S21 with a VNA. Base temperature 10 mK (Sec. IV A). Stages read from the bands of Fig. 2c.
+  lines:
+  - role: input
+    label: VNA port 1
+    parts:
+    - {stage: room_temperature, part: attenuator, details: Variable attenuator}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20, details: Drawn in the 100 mK band}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+  - role: output
+    label: VNA port 2
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Data behind the figures, from the authors on reasonable request
+  data_location: Data availability statement
+measurements:
+- device: D2
+  quantity: tan_delta
+  value: 1.25e-6
+  unit: '1'
+  statistic: reported
+  data_location: Sec. IV A, Fig. 3b
+  conditions: {temperature_mK: 200}
+  notes: Intrinsic TLS loss xi0 = F delta0 (filling factor times unsaturated loss tangent), read by the authors from the
+    low-photon plateau (below 0.1 photon per quarter wave) of the multi-wave resonances at 200 mK, after dividing out the
+    tanh thermal factor and subtracting the power-independent loss. Not a bare material loss tangent.
+- device: D2
+  quantity: tan_delta
+  value: 4.66e-7
+  unit: '1'
+  uncertainty: 0.49e-7
+  statistic: mean
+  n: 7
+  data_location: Sec. IV A, Fig. 3a
+  conditions: {temperature_mK: 10, photon_number: 1}
+  notes: TLS-induced loss xi = 1/Qi - 1/Qi,hp averaged over the seven harmonics at about one photon per quarter wave. At
+    10 mK the loss has not plateaued, so this is not xi0; the authors note the one-photon loss is about half of xi0.
+- device: D1
+  quantity: tan_delta
+  value: 3.96e-7
+  unit: '1'
+  uncertainty: 0.57e-7
+  statistic: mean
+  n: 11
+  data_location: Sec. IV A, Fig. 3a
+  conditions: {temperature_mK: 10, photon_number: 1}
+  notes: TLS-induced loss xi averaged over the eleven quarter-wave resonators at about one photon. Not xi0, see the
+    multi-wave value.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi_HP
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [QW-5.23, 1.94e+6]
+  - [QW-5.28, 2.71e+6]
+  - [QW-5.39, 7.53e+6]
+  - [QW-5.43, 8.37e+6]
+  - [QW-5.48, 6.50e+6]
+  - [QW-5.88, 7.05e+6]
+  - [QW-5.93, 6.83e+6]
+  - [QW-5.98, 6.61e+6]
+  - [QW-6.08, 4.32e+6]
+  - [QW-6.13, 5.67e+6]
+  - [QW-6.18, 3.97e+6]
+  method: table
+  data_location: Supplement Table III
+  notes: Qi at more than 1e4 photons per quarter wave, printed in units of 1e6. Temperature not stated for this table.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [QW-5.23, 3.31e+6]
+  - [QW-5.28, 2.25e+6]
+  - [QW-5.39, 1.79e+6]
+  - [QW-5.43, 2.06e+6]
+  - [QW-5.48, 1.81e+6]
+  - [QW-5.88, 2.12e+6]
+  - [QW-5.93, 2.04e+6]
+  - [QW-5.98, 1.83e+6]
+  - [QW-6.08, 2.10e+6]
+  - [QW-6.13, 2.48e+6]
+  - [QW-6.18, 2.06e+6]
+  method: table
+  data_location: Supplement Table III
+  notes: Coupling Q from the high-power fits, printed in units of 1e6.
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: Qi_HP
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [N27, 9.46e+6]
+  - [N29, 2.77e+6]
+  - [N31, 5.42e+6]
+  - [N33, 3.33e+6]
+  - [N35, 1.63e+6]
+  - [N37, 2.20e+6]
+  - [N39, 3.89e+6]
+  method: table
+  data_location: Supplement Table III
+  notes: Qi of each harmonic at more than 1e4 photons per quarter wave, printed in units of 1e6.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [N27, 2.42e+6]
+  - [N29, 2.19e+6]
+  - [N31, 2.27e+6]
+  - [N33, 2.34e+6]
+  - [N35, 3.31e+6]
+  - [N37, 5.40e+6]
+  - [N39, 6.58e+6]
+  method: table
+  data_location: Supplement Table III
+  notes: Coupling Q of each harmonic, printed in units of 1e6.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [QW-5.43, 3.83e-7, 0.016e-7]
+  - [QW-6.08, 3.677e-7, 0.005e-7]
+  method: table
+  data_location: Table II
+  conditions: {temperature_mK: 10, photon_number: 1}
+  notes: Mean TLS loss xi at about one photon from a log-normal fit to 100 repeated loss-power curves over 12 h, printed
+    in units of 1e-7. Table II lists the frequencies as 5.43 and 6.08 GHz. The paper also gives the variance and the
+    relative spread (0.256 and 0.188), which have no vocabulary quantity. Taken in a separate 12 h run from the
+    frequency-averaged mean.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [N33, 4.018e-7, 0.001e-7]
+  - [N37, 3.826e-7, 0.001e-7]
+  method: table
+  data_location: Table II
+  conditions: {temperature_mK: 10, photon_number: 1}
+  notes: As S5 for the N = 33 and N = 37 harmonics (Table II lists 5.43 and 6.09 GHz). Relative spread 0.044 and 0.036.
+pending_figures:
+- {figure: Fig. 3a, what: TLS loss xi against photons per quarter wave at 10 mK for eleven quarter-wave resonators and seven harmonics}
+- {figure: Fig. 3b, what: Temperature-corrected xi against photons per quarter wave at 200 mK for the same resonators}
+- {figure: Fig. 3c, what: Temperature-corrected low-photon xi against resonance frequency at 200 mK}
+- {figure: Fig. 4c, what: RMS fluctuation of xi against photons per quarter wave for a quarter-wave resonator and the N = 33 harmonic}
+- {figure: Fig. 5, what: Repeated xi against photon number curves over 12 h and empirical CDFs of the one-photon xi}

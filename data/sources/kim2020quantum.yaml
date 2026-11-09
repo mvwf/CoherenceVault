@@ -1,0 +1,409 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: kim2020quantum
+institution: California Institute of Technology
+key_variable: Transmon coherence and topological edge-mode coherence on an SSH metamaterial waveguide
+curation:
+  source_read: arXiv PDF v1 (kim2020quantum.pdf, sha256 4dcbf95a), main text and experimental Appendices C, H with tables and wiring figures. Theory Appendices A, B, E, F, G searched for coherence values and read only there
+  source_version: arXiv:2005.03802v1
+  tier: B
+  curated_by: Claude (intake labs batch 13)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 14
+  labels: [QA1, QB1, QA2, QB2, QA3, QB3, QA4, QB4, QA5, QB5, QA6, QB6, QA7, QB7]
+  notes: Device I. Fourteen nominally identical tunable transmons on every site of the seven inner unit cells of a 9-unit-cell SSH metamaterial
+    waveguide in the trivial phase. Middle-bandgap parasitic decoherence rates Gamma0/2pi from spectroscopy at 6.621 GHz (Table I, kHz, at least 5 dB below
+    the single-photon level) are QA1 325.7, QB1 150.4, QA2 247.4, QB2 104.7 (separate cooldown), QA3 268.2, QB3 183.2, QA4 220.6, QB4 224.4, QA5 193.3,
+    QB5 263.2, QA6 206, QB6 332.69, QA7 88.1, QB7 346.8. Gamma0 holds both decay into spurious channels and pure dephasing, so it fits no stored
+    quantity, and it is given here rather than as a series. The time-domain point on QB4 corresponds to Gamma0/2pi = 281.3 kHz.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    readout: other
+    readout_resonator: other
+    flux_bias: on_chip_line
+    drive_line: through_feedline
+    details: Qubits have asymmetric junctions. Each has an individual on-chip flux-bias line. Excitation is by a strong near-resonant tone through the
+      waveguide, and readout monitors a passband mode of the waveguide dispersively coupled to the qubit. Claw coupling to the resonator site,
+      Cg 5.6 fF.
+    data_location: Appendix C, Fig. 9
+  fabrication:
+    data_location: Main text (circuit realization paragraph)
+    notes: The paper says standard fabrication techniques from its Refs. 29 and 30 and gives no materials, substrate or junction recipe of its own.
+- id: D2
+  type: transmon
+  architecture: 2D
+  n_devices: 2
+  labels: [QL, QR]
+  notes: Device II. Two qubits coupled to the A sublattice of the second unit cell and the B sublattice of the sixth unit cell of a 7-unit-cell SSH waveguide in the topological phase.
+  qubit:
+    tunability: flux_tunable
+    junction_config: symmetric_squid
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    details: Each qubit has a quarter-wave CPW readout resonator, a flux-bias line and a charge line, with readout resonators loaded to a CPW for time-domain measurement.
+    data_location: Appendix H, Fig. 4a, Fig. 16
+  fabrication:
+    data_location: Main text (circuit realization paragraph)
+    notes: Standard fabrication from the paper's Refs. 29 and 30. No materials or recipe given here.
+- id: D3
+  type: resonator_lumped
+  architecture: 2D
+  n_devices: 1
+  labels: [EL, ER]
+  notes: The two topological edge modes of the Device II waveguide, measured through their qubits by iSWAP transfers while QL and QR are parked at 6.829 and 6.835 GHz. The paper says the edge modes hybridize with the qubits during the delays, so the edge-mode coherence is probably limited by qubit dephasing. Bare edge-mode frequency 6.601 GHz.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: other
+    details: SSH array of lumped LC resonators with near-field coupling set by the distance between neighbouring resonators.
+    data_location: Main text (Device II section), Fig. 4a, Appendix H
+  fabrication:
+    data_location: Main text (circuit realization paragraph)
+    notes: Standard fabrication from the paper's Refs. 29 and 30.
+- id: D4
+  type: resonator_lumped
+  architecture: 2D
+  n_devices: 1
+  freq_GHz_min: 6.158
+  freq_GHz_max: 6.158
+  notes: Device I metamaterial waveguide, one normal mode measured for internal Q. Fit circuit parameters Cv 35 fF, Cw 19.2 fF, Mv -38 pH, Mw -32 pH, C0 250 fF, L0 1.9 nH, J/2pi 356 MHz, delta 0.256.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: other
+    details: 18 identical LC resonators in an SSH array plus tapering sections at the boundary for impedance matching to the external waveguides.
+    data_location: Appendix C, Appendix D, Fig. 9
+  fabrication:
+    data_location: Main text (circuit realization paragraph)
+    notes: Standard fabrication from the paper's Refs. 29 and 30.
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [QL, 4.73]
+  - [QR, 13.9]
+  method: table
+  data_location: Table II
+  conditions: {flux_Phi0: sweet_spot}
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [QL, 4.04]
+  - [QR, 8.3]
+  method: table
+  data_location: Table II
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Written T2* in the table.
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [QL, 8.23]
+  - [QR, 7.99]
+  method: table
+  data_location: Table II
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Maximum frequency fmax at the sweet spot.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: EC
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [QL, 294]
+  - [QR, 296]
+  method: table
+  data_location: Table II
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [QL, 30.89]
+  - [QR, 28.98]
+  method: table
+  data_location: Table II
+  notes: Total Josephson energy EJ_Sigma/h.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [QL, 5.30]
+  - [QR, 5.39]
+  method: table
+  data_location: Table II
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [QL, 43.5]
+  - [QR, 43.4]
+  method: table
+  data_location: Table II
+setups:
+- id: W1
+  devices: [D1, D4]
+  data_location: Fig. 10, Appendix C
+  shielding: [magnetic_shield]
+  details: Parts drawn between plate lines of Fig. 10 are assigned to the plate above them for the first attenuator and to the mixing chamber plate below that line. Two layers of magnetic shielding enclose the device. The 2x2 switches route either output to the TWPA from MIT Lincoln Laboratories, and all four S-parameters can be measured. The input pump line for the TWPA is not drawn. HEMT at the 4K plate followed by room-temperature amplifiers at 300 K. The 20 dB and 30 dB thin-film attenuators on the input lines come from B. Palmer's group.
+  lines:
+  - role: input
+    label: Waveguide Input 1
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 3.5}
+    - {stage: mxc, part: attenuator, dB: 20, details: Thin-film attenuator}
+    - {stage: mxc, part: circulator}
+  - role: input
+    label: Waveguide Input 2
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 3.5}
+    - {stage: mxc, part: attenuator, dB: 30, details: Thin-film attenuator}
+    - {stage: mxc, part: circulator}
+  - role: flux
+    label: Z control
+    count: 14
+    parts:
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 0.000064}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.0019}
+  - role: output
+    label: Waveguide Output (either branch)
+    details: Two outputs, each with this chain, joined by a pair of 2x2 switches that choose which branch goes through the TWPA and its circulator. Filters drawn as 4-8 GHz band-pass.
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: bandpass_filter, details: 4-8 GHz}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: switch}
+    - {stage: mxc, part: twpa, optional: true, model: MIT Lincoln Laboratories}
+    - {stage: mxc, part: circulator, optional: true}
+    - {stage: mxc, part: switch}
+    - {stage: 4K, part: hemt}
+- id: W2
+  devices: [D2, D3]
+  data_location: Fig. 17, Appendix H
+  details: Stage assignment as in W1. The DC and RF flux signals combine at a bias tee at the mixing chamber plate. Input attenuators include a 20 dB thin-film attenuator from B. Palmer's group. The TWPA is optional and its pump line is not drawn.
+  lines:
+  - role: readout_input
+    label: RO Waveguide Input
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: mxc, part: attenuator, dB: 20, details: Thin-film attenuator}
+  - role: flux
+    label: Z control DC
+    parts:
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 0.000064}
+    - {stage: mxc, part: bias_tee}
+  - role: flux
+    label: Z control RF
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.5}
+    - {stage: mxc, part: bias_tee}
+  - role: drive
+    label: XY drive
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 40}
+  - role: output
+    label: RO Waveguide Output
+    parts:
+    - {stage: mxc, part: circulator, details: With a 50 Ohm termination on the switch branch}
+    - {stage: mxc, part: switch}
+    - {stage: mxc, part: twpa, optional: true, model: MIT Lincoln Laboratories}
+    - {stage: mxc, part: switch}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: bandpass_filter, details: 4-8 GHz}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: dc_block}
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.23
+  unit: us
+  statistic: single
+  labels: [QB4]
+  data_location: Appendix C (qubit characterization)
+  conditions: {freq_GHz: 6.605}
+  notes: QB4 in the middle bandgap, time-domain measurement.
+- device: D1
+  quantity: T2R
+  value: 783
+  unit: ns
+  statistic: single
+  labels: [QB4]
+  data_location: Appendix C (qubit characterization)
+  conditions: {freq_GHz: 6.605}
+- device: D1
+  quantity: T1
+  value: 9.197
+  unit: us
+  statistic: single
+  labels: [QB1]
+  data_location: Appendix C (qubit characterization)
+  conditions: {freq_GHz: 8.569, flux_Phi0: sweet_spot}
+  notes: QB1 at its upper sweet spot (QB4 was hard to reach there).
+- device: D1
+  quantity: T2R
+  value: 11.57
+  unit: us
+  statistic: single
+  labels: [QB1]
+  data_location: Appendix C (qubit characterization)
+  conditions: {freq_GHz: 8.569, flux_Phi0: sweet_spot}
+- device: D1
+  quantity: f01
+  value: 8.38
+  unit: GHz
+  statistic: reported
+  labels: [QA1]
+  data_location: Appendix C (qubits)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Upper sweet spot of QA1, lower sweet spot at 5.22 GHz.
+- device: D1
+  quantity: anharmonicity
+  value: 297
+  unit: MHz
+  statistic: reported
+  labels: [QA1]
+  data_location: Appendix C (qubits)
+  notes: Stated as a magnitude near the upper sweet spot, sign not given in the text.
+- device: D1
+  quantity: C_sigma
+  value: 65
+  unit: fF
+  statistic: reported
+  labels: [QA1]
+  data_location: Appendix C (qubits)
+  notes: Effective qubit capacitance from the measured anharmonicity.
+- device: D1
+  quantity: EJ
+  value: 21.85
+  unit: GHz
+  statistic: reported
+  labels: [QA1]
+  data_location: Appendix C (qubits)
+  notes: Larger of the two junctions, EJ1/h, extracted by the authors.
+- device: D1
+  quantity: EJ
+  value: 9.26
+  unit: GHz
+  statistic: reported
+  labels: [QA1]
+  data_location: Appendix C (qubits)
+  notes: Smaller of the two junctions, EJ2/h, extracted by the authors.
+- device: D2
+  quantity: T1
+  value: 6.435
+  unit: us
+  statistic: single
+  labels: [QL]
+  data_location: Appendix H (qubits)
+  conditions: {freq_GHz: 6.829}
+  notes: QL at its working frequency in the middle bandgap.
+- device: D2
+  quantity: T2R
+  value: 344
+  unit: ns
+  statistic: single
+  labels: [QL]
+  data_location: Appendix H (qubits), main text
+  conditions: {freq_GHz: 6.829}
+- device: D2
+  quantity: T1
+  value: 5.803
+  unit: us
+  statistic: single
+  labels: [QR]
+  data_location: Appendix H (qubits)
+  conditions: {freq_GHz: 6.835}
+  notes: QR at its working frequency in the middle bandgap.
+- device: D2
+  quantity: T2R
+  value: 539
+  unit: ns
+  statistic: single
+  labels: [QR]
+  data_location: Appendix H (qubits), main text
+  conditions: {freq_GHz: 6.835}
+- device: D3
+  quantity: T1
+  value: 3.68
+  unit: us
+  statistic: single
+  labels: [EL]
+  data_location: Appendix H (edge-mode coherence)
+  notes: Lifetime of the left edge mode with QL parked at 6.829 GHz.
+- device: D3
+  quantity: T2R
+  value: 4.08
+  unit: us
+  statistic: single
+  labels: [EL]
+  data_location: Appendix H (edge-mode coherence)
+- device: D3
+  quantity: T1
+  value: 2.96
+  unit: us
+  statistic: single
+  labels: [ER]
+  data_location: Appendix H (edge-mode coherence)
+  notes: Lifetime of the right edge mode with QR parked at 6.835 GHz.
+- device: D3
+  quantity: T2R
+  value: 2.91
+  unit: us
+  statistic: single
+  labels: [ER]
+  data_location: Appendix H (edge-mode coherence)
+- device: D4
+  quantity: Qi_SP
+  value: 98000
+  unit: '1'
+  statistic: single
+  data_location: Appendix C (metamaterial waveguide)
+  conditions: {freq_GHz: 6.158}
+  notes: Intrinsic Q of one normal mode at power below the single-photon level.
+pending_figures:
+- {figure: Fig. 1d, what: Waveguide transmission of the SSH test structures in the trivial and topological phases}
+- {figure: Fig. 2, what: Qubit-photon bound state couplings of Device I}
+- {figure: Fig. 3 and Fig. 15, what: Passband spectra probing the band topology with qubit pairs}
+- {figure: Fig. 4, what: Vacuum Rabi and transfer dynamics between qubits and edge modes}

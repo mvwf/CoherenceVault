@@ -1,0 +1,134 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: bahrami2025vortex
+institution: Princeton University
+pi_lab: Houck and de Leon
+key_variable: Clean versus dirty limit alpha-Ta films, vortex-motion microwave loss and its suppression by patterned holes
+curation:
+  source_read: arXiv PDF v1, main text, Tables I to III, Figs. 1 to 13 and Appendices A to J. Copy in the worker scratch
+    folder (sha256 adbe3860)
+  source_version: arXiv:2503.03168v1
+  tier: B
+  curated_by: Claude (intake labs batch 15, checked by intake labs resume 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: c-axis HEMEX sapphire
+  n_devices: 5
+  notes: Type A (clean limit) alpha-Ta films D1 to D5 and the quarter-wave CPW resonators made from them, with <111>
+    orientation. Table I gives activation temperature, Tc, Hc2(0), coherence length, mean free path, RRR, normal resistivity
+    and viscous drag per film, Tables II and III lattice constants and hole densities. None of those have a vocabulary
+    quantity, so they are not stored as values, see the sub-device notes for the film classification only.
+  sub_devices:
+  - {label: D1, notes: 'Type A, clean limit, <111>, activation temperature in Table I'}
+  - {label: D2, notes: 'Type A, clean limit, <111>'}
+  - {label: D3, notes: 'Type A, clean limit, <111>'}
+  - {label: D4, notes: 'Type A, clean limit, <111>'}
+  - {label: D5, notes: 'Type A, clean limit, <111>'}
+  resonator:
+    kind: cpw_quarter_wave
+    details: CPW quarter-wave resonators as described in the paper's Ref. 16.
+    data_location: Sec. III
+  fabrication:
+    data_location: Appendix A, Appendix B
+    substrate:
+      material: sapphire
+      orientation: c-axis
+      grade: HEMEX (Crystal Systems)
+      preparation: [piranha, in_situ_bake]
+      details: 2 to 1 piranha for 20 min, DI water, IPA, N2. Heated in the sputter chamber to 50 C above the deposition
+        temperature for one hour.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      vendor_or_tool: AJA Orion 8
+      details: UHV dc magnetron sputtering, base pressure between 2e-9 and 2e-8 Torr, 3 mTorr argon, deposition 500 to 850
+        C (varied across a phase diagram, Fig. 6). Slower rates give clean-limit type A films.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: HMDS, AZ1518, Heidelberg DL66+ with a 10 mm write head, post-exposure bake 110 C, AZ300MIF 90 s. Chlorine RIE
+        at 5.4 mTorr, 500 W ICP, 50 W bias, 5 sccm Cl2, 5 sccm Ar.
+    post_treatment:
+      details: Resist removed in Remover PG at 80 C for an hour, then acetone and IPA sonication.
+    packaging:
+      enclosure: QDevil QCage.24 with Au-plated PCB
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: c-axis HEMEX sapphire
+  n_devices: 3
+  notes: Type B (dirty limit) alpha-Ta films D6 to D8 and the resonators made from them. D8 has <110> orientation, the
+    others <111>. Same record restrictions as D1 apply to the Table I to III values.
+  sub_devices:
+  - {label: D6, notes: 'Type B, dirty limit, <111>'}
+  - {label: D7, notes: 'Type B, dirty limit, <111>'}
+  - {label: D8, notes: 'Type B, dirty limit, <110>'}
+  resonator:
+    kind: cpw_quarter_wave
+    details: CPW quarter-wave resonators as described in the paper's Ref. 16.
+    data_location: Sec. III
+  fabrication:
+    data_location: Appendix A, Appendix B
+    substrate:
+      material: sapphire
+      orientation: c-axis
+      grade: HEMEX (Crystal Systems)
+      preparation: [piranha, in_situ_bake]
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      vendor_or_tool: AJA Orion 8
+      details: As D1, with faster rates that push the films to the dirty limit (Appendix B, Fig. 6).
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+    packaging:
+      enclosure: QDevil QCage.24 with Au-plated PCB
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: c-axis HEMEX sapphire
+  n_devices: 1
+  notes: Quarter-wave CPW resonators on a type A film with micro-structured square holes of 3 um side length at 12 um
+    center-to-center spacing that surround the feedline and resonators, with a 10 um buffer. The 2 and 4 um CPW
+    resonators and the feedline have no holes inside their center pin. Frequency shift versus temperature gives an
+    activation temperature of 4.2 K with holes against 0.3 K without.
+  resonator:
+    kind: cpw_quarter_wave
+    details: Holes patterned and etched in the ground plane and resonator centerpins, Fig. 5a and Appendix A.
+    data_location: Fig. 5a, Appendix A
+  fabrication:
+    data_location: Appendix A
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      vendor_or_tool: AJA Orion 8
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Vortex pinning holes patterned and etched with the resonator layer, see the device notes.
+    packaging:
+      enclosure: QDevil QCage.24 with Au-plated PCB
+measurements: []
+series: []
+pending_figures:
+- {figure: Fig. 1c, what: Fractional frequency shift versus temperature for type A and type B resonators}
+- {figure: Fig. 1d, what: Qint versus temperature at varying microwave power for type A and type B resonators}
+- {figure: Fig. 2a and b, what: Resistivity versus temperature at varying applied field for type A and B films}
+- {figure: Fig. 4a to c, what: E-J characteristics and depinning current versus field}
+- {figure: Fig. 5b, what: Fractional frequency shift versus temperature with and without pinning holes}
+- {figure: Fig. 6, what: Ta film deposition phase diagram (temperature against rate)}
+- {figure: Fig. 9, what: Hc2 phase diagrams for type A and B films}
+- {figure: Fig. 13, what: QTLS0 versus surface participation for the micro-structured type A device}

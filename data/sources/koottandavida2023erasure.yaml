@@ -1,0 +1,411 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: koottandavida2023erasure
+institution: Yale University
+pi_lab: Schoelkopf and Devoret
+key_variable: Dual-rail erasure qubit in the two lowest modes of a double-post coaxial Al cavity with one auxiliary transmon
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org (sha256 56e26c26), main text and Supplementary Information, Fig. S1 and Supplementary Table I rendered and checked
+  source_version: arXiv:2311.04423v2
+  tier: B
+  curated_by: Claude (intake labs batch 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: 3D double-post coaxial stub cavity, the two lowest normal modes Alice (symmetric) and Bob (anti-symmetric)
+  base_metal: Al (5N, bulk)
+  freq_GHz_min: 6.216
+  freq_GHz_max: 6.437
+  n_devices: 1
+  notes: One cavity with two posts of equal length. The two modes come from the hybridisation of the quarter-wave modes of
+    the individual stubs and are about 200 MHz apart. Each table row is one mode. The frequencies and the cross-Kerr
+    shifts to the transmon are in series S4 and S5. The cross-Kerr tuning pump used for joint-Wigner tomography matches
+    the shifts to the two pumped values stored as measurements. T1 and T2R of both modes are listed in Supplementary
+    Table I, where the printed T2R exceeds 2 T1 by 3.4 us for Alice and by 5.8 us for Bob, both within the printed
+    uncertainties.
+  sub_devices:
+  - {label: Alice, physical: double-post cavity, attributes: {mode_freq_GHz: 6.216}, notes: Symmetric eigenmode}
+  - {label: Bob, physical: double-post cavity, attributes: {mode_freq_GHz: 6.437}, notes: Anti-symmetric eigenmode}
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    details: Coaxial stub cavity with two posts. The Supplement says the modes come from hybridised quarter-wave stub modes.
+      Fig. 1a draws a coupling pin on the cavity body, and the Alice+Bob drive line ends at the package in Fig. S1. The
+      modes are read out only through the transmon.
+    data_location: Supplement (Experimental setup and sample parameters), Fig. 1a, Fig. S1 (circuit fields)
+  fabrication:
+    data_location: Main text (Experimental System), Supplement (Experimental setup and sample parameters)
+    base_film:
+      material: Al
+      details: Bulk 5N aluminium cavity treated with a chemical etch to improve surface quality. The etch recipe is not given.
+    packaging:
+      enclosure: The cavity itself, attached to a gold-plated copper bracket on the base plate inside a gold-plated copper can
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: The can is coated with Berkeley black on the inside to absorb high-frequency photons, the seams are sealed with
+        indium wire, and an outer Cryoperm shield attenuates stray magnetic fields.
+- id: D2
+  type: transmon
+  architecture: Hybrid planar-3D (sapphire chip in a tunnel waveguide coupled to the double-post cavity)
+  base_metal: Al
+  substrate: sapphire
+  freq_GHz_min: 4.681
+  freq_GHz_max: 4.681
+  n_devices: 1
+  notes: Auxiliary transmon used for state preparation, erasure detection and tomography. The chip also carries a readout
+    resonator and a Purcell filter. The readout rates printed in Supplementary Table I are kappa_r(c) = 3.943 per us and
+    kappa_r(i) = 1.030 per us, given as angular rates with no 2 pi and not stored because the vocabulary has no such unit.
+    Erasure detection uses an 8 us selective Gaussian pulse, a readout and a fast reset in a 12 us round.
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    purcell_filter: true
+    feedline_coupling: pin
+    readout_port: reflection
+    details: Aluminium transmon on a sapphire chip with a readout resonator and Purcell filter on the same chip. Fig. 1a draws
+      two pins into the tunnel for the qubit and readout lines. Fig. S1 takes the readout line through a circulator, so the
+      readout is in reflection. No flux line is drawn. The Hamiltonian section says the transmon is driven through a
+      capacitively coupled port.
+    data_location: Supplement (Experimental setup and sample parameters, Cross-Kerr tuning), Fig. 1a, Fig. S1 (circuit fields)
+  fabrication:
+    data_location: Supplement (Experimental setup and sample parameters), Acknowledgments
+    facility: Yale Institute for Nanoscience and Quantum Engineering and Yale SEAS Cleanroom (acknowledged)
+    substrate:
+      material: sapphire
+    base_film:
+      material: Al
+      details: The Supplement says only that the transmon is made of aluminium on a sapphire chip. No process is given.
+    packaging:
+      enclosure: Chip inserted into a tunnel waveguide connected to the cavity and held at one side by copper clamps
+      magnetic_shield: true
+      ir_shielding: true
+- id: D3
+  type: other
+  architecture: Dual-rail qubit encoded in the Alice and Bob modes of D1, codewords |01> and |10>
+  base_metal: Al (5N, bulk)
+  n_devices: 1
+  notes: The encoded qubit of the paper. Erasure errors are single-photon losses from either mode. The false negative
+    probability of the erasure detection is 0.28 percent per gate, the false positive probability 0.006 per gate, the quantum
+    non-demolition measure on the photon number is above 99.9 percent, the erasure probability is 4.8 percent per
+    measurement and the dephasing about 0.2 percent per measurement. Residual leakage and bit-flip rates are bounded near
+    1e-4 per ms from the postselected identity and Z decays. No vocabulary entry fits these, so they are kept here only.
+  sub_devices:
+  - {label: '+Z', notes: Logical state |01>}
+  - {label: equator, notes: The four equatorial cardinal states}
+  - {label: '-Z', notes: Logical state |10>}
+  fabrication:
+    data_location: Main text (Experimental System), Supplement (Experimental setup and sample parameters)
+    base_film:
+      material: Al
+      details: See D1, the encoded qubit is hosted by the double-post cavity.
+measurements:
+- device: D1
+  quantity: T1
+  value: 224.5
+  unit: us
+  statistic: reported
+  uncertainty: 2.2
+  labels: [Alice]
+  data_location: Supplementary Table I
+  conditions: {freq_GHz: 6.216}
+- device: D1
+  quantity: T1
+  value: 299.4
+  unit: us
+  statistic: reported
+  uncertainty: 1.6
+  labels: [Bob]
+  data_location: Supplementary Table I
+  conditions: {freq_GHz: 6.437}
+- device: D1
+  quantity: T2R
+  value: 452.4
+  unit: us
+  statistic: reported
+  uncertainty: 8.6
+  labels: [Alice]
+  data_location: Supplementary Table I
+  conditions: {freq_GHz: 6.216}
+  notes: Nominally above 2 T1 of 449 us, within the printed uncertainty.
+- device: D1
+  quantity: T2R
+  value: 604.6
+  unit: us
+  statistic: reported
+  uncertainty: 5.2
+  labels: [Bob]
+  data_location: Supplementary Table I
+  conditions: {freq_GHz: 6.437}
+  notes: Nominally above 2 T1 of 598.8 us, within the printed uncertainties.
+- device: D1
+  quantity: Gamma1
+  value: 4.454
+  unit: 1/ms
+  statistic: reported
+  uncertainty: 0.044
+  labels: [Alice]
+  data_location: Main text (Erasure detection), Supplementary Table I
+  notes: Photon loss rate kappa_a = 1/T1a as printed.
+- device: D1
+  quantity: Gamma1
+  value: 3.339
+  unit: 1/ms
+  statistic: reported
+  uncertainty: 0.018
+  labels: [Bob]
+  data_location: Main text (Erasure detection), Supplementary Table I
+  notes: Photon loss rate kappa_b = 1/T1b as printed.
+- device: D1
+  quantity: two_chi
+  value: -0.521
+  unit: MHz
+  statistic: reported
+  labels: [Alice]
+  data_location: Main text (Cross-Kerr Matching)
+  notes: Pumped cross-Kerr rate after matching, with the cross-Kerr tuning drive on. Eq. 1 has H = chi a^dag a |e><e|, so the
+    printed chi is the full shift.
+- device: D1
+  quantity: two_chi
+  value: -0.527
+  unit: MHz
+  statistic: reported
+  labels: [Bob]
+  data_location: Main text (Cross-Kerr Matching)
+  notes: Pumped cross-Kerr rate after matching, with the cross-Kerr tuning drive on.
+- device: D2
+  quantity: T1
+  value: 147.3
+  unit: us
+  statistic: reported
+  uncertainty: 0.5
+  data_location: Supplementary Table I
+  conditions: {freq_GHz: 4.681}
+- device: D2
+  quantity: T2R
+  value: 87.2
+  unit: us
+  statistic: reported
+  uncertainty: 1.3
+  data_location: Supplementary Table I
+  conditions: {freq_GHz: 4.681}
+- device: D2
+  quantity: T2E
+  value: 129.8
+  unit: us
+  statistic: reported
+  uncertainty: 1.5
+  data_location: Supplementary Table I
+  conditions: {freq_GHz: 4.681}
+- device: D2
+  quantity: P_excited
+  value: 1
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Supplementary Table I
+  notes: Printed as a thermal population below 0.01.
+- device: D2
+  quantity: f01
+  value: 4.681
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table I
+- device: D2
+  quantity: anharmonicity
+  value: -251
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table I
+  notes: Printed as alpha = -2 pi x 251 MHz.
+- device: D2
+  quantity: f_readout
+  value: 8.159
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table I
+- device: D2
+  quantity: two_chi
+  value: -0.432
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table I
+  notes: Transmon to readout cross-Kerr chi_qr. The table gives no Hamiltonian for it, so the convention of Eq. 1 (the full
+    shift) is assumed to carry over. A reviewer should check whether chi or two_chi fits.
+- device: D3
+  quantity: Gamma1
+  value: 3.981
+  unit: 1/ms
+  statistic: mean
+  uncertainty: 0.003
+  data_location: Abstract, main text (Joint tomography, Conclusions)
+  notes: Erasure rate of the dual-rail qubit, averaged over the 6 cardinal states on the Bloch sphere. Stored as Gamma1
+    because an erasure is a single-photon loss from the encoding.
+- device: D3
+  quantity: Gamma_phi
+  value: 0.170
+  unit: 1/ms
+  statistic: max
+  data_location: Abstract, main text (Joint tomography, Conclusions)
+  notes: Residual dephasing rate within the code space after postselecting on no erasure, up to this value for the X and Y
+    expectation values, from fits that account for the no-jump evolution (Fig. S6). The abstract prints 0.17.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value, err]
+  points: [[Alice, 224.5, 2.2], [Bob, 299.4, 1.6]]
+  method: table
+  data_location: Supplementary Table I
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value, err]
+  points: [[Alice, 452.4, 8.6], [Bob, 604.6, 5.2]]
+  method: table
+  data_location: Supplementary Table I
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: Gamma1
+  unit: 1/ms
+  statistic: reported
+  columns: [label, value, err]
+  points: [[Alice, 4.454, 0.044], [Bob, 3.339, 0.018]]
+  method: table
+  data_location: Supplementary Table I
+  notes: The kappa = 1/T1 rates as printed in the table.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points: [[Alice, 6.216], [Bob, 6.437]]
+  method: table
+  data_location: Supplementary Table I
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points: [[Alice, -0.514], [Bob, -0.251]]
+  method: table
+  data_location: Supplementary Table I, main text Eq. 1
+  notes: Static cross-Kerr shift to the transmon without the tuning pump. Eq. 1 has H = chi a^dag a |e><e|, so the printed
+    chi is the full shift, stored as two_chi.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  statistic: reported
+  columns: [label, value, err]
+  points: [[Alice, 0.53, 0.02], [Bob, 0.86, 0.03]]
+  method: table
+  data_location: Supplementary Table I
+  notes: Thermal population of each cavity mode, printed as 0.0053 +/- 0.0002 and 0.0086 +/- 0.0003.
+- id: S7
+  device: D3
+  kind: per_device
+  quantity: Gamma1
+  unit: 1/ms
+  statistic: reported
+  columns: [label, value]
+  points: [['+Z', 3.25], [equator, 3.75], ['-Z', 4.5]]
+  method: table
+  data_location: Supplementary Table II
+  notes: Erasure rates from the Hidden Markov Model trained on the detection trajectories, one row per prepared state. The
+    table also gives erasure probabilities of 0.039, 0.045 and 0.054 per gate.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  shielding: [cryoperm, ir_shield]
+  data_location: Supplement (Experimental setup and sample parameters), Fig. S1
+  details: Fig. S1 labels the plates 300K, 4K, 1K, 0.1K and 10mK, taken as room temperature, 4K, still, cold_plate and mxc.
+    The text says the lines are set for noise temperatures near a base plate temperature of about 20 mK, so no base
+    temperature is stored. The filled square drawn on each line at the package is the Eccosorb filter of the legend,
+    assigned to the sample stage. Room-temperature chains (IQ mixers, ZVA amplifiers, RF switches, bandpass filters) are
+    drawn but not stored. The SPA is a SNAIL parametric amplifier with a pump-port filter. The Qubit and Pump lines are
+    combined at the 10 mK plate through a directional coupler marked -10 dB.
+  lines:
+  - role: drive
+    label: Alice+Bob
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, details: Labelled K&L Filter}
+    - {stage: mxc, part: attenuator, dB: 6}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter at the package}
+  - role: drive
+    label: Qubit
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: directional_coupler, dB: 10, details: Through arm of the coupler that adds the Pump line}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter at the package}
+  - role: pump
+    label: Pump
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 6}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 6}
+    - {stage: mxc, part: directional_coupler, dB: 10, details: Coupled arm into the Qubit line}
+    details: Cross-Kerr tuning pump, joined to the Qubit line at the mixing chamber.
+  - role: readout_input
+    label: Readout
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: circulator}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter at the package}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa, model: SPA, details: SNAIL parametric amplifier}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: cold_plate, part: lowpass_filter}
+    - {stage: still, part: isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: dc_block}
+  - role: pump
+    label: SPA Pump
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: bandpass_filter, details: Pump-port filter drawn as a bandpass symbol}
+    - {stage: mxc, part: attenuator, dB: 3}
+pending_figures:
+- {figure: Fig. 3a, what: Decay of the logical Pauli expectation values of the dual-rail qubit against detection rounds with and without postselection}
+- {figure: Fig. 3b, what: Survival probability against detection rounds}
+- {figure: Fig. S6, what: Dual-rail Pauli expectation values against detection rounds with exponential and no-jump fits}

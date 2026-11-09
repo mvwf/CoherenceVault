@@ -1,0 +1,160 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: smitham2025sub
+institution: Princeton University
+key_variable: Sub-resonant linewidth-plateau Purcell filter giving flat readout linewidth over 7 to 8 GHz while protecting a tunable transmon
+curation:
+  source_read: arXiv PDF 2503.10750v1 (sha256 47458bdd), full text and Appendices A to D
+  source_version: arXiv:2503.10750v1
+  tier: B
+  curated_by: Claude (intake labs wave2 12)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  substrate: c-plane sapphire, 530 um
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation
+  n_devices: 1
+  notes: >-
+    One flux-tunable transmon read out through resonator 1 of D2, behind a fourth-order sub-resonant (linewidth-plateau)
+    Purcell filter. T1 was measured against qubit frequency over roughly 3 to 6.2 GHz (Fig. 4, log axis, no printed values)
+    and follows the simulated external limit with the filter at higher frequencies, where it is externally limited, before
+    levelling out to an internal limit at low frequency. The filter was deliberately designed with weak protection above
+    4 GHz so that the crossover could be seen.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_port: inline_transmission
+    purcell_filter: true
+    purcell_filter_type: bandpass_other
+    drive_line: dedicated
+    drive_line_filter: other
+    flux_bias: global_coil
+    details: The Purcell filter is a compact on-chip structure that, seen from each resonator, is two series capacitors
+      alternating with two shunt inductors leading to a strongly coupled 50 Ohm output port, with the readout band placed
+      below its first resonant mode. The device also has a weakly coupled input port. The qubit charge line contains a
+      high-frequency resonator through which the qubit is driven off resonance, allowing a larger coupling capacitor. Flux
+      comes from a coil on the back of the package.
+    data_location: Sec. III, Fig. 2a-c, Appendix A
+  fabrication:
+    data_location: Appendix A
+    facility: Princeton University MNFC
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 530
+      details: 7 mm by 7 mm chip.
+    base_film:
+      material: Ta
+      thickness_nm: 200
+    patterning:
+      etch: dry_fluorine
+      details: Photolithography, then fluorine dry etch.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+    packaging:
+      wirebonded: true
+      details: Wirebonded to a PCB with 50 Ohm traces and SMA connectors, extra wirebonds across on-chip coplanar lines, flux
+        coil on the back of the package.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  substrate: c-plane sapphire, 530 um
+  freq_GHz_min: 7.054
+  freq_GHz_max: 7.823
+  n_devices: 4
+  labels: [Res. 1, Res. 2, Res. 3, Res. 4]
+  notes: Four readout resonators on the same chip coupled to the shared linewidth-plateau filter, measured in S21. The target
+    external linewidth was 8 to 9 MHz. The paper attributes deviations and non-circular S21 of resonators 2 to 4 to
+    impedance mismatches in the package and lines. Resonator 1 carries the qubit. Same fabrication as D1.
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: inline_transmission
+    n_per_feedline: 4
+    details: Coupled to the output through the fourth-order sub-resonant filter and weakly to an input port.
+    data_location: Sec. III, Fig. 2
+  fabrication:
+    data_location: Appendix A
+    facility: Princeton University MNFC
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 530
+    base_film:
+      material: Ta
+      thickness_nm: 200
+    patterning:
+      etch: dry_fluorine
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Res. 1, 7.054]
+  - [Res. 2, 7.297]
+  - [Res. 3, 7.557]
+  - [Res. 4, 7.823]
+  method: table
+  data_location: Table II
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value, err]
+  points:
+  - [Res. 1, 7.65, 0.02]
+  - [Res. 2, 10.65, 0.36]
+  - [Res. 3, 10.00, 0.40]
+  - [Res. 4, 9.05, 0.27]
+  method: table
+  data_location: Table II, Appendix D 2
+  notes: Weighted average and standard deviation of least-squares circle fits over several frequency windows. Total linewidth,
+    dominated by the external coupling.
+measurements:
+- device: D2
+  quantity: kappa
+  value: 7.64
+  unit: MHz
+  statistic: min
+  data_location: Sec. III (main text)
+  notes: Low end of the measured linewidth range as printed in the text (Table II gives 7.65 for resonator 1).
+- device: D2
+  quantity: kappa
+  value: 10.65
+  unit: MHz
+  statistic: max
+  data_location: Sec. III (main text)
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Bluefors LD
+  base_temperature_mK: 12
+  data_location: Appendix A
+  details: Only described in words. Input lines carry attenuators (not itemized) and the output a HEMT. Frequency-domain data
+    with a Keysight PNA-X, time-domain with the QICK RFSoC system.
+  lines:
+  - role: input
+    label: Input
+    parts:
+    - {stage: not_stated, part: attenuator, details: Not itemized}
+  - role: output
+    label: Output
+    parts:
+    - {stage: not_stated, part: hemt}
+pending_figures:
+- {figure: Fig. 4, what: Qubit T1 vs qubit frequency from about 3 to 6.2 GHz with simulated limits with and without the filter}
+- {figure: Fig. 3b, what: S21 of the four resonators with circle-fit lines}

@@ -1,0 +1,379 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: ma2018dissipatively
+institution: University of Chicago
+key_variable: Eight-transmon Bose-Hubbard chain with a lossy reservoir resonator for dissipative stabilization of a photonic Mott insulator
+curation:
+  source_read: arXiv PDF 1807.11342v2 (sha256 45d4d11d), full text with Supplementary Information A to F and Table S3
+  source_version: arXiv:1807.11342v2
+  tier: B
+  curated_by: Claude (intake labs resume 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire, 450 um
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle (crossed layers)
+  freq_GHz_min: 3.5
+  freq_GHz_max: 6.0
+  n_devices: 8
+  labels: [Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8]
+  notes: >-
+    Eight flux-tunable transmons Q1 to Q8 forming a Bose-Hubbard chain through capacitive nearest-neighbour coupling, each
+    with its own readout resonator on a common transmission line. Q1 at the chain end couples to a lossy reservoir
+    resonator (D2) and has a dedicated stabilization drive line. Coherence was measured near the lattice frequency of about
+    4.7 GHz for Q2 to Q8 and at about 5.3 GHz for Q1 (to avoid Purcell loss through the reservoir). T2* of Q1 to Q7 is
+    limited by flux noise from the AWGs on their fast-flux lines, while Q8 has no on-chip flux line and a longer T2*.
+    Table S3 also gives rates Gamma1/2pi (3.8 to 8.4 kHz) and Gamma_phi/2pi (30 to 80 kHz) in kHz, which have no Q-Vault
+    unit and are equivalent to the times stored. On-site disorder is at most 100 kHz. The optimal single-site stabilizer
+    fidelity is 0.81(1), the two-transmon scheme reaches P1 = 0.89(+0.04/-0.01), and the average Mott fidelity is
+    0.88(+0.03/-0.01) (Fig. 3, Fig. 4, SI). Q4 has a smaller anharmonicity from a fabrication defect.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    feedline_coupling: capacitive
+    drive_line: through_feedline
+    flux_bias: on_chip_line
+    coupler: direct_capacitive
+    details: Cross-shaped capacitor pads with an asymmetric dc SQUID (junctions about 110 nm and 180 nm square, loop 10 um by
+      15 um). Half-wave CPW readout resonators staggered by 200 MHz around 6.35 GHz, coupled to the common readout line by
+      parallel capacitors (the SI calls the readout signal a reflection off the resonator, so readout_port is left out). All sites are charge driven through the readout line, and Q1 also has a dedicated stabilization
+      drive line (about 0.04 fF). Flux lines are galvanically connected to the SQUID loops with about 0.2 pH mutual
+      inductance, for Q1 to Q7 only (Q8 has no direct on-chip flux line).
+    data_location: Fig. 2a caption, SI A (Device Fabrication and Parameters), SI F1
+  fabrication:
+    data_location: SI A (Device Fabrication and Parameters)
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 450
+      preparation: [anneal]
+      anneal_C: 1500
+      details: Annealed at 1500 C for 1.5 h before deposition.
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      thickness_nm: 150
+      details: Evaporated at 0.9 nm/s. Defines capacitor pads, resonators, control lines and a perforated ground plane.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: Heidelberg MLA 150, SF6/CHF3/Ar etch in a PlasmaTherm ICP etcher.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550, FEI Quanta 30 keV with NPGS
+      ion_clean: true
+      oxidation: Static O2, 12 min at 20 mbar
+      details: MMA-PMMA bilayer. Ar ion mill of the exposed Nb for contact, then 60 nm Al at 30 degrees, oxidation, and 150 nm
+        Al at 30 degrees orthogonal in plane, so the junction forms where the two layers cross.
+    packaging:
+      enclosure: Pocketed OFHC copper fixture with a multilayer copper PCB
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Fixture designed to push spurious modes above the frequencies of interest. Copper shim shield, superconducting
+        lead shield and two mu-metal shields, all heat sunk to the fridge base (SI B).
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  freq_GHz_min: 4.483
+  freq_GHz_max: 4.483
+  n_devices: 1
+  notes: Lossy reservoir resonator for the dissipative stabilizer, tunnel coupled to Q1 with J_R1/2pi of 16.3 MHz. Its other
+    end couples through an interdigitated capacitor to the 50 Ohm readout line, which sets its linewidth.
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    details: Capacitively coupled to the Q1 capacitor pad at one end and through an interdigitated capacitor to the readout
+      transmission line at the other.
+    data_location: SI A
+  fabrication:
+    data_location: SI A
+    notes: Same Nb base layer and process as D1.
+measurements:
+- device: D1
+  quantity: T1
+  value: 30
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (Sec. I), Fig. 2b
+  notes: Typical single-photon relaxation time of the lattice sites.
+- device: D1
+  quantity: T2R
+  value: 3
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (Sec. I)
+  notes: Typical Ramsey dephasing time of the lattice sites.
+- device: D1
+  quantity: T2R
+  value: 2
+  unit: us
+  statistic: min
+  labels: [Q1, Q2, Q3, Q4, Q5, Q6, Q7]
+  data_location: Table S3, SI F1
+  notes: Table S3 gives T2* as 2-4 us for Q1 to Q7, depending on the output amplitude of the fast-flux AWGs.
+- device: D1
+  quantity: T2R
+  value: 4
+  unit: us
+  statistic: max
+  labels: [Q1, Q2, Q3, Q4, Q5, Q6, Q7]
+  data_location: Table S3, SI F1
+- device: D1
+  quantity: T2R
+  value: 5
+  unit: us
+  statistic: single
+  labels: [Q8]
+  data_location: Table S3
+  notes: Q8 has no on-chip flux line.
+- device: D1
+  quantity: anharmonicity
+  value: -255
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (Sec. I), SI F2b
+  conditions: {freq_GHz: 4.7}
+  notes: Typical on-site interaction U = omega12 - omega01, except Q4 (about -160 MHz).
+- device: D1
+  quantity: EC
+  value: 250
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: SI A
+- device: D1
+  quantity: EJ
+  value: 6
+  unit: GHz
+  statistic: min
+  qualifier: '~'
+  data_location: SI A
+  notes: Flux-tunable EJ range of 6 to 18 GHz.
+- device: D1
+  quantity: EJ
+  value: 18
+  unit: GHz
+  statistic: max
+  qualifier: '~'
+  data_location: SI A
+- device: D1
+  quantity: two_chi
+  value: 0.8
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: SI (lattice readout)
+  notes: Full dispersive shift between occupation states during readout, with the site detuned about 1 GHz below its
+    readout resonator.
+- device: D1
+  quantity: f01
+  value: 4.955
+  unit: GHz
+  statistic: single
+  labels: [Q8]
+  data_location: SI F2b, Fig. S6b
+  notes: Q8 0-1 transition in the isolated-site spectroscopy example, where omega12 is about 4.704 GHz and U about -251 MHz.
+- device: D2
+  quantity: kappa
+  value: 9.5
+  unit: MHz
+  statistic: single
+  data_location: Main text (Sec. I), SI A
+  notes: Reservoir linewidth from its coupling to the 50 Ohm readout line.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 22, 4]
+  - [Q2, 19, 4]
+  - [Q3, 30, 3]
+  - [Q4, 40, 3]
+  - [Q5, 34, 4]
+  - [Q6, 42, 3]
+  - [Q7, 19, 3]
+  - [Q8, 36, 5]
+  method: table
+  data_location: Table S3
+  notes: Error is the standard deviation of 10 measurements over one day. Q1 measured near 5.3 GHz, the others near 4.7 GHz.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1, -254.3]
+  - [Q2, -258.6]
+  - [Q3, -254.1]
+  - [Q4, -160.0]
+  - [Q5, -253.2]
+  - [Q6, -247.7]
+  - [Q7, -252.0]
+  - [Q8, -252.4]
+  method: table
+  data_location: Table S3
+  conditions: {freq_GHz: 4.7}
+  notes: On-site interaction U/2pi, measured at the nominal lattice frequency of about 4.7 GHz.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: g_qq
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1, 16.30]
+  - [Q2, 12.68]
+  - [Q3, 6.34]
+  - [Q4, 6.47]
+  - [Q5, 6.18]
+  - [Q6, 6.33]
+  - [Q7, 6.37]
+  - [Q8, 6.09]
+  method: table
+  data_location: Table S3
+  notes: Tunneling J_{i-1,i}/2pi, the coupling between site i and the site before it. The Q1 entry is J_R1, the coupling of
+    Q1 to the reservoir resonator, and the Q2 entry is J12 (designed larger for the stabilizer).
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  columns: [label, value]
+  points:
+  - [Q1, 7]
+  - [Q2, 6]
+  - [Q3, 3]
+  - [Q4, 5]
+  - [Q5, 4]
+  - [Q6, 6]
+  - [Q7, 2]
+  - [Q8, 6]
+  method: table
+  data_location: Table S3
+  notes: Steady-state thermal population n_th, printed as fractions (0.07 and so on) and stored in percent.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q1, 6.474]
+  - [Q2, 6.367]
+  - [Q3, 6.467]
+  - [Q4, 6.346]
+  - [Q5, 6.430]
+  - [Q6, 6.310]
+  - [Q7, 6.381]
+  - [Q8, 6.261]
+  method: table
+  data_location: Table S3
+  notes: Bare readout resonator frequencies.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1, 70]
+  - [Q2, 69]
+  - [Q3, 70]
+  - [Q4, 66]
+  - [Q5, 70]
+  - [Q6, 70]
+  - [Q7, 70]
+  - [Q8, 68]
+  method: table
+  data_location: Table S3
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1, 0.50]
+  - [Q2, 0.40]
+  - [Q3, 0.44]
+  - [Q4, 0.43]
+  - [Q5, 0.40]
+  - [Q6, 0.44]
+  - [Q7, 0.42]
+  - [Q8, 0.33]
+  method: table
+  data_location: Table S3
+  notes: Readout resonator linewidth kappa_read/2pi.
+pending_figures:
+- {figure: Fig. 3, what: Stabilized site populations vs drive frequency and strength for single- and two-transmon stabilizers}
+- {figure: Fig. 4, what: Site-resolved Mott filling dynamics and fidelity}
+- {figure: Fig. S6, what: J56 double-well oscillation and Q8 excitation spectra}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Bluefors dilution refrigerator
+  base_temperature_mK: 20
+  shielding: [superconducting_shield, mu_metal]
+  data_location: SI B, Fig. S1a
+  details: Nominal base 20 mK. Copper shim shield, high-purity lead shield and two mu-metal shields, all heat sunk to the
+    base. The 100 mK plate of the figure is taken as the cold plate. The output isolators give 50 dB of total isolation.
+    Fast flux for Q1 to Q7 and dc flux for Q1 to Q8 are combined in modified bias tees, one line per qubit. Room-temperature
+    chain in Fig. S1b (Keysight M8195a AWG, PXDAC4800 fast flux with 300 MHz low-pass, AD5780 dc flux DAC, Miteq AFS3 and
+    Minicircuits amplifiers, YIG filter, AlazarTech digitizer).
+  lines:
+  - role: input
+    label: Readout input + charge drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CRS117}
+  - role: drive
+    label: Stabilization drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CRS117}
+  - role: flux
+    label: Fast flux (Q1 to Q7)
+    count: 7
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: bias_tee, model: modified Minicircuits ZFBT-4R2GW}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 2, model: Minicircuits VLF-1800, details: 'Labelled LP-2G, after the bias tee'}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CRS117}
+  - role: flux
+    label: DC flux (Q1 to Q8)
+    count: 8
+    parts:
+    - {stage: 4K, part: lowpass_filter, details: 'RC low-pass, cutoff 300 Hz'}
+    - {stage: mxc, part: lowpass_filter, model: Minicircuits SLP-1.9, details: Labelled LP-2M}
+    - {stage: mxc, part: bias_tee, model: modified Minicircuits ZFBT-4R2GW, details: 'DC port, shared path with the fast flux line after the tee'}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: isolator, count: 2, model: QuinStar}
+    - {stage: 4K, part: hemt, model: Low Noise Factory, details: Reached through a superconducting NbTi coax}

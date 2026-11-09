@@ -1,0 +1,244 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: hajr2024high
+institution: University of California, Berkeley and Lawrence Berkeley National Laboratory
+key_variable: Kerr-cat qubit in a planar SNAILmon with an on-chip band-block filter on the strong drive port
+curation:
+  source_read: arXiv PDF 2404.16697v3 (main text and Appendices), full text
+  source_version: arXiv:2404.16697v3
+  tier: B
+  curated_by: Claude (intake labs batch 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  junction_method: bridge-free two-angle
+  freq_GHz_min: 5.9
+  freq_GHz_max: 5.9
+  n_devices: 1
+  notes: >-
+    SNAILmon, the paper's name for a transmon whose anharmonicity comes from two SNAIL loops, used as a Kerr-cat qubit by a two-photon
+    drive at twice its frequency. The 10 by 10 mm chip holds two uncoupled SNAILmons, and one is characterized. Table I gives Kerr
+    nonlinearity K/2pi 1.2 MHz, junction asymmetry 0.1, Purcell filter frequency 7.2 GHz and linewidth 60 MHz. Appendix B estimates g3/2pi of 15 MHz.
+    The cat lifetimes have no Q-Vault quantity and are kept here as text. The bit-flip time reaches more than 1 ms for cats up to 10 photons (Abstract), with
+    staircase peaks of about 650 us near cat size 3 and 950 us near cat size 8 (Fig. 4b caption), and averages of 601 us for cat size 4 and 872 us for cat
+    size 8 over two hours and 100 iterations (Fig. 5 caption). The phase-flip time starts near 38.5 us at the smallest cat and falls with cat size (Fig. 4a), and is about 5 us for cat
+    size 4 (Appendix E, with bit-flip about 600 us). Cat quadrature readout QNDness is 98.3 percent for cat size 4 and 99.6 percent for cat size 8 (Sec. IV and conclusion), and is a fidelity, so readout_error is not used. The
+    master equation fit of Fig. 4 uses a thermal population of 2 percent at half the drive frequency and an effective temperature of 73.5 mK at that frequency (Appendix B), and the fit is a model
+    result.
+  qubit:
+    tunability: flux_tunable
+    junction_config: other
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: global_coil
+    details: Two SNAIL loops in series, each a loop of aluminum junctions with asymmetry 0.1, biased near 0.3 flux quanta by an off-chip coil and fixed to give the 1.2 MHz Kerr. Two large Nb capacitor paddles based on high coherence transmon designs. Weakly coupled control line for resonant drives. Stabilization and cat readout drives come through a strongly coupled port with an on-chip band-block filter of quarter-wave meander stubs, with 30 dB of isolation at the qubit frequency measured on a separate test chip. Each qubit has its own quarter-wave readout resonator and Purcell filter (Fig. 1c,e), and readout is in reflection through circulators (Fig. 10).
+    data_location: Sec. III (Design), Fig. 1c,e,f,g, Appendix F, Table I, Fig. 10
+  fabrication:
+    data_location: Sec. III (Design)
+    base_film:
+      material: Nb
+      details: Capacitor paddles of niobium. Substrate, deposition and patterning are not described in the paper.
+    junction:
+      method: bridge_free
+      details: Aluminum Josephson junctions by a bridge-free two-angle deposition process. Stack and oxidation are not stated.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  freq_GHz_min: 7.1
+  freq_GHz_max: 7.1
+  n_devices: 1
+  notes: The readout resonator of D1, stored as its own device so its internal quality factor is a resonator value. The resonator is coupled to a sharp Purcell filter at 7.2 GHz with linewidth 60 MHz.
+  resonator:
+    kind: cpw_quarter_wave
+    details: Readout resonator coupled to the SNAILmon with g/2pi of 125 MHz and to a quarter-wave Purcell filter.
+    data_location: Fig. 1c,e and Table I
+  fabrication:
+    data_location: Sec. III (Design)
+    base_film:
+      material: Nb
+      details: Material of the resonator is not stated separately from the Nb capacitor paddles of the qubit.
+measurements:
+- device: D1
+  quantity: f01
+  value: 5.9
+  unit: GHz
+  statistic: reported
+  data_location: Table I
+- device: D1
+  quantity: EC
+  value: 118
+  unit: MHz
+  statistic: reported
+  data_location: Table I
+  notes: SNAILmon capacitive shunt energy.
+- device: D1
+  quantity: T1
+  value: 38.5
+  unit: us
+  statistic: reported
+  data_location: Table I and Sec. III
+  notes: Fock qubit single-photon decay time. Fig. 5 shows its histogram over 100 iterations in two hours.
+- device: D1
+  quantity: T2R
+  value: 3
+  unit: us
+  statistic: reported
+  data_location: Table I
+  notes: Fock qubit Ramsey decay time.
+- device: D1
+  quantity: f_readout
+  value: 7.1
+  unit: GHz
+  statistic: reported
+  data_location: Table I
+- device: D1
+  quantity: kappa
+  value: 0.4
+  unit: MHz
+  statistic: reported
+  data_location: Table I
+- device: D1
+  quantity: g_qr
+  value: 125
+  unit: MHz
+  statistic: reported
+  data_location: Table I
+- device: D1
+  quantity: two_chi
+  value: 40
+  unit: kHz
+  statistic: reported
+  data_location: Table I and Eq. A26
+  notes: Cross-Kerr between the readout resonator and the SNAILmon, chi/2pi in Table I, stored as two_chi because Eq. A26 writes it as chi times a-dagger a b-dagger b, which is the full shift per qubit excitation. Sign not stated.
+- device: D1
+  quantity: T1_purcell
+  value: 12
+  unit: ms
+  statistic: reported
+  data_location: Sec. III and Appendix F
+  notes: Purcell limit through the strongly coupled port with the band-block filter, from the 12 us simulated limit and the measured 30 dB of isolation.
+- device: D1
+  quantity: T1_purcell
+  value: 12
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  data_location: Appendix F
+  notes: Estimated Purcell limit through the strongly coupled port from finite-element simulation in Ansys HFSS, without the filter.
+- device: D1
+  quantity: P_excited
+  value: 0.3
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Sec. V
+  notes: Upper bound on the residual population of the n=1 Fock state.
+- device: D1
+  quantity: F1Q
+  value: 90.8
+  unit: percent
+  statistic: reported
+  data_location: Sec. IV and Appendix E
+  notes: X(pi/2) gate fidelity from process tomography for cat size 4, gate time 320 ns, limited by state preparation errors, not SPAM-free.
+- device: D1
+  quantity: F1Q
+  value: 91.7
+  unit: percent
+  statistic: reported
+  data_location: Sec. IV and Appendix E
+  notes: Z(pi/2) gate fidelity from process tomography for cat size 4, gate time 120 ns, limited by state preparation errors, not SPAM-free.
+- device: D1
+  quantity: F1Q
+  value: 92.7
+  unit: percent
+  statistic: reported
+  data_location: Sec. IV and Appendix E
+  notes: Identity process fidelity from process tomography for cat size 4, a state preparation and measurement reference rather than a gate.
+- device: D2
+  quantity: Qi
+  value: 3.0e+5
+  unit: '1'
+  statistic: reported
+  data_location: Table I
+  notes: Readout resonator internal quality factor. Power or photon number is not stated.
+setups:
+- id: W1
+  devices: [D1]
+  data_location: Fig. 10 and Appendix H
+  shielding: [cryoperm, other]
+  details: Dilution refrigerator. Cu, Sn and Cryoperm shields are drawn around the sample, and the TWPA sits in its own Cryoperm shield. The legend draws filters as high-pass, band-pass or low-pass. Where a filter shape could not be resolved it is stored as part other with details filter. Attenuators at the mixing chamber of the drive lines include 0 dB gold-plated attenuators from Quantum Microwave for thermalization, and directional couplers send most drive power to 50 Ohm terminations at 4 K to avoid heating the mixing chamber (Appendix H). AWG, IQ mixers and room temperature electronics are in Fig. 10a,b.
+  lines:
+  - role: drive
+    label: omega_CQR
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: other, details: filter}
+    - {stage: mxc, part: directional_coupler, details: combines with the stabilization drive}
+    - {stage: sample, part: ir_filter}
+  - role: pump
+    label: omega_S stabilization
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, details: 0 dB thermalizing attenuator (Appendix H)}
+    - {stage: mxc, part: other, details: filter}
+    - {stage: mxc, part: directional_coupler}
+    - {stage: mxc, part: other, details: filter}
+  - role: drive
+    label: omega_Q control
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter}
+  - role: readout_input
+    label: omega_R
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20, count: 2}
+    - {stage: mxc, part: other, details: filter}
+    - {stage: mxc, part: circulator}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: other, details: filter that joins the pump to the output line ahead of the TWPA}
+  - role: other
+    label: coupler terminations
+    count: 2
+    details: Two lines from the mixing chamber directional couplers to 50 Ohm terminations at 4 K (Fig. 10a). Listed from the 4 K termination down to the coupler.
+    parts:
+    - {stage: 4K, part: other, details: 50 Ohm termination}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, details: 0 dB attenuator}
+  - role: output
+    label: omega_R out
+    parts:
+    - {stage: sample, part: circulator, count: 2, details: One circulator port is terminated in 50 Ohm}
+    - {stage: mxc, part: other, details: filter}
+    - {stage: mxc, part: twpa, gain_dB: 20, details: Traveling wave parametric amplifier with gain around 20 dB (Appendix H)}
+    - {stage: mxc, part: other, details: filter, count: 2}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: Low noise amplifier}
+pending_figures:
+- {figure: Fig. 2a, what: Measured and simulated S21 of the band-block filter over the full band}
+- {figure: Fig. 2b, what: S21 of the band-block filter around the qubit frequency showing 20 and 30 dB bands}
+- {figure: Fig. 4a, what: Phase-flip time of the cat against cat size with the T1 scaling trend}
+- {figure: Fig. 4b, what: Bit-flip time against cat size with master equation fit}
+- {figure: Fig. 4c, what: Bit-flip time against stabilization drive detuning for cat size 4}
+- {figure: Fig. 5, what: Histograms of T1 of the Fock qubit and of bit-flip time at cat sizes 4 and 8 over 100 iterations}

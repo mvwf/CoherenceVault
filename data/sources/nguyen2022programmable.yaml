@@ -1,0 +1,242 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: nguyen2022programmable
+institution: Lawrence Berkeley National Laboratory and University of California, Berkeley
+key_variable: Floquet (off-resonantly dressed) fixed-frequency transmons for programmable Heisenberg interactions and two- and three-qubit gates
+curation:
+  source_read: arXiv v1 full text, Methods and Extended Data (18 pages), copy 2211.10383v1.pdf (sha256 0bd642df) left by an earlier
+    worker in the scratchpad and copied to the worker scratch folder, because library.py path lists nothing (the lab share is not
+    mounted). Page 9 (Extended Data Fig. 1 wiring) rendered and checked. Extended Data Table II read from the text layer.
+  source_version: arXiv:2211.10383v1
+  tier: B
+  curated_by: Claude (intake labs resume 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D, eight-qubit ring processor of fixed-frequency transmons coupled pairwise by CPW bus resonators
+  freq_GHz_min: 5.23
+  freq_GHz_max: 5.44
+  n_devices: 3
+  notes: The chip has eight single-junction transmons, four were wired up and three (Q1 to Q3) are used. Substrate, base metal and
+    fabrication are not stated in the paper, only that the junction barrier is aluminum oxide. Readout assignment fidelities
+    (Extended Data Table II, percent, Q1/Q2/Q3) are 99.6/99.3/99.1 for state 0, 98.2/97.4/97.5 for state 1 and 96.8/96.8/95.8 for
+    state 2, not stored because readout_error would have to be computed. The 1-2 transition of Q3 has T1 46.96 us and echo T2
+    20.97 us (Methods), no vocabulary quantity for a 1-2 coherence. Three-qubit results without a vocabulary quantity are a CCZ
+    gate of 96.18(5) percent from cycle benchmarking, a Toffoli truth table fidelity of 92.9(1) percent and an XEB dressed process
+    fidelity of 93.3(2) percent. Bus resonators sit near 7 GHz with a designed resonator-qubit coupling of about 70 MHz.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: feedline_filter
+    readout_resonator: cpw_unspecified
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: none
+    coupler: bus_resonator
+    details: Each qubit has its own control line and CPW readout resonator, and all readout resonators couple to a common bus that
+      also serves as the Purcell filter, read out in multiplexed fashion. Neighbouring qubits couple capacitively through mutual
+      CPW resonators.
+    data_location: Methods (Device tuneup and characterization, Experimental setup), Fig. 1a
+  fabrication:
+    data_location: Methods (Experimental setup, Device tuneup and characterization)
+    junction:
+      details: The paper only says each junction is two superconducting electrodes around a thin aluminum oxide layer, without
+        naming the electrode metal or process.
+    packaging:
+      magnetic_shield: true
+      ir_shielding: true
+      details: Tri-layer shields (copper, tin and Cryoperm in Extended Data Fig. 1b), the copper shield painted with Berkeley black
+        (Stycast 2850FT, silica and carbon powder), made light-tight with indium seals.
+  sub_devices:
+  - {label: Q1, attributes: {mode_freq_GHz: 5.23}}
+  - {label: Q2, attributes: {mode_freq_GHz: 5.32}}
+  - {label: Q3, attributes: {mode_freq_GHz: 5.44}}
+- id: D2
+  type: other
+  architecture: Floquet two-qubit gates between Q1 and Q2 of D1
+  n_devices: 1
+  notes: Gates synthesized from the dressed Heisenberg interaction, average gate fidelities from cycle benchmarking. Fig. 3b shows
+    that a 40 MHz red-detuned dressing drive on Q1 raises T1 and lowers T2E at strong drive, with heating seen at the end of a
+    355 us sequence (pending figure).
+measurements:
+- device: D2
+  quantity: F2Q
+  value: 99.32
+  unit: percent
+  statistic: reported
+  uncertainty: 0.03
+  data_location: Abstract, Fig. 3a caption
+  notes: iSWAP gate, average gate fidelity from cycle benchmarking.
+- device: D2
+  quantity: F2Q
+  value: 99.72
+  unit: percent
+  statistic: reported
+  uncertainty: 0.02
+  data_location: Abstract, Fig. 3a caption
+  notes: CZ gate, average gate fidelity from cycle benchmarking.
+- device: D2
+  quantity: F2Q
+  value: 98.93
+  unit: percent
+  statistic: reported
+  uncertainty: 0.05
+  data_location: Abstract, Fig. 3a caption
+  notes: SWAP gate, average gate fidelity from cycle benchmarking.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 70.67]
+  - [Q2, 57.81]
+  - [Q3, 60.35]
+  method: table
+  data_location: Extended Data Table II
+  conditions: {temperature_mK: 12}
+  notes: The Methods describe coherence statistics of 100 repeated measurements (Extended Data Fig. 2b) but the table does not say
+    whether these are means or single fits.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 63.62]
+  - [Q2, 69.87]
+  - [Q3, 66.77]
+  method: table
+  data_location: Extended Data Table II
+  conditions: {temperature_mK: 12}
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 5.23]
+  - [Q2, 5.32]
+  - [Q3, 5.44]
+  method: table
+  data_location: Extended Data Table II
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, -0.26]
+  - [Q2, -0.27]
+  - [Q3, -0.27]
+  method: table
+  data_location: Extended Data Table II
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 6.23]
+  - [Q2, 6.32]
+  - [Q3, 6.44]
+  method: table
+  data_location: Extended Data Table II
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: F1Q
+  unit: percent
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [Q1, 99.88, 0.01]
+  - [Q2, 99.85, 0.01]
+  - [Q3, 99.80, 0.01]
+  method: table
+  data_location: Extended Data Table II (F1Q isolated)
+  notes: Single-qubit gate fidelity from streamlined randomized benchmarking with the qubit driven alone.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: F1Q
+  unit: percent
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [Q1, 99.68, 0.01]
+  - [Q2, 99.4, 0.1]
+  - [Q3, 99.72, 0.03]
+  method: table
+  data_location: Extended Data Table II (F1Q joint)
+  notes: Single-qubit gate fidelity with all qubits driven simultaneously.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors XLD
+  base_temperature_mK: 12
+  shielding: [cryoperm, ir_shield, light_tight, other]
+  data_location: Methods (Experimental setup), Extended Data Fig. 1b, Extended Data Table I
+  details: About 12 mK at the device. Shields are copper (Berkeley black coated), tin and Cryoperm, light-tight with indium seals.
+    K&L low-pass filters and in-house Eccosorb filters (boxes marked Cu, read as Eccosorb IR filters) on input and output. The TWPA
+    sits in its own magnetic shield. Four control lines are connected (four more drawn greyed out). Attenuators are XMA 4882-6240.
+    Room-temperature DC blocks and 26 dB extra attenuation at the AWG outputs are not listed as parts.
+  lines:
+  - role: drive
+    label: Control (in)
+    count: 4
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: K&L}
+  - role: readout_input
+    label: Readout (in)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: K&L}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: in-house Eccosorb CR-110}
+    - {stage: mxc, part: circulator}
+  - role: output
+    label: Readout (out)
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: lowpass_filter, model: K&L}
+    - {stage: mxc, part: directional_coupler, details: Joins the TWPA pump}
+    - {stage: mxc, part: twpa, model: MIT LL TWPA}
+    - {stage: mxc, part: lowpass_filter, model: K&L}
+    - {stage: still, part: isolator}
+    - {stage: 4K, part: ir_filter, model: in-house Eccosorb}
+    - {stage: 4K, part: hemt, model: LNF LNC4_8C}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, model: K&L}
+    - {stage: mxc, part: ir_filter, model: in-house Eccosorb}
+pending_figures:
+- {figure: Fig. 3b, what: Effective T1 and T2E of the Floquet-dressed Q1 vs drive amplitude, with excited population after 355 us}
+- {figure: Extended Data Fig. 2b, what: Coherence statistics over 100 iterations for Q1 to Q3, including the Q3 1-2 transition}
+- {figure: Extended Data Fig. 10, what: T2E of Q1 vs dressing drive amplitude and pulse shape}

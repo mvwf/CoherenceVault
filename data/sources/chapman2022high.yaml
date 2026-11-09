@@ -1,0 +1,209 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: chapman2022high
+institution: Yale University
+key_variable: SNAIL three-wave mixing coupler driving a beamsplitter between two 3D stub cavities at 3 and 7 GHz
+curation:
+  source_read: arXiv v2 PDF (sha256 84bb0bb6), main text and Appendices (30 pages), Tables I to III read from the text layer
+    and Fig. 15 rendered, downloaded from arXiv (library not reachable). Rechecked in full by intake labs resume 2.
+  source_version: arXiv:2212.11929v2
+  tier: B
+  curated_by: Claude (intake labs batch 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: High-Q stub cavities in a package machined from high-purity aluminum
+  base_metal: Al (bulk, high purity)
+  freq_GHz_min: 2.976
+  freq_GHz_max: 6.915
+  n_devices: 2
+  labels: [Alice, Bob]
+  notes: Two oscillators detuned by about 4 GHz, each coupled to its own transmon ancilla and to the SNAIL coupler. The
+    difference in T1 between them is attributed to the frequency and to the bare Q difference. The T1 is below the bare
+    value, the mechanism is not fully understood, radiative loss through the cavity drive pin and conductive loss in the
+    magnet coil are the largest simulated extra channels. Oscillator dephasing times of 2010 +/- 220 us and 840 +/- 200
+    us in Table I (no vocabulary, a later value of 1510 +/- 90 us for Alice). Beamsplitter coherent decay and dephasing
+    (Fig. 8) average tau = 168 +/- 4 us and tau_phi = 560 +/- 70 us, not stored. Bell state with cSWAP has a measurement-corrected
+    fidelity of 95.5 +/- 0.2 percent. On-off ratio always above 2e3 and can exceed 1e5.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    details: Stub cavities with drive pins, omitted from the simplified device model of Fig. 16 but stated in App. Q and
+      the Fig. 16 caption.
+    data_location: App. Q, Fig. 16 caption (circuit fields)
+  fabrication:
+    data_location: Fig. 16 caption
+    base_film:
+      material: Al
+      details: Structure machined from high-purity aluminum, no surface treatment stated.
+    packaging:
+      enclosure: Single aluminum package holding the cavities, transmon chips, SNAIL chip, buffer mode and flux transformer
+      enclosure_material: al
+      magnetic_shield: true
+- id: D2
+  type: transmon
+  architecture: 3D
+  n_devices: 2
+  labels: [Alice, Bob]
+  notes: Ancilla transmons, labelled by the cavity they couple to. Transmon dephasing times of 208 +/- 10 us and 113 +/- 6 us
+    in Table I (no vocabulary). Parity mapping 616 and 432 ns, readout time 2.1 us, cSWAP sequence 1.3 us. A later T2 of
+    97 +/- 10 us is stored for Alice. Table III reports the anharmonicity as Kq/4pi, see the series note. Substrate and
+    junction process are not stated in this paper.
+  qubit:
+    readout: planar_resonator
+    purcell_filter: true
+    readout_port: reflection
+    details: Each transmon chip holds the transmon, a readout resonator and a Purcell filter. Readout resonator design not
+      described further here. Fig. 15 draws each readout input and output through the same circulator at the package, so
+      the readout is taken in reflection. Transmons have their own drive pins (Fig. 16 caption).
+    data_location: Fig. 16 caption and Fig. 15 and caption (circuit fields)
+- id: D3
+  type: other
+  architecture: SNAIL coupler chip in a tunnel of the same package
+  n_devices: 1
+  labels: [coupler]
+  notes: Three-wave mixing coupler made of a SNAIL dipole, flux biased through an all-superconducting pick-up loop and coil (20 to 40 mA per
+    flux quantum). T1 generally 50 to 100 us with little flux dependence, dephasing rates suppressed near the flux sweet
+    spot (Fig. 9a). Junction asymmetry beta = 0.147 +/- 0.001 from the fit of the coupler frequency against flux (no
+    vocabulary). A filter resonator (a 3D stripline) between the drive port and the SNAIL shields the oscillators.
+measurements:
+- {device: D3, quantity: EJ, value: 90.0, unit: GHz, statistic: fit_parameter, uncertainty: 0.3, data_location: Fig. 1 caption, notes: From the fit of coupler frequency against flux.}
+- {device: D3, quantity: EL, value: 64, unit: GHz, statistic: fit_parameter, uncertainty: 2, data_location: Fig. 1 caption, notes: From the fit of coupler frequency against flux.}
+- {device: D3, quantity: EC, value: 177, unit: MHz, statistic: fit_parameter, uncertainty: 2, data_location: Fig. 1 caption, notes: From the fit of coupler frequency against flux.}
+- {device: D3, quantity: T1, value: 50, unit: us, statistic: min, qualifier: '~', data_location: App. I and Fig. 9a, notes: The text says the coupler T1 generally lies between 50 and 100 us.}
+- {device: D3, quantity: T1, value: 100, unit: us, statistic: max, qualifier: '~', data_location: App. I and Fig. 9a}
+- {device: D3, quantity: P_excited, value: 2.42, unit: percent, uncertainty: 0.47, statistic: single, conditions: {flux_Phi0: 0.35}, data_location: Table II, notes: SNAIL excited-state population.}
+- {device: D1, quantity: T1, value: 457, unit: us, uncertainty: 7, statistic: single, labels: [Bob], data_location: App. I, notes: Bare cavity with no chips inserted.}
+- {device: D1, quantity: T1, value: 333, unit: us, uncertainty: 18, statistic: single, labels: [Bob], data_location: App. I, notes: Cooldown with both transmon chips and no SNAIL chip or magnet coil.}
+- {device: D1, quantity: T1, value: 265, unit: us, uncertainty: 27, statistic: single, labels: [Bob], data_location: App. I, notes: Another cooldown with the SNAIL and magnet included. The main table value is 91 +/- 4 us.}
+- {device: D2, quantity: T1, value: 112, unit: us, uncertainty: 8, statistic: single, labels: [Alice], data_location: Table I caption, notes: Remeasured for the repeated cSWAP experiment.}
+- {device: D2, quantity: T1, value: 45.6, unit: us, uncertainty: 9, statistic: single, labels: [Bob], data_location: Table I caption, notes: Remeasured for the repeated cSWAP experiment.}
+- {device: D2, quantity: T2, value: 97, unit: us, uncertainty: 10, statistic: single, labels: [Alice], data_location: Table I caption, notes: Remeasured for the repeated cSWAP experiment. Protocol not stated.}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value, err], points: [[Alice, 482, 16], [Bob, 91, 4]], method: table, data_location: Table I, notes: Measured when the cSWAP experiment of Fig. 3e was performed.}
+- {id: S2, device: D2, kind: per_device, quantity: T1, unit: us, columns: [label, value, err], points: [[Alice, 127.2, 1.9], [Bob, 57.1, 0.6]], method: table, data_location: Table I}
+- {id: S3, device: D2, kind: per_device, quantity: T2, unit: us, columns: [label, value, err], points: [[Alice, 114.4, 2.9], [Bob, 56.8, 1.5]], method: table, data_location: Table I, notes: Protocol not stated.}
+- {id: S4, device: D1, kind: per_device, quantity: f_res, unit: GHz, columns: [label, value], points: [[Alice, 2.976], [Bob, 6.915]], method: text, data_location: App. I}
+- {id: S5, device: D1, kind: per_device, quantity: Qi, statistic: reported, unit: '1', columns: [label, value], points: [[Alice, 4.3e+7], [Bob, 2.0e+7]], method: text, data_location: App. I, notes: Quality factor of the bare cavities before any chip was inserted. Printed as 43 million and 20 million in the order Alice then Bob.}
+- {id: S6, device: D1, kind: per_device, quantity: P_excited, unit: percent, columns: [label, value, err], points: [[Alice, 0.96, 0.19], [Bob, 0.11, 0.02]], method: table, data_location: Table II, conditions: {flux_Phi0: 0.35}, notes: Cavity thermal population printed in percent.}
+- {id: S7, device: D2, kind: per_device, quantity: P_excited, unit: percent, columns: [label, value, err], points: [[Alice, 0.70, 0.14], [Bob, 1.02, 0.20]], method: table, data_location: Table II, conditions: {flux_Phi0: 0.35}}
+- {id: S8, device: D2, kind: per_device, quantity: two_chi, unit: kHz, columns: [label, value, err], points: [[Alice, -766.4, 0.5], [Bob, -1104.0, 0.5]], method: table, data_location: Table III, notes: Transmon-oscillator dispersive shift. Eq. 4 writes it as chi a dag a times the projector on e so it is the full shift.}
+- {id: S9, device: D2, kind: per_device, quantity: anharmonicity, unit: MHz, columns: [label, value, err], points: [[Alice, -181.2537, 0.0004], [Bob, -184.2860, 0.0003]], method: table, data_location: Table III, notes: "Printed as Kq over 4 pi with the label transmon anharmonicity. The paper writes oscillator self-Kerr as K/2 times a-dagger-squared a-squared, under which Kq/4pi would be half of f12 - f01, but the table calls it the anharmonicity. Stored as printed, reviewer please check the convention."}
+pending_figures:
+- {figure: Fig. 1, what: Coupler frequency and Kerr and anharmonicity parameters against flux}
+- {figure: Fig. 2, what: Beamsplitter rate and on-off ratio against pump amplitude}
+- {figure: Fig. 8, what: Decay and dephasing time during the beamsplitter against pump amplitude}
+- {figure: Fig. 9a, what: SNAIL 1/T1 1/T2 and 1/T2E against external flux}
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 8
+  shielding: [cryoperm, light_tight]
+  data_location: App. Q, Fig. 15
+  details: Fig. 15 draws plates labelled 3K, 900mK, 85mK and 8mK, which are mapped to the 4K, still, cold_plate and mxc stages. The
+    readout path of each ancilla has its own input line and output, with an LSPA on one side and a JAMPA on the other. DC lines
+    bias the flux transformer. Eccosorb filters sit at the 8mK stage. Each transmon readout input goes through a circulator to a
+    readout resonator. Room temperature parts are not stored. The A side (orange cavity, JAMPA) is Alice by the colour code of
+    the main figures. Which of the two 30 dB lines on each side drives the transmon and which the cavity is not labelled in
+    the figure, so those two labels are the curator's assignment. The reflected readout signal passes the package circulator
+    and a second circulator that routes it to the amplifier in reflection, then an Eccosorb filter and an isolator before the HEMT.
+  lines:
+  - role: readout_input
+    label: readout A in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: cold_plate, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: circulator}
+  - role: drive
+    label: transmon A
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: cold_plate, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter}
+  - role: drive
+    label: cavity A
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: cold_plate, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter}
+  - role: pump
+    label: coupler pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: cold_plate, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 23}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter}
+  - role: drive
+    label: cavity B
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: cold_plate, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter}
+  - role: drive
+    label: transmon B
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: cold_plate, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter}
+  - role: readout_input
+    label: readout B in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: cold_plate, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: circulator}
+  - role: pump
+    label: JAMPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: cold_plate, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: ir_filter}
+  - role: pump
+    label: LSPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: cold_plate, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: ir_filter}
+  - role: output
+    label: readout A out
+    parts:
+    - {stage: mxc, part: circulator, count: 2, details: The first is shared with the readout input line}
+    - {stage: mxc, part: jpa, details: JAMPA}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: hemt}
+  - role: output
+    label: readout B out
+    parts:
+    - {stage: mxc, part: circulator, count: 2, details: The first is shared with the readout input line}
+    - {stage: mxc, part: jpa, details: LSPA}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: hemt}

@@ -1,0 +1,52 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: reinhold2019error
+institution: Yale University
+key_variable: Error-corrected logical gate on a binomial-encoded cavity qubit, using a three-level transmon ancilla
+curation:
+  source_read: arXiv v1 PDF (sha1 23eafd46), main text and Supplementary Information (15 pages), Table SI read from the
+    text layer, downloaded from arXiv (library not reachable)
+  source_version: arXiv:1907.12327v1
+  tier: B
+  curated_by: Claude (intake labs batch 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  n_devices: 1
+  notes: Ancilla transmon of the coaxial cavity system. Table SI also gives the f to e relaxation time 47 us, a ge
+    dephasing time above 200 us and a gf dephasing time above 40 us (no vocabulary for a pure dephasing time or for an
+    ef T1, not stored). The dispersive shift for f is -1.2 MHz, and the f dressed-state dependence is used to set the
+    error transparency condition. Gate error is measured by interleaved randomized benchmarking, 4.6 +/- 0.1 percent for
+    the uncorrected and 2.4 +/- 0.1 percent for the corrected gate, with RB decay 2.5 +/- 0.1 percent (Fig. 3b), no
+    fidelity quantity because the paper states errors, not fidelities. Materials and fabrication are not stated.
+  qubit:
+    readout_resonator: stripline
+    details: Transmon coupled to a coaxial cavity and to a stripline readout resonator (Fig. 2a caption).
+    data_location: Fig. 2a caption (circuit fields)
+- id: D2
+  type: cavity_3d
+  architecture: Quarter-wave coaxial superconducting cavity
+  n_devices: 1
+  freq_GHz_min: 4.5
+  freq_GHz_max: 4.5
+  notes: The bosonic mode holding the binomial logical qubit. Cavity Kerr K/2pi = -2.2 kHz in Table SI (no vocabulary).
+    Materials, fabrication and the wiring are not given, the setup is described by reference to Rosenblum et al. (Science 2018).
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Quarter-wave coaxial cavity coupled to the ancilla transmon.
+    data_location: Fig. 2a caption (circuit fields)
+measurements:
+- {device: D1, quantity: T1, value: 50, unit: us, statistic: reported, data_location: Table SI, notes: Transmon e to g relaxation time.}
+- {device: D1, quantity: f01, value: 4.2, unit: GHz, statistic: reported, data_location: Table SI}
+- {device: D1, quantity: f_readout, value: 9.33, unit: GHz, statistic: reported, data_location: Table SI}
+- {device: D1, quantity: anharmonicity, value: -137, unit: MHz, statistic: reported, data_location: Table SI, notes: Sign as printed with the Hamiltonian term alpha over two times b dag squared b squared.}
+- {device: D1, quantity: two_chi, value: -0.9, unit: MHz, statistic: reported, data_location: Table SI, notes: Hamiltonian term chi_e a dag a times the projector on e so the full g to e shift.}
+- {device: D1, quantity: P_excited, value: 0.4, unit: percent, statistic: reported, data_location: Table SI, notes: Printed as the transmon thermal population n-bar 0.004. Converted to percent only because the vocabulary has no fraction unit.}
+- {device: D2, quantity: T1, value: 1.0, unit: ms, statistic: reported, data_location: Table SI, notes: Cavity relaxation time.}
+- {device: D2, quantity: f_res, value: 4.5, unit: GHz, statistic: reported, data_location: Table SI}
+pending_figures:
+- {figure: Fig. 3b, what: Randomized benchmarking decays of the logical gate}
+- {figure: Fig. 3c, what: Ancilla population and gate error against injected gf dephasing and ef relaxation rates}
+- {figure: Fig. S2, what: Gate error against the probability of an ancilla error}

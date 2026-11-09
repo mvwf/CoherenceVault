@@ -1,0 +1,174 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: dicarlo2010preparation
+institution: Yale University
+key_variable: Four-transmon cavity-bus processor used for three-qubit GHZ entanglement with fast conditional phase gates
+curation:
+  source_read: arXiv v1 full text with Methods and the supplement in the same file (9 pages), downloaded from arxiv.org, Fig. 1 and Supplementary Fig. S2 rendered
+  source_version: arXiv:1004.4324v1
+  tier: B
+  curated_by: Claude (intake labs batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 4
+  notes: Four flux-tunable transmons Q1 to Q4 in a meandering coplanar waveguide resonator, six ports. Q4 is operational but
+    unused, parked at its maximum frequency. The relaxation times at point I are explained by Purcell decay plus
+    non-radiative loss. The Ramsey times are consistent with 1/f flux noise of about 1e-5 Phi0 per root Hz at 1 Hz (no
+    vocabulary quantity). Avoided crossings of 66, 128 and 615 MHz (Fig. 1b), 86 MHz (Fig. 2) and 73 MHz (Fig. S1) have no
+    vocabulary quantity. GHZ and Bell state fidelities are state metrics and are not stored. Materials, junction
+    stack and fabrication are not described in this paper.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: on_chip_line
+    qubits_per_resonator: 4
+    coupler: bus_resonator
+    details: Meandering coplanar waveguide cavity couples the four transmons and allows joint readout through cavity
+      transmission. Local flux-bias lines tune each qubit on nanosecond timescales. Single-qubit drives are combined with
+      the measurement tone onto the cavity input line (Fig. S2). The kind of qubit-cavity and cavity-feedline coupling is
+      not stated.
+    data_location: Fig. 1a and caption, main text p. 2, Supplementary Fig. S2, Methods (Hamiltonian parameters)
+  sub_devices:
+  - label: Q1
+    notes: EJmax/h 42 GHz, operated at 6.000 GHz at point I.
+  - label: Q2
+    notes: EJmax/h 29 GHz, operated at 7.000 GHz at point I.
+  - label: Q3
+    notes: EJmax/h 47 GHz, operated at 8.000 GHz at point I.
+  - label: Q4
+    notes: EJmax/h 57 GHz, operational but unused, parked at its maximum frequency of 12.27 GHz.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 25
+  data_location: Supplementary Fig. S2
+  details: Stages are read from the dashed plate lines drawn at 4 K and 25 mK. The 25 mK value is the label on that figure. The
+    output chain has about 70 dB gain and about 10 K noise temperature in the 4 to 8 GHz range. The room-temperature
+    electronics that drive the lines are not listed here apart from the attenuators and bias tees on the flux lines.
+  lines:
+  - role: input
+    label: cavity in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+  - role: flux
+    label: V1 to V3
+    count: 3
+    details: At room temperature the 20 dB attenuator is on the ac path from the AWG and the 10 dB attenuator is on the dc path from the Yokogawa source, and the two meet at the bias tee.
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 20}
+    - {stage: room_temperature, part: attenuator, dB: 10}
+    - {stage: room_temperature, part: bias_tee, model: Mini-Circuits ZFBT-6GW}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLFX-1050}
+    - {stage: mxc, part: other, details: Lossy microstrip filter}
+  - role: flux
+    label: fourth flux line (dc only)
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 10}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLFX-1050}
+    - {stage: mxc, part: other, details: Lossy microstrip filter}
+  - role: output
+    label: cavity out
+    parts:
+    - {stage: mxc, part: isolator, count: 2, model: Pamtech CWJ1019, details: Drawn as circulators with one port terminated}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: Miteq AFS3}
+measurements:
+- {device: D1, quantity: T1, value: 1.2, unit: us, statistic: single, data_location: Methods (Coherence times), labels: [Q1], conditions: {freq_GHz: 6.0}, notes: Sliding pi-pulse measurement at point I.}
+- {device: D1, quantity: T1, value: 1.0, unit: us, statistic: single, data_location: Methods (Coherence times), labels: [Q2], conditions: {freq_GHz: 7.0}, notes: Sliding pi-pulse measurement at point I.}
+- {device: D1, quantity: T1, value: 0.6, unit: us, statistic: single, data_location: Methods (Coherence times), labels: [Q3], conditions: {freq_GHz: 8.0}, notes: Sliding pi-pulse measurement at point I.}
+- {device: D1, quantity: T2R, value: 0.3, unit: us, statistic: single, data_location: Methods (Coherence times), labels: [Q1], conditions: {freq_GHz: 6.0}, notes: Ramsey time written T2* at point I.}
+- {device: D1, quantity: T2R, value: 0.6, unit: us, statistic: single, data_location: Methods (Coherence times), labels: [Q2], conditions: {freq_GHz: 7.0}, notes: Ramsey time written T2* at point I.}
+- {device: D1, quantity: T2R, value: 0.5, unit: us, statistic: single, data_location: Methods (Coherence times), labels: [Q3], conditions: {freq_GHz: 8.0}, notes: Ramsey time written T2* at point I.}
+- device: D1
+  quantity: Q
+  value: 55000
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Methods (Coherence times)
+  labels: [Q1, Q2, Q3]
+  notes: Non-radiative quality factor that, together with the Purcell effect, accounts for the T1 values at point I.
+- device: D1
+  quantity: f_readout
+  value: 9.07
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. 1 caption, Methods (Hamiltonian parameters)
+  notes: Bare cavity frequency, 9.070 GHz as printed.
+- device: D1
+  quantity: kappa
+  value: 2.4
+  unit: MHz
+  statistic: reported
+  data_location: Methods (Coherence times)
+- device: D1
+  quantity: g_qr
+  value: 220
+  unit: MHz
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Methods (Hamiltonian parameters)
+  notes: Bare qubit-cavity coupling, one value for all qubits.
+- device: D1
+  quantity: EC
+  value: 330
+  unit: MHz
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Methods (Hamiltonian parameters)
+  notes: One value for all qubits.
+- device: D1
+  quantity: f01
+  value: 12.27
+  unit: GHz
+  statistic: max
+  data_location: Fig. 1 caption
+  labels: [Q4]
+  notes: Maximum frequency of Q4, where it is parked.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 6.0]
+  - [Q2, 7.0]
+  - [Q3, 8.0]
+  method: text
+  data_location: Main text p. 2 (point I)
+  notes: Operating frequencies at point I, printed as 6.000, 7.000 and 8.000 GHz with a stated tolerance of 2 MHz.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [Q1, 42]
+  - [Q2, 29]
+  - [Q3, 47]
+  - [Q4, 57]
+  method: text
+  data_location: Methods (Hamiltonian parameters)
+  notes: Maximum Josephson energy EJmax/h from the fit.
+pending_figures:
+- figure: 'Fig. 1b'
+  what: 'Cavity transmission and qubit spectroscopy versus flux bias on Q1'
+- figure: 'Fig. 2'
+  what: 'Two-tone spectroscopy of the 011 and 002 levels through their avoided crossing, with time-domain inset'
+- figure: 'Fig. S1'
+  what: 'Spectroscopy and time-domain data of the 110 to 020 avoided crossing'

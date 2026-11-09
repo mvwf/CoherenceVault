@@ -1,0 +1,221 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: shankar2013autonomously
+institution: Yale University
+key_variable: Autonomous Bell-state stabilization of two 3D transmons by engineered cavity dissipation
+curation:
+  source_read: arXiv v3 PDF downloaded from arxiv.org to work/w1 (sha256 14c45868, 39 pages, stamp arXiv:1307.4349v3),
+    main text, Methods and Extended Data Figs. 1 to 4, Extended Data Fig. 1 rendered (page 35)
+  source_version: arXiv:1307.4349v3
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: c-plane sapphire, double-side polished
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle evaporation
+  freq_GHz_min: 5.238
+  freq_GHz_max: 6.304
+  n_devices: 2
+  notes: Two single-junction transmons (Alice and Bob) on separate sapphire chips in one rectangular copper cavity
+    (TE101, 7.453 GHz, 35.6 x 21.3 x 7.6 mm), with nearly equal dispersive shifts (about 10 percent mismatch) larger than
+    the cavity linewidth. Cavity coupling Q is about 100,000 at the input and 4,500 at the output port. The Methods give
+    pure dephasing times of 11 us (Alice) and 36 us (Bob) derived from T1 and Ramsey T2 (not stored, no vocabulary entry
+    for a dephasing time). Echo did not improve coherence. T1 is thought to be Purcell limited, and T2 limited by thermal
+    cavity photons (the paper's calculated thermal occupancy about 1e-2). With the JPC pump on, T2 dropped to 3 us, so the
+    JPC was pulsed only during readout. The headline results are the steady-state Bell-state fidelity of 67 percent and
+    77 percent with post-selection on the cavity output (no vocabulary entry). Joint readout fidelity was 96 percent for gg
+    and 97 percent for the other states, and 36 Clifford test states gave tomography fidelities of 87 to 94 percent (mean
+    90). About 4 percent of the population sits in f because of finite temperature.
+  sub_devices:
+  - {label: Alice, attributes: {mode_freq_GHz: 5.238}, notes: 'Antenna pads 1.4 mm x 0.2 mm, room-temperature junction resistance 7.5 kOhm'}
+  - {label: Bob, attributes: {mode_freq_GHz: 6.304}, notes: 'Antenna pads 0.68 mm x 0.36 mm, room-temperature junction resistance 5.6 kOhm'}
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_coupling: capacitive
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    qubits_per_resonator: 2
+    coupler: bus_resonator
+    details: Both qubits sit in the same TE101 copper cavity, which serves as readout and as the engineered reservoir.
+      All six stabilization drives and the qubit rotations enter through the weakly coupled input port, and the strongly
+      coupled output port (Q about 4,500) sets the linewidth. Antenna and cavity dimensions were designed by finite-element
+      simulation and black-box quantization.
+    data_location: Methods section 1, Fig. 1a, Extended Data Fig. 1
+  fabrication:
+    data_location: Methods section 1
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      details: Double-side-polished 3 mm by 10 mm chips.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: Double-angle evaporated junctions defined by the bridge-free e-beam lithography technique (references to
+        Lecocq et al. and Rigetti thesis). Oxidation not stated.
+    packaging:
+      enclosure: Rectangular copper cavity (TE101), 35.6 x 21.3 x 7.6 mm
+      enclosure_material: cu
+      magnetic_shield: true
+      details: Cavity and JPC each inside aluminum and cryogenic mu-metal (Amumetal A4K) shields on the base stage.
+measurements:
+- device: D1
+  quantity: f_readout
+  value: 7.453
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 6 (end of text), Methods section 1
+  notes: Cavity frequency with both qubits in g, stated as designed and used.
+- device: D1
+  quantity: kappa
+  value: 1.7
+  unit: MHz
+  statistic: reported
+  data_location: Methods section 1
+  notes: Cavity linewidth, set mostly by the output coupling (Q_out 4,500).
+- device: D1
+  quantity: T_eff
+  value: 75
+  unit: mK
+  statistic: reported
+  qualifier: '~'
+  data_location: Methods section 1
+  notes: Non-zero qubit temperature named as one limit on coherence. Not said for which qubit.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [Alice, 16]
+  - [Bob, 9]
+  method: text
+  data_location: Methods section 1, main text p. 6
+  notes: Believed Purcell limited.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [Alice, 8]
+  - [Bob, 12]
+  method: text
+  data_location: Methods section 1
+  notes: Ramsey coherence times with the JPC off. With the JPC pump on, T2 fell to 3 us.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 5.238]
+  - [Bob, 6.304]
+  method: text
+  data_location: Methods section 1
+  notes: Zero-photon qubit frequencies.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, -220]
+  - [Bob, -200]
+  method: text
+  data_location: Methods section 1, Eq. (1)
+  notes: Printed as alpha/2pi = 220 and 200 MHz, with the Hamiltonian term -alpha (a^dag a)^2 / 2, which makes f12 - f01
+    negative. The minus sign comes from Eq. (1).
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 6.5]
+  - [Bob, 5.9]
+  method: text
+  data_location: Methods section 1, Eq. (1)
+  notes: Eq. (1) writes the coupling as -chi a^dag a c^dag c, so chi is the full cavity shift per qubit excitation, stored
+    as two_chi. Magnitudes as printed (the cavity frequency drops by chi when a qubit is excited).
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: Rn
+  unit: kOhm
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 7.5]
+  - [Bob, 5.6]
+  method: text
+  data_location: Methods section 1
+  notes: Room-temperature junction resistances, given as design targets.
+pending_figures:
+- {figure: Fig. 2c, what: Bell-state fidelity against stabilization time up to 500 us}
+- {figure: Extended Data Fig. 3, what: Tomography fidelity of 36 two-qubit Clifford states}
+- {figure: Extended Data Fig. 4, what: Simulated and measured fidelity against stabilization time}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Oxford Triton200
+  base_temperature_mK: 20
+  shielding: [superconducting_shield, mu_metal]
+  data_location: Methods sections 1 and 3, Extended Data Fig. 1
+  details: Cryogen-free dilution refrigerator with the base stage below 20 mK (figure label 20 mK). Cavity and JPC each in
+    aluminum plus Amumetal A4K mu-metal shields. The 0.6 K stage is taken as the still. Reflective 12 GHz low-pass and
+    home-made Eccosorb filters are drawn as one LP and Eccosorb box on each line. The JPC gives 20 dB reflected gain in a 6
+    MHz bandwidth and a 6 dB noise rise. A separate input line with the same attenuation feeds the JPC through the first
+    circulator for tuning.
+  lines:
+  - role: input
+    label: input to cavity
+    parts:
+    - {stage: 4K, part: attenuator, dB: 30, details: Drawn at 3 K}
+    - {stage: still, part: attenuator, dB: 10, details: Drawn at 0.6 K}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter, details: Home-made Eccosorb filter}
+  - role: other
+    label: input for JPC tuning
+    parts:
+    - {stage: 4K, part: attenuator, dB: 30, details: Drawn at 3 K}
+    - {stage: still, part: attenuator, dB: 10, details: Drawn at 0.6 K}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter}
+  - role: pump
+    label: pump input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 30, details: Drawn at 3 K}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: circulator, count: 2, model: Quinstar CTH1409}
+    - {stage: mxc, part: jpa, gain_dB: 20, details: 'Josephson parametric converter in reflection, idler on a 50 Ohm load'}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: isolator, count: 2, model: Quinstar CWJ1019K}
+    - {stage: 4K, part: hemt, gain_dB: 40, model: Low Noise Factory LNF-LNC7 10A, details: At the 3 K stage}

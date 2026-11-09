@@ -1,0 +1,339 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: anferov2024millimeter
+institution: Stanford University and University of Chicago
+key_variable: Millimeter-wave (72 GHz) transmon with a Nb trilayer junction operated at 0.87 K
+curation:
+  source_read: arXiv v2 full text (19 pages, main text and Appendices A to H), downloaded from arxiv.org
+    (anferov_2411.11170v2.pdf, sha256 1f120d96). Table I, Table II, Fig. 1 and Fig. 6 rendered and checked. Record re-checked against the paper by a second worker.
+  source_version: arXiv:2411.11170v2
+  tier: B
+  curated_by: Claude (intake labs batch 11)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire, 100 um
+  junction_stack: Nb/Al/AlOx/Al/Nb
+  junction_method: trilayer
+  freq_GHz_min: 72.137
+  freq_GHz_max: 72.137
+  n_devices: 1
+  notes: One millimeter-wave transmon (the paper's qubit 2) on a chip that carries several qubit and readout-resonator
+    pairs coupled to one tapered finline structure (Fig. 1c). Two-tone spectroscopy was done on every pair but all stored
+    values are for qubit 2, which had the narrowest linewidth within the 70 to 85 GHz range of the pulsed hardware
+    (Appendix D2). The junction has a nominal area of 0.56 um2 (sub-device attribute) and about 45 fF of its own
+    capacitance, shunted by a simulated 39 fF capacitor (Table I, CQ sim). The paper also gives a qubit-resonator
+    detuning of -19.0143 GHz, a dressed-minus-bare resonator shift g2/Delta of -19.44 MHz, a junction plasma frequency
+    estimate of about 99 GHz and a pure dephasing time T_phi of 38.90 ns computed from T1 and T2*, which have no
+    vocabulary quantity. The chip was measured about a year earlier, re-etched for 15 s in ammonium fluoride and acetic
+    acid, then remounted for the measurements stored here, which moved the qubit frequencies down by about 8 GHz
+    (Fig. 10 caption, Appendix A).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: single_pad
+    readout: planar_resonator
+    purcell_filter: false
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: inline_transmission
+    drive_line: through_feedline
+    flux_bias: none
+    ground_connection: grounded
+    qubits_per_resonator: 1
+    coupler: none
+    regime: Millimeter-wave transmon, f01 72 GHz, operated at 0.87 K in a 4He adsorption refrigerator
+    details: A single 150 um wide pad (purple in Fig. 1b) in a ground-plane cutout with the trilayer junction at its
+      edge to ground, capacitively coupled to the capacitor electrode (green in Fig. 1b) of a lumped-element millimeter-wave resonator with a
+      meander inductor. The resonator couples inductively to an on-chip slotline fed by a tapered finline transition from
+      WR-10 copper waveguide, measured in transmission (S21). Qubit drive and readout both enter through the same
+      waveguide feed. The taper reflects some signal near the qubit frequency and acts as a mild band-pass Purcell filter,
+      but there is no separate filter element (Appendix H1).
+    data_location: Sec. II, Fig. 1b-e, Table I, Appendix H1 (circuit fields from Fig. 1b and Fig. 1e)
+  fabrication:
+    data_location: Appendix A (Device Fabrication), Fig. 5, Table II
+    facility: Pritzker Nanofabrication Facility (University of Chicago) and Stanford Nano Shared Facilities
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 100
+      preparation: [solvent_clean, anneal, solvent_clean, piranha, in_situ_bake]
+      anneal_C: 1100
+      details: Ultrasonic clean in toluene, acetone, methanol and isopropanol, 2 h anneal at 1100 C in nitrogen (which
+        the authors later found damages sapphire), second solvent clean, 2 min piranha at 40 C, then a dehydration bake
+        above 200 C for 1 h under vacuum in the evaporator. Once the pressure is below 5e-8 mbar, titanium is evaporated to
+        lower it further.
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      thickness_nm: 80
+      vendor_or_tool: Plassys MEB550S
+      details: The circuit is a Nb/Al/AlOx/Al/Nb trilayer (80 nm Nb, 8 nm Al at 10 degrees, oxidation, 3 nm Al, 150 nm
+        Nb, deposited while rotating) covered by a 160 nm Nb wiring layer deposited after a 5 min Ar ion clean. Thickness
+        here is the bottom trilayer electrode. The trilayer top is oxidized at 3 mbar for 30 s (gas not restated), and the wiring
+        layer is passivated in 15 percent O2 in Ar at 3 mbar for 30 s.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: 1 um AZ MiR 703 exposed at 375 nm on a Heidelberg MLA150, trilayer etched in a Cl2/BCl3/Ar ICP-RIE (Etch 1
+        of Table II, Apex SLR), quenched in DI water, resist stripped in 80 C NMP. The wiring layer and the rest of the
+        circuit are etched with a fluorine ICP-RIE (Etch 3 of Table II, Ar/CHF3/SF6/O2, no CF4) selective against Al. Wafers were mounted on
+        a Si handle wafer during processing.
+    junction:
+      stack: Nb/Al/AlOx/Al/Nb
+      method: trilayer
+      lithography: laser_direct_write
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550S
+      ion_clean: true
+      oxidation: 15 percent O2 in Ar at 3 mbar for 3 min, after a 10 s 15 mA 400 V Ar ion etch of the 8 nm Al
+      details: Process adapted from the group's earlier optically defined Nb trilayer junction work (Ref. 59) for thin
+        sapphire. A self-aligned SiO2 sacrificial spacer grown by HDPCVD at 90 C (SiH4, O2, Ar plasma) and etched
+        anisotropically with fluorine chemistry (Etch 2) lets the Nb wiring layer contact only the top of the trilayer.
+        The junction is defined where the wiring-layer etch overlaps the bottom electrode. Nominal area 0.56 um2,
+        Jc 1.43 kA/cm2. The authors avoid heating the junction after the trilayer because heating above about 100 C lowers
+        Jc, which is why the spacer is grown at 90 C. A handle-wafer resist cure at 115 C still precedes the trilayer etch.
+    post_treatment:
+      steps: [solvent_clean, other]
+      details: After dicing into 2.2 x 3.2 mm chips, resist removed in 80 C NMP, ultrasonic acetone and isopropanol clean,
+        then a 10 s etch in ammonium fluoride and acetic acid (AlPAD Etch 639) to dissolve the residual SiO2 spacer,
+        quenched in DI water and dried from isopropanol. Chips were cooled down within a couple of hours to limit NbOx
+        regrowth. After about a year of measurements the chip was re-etched for a further 15 s and remounted with fresh
+        indium. Cross-sectional STEM and EDS (Fig. 15) show the spacer only about half removed, Si-rich residue under the
+        wiring layer, Nb oxide near the junction edges where the Al was dissolved, and fractures in the wiring layer.
+    packaging:
+      enclosure: Copper WR-10 waveguide mount with a tapered finline transition, chip held with indium
+      enclosure_material: cu
+      magnetic_shield: true
+      details: The chip sits between the top and bottom copper halves of the tapered coupling structure (Fig. 1d),
+        which also provides the ground plane. Mount thermalized to the 1 K stage with copper mounts, inside a single-layer
+        mu-metal shield. Parasitic modes near 100 GHz from the indium mounting regions vary between samples.
+  sub_devices:
+  - label: Q2
+    attributes: {geometry: single_pad, junction_area_um2: 0.56, mode_freq_GHz: 72.137}
+    notes: Nominal (designed) junction area from Table I.
+measurements:
+- device: D1
+  quantity: T1
+  value: 15.849
+  unit: ns
+  statistic: single
+  data_location: Abstract, Sec. V, Fig. 4a caption
+  labels: [Q2]
+  conditions: {temperature_mK: 870, freq_GHz: 72.137}
+  notes: Exponential fit of the normalized excited-state population against delay after a 2 ns pi pulse. The abstract
+    rounds it to 15.8 ns. Sample temperature 0.87 K.
+- device: D1
+  quantity: T2R
+  value: 17.466
+  unit: ns
+  statistic: single
+  data_location: Abstract, Sec. V, Fig. 4b caption
+  labels: [Q2]
+  conditions: {temperature_mK: 870, freq_GHz: 72.137}
+  notes: Ramsey fringe with two half-amplitude pulses and a 320 MHz phase advance, reduced contrast because the pulses
+    are comparable to the coherence time. The abstract rounds it to 17.4 ns. The authors derive a pure dephasing time of
+    38.90 ns from this and T1.
+- device: D1
+  quantity: Q
+  value: 7180
+  unit: '1'
+  statistic: single
+  data_location: Sec. V
+  labels: [Q2]
+  conditions: {temperature_mK: 870, freq_GHz: 72.137}
+  notes: The authors' Q1 = omega_Q T1 from the measured T1, printed as 7.18e3.
+- device: D1
+  quantity: T2
+  value: 20.9
+  unit: ns
+  statistic: fit_parameter
+  data_location: Appendix F, Fig. 12
+  labels: [Q2]
+  conditions: {temperature_mK: 870, freq_GHz: 72.137}
+  notes: Dephasing time from the intercept of the squared spectroscopic linewidth against qubit drive photon number
+    (power broadening), not a time-domain protocol. Sec. III quotes it as dephasing on the order of 20 ns.
+- device: D1
+  quantity: T1
+  value: 47.3
+  unit: ns
+  statistic: fit_parameter
+  data_location: Appendix F, Fig. 12
+  labels: [Q2]
+  conditions: {temperature_mK: 870, freq_GHz: 72.137}
+  notes: Relaxation time from the slope of the power-broadening fit, which the authors call significantly less accurate
+    than the intercept because it needs the drive power calibration. The time-domain T1 is 15.849 ns.
+- device: D1
+  quantity: P_excited
+  value: 6.33
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Fig. 2 caption
+  labels: [Q2]
+  conditions: {temperature_mK: 870, freq_GHz: 72.137}
+  notes: Upper bound on the excited-state population from the amplitude ratio of the f01 and f12 spectroscopy features
+    at low power.
+- device: D1
+  quantity: T_eff
+  value: 1287
+  unit: mK
+  statistic: bound
+  qualifier: '<'
+  data_location: Fig. 2 caption
+  labels: [Q2]
+  conditions: {temperature_mK: 870, freq_GHz: 72.137}
+  notes: Qubit temperature bound that follows from the population bound, with the sample at 0.87 K.
+- device: D1
+  quantity: f01
+  value: 72.137
+  unit: GHz
+  statistic: single
+  data_location: Table I, Sec. III
+  labels: [Q2]
+  conditions: {temperature_mK: 870}
+  notes: Bare qubit frequency from low-power two-tone spectroscopy. Pulsed Rabi measurements find the optimum a little
+    lower because of an ac Stark shift from local-oscillator leakage (Appendix G).
+- device: D1
+  quantity: EC
+  value: 228
+  unit: MHz
+  statistic: single
+  data_location: Table I, Sec. III
+  labels: [Q2]
+  notes: Charging energy EC/2pi read from the 228 MHz spacing of the f01, f02/2 and f12 spectroscopy features.
+- device: D1
+  quantity: anharmonicity
+  value: -228
+  unit: MHz
+  statistic: single
+  qualifier: '~'
+  data_location: Sec. III, Fig. 2 caption
+  labels: [Q2]
+  notes: The paper defines alpha = f12 - f01 and says the 228 MHz spacing is approximately EC, which sets the
+    anharmonicity. The Fig. 2 caption gives (f01 - f12)/2 = 114 MHz, so f12 lies below f01 and the sign is negative. The
+    paper prints the magnitude, not a signed value, so this stays approximate.
+- device: D1
+  quantity: EJ
+  value: 2871
+  unit: GHz
+  statistic: single
+  data_location: Table I
+  labels: [Q2]
+  notes: EJ/2pi printed as 2.871 THz, written here in GHz (a unit prefix change only).
+- device: D1
+  quantity: Jc
+  value: 1430
+  unit: A/cm2
+  statistic: single
+  data_location: Table I, Sec. II
+  labels: [Q2]
+  notes: Printed as 1.43 kA/cm2 in Table I (1.4 in the text), written here in A/cm2 (a unit prefix change only).
+- device: D1
+  quantity: f_readout
+  value: 91.151
+  unit: GHz
+  statistic: single
+  data_location: Table I, Fig. 1e
+  labels: [Q2]
+  notes: Readout resonator frequency omega_RR/2pi of the lumped-element resonator read out at low power. Table I also
+    gives the dressed-minus-bare shift g2/Delta as -19.44 MHz.
+- device: D1
+  quantity: kappa
+  value: 84.281
+  unit: MHz
+  statistic: single
+  data_location: Table I
+  labels: [Q2]
+  notes: Readout resonator linewidth gamma_RR/2pi.
+- device: D1
+  quantity: g_qr
+  value: 607.979
+  unit: MHz
+  statistic: single
+  data_location: Table I, Sec. III
+  labels: [Q2]
+  notes: Bare qubit-resonator coupling from the dressed-to-bare resonator shift and the detuning, consistent with
+    simulations. The text rounds it to 607.9 MHz.
+- device: D1
+  quantity: chi
+  value: -0.230
+  unit: MHz
+  statistic: single
+  data_location: Table I, Appendix E
+  labels: [Q2]
+  notes: Dispersive shift chi/2pi as printed. The paper gives no Hamiltonian. Its value matches the transmon formula
+    g2 alpha / (Delta (Delta + alpha)) with the Table I g, Delta and EC, which is the half-shift convention, but
+    Eq. E1 of Appendix E uses the same symbol for the qubit frequency shift per readout photon, so a reviewer should
+    settle whether this is chi or two_chi.
+- device: D1
+  quantity: f_readout
+  value: 90
+  unit: GHz
+  statistic: min
+  data_location: Appendix D1, Fig. 9
+  notes: Low end of the readout resonator frequencies of all the qubit-resonator pairs on the chip.
+- device: D1
+  quantity: f_readout
+  value: 98
+  unit: GHz
+  statistic: max
+  data_location: Appendix D1, Fig. 9
+  notes: High end of the readout resonator frequencies of all the qubit-resonator pairs on the chip.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Custom-built 4He adsorption refrigerator (charcoal adsorption pump, liquid 4He reservoir)
+  base_temperature_mK: 860
+  shielding: [mu_metal]
+  data_location: Appendix B, Fig. 6
+  details: Base temperature 0.86 K with a 3 h hold time, the sample stabilized within 10 mK of base and measured at
+    0.87 K. The fridge has a 4 K stage and a variable 1 K stage and no dilution unit, so the 1 K stage parts are
+    stored under the still stage here (about 1 K) and the parts inside the magnetic shield (the input attenuator and the
+    sample mount, green region of Fig. 6) under sample. Millimeter-wave
+    signals are generated at room temperature by x6 multipliers (continuous) or a mixer-multiplier (pulsed) from a
+    Keysight N5242A network analyzer, a SignalCore SC2252A generator and a Tektronix 70001A AWG, with Sage
+    voltage-controlled and manual attenuators. Signals travel down 1 mm stainless steel and beryllium copper coaxial cables (38.6 to 49.8 dB
+    combined cable and converter loss in W band, 40-50 dB in Fig. 6) through custom Anritsu W102F hermetic connectors, and are converted
+    back to WR-10 waveguide at the 1 K stage. The 20 dB cryogenic directional coupler on the output is meant for
+    reflection measurements and was not used here, its coupled port blocked with an isolator that Fig. 6 connects to a third hermetic connector. Faraday
+    isolators block thermal radiation on the output side. The output is downconverted and amplified at room temperature.
+  lines:
+  - role: input
+    label: Input (readout and qubit pulses)
+    parts:
+    - {stage: room_temperature, part: other, dB: 10, model: Custom Anritsu W102F, details: 'Hermetic connector drawn with a 10 dB label in Fig. 6, the figure does not say what the 10 dB is'}
+    - {stage: sample, part: attenuator, dB: 20, model: Quinstar QCX-W20, details: 'Cryogenic WR-10 attenuator inside the magnetic shield, anchored to
+        the 1 K stage with copper mounts'}
+  - role: output
+    label: Output
+    parts:
+    - {stage: still, part: directional_coupler, dB: 20, model: Quinstar QJR-W20R0ZCT, details: 'At the 1 K stage outside the magnetic
+        shield, through port used, coupled port blocked with an isolator'}
+    - {stage: still, part: isolator, model: Millitech WBI-IO-REC00, details: Faraday isolator at the 1 K stage}
+    - {stage: 4K, part: amplifier, gain_dB: 21, model: LNF-LNC65-115WB, details: 'Low noise amplifier, the paper does not call it a HEMT'}
+    - {stage: 4K, part: isolator, model: MicroHarmonics FR100CM2, details: Faraday isolator above the amplifier}
+    - {stage: room_temperature, part: other, dB: 10, model: Custom Anritsu W102F, details: 'Hermetic connector drawn with a 10 dB label in Fig. 6, the figure does not say what the 10 dB is'}
+resources:
+- id: R1
+  kind: raw_data
+  availability: open
+  url: https://doi.org/10.5281/zenodo.15260934
+  license: not_stated
+  description: Source data for the manuscript on Zenodo, cited as Ref. 87.
+  data_location: Reference 87
+pending_figures:
+- {figure: Fig. 2a, what: Readout resonator transmission against frequency and incident power, dressed to bare shift}
+- {figure: Fig. 2b-c, what: Two-tone qubit spectroscopy against probe power showing f01, f02/2 and f12}
+- {figure: Fig. 3b-c, what: Rabi oscillations against pulse frequency, length and amplitude}
+- {figure: Fig. 4a, what: Excited-state population decay giving T1 = 15.849 ns}
+- {figure: Fig. 4b, what: Ramsey fringe giving T2* = 17.466 ns}
+- {figure: Fig. 9, what: De-embedded transmission through the chip from 70 to 110 GHz with readout resonator dips}
+- {figure: Fig. 10, what: Broadband two-tone spectra before and after the re-etch, qubit frequency shift of about 8 GHz}
+- {figure: Fig. 11, what: Qubit frequency against readout photon number (ac Stark shift) for the chi and power calibration}
+- {figure: Fig. 12b-c, what: Squared spectroscopic linewidth against qubit drive photon number (power broadening)}
+- {figure: Fig. 14, what: Simulated Purcell limit against qubit frequency for the taper structure}

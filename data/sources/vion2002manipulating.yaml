@@ -1,0 +1,69 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: vion2002manipulating
+institution: CEA-Saclay
+key_variable: First quantronium, a split Cooper pair box operated at a double sweet spot with switching-junction readout
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org (sha256 6ccf1ac9, 5 pages, stamp arXiv:cond-mat/0205343v2), full
+    text and Figs. 1 to 3; no supplement in this version
+  source_version: arXiv:cond-mat/0205343v2
+  tier: B
+  curated_by: Claude (intake labs resume 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al (only aluminum evaporation is stated)
+  freq_GHz_min: 16.4635
+  freq_GHz_max: 16.4635
+  n_devices: 1
+  notes: One quantronium, a Cooper pair box split into two nominally equal small junctions that close a loop with a much
+    larger readout junction (EJ0 about 20 EJ) shunted by a capacitor. Stored as type other because the device vocabulary
+    has no charge qubit or quantronium type. Operated at the double sweet spot Ng = 0.5, zero reduced flux and zero bias
+    current. Spectroscopy fits give EJ = 0.865 kB K and EJ/ECP = 1.27, where ECP is the Cooper-pair charging energy
+    (2e)^2/2C, four times the usual EC, so neither is stored as EJ or EJ_EC. The paper quotes a coherence quality factor
+    Q_phi = pi nu01 T_phi of about 25000, which is not the vocabulary Q (2 pi f T1) and is left out. The optimal-point
+    line has a 0.8 MHz FWHM. Readout efficiency was 0.6 against an expected 0.95, which the authors trace to poor
+    thermalization of the last bias-line filter. Charge and phase noise of rms 0.004 and 0.002 explain the linewidth away
+    from the optimal point.
+  fabrication:
+    data_location: Main text, paragraph after the readout description, Fig. 1B
+    junction:
+      lithography: ebeam
+      deposition: other
+      details: Standard e-beam lithography and aluminum evaporation (evaporator type, bridge geometry and oxidation not
+        stated). The substrate is not stated.
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.8
+  unit: us
+  statistic: single
+  data_location: Main text p. 3, spectroscopy paragraph
+  conditions: {temperature_mK: 15, freq_GHz: 16.4635}
+  notes: Decay of the spectroscopy peak height with the delay between the end of the microwave irradiation and the readout
+    pulse, at the optimal working point. A circuit model of the bias circuitry alone predicts about 10 us.
+- device: D1
+  quantity: T2R
+  value: 0.5
+  unit: us
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 3B caption and main text p. 4
+  conditions: {temperature_mK: 15, freq_GHz: 16.4635}
+  notes: The paper's T_phi from an exponentially damped sinusoid fit to Ramsey fringes at 20.6 MHz detuning (caption gives
+    0.50 us, the text about 0.50 us). Acquisition took 5 min.
+- device: D1
+  quantity: f01
+  value: 16463.5
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Fig. 2 caption (inset)
+  conditions: {temperature_mK: 15, flux_Phi0: sweet_spot}
+  notes: Centre of a Lorentzian fit to the line at the optimal working point (Ng = 0.5, zero flux), FWHM 0.8 MHz.
+pending_figures:
+- {figure: Fig. 2B, what: "Measured transition frequency against gate charge at zero flux and against flux at Ng = 0.5, with the line shape at the optimal point"}
+- {figure: Fig. 3A, what: "Rabi oscillations of the switching probability and Rabi frequency against microwave amplitude"}
+- {figure: Fig. 3B, what: "Ramsey fringes of the switching probability against pulse separation"}

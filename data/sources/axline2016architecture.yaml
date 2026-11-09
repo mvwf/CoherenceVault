@@ -1,0 +1,727 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: axline2016architecture
+institution: Yale University
+key_variable: Coaxial-line (coax-line) package, chip-based stripline resonators and transmons in a seamless Al waveguide
+  enclosure, alone, with a 3D stub cavity, and as a four-element module
+curation:
+  source_read: arXiv PDF v1 (the only arXiv version, titled "A coaxial line architecture for integrating and scaling 3D
+    cQED systems"), full text and supplementary material, Tables S1 to S3 rendered and checked. Downloaded from arXiv into
+    the worker scratch folder (sha256 5b069323), library not reachable
+  source_version: arXiv:1604.06514v1
+  tier: B
+  curated_by: Claude (intake labs resume 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_stripline
+  architecture: 3D coax-line, lambda/2 stripline on a sapphire chip inside a seamless circular Al waveguide
+  base_metal: Al
+  substrate: c-plane EFG sapphire
+  notes: Stripline resonators without qubits, measured in waveguide enclosures of about 1 to 6 mm diameter (nearly 100
+    resonator and qubit devices in the loss study). The best Qi of 8.0e6 came from a resonator with a wider than nominal
+    stripline. Fig. 2c shows the fundamental at 7.7 GHz and the lambda mode at 15.5 GHz for one device, with more than 60
+    dB isolation of the fundamental and no other modes. Simulated seam loss bounds Qi above 1e8 for designs 7 mm from the
+    waveguide end. Supplement Table S3 lists participation ratios and Qmaterial bounds (for example sapphire p 0.4 to 0.5,
+    stripline kinetic inductance fraction 1e-3 to 4e-3, enclosure 1e-6 to 1e-5), not stored. In a non-standard test with
+    two striplines on one substrate the mode with the higher sapphire participation had about 50 percent higher Qi.
+  resonator:
+    kind: stripline
+    feedline_coupling: pin
+    port: hanger
+    details: Half-wave quasi-stripline resonator patterned near the centre of a chip suspended in a seamless circular
+      waveguide (cutoff typically 40 GHz) that acts as ground, clamped at both ends with indium wire. Coupling pins sit
+      recessed in two smaller sub-cutoff waveguides above the stripline ends, and the pin depth sets Qc exponentially. Most
+      resonators were measured feedline-coupled (a tee in the line connected to one pin), some in symmetric transmission.
+      Resonator length 12 mm in the Qc study.
+    data_location: Main text Sec. II, Fig. 1a,b, Fig. 2b caption, Supplement S2
+  fabrication:
+    data_location: Supplement S1
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: EFG
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 80
+      details: Evaporated aluminum, e-beam evaporation and no substrate anneal as stated in the main text comparison.
+    patterning:
+      lithography: contact_optical
+      etch: liftoff
+      details: Photolithography and lift-off. The optical tool is not named, contact_optical is the generic choice.
+    packaging:
+      enclosure: Seamless circular waveguide machined from 99.995 percent Al, chemically etched for 4 h in Transene Aluminum
+        Etchant A, the chip held by clamps at each end with indium wire
+      enclosure_material: al
+- id: D2
+  type: transmon
+  architecture: 3D coax-line, transmon and stripline readout resonator on one chip
+  base_metal: Al
+  substrate: c-plane EFG sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle
+  freq_GHz_min: 5.4419
+  freq_GHz_max: 5.4419
+  notes: Transmon patterned next to a stripline readout resonator, controlled through a weakly coupled port and read out
+    through the resonator and a strongly coupled port. The paper gives a range of 30 to 80 us for these qubits and full
+    parameters (Table S1) for the characteristic device of Fig. 3a. Table S1 also lists kappa_q/2pi 1.4e-2 MHz measured
+    (3.6e-5 MHz simulated, the Purcell limit), not stored because Q-Vault has no qubit linewidth quantity and the measured
+    value does not match the stated T1. Qubit to stripline coupling g was varied with the end-to-end gap z (Fig. 3b), with
+    an attenuation length of about 1.02 mm.
+  qubit:
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: stripline
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    details: Qubit and lambda/2 stripline on the same chip in the coax-line enclosure, coupling set lithographically by
+      the end-to-end gap z. Measured in transmission with a weakly coupled input pin and a strongly coupled output pin.
+      Single junction from the supplement's reference to the oxidation of the Josephson junction.
+    data_location: Main text Sec. II, Fig. 3b inset, Supplement S2 and S3
+  fabrication:
+    data_location: Supplement S1
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: EFG
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: Resonators on qubit chips were made in the same e-beam step as the junctions.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      details: Bridge-free double-angle evaporation and lift-off (Lecocq et al. reference).
+    packaging:
+      enclosure: Seamless circular Al waveguide (99.995 percent Al, etched 4 h in Transene Aluminum Etchant A)
+      enclosure_material: al
+- id: D3
+  type: cavity_3d
+  architecture: 3D coaxial stub cavity integrated with the coax-line qubit and stripline
+  base_metal: Al
+  n_devices: 1
+  notes: Seamless coaxial stub cavity (Reagor et al. reference) joined to a coax-line enclosure, with the transmon of D4
+    bridging the two. The paper states that the stub cavity T1 does not drop when a qubit is added.
+  resonator:
+    kind: coaxial_quarter_wave
+    details: 3D coaxial stub cavity sharing one seamless package with the coax-line chip, coupled to the qubit through the
+      qubit's antenna pads, with the coupling set by antenna geometry and chip position.
+    data_location: Main text Sec. III, Fig. 4a
+  fabrication:
+    data_location: Supplement S1, main text Sec. III
+    packaging:
+      enclosure: Single seamless package holding the coax-line waveguide and the stub cavity
+      enclosure_material: al
+- id: D4
+  type: transmon
+  architecture: 3D, coax-line transmon whose pads straddle the waveguide and a coaxial stub cavity
+  base_metal: Al
+  substrate: c-plane EFG sapphire
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  notes: Transmon of the combined chip and 3D cavity system of Fig. 4a,b. Frequencies are not given.
+  qubit:
+    capacitor_geometry: 3d_antenna
+    readout: planar_resonator
+    readout_resonator: stripline
+    details: The antenna pads bridge the coax-line qubit and stripline system and the stub cavity (Fig. 4a).
+    data_location: Main text Sec. III, Fig. 4a
+  fabrication:
+    data_location: Supplement S1
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: EFG
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+- id: D5
+  type: transmon
+  architecture: 3D coax-line four-element module (qubit, readout stripline, Purcell filter stripline, storage stripline)
+  base_metal: Al
+  substrate: c-plane EFG sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle
+  freq_GHz_min: 5.2698
+  freq_GHz_max: 5.6728
+  n_devices: 13
+  labels: [1A, 1C, 2B, 2C, 3A, 3B, 3C, 4A, 4B, 4C, 5A, 5B, 5C]
+  notes: Separate non-interacting modules of the Fig. 4c type, several per package, sharing a feedline for multiplexed
+    readout. Table S2 coherence values are averages over several hours with a typical spread of about 10 us. The paper
+    notes that a lower readout Qc (higher kappa_r) goes with a shorter storage T1, consistent with a Purcell limit.
+  qubit:
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: stripline
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    feedline_coupling: pin
+    readout_port: hanger
+    details: Qubit, readout stripline, a stripline band-pass Purcell filter and a high-Q stripline storage resonator on one
+      chip, read through a single pin coupler in the feedline-coupled configuration.
+    data_location: Main text Sec. III, Fig. 4c, Supplement S3
+  fabrication:
+    data_location: Supplement S1
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: EFG
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+    packaging:
+      enclosure: Seamless circular Al waveguide, several modules per package
+      enclosure_material: al
+- id: D6
+  type: resonator_stripline
+  architecture: 3D coax-line, high-Q stripline storage resonator of the four-element module
+  base_metal: Al
+  substrate: c-plane EFG sapphire
+  freq_GHz_min: 6.990
+  freq_GHz_max: 7.2280
+  n_devices: 13
+  labels: [1A, 1C, 2B, 2C, 3A, 3B, 3C, 4A, 4B, 4C, 5A, 5B, 5C]
+  notes: Storage stripline of each module of D5, labels as the qubit labels of Table S2. Not driven through a feedline of
+    its own, it is reached through the qubit.
+  resonator:
+    kind: stripline
+    details: High-Q stripline storage resonator on the module chip, coupled to the qubit.
+    data_location: Main text Sec. III, Fig. 4c
+  fabrication:
+    data_location: Supplement S1
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: EFG
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 8.0e+6
+  unit: '1'
+  statistic: best
+  uncertainty: 0.5e+6
+  data_location: Main text Sec. II, Supplement S4
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Highest internal Q at single-photon power, from a resonator with a wider than nominal stripline (left out of Fig. S1).
+- device: D1
+  quantity: Qi_SP
+  value: 5.98e+6
+  unit: '1'
+  statistic: single
+  uncertainty: 0.07e+6
+  data_location: Fig. 2a caption
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Representative resonator of Fig. 2a at mean photon number about 1, where the caption says unsaturated defects give
+    30 to 50 percent lower Q than at higher power.
+- device: D1
+  quantity: Qc
+  value: 4.27e+6
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.07e+6
+  data_location: Fig. 2a caption
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Coupling Q from the same fit as the representative Qi of 5.98e6.
+- device: D1
+  quantity: Qc
+  value: 1.0e+9
+  unit: '1'
+  statistic: max
+  data_location: Main text Sec. II, Fig. 2b caption
+  notes: Highest coupling Q measured with recessed pins, above which the signal to noise limits the measurement.
+- device: D1
+  quantity: Qi_SP
+  value: 1.0e+6
+  unit: '1'
+  statistic: min
+  qualifier: '~'
+  data_location: Supplement S4
+  notes: Lower end of the best internal Q per waveguide diameter, which rises from about 1 to 8 million as the diameter grows
+    and peaks at 4 mm (Fig. S1b).
+- device: D2
+  quantity: T1
+  value: 69.9
+  unit: us
+  statistic: single
+  uncertainty: 0.5
+  data_location: Fig. 3a, Table S1
+  conditions: {freq_GHz: 5.4419, temperature_mK: 20}
+  notes: Characteristic coax-line qubit and stripline device.
+- device: D2
+  quantity: T2R
+  value: 21.4
+  unit: us
+  statistic: single
+  uncertainty: 0.5
+  data_location: Fig. 3a inset, Table S1
+  conditions: {freq_GHz: 5.4419, temperature_mK: 20}
+  notes: Detuned Ramsey T2*.
+- device: D2
+  quantity: T2E
+  value: 29.2
+  unit: us
+  statistic: single
+  data_location: Table S1
+  conditions: {freq_GHz: 5.4419, temperature_mK: 20}
+  notes: Table S1 lists it as T2 next to T2*. The paper uses T2 for the Hahn echo time in Sec. III, so it is stored as T2E.
+- device: D2
+  quantity: T1
+  value: 30
+  unit: us
+  statistic: min
+  data_location: Main text Sec. II
+  notes: Lower end of the 30 to 80 us lifetimes of the qubit and stripline devices.
+- device: D2
+  quantity: T1
+  value: 80
+  unit: us
+  statistic: max
+  data_location: Main text Sec. II
+  notes: Upper end of the 30 to 80 us range.
+- device: D2
+  quantity: Q
+  value: 3.0e+6
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Main text Sec. II
+  notes: The paper states the qubit lifetimes correspond to quality factors of at most 3 million.
+- device: D2
+  quantity: f01
+  value: 5441.9
+  unit: MHz
+  statistic: single
+  data_location: Table S1
+  notes: Measured. HFSS simulation gave 5828.3 MHz, the difference attributed to junction aging between the room temperature
+    resistance measurement and cooldown.
+- device: D2
+  quantity: f_readout
+  value: 9269.5
+  unit: MHz
+  statistic: single
+  data_location: Table S1
+  notes: Stripline readout resonator. Simulation 9338.0 MHz.
+- device: D2
+  quantity: two_chi
+  value: -2.31
+  unit: MHz
+  statistic: single
+  data_location: Table S1
+  notes: chi_qr/2pi as measured (simulation -2.74 MHz). Stored as two_chi because the paper relates its chi to an effective
+    coupling by chi = 2 g^2/Delta, the full dispersive shift in the two-level limit. Reviewer please confirm.
+- device: D2
+  quantity: anharmonicity
+  value: -238.5
+  unit: MHz
+  statistic: single
+  data_location: Table S1
+  notes: chi_qq/2pi, the qubit self-Kerr, which the main text calls the anharmonicity. Simulation -236.9 MHz.
+- device: D2
+  quantity: kappa
+  value: 3.7e-3
+  unit: MHz
+  statistic: single
+  data_location: Table S1
+  notes: kappa_r/2pi of the readout stripline, printed in MHz.
+- device: D2
+  quantity: P_excited
+  value: 2
+  unit: percent
+  statistic: single
+  data_location: Table S1
+  notes: Excited state population p_e.
+- device: D3
+  quantity: T1
+  value: 2.80
+  unit: ms
+  statistic: single
+  uncertainty: 0.05
+  data_location: Main text Sec. III, Fig. 4b
+  notes: Stub cavity single-photon lifetime with the qubit in place.
+- device: D3
+  quantity: T2R
+  value: 1.5
+  unit: ms
+  statistic: single
+  data_location: Main text Sec. III
+  notes: Cavity T2* for the one-photon Fock state.
+- device: D4
+  quantity: T1
+  value: 110
+  unit: us
+  statistic: single
+  data_location: Main text Sec. III
+  notes: Qubit of the combined coax-line and stub cavity system.
+- device: D4
+  quantity: T2R
+  value: 40
+  unit: us
+  statistic: single
+  data_location: Main text Sec. III
+  notes: Ramsey T2* of the same qubit.
+- device: D5
+  quantity: T1
+  value: 60
+  unit: us
+  statistic: best
+  qualifier: '~'
+  data_location: Main text Sec. III
+  notes: Best qubit T1 stated for the four-element modules. Table S2 lists higher time averages (up to 72 us) and a highest
+    individual value of 85 us.
+- device: D5
+  quantity: T2R
+  value: 50
+  unit: us
+  statistic: best
+  qualifier: '~'
+  data_location: Main text Sec. III
+- device: D5
+  quantity: T2E
+  value: 60
+  unit: us
+  statistic: best
+  qualifier: '~'
+  data_location: Main text Sec. III
+  notes: Hahn echo decay time, which the paper writes as T2.
+- device: D5
+  quantity: T1
+  value: 85
+  unit: us
+  statistic: max_single
+  data_location: Table S2 caption
+  notes: Highest individual T1 over the modules, device not named.
+- device: D5
+  quantity: T2R
+  value: 67
+  unit: us
+  statistic: max_single
+  data_location: Table S2 caption
+- device: D5
+  quantity: T2E
+  value: 80
+  unit: us
+  statistic: max_single
+  data_location: Table S2 caption
+  notes: Highest individual Hahn echo time (T2 in the paper).
+- device: D6
+  quantity: T1
+  value: 250
+  unit: us
+  statistic: best
+  labels: [3C]
+  data_location: Main text Sec. III, Table S2 (3C)
+  notes: Best stripline storage resonator of the four-element modules.
+- device: D6
+  quantity: Qi_LP
+  value: 11.2e+6
+  unit: '1'
+  statistic: best
+  labels: [3C]
+  data_location: Main text Sec. III
+  notes: Stated as the internal Q equivalent to the 250 us storage T1. Table S2 prints 11.25e6 for 3C. Photon number not stated.
+- device: D6
+  quantity: Qi_LP
+  value: 11.3e+6
+  unit: '1'
+  statistic: best
+  uncertainty: 0.3e+6
+  labels: [3C]
+  data_location: Supplement S4
+  notes: The same storage resonator as given in the loss discussion, with its uncertainty.
+series:
+- id: S1
+  device: D5
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [1A, 5509.3]
+  - [1C, 5431.1]
+  - [2B, 5423.7]
+  - [2C, 5362.8]
+  - [3A, 5573.9]
+  - [3B, 5345.8]
+  - [3C, 5378.8]
+  - [4A, 5551.2]
+  - [4B, 5417.2]
+  - [4C, 5269.8]
+  - [5A, 5672.8]
+  - [5B, 5540.8]
+  - [5C, 5459.6]
+  method: table
+  data_location: Table S2 (omega_q column)
+- id: S2
+  device: D5
+  kind: per_device
+  quantity: f_readout
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [1A, 9350.9]
+  - [1C, 9406.5]
+  - [2B, 9377.7]
+  - [2C, 9436.1]
+  - [3A, 9447.5]
+  - [3B, 9442.8]
+  - [3C, 9493.3]
+  - [4A, 9464.7]
+  - [4B, 9475.0]
+  - [4C, 9511.7]
+  - [5A, 9542.1]
+  - [5B, 9536.0]
+  - [5C, 9607.2]
+  method: table
+  data_location: Table S2 (omega_r column)
+- id: S3
+  device: D5
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [1A, 3.10]
+  - [2B, 2.55]
+  - [3A, 2.38]
+  - [3B, 2.47]
+  - [4A, 2.64]
+  - [4B, 1.60]
+  - [5A, 1.62]
+  - [5B, 0.08]
+  method: table
+  data_location: Table S2 (chi_qr column)
+  notes: Qubit to readout dispersive shift, printed unsigned here (Table S1 gives a negative value for the Fig. 3a device).
+    Stored as two_chi for the chi = 2 g^2/Delta convention of the main text. Blank cells (1C, 2C, 3C, 4C, 5C) were not measured.
+- id: S4
+  device: D5
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [1A, 1.84]
+  - [1C, 2.00]
+  - [2B, 1.76]
+  - [2C, 1.34]
+  - [3A, 1.85]
+  - [3B, 1.59]
+  - [3C, 1.58]
+  - [4A, 1.97]
+  - [4B, 1.59]
+  - [4C, 1.35]
+  - [5A, 1.97]
+  - [5B, 1.68]
+  - [5C, 1.67]
+  method: table
+  data_location: Table S2 (chi_qs column)
+  notes: Dispersive shift between the qubit and the storage stripline (not the readout), unsigned, same convention as S3.
+- id: S5
+  device: D5
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [1A, 4.14]
+  - [1C, 0.34]
+  - [2B, 4.50]
+  - [2C, 0.46]
+  - [3A, 2.88]
+  - [3B, 2.15]
+  - [3C, 1.02]
+  - [4A, 5.43]
+  - [4B, 5.89]
+  - [4C, 0.27]
+  - [5A, 9.47]
+  - [5B, 8.65]
+  - [5C, 2.57]
+  method: table
+  data_location: Table S2 (kappa_r column)
+  notes: Readout stripline linewidth kappa_r/2pi.
+- id: S6
+  device: D5
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [1A, 47]
+  - [1C, 68]
+  - [2B, 43]
+  - [2C, 51]
+  - [3A, 62]
+  - [3B, 62]
+  - [3C, 72]
+  - [4A, 55]
+  - [4B, 41]
+  - [4C, 13]
+  - [5A, 23]
+  - [5B, 26]
+  - [5C, 36]
+  method: table
+  data_location: Table S2 (T1 column)
+  conditions: {temperature_mK: 20}
+  notes: Average over several hours, typical spread about 10 us.
+- id: S7
+  device: D5
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [1A, 28]
+  - [1C, 26]
+  - [2B, 18]
+  - [2C, 13]
+  - [3A, 9]
+  - [3B, 49]
+  - [3C, 23]
+  - [4A, 33]
+  - [4B, 15]
+  - [4C, 0.2]
+  - [5A, 21]
+  - [5B, 18]
+  - [5C, 14]
+  method: table
+  data_location: Table S2 (T2* column)
+  conditions: {temperature_mK: 20}
+  notes: Ramsey T2*, average over several hours.
+- id: S8
+  device: D5
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [1A, 62]
+  - [1C, 41]
+  - [2B, 47]
+  - [2C, 78]
+  - [3A, 51]
+  - [3B, 59]
+  - [3C, 69]
+  - [4A, 41]
+  - [4B, 56]
+  - [4C, 4]
+  - [5A, 20]
+  - [5B, 21]
+  - [5C, 33]
+  method: table
+  data_location: Table S2 (T2 column)
+  conditions: {temperature_mK: 20}
+  notes: Table S2 column T2, the Hahn echo time per the main text, average over several hours.
+- id: S9
+  device: D6
+  kind: per_device
+  quantity: f_res
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [1A, 6990.0]
+  - [1C, 7125.7]
+  - [2B, 7035.1]
+  - [2C, 7124.8]
+  - [3A, 7065.5]
+  - [3B, 7066.2]
+  - [3C, 7160.7]
+  - [4A, 7093.6]
+  - [4B, 7098.2]
+  - [4C, 7158.0]
+  - [5A, 7108.0]
+  - [5B, 7098.0]
+  - [5C, 7228.0]
+  method: table
+  data_location: Table S2 (omega_s column)
+- id: S10
+  device: D6
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [1A, 37]
+  - [1C, 143]
+  - [2B, 37]
+  - [2C, 85]
+  - [3A, 121]
+  - [3B, 91]
+  - [3C, 250]
+  - [4A, 112]
+  - [4B, 121]
+  - [4C, 154]
+  - [5A, 25]
+  - [5B, 66]
+  - [5C, 154]
+  method: table
+  data_location: Table S2 (T1^s column)
+  conditions: {temperature_mK: 20}
+  notes: Storage stripline single-photon lifetime.
+- id: S11
+  device: D6
+  kind: per_device
+  quantity: Qi_LP
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [1A, 1.63e+6]
+  - [1C, 6.40e+6]
+  - [2B, 1.64e+6]
+  - [2C, 3.81e+6]
+  - [3A, 5.37e+6]
+  - [3B, 4.04e+6]
+  - [3C, 11.25e+6]
+  - [4A, 4.99e+6]
+  - [4B, 5.40e+6]
+  - [4C, 6.93e+6]
+  - [5A, 1.12e+6]
+  - [5B, 2.94e+6]
+  - [5C, 6.99e+6]
+  method: table
+  data_location: Table S2 (Q_i^s column, printed in units of 1e6)
+  notes: Storage stripline internal Q. Photon number not stated.
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4, D5, D6]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 20
+  data_location: Supplement S2, main text Sec. II, Fig. 1b
+  details: Described only in words. Standard microwave lines with a HEMT amplifier, measurement stage at about 20 mK.
+    Resonators were measured with a vector network analyzer in transmission or in the feedline-coupled (hanger)
+    configuration, where a tee in the line connects to one resonator port. Qubits were measured in transmission with a
+    weakly coupled input and a strongly coupled output port, using high-power readout. No attenuator values or stages are
+    given, and the HEMT stage is not stated.
+  lines:
+  - role: input
+    label: IN
+    parts:
+    - {stage: not_stated, part: other, details: 'Standard microwave input line, no parts given'}
+  - role: output
+    label: OUT
+    parts:
+    - {stage: not_stated, part: hemt}
+pending_figures:
+- {figure: Fig. 2b, what: 'Coupling Q versus pin attenuation distance for 12 mm resonators in 1.6, 3.2 and 6.4 mm enclosures'}
+- {figure: Fig. 2c, what: Calibrated transmission spectrum from 4 to 16 GHz showing only the lambda/2 and lambda modes}
+- {figure: Fig. 3b, what: Effective qubit-stripline coupling g versus end-to-end gap z with exponential fit and simulation}
+- {figure: Fig. S1b, what: Best resonator internal Q versus waveguide diameter with participation-ratio limits}
+- {figure: Fig. 4b, what: Stub cavity T1 decay with the qubit present (value stored as a measurement)}

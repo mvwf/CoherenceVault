@@ -1,0 +1,96 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: yang2025superconducting
+institution: Princeton University
+pi_lab: Houck, de Leon and Cava
+key_variable: Ta-Hf alloy film (higher Tc) in CPW resonators, compared with pure Ta
+curation:
+  source_read: arXiv PDF v1, main text, Tables I to III, Figs. 1 to 4 and Appendices A to F. Copy in the worker scratch
+    folder (sha256 afa71364). The arXiv stamp is not in the PDF text layer, so the version comes from the batch list
+  source_version: arXiv:2510.15182v1
+  tier: B
+  curated_by: Claude (intake labs batch 15, checked by intake labs resume 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta-Hf
+  substrate: c-axis HEMEX sapphire
+  n_devices: 7
+  notes: Seven CPW resonators made from one representative Ta-Hf alloy film deposited at 750 C for 2000 s. The abstract
+    says 20 atomic percent Hf (target), and EDS finds about 83 to 17 atomic percent Ta to Hf in the bulk. Tc from
+    microwave data has a mean of 5.92 +- 0.24 K over the seven resonators, with 6.09 K from dc transport in the abstract
+    and values 5.84 to 6.21 K in Table II. Tc, RRR, residual resistivity, Hc2(0) and coherence length have no vocabulary
+    quantity and are not stored as values. No vortex-motion loss is observed in these devices.
+  resonator:
+    kind: cpw_unspecified
+    details: Coplanar waveguide resonators fabricated as in the paper's Ref. 23 (seven resonators fitted for QTLS,0 versus
+      metal-substrate participation).
+    data_location: Sec. III, Fig. 2, Appendix B
+  fabrication:
+    data_location: Appendix A (Film Growth), Appendix B (Device fabrication)
+    facility: Princeton Micro/Nano Fabrication Laboratory
+    substrate:
+      material: sapphire
+      orientation: c-axis
+      grade: HEMEX (Crystal Systems)
+      preparation: [piranha]
+      details: 3 inch wafer diced to 1 inch pieces, piranha for 20 min, DI water, IPA, N2 dry.
+    base_film:
+      material: Ta-Hf
+      phase: BCC
+      deposition: dc_sputter
+      deposition_temp_C: 750
+      vendor_or_tool: AJA International
+      details: Single alloy target. Chamber heated to 50 C above the deposition temperature for one hour, then held 20 min at
+        the deposition temperature. 2000 s deposition. Growth rate stated as about 14 nm/min in Appendix A and about 0.25 nm/s
+        in Sec. II. The thickness is not stated.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: AZ1518 at 4000 rpm, 95 C for 1 min, Heidelberg DL66+ with 1.8 um spot, AZ300MIF 90 s. Chlorine RIE with
+        5.4 mTorr, 500 W ICP, 50 W bias, 5 sccm Cl2, 5 sccm Ar. Sidewalls porous compared with native Ta.
+    post_treatment:
+      steps: [piranha]
+      details: Piranha clean to remove fabrication residue, then DI water, IPA and N2. BOE removes the alloy, so no BOE
+        treatment is used on these devices.
+    packaging:
+      enclosure: QDevil QCage.24 with Au-plated PCB
+      details: Similar to the packaging of the paper's Ref. 23.
+measurements:
+- device: D1
+  quantity: Qi_LP
+  value: 1.0e+6
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. III, Fig. 2a
+  conditions: {temperature_mK: 20}
+  notes: Internal Q at the lowest drive power in the Fig. 2a data, at about 20 mK base temperature, stated only as an
+    order of magnitude. Photon number not stated.
+- device: D1
+  quantity: Qi_HP
+  value: 4.0e+7
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. III, Fig. 2a
+  conditions: {temperature_mK: 20}
+  notes: Internal Q at the highest drive power at about 20 mK, stated only as an approximate value.
+- device: D1
+  quantity: tan_delta
+  value: 16.9e-4
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 1.0e-4
+  data_location: Sec. III, Fig. 2b
+  notes: Surface loss tangent of the Ta-Hf alloy from QTLS,0 of seven resonators versus metal-substrate participation.
+    The paper compares it with (15.9 +- 0.7)e-4 for native Ta from its Ref. 23, which is not stored as a value here.
+series: []
+pending_figures:
+- {figure: Fig. 1b, what: Resistivity versus temperature for Ta-Hf films at varying deposition temperature and time}
+- {figure: Fig. 2a, what: Qint versus temperature at varying microwave power for a Ta-Hf CPW resonator}
+- {figure: Fig. 2b, what: QTLS0 versus metal-substrate participation for seven Ta-Hf resonators}
+- {figure: Fig. 7, what: Magnetoresistivity and Hc2 fits for the 750 C 1 ks and 2 ks films}
+- {figure: Fig. 8, what: Tc versus AQP for each measured resonator}

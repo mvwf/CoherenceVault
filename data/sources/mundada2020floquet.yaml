@@ -1,0 +1,187 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: mundada2020floquet
+institution: Princeton University
+key_variable: Floquet flux modulation of a fluxonium, coherence at a dynamical double sweet spot
+curation:
+  source_read: arXiv PDF v1 (the only arXiv version, later published as PR Applied 14, 054033), main text, Figs. 1 to 7,
+    Table I and Appendices A to E. Copy in the worker scratch folder (sha256 8e1e1307)
+  source_version: arXiv:2007.13756v1
+  tier: B
+  curated_by: Claude (intake labs batch 15, checked by intake labs resume 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Ta
+  n_devices: 1
+  notes: One light-regime fluxonium. The only stated film material is the tantalum-based coplanar readout resonator
+    (base_metal refers to that, the junction and inductor materials are not stated). Table I compares three operating
+    points of the same device, stored as the sub-devices below. All time-domain data and the flux drive sweeps are at
+    static flux 0.451 Phi0 unless Table I says otherwise. Flux drive frequency for the Floquet polariton and spectroscopy
+    data is 0.2 GHz. Ramsey-type T2R is measured with X90 pulses and adiabatic ramps of the modulation. The Floquet T2R
+    of 15 us marked in Fig. 6 is at drive frequency 776 MHz.
+  sub_devices:
+  - label: undriven_0.500
+    physical: D1
+    notes: Static flux 0.500 Phi0, no flux drive (static sweet spot).
+  - label: undriven_0.451
+    physical: D1
+    notes: Static flux 0.451 Phi0, no flux drive.
+  - label: driven_0.451
+    physical: D1
+    notes: Static flux 0.451 Phi0 under flux modulation at the dynamical double sweet spot.
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    regime: Light fluxonium regime, driven by a periodic flux modulation
+    details: A small Josephson junction shunted by a small capacitance and a large inductance, capacitively coupled to a
+      tantalum-based coplanar resonator at 7.30 GHz for dispersive readout.
+    data_location: Sec. II
+  fabrication:
+    data_location: Sec. II, Acknowledgments
+    facility: Princeton University Quantum Device Nanofabrication Laboratory and PRISM cleanroom
+    base_film:
+      material: Ta
+      details: Only the coplanar readout resonator is stated to be tantalum-based, following the paper's Ref. 47.
+measurements:
+- device: D1
+  labels: [undriven_0.500]
+  quantity: T1
+  value: 162
+  unit: us
+  statistic: single
+  uncertainty: 15
+  data_location: Table I
+  conditions: {flux_Phi0: 0.5}
+  notes: Undriven fluxonium at the static sweet spot.
+- device: D1
+  labels: [undriven_0.500]
+  quantity: T2R
+  value: 76
+  unit: us
+  statistic: single
+  uncertainty: 5
+  data_location: Table I
+  conditions: {flux_Phi0: 0.5}
+- device: D1
+  labels: [undriven_0.451]
+  quantity: T1
+  value: 91
+  unit: us
+  statistic: single
+  uncertainty: 10
+  data_location: Table I
+  conditions: {flux_Phi0: 0.451}
+- device: D1
+  labels: [undriven_0.451]
+  quantity: T2R
+  value: 0.63
+  unit: us
+  statistic: single
+  uncertainty: 0.07
+  data_location: Table I
+  conditions: {flux_Phi0: 0.451}
+- device: D1
+  labels: [driven_0.451]
+  quantity: T1
+  value: 26
+  unit: us
+  statistic: single
+  uncertainty: 5
+  data_location: Table I
+  conditions: {flux_Phi0: 0.451}
+  notes: Under flux modulation at the dynamical double sweet spot, a 3.5-fold reduction of T1 compared with the undriven
+    qubit at the same bias point (Table I caption).
+- device: D1
+  labels: [driven_0.451]
+  quantity: T2R
+  value: 23
+  unit: us
+  statistic: single
+  uncertainty: 5
+  data_location: Table I
+  conditions: {flux_Phi0: 0.451}
+  notes: Ramsey-type coherence at the dynamical double sweet spot, the 40-fold enhancement over the undriven qubit at
+    the same bias point stated by the paper.
+- device: D1
+  labels: [driven_0.451]
+  quantity: T2R
+  value: 15
+  unit: us
+  statistic: single
+  data_location: Fig. 6d
+  conditions: {flux_Phi0: 0.451}
+  notes: Value printed on the figure for the boxed data point of the Floquet T2R versus drive amplitude at drive
+    frequency 776 MHz, a different point from the Table I value.
+- device: D1
+  quantity: EJ
+  value: 2.65
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Sec. II, Appendix A
+- device: D1
+  quantity: EL
+  value: 0.54
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Sec. II, Appendix A
+- device: D1
+  quantity: EC
+  value: 1.17
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Sec. II, Appendix A
+- device: D1
+  quantity: f_readout
+  value: 7.30
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II
+  notes: Tantalum-based coplanar readout resonator.
+- device: D1
+  quantity: tan_delta
+  value: 2.8e-6
+  unit: '1'
+  statistic: reported
+  data_location: Fig. 7 caption, Appendix D
+  notes: Capacitive loss tangent used in the calculation of the Floquet T1 (with an effective temperature of 85 mK) in
+    Fig. 7. A model input for the calculation rather than a direct measurement.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [undriven_0.500, 162, 15]
+  - [undriven_0.451, 91, 10]
+  - [driven_0.451, 26, 5]
+  method: table
+  data_location: Table I
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [undriven_0.500, 76, 5]
+  - [undriven_0.451, 0.63, 0.07]
+  - [driven_0.451, 23, 5]
+  method: table
+  data_location: Table I
+pending_figures:
+- {figure: Fig. 2a to d, what: Floquet polariton avoided crossings and coupling rates versus flux drive amplitude}
+- {figure: Fig. 3f to j, what: Two-tone spectroscopy of the driven fluxonium versus flux and drive amplitude}
+- {figure: Fig. 4a and d, what: Ramsey-type homodyne signal and phase accumulation rate versus drive amplitude}
+- {figure: Fig. 4c and e, what: Floquet T2R versus flux drive amplitude and frequency}
+- {figure: Fig. 5a and b, what: Two-tone spectroscopy of the undriven and driven fluxonium versus flux}
+- {figure: Fig. 6a to d, what: Floquet T2R versus drive amplitude at 776 MHz and its extraction}
+- {figure: Fig. 7a to d, what: Calculated dephasing and coherence times versus drive amplitude and frequency}

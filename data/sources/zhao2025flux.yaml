@@ -1,0 +1,389 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: zhao2025flux
+institution: Fermi National Accelerator Laboratory and University of Chicago
+pi_lab: Schuster and Chou
+key_variable: 3D Al storage cavity made flux tunable by a capacitively coupled DC SQUID, used for a hidden-photon search with transmon photon counting
+curation:
+  source_read: arXiv v2 PDF (sha256 91b36fbd, dated 26 Sep 2025) downloaded from arxiv.org, main text and Appendix I to
+    VII (17 pages), Appendix Table I, Figs. 1, A2 and A12 (wiring) rendered and checked
+  source_version: arXiv:2501.06882v2
+  tier: B
+  curated_by: Claude (intake labs resume 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Ta
+  substrate: c-plane sapphire (edge-fed growth), 430 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  n_devices: 1
+  freq_GHz_min: 4.811
+  freq_GHz_max: 4.811
+  notes: Transmon on a chip in the slot between the readout (top) and storage (bottom) modes of one "Coffin" cavity,
+    capacitively coupled to both. Its frequency, T1 and T2 are flux independent within the measured range (Appendix Fig.
+    2a,b), because the on-chip filter protects the flux line. The paper does not say where the devices were made or
+    measured. The main text gives the qubit linewidth kappa_q/2pi as 4.7 kHz. Readout assignment fidelities from Table I
+    are 97.8 +- 1 percent for g and 93.8 +- 1 percent for e, with no vocabulary home as fidelities (readout_error would
+    need a subtraction). The main text rounds alpha to -176 MHz and gives the readout frequency as 6773 MHz, while Table
+    I prints 6.733 GHz, a discrepancy left for a reviewer.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_cavities: 1
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: readout_cavity_port
+    flux_bias: none
+    details: Qubit chip in the Coffin cavity, coupled to the readout and storage modes (Fig. 1a). The readout tone enters
+      the weakly coupled port and the qubit and storage pulses enter the strongly coupled port through the output
+      circulators, and the readout signal leaves through the strongly coupled port (Appendix VII, Fig. A12), so the
+      readout is taken in transmission from the weak to the strong port. Both ports sit on the readout mode in Fig. A12.
+    data_location: Main text Sec. II, Fig. 1a, Appendix VII and Fig. 12 of the appendix
+  fabrication:
+    data_location: Appendix I (Cavity and quantum devices fabrication)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: edge-fed growth (EFG)
+      thickness_um: 430
+      wafer_diameter_mm: 50.8
+      preparation: [anneal, solvent_clean, other, sulfuric_acid_etch]
+      details: Annealed in an oxygen-rich environment at 1200 (unit not printed, presumably C) for 3 h, then an
+        ultrasonic solvent clean (toluene, acetone, methanol, isopropanol, DI water), Nanostrip at 45 C for 15 min with a
+        10 min DI rinse, and a sulfuric acid clean at 70 C for 10 min with a 20 min DI rinse.
+    base_film:
+      material: Ta
+      deposition: dc_sputter
+      deposition_temp_C: 800
+      details: DC magnetron sputtering at a substrate temperature of 800 C after the anneal and clean. Thickness and phase
+        not stated.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: AZ MiR 1518 resist exposed on a Heidelberg MLA150, developed 1 min in AZ MIF 300 1:1, ICP etch in a
+        Plasma-Therm tool with 30 sccm Cl2, 30 sccm BCl3 and 10 sccm Ar. Resist stripped in NMP overnight, then
+        sonicated in acetone, isopropanol and DI water for 5 min.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Raith EBPG 5000+ writer, Plassys UMS300 evaporator
+      ion_clean: true
+      oxidation: Ar:O2 80:20 mixture after the first Al layer, then a second static oxidation in the same mixture at 3
+        mbar for 5 min to cap the top Al
+      details: Dehydration bake 180 C for 8 min, MMA EL13 and 950K PMMA A7 bilayer each baked 5 min at 180 C, 10 nm Au
+        anti-charging layer. Manhattan pattern for the transmon (the coupler SQUID uses a Dolan bridge). Developed 90 s at
+        6 C in IPA:DI 3:1. In-situ Ar ion mill of the overlap regions on the Ta capacitors, then 45 nm Al at 1 nm/s,
+        oxidation, 115 nm Al at 1 nm/s. Liftoff in NMP at 80 C for 3 h with sonication, then 15 min under an ionizing
+        fan. Room-temperature junction resistance used to pick the transmon with the target EJ.
+    packaging:
+      enclosure: Slot of the high-purity Al Coffin cavity, chip clamped by the other cavity half
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Two layers of mu-metal around the sample and Eccosorb filters inside the mu-metal can (Appendix VII).
+- id: D2
+  type: cavity_3d
+  architecture: 3D storage mode of a machined Coffin cavity, flux tuned through a coupled SQUID
+  base_metal: Al (6N)
+  n_devices: 1
+  freq_GHz_min: 5.671395
+  freq_GHz_max: 5.694212
+  notes: The storage mode that integrates the hidden-photon signal, tuned over 22.8 MHz (flux 0 to -0.4793 in the
+    paper's units) by the SQUID coupler D4. Storage volume 6.452 cm3 (3.556 x 3.81 x 0.476 cm) and form factor 0.219
+    (Appendix Table II). The storage thermal population is 8.6 +- 0.5e-3 at zero flux, which the paper converts to a
+    cavity temperature of 57 +- 1.4 mK, above the 15 mK base. Detector efficiency 14.23 +- 0.28 percent and 14.31 +-
+    0.47 percent at the two characterized flux points (Fig. 2c,d), range 6.81 to 19.81 percent (Table II), and the
+    hidden-photon limit epsilon < 8.2e-15, are detector figures with no vocabulary quantity.
+  resonator:
+    feedline_coupling: other
+    details: Storage mode of a two-mode Coffin cavity machined from 6N Al, sharing the block with the readout mode. Driven
+      through the strongly coupled port of the readout side (Appendix VII). The coupler chip couples capacitively only to
+      the storage mode.
+    data_location: Main text Sec. II, Fig. 1a, Appendix I and VII
+  fabrication:
+    data_location: Main text Sec. II, Appendix I
+    base_film:
+      material: Al
+      details: Cavity machined from high-purity 99.9999 percent aluminium.
+    post_treatment:
+      steps: [other]
+      details: Chemical etch in Transene Aluminum Etchant Type A (phosphoric and nitric acid) at 50 C, removing about 50
+        um.
+- id: D3
+  type: cavity_3d
+  architecture: 3D readout mode of the same Coffin cavity
+  base_metal: Al (6N)
+  n_devices: 1
+  freq_GHz_min: 6.733
+  freq_GHz_max: 6.733
+  notes: Readout mode used for the QND parity readout of the transmon. Its frequency is stored as f_readout on D1.
+  resonator:
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Weakly and strongly coupled ports on the readout mode (Fig. A12). Coupler type not described, pin is read
+      from the coaxial ports drawn in the figure.
+    data_location: Appendix VII, Fig. 12 of the appendix
+  fabrication:
+    data_location: Appendix I
+    base_film:
+      material: Al
+      details: Same 6N Al cavity block as the storage mode.
+    post_treatment:
+      steps: [other]
+      details: Same Transene Type A etch at 50 C as the storage cavity.
+- id: D4
+  type: other
+  architecture: Flux-tunable DC SQUID coupler chip with an on-chip low-pass flux filter
+  base_metal: Ta
+  substrate: c-plane sapphire (edge-fed growth), 430 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 1
+  notes: Symmetric DC SQUID between two large pads that couple capacitively to the storage mode, with a simulated
+    storage-coupler coupling g of about 170 MHz (black-box quantization, Appendix II). The flux line is a coplanar strip
+    with a seven-section edge-coupled low-pass filter (impedance ratio about 22, 2 um lines and gaps) simulated in HFSS.
+    No coherence of the coupler mode is reported. Bias from a Yokogawa GS200 through an SMA thread and wirebonds.
+  fabrication:
+    data_location: Appendix I and II
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      details: Same wafer process as the transmon chip.
+    base_film:
+      material: Ta
+      deposition: dc_sputter
+      deposition_temp_C: 800
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      details: Same e-beam process as the transmon, with a Dolan bridge for the SQUID.
+    packaging:
+      enclosure: Slot of the Coffin cavity on the storage side
+      enclosure_material: al
+      wirebonded: true
+measurements:
+- device: D1
+  quantity: T1
+  value: 34
+  unit: us
+  statistic: reported
+  uncertainty: 0.5
+  data_location: Appendix Table I (T1q)
+  conditions: {freq_GHz: 4.811, temperature_mK: 15}
+  notes: Measured at zero coupler flux. Base temperature 15 mK from Appendix VII.
+- device: D1
+  quantity: T2R
+  value: 31
+  unit: us
+  statistic: reported
+  uncertainty: 0.6
+  data_location: Appendix Table I (T2q, Ramsey)
+  conditions: {freq_GHz: 4.811, temperature_mK: 15}
+- device: D1
+  quantity: f01
+  value: 4.811
+  unit: GHz
+  statistic: reported
+  data_location: Appendix Table I, main text Sec. II
+- device: D1
+  quantity: anharmonicity
+  value: -176.7
+  unit: MHz
+  statistic: reported
+  data_location: Appendix Table I (alpha_q)
+- device: D1
+  quantity: f_readout
+  value: 6.733
+  unit: GHz
+  statistic: reported
+  data_location: Appendix Table I (omega_r)
+  notes: Readout mode D3. The main text prints 6773 MHz.
+- device: D1
+  quantity: two_chi
+  value: -0.28
+  unit: MHz
+  statistic: reported
+  data_location: Appendix Table I (2 chi_qr), main text Sec. II
+  notes: Readout-transmon shift, the paper's Hamiltonian writes 2 chi_qr n_q n_r and the main text gives chi_qr = -2pi x
+    0.14 MHz.
+- device: D1
+  quantity: P_excited
+  value: 1.5
+  unit: percent
+  statistic: reported
+  data_location: Appendix III (transmon temperature paragraph), Appendix Fig. 5
+  notes: P(e) = 0.015 from e-f Rabi amplitudes with and without a g-e pulse. Table I lists the transmon background
+    population as 1.4 +- 0.2e-2.
+- device: D1
+  quantity: T_eff
+  value: 53
+  unit: mK
+  statistic: reported
+  data_location: Appendix III (transmon temperature paragraph)
+- device: D2
+  quantity: T1
+  value: 65
+  unit: us
+  statistic: reported
+  uncertainty: 10
+  data_location: Appendix Table I (T1s)
+  conditions: {freq_GHz: 5.694, flux_Phi0: 0, temperature_mK: 15}
+  notes: Storage single-photon decay time at zero coupler flux, measured by swapping one photon in with the f0-g1
+    sideband.
+- device: D2
+  quantity: T2R
+  value: 40
+  unit: us
+  statistic: reported
+  uncertainty: 10
+  data_location: Appendix Table I (T2s)
+  conditions: {freq_GHz: 5.694, flux_Phi0: 0, temperature_mK: 15}
+  notes: Storage Ramsey time from a 0+1 superposition prepared through the f0-g1 sideband.
+- device: D2
+  quantity: T1
+  value: 64.5
+  unit: us
+  statistic: min
+  data_location: Main text Sec. IV
+  notes: Low end of the storage T1 range over the tuning points used as the integration time.
+- device: D2
+  quantity: T1
+  value: 69.2
+  unit: us
+  statistic: max
+  data_location: Main text Sec. IV
+  notes: High end of the storage T1 range over the tuning points.
+- device: D2
+  quantity: Q
+  value: 2.15e+6
+  unit: '1'
+  statistic: min
+  data_location: Appendix Table II (storage quality factor Qs)
+  notes: Low end of the storage quality factor over the tuning range, used as a nuisance parameter (sigma 0.009e6).
+- device: D2
+  quantity: Q
+  value: 2.98e+6
+  unit: '1'
+  statistic: max
+  data_location: Appendix Table II (storage quality factor Qs)
+  notes: High end of the storage quality factor over the tuning range.
+- device: D2
+  quantity: f_res
+  value: 5.694
+  unit: GHz
+  statistic: reported
+  data_location: Appendix Table I (omega_s at zero flux)
+  conditions: {flux_Phi0: 0}
+- device: D2
+  quantity: f_res
+  value: 5671.395
+  unit: MHz
+  statistic: min
+  data_location: Main text Sec. IV
+  notes: Lower edge of the scanned tuning range (22.8 MHz in 12695 flux points).
+- device: D2
+  quantity: f_res
+  value: 5694.212
+  unit: MHz
+  statistic: max
+  data_location: Main text Sec. IV
+  notes: Upper edge of the scanned tuning range.
+- device: D2
+  quantity: kappa
+  value: 2.4
+  unit: kHz
+  statistic: reported
+  data_location: Main text Sec. II
+  notes: Storage linewidth kappa_s/2pi.
+- device: D2
+  quantity: two_chi
+  value: -3.31
+  unit: MHz
+  statistic: reported
+  data_location: Appendix Table I (2 chi), main text Sec. II and Fig. 1b
+  conditions: {flux_Phi0: 0}
+  notes: Storage-transmon shift at zero flux, measured with Ramsey after loading one storage photon. The Hamiltonian is
+    2 chi n_q n_s and the main text gives chi = -2pi x 1.655 MHz.
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 15
+  shielding: [mu_metal, ir_shield]
+  data_location: Appendix VII, Fig. 12 of the appendix
+  details: Fig. 12 marks the stages 300 K, 50 K, 4 K, 1 K, 100 mK and 9 mK, taken as room_temperature, 50K, 4K, still,
+    cold_plate and mxc (the text gives 15 mK base). Parts drawn below the 9 mK line outside the mu-metal can are given
+    stage mxc, parts inside the can stage sample. Two layers of mu-metal. Control from a ZCU216 RFSoC with Signal Core
+    SC5511A LOs and Yokogawa GS200 sources. The JPA gain is 20 dB. Room-temperature amplifiers (ZX60 series) and mixers
+    are not listed. The output circulator assemblies are drawn as an LNF triple-junction and a dual-junction circulator.
+  lines:
+  - role: readout_input
+    label: Readout drive (weak port)
+    parts:
+    - {stage: room_temperature, part: highpass_filter, cutoff_GHz: 6.3}
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 6.7}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 6, model: K&L}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: drive
+    label: Qubit and storage drive (strong port)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8, model: K&L}
+    - {stage: mxc, part: attenuator, dB: 20, count: 2}
+    - {stage: mxc, part: circulator, details: Enters the first port of the triple-junction circulator that also carries the output}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: output
+    label: Readout output (strong port)
+    parts:
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: circulator, count: 3, model: LNF 4-8 GHz triple junction}
+    - {stage: mxc, part: jpa, gain_dB: 20}
+    - {stage: mxc, part: circulator, count: 2, model: LNF 4-8 GHz dual junction}
+    - {stage: 4K, part: hemt, model: LNF 4-8 GHz}
+  - role: pump
+    label: JPA pump
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 20}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: flux
+    label: JPA flux bias
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, model: Mini-Circuits SLP-1.9+}
+    - {stage: room_temperature, part: attenuator, dB: 20}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, count: 2, model: Eccosorb}
+  - role: flux
+    label: Coupler DC flux
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits SLP-1.9+}
+    - {stage: mxc, part: ir_filter, model: DC Eccosorb}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+pending_figures:
+- {figure: Fig. 1c, what: Storage mode frequency vs coupler flux with black-box simulation}
+- {figure: Fig. 2b-d, what: Detector efficiency and false-positive probability vs storage frequency, injected vs measured photon number}
+- {figure: Fig. 3, what: Hidden-photon kinetic mixing exclusion vs frequency}
+- {figure: Appendix Fig. 2a-b, what: Transmon frequency and T1, T2, T_echo vs coupler flux}
+- {figure: Appendix Fig. 2d, what: Storage T1 and T2 vs coupler flux}
+- {figure: Appendix Fig. 9b, what: Photon counts vs storage frequency over the scan}

@@ -1,0 +1,216 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: zhang2016suppression
+institution: Princeton University
+key_variable: Dispersive coupling of a tunable coupling qubit, tuned to near zero to suppress photon shot noise dephasing
+curation:
+  source_read: arXiv PDF v3 (the newest arXiv version), full text including Methods, Figs. 1 to 4. Copy in the worker
+    scratch folder (sha256 3bd4f6e5)
+  source_version: arXiv:1603.01224v3
+  tier: B
+  curated_by: Claude (intake labs batch 15)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: sapphire, 500 um
+  n_devices: 1
+  freq_GHz_min: 7.25
+  freq_GHz_max: 7.25
+  notes: A tunable coupling qubit (TCQ), two transmons strongly coupled through a common third island, filed as a
+    transmon. The logical qubit is the lower collective mode (states 0-0+ and 1-0+) with frequency omega-/2pi 7.25 GHz.
+    The other mode has omega+/2pi about 9.80 GHz, g+/2pi about 90 MHz and self-anharmonicity alpha+/2pi 239 MHz. The
+    cross-anharmonicity alphac/2pi is 358 MHz. These describe the other mode and stay in notes. The readout of the
+    near-zero-chi point uses a transfer pulse to the state 1-1+, whose dispersive shift is about -1.2 MHz around that
+    point. With an assumed nth 0.02 the paper estimates a dephasing rate of 0.25 kHz at the 22 kHz chi, corresponding to
+    a photon shot noise limited T2 of 4000 us. That estimate is not stored as a measurement.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: other
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: on_chip_line
+    details: Two capacitively shunted SQUID transmons (SQUID loop about 5 by 5 um) sharing a common third island, with
+      island geometry chosen to minimize surface participation. Coupled to the end of a CPW cavity with capacitively
+      coupled RF input and output ports, spiral inductors act as low-pass filters on the two local flux bias lines.
+    data_location: Main text (device paragraph), Fig. 1a
+  fabrication:
+    data_location: Methods
+    substrate:
+      material: sapphire
+      thickness_um: 500
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 200
+    patterning:
+      etch: reactive_ion
+      details: The cavity is defined with photolithography and reactive ion etching.
+    junction:
+      method: bridge_free
+      lithography: ebeam
+      details: The TCQ is patterned with electron beam lithography and the junctions made by bridge-free double-angle
+        evaporation following Ref. 31. The junction material is not stated.
+    packaging:
+      wirebonded: true
+      details: Mounted and wire bonded to a printed circuit board, cooled to about 10 mK.
+measurements:
+- device: D1
+  quantity: T1
+  value: 8
+  unit: us
+  statistic: min
+  data_location: Main text (time domain paragraph), Fig. 4a
+  conditions: {temperature_mK: 10, freq_GHz: 7.25}
+  notes: T1 range over injected photon noise at chi-/2pi 1.9 MHz, lower end (stated as 8 to 11 us).
+- device: D1
+  quantity: T1
+  value: 11
+  unit: us
+  statistic: max
+  data_location: Main text (time domain paragraph), Fig. 4a
+  conditions: {temperature_mK: 10, freq_GHz: 7.25}
+  notes: T1 range over injected photon noise at chi-/2pi 1.9 MHz, upper end.
+- device: D1
+  quantity: T2E
+  value: 16
+  unit: us
+  statistic: max
+  data_location: Main text (time domain paragraph), Fig. 4a
+  conditions: {temperature_mK: 10, freq_GHz: 7.25}
+  notes: Hahn echo time at chi-/2pi 1.9 MHz, the value before photon noise is injected.
+- device: D1
+  quantity: T2E
+  value: 3.5
+  unit: us
+  statistic: min
+  data_location: Main text (time domain paragraph), Fig. 4a
+  conditions: {temperature_mK: 10, freq_GHz: 7.25}
+  notes: Hahn echo time at chi-/2pi 1.9 MHz at the highest injected noise power.
+- device: D1
+  quantity: T1
+  value: 10
+  unit: us
+  statistic: min
+  data_location: Main text (time domain paragraph), Fig. 4b
+  conditions: {temperature_mK: 10, freq_GHz: 7.25}
+  notes: T1 range at chi-/2pi 22 kHz, lower end (stated as 10 to 12 us), up to noise photon number 0.13.
+- device: D1
+  quantity: T1
+  value: 12
+  unit: us
+  statistic: max
+  data_location: Main text (time domain paragraph), Fig. 4b
+  conditions: {temperature_mK: 10, freq_GHz: 7.25}
+  notes: T1 range at chi-/2pi 22 kHz, upper end.
+- device: D1
+  quantity: T2E
+  value: 20
+  unit: us
+  statistic: min
+  data_location: Main text (time domain paragraph), Fig. 4b
+  conditions: {temperature_mK: 10, freq_GHz: 7.25}
+  notes: Hahn echo range at chi-/2pi 22 kHz, lower end (stated as 20 to 22 us), up to noise photon number 0.13.
+- device: D1
+  quantity: T2E
+  value: 22
+  unit: us
+  statistic: max
+  data_location: Main text (time domain paragraph), Fig. 4b
+  conditions: {temperature_mK: 10, freq_GHz: 7.25}
+  notes: Hahn echo range at chi-/2pi 22 kHz, upper end. T1 and T2E at 22 kHz chi are ranges, so T2 approaching 2 T1 is
+    the paper's statement rather than a stored ratio.
+- device: D1
+  quantity: T1
+  value: 21
+  unit: us
+  statistic: single
+  data_location: Main text (Discussion)
+  conditions: {temperature_mK: 10}
+  notes: Measured with the qubit tuned 2.2 GHz below the cavity, given as evidence that T1 near 7.25 GHz is Purcell limited.
+- device: D1
+  quantity: two_chi
+  value: 1.9
+  unit: MHz
+  statistic: reported
+  data_location: Fig. 4a caption, main text
+  notes: chi-/2pi in the paper's Hamiltonian H/hbar = chi- a^dag a b-^dag b-, which is the full shift per qubit
+    excitation, so it is stored as two_chi.
+- device: D1
+  quantity: two_chi
+  value: 22
+  unit: kHz
+  statistic: fit_parameter
+  data_location: Main text (time domain paragraph), Fig. 4b
+  notes: chi-/2pi from the best fit of T2 versus noise photon number to the photon shot noise dephasing formula, stored
+    as two_chi for the same reason as the 1.9 MHz value.
+- device: D1
+  quantity: f01
+  value: 7.25
+  unit: GHz
+  statistic: reported
+  data_location: Main text (parameters paragraph)
+  notes: omega-/2pi of the logical mode, the 0-0+ to 1-0+ transition, held fixed along the constant-frequency contour.
+- device: D1
+  quantity: anharmonicity
+  value: -129
+  unit: MHz
+  statistic: reported
+  data_location: Main text (parameters paragraph), Eq. 1
+  notes: The paper gives alpha-/2pi 129 MHz in a Hamiltonian with the term minus alpha-/2 b-^dag b-^dag b- b-, so f12
+    minus f01 is negative and the Hamiltonian fixes the sign stored here.
+- device: D1
+  quantity: f_readout
+  value: 7.14
+  unit: GHz
+  statistic: reported
+  data_location: Main text (device paragraph)
+  notes: CPW readout cavity resonance frequency.
+- device: D1
+  quantity: kappa
+  value: 250
+  unit: kHz
+  statistic: reported
+  data_location: Main text (device paragraph)
+  notes: Cavity linewidth kappa/2pi.
+- device: D1
+  quantity: g_qr
+  value: 10
+  unit: MHz
+  statistic: bound
+  qualifier: '<'
+  data_location: Main text (parameters paragraph)
+  notes: Tunable coupling g-/2pi of the logical mode, stated as a range from about 0 up to below 10 MHz. Only the upper
+    bound is a number.
+series: []
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 10
+  data_location: Methods (last paragraph), main text (time domain paragraph)
+  details: Only described in words. Input signals are attenuated and filtered at several stages of the refrigerator, with
+    no values or stages given. The output is amplified at 4 K (amplifier type not stated) and at room temperature and
+    recorded with a fast digitizer. For the noise study a white noise source of 10 MHz bandwidth centred on 7.1375 GHz is
+    added to the input, covering the cavity but not the qubit. The base temperature is given as about 10 mK.
+  lines:
+  - role: input
+    label: RF input
+    parts:
+    - {stage: not_stated, part: attenuator, details: 'Attenuation and filtering at several stages, no values given'}
+  - role: output
+    label: RF output
+    parts:
+    - {stage: 4K, part: amplifier, details: Amplifier type not stated}
+    - {stage: room_temperature, part: amplifier}
+pending_figures:
+- {figure: Fig. 2a and b, what: Qubit spectroscopy along the constant frequency contour versus flux at two photon numbers}
+- {figure: Fig. 3a and b, what: Rabi oscillations with the transfer pulse readout at chi near zero}
+- {figure: Fig. 4a and b, what: T1 and T2 echo versus injected noise photon number at chi 1.9 MHz and 22 kHz with fits}

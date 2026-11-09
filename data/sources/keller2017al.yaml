@@ -1,0 +1,389 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: keller2017al
+institution: California Institute of Technology
+key_variable: Substrate, high-resistivity Si vs silicon-on-insulator (SOI)
+curation:
+  source_read: arXiv PDF v2 (keller2017al.pdf, sha256 c08c105b), full text including Appendices A and B
+  source_version: arXiv:1703.10195v2
+  tier: B
+  curated_by: Claude (intake labs batch 13)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity float-zone Si, 525 um, above 10 kOhm cm
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation
+  freq_GHz_min: 4.962
+  freq_GHz_max: 4.962
+  n_devices: 1
+  labels: [Si]
+  notes: One Xmon-style flux-tunable transmon on bulk high-resistivity silicon, measured at its first-order flux-insensitive
+    point. The paper calls it the Si qubit. The readout resonator Q values are those of this qubit's own quarter-wave readout
+    resonator, measured at single-digit photon numbers.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: xmon
+    ground_connection: grounded
+    readout: planar_resonator
+    purcell_filter: false
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    details: A long rectangular capacitor connects to ground through a SQUID loop, which an on-chip DC line biases inductively
+      (Z line). A separate XY line couples capacitively to the capacitor. The quarter-wave readout resonator is inductively
+      coupled to a two-port feedline measured in transmission. The paper says no Purcell filter was used and that adding one
+      might raise T1.
+    data_location: Main text (device description), Fig. 1b, Fig. 2c
+  fabrication:
+    data_location: Main text (fabrication paragraph), Fig. 1a, Appendix A (packaging)
+    substrate:
+      material: si
+      grade: float zone
+      resistivity_kohm_cm: 10
+      thickness_um: 525
+      preparation: [vapor_hf]
+      details: 10 mm by 10 mm chip. An anhydrous HF vapor step removes the native silicon oxide without attacking aluminum and is
+        used before each aluminum evaporation (the discussion names it as a step done before every Al deposition, including
+        before the junction evaporation).
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 120
+      details: 120 nm Al at 1 nm/s defines the ground plane, the qubit capacitor and the readout resonator.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: All layers are patterned by electron-beam lithography and lift-off in N-methyl-2-pyrrolidone at 80 C for two hours.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      bandage: true
+      oxidation: 20 min at 5 mbar, then 2 min at 10 mbar
+      details: Double-angle electron-beam evaporation of 60 nm and 120 nm Al at 1 nm/s with the oxidation in between. A 5 min
+        argon ion mill followed by 140 nm of Al forms a bandage layer that contacts the junction layer to the ground plane and
+        capacitor layer. Each junction has an area of about 200 nm by 200 nm (Fig. 1d caption, SOI device shown).
+    packaging:
+      enclosure: gold-plated PCB inside a copper box
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Two concentric 1.5 mm Cryophy magnetic shields (Magnetic Shields Ltd, heat treated to MSL1154-HTC), inner 51 mm ID by
+        168 mm, outer 67 mm ID by 185 mm, on a copper cold finger from the mixing chamber. A shield on the mixing chamber is
+        painted with an infrared-absorbing carbon, silica and epoxy mixture. The 1 cm2 chip is wire-bonded to the PCB.
+    notes: The release-hole etch and the HF vapor release are left out for the bulk Si device.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: silicon-on-insulator, 220 nm float-zone Si device layer on 3 um buried oxide, 750 um Czochralski handle
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation
+  freq_GHz_min: 5.652
+  freq_GHz_max: 5.652
+  n_devices: 1
+  labels: [SOI]
+  notes: One Xmon-style flux-tunable transmon on SOI whose buried oxide is removed under the circuit by an HF vapor release
+    that extends about 100 um under the ground plane. The paper calls it the SOI qubit. The readout resonator Q values are those
+    of this qubit's own quarter-wave readout resonator, measured at single-digit photon numbers.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: xmon
+    ground_connection: grounded
+    readout: planar_resonator
+    purcell_filter: false
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    details: Same circuit as the Si device (Fig. 2c). The SEM in Fig. 1b shows the released region under the qubit and the
+      SQUID loop with its two junctions.
+    data_location: Main text (device description), Fig. 1b to 1d, Fig. 2c
+  fabrication:
+    data_location: Main text (fabrication paragraph), Fig. 1a, Appendix A (packaging)
+    substrate:
+      material: si
+      orientation: SOI device layer
+      grade: float zone device layer, Czochralski handle
+      resistivity_kohm_cm: 3
+      thickness_um: 0.22
+      preparation: [vapor_hf]
+      details: Device layer float-zone Si, 220 nm, resistivity at or above about 3 kOhm cm. Buried oxide 3 um SiO2. Handle Czochralski
+        Si, 750 um, above 5 kOhm cm. thickness_um is the device layer. Anhydrous HF vapor removes surface oxides before each
+        aluminum evaporation.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 120
+      details: 120 nm Al at 1 nm/s for ground plane, capacitor and readout resonator, deposited after a C4F8/SF6 ICP-RIE of 50 nm
+        radius release holes through the device layer.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: Electron-beam lithography for every layer, lift-off in N-methyl-2-pyrrolidone at 80 C for two hours. Release holes
+        are etched by C4F8/SF6 ICP-RIE before the metal.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      bandage: true
+      oxidation: 20 min at 5 mbar, then 2 min at 10 mbar
+      details: 60 nm and 120 nm Al at 1 nm/s. A 5 min argon ion mill and 140 nm Al bandage layer contact the junction layer to
+        the base layer. Junction area about 200 nm by 200 nm, which the caption of Fig. 1d translates into a zero-bias Josephson
+        inductance of 22 nH per junction.
+    post_treatment:
+      steps: [vapor_hf]
+      details: Final HF vapor etch of the buried oxide releases the device layer, undercutting about 100 um under the ground plane
+        so that the circuit sits far from the Si and SiO2 interface.
+    packaging:
+      enclosure: gold-plated PCB inside a copper box
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Same package and shields as D1 (Appendix A).
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: cryogen-free 3He/4He dilution refrigerator, make not stated
+  base_temperature_mK: 7
+  shielding: [magnetic_shield, ir_shield]
+  data_location: Fig. 2a and Appendix A
+  details: Parts are drawn between the plate lines of Fig. 2a (300 K, 50 K, 4 K, mixing chamber) and are assigned to the plate they
+    sit on in the figure. Readout and XY pulses are single-sideband upconverted at room temperature with IQ mixers and Gaussian
+    filtered AWG outputs. Two magnetic shields of Cryophy surround the copper sample box, and an infrared-absorbing paint
+    coats a mixing-chamber shield. Coax is stainless steel above 4 K and NbTi below. Room-temperature amplification after the
+    HEMT is 68 dB (Miteq AFS42-00101200-22-10P-42 at 50 dB and a home-made 18 dB amplifier of Martinis-group design).
+  lines:
+  - role: readout_input
+    label: Read
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 30}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9.6, details: Reflective low-pass filter}
+  - role: drive
+    label: XY
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 7.5}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 7.5, details: Reflective low-pass filter}
+  - role: flux
+    label: Z
+    details: Fed by a Yokogawa GS200 DC source through a variable attenuator drawn at room temperature.
+    parts:
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 0.000064, model: Aivon Therma-uD-25G, details: 'Dissipative RCR filter (R 499 Ohm and C 10 nF), 64 kHz'}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.225, model: Mini-Circuits, details: 'Reflective microwave filter, 225 MHz'}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 7.5}
+    - {stage: mxc, part: circulator, count: 2, model: Raditek RADC-4-8-Cryo-0.02-4K-S23-1WR-b}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9.6}
+    - {stage: 4K, part: hemt, gain_dB: 42, model: Low Noise Factory LNF-LNC4_8C}
+measurements:
+- device: D1
+  quantity: T1
+  value: 27
+  unit: us
+  statistic: single
+  data_location: Abstract, Fig. 3c caption, main text (discussion)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 4.962, temperature_mK: 7}
+  notes: Exponential fit of one decay trace at the first-order flux-insensitive point. Base temperature about 7 mK.
+- device: D1
+  quantity: T2R
+  value: 6.6
+  unit: us
+  statistic: single
+  data_location: Abstract, Fig. 3e caption
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 4.962, temperature_mK: 7}
+  notes: Ramsey envelope decay with off-resonant pi/2 pulses. The paper writes T2 and says grounding issues fixed afterwards had
+    likely added 60 Hz flux noise on the bias line.
+- device: D1
+  quantity: f01
+  value: 4.962
+  unit: GHz
+  statistic: single
+  data_location: Main text (as-measured parameters)
+  conditions: {flux_Phi0: sweet_spot}
+- device: D1
+  quantity: anharmonicity
+  value: -260
+  unit: MHz
+  statistic: single
+  data_location: Main text (as-measured parameters)
+  notes: eta/2pi = (f21 - f10), sign as printed.
+- device: D1
+  quantity: f_readout
+  value: 6.868
+  unit: GHz
+  statistic: single
+  data_location: Main text (as-measured parameters)
+- device: D1
+  quantity: chi
+  value: 1.2
+  unit: MHz
+  statistic: single
+  data_location: Main text (as-measured parameters)
+  notes: The paper defines 2chi as the resonator frequency difference between qubit states 0 and 1, so its chi matches the
+    Q-Vault convention.
+- device: D1
+  quantity: EJ
+  value: 13.1
+  unit: GHz
+  statistic: reported
+  data_location: Main text (as-measured parameters)
+  notes: Inferred by the authors from f01 and anharmonicity in the transmon limit, with EC taken as minus the anharmonicity.
+- device: D1
+  quantity: g_qr
+  value: 135
+  unit: MHz
+  statistic: reported
+  data_location: Main text (as-measured parameters)
+  notes: Inferred by the authors from chi, detuning and anharmonicity.
+- device: D1
+  quantity: Qi_LP
+  value: 5800
+  unit: '1'
+  statistic: single
+  data_location: Main text (readout resonator Q values)
+  notes: Internal Q of the readout resonator from a swept-frequency measurement at single-digit intracavity photon numbers. The
+    authors think frequency jitter of this resonator made the fit underestimate Qi, which is over a hundred times below their
+    resonator-only tests on Si.
+- device: D1
+  quantity: Qc
+  value: 12900
+  unit: '1'
+  statistic: single
+  data_location: Main text (readout resonator Q values)
+  notes: External (coupling) Q of the readout resonator.
+- device: D1
+  quantity: T1_purcell
+  value: 18.5
+  unit: us
+  statistic: reported
+  data_location: Main text (discussion)
+  notes: Single-mode estimate (Delta/g)^2/kappa_r using the fitted Qi and Qe. Taking Q equal to Qe instead gives 57 us. Both are
+    author estimates, not measurements.
+- device: D1
+  quantity: F1Q
+  value: 99.52
+  unit: percent
+  statistic: reported
+  uncertainty: 0.05
+  data_location: Main text and Fig. 4c
+  notes: Average Clifford gate fidelity from randomized benchmarking over 40 random sequences. Individual gates are above 99.2
+    percent (X pi 99.61 ± 0.06, X pi/2 99.6 ± 0.2).
+- device: D2
+  quantity: T1
+  value: 3.5
+  unit: us
+  statistic: single
+  data_location: Abstract, Fig. 3d caption
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 5.652, temperature_mK: 7}
+  notes: Exponential fit of one decay trace at the first-order flux-insensitive point.
+- device: D2
+  quantity: T2R
+  value: 2.2
+  unit: us
+  statistic: single
+  data_location: Abstract, Fig. 3f caption
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 5.652, temperature_mK: 7}
+  notes: Ramsey envelope decay. The paper writes T2. It says this is a factor of 20 above earlier SOI qubits.
+- device: D2
+  quantity: f01
+  value: 5.652
+  unit: GHz
+  statistic: single
+  data_location: Main text (as-measured parameters)
+  conditions: {flux_Phi0: sweet_spot}
+- device: D2
+  quantity: anharmonicity
+  value: -300
+  unit: MHz
+  statistic: single
+  data_location: Main text (as-measured parameters)
+- device: D2
+  quantity: f_readout
+  value: 7.143
+  unit: GHz
+  statistic: single
+  data_location: Main text (as-measured parameters)
+- device: D2
+  quantity: chi
+  value: 3.5
+  unit: MHz
+  statistic: single
+  data_location: Main text (as-measured parameters)
+  notes: Same convention as D1, half the full g to e resonator shift.
+- device: D2
+  quantity: EJ
+  value: 14.8
+  unit: GHz
+  statistic: reported
+  data_location: Main text (as-measured parameters)
+  notes: Inferred by the authors from f01 and anharmonicity.
+- device: D2
+  quantity: g_qr
+  value: 177
+  unit: MHz
+  statistic: reported
+  data_location: Main text (as-measured parameters)
+  notes: Inferred by the authors from chi, detuning and anharmonicity.
+- device: D2
+  quantity: L_J
+  value: 22
+  unit: nH
+  statistic: reported
+  qualifier: '~'
+  data_location: Fig. 1d caption
+  notes: Zero-bias Josephson inductance per junction, which the caption derives from the approximate 200 nm by 200 nm junction
+    area and the measured parameters. The caption describes the SOI device.
+- device: D2
+  quantity: Qi_LP
+  value: 45800
+  unit: '1'
+  statistic: single
+  data_location: Main text (readout resonator Q values)
+  notes: Internal Q of the readout resonator at single-digit intracavity photon numbers.
+- device: D2
+  quantity: Qc
+  value: 6100
+  unit: '1'
+  statistic: single
+  data_location: Main text (readout resonator Q values)
+  notes: External (coupling) Q of the readout resonator.
+- device: D2
+  quantity: T1_purcell
+  value: 8.5
+  unit: us
+  statistic: reported
+  data_location: Main text (discussion)
+  notes: Single-mode author estimate (Delta/g)^2/kappa_r, not a measurement.
+- device: D2
+  quantity: F1Q
+  value: 98.60
+  unit: percent
+  statistic: reported
+  uncertainty: 0.02
+  data_location: Main text and Fig. 4d
+  notes: Average Clifford gate fidelity from randomized benchmarking over 50 random sequences. Individual gates X pi 99.32 ± 0.03,
+    X pi/2 99.43 ± 0.03, Y pi 99.25 ± 0.06 percent.

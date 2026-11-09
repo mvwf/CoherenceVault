@@ -1,0 +1,175 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: qing2024quantum
+institution: University of California, Berkeley and Lawrence Berkeley National Laboratory
+key_variable: Detuned vs resonant Kerr-cat qubit in a planar Nb-on-Si SNAIL oscillator, gate set tomography and dihedral randomized benchmarking of noise bias
+curation:
+  source_read: arXiv v3 full text and Supplementary Information sections 1 to 7 (16 pages), copy 2411.04442v3.pdf (sha256 853aafd7)
+    left by an earlier worker in the scratchpad and copied to the worker scratch folder, because library.py path lists nothing (the
+    lab share is not mounted). Table 1 read from the text layer.
+  source_version: arXiv:2411.04442v3
+  tier: B
+  curated_by: Claude (intake labs resume 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D, SNAIL nonlinear oscillator (two SNAILs shunted by a coplanar capacitor) with readout resonator, Purcell filter and a band-block filtered pump port
+  base_metal: Nb
+  substrate: intrinsic Si, at least 10 kOhm cm
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free two-angle
+  freq_GHz_min: 5.9
+  freq_GHz_max: 5.9
+  n_devices: 1
+  notes: Each SNAIL is three large junctions in parallel with one small junction, small-to-large ratio 0.1 from room-temperature
+    resistance (Table 1). Kerr K/2pi is 1.2 MHz (no vocabulary quantity). Table 1 gives the readout dispersive shift chi as 2 pi x
+    40 kHz without a Hamiltonian that fixes the convention, so it is not stored. The parameters (5.9 GHz, EC 118 MHz, Kerr 1.2
+    MHz, 7.1 GHz readout with 0.4 MHz linewidth and 40 kHz shift) match those stored for hajr2024high (Ref. 23 of this paper,
+    whose band-block filter it reuses), so this is likely the same chip. The Nb film Tc is 8.94 K (Fig. 11b). Kerr-cat lifetimes
+    and gate results are in device D2.
+  qubit:
+    junction_config: other
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    details: Two SNAILs in series, each three large junctions in parallel with a small one, shunted by a coplanar capacitor. A
+      quarter-wave readout resonator is capacitively coupled to the SNAIL oscillator, with a Purcell filter between it and the
+      readout port. A weakly coupled control port carries the single-photon drive, and a strongly coupled pump port with a
+      band-block filter carries the two-photon stabilization and cat-qubit readout drives, the filter blocking Purcell decay near
+      the qubit frequency. Flux biasing is not described here, the SNAIL operating point being taken from Ref. 23.
+    data_location: Supplementary Information section 1, Fig. 8a-c, Table 1
+  fabrication:
+    data_location: Supplementary Information section 4, Fig. 11
+    substrate:
+      material: si
+      grade: intrinsic
+      resistivity_kohm_cm: 10
+      preparation: [piranha, hf_dip]
+      details: Piranha (H2SO4 + H2O2) and HF clean to remove organics and the silicon oxide before deposition.
+    base_film:
+      material: Nb
+      deposition: sputter
+      vendor_or_tool: Kurt J. Lesker sputtering tool
+      details: Sputter temperature and pressure tuned for a uniform film in compressive stress with high Tc, measured 8.94 K.
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Buses, filter, quarter-wave resonators and capacitor pads patterned by photolithography and reactive ion etching. A
+        second HF clean removes oxides on Si and Nb before the junction step.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      ion_clean: true
+      bandage: true
+      details: Bridge-free two-angle shadow evaporation of Al after e-beam lithography, connected to the Nb pads by a bandaid layer
+        with argon ion milling.
+    packaging:
+      enclosure: Oxygen-free copper box
+      enclosure_material: cu
+- id: D2
+  type: other
+  architecture: Kerr-cat qubit in the SNAIL oscillator of D1, resonant (Delta = 0) or detuned (Delta = 2K) stabilization drive
+  n_devices: 1
+  notes: Kerr-cat lifetimes have no vocabulary quantity. At mean photon number 5.2 the bit-flip time T_z reaches up to 1.2 ms for the
+    detuned cat and 0.38 ms for the resonant cat, while the phase-flip time T_y is about 4 us for both (Fig. 2d,e). Dihedral
+    randomized benchmarking gives a noise bias up to 250 with phase-flip errors below 2 percent for the detuned cat, more than
+    twice the resonant cat (Fig. 4). Cat-quadrature readout QNDness exceeds 98 percent. The detuned cat needs a 400 us relaxation
+    before heralded initialization. The master equation fit uses a two-photon loss rate of 7 MHz, dephasing 100 Hz and a 40 kHz
+    frequency fluctuation (Materials and Methods).
+measurements:
+- device: D1
+  quantity: f01
+  value: 5.9
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table 1
+- device: D1
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: reported
+  data_location: Supplementary Table 1, main text p. 4
+  conditions: {freq_GHz: 5.9}
+  notes: SNAIL oscillator relaxation time from time-domain coherence measurements (main text says about 40 us).
+- device: D1
+  quantity: T2R
+  value: 3.2
+  unit: us
+  statistic: reported
+  data_location: Supplementary Table 1
+  conditions: {freq_GHz: 5.9}
+  notes: SNAIL oscillator dephasing time from a Ramsey measurement.
+- device: D1
+  quantity: EC
+  value: 118
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table 1
+  notes: Charge energy from finite-element simulation, not measured.
+- device: D1
+  quantity: EJ
+  value: 263.2
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table 1
+  notes: Josephson energy of one large SNAIL junction, from room-temperature resistance, not the EJ of the whole oscillator.
+- device: D1
+  quantity: P_excited
+  value: 5
+  unit: percent
+  statistic: fit_parameter
+  data_location: Supplementary Table 1
+  notes: SNAIL oscillator thermal population from fitting the bit-flip times with the theoretical model.
+- device: D1
+  quantity: f_readout
+  value: 7.1
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table 1
+- device: D1
+  quantity: kappa
+  value: 0.4
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table 1
+  notes: Readout resonator relaxation rate kappa_R = 2 pi x 0.4 MHz from reflectometry.
+- device: D2
+  quantity: F1Q
+  value: 99.3
+  unit: percent
+  statistic: reported
+  data_location: Main text (Gate Fidelity Characterization), Fig. 3
+  notes: SPAM-free process fidelity of the bias-preserving Z(pi/2) gate on the resonant Kerr-cat from gate set tomography.
+- device: D2
+  quantity: F1Q
+  value: 94.7
+  unit: percent
+  statistic: reported
+  data_location: Main text (Gate Fidelity Characterization), Fig. 3
+  notes: Process fidelity of the X(pi/2) gate on the resonant Kerr-cat from gate set tomography.
+- device: D2
+  quantity: F1Q
+  value: 99.2
+  unit: percent
+  statistic: reported
+  data_location: Abstract, main text (Gate Fidelity Characterization), Fig. 3
+  notes: Process fidelity of the bias-preserving Z(pi/2) gate on the detuned Kerr-cat (Delta = 2K) from gate set tomography.
+- device: D2
+  quantity: F1Q
+  value: 92.5
+  unit: percent
+  statistic: reported
+  data_location: Abstract, main text (Gate Fidelity Characterization), Fig. 3
+  notes: Process fidelity of the X(pi/2) gate on the detuned Kerr-cat from gate set tomography, lower than resonant mainly because
+    the gate is longer.
+pending_figures:
+- {figure: Fig. 2d, what: Bit-flip time T_z vs mean photon number for resonant and detuned Kerr-cat with simulation}
+- {figure: Fig. 2e, what: Phase-flip time T_y vs mean photon number for resonant and detuned Kerr-cat}
+- {figure: Fig. 4, what: Bit-flip and phase-flip errors and noise bias vs gate time from dihedral randomized benchmarking}
+- {figure: Fig. 6, what: Master equation simulation of T_z vs photon number and detuning}

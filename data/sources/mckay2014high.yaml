@@ -1,0 +1,318 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: mckay2014high
+institution: University of Chicago
+key_variable: Two flux-tunable transmons coupled through a three-mode lumped-resonator filter (multimode cQED gate)
+curation:
+  source_read: arXiv v2 PDF downloaded from arXiv (sha256 5264255a), main text, and the supplementary information
+    (arXiv ancillary file multipole_supp.pdf, sha256 861b1a51), Sections I to IX and Figs. S1 to S11
+  source_version: arXiv:1402.7036v2
+  tier: B
+  curated_by: Claude (intake labs wave2 13)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb (resonators and wiring), Al (transmons)
+  substrate: c-plane sapphire, 450 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 6.2
+  freq_GHz_max: 9.36
+  n_devices: 2
+  notes: Two flux-tunable transmons at the two ends of a chain of three coupled lumped LC filter resonators (D2), each
+    with its own lumped readout resonator. Coherence was measured at the DC bias point of the gate experiments, 6.2 GHz
+    (Q1) and 6.4 GHz (Q2). The Ramsey decay was fitted to a Gaussian with sigma 312 ns (Q1) and 492 ns (Q2); the paper
+    defines T2* as 2 sigma but does not print it, so no T2R is stored. Flux noise amplitude from T2* is 1.3e-5 (Q1) and
+    0.96e-5 (Q2) Phi0. Bell state fidelity 0.947 +- 0.005 stat +- 0.01 sys (concurrence 0.926) after the 95 ns CZ gate.
+    Bare qubit to end-resonator couplings from the spectroscopy fit are 135 MHz (Q1) and 144 MHz (Q2), multimode
+    couplings to the middle filter mode 95 and 102 MHz (no vocabulary quantity for a qubit-to-filter coupling).
+    Junction critical currents from EJ are 103.7 nA (Q1) and 102.7 nA (Q2).
+  labels: [Q1, Q2]
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: on_chip_line
+    coupler: bus_resonator
+    details: Each transmon has a DC SQUID of two junctions of about 225 nm x 300 nm (0.135 um2 total) next to a fast flux
+      line (2.8 and 3.0 mA per Phi0) and is coupled capacitively to one end resonator of the three-resonator filter and to
+      its own lumped readout resonator (pi network of two shunt capacitors and a series inductor, design impedance 80 Ohm).
+      The filter acts as a multimode bus. Drive and readout tones share the cavity input line (Fig. S4). Readout by
+      transmission of the readout resonator, as drawn in Fig. 1a.
+    data_location: Main text Fig. 1a; Supplement Sec. III, Fig. S3, Fig. S4
+  fabrication:
+    data_location: Supplement Sec. III (Sample fabrication, device parameters, and setup)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 450
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      thickness_nm: 100
+      details: Rate 0.9 nm per second. Defines every circuit feature except the transmons.
+    patterning:
+      etch: reactive_ion
+      details: Optical lithography (Argonne Center for Nanomaterials acknowledged) and reactive ion etch.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      oxidation: 15/85 O2-Ar mixture for 12 min at 20 mbar
+      details: MMA-PMMA resist. Al 35 nm at 0 degrees, oxidation, then Al 120 nm at 37 degrees. The transmon shunt capacitor
+        is made in the same Al step.
+    packaging:
+      enclosure: Al sample box inside a double-layer light-tight cryoperm shield, with a Cu shield with black carbon
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Chip mounted on a copper-on-Arlon microwave board with GE varnish, connected with Al wire bonds.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire, 450 um
+  freq_GHz_min: 7.002
+  freq_GHz_max: 7.336
+  n_devices: 3
+  notes: Three identical lumped LC resonators (bare 7.169 GHz, design impedance 100 Ohm) coupled in a chain with
+    resonator-resonator coupling gF = 118 MHz, giving filter modes at 7.002, 7.169 and 7.336 GHz. The lowest mode lifetime
+    was measured by loading a single photon with qubit 1 and retrieving it with qubit 2.
+  resonator:
+    kind: lumped_lc
+    lumped_capacitor: other
+    details: Pi network of two shunt capacitors (2C each) and a series inductor, coupled to each other in a chain and to the
+      qubits at the two ends. No feedline, the filter is accessed only through the qubits.
+    data_location: Main text Fig. 1a, Supplement Sec. III and Fig. S3a
+  fabrication:
+    data_location: Supplement Sec. III
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 450
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      thickness_nm: 100
+    patterning:
+      etch: reactive_ion
+      details: Optical lithography and reactive ion etch, same step as the rest of the Nb circuit.
+measurements:
+- device: D1
+  quantity: T1
+  value: 2.36
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Fig. 1 caption, Supplement Sec. IV and Fig. S5b
+  conditions: {freq_GHz: 6.2}
+- device: D1
+  quantity: T1
+  value: 2.14
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Fig. 1 caption, Supplement Sec. IV
+  conditions: {freq_GHz: 6.4}
+- device: D1
+  quantity: T2E
+  value: 1.6
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Supplement Sec. IV
+  conditions: {freq_GHz: 6.2}
+  notes: 1/e decay with spin echo, measured with the fast flux lines terminated.
+- device: D1
+  quantity: T2E
+  value: 1.3
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Supplement Sec. IV
+  conditions: {freq_GHz: 6.4}
+  notes: 1/e decay with spin echo, measured with the fast flux lines terminated.
+- device: D1
+  quantity: f01
+  value: 6.2
+  unit: GHz
+  statistic: reported
+  labels: [Q1]
+  data_location: Supplement Sec. IV
+  notes: DC bias point for the experiments.
+- device: D1
+  quantity: f01
+  value: 6.4
+  unit: GHz
+  statistic: reported
+  labels: [Q2]
+  data_location: Supplement Sec. IV
+  notes: DC bias point for the experiments.
+- device: D1
+  quantity: f01
+  value: 9.36
+  unit: GHz
+  statistic: max
+  labels: [Q1]
+  data_location: Supplement Sec. III
+  conditions: {flux_Phi0: 0}
+  notes: Zero-flux maximum frequency.
+- device: D1
+  quantity: f01
+  value: 8.89
+  unit: GHz
+  statistic: max
+  labels: [Q2]
+  data_location: Supplement Sec. III
+  conditions: {flux_Phi0: 0}
+  notes: Zero-flux maximum frequency.
+- device: D1
+  quantity: EJ
+  value: 51.49
+  unit: GHz
+  statistic: fit_parameter
+  labels: [Q1]
+  data_location: Supplement Sec. III
+  notes: From two-tone spectroscopy of the transmon levels.
+- device: D1
+  quantity: EJ
+  value: 51.02
+  unit: GHz
+  statistic: fit_parameter
+  labels: [Q2]
+  data_location: Supplement Sec. III
+  notes: From two-tone spectroscopy of the transmon levels.
+- device: D1
+  quantity: EC
+  value: 218.6
+  unit: MHz
+  statistic: fit_parameter
+  labels: [Q1]
+  data_location: Supplement Sec. III
+- device: D1
+  quantity: EC
+  value: 202.8
+  unit: MHz
+  statistic: fit_parameter
+  labels: [Q2]
+  data_location: Supplement Sec. III
+- device: D1
+  quantity: f_readout
+  value: 4.1955
+  unit: GHz
+  statistic: reported
+  labels: [Q1]
+  data_location: Supplement Sec. III (Fig. 1 caption gives 4.20 GHz)
+- device: D1
+  quantity: f_readout
+  value: 4.6564
+  unit: GHz
+  statistic: reported
+  labels: [Q2]
+  data_location: Supplement Sec. III (Fig. 1 caption gives 4.65 GHz)
+- device: D1
+  quantity: Ql
+  value: 13400
+  unit: '1'
+  statistic: reported
+  labels: [Q1]
+  data_location: Supplement Sec. III
+  notes: Readout resonator Q as printed. The paper does not say loaded or internal; stored as loaded because the resonator
+    is measured in transmission through its ports.
+- device: D1
+  quantity: Ql
+  value: 12100
+  unit: '1'
+  statistic: reported
+  labels: [Q2]
+  data_location: Supplement Sec. III
+  notes: Readout resonator Q as printed, see Q1.
+- device: D1
+  quantity: g_qr
+  value: 60
+  unit: MHz
+  statistic: reported
+  labels: [Q1]
+  data_location: Supplement Sec. III
+- device: D1
+  quantity: g_qr
+  value: 70
+  unit: MHz
+  statistic: reported
+  labels: [Q2]
+  data_location: Supplement Sec. III
+- device: D1
+  quantity: F2Q
+  value: 91
+  unit: percent
+  statistic: reported
+  data_location: Supplement Sec. VIII B
+  notes: Average gate fidelity of the 95 ns CZ gate from process tomography (printed 0.91), process fidelity 0.89.
+- device: D2
+  quantity: T1
+  value: 2.65
+  unit: us
+  statistic: single
+  data_location: Supplement Sec. VI and Fig. S6
+  conditions: {freq_GHz: 7.002, photon_number: 1}
+  notes: Single-photon lifetime of the lowest filter mode, loaded by qubit 1 and retrieved by qubit 2. The paper says it
+    agrees with the low-power linewidth of an individual filter resonator.
+- device: D2
+  quantity: Ql
+  value: 1.16e+5
+  unit: '1'
+  statistic: single
+  data_location: Supplement Sec. VI
+  conditions: {freq_GHz: 7.002, photon_number: 1}
+  notes: Q the paper quotes for the 2.65 us lifetime of the lowest filter mode. It is the total photon lifetime of the
+    mode, which has no feedline but couples to the two qubits.
+- device: D2
+  quantity: f_res
+  value: 7.169
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text p. 2, Supplement Sec. III
+  notes: Bare filter resonator frequency from the spectroscopy fit. Filter modes at 7.002, 7.169 and 7.336 GHz.
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 10
+  shielding: [cryoperm, light_tight]
+  data_location: Supplement Sec. III, Fig. S4
+  details: Only qubit 1 connections are drawn. Nominal base temperature 10 mK. Drive and readout tones are combined at
+    room temperature and share one input line. NbTi superconducting coax from the sample to the HEMT. A Cu shield with
+    black carbon sits inside the double-layer cryoperm. DC flux and fast flux pulses (Agilent 81180A) are combined on a
+    Minicircuits ZX85-12G+ bias tee at room temperature, with the fast-flux ground DC blocked; the flux line attenuator
+    is drawn at the 4K stage without a value.
+  lines:
+  - role: input
+    label: Cavity In
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+  - role: flux
+    label: Flux In
+    parts:
+    - {stage: room_temperature, part: bias_tee, model: Minicircuits ZX85-12G+}
+    - {stage: 4K, part: attenuator}
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 1}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: output
+    label: Cavity Out
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, count: 2}
+pending_figures:
+- {figure: Fig. 1b-d, what: Qubit and filter spectroscopy against flux with the qubit-qubit avoided crossing (2J)}
+- {figure: Fig. 2, what: Measured exchange rate J against qubit frequency and detuning from the filter}
+- {figure: Fig. 3, what: Excited state population against ramp time (Landau-Zener loading) and single-photon Stark shift against qubit 2 frequency}
+- {figure: Fig. S5, what: Ramsey and T1 decay traces of qubit 1}
+- {figure: Fig. S6, what: Single-photon decay of the lowest filter mode}

@@ -1,0 +1,312 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: roy2022realization
+institution: University of Chicago
+key_variable: Two-qutrit Ta transmon processor with a parametric SQUID coupler, coherence of the 0-1 and 1-2 transitions
+curation:
+  source_read: arXiv PDF v1 (2211.06523v1.pdf, sha256 ace6546f), full text and Appendices A to I, Figs. 1 and 11 rendered
+  source_version: arXiv:2211.06523v1
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  substrate: c-plane sapphire, 430 um, annealed at 1200 C
+  junction_method: Dolan
+  freq_GHz_min: 3.3494
+  freq_GHz_max: 3.8310
+  n_devices: 2
+  labels: [Q1, Q2]
+  notes: Two transmons Q1 and Q2 used as qutrits (levels 0, 1, 2), each with its own lumped readout resonator, joined by a
+    SQUID that grounds both transmon junctions and acts as a flux-tunable inductive coupler. The pads also give a static
+    capacitive coupling, and the coupler is parked at 0.185 Phi0, where the leading cross-Kerr J11 is smallest. Parametric
+    red and blue sidebands (about 0.2 to 0.7 GHz and 6.5 to 6.9 GHz) are driven by modulating the SQUID flux, with rates of a
+    few to about 36 MHz shown in Fig. 1c. Table III also lists higher-level static ZZ shifts (E21-E11-E20+E10 -148 kHz,
+    E12-E11-E02+E01 -183 kHz, E22-E12-E20+E10 -211 kHz, E22-E21-E02+E01 -262 kHz, E12-E02-E10+E00 -402 kHz, E21-E20-E01+E00
+    -403 kHz) and Hamiltonian cross-Kerr coefficients J11 -304.3 kHz, J21 37.8 kHz, J12 23.6 kHz and J22 5.4 kHz, kept here
+    because the vocabulary has one zz quantity. Table IV gives the coupler capacitance 193.6 fF and coupler Josephson energy
+    1140.0 GHz, and an inter-transmon capacitance of 2.0 fF. Gate lengths (Table I) are about 95 ns for a 0-1 pi pulse, 56
+    and 94 ns for the two native CPhase gates. The success probabilities of the Deutsch-Jozsa, Bernstein-Vazirani and Grover
+    algorithms have no vocabulary entry. The paper names dephasing as the main limit.
+  qubit:
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    ground_connection: grounded
+    coupler: tunable_coupler
+    regime: EJ/EC kept at about 90 or more for long dephasing of level 2
+    details: Each transmon is one elongated island shunted to ground (C1, C2) whose junction connects to a common node that
+      the coupler SQUID ties to ground, so the junctions are grounded through the SQUID (Fig. 1b). Readout resonators are
+      lumped LC circuits (interdigitated capacitor and meander), each with its own input and output line, measured in
+      transmission. Qutrit pulses go in through the readout resonators. Dedicated charge lines exist but were not used.
+      An on-chip fast-flux line threads the SQUID loop, with DC and RF flux combined in a bias tee and passed through a
+      stepped-impedance Purcell filter. The qutrit frequencies move with the coupler flux (Fig. 5a), but the qutrits have no
+      flux loop of their own, so tunability and flux_bias are left out.
+    data_location: Sec. II, Fig. 1a,b, Appendix C (Fig. 5, Table IV), Appendix I
+  fabrication:
+    data_location: Appendix B (Device fabrication and parameters), Acknowledgements
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      preparation: [anneal]
+      anneal_C: 1200
+      details: Annealed at 1200 C for 2 hours.
+    base_film:
+      material: Ta
+      deposition: sputter
+      deposition_temp_C: 800
+      thickness_nm: 200
+      details: Sputtered Ta forms the ground plane. The phase is not stated.
+    patterning:
+      lithography: laser_direct_write
+      etch: wet
+      details: 600 nm AZ 1518 positive resist, Heidelberg MLA 150 direct writer, wafer-scale wet etch in Transene tantalum
+        etchant 111 for 20 s.
+    junction:
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys electron-beam evaporator
+      details: Raith EBPG5000 Plus writer on an MMA EL11 and 950PMMA A7 bilayer. Small (transmon) and large (coupler)
+        junctions are both Dolan bridges, evaporated at plus and minus 23 degrees. The junction metal and oxidation are not
+        stated. The wafer is diced into 7 x 7 mm chips before liftoff.
+    packaging:
+      enclosure: printed circuit board inside a bilayer mu-metal shield on the base plate
+      magnetic_shield: true
+      wirebonded: true
+measurements:
+- device: D1
+  quantity: zz
+  value: -238
+  unit: kHz
+  statistic: reported
+  data_location: Appendix C, Table III
+  notes: Static ZZ shift E11 - E01 - E10 + E00 at the coupler off point (0.185 Phi0). Other level combinations are in the
+    device notes.
+- device: D1
+  quantity: EJ_EC
+  value: 90
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Sec. II
+  notes: The text says the EJ/EC ratios are kept at about 90 or more for both transmons.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 47.9]
+  - [Q2, 35.1]
+  method: table
+  data_location: Appendix B, Table II (T1 01)
+  notes: Relaxation time of the 0-1 transition. Measured at the coupler operating point, base temperature 15 mK.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 4.5]
+  - [Q2, 3.2]
+  method: table
+  data_location: Appendix B, Table II (T2R 01)
+  notes: Ramsey dephasing time of the 0-1 transition.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 21.7]
+  - [Q2, 3.9]
+  method: table
+  data_location: Appendix B, Table II (T1 12)
+  notes: Relaxation time of the 1-2 transition (second excited state), not the qubit T1. Stored as T1 because the vocabulary
+    has no quantity for higher transitions.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 2.0]
+  - [Q2, 2.4]
+  method: table
+  data_location: Appendix B, Table II (T2R 12)
+  notes: Ramsey dephasing time of the 1-2 transition, not the qubit T2R.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 3.3494]
+  - [Q2, 3.8310]
+  method: table
+  data_location: Appendix C, Table III
+  notes: At the coupler operating flux 0.185 Phi0.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, -115.2]
+  - [Q2, -159.8]
+  method: table
+  data_location: Appendix C, Table III
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 4.9602]
+  - [Q2, 5.4225]
+  method: table
+  data_location: Appendix C, Table III
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: C_sigma
+  unit: fF
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 178.0]
+  - [Q2, 131.0]
+  method: table
+  data_location: Appendix C, Table IV
+  notes: Transmon capacitances Cq1 and Cq2 simulated with Ansys Q3D (not measured).
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 13.6]
+  - [Q2, 13.3]
+  method: table
+  data_location: Appendix C, Table IV
+  notes: Estimated by the authors from the Ambegaokar-Baratoff relation and room-temperature resistances of nominally
+    identical on-chip test junctions (the resistances are not given).
+- id: S10
+  device: D1
+  kind: per_device
+  quantity: F1Q
+  unit: percent
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 98.96]
+  - [Q2, 97.06]
+  method: text
+  data_location: Appendix A and Fig. 4
+  notes: Process fidelity of the single-qutrit Hadamard gate from qutrit process tomography, not corrected for state
+    preparation and measurement error.
+- id: S11
+  device: D1
+  kind: per_device
+  quantity: F1Q
+  unit: percent
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 97.48]
+  - [Q2, 96.76]
+  method: text
+  data_location: Appendix A
+  notes: Process fidelity of the virtual single-qutrit Z gate from process tomography. The authors say it is limited by
+    state preparation and measurement error, since the gate itself is a software phase update.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 15
+  shielding: [mu_metal]
+  data_location: Appendix I, Fig. 11
+  details: Bilayer mu-metal shield on the base plate of a dilution refrigerator at 15 mK. Qutrit and readout pulses are
+    combined at room temperature into In1 and In2. Stages are read from the plate boxes of Fig. 11 (300 K, 50 K, 4 K,
+    800 mK, 15 mK). Parts inside the 15 mK box are assigned to the mixing chamber. The DC blocks on the output lines are
+    drawn between the 4 K and 800 mK boxes and are assigned to the still. The text calls the input Eccosorb filters strong
+    (20 dB at 4 GHz) and the flux and output ones weak. The HEMT gain of 30 dB is printed in the figure. The stepped-impedance
+    Purcell filter on the combined flux line blocks 2.5 to 5.5 GHz.
+  lines:
+  - role: input
+    label: In1, In2
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: 'Strong Eccosorb, 20 dB attenuation at 4 GHz'}
+  - role: drive
+    label: Charge1, Charge2
+    count: 2
+    details: Direct charge drive lines, not used in this work.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: 'Strong Eccosorb, 20 dB attenuation at 4 GHz'}
+    - {stage: mxc, part: bandpass_filter, details: Pass band 3.9 to 4.8 GHz}
+  - role: flux
+    label: DC flux
+    details: Biases the coupler SQUID from a Yokogawa GS200 source. Joins the RF flux line at the bias tee, so the bias tee and
+      the Purcell filter are shared with the RF flux line.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.0019, details: DC to 1.9 MHz}
+    - {stage: mxc, part: ir_filter, details: Weak Eccosorb}
+    - {stage: mxc, part: bias_tee}
+    - {stage: mxc, part: other, details: 'Stepped-impedance Purcell filter (SIPF), stop band 2.5 to 5.5 GHz'}
+  - role: flux
+    label: RF flux
+    details: Parametric modulation of the coupler SQUID from the Keysight M8195 AWG. Shares the bias tee and Purcell filter
+      with the DC flux line.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Weak Eccosorb}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 0.2}
+    - {stage: mxc, part: bias_tee}
+    - {stage: mxc, part: other, details: 'Stepped-impedance Purcell filter (SIPF), stop band 2.5 to 5.5 GHz'}
+  - role: output
+    label: Out1, Out2
+    count: 2
+    details: No parametric amplifier, which the authors say limits the readout fidelity. Further amplification, IQ
+      demodulation, 250 MHz low-pass filters and an SRS preamplifier at room temperature before an Alazar ATS 9870 digitizer.
+    parts:
+    - {stage: mxc, part: ir_filter, details: Weak Eccosorb}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: still, part: dc_block}
+    - {stage: 4K, part: hemt, gain_dB: 30, model: LNF}
+pending_figures:
+- {figure: Fig. 5a, what: Measured 0-1 and 1-2 transition frequencies of both qutrits versus coupler flux with simulation}
+- {figure: Fig. 5b, what: Measured cross-Kerr J11 J21 J12 J22 at the operating flux with simulated curves versus flux}
+- {figure: Fig. 8, what: Single-shot assignment probability (confusion matrix) for the nine two-qutrit basis states}
+- {figure: Fig. 4, what: Process tomography of the Hadamard gate on each qutrit}
+- {figure: Fig. 1c, what: Parametric sideband rates between two-qutrit levels in MHz}

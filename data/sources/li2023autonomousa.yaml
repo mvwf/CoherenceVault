@@ -1,0 +1,290 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: li2023autonomousa
+institution: University of Chicago
+key_variable: Autonomous stabilization of programmable two-qubit (Bell) states with two transmons, a SQUID coupler and lossy resonators
+curation:
+  source_read: arXiv v1 PDF downloaded from arXiv (sha256 ab85cf1a), main text and Appendices A to F, Table I and
+    Fig. 12 (wiring) rendered
+  source_version: arXiv:2312.10902v1
+  tier: B
+  curated_by: Claude (intake labs wave2 13)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 3.2046
+  freq_GHz_max: 3.6624
+  n_devices: 2
+  labels: [Q1, Q2]
+  notes: Two transmons that share a ground path interrupted by a SQUID coupler with an on-chip flux line; flux modulation
+    of the SQUID gives qubit-qubit sidebands and qubit-resonator red sidebands, charge drives at half the transition give
+    qubit-resonator blue sidebands. The chip, image and parameters match li2023autonomous (same group, Fig. 5), and the
+    bias-point coherence of Table I equals that paper's Table I, so it is very likely the same device. The bias point is
+    printed as phi_dc = 0.3795 pi here (0.3795 Phi0 in li2023autonomous), so flux is kept in notes only. Readout
+    fidelities 88.87 percent (Q1) and 81.76 percent (Q2). Stabilization fidelities after 49 us are 82.5 percent for the
+    even-parity and 84.6 percent for the odd-parity Bell state, above 78 percent over all blending angles at 40 us. Fabrication
+    is not described in this paper. Temperature of the coherence data not stated (fridge base drawn as 15 mK).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    coupler: tunable_coupler
+    details: Each transmon is capacitively coupled to a lossy lumped resonator (interdigitated capacitor and inductor loop,
+      Cr and Lr in Fig. 5b) that serves as readout and cold bath, with an input and an output port. Separate charge lines
+      per qubit. The coupler flux line carries DC bias and RF sidebands through a home-made stepped-impedance Purcell filter
+      (stop band 2 to 5.5 GHz).
+    data_location: Appendix A, Fig. 5a,b; Appendix F
+  fabrication:
+    data_location: Acknowledgments
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    notes: Only the facility is given, no process.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  freq_GHz_min: 4.9946
+  freq_GHz_max: 5.4505
+  n_devices: 2
+  labels: [R1, R2]
+  notes: The two lossy readout and reservoir resonators of D1 (R1 for Q1, R2 for Q2).
+  resonator:
+    kind: lumped_lc
+    lumped_capacitor: interdigitated
+    feedline_coupling: capacitive
+    port: inline_transmission
+    details: Interdigitated capacitor inside an inductor loop, with an input pin and an output pad (Fig. 5a). Strongly
+      damped on purpose to act as a cold reservoir.
+    data_location: Appendix A, Fig. 5a,b
+measurements:
+- device: D1
+  quantity: T1
+  value: 24.3
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Main text Sec. III, Appendix A Table I
+  conditions: {freq_GHz: 3.2046}
+  notes: At the coupler bias point used in the experiment. Equal to li2023autonomous Table I.
+- device: D1
+  quantity: T1
+  value: 9.1
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Main text Sec. III, Appendix A Table I
+  conditions: {freq_GHz: 3.6624}
+- device: D1
+  quantity: T2R
+  value: 15.2
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Main text Sec. III, Appendix A Table I
+  conditions: {freq_GHz: 3.2046}
+- device: D1
+  quantity: T2R
+  value: 9.8
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Main text Sec. III, Appendix A Table I
+  conditions: {freq_GHz: 3.6624}
+- device: D1
+  quantity: T2E
+  value: 24.6
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Main text Sec. III, Appendix A Table I
+  conditions: {freq_GHz: 3.2046}
+- device: D1
+  quantity: T2E
+  value: 14.3
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Main text Sec. III, Appendix A Table I
+  conditions: {freq_GHz: 3.6624}
+- device: D1
+  quantity: T1
+  value: 31.6
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Appendix A Table I (coupler sweet spot rows)
+  notes: At the coupler sweet spot (phi_dc = 0); qubit frequency there not given.
+- device: D1
+  quantity: T2R
+  value: 28.4
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Appendix A Table I (coupler sweet spot rows)
+  notes: At the coupler sweet spot.
+- device: D1
+  quantity: T2E
+  value: 26.6
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Appendix A Table I (coupler sweet spot rows)
+  notes: At the coupler sweet spot.
+- device: D1
+  quantity: T1
+  value: 2.8
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Appendix A Table I (coupler sweet spot rows)
+  notes: At the coupler sweet spot, where a nearby TLS lowers Q2's lifetime (Table I caption). No echo value printed.
+- device: D1
+  quantity: T2R
+  value: 4.9
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Appendix A Table I (coupler sweet spot rows)
+  notes: At the coupler sweet spot.
+- device: D1
+  quantity: f01
+  value: 3.2046
+  unit: GHz
+  statistic: reported
+  labels: [Q1]
+  data_location: Appendix A Table I
+- device: D1
+  quantity: f01
+  value: 3.6624
+  unit: GHz
+  statistic: reported
+  labels: [Q2]
+  data_location: Appendix A Table I
+- device: D1
+  quantity: anharmonicity
+  value: -116.3
+  unit: MHz
+  statistic: reported
+  labels: [Q1]
+  data_location: Appendix A Table I
+- device: D1
+  quantity: anharmonicity
+  value: -159.5
+  unit: MHz
+  statistic: reported
+  labels: [Q2]
+  data_location: Appendix A Table I
+- device: D1
+  quantity: f_readout
+  value: 4.9946
+  unit: GHz
+  statistic: reported
+  labels: [Q1]
+  data_location: Appendix A Table I
+- device: D1
+  quantity: f_readout
+  value: 5.4505
+  unit: GHz
+  statistic: reported
+  labels: [Q2]
+  data_location: Appendix A Table I
+- device: D1
+  quantity: zz
+  value: -261
+  unit: kHz
+  statistic: reported
+  data_location: Appendix A Table I
+  notes: ZZ/2pi = (E_ee - E_ge) - (E_eg - E_gg) between Q1 and Q2.
+- device: D2
+  quantity: T1
+  value: 0.48
+  unit: us
+  statistic: single
+  labels: [R1]
+  data_location: Appendix A Table I
+  conditions: {freq_GHz: 4.9946}
+  notes: Photon lifetime of the lossy readout/reservoir resonator at the coupler bias point.
+- device: D2
+  quantity: T1
+  value: 0.37
+  unit: us
+  statistic: single
+  labels: [R2]
+  data_location: Appendix A Table I
+  conditions: {freq_GHz: 5.4505}
+- device: D2
+  quantity: kappa
+  value: 0.33
+  unit: MHz
+  statistic: reported
+  labels: [R1]
+  data_location: Main text Sec. III
+  notes: Measured resonator decay rate kappa/2pi.
+- device: D2
+  quantity: kappa
+  value: 0.43
+  unit: MHz
+  statistic: reported
+  labels: [R2]
+  data_location: Main text Sec. III
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 15
+  data_location: Appendix F, Fig. 12
+  details: Attenuator values and stages are read from the legend symbols of Fig. 12 (tall red block 20 dB, small block 10
+    dB) and the dotted plate lines (4K, 800 mK, 15 mK). Parts below the 15 mK line are put on mxc; the DC blocks drawn
+    under the HEMTs between the 4K and 800 mK lines are put on 4K. The red and blue RF flux lines each carry an Eccosorb
+    and further low- and high-pass filters drawn without cutoffs, are combined in a splitter and joined to the DC flux on
+    a bias tee before the SIPF; their filters are not itemized here. The li2023autonomous record (same wiring figure
+    style) gives the cutoffs in its text. JPA gain +15 dB (text), HEMT +30 dB and room-temperature amplifiers +20 dB in
+    the legend. JPA pump lines have 20 dB at 4K and 10 dB at 15 mK and reach the JPAs through directional couplers.
+  lines:
+  - role: input
+    label: Input1, Input2
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: strong Eccosorb}
+  - role: drive
+    label: Charge1, Charge2
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: strong Eccosorb}
+    - {stage: mxc, part: bandpass_filter, details: stop band covers the readout and qubit frequencies}
+  - role: flux
+    label: DC Flux
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: weak Eccosorb}
+    - {stage: mxc, part: bias_tee}
+    - {stage: mxc, part: other, details: "stepped-impedance Purcell filter, stop band 2 to 5.5 GHz"}
+  - role: flux
+    label: Red RF, Blue RF
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: output
+    label: Output1, Output2
+    count: 2
+    parts:
+    - {stage: mxc, part: circulator, count: 3}
+    - {stage: mxc, part: jpa, gain_dB: 15}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: 4K, part: dc_block}
+    - {stage: 4K, part: hemt, gain_dB: 30}
+    - {stage: room_temperature, part: amplifier, count: 3}
+pending_figures:
+- {figure: Fig. 2, what: Bell-state fidelity against stabilization time for odd and even parity with simulation}
+- {figure: Fig. 3, what: Stabilized-state fidelity and purity against blending angle theta}
+- {figure: Fig. 4, what: Parity signature against time during dissipative switching between even and odd Bell states}

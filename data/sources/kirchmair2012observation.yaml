@@ -1,0 +1,228 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: kirchmair2012observation
+institution: Yale University
+key_variable: Single-photon Kerr regime of a 3D storage cavity dispersively coupled to a vertical transmon (two-cavity, one-qubit device)
+curation:
+  source_read: arXiv v1 full text and supplement (11 pages, Fig. 1 and Supplement Table 1 checked on the rendered page), downloaded from arxiv.org
+  source_version: arXiv:1211.2228v1
+  tier: B
+  curated_by: Claude (intake labs batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D (vertical transmon bridging two Al waveguide cavities)
+  base_metal: Al
+  substrate: c-plane sapphire, 1.4 mm x 15 mm, 430 um thick
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle e-beam evaporation
+  freq_GHz_min: 7.8503
+  freq_GHz_max: 7.8503
+  n_devices: 1
+  labels: [Q]
+  notes: One vertical transmon whose stripline antenna extends into both a readout cavity and a storage cavity. Its
+    coherence (T1 10 us, T2R 8 us) is stated once in the main text with no statistic. The supplement reports a 10 percent
+    residual excited-state population. The paper's main result (collapse and revival of a coherent state, cat-state
+    fidelities F2 = 0.71, F3 = 0.70, F4 = 0.71) is outside the coherence scope and is not stored. The cross-Kerr between
+    the two cavities, chi_cm/2pi = 2.45 MHz (theory 2.1 MHz), has no vocabulary entry and is not stored.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    readout_cavities: 1
+    details: Single Al junction embedded in a transmission-line (stripline) structure on a sapphire strip, placed
+      vertically so that the antenna reaches into both cavities. The coupling to each cavity is set by the antenna length
+      inside it. The upper cavity (8.2564 GHz) reads out the qubit through its state-dependent transmission, the lower
+      cavity (9.2747 GHz) stores and manipulates the photon state. Qubit pulses and cavity displacements enter through the
+      cavity couplers.
+    data_location: Fig. 1a and caption, main text p. 2, Supplement Sec. 1.2 (circuit fields)
+  fabrication:
+    data_location: Supplement Sec. 1.1, Fig. 1 caption
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      details: Strip 1.4 mm wide and 15 mm long.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: The antenna and the junction are made in one lithography and evaporation step, so the antenna film is the
+        20 nm plus 60 nm double-angle Al.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      oxidation: 720 s in 2000 Pa static pressure of 85 percent argon and 15 percent oxygen, thermal oxidation
+      details: Two angled evaporations of 20 nm and 60 nm of aluminum, with the barrier grown between them.
+    packaging:
+      enclosure: Block of aluminum alloy 6061 T6 machined in two halves with two waveguide cavities, the qubit strip bridging both
+      enclosure_material: al
+- id: D2
+  type: cavity_3d
+  architecture: 3D rectangular waveguide cavities (storage and readout) in one Al 6061 block
+  base_metal: Al (alloy 6061 T6)
+  freq_GHz_min: 8.2564
+  freq_GHz_max: 9.2747
+  n_devices: 2
+  notes: Two cavities machined into one aluminum block. The text gives both a total Q of about one million, corresponding
+    to a single-photon decay rate kappa/2pi of 10 kHz for the storage mode. The storage cavity inherits a self-Kerr of
+    325 kHz from the qubit (measured as a 163 kHz spacing of the multi-photon spectroscopy peaks, Supplement Fig. 2a),
+    the readout cavity a self-Kerr of 3.8 MHz. Supplement Table 1 also lists black-box-quantization predictions
+    (qubit 7890 MHz, storage 9372 MHz, readout 8336 MHz, Kq 72 MHz, K 0.25 MHz, Km 3.7 MHz, chi 8.2 MHz, chi_qm 29.5
+    MHz, chi_cm 2.1 MHz), which are simulated and not stored.
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    details: Two rectangular waveguide cavities in one 6061 Al block, each with an SMA coupling pin (Fig. 1a). The readout
+      cavity is measured in transmission with heterodyne detection. Whether the storage cavity has one or two ports is
+      not stated, so port is left out.
+    data_location: Fig. 1a and caption, main text p. 2, Supplement Sec. 1.2 (circuit fields)
+  fabrication:
+    data_location: Main text p. 2, Fig. 1 caption
+    base_film:
+      material: Al
+      details: Cavities machined out of a block of superconducting aluminum alloy 6061 T6, in two halves.
+    packaging:
+      enclosure: The cavity block itself
+      enclosure_material: al
+  sub_devices:
+  - {label: storage, attributes: {mode_freq_GHz: 9.2747}, notes: 'Lower cavity, Kerr medium that stores the photon state'}
+  - {label: readout, attributes: {mode_freq_GHz: 8.2564}, notes: 'Upper cavity, used only to read out the qubit'}
+measurements:
+- device: D1
+  quantity: T1
+  value: 10
+  unit: us
+  statistic: reported
+  data_location: Main text p. 2
+  labels: [Q]
+- device: D1
+  quantity: T2R
+  value: 8
+  unit: us
+  statistic: reported
+  data_location: Main text p. 2
+  labels: [Q]
+- device: D1
+  quantity: f01
+  value: 7850.3
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 2, Supplement Table 1 (Exp. column)
+  labels: [Q]
+- device: D1
+  quantity: anharmonicity
+  value: -73.4
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 2, Supplement Table 1 (Exp. column)
+  labels: [Q]
+  notes: The paper defines Kq/2pi = (f_ge minus f_ef) = 73.4 MHz, positive, with the Hamiltonian term minus Kq/2
+    b-dagger b-dagger b b. In the f12 minus f01 convention this is negative, so it is stored as minus 73.4 MHz.
+- device: D1
+  quantity: two_chi
+  value: 9.4
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 2, Eq. 1, Supplement Table 1 (chi)
+  labels: [Q]
+  notes: State-dependent shift between the qubit and the storage cavity. Eq. 1 writes the term as chi/2 a-dagger a
+    sigma_z, so the paper's chi is the full shift per photon and is stored as two_chi. Photon-number-selective pulses used
+    a spectral width of 2.6 MHz against this shift.
+- device: D1
+  quantity: two_chi
+  value: 29.5
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table 1 (chi_qm), Supplement Sec. 2
+  labels: [Q]
+  notes: State-dependent shift between the qubit and the readout cavity (chi_qm), same full-shift convention as the
+    storage value.
+- device: D1
+  quantity: P_excited
+  value: 10
+  unit: percent
+  statistic: reported
+  data_location: Supplement Sec. 7, Fig. 3 caption
+  labels: [Q]
+  notes: Residual excited-state population of the qubit, which produces negative values in the measured Husimi Q function.
+- device: D2
+  quantity: Ql
+  value: 1.0e+6
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 2
+  labels: [storage, readout]
+  notes: Both cavities have a total quality factor of about one million.
+- device: D2
+  quantity: kappa
+  value: 10
+  unit: kHz
+  statistic: reported
+  data_location: Main text p. 2 and p. 3 (master-equation parameters)
+  labels: [storage]
+  notes: Single-photon decay rate kappa/2pi of the storage cavity used in the simulations of Fig. 3 and 4.
+- device: D2
+  quantity: anharmonicity
+  value: -0.325
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 2, Fig. 1 caption, Supplement Table 1 (K)
+  labels: [storage]
+  notes: Self-Kerr K/2pi = 325 kHz of the storage cavity inherited from the qubit, the term minus K/2 a-dagger a-dagger
+    a a in Eq. 1, stored negative like a transmon anharmonicity. Spectroscopy gives a multi-photon peak spacing of
+    0.5 K/2pi = 163 kHz (Supplement Sec. 5). The ratio K/kappa exceeds 30.
+- device: D2
+  quantity: anharmonicity
+  value: -3.8
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table 1 (Km)
+  labels: [readout]
+  notes: Self-Kerr Km/2pi of the readout cavity, same sign convention as the storage value.
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [storage, 9274.7]
+  - [readout, 8256.4]
+  method: table
+  data_location: Supplement Table 1 (Exp. column), Fig. 1 caption
+  notes: Measured dressed frequencies (omega_c for the storage cavity, omega_m for the readout cavity).
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 25
+  data_location: Supplement Sec. 1.2 and Supplement Fig. 1
+  details: The text places the cold attenuation and the isolators at 25 mK while the block diagram labels the coldest stage
+    10 mK, both taken as the mixing chamber. Control and measurement signals share one coax line with 20 dB at 4 K and a
+    20 dB directional coupler followed by a 10 dB attenuator at the cold stage. The output passes two cryogenic isolators
+    at the cold stage, a HEMT with a 5 K noise temperature at 4 K, two room-temperature low-noise amplifiers and a mixer
+    to a 20 MHz intermediate frequency digitized at 1 GS/s. The block diagram also shows room-temperature attenuators
+    and a second directional coupler at room temperature that combine the drive tones, which are not listed.
+  lines:
+  - role: input
+    label: input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt, details: Noise temperature 5 K}
+    - {stage: room_temperature, part: amplifier, count: 2, details: Two low-noise room-temperature amplifiers before the mixer}

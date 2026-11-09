@@ -1,0 +1,320 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: owens2021chiral
+institution: University of Chicago
+key_variable: 3D transmon coupled to a 5 x 5 niobium coaxial-cavity Hofstadter lattice with YIG ferrites and permanent magnets breaking time-reversal symmetry
+curation:
+  source_read: arXiv PDF 2109.06033v1 (sha256 ab56a498), full text with Methods and Supplements A to L
+  source_version: arXiv:2109.06033v1
+  tier: B
+  curated_by: Claude (intake labs resume 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: c-plane sapphire, 430 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 7.814
+  freq_GHz_max: 7.815
+  n_devices: 1
+  notes: >-
+    Single fixed-frequency transmon on a sapphire chip inserted in the gap between a coaxial readout cavity and the corner
+    site (1,1) of the lattice (D2), with its pads acting as antennas to both (g_r 66 MHz to readout, g_l 111 MHz to the
+    lattice site). It is brought into resonance with lattice modes by a classical dressing tone through the readout
+    cavity (f-g sideband, dressing near 6.35 GHz). Table I compares the qubit with the corner site alone tuned to the
+    lattice frequency, without and with the YIG-biasing magnets in the lattice. The magnets cut T1 from 9.7 to about 3 us,
+    which the paper links to the lifetime of the cavity modes in the field. Mixing chamber below 200 mK for Table I and
+    about 31 mK in the main setup. Single lattice site self-Kerr 81 kHz, and for the lattice mode at 8.8719 GHz a
+    dispersive shift chi/2pi of 0.45 MHz and self-Kerr 0.6 kHz (Table II). The readout antenna gives a coupling Q of
+    about 20,000 (SI C).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_coaxial
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: readout_cavity_port
+    flux_bias: none
+    details: Rectangular pads of 50 um by 1100 um that act as antennas into the readout cavity and the lattice corner site.
+      Qubit drive and readout are combined at room temperature and sent through one port strongly coupled to the readout
+      cavity, measured in reflection.
+    data_location: Fig. 1c, Methods, SI A, SI B, SI C, SI G
+  fabrication:
+    data_location: SI B (Transmon Fabrication)
+    substrate:
+      material: sapphire
+      orientation: c-plane (0001)
+      thickness_um: 430
+      wafer_diameter_mm: 50.8
+      preparation: [anneal, solvent_clean]
+      anneal_C: 1200
+      details: Annealed at 1200 C for 1.5 h, then ultrasonic toluene, acetone, IPA and DI clean right before deposition.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: Pads and junction deposited in a single layer with the junction evaporation (80 nm and 45 nm Al).
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Raith EBPG5000 Plus
+      oxidation: 20 mbar O2 for 10 min
+      details: MMA/PMMA bilayer with a 50 nm thermally evaporated Au anti-charging layer, pads at 40 nA, junction at 1 nA,
+        connecting region at 4 nA. Developed 1.5 min in 3:1 IPA:DI at 6 C. 80 nm Al at 40 degrees, oxidation, 45 nm Al at
+        40 degrees orthogonal, liftoff in PG remover at 80 C for 3 h, then diced.
+    packaging:
+      enclosure: Copper chip holder clamped to the side of the niobium lattice, with indium foil for thermalization
+      enclosure_material: cu
+- id: D2
+  type: cavity_3d
+  architecture: 3D
+  base_metal: Nb
+  freq_GHz_min: 8.901
+  freq_GHz_max: 8.901
+  n_devices: 25
+  labels: [s, chiral]
+  notes: >-
+    Quarter-flux Hofstadter lattice of 25 coaxial cavities machined from one Nb block (RRR 300 in the main text, SI C says
+    high purity is not required), tunneling J/2pi of 18 MHz through holes in the back side. Label s stands for the
+    single-post s-orbital sites and label chiral for the four three-post px+ipy sites, each with a YIG sphere biased to
+    about 0.2 T by a 1.6 mm N52 magnet below it. Sites tuned to 8.901 GHz before coupling, with disorder below 1 MHz (s)
+    and 3 MHz (chiral). The frequency given is the bare site frequency (Table II), and the lattice spectrum spans about plus or
+    minus 50 MHz around 8.9 GHz (Methods), with edge modes between 8.86 and 8.88 GHz and between 8.92 and 8.94 GHz (SI H). An edge pulse round trip takes about 120 ns. The ratio of tunneling to loss is
+    given as about 400. Opposite-chirality modes sit 140 to 200 MHz above the lattice.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: other
+    port: reflection
+    details: Each site is a quarter-wave coaxial post resonator whose frequency is set by post length (trimmed with indium).
+      Sites are probed through weakly coupled dipole antennas from the lid, through cryogenic switches and circulators.
+    data_location: Fig. 1a,b, SI C, SI F
+  fabrication:
+    data_location: Main text (Sec. II), SI C, SI E
+    base_film:
+      material: Nb
+      details: Machined from a single solid Nb block to avoid seams. Indium foil added to post ends to tune frequencies.
+    packaging:
+      enclosure: Copper box screwed to the Nb lattice, antennas mounted on its lid
+      enclosure_material: cu
+      details: Permanent magnets sit in holes bored from the back under each YIG sphere, leaving about 0.3 mm of Nb.
+- id: D3
+  type: cavity_3d
+  architecture: 3D
+  base_metal: Nb
+  n_devices: 1
+  notes: Separate three-post Nb test cavity with a YIG sphere, cooled to 2 K in a uniform or permanent-magnet field to study
+    how the field limits the Q (SI D, Figs. S3 to S5).
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Three-post px plus or minus ipy cavity with a YIG sphere, probed between two antennas 45 degrees apart.
+    data_location: SI D, Fig. S3
+measurements:
+- device: D1
+  quantity: T1
+  value: 9.7
+  unit: us
+  statistic: single
+  uncertainty: 0.3
+  data_location: SI G Table I (No Magnet)
+  notes: Only the coupled lattice site tuned to the lattice frequency, no YIG-biasing magnets in the lattice.
+- device: D1
+  quantity: T2
+  value: 6.9
+  unit: us
+  statistic: single
+  uncertainty: 0.2
+  data_location: SI G Table I (No Magnet)
+  notes: Printed as T2 without a protocol.
+- device: D1
+  quantity: T1
+  value: 2.86
+  unit: us
+  statistic: single
+  uncertainty: 0.07
+  data_location: SI G Table I (Magnet), Methods
+  notes: With the magnets in the lattice. The Methods round it to 2.9 us.
+- device: D1
+  quantity: T2
+  value: 3.9
+  unit: us
+  statistic: single
+  uncertainty: 0.1
+  data_location: SI G Table I (Magnet), Methods
+  notes: With the magnets in the lattice, protocol not stated.
+- device: D1
+  quantity: f01
+  value: 7.815
+  unit: GHz
+  statistic: single
+  data_location: SI G Table I, Table II
+  notes: From Ramsey spectroscopy, no magnet (7.814 GHz with the magnet).
+- device: D1
+  quantity: anharmonicity
+  value: -346
+  unit: MHz
+  statistic: reported
+  data_location: Methods, Table II
+  notes: Printed as alpha/2pi = 346 MHz, with omega_ef = omega_q - alpha in Eq. S1, so the sign follows the Hamiltonian.
+- device: D1
+  quantity: f_readout
+  value: 10.5835
+  unit: GHz
+  statistic: single
+  data_location: Table II
+- device: D1
+  quantity: kappa
+  value: 500
+  unit: kHz
+  statistic: single
+  data_location: Methods, Table II
+- device: D1
+  quantity: g_qr
+  value: 66
+  unit: MHz
+  statistic: reported
+  data_location: Methods
+- device: D1
+  quantity: chi
+  value: 113
+  unit: kHz
+  statistic: single
+  data_location: Table II
+  notes: Readout dispersive shift chi_r/2pi, with the full g-e shift 2 chi_r in Eq. S1. Measured from the resonator shift
+    after a qubit pi pulse.
+- device: D2
+  quantity: kappa
+  value: 5
+  unit: kHz
+  statistic: reported
+  labels: [s]
+  data_location: Methods
+  notes: Linewidth of the s-like lattice sites.
+- device: D2
+  quantity: kappa
+  value: 50
+  unit: kHz
+  statistic: reported
+  labels: [chiral]
+  data_location: Methods
+  notes: Linewidth of the px+ipy (YIG) sites.
+- device: D2
+  quantity: Qi_LP
+  value: 2.0e+6
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: SI C
+  notes: Lattice site quality factors after machining, before surface treatment, ferrites in place and no magnetic field.
+    Total versus internal is not stated, sites are weakly coupled.
+- device: D2
+  quantity: Qi_LP
+  value: 2.0e+5
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: SI C
+  notes: Lattice site quality factors in the final configuration with the magnetic field applied, limited according to the
+    paper by resistive loss in field-penetrated Nb.
+- device: D2
+  quantity: Qi_LP
+  value: 6.7e+4
+  unit: '1'
+  statistic: min
+  data_location: SI Fig. S6 caption
+  notes: Internal Q of the lattice eigenmodes from fits to the Fig. 2b spectra of the bare lattice (no qubit). Edge-like
+    modes have higher Qi.
+- device: D2
+  quantity: Qi_LP
+  value: 3.9e+5
+  unit: '1'
+  statistic: max
+  data_location: SI Fig. S6 caption
+- device: D2
+  quantity: Qc
+  value: 4.9e+5
+  unit: '1'
+  statistic: min
+  qualifier: '~'
+  data_location: SI Fig. S6 caption
+  notes: Coupling Q of the lattice eigenmodes to the measurement antennas.
+- device: D2
+  quantity: Qc
+  value: 1.3e+9
+  unit: '1'
+  statistic: max
+  qualifier: '~'
+  data_location: SI Fig. S6 caption
+- device: D2
+  quantity: T1
+  value: 3
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: SI F
+  notes: Decay time of an edge excitation launched at site (1,1), compared with a 120 ns round trip.
+- device: D3
+  quantity: Qi_LP
+  value: 2.0e+5
+  unit: '1'
+  statistic: single
+  data_location: SI D, Fig. S5 caption
+  conditions: {temperature_mK: 2000}
+  notes: With a permanent magnet under the YIG splitting the chiral modes by about 200 MHz.
+- device: D3
+  quantity: Qi_LP
+  value: 3.0e+4
+  unit: '1'
+  statistic: min
+  data_location: SI Fig. S4a caption
+  conditions: {temperature_mK: 2000}
+  notes: Q in a uniform field applied at 12 K, at the field that tunes the YIG into resonance with the cavity.
+- device: D3
+  quantity: Qi_LP
+  value: 2.0e+6
+  unit: '1'
+  statistic: max
+  qualifier: '~'
+  data_location: SI Fig. S4b caption
+  notes: Q with the YIG sphere at zero field at low temperature.
+pending_figures:
+- {figure: Fig. S6, what: Qi and Qc of each lattice eigenmode vs frequency (bulk and edge)}
+- {figure: Fig. S4a, what: Test cavity Q vs applied magnetic field}
+- {figure: Fig. S4b, what: Test cavity Q with YIG vs temperature at zero field}
+- {figure: Fig. S10, what: Qubit dispersive shift per lattice eigenmode, measured vs theory}
+- {figure: Fig. 3b, what: Vacuum-stimulated Rabi oscillations between the dressed qubit and a lattice mode}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Bluefors LD-250
+  base_temperature_mK: 31
+  data_location: SI A, Fig. S1
+  details: Fig. S1 is a partial diagram. Ten blue lattice sites reach an input and an output line through a Radiall
+    R574F32005 10-way cryogenic switch and a circulator, eight green sites have input lines only, site (1,1) has its own
+    circulator, and six sites are not connected. The lattice lines carry XMA SS 20 dB attenuators at 4 K and gold-plated
+    threaded copper attenuators (20 and 30 dB) at the MXC, with Eccosorb filters and Quinstar circulators and isolators,
+    and HEMTs at 4 K. Only the qubit drive and readout path is itemized below. Room temperature Miteq and Minicircuits
+    ZX60-123LN-S+ amplifiers on each output.
+  lines:
+  - role: input
+    label: Resonator + qubit drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA SS cryo attenuator}
+    - {stage: mxc, part: attenuator, dB: 30, model: XMA gold-plated copper threaded}
+    - {stage: mxc, part: other, details: SMA feedthrough}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: circulator, model: LNF 8-12 GHz single junction, details: Routes the reflected readout signal to the output}
+    - {stage: sample, part: ir_filter, model: Eccosorb, details: On the qubit drive and readout port}
+  - role: output
+    label: Readout
+    parts:
+    - {stage: mxc, part: circulator, model: LNF 8-12 GHz single junction, details: Terminated in 50 Ohm}
+    - {stage: mxc, part: isolator, model: Quinstar 4-12 GHz}
+    - {stage: 4K, part: hemt, details: 4-12 GHz HEMT}
+    - {stage: room_temperature, part: amplifier, model: Miteq AFS3-00101200-22-10P-4}
+    - {stage: room_temperature, part: amplifier, model: Minicircuits ZX60-123LN-S+}

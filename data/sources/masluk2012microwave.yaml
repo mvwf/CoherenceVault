@@ -1,0 +1,171 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: masluk2012microwave
+institution: Yale University
+key_variable: Josephson junction array superinductances (80 and 160 junctions) in lumped LC resonators
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org to work/w1 (sha256 8ccf2973, 8 pages, stamp arXiv:1206.2964v1),
+    full text and supplemental material, page 2 rendered
+  source_version: arXiv:1206.2964v1
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle evaporation
+  freq_GHz_min: 4.355
+  freq_GHz_max: 4.355
+  n_devices: 1
+  notes: Lumped LC resonator whose inductance is an array of 80 large Josephson junctions (EJ about 100 EC) between two
+    capacitor pads that also couple to a CPW feedline. Low-frequency model from the fit of Fig. 2a gives Cc 1.6 fF, CR
+    7.2 fF and LR 150 nH (no vocabulary entry for these). The paper turns the internal Q into a superinductance loss of
+    better than 27 ppm and notes that part of the loss may come from the capacitors. Plasma-mode spectroscopy by
+    cross-Kerr shifts gives C0 0.04 fF and CJ 40 fF (20 percent confidence), with a simulated C0 of 0.09 fF, and a
+    computed lowest self-resonance of the bare array of 14.2 GHz. The simulation-based maximum array length is 70
+    junctions.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: capacitive
+    port: hanger
+    lumped_capacitor: dipole_pads
+    lumped_inductor: other
+    details: Inductor is a Josephson junction array between two large pads, which form the resonator capacitance and the
+      coupling capacitance to a CPW feedline in hanger geometry, measured in transmission. Ground plane with flux-trapping
+      holes. Connecting wires between junctions are kept narrow to limit capacitance to ground.
+    data_location: Main text p. 2, Fig. 1c,d, Supplement Fig. S2
+  fabrication: &fab
+    data_location: Main text p. 1 to 2 (fabrication paragraph), Supplemental Material (details on fabrication procedures)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      preparation: [oxygen_plasma]
+      details: Resist residues removed with a high-pressure, low-power oxygen plasma before aluminum deposition.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      base_pressure_torr: 1.0e-9
+      vendor_or_tool: Plassys UMS300 UHV multichamber e-beam evaporator
+      details: The paper describes the deposition of the junction arrays. It does not say whether the pads, feedline and
+        ground plane come from the same evaporation.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Vistec 5000+ e-beam pattern generator at 100 kV, Plassys UMS300 UHV evaporator
+      uhv: true
+      oxidation: Static oxidation in a separate chamber in 1:3 O2:Ar at 100 Torr for 10 minutes
+      details: PMMA/MMA bilayer developed in 1:3 IPA:water at 6 C, bridge-free double-angle evaporation. Critical current
+        densities of order tens of A/cm2, junction aging of up to about 10 percent in the first week. Large aspect ratio
+        junctions (about 1:30) to reduce island capacitance to ground.
+    packaging:
+      enclosure: Copper box inside an aluminum-Cryoperm-aluminum shield with a Cryoperm cap
+      enclosure_material: cu
+      magnetic_shield: true
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle evaporation
+  n_devices: 1
+  notes: Lumped resonator with two 80-junction arrays in parallel forming a 160-junction loop (Fig. 4 fit gives 150 +/- 10
+    junctions). Fig. 2b shows its resonance near 5.029 GHz, no frequency is stated in the text. Fit gives Cc 1.8 fF, CR 11
+    fF and LR 76 nH. The paper converts the internal Q into a superinductance loss better than 18 ppm. Flux sweeps of the
+    loop show phase slips typically more than an hour apart (rate well under 1 mHz, no vocabulary entry).
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: capacitive
+    port: hanger
+    lumped_capacitor: dipole_pads
+    lumped_inductor: other
+    details: Two 80-junction arrays in parallel between the capacitor pads, forming a superconducting loop that is biased
+      with an external magnetic field. Hanger coupling to a CPW feedline, measured in transmission.
+    data_location: Main text p. 2 to 3, Fig. 2b inset, Fig. 4
+  fabrication: *fab
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 37000
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 2, Fig. 2a and caption
+  conditions: {temperature_mK: 15, photon_number: 1, freq_GHz: 4.355}
+  notes: Fit of the hanger response with order one photon circulating, at a 15 mK stage temperature. The text gives 37,000
+    and the caption Qint > 37,000. The inset shows Qint falling with stage temperature up to 150 mK.
+- device: D1
+  quantity: Qc
+  value: 5000
+  unit: '1'
+  statistic: single
+  data_location: Main text p. 2
+  notes: External quality factor, stated as 5,000 for both resonators.
+- device: D1
+  quantity: f_res
+  value: 4.355
+  unit: GHz
+  statistic: single
+  data_location: Fig. 3b caption
+  notes: Fundamental (k = 1) mode of the 80-junction resonator.
+- device: D1
+  quantity: L_J
+  value: 1.9
+  unit: nH
+  statistic: fit_parameter
+  data_location: Main text p. 3 (plasma mode fit), Fig. S4 caption
+  notes: Inductance of one array junction from the fit of the measured plasma modes, 20 percent confidence range.
+- device: D1
+  quantity: L_J
+  value: 2.1
+  unit: nH
+  statistic: reported
+  data_location: Main text p. 3
+  notes: Inductance of one array junction from room-temperature resistance of the arrays, within 10 percent of the fit.
+- device: D2
+  quantity: Qi_SP
+  value: 56000
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 2, Fig. 2b and caption
+  conditions: {temperature_mK: 15, photon_number: 1}
+  notes: Same measurement as for the 80-junction resonator (order one photon). The text gives 56,000 and the caption Qint >
+    56,000.
+- device: D2
+  quantity: Qc
+  value: 5000
+  unit: '1'
+  statistic: single
+  data_location: Main text p. 2
+pending_figures:
+- {figure: Fig. 2a inset, what: Internal Q of the 80-junction resonator against stage temperature from 15 to 150 mK}
+- {figure: Fig. 3b, what: Measured plasma mode frequencies of the 80-junction array against mode index with model}
+- {figure: Fig. 4, what: Lowest mode frequency of the 160-junction loop resonator against applied flux and time}
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 15
+  shielding: [cryoperm, superconducting_shield]
+  data_location: Main text p. 2 (measurement paragraph)
+  details: Samples on the mixing chamber (15 mK) in a copper box inside an aluminum-Cryoperm-aluminum shield with a
+    Cryoperm cap. Copper powder filters on the input and output lines. Stages of the isolators, filter and HEMT are not
+    stated.
+  lines:
+  - role: input
+    label: input
+    parts:
+    - {stage: not_stated, part: lowpass_filter, model: copper powder filter}
+  - role: output
+    label: output
+    parts:
+    - {stage: not_stated, part: lowpass_filter, model: copper powder filter}
+    - {stage: not_stated, part: isolator, count: 2, model: Pamtech 4-12 GHz}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12, model: K&L multi-section}
+    - {stage: not_stated, part: hemt}

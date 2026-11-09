@@ -1,0 +1,127 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: reed2010fast
+institution: Yale University
+key_variable: T1 versus frequency of a transmon with an on-chip Purcell filter (quarter-wave stubs) on a low-Q cavity
+curation:
+  source_read: arXiv v2 full text (4 pages, no supplement), downloaded from arxiv.org, Fig. 1 rendered for circuit fields
+  source_version: arXiv:1003.0142v2
+  tier: B
+  curated_by: Claude (intake labs batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  substrate: corundum
+  freq_GHz_max: 9.8
+  n_devices: 1
+  notes: One flux-tunable transmon in a transmission-line cavity at 8.04 GHz with kappa/2pi about 20 MHz, protected by a
+    Purcell filter made of two quarter-wave open stubs outside the output capacitor, resonant at 6.33 GHz. The input
+    capacitor is about 1/15 of the output capacitor and the two together total about 80 fF. Cooled to 25 mK in a
+    helium dilution refrigerator. T1 spans about a factor of 80 between the longest and shortest values measured
+    (Fig. 2), and the filter improves T1 by up to a factor of about 50 at 6.7 GHz relative to an unfiltered model.
+    Qubit reset to 99.9 percent in 120 ns. The substrate is named only in passing, as corundum, among the candidate
+    sources of the internal loss. Materials and fabrication are otherwise not described.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: feedline_filter
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    flux_bias: on_chip_line
+    qubits_per_resonator: 1
+    details: Fig. 1a draws the qubit (two junction symbols with a shunt capacitance Cq) capacitively coupled to a
+      cavity with input and output capacitors, a flux bias line (FBL) next to the qubit, and twin quarter-wave
+      open-circuited stubs after the output capacitor that short the 50 Ohm output at the filter frequency. The
+      micrograph inset (Fig. 1b) shows an interdigitated shunt capacitor. How the qubit is driven, and whether its islands float or one side is grounded, are not stated.
+    data_location: Fig. 1a,b and caption, main text p. 1 to 2 (circuit fields from Fig. 1a,b)
+  fabrication:
+    data_location: Main text p. 2 (candidate loss sources)
+    substrate:
+      material: sapphire
+      details: Named only as corundum substrate when listing candidate loss sources. No fabrication process is described.
+  labels: [Q]
+measurements:
+- device: D1
+  quantity: f_readout
+  value: 8.04
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2
+  labels: [Q]
+- device: D1
+  quantity: kappa
+  value: 20
+  unit: MHz
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 1 (introduction)
+  labels: [Q]
+  notes: Cavity linewidth of the unfiltered comparison with the same kappa, which the text gives as about 20 MHz.
+- device: D1
+  quantity: f01
+  value: 9.8
+  unit: GHz
+  statistic: max
+  data_location: Main text p. 2
+  labels: [Q]
+  notes: Maximum transmon frequency.
+- device: D1
+  quantity: EC
+  value: 350
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2
+  labels: [Q]
+- device: D1
+  quantity: g_qr
+  value: 270
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2
+  labels: [Q]
+- device: D1
+  quantity: Q
+  value: 27000
+  unit: '1'
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Main text p. 2 and Fig. 2 caption
+  labels: [Q]
+  notes: Non-radiative internal quality factor Q_NR = 2 pi f T1_NR, the only fit parameter of the T1 versus frequency
+    model (Fig. 2). It is the intrinsic loss once Purcell decay is removed, not the total Q at one frequency.
+- device: D1
+  quantity: T1
+  value: 540
+  unit: ns
+  statistic: single
+  uncertainty: 20
+  data_location: Fig. 3b caption
+  labels: [Q]
+  conditions: {freq_GHz: 5.16, temperature_mK: 25}
+  notes: Decay constant of the non-equilibrium population at the operating frequency 5.16 GHz (Rabi-amplitude decay
+    versus wait time, Fig. 3b dashed sequence), which measures the qubit relaxation there.
+- device: D1
+  quantity: T1
+  value: 16.9
+  unit: ns
+  statistic: single
+  uncertainty: 0.1
+  data_location: Fig. 3b caption
+  labels: [Q]
+  conditions: {temperature_mK: 25}
+  notes: Decay constant of the non-equilibrium population with the qubit flux-pulsed near the cavity resonance for
+    reset (Fig. 3b solid sequence). The exact reset frequency is not stated.
+pending_figures:
+- figure: 'Fig. 1c'
+  what: 'Cavity transmission at 4.2 K versus frequency with the circuit model, showing the filter dip'
+- figure: 'Fig. 2'
+  what: 'T1 versus qubit frequency from 4 to 8 GHz by static and flux-pulsed methods, with filtered and unfiltered circuit models'
+- figure: 'Fig. 3b'
+  what: 'Normalized Rabi amplitude versus reset time at the cavity and at the operating frequency'

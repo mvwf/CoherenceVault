@@ -1,0 +1,197 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: hazard2018nanowire
+institution: Princeton University
+key_variable: NbTiN nanowire superinductance in a fluxonium, crossover from capacitive to inductive loss with flux
+curation:
+  source_read: arXiv PDF v2 (the newest arXiv version, later published as PRL 122, 010504), main text with Figs. 1 to 4
+    and Table I. The supplemental material cited in the text is not part of the arXiv PDF and was not read. Copy in the
+    worker scratch folder (sha256 fb38fe40)
+  source_version: arXiv:1805.00938v2
+  tier: B
+  curated_by: Claude (intake labs batch 15, checked by intake labs resume 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: NbTiN
+  junction_stack: Al/AlOx/Al
+  n_devices: 3
+  notes: Three nanowire-superinductance fluxonium devices from two NbTiN films, each a single Al/AlOx/Al junction closing
+    an etched NbTiN nanowire loop. Devices 1 and 2 are heavy-fluxonium-like (large EJ/EC). Device 3 was made with a lower EJ/EC so that the fluxon transition can be driven directly. Fit
+    nanowire inductances are 121, 314 and 309 nH for devices 1, 2 and 3, with characteristic impedances of about 1.85,
+    7.38 and 12.43 kOhm. These have no vocabulary quantity and are not stored as values. The substrate is not stated in
+    the main text.
+  sub_devices:
+  - label: '1'
+    attributes:
+      film_thickness_nm: 15
+      geometry: nanowire width 110 nm, length 730 um
+      resonator_kind: lumped_lc
+  - label: '2'
+    attributes:
+      film_thickness_nm: 15
+      geometry: nanowire width 40 nm, length 730 um
+      resonator_kind: lumped_lc
+  - label: '3'
+    attributes:
+      film_thickness_nm: 10
+      geometry: nanowire width 100 nm, length 630 um
+      resonator_kind: cpw_half_wave
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: kinetic_nanowire
+    readout: planar_resonator
+    readout_coupling: capacitive
+    flux_bias: global_coil
+    regime: Devices 1 and 2 are in a heavy-fluxonium-like regime with large EJ/EC, device 3 has a reduced EJ/EC
+    details: The readout resonator differs between devices (sub-device attribute resonator_kind), so readout_resonator is
+      left out. Devices 1 and 2 use a lumped-element Nb resonator capacitively coupled to the qubit and device 3 a
+      half-wavelength coplanar-waveguide resonator. An off-chip coil applies the flux through the loop formed by the
+      nanowire and the junction. Coupling capacitances Cg to the readout resonator and C0 to ground are drawn in Fig. 1a.
+    data_location: Main text (device paragraph), Fig. 1a and 1c
+  fabrication:
+    data_location: Main text (device paragraph)
+    base_film:
+      material: NbTiN
+      details: 15 nm film for devices 1 and 2, 10 nm film for device 3 (sub-device attribute film_thickness_nm).
+    patterning:
+      details: Wire pattern etched into the NbTiN film. The etch type is not stated in the main text.
+    junction:
+      stack: Al/AlOx/Al
+      details: A single junction connects the two ends of the superinductor. Junction method not stated in the main text.
+    notes: Further process details are in the supplemental material, which is not in the arXiv PDF and was not read.
+measurements:
+- device: D1
+  labels: ['2']
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: single
+  data_location: Abstract, main text, Fig. 3d
+  notes: Fluxon relaxation of the g(-1) state prepared with three sequential pi pulses after Raman spectroscopy. Fig. 3
+    is at external flux -0.46 pi in units of the reduced flux quantum (Fig. 3 caption for the spectroscopy). The Fig. 3
+    caption calls this the device 2 level structure, so the value is attributed to device 2, reviewer please confirm.
+- device: D1
+  labels: ['2']
+  quantity: T1
+  value: 600
+  unit: ns
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (T1 paragraph)
+  notes: Plasmon relaxation timescale of the excited state e(-1) to g(-1), stated only approximately in the same
+    measurement description as the 20 us fluxon T1.
+- device: D1
+  labels: ['3']
+  quantity: T1
+  value: 220
+  unit: ns
+  statistic: single
+  data_location: Main text (coherence paragraph), Fig. 4b
+  conditions: {flux_Phi0: sweet_spot}
+  notes: At external flux -pi in units of the reduced flux quantum (the half-flux point of device 3), flux-insensitive
+    fluxon transition. The paper also says the echo time is about twice T1 there, without giving a number.
+- device: D1
+  labels: ['3']
+  quantity: T2R
+  value: 380
+  unit: ns
+  statistic: single
+  data_location: Main text (coherence paragraph), Fig. 4b
+  conditions: {flux_Phi0: sweet_spot}
+- device: D1
+  labels: ['3']
+  quantity: T1
+  value: 7
+  unit: us
+  statistic: max
+  data_location: Main text (T1 versus flux paragraph), Fig. 4c
+  notes: Maximum of T1 versus qubit frequency, for qubit frequencies of 2 to 3 GHz. A fit of Fig. 4c with inductive and
+    capacitive loss gives inductive quality factor 39000 and capacitive quality factor 15100, and a series resistance
+    of 27 mOhm at 550 MHz for the inductor. These fit results have no vocabulary quantity and are not stored as values.
+- device: D1
+  labels: ['1', '2']
+  quantity: f_readout
+  value: 6.08
+  unit: GHz
+  statistic: reported
+  data_location: Main text (device paragraph)
+  notes: Lumped-element Nb readout resonator of devices 1 and 2.
+- device: D1
+  labels: ['3']
+  quantity: f_readout
+  value: 7.50
+  unit: GHz
+  statistic: reported
+  data_location: Main text (device paragraph)
+  notes: Half-wavelength coplanar-waveguide readout resonator of device 3.
+- device: D1
+  labels: ['1', '2']
+  quantity: Ql
+  value: 8400
+  unit: '1'
+  statistic: reported
+  data_location: Main text (device paragraph)
+  notes: Loaded quality factor of the lumped-element readout resonator of devices 1 and 2.
+- device: D1
+  labels: ['3']
+  quantity: Ql
+  value: 14800
+  unit: '1'
+  statistic: reported
+  data_location: Main text (device paragraph)
+  notes: Quality factor of the half-wavelength readout resonator of device 3 (the paper writes Q, and the devices 1 and
+    2 value is called loaded, so it is taken as loaded here).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - ['1', 0.89]
+  - ['2', 0.56]
+  - ['3', 1.90]
+  method: table
+  data_location: Table I
+  notes: Single-mode fit to the fluxonium spectrum.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - ['1', 1.37]
+  - ['2', 0.52]
+  - ['3', 0.53]
+  method: table
+  data_location: Table I
+  notes: Single-mode fit to the fluxonium spectrum.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - ['1', 10.95]
+  - ['2', 16.16]
+  - ['3', 5.90]
+  method: table
+  data_location: Table I
+  notes: Single-mode fit to the fluxonium spectrum.
+pending_figures:
+- {figure: Fig. 2a and b, what: Two-tone spectroscopy of devices 1 and 2 versus external flux with the fitted transitions}
+- {figure: Fig. 3a and b, what: Multitone Autler-Townes spectroscopy showing population transfer}
+- {figure: Fig. 3d, what: Decay trace of the g(-1) state with T1 20 us}
+- {figure: Fig. 4a, what: Low-frequency spectroscopy of device 3}
+- {figure: Fig. 4b, what: T1 and Ramsey decay traces of device 3 at the half-flux point}
+- {figure: Fig. 4c, what: T1 versus qubit frequency of device 3 with inductive and capacitive loss fits}

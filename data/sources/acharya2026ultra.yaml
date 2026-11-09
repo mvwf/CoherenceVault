@@ -1,0 +1,317 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: acharya2026ultra
+institution: imec (Leuven), with AWS Center for Quantum Computing and KU Leuven
+key_variable: 300 mm MCZ silicon substrate (resistivity, impurities) under RT alpha-Ta on Nb liner resonators
+curation:
+  source_read: arXiv PDF v1 (sha 4ac834c5), full text, Extended Material and Supplementary Information
+  source_version: arXiv:2606.10719v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: 300 mm MCZ Si, REF_3k wafer (3.3 to 4.1 kOhm cm)
+  freq_GHz_min: 4.6
+  freq_GHz_max: 6.7
+  notes: LE70 lumped-element resonators on the high-resistivity reference wafer REF_3k. The power dependence was measured
+    on at least nine resonators per wafer (Fig. 2a gives each one, not tabulated). Ta films contain under 1 percent beta
+    phase by XRD.
+  resonator: &le70
+    kind: lumped_lc
+    feedline_coupling: inductive
+    port: hanger
+    lumped_capacitor: dipole_pads
+    lumped_inductor: meander
+    n_per_feedline: 9
+    details: Two coplanar capacitor pads, each 150 um wide and 800 um long, 70 um apart (LE70), and a 10 um wide meander
+      whose length sets the frequency between 4.6 and 6.7 GHz. Nine resonators per sample, meanders inductively coupled to
+      one feedline (10 um centre trace, 6 um gap). Measured Qc between 1 and 25 million. Simulated participations (Ansys
+      Maxwell, rescaled to 3 nm interfaces) are MS 0.98e-4, SA 0.37e-4, MA 1.86e-6, substrate 0.922 (Supplementary Table 2).
+    data_location: Fig. 1a, Supplementary Information (Resonator designs, Fig. S5a,b, Supplementary Table 2), Methods
+  fabrication: &fab_rt
+    data_location: Results (second paragraph), Methods, Extended Table 1, Supplementary Information (alpha-Ta film
+      characterization, Resonator designs, Fig. S6)
+    facility: imec 300 mm CMOS pilot line
+    substrate:
+      material: si
+      orientation: <100>
+      grade: magnetic Czochralski (MCZ), intrinsic p-type (B), double-side polished
+      thickness_um: 775
+      wafer_diameter_mm: 300
+      preparation: [hf_dip]
+      details: Diluted HF clean removes the native oxide and hydrogen-terminates the surface, then transfer to the
+        deposition chamber within 8 h (typically about 1 h). Resistivity, oxygen and carbon content and light point defect
+        counts come from the vendor (Extended Table 1). Oxygen about 8 to 10 ppma for REF_3k and UHR_10k and 3.1 to 3.3 ppma
+        for UHR_11k. Processing stays below 200 C.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: sputter
+      deposition_temp_C: room_temperature
+      thickness_nm: 100
+      seed_layer: Nb, 10 nm, sputtered in the same chamber without vacuum break
+      details: XRD shows alpha-Ta (110) with a beta-Ta fraction estimated near 0.8 percent. Room-temperature resistivity
+        about 20.45 uOhm cm across the wafer, AFM roughness Rq about 0.53 nm. DC transport (Supplementary Table 1) gives Tc
+        4.96 K, RRR 3.9, sheet resistance 1.91 Ohm/sq at 300 K and 0.49 Ohm/sq at 5 K, sheet kinetic inductance 136 fH/sq.
+        STEM/EDS shows no oxygen at the Si-Nb and Nb-Ta interfaces. A 10 nm SiOx sacrificial layer is deposited on the Ta.
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: DUV 248 nm stepper lithography and inductively coupled plasma etch with Cl2/CH2F2 at 13.56 MHz. The etch
+        leaves Ta sidewalls and recesses the Si by about 100 nm at about 20 degrees.
+    post_treatment:
+      steps: [hf_dip, solvent_clean, oxygen_plasma, hf_dip]
+      details: Resist strip and removal of the sacrificial oxide in diluted HF, protective resist for dicing into subdies,
+        resist strip in acetone and isopropanol, short oxygen plasma, then a 1 min 10 vol percent HF dip less than 18 h
+        before cooldown. Samples are kept in an N2 box (10 sccm, N8.0 purity) except during packaging and bonding.
+    packaging:
+      enclosure: custom aluminium (AW-1350A) sample holder, no adhesive, feedline bonded straight to a non-magnetic SMP
+        bulkhead connector
+      enclosure_material: al
+      magnetic_shield: true
+      wirebonded: true
+      details: 25 um Al wire bonds, extra on-chip ground bonds against package modes. Mounted on a vertical copper bracket
+        at the mixing plate inside an open-top Cryoperm cylinder, more than 7 cm below its opening, plus a second magnetic
+        shield at room temperature in the vacuum can.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: 300 mm MCZ Si, UHR_10k wafer (9.6 to 9.8 kOhm cm)
+  freq_GHz_min: 4.6
+  freq_GHz_max: 6.7
+  notes: LE70 lumped-element resonators on the ultra-high-resistivity wafer UHR_10k, the best substrate. At least nine
+    resonators measured (Fig. 2a).
+  resonator: *le70
+  fabrication: *fab_rt
+- id: D3
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: 300 mm MCZ Si, UHR_11k wafer (11 to 13 kOhm cm)
+  freq_GHz_min: 4.6
+  freq_GHz_max: 6.7
+  notes: LE70 lumped-element resonators on the ultra-high-resistivity wafer UHR_11k. At least nine resonators measured
+    (Fig. 2a).
+  resonator: *le70
+  fabrication: *fab_rt
+- id: D4
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: 300 mm MCZ Si, REF_3k wafer
+  freq_GHz_min: 4.6
+  freq_GHz_max: 6.6
+  notes: Quarter-wave CPW resonators of six geometries on REF_3k, used for the participation scaling of Fig. 3 together
+    with the LE70 resonators. Data only in Fig. 3 (pending). W120 is left out of Fig. 3 because its Qi exceeds Qc by more
+    than ten times. Sub-device p_MS values are Supplementary Table 2 (Ansys Maxwell, 3 nm interfaces).
+  resonator: &cpw
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 12
+    details: Geometries W1, W3, W10, W30, W60 and W120, where the number is both the centre width and the gap in um, two
+      resonators per geometry on each 12-resonator sample, lengths set for 4.6 to 6.6 GHz. Measured Qc 1 to 2 million (W1,
+      W3, W120), 2 to 4 million (W10) and 7 to 40 million (W30, W60). Feedline 10 um centre trace, 6 um gap.
+    data_location: Methods, Supplementary Information (Resonator designs, Fig. S5c,d, Supplementary Table 2)
+  fabrication: *fab_rt
+  sub_devices: &cpw_subs
+  - {label: W1, attributes: {geometry: 'W1 (1 um centre, 1 um gap)', p_MS: 4.509e-3}}
+  - {label: W3, attributes: {geometry: 'W3 (3 um centre, 3 um gap)', p_MS: 1.943e-3}}
+  - {label: W10, attributes: {geometry: 'W10 (10 um centre, 10 um gap)', p_MS: 7.29e-4}}
+  - {label: W30, attributes: {geometry: 'W30 (30 um centre, 30 um gap)', p_MS: 2.88e-4}}
+  - {label: W60, attributes: {geometry: 'W60 (60 um centre, 60 um gap)', p_MS: 1.59e-4}}
+  - {label: W120, attributes: {geometry: 'W120 (120 um centre, 120 um gap)', p_MS: 8.8e-5}}
+- id: D5
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: 300 mm MCZ Si, UHR_10k wafer
+  freq_GHz_min: 4.6
+  freq_GHz_max: 6.6
+  notes: Same CPW geometries as D4 on UHR_10k. Data only in Fig. 3 (pending).
+  resonator: *cpw
+  fabrication: *fab_rt
+  sub_devices: *cpw_subs
+- id: D6
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: 300 mm MCZ Si, REF_3k wafer
+  notes: Earlier CPW geometry W24S12 (24 um centre, 12 um gap), several resonators of one design per chip, RT Ta on a 10 nm
+    Nb liner, WITHOUT the final HF post-treatment (Fig. S7).
+  resonator:
+    kind: cpw_unspecified
+    details: Centre conductor 24 um, gap 12 um (W24S12), earlier design than W1 to W120.
+    data_location: Supplementary Information (Impact of metal-substrate interface on resonator loss, Fig. S7)
+  fabrication:
+    data_location: Supplementary Information (Impact of metal-substrate interface on resonator loss), Results
+    substrate: {material: si, grade: MCZ, wafer_diameter_mm: 300, details: REF_3k wafer}
+    base_film: {material: Ta, phase: alpha, deposition: sputter, deposition_temp_C: room_temperature, thickness_nm: 100,
+      seed_layer: 'Nb, 10 nm'}
+    post_treatment: {details: No HF post-treatment before cooldown.}
+- id: D7
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: 300 mm MCZ Si, REF_3k wafer
+  notes: W24S12 CPW resonators, RT Ta on a 10 nm Nb liner, WITH the HF post-treatment (Fig. S7).
+  resonator:
+    kind: cpw_unspecified
+    details: Centre conductor 24 um, gap 12 um (W24S12).
+    data_location: Supplementary Information (Fig. S7)
+  fabrication:
+    data_location: Supplementary Information (Impact of metal-substrate interface on resonator loss), Results
+    substrate: {material: si, grade: MCZ, wafer_diameter_mm: 300, details: REF_3k wafer}
+    base_film: {material: Ta, phase: alpha, deposition: sputter, deposition_temp_C: room_temperature, thickness_nm: 100,
+      seed_layer: 'Nb, 10 nm'}
+    post_treatment: {steps: [hf_dip], details: HF post-treatment before cooldown as for the main devices.}
+- id: D8
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  substrate: 300 mm MCZ Si, REF_3k wafer
+  notes: W24S12 CPW resonators, hot Ta (deposited at 400 C, no liner) from the group's earlier process, WITHOUT HF
+    post-treatment (Fig. S7). This paper does not state the Ta phase of the hot films, so base_metal_phase is left out.
+  resonator:
+    kind: cpw_unspecified
+    details: Centre conductor 24 um, gap 12 um (W24S12).
+    data_location: Supplementary Information (Fig. S7)
+  fabrication:
+    data_location: Supplementary Information (Impact of metal-substrate interface on resonator loss, Supplementary Table 1)
+    substrate: {material: si, grade: MCZ, wafer_diameter_mm: 300, details: REF_3k wafer}
+    base_film: {material: Ta, deposition: sputter, deposition_temp_C: 400, seed_layer: none, details: "Process of the
+        group's earlier papers (refs. 27 and 34). Film Tc 4.20 K, RRR 62.7, sheet kinetic inductance 9 fH/sq (Supplementary
+        Table 1)."}
+    post_treatment: {details: No HF post-treatment before cooldown.}
+- id: D9
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  substrate: 300 mm MCZ Si, REF_3k wafer
+  notes: W24S12 CPW resonators, hot Ta (400 C, no liner), WITH HF post-treatment (Fig. S7).
+  resonator:
+    kind: cpw_unspecified
+    details: Centre conductor 24 um, gap 12 um (W24S12).
+    data_location: Supplementary Information (Fig. S7)
+  fabrication:
+    data_location: Supplementary Information (Impact of metal-substrate interface on resonator loss, Supplementary Table 1)
+    substrate: {material: si, grade: MCZ, wafer_diameter_mm: 300, details: REF_3k wafer}
+    base_film: {material: Ta, deposition: sputter, deposition_temp_C: 400, seed_layer: none, details: Process of the
+        group's earlier papers (refs. 27 and 34).}
+    post_treatment: {steps: [hf_dip]}
+measurements:
+# Extended Table 1, QTLS from power-dependence fits (Fig. 2a)
+- {device: D1, quantity: Q_TLS0, value: 2.05e+7, unit: '1', statistic: median, data_location: Extended Table 1 and Results,
+   conditions: {temperature_mK: 10}, notes: Median over the REF_3k LE70 resonators of the fitted QTLS (Fig. 2a dashed line).}
+- {device: D1, quantity: Q_TLS0, value: 4.38e+7, unit: '1', statistic: max, data_location: Extended Table 1,
+   conditions: {temperature_mK: 10}, notes: Largest fitted QTLS on REF_3k.}
+- {device: D2, quantity: Q_TLS0, value: 3.69e+7, unit: '1', statistic: median, data_location: Extended Table 1 and Results,
+   conditions: {temperature_mK: 10}, notes: Median over the UHR_10k LE70 resonators of the fitted QTLS.}
+- {device: D2, quantity: Q_TLS0, value: 6.66e+7, unit: '1', statistic: max, data_location: Extended Table 1,
+   conditions: {temperature_mK: 10}, notes: Largest fitted QTLS on UHR_10k, the abstract's maximum above 60 million.}
+- {device: D3, quantity: Q_TLS0, value: 2.01e+7, unit: '1', statistic: median, data_location: Extended Table 1 and Results,
+   conditions: {temperature_mK: 10}, notes: Median over the UHR_11k LE70 resonators of the fitted QTLS.}
+- {device: D3, quantity: Q_TLS0, value: 3.55e+7, unit: '1', statistic: max, data_location: Extended Table 1,
+   conditions: {temperature_mK: 10}, notes: Largest fitted QTLS on UHR_11k.}
+# Supplementary ANOVA group means (uncertainty is the stated standard deviation over devices)
+- {device: D1, quantity: Q_TLS0, value: 2.22e+7, unit: '1', statistic: mean, uncertainty: 1.0e+7,
+   data_location: Supplementary Information (Statistical analysis of variance), notes: Group mean with standard deviation
+     (not a fit error) used for the ANOVA.}
+- {device: D2, quantity: Q_TLS0, value: 3.807e+7, unit: '1', statistic: mean, uncertainty: 1.662e+7,
+   data_location: Supplementary Information (Statistical analysis of variance), notes: Group mean with standard deviation
+     used for the ANOVA.}
+- {device: D3, quantity: Q_TLS0, value: 2.28e+7, unit: '1', statistic: mean, uncertainty: 8.2e+6,
+   data_location: Supplementary Information (Statistical analysis of variance), notes: Group mean with standard deviation
+     used for the ANOVA.}
+# Fig. 1d,e (one of the best UHR_10k resonators)
+- {device: D2, quantity: Q_TLS0, value: 5.10e+7, unit: '1', statistic: fit_parameter, uncertainty: 6.0e+6,
+   data_location: Fig. 1d (fit legend), conditions: {temperature_mK: 10}, notes: TLS-model fit to Qi against photon number
+     of one of the best UHR_10k resonators. The same fit gives critical photon number 1.01 +- 0.81 and exponent 0.11 +- 0.03
+     (no vocabulary entry).}
+- {device: D2, quantity: Qc, value: 1.78e+7, unit: '1', statistic: single, data_location: Fig. 1d (legend),
+   notes: Coupling Q of the Fig. 1d resonator.}
+- {device: D2, quantity: Qi_SP, value: 4.8e+7, unit: '1', statistic: median, data_location: Fig. 1e caption and Results,
+   conditions: {temperature_mK: 10, photon_number: 1}, notes: Median over time of repeated single-photon Qi of the Fig. 1d
+     resonator over about 15 h, one resonator (not a median over devices). The frequency jitter of the same resonator has a
+     standard deviation of about 56 Hz.}
+# Fig. 2b time dependence, representative resonators, best per-resonator median over time
+- {device: D2, quantity: Qi_SP, value: 4.89e+7, unit: '1', statistic: max, per_device_statistic: time_avg,
+   data_location: Results and Fig. 2b caption, conditions: {photon_number: 1}, notes: Highest per-resonator median over at
+     least 15 h of low-power Qi at about one photon on UHR_10k (box 2,6 in Fig. 2b). Paper writes QTLS in the text but the
+     plotted quantity is Qi at one photon. Per-resonator statistic is the median over time.}
+- {device: D3, quantity: Qi_SP, value: 2.68e+7, unit: '1', statistic: max, per_device_statistic: time_avg,
+   data_location: Results and Fig. 2b caption, conditions: {photon_number: 1}, notes: Best per-resonator median over time on
+     UHR_11k (Fig. 2b).}
+- {device: D1, quantity: Qi_SP, value: 2.79e+7, unit: '1', statistic: max, per_device_statistic: time_avg,
+   data_location: Results and Fig. 2b caption, conditions: {photon_number: 1}, notes: Best per-resonator median over time on
+     REF_3k (Fig. 2b).}
+# Loss tangents, Extended Table 2 and Results (Fig. 3)
+- {device: D4, quantity: tan_delta, value: 2.02e-4, unit: '1', statistic: fit_parameter, uncertainty: 2.5e-5,
+   data_location: Extended Table 2 and Results, notes: Effective surface loss tangent projected onto the metal-substrate
+     participation, REF_3k, from the per-geometry median TLS loss (Fig. 3a, LE70 and CPW W1 to W60), 3 nm interfaces.}
+- {device: D5, quantity: tan_delta, value: 2.02e-4, unit: '1', statistic: fit_parameter, uncertainty: 1.4e-5,
+   data_location: Extended Table 2 and Results, notes: Effective surface loss tangent, UHR_10k, per-geometry median analysis
+     (Fig. 3a).}
+- {device: D4, quantity: tan_delta, value: 2.31e-8, unit: '1', statistic: fit_parameter, uncertainty: 7.6e-9,
+   data_location: Extended Table 2 and Results, notes: Effective bulk substrate (Si) loss tangent, REF_3k, median analysis
+     with p_Si about 0.92. Stated substrate loss fraction 0.54 +- 0.18 (no vocabulary entry).}
+- {device: D5, quantity: tan_delta, value: 6.4e-9, unit: '1', statistic: fit_parameter, uncertainty: 3.3e-9,
+   data_location: Extended Table 2 and Results, notes: Effective bulk substrate (Si) loss tangent, UHR_10k, median analysis.
+     Stated substrate loss fraction 0.25 +- 0.13.}
+- {device: D4, quantity: tan_delta, value: 3.1e-8, unit: '1', statistic: bound, qualifier: '<', data_location: Results
+     and Discussion, notes: Conservative upper bound on the bulk substrate loss tangent of REF_3k.}
+- {device: D5, quantity: tan_delta, value: 1.0e-8, unit: '1', statistic: bound, qualifier: '<', data_location: Abstract,
+     Results and Discussion, notes: Conservative upper bound on the bulk substrate loss tangent of UHR_10k.}
+- {device: D5, quantity: tan_delta, value: 1.81e-4, unit: '1', statistic: fit_parameter, uncertainty: 7.0e-6,
+   data_location: Results (Fig. 3b), notes: Effective surface loss tangent from the lower-envelope (minimum loss per
+     geometry) fit to the combined REF_3k and UHR_10k data, surface term only. Stored on D5, covers D4 too.}
+- {device: D5, quantity: tan_delta, value: 2.3e-4, unit: '1', statistic: bound, qualifier: '<', data_location: Results,
+   notes: Approximate upper bound (the paper writes about 2.3e-4) on the metal-substrate interface loss tangent if all
+     surface loss sits at that interface, both substrates.}
+# Fig. S7, W24S12 CPW on REF_3k (approximate medians)
+- {device: D6, quantity: Q_TLS0, value: 2.0e+6, unit: '1', statistic: median, qualifier: '~', data_location: Supplementary
+     Information (Fig. S7 text), notes: RT Ta with Nb liner, no HF post-treatment, about 2 million.}
+- {device: D7, quantity: Q_TLS0, value: 9.0e+6, unit: '1', statistic: median, qualifier: '~', data_location: Supplementary
+     Information (Fig. S7 text), notes: RT Ta with Nb liner after HF post-treatment, about 9 million.}
+- {device: D8, quantity: Q_TLS0, value: 2.0e+6, unit: '1', statistic: median, qualifier: '~', data_location: Supplementary
+     Information (Fig. S7 text), notes: Hot Ta without liner, no HF post-treatment, about 2 million.}
+- {device: D9, quantity: Q_TLS0, value: 4.0e+6, unit: '1', statistic: median, qualifier: '~', data_location: Supplementary
+     Information (Fig. S7 text), notes: Hot Ta without liner after HF post-treatment, about 4 million.}
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4, D5]
+  base_temperature_mK: 10
+  shielding: [cryoperm, magnetic_shield]
+  data_location: Methods
+  details: Keysight P5004 VNA. Input attenuated by about 87 dB to the mixing chamber plate, calibrated earlier with a
+    transmon and used for the photon number. A room-temperature variable attenuator set to 20 dB (about 7 dB insertion
+    loss) is added. Otherwise the wiring follows the group's earlier papers (refs. 27 and 34) and is not drawn here. IF
+    bandwidth below 10 Hz at high photon number. Open-top Cryoperm can at the mixing plate plus a second magnetic shield
+    at room temperature in the vacuum can.
+  lines:
+  - role: input
+    stated_attenuation_dB: 87
+    details: About 87 dB to the mixing chamber plate, as stated (approximate).
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 20, details: 'Variable attenuator set to 20 dB, about 7 dB insertion loss'}
+pending_figures:
+- {figure: Fig. 1d, what: Qi against photon number for one UHR_10k LE70 resonator with TLS fit}
+- {figure: Fig. 1e and Extended Fig. 2a, what: Low-power Qi against time over about 16 h for the same resonator}
+- {figure: Fig. 1f and Extended Fig. 2a, what: Resonance frequency shift against time for the same resonator}
+- {figure: Fig. 2a, what: Fitted QTLS with error bars for every LE70 resonator on REF_3k, UHR_10k and UHR_11k, labelled by sample and resonator}
+- {figure: Fig. 2b, what: Box plots of time-dependent Qi at about one photon for representative resonators of each substrate}
+- {figure: Fig. 3a,b, what: TLS loss 1/QTLS against metal-substrate participation for every LE70 and CPW resonator on REF_3k and UHR_10k with median and minimum per geometry}
+- {figure: Fig. S7, what: QTLS of W24S12 CPW resonators for RT Ta and hot Ta with and without HF post-treatment}
+- {figure: Fig. S9, what: Anchor-analysis fits and fitted MS and MA loss tangents against anchor fraction}

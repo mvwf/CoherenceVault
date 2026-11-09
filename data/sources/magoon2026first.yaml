@@ -1,0 +1,302 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: magoon2026first
+institution: SLAC National Accelerator Laboratory and Stanford University, with Fermilab and Northwestern University
+pi_lab: Kurinsky and Schuster
+key_variable: Resonator-free, weakly charge-sensitive Al transmons (SQUATs) coupled straight to a Nb feedline as quasiparticle sensors
+curation:
+  source_read: arXiv PDF v1 (2601.16261v1.pdf, sha256 2ff08938), full text and Appendices A to H, Fig. 10 rendered
+  source_version: arXiv:2601.16261v1
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al islands on a Nb ground plane
+  substrate: c-plane sapphire, 430 um, annealed at 1200 C
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 7.35
+  freq_GHz_max: 8.47
+  n_devices: 5
+  sub_devices:
+  - {label: H1Q1, notes: Chip H1}
+  - {label: H1Q2, notes: Chip H1}
+  - {label: H2Q1, notes: Chip H2}
+  - {label: H2Q2, notes: Chip H2}
+  - {label: H2Q3, notes: Chip H2}
+  notes: Superconducting quasiparticle-amplifying transmons (SQUATs), each a weakly charge-sensitive transmon (EJ/EC about 25)
+    with bowtie (fin) islands capacitively coupled straight to a CPW transmission line, with no readout resonator, plus a weakly
+    coupled charge-bias line. Three SQUATs per chip. Two chips (H1, H2) were measured in a Bluefors XLD400 and give the five
+    devices of Table I. A third chip measured in an Oxford ProteoxMX gave consistent trends but no tabulated values, and one of
+    the nine qubits did not appear. Table I also lists the maximum even-odd charge dispersion 2chi0 (9.46, 3.10, 1.92, 2.11 and
+    1.57 MHz) and fitted decay rates gamma, Gamma_r and Gamma_c in MHz, which have no vocabulary entry (2chi0 is a charge
+    dispersion, not a dispersive shift). Table II fits of the parity-switching rate versus temperature give the junction gap
+    asymmetry (about 1.6 to 2.5 GHz), an Al Tc of 1.08 to 1.15 K and a temperature-independent background rate of 45 to 799 Hz.
+    The lowest background parity-switching rate is under 10 Hz. Table III gives pulse-tube on/off rates of 250 and 38 Hz
+    (ProteoxMX) and 43 and 19 Hz (XLD400). The noise temperature is about 10.37 K (5.19 K output referred). Design values from
+    HFSS (Table V, designs A to C, f0 8.84 to 9.31 GHz, Qc 1200 to 1400, radiative T1 130 to 160 ns) are not mapped to the
+    measured devices and are not stored.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: other
+    readout: other
+    readout_resonator: none
+    feedline_coupling: capacitive
+    readout_port: hanger
+    drive_line: through_feedline
+    flux_bias: none
+    ground_connection: floating
+    regime: weakly charge-sensitive, EJ/EC about 25
+    details: Two bowtie-shaped Al islands (fin length about 110 um, opening angle 7 pi/8, 60 um from the feedline) form the
+      shunt capacitor. The qubit couples capacitively and strongly to the Nb CPW feedline, which is measured in transmission
+      past the qubit (S21) and carries the drive pulses, and weakly to a dedicated Nb charge line (S23). Charge bias is applied
+      through a bias tee on the feedline input. Islands and ground plane carry flux-trap holes on a 55 um pitch.
+    data_location: Sec. II, Fig. 1, Appendix B and Table V
+  fabrication:
+    data_location: Appendix C (Device Fabrication), Appendix B, Appendix D.1
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      preparation: [anneal]
+      anneal_C: 1200
+      details: 2 inch wafer annealed for 2 hours at up to 1200 C. Wafer diameter 2 inches.
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      thickness_nm: 100
+      base_pressure_torr: 2.5e-8
+      vendor_or_tool: Plassys MEB550S
+      details: Nb ground plane and feedline, Ti getter before every deposition, deposition pressure 2.5e-8 Torr. The qubit
+        islands are a second optical layer of 200 nm Al evaporated in the same Plassys at 2.3e-8 Torr and lifted off in Remover
+        PG at 80 C.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: SPR3612 resist, Heidelberg MLA 150, developed in MF26A, ICP etch (Plasma Therm Versaline LL) with SF6 and CF4,
+        resist stripped in Remover PG at 80 C. The Al islands are patterned by liftoff (MF27A developer).
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550S
+      oxidation: Static oxidation in an O2/Ar mix at 30 Torr
+      details: Raith EBPG 5200+ on an MMA EL13 and PMMA 950 A4 bilayer with Electra for charge dissipation. 45 nm Al at -23
+        degrees, oxidation, 115 nm Al at +23 degrees, giving a small gap asymmetry across the junction. Earlier iterations used a
+        Manhattan process. Diced into 1 cm chips and lifted off in Remover PG at 80 C. Test junctions probed at room temperature
+        (values not given).
+    packaging:
+      enclosure: Qubit-style housing with a copper cover and indium seal, inside a black-absorber lined Cryoperm can with a
+        light-tight OFHC copper lid with stub filter
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: The absorber is carbon black, silica and SiC grains in Stycast. Eccosorb IR filters sit on every device port
+        inside the can. An earlier non-light-tight copper and Cryoperm enclosure gave parity rates too high to measure.
+measurements:
+- device: D1
+  quantity: EJ_EC
+  value: 25
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Sec. II
+  notes: Design regime stated as EJ/EC of about 25.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: ns
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [H1Q1, 210, 8]
+  - [H1Q2, 98, 3]
+  - [H2Q1, 81, 2]
+  - [H2Q2, 103, 9]
+  - [H2Q3, 104, 4]
+  method: table
+  data_location: Table I (pulsed T1 column)
+  notes: Pulsed T1 from emission after a pi, delay, pi/2 sequence, with the qubit biased to the charge-degenerate point. T1 is
+    dominated by radiative decay into the feedline by design.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: ns
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [H1Q1, 291, 18]
+  - [H1Q2, 143, 5]
+  - [H2Q1, 116, 2]
+  - [H2Q2, 106, 5]
+  - [H2Q3, 85, 3]
+  method: table
+  data_location: Table I (pulsed T2* column)
+  notes: Pulsed T2* from the decay of emitted free-precession oscillations at the charge-degenerate point.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: ns
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [H1Q1, 156, 1]
+  - [H1Q2, 90.00, 0.04]
+  - [H2Q1, 51, 3]
+  - [H2Q2, 103.7, 0.7]
+  - [H2Q3, 93, 6]
+  method: table
+  data_location: Table I (Gamma_r column, inverted value)
+  notes: The authors' inversion of the radiative decay rate Gamma_r fitted to the CW transmission, printed in Table I. Not a
+    time-domain measurement.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2
+  unit: ns
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [H1Q1, 266.5, 0.2]
+  - [H1Q2, 179.54, 0.08]
+  - [H2Q1, 98.8, 0.9]
+  - [H2Q2, 207, 1]
+  - [H2Q3, 174, 4]
+  method: table
+  data_location: Table I (gamma column, inverted value)
+  notes: The authors' inversion of the total decoherence rate gamma fitted to the CW transmission (no pulse protocol, hence T2).
+    Longer than the pulsed T2*, which the authors attribute to low-frequency noise and to maximal charge sensitivity at the
+    charge-degenerate bias used for pulsed measurements.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [H1Q1, 7.35]
+  - [H1Q2, 8.18]
+  - [H2Q1, 8.37]
+  - [H2Q2, 8.42]
+  - [H2Q3, 8.47]
+  method: table
+  data_location: Table I (f0)
+  notes: From VNA transmission.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [H1Q1, 12.8]
+  - [H1Q2, 15.7]
+  - [H2Q1, 16.6]
+  - [H2Q2, 16.7]
+  - [H2Q3, 17.2]
+  method: table
+  data_location: Table I
+  notes: Calculated by the authors from f0 and 2chi0 with the transmon relations (Eq. 1).
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [H1Q1, 626]
+  - [H1Q2, 622]
+  - [H2Q1, 615]
+  - [H2Q2, 618]
+  - [H2Q3, 606]
+  method: table
+  data_location: Table I
+  notes: Calculated by the authors from f0 and 2chi0 with the transmon relations (Eq. 1).
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: x_qp
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err]
+  points:
+  - [H1Q1, 1.84e-8, 0.05e-8]
+  - [H1Q2, 4.6e-8, 0.2e-8]
+  - [H2Q1, 1.65e-8, 0.10e-8]
+  - [H2Q2, 2.11e-8, 0.04e-8]
+  - [H2Q3, 1.89e-8, 0.04e-8]
+  method: table
+  data_location: Table II
+  notes: Non-equilibrium quasiparticle density from fits of the parity-switching rate versus mixing-chamber temperature
+    (Fig. 6). The table prints the values in units of 1e-8.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors XLD400
+  shielding: [cryoperm, ir_shield, light_tight]
+  data_location: Fig. 10, Appendix D
+  details: The typical setup in the Bluefors XLD400 at the SLAC Millikelvin Facility. Plates drawn are 50 K, 4 K, 1 K, 100 mK
+    and 10 mK. The 100 mK plate is stored as cold_plate. Parts drawn below the 10 mK plate are assigned to the mixing chamber
+    and the IR filters inside the high-permeability housing to the sample. The text states 70 dB on the inputs plus cable loss.
+    Room-temperature chain is QICK (Xilinx RF-SoC ZCU216) with mixers, or a Rohde and Schwarz ZNB26 VNA for CW work. A second
+    chip was measured in an Oxford ProteoxMX with identical wiring.
+  lines:
+  - role: input
+    label: TL In
+    stated_attenuation_dB: 70
+    details: Feedline input. Charge bias joins through the bias tee.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 6}
+    - {stage: mxc, part: bias_tee, details: RF port}
+    - {stage: sample, part: ir_filter, model: QMC-002}
+  - role: other
+    label: DC Bias
+    details: DC charge bias from a Yokogawa GS200, joined to the feedline input at the bias tee.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 3}
+    - {stage: mxc, part: bias_tee, details: 'DC port, shared with TL In'}
+  - role: drive
+    label: Charge Modulation
+    details: Weakly coupled charge line of each SQUAT.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 6}
+    - {stage: sample, part: ir_filter, model: QMC-002}
+  - role: output
+    label: TL Out
+    details: The DC port of the output bias tee is terminated in 50 Ohm. The isolators are marked 4 to 8 GHz in the figure.
+      A room-temperature amplifier and 6 to 15 GHz band-pass filter follow the HEMT.
+    parts:
+    - {stage: sample, part: ir_filter, model: QMC-002}
+    - {stage: mxc, part: bias_tee}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 6}
+    - {stage: mxc, part: isolator, count: 3}
+    - {stage: 4K, part: hemt, model: LNF-LNC4-8, details: Quoted noise temperature 1.8 K in 4 to 8 GHz}
+pending_figures:
+- {figure: Fig. 6, what: Parity-switching rate versus inverse mixing-chamber temperature for the five SQUATs with fits}
+- {figure: Fig. 7, what: Parity-switching rate versus still temperature at 20 mK mixing chamber}
+- {figure: Fig. 17, what: Parity-switching rate versus VNA readout power for the SQUATs}
+- {figure: Fig. 2, what: S21 of three SQUATs versus readout power with fits, inferred photon interrogation rate and P1}
+- {figure: Fig. 3, what: Transmission S23 versus applied charge bias showing the dispersion}

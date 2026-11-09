@@ -1,0 +1,405 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: chou2018deterministic
+institution: Yale University
+key_variable: Deterministic teleported CNOT between two logical qubits in 3D cavity modules linked by a bus cavity
+curation:
+  source_read: arXiv:1801.05283v1 PDF (sha 2eb733e1), main text and supplement, Fig. S2 and Sec. I rendered and checked,
+    Tables S1, S2 and S4 read from the text layer, downloaded from arXiv (lab library not reachable and holds no copy).
+    Long control and calibration appendices read for their measured values only.
+  source_version: arXiv:1801.05283v1
+  tier: B
+  curated_by: Claude (intake pass, intake labs batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: c-plane sapphire
+  n_devices: 2
+  labels: [comm1, comm2]
+  freq_GHz_min: 4.3877
+  freq_GHz_max: 4.5592
+  notes: The two communication transmons, one per module. Table S1 gives ranges for their coherence times, stored as min and max
+    measurements per label. The main text gives T2 about 15 us as the common value. Table S2 lists direct transmon coupling
+    0.019 MHz, stored as zz. Assignment fidelities around 99.4 percent and a measurement crosstalk below 1e-4 are stated
+    (Secs. I D 3 and supplement) with no stored quantity. Not stored as readout_error because that would need computing 1 minus
+    fidelity. Local operation infidelities (Table S3) and the error budget (Table S5) are gate data, not stored here.
+  qubit:
+    capacitor_geometry: 3d_antenna
+    readout: planar_resonator
+    readout_resonator: stripline
+    purcell_filter: true
+    purcell_filter_type: bandpass_other
+    coupler: bus_resonator
+    details: A Y-shaped antenna on each transmon reaches the data cavity, the bus cavity and the readout resonator. On the opposite
+      side the chip carries two meandered quasi-planar half-wave striplines, one the readout resonator and one a band-pass
+      Purcell filter. The readout and filter are coupled strongly to a 50 Ohm line. Each module has dedicated IQ control lines
+      and Fig. S2 draws a combined readout and transmon input line for each module. The junction layout, the frequency tunability
+      and the feedline coupling type are not stated, so those fields are left out.
+    data_location: Supplement Sec. I A and Fig. S1, Fig. S2
+  fabrication:
+    data_location: Supplement Sec. I A, I D 1, Fig. S1
+    facility: Yale SEAS cleanroom and YINQE (named in Acknowledgments)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      details: Chips of 5.5 mm by 27.5 mm diced from a wafer of 430 um c-plane sapphire.
+    base_film:
+      material: Al
+      details: Transmon and stripline resonators are defined together. The film recipe is not stated.
+    patterning:
+      lithography: ebeam
+      details: Standard e-beam lithography defines the transmons and stripline resonators in one step.
+    junction:
+      method: bridge_free
+      lithography: ebeam
+      details: Bridge-free shadow mask process following ref. 37 of the paper.
+    packaging:
+      enclosure: Single machined block of 4N aluminum forming the cavities and the chip tunnels, chips held by two clamps
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Package chemically etched, with the depth printed as about 100 us in the paper (probably a typo). Anchored by an
+        OFHC copper bracket to the mixing chamber inside a Cryoperm shield with a Stycast and Carbon Black coated copper
+        sheet as IR absorber.
+- id: D2
+  type: cavity_3d
+  architecture: 3D lambda/4 coaxial stub cavity, data qubit cavities
+  base_metal: Al (4N)
+  n_devices: 2
+  labels: [data1, data2]
+  freq_GHz_min: 5.1236
+  freq_GHz_max: 5.275
+  notes: The logical qubit cavities. Table S2 gives their self-Kerr as 1.1e-3 and 1.8e-3 MHz, no vocabulary quantity, and the
+    second-order dispersive terms 0.00061 and 0.0014 MHz per photon, not stored. Cross-Kerr to readout is bounded at or
+    below 1e-3 MHz and the data to bus Kerr is bounded by a few kHz.
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Quarter-wave coaxial stub with a cylindrical outer conductor of 9.5 mm diameter and 3.2 mm inner conductor. Center
+      pin lengths are 12.7 mm and 13.2 mm for the two data cavities. A cylindrical waveguide section with 20 GHz cutoff separates
+      the mode from the seam at the top, which gives a seam participation below 1e-8.
+    data_location: Supplement Sec. I A
+  fabrication:
+    data_location: Supplement Sec. I A
+    base_film:
+      material: Al
+      details: High purity 4N aluminum, machined from one block and chemically etched to remove machining damage (depth printed as about 100 us, probably a typo).
+    packaging:
+      enclosure: The single aluminum block with a separate aluminum cap on each waveguide
+      enclosure_material: al
+- id: D3
+  type: cavity_3d
+  architecture: 3D lambda/4 coaxial stub cavity, bus between the two modules
+  base_metal: Al (4N)
+  n_devices: 1
+  labels: [vs_comm1, vs_comm2]
+  freq_GHz_min: 5.6928
+  freq_GHz_max: 5.6928
+  notes: The bus cavity. Its self-Kerr is 3e-4 MHz (Table S2), not stored. The labels distinguish its two dispersive shifts,
+    one to each communication qubit. Third coaxial cavity of the package, a fourth cavity exists but is not used (Fig. S1 caption).
+  resonator:
+    kind: coaxial_quarter_wave
+    length_mm: 11.7
+    details: Same diameters as the data cavities, with the stub length given as 11.7 mm.
+    data_location: Supplement Sec. I A
+  fabrication:
+    data_location: Supplement Sec. I A
+    base_film:
+      material: Al
+      details: Same block as the data cavities.
+    packaging:
+      enclosure: The single aluminum block
+      enclosure_material: al
+- id: D4
+  type: resonator_stripline
+  architecture: Quasi-planar half-wave meandered stripline readout resonator on each transmon chip
+  substrate: c-plane sapphire
+  n_devices: 2
+  labels: [r1, r2]
+  notes: Printed from Al in the same e-beam step as the transmon. Frequencies are stored as f_readout on D1.
+  resonator:
+    kind: stripline
+    details: Half-wave quasi-planar stripline with meanders, strongly coupled to a 50 Ohm line, with a second such resonator on the chip acting as a band-pass Purcell filter.
+    data_location: Supplement Sec. I A
+  fabrication:
+    data_location: Supplement Sec. I A
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+    base_film:
+      material: Al
+measurements:
+- device: D1
+  quantity: T2
+  value: 15
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 5
+  notes: The common coherence value the authors give for both communication qubits. Table S1 lists the protocols and ranges below.
+- {device: D1, quantity: T1, value: 65, unit: us, statistic: min, labels: [comm1], data_location: Table S1, notes: Lower end of the stated range.}
+- {device: D1, quantity: T1, value: 69, unit: us, statistic: max, labels: [comm1], data_location: Table S1, notes: Upper end of the stated range.}
+- {device: D1, quantity: T1, value: 67, unit: us, statistic: min, labels: [comm2], data_location: Table S1, notes: Lower end of the stated range.}
+- {device: D1, quantity: T1, value: 77, unit: us, statistic: max, labels: [comm2], data_location: Table S1, notes: Upper end of the stated range.}
+- {device: D1, quantity: T2R, value: 11, unit: us, statistic: min, labels: [comm1], data_location: Table S1, notes: Lower end of the stated range.}
+- {device: D1, quantity: T2R, value: 14, unit: us, statistic: max, labels: [comm1], data_location: Table S1, notes: Upper end of the stated range.}
+- {device: D1, quantity: T2R, value: 18, unit: us, statistic: min, labels: [comm2], data_location: Table S1, notes: Lower end of the stated range.}
+- {device: D1, quantity: T2R, value: 22, unit: us, statistic: max, labels: [comm2], data_location: Table S1, notes: Upper end of the stated range.}
+- {device: D1, quantity: T2E, value: 18, unit: us, statistic: min, labels: [comm1], data_location: Table S1, notes: Lower end of the stated range.}
+- {device: D1, quantity: T2E, value: 20, unit: us, statistic: max, labels: [comm1], data_location: Table S1, notes: Upper end of the stated range.}
+- {device: D1, quantity: T2E, value: 22, unit: us, statistic: min, labels: [comm2], data_location: Table S1, notes: Lower end of the stated range.}
+- {device: D1, quantity: T2E, value: 24, unit: us, statistic: max, labels: [comm2], data_location: Table S1, notes: Upper end of the stated range.}
+- device: D1
+  quantity: P_excited
+  value: 10
+  unit: percent
+  statistic: typical
+  qualifier: '~'
+  data_location: Supplement Sec. I D 4
+  notes: Equilibrium population of the transmons before feedback cooling.
+- device: D1
+  quantity: zz
+  value: 0.019
+  unit: MHz
+  statistic: reported
+  data_location: Table S2 (Communication qubit 1 to Communication qubit 2)
+  notes: Direct dispersive coupling between the two communication qubits, chi_q1q2 in a Hamiltonian written as minus chi a-dagger a
+    b-dagger b. Value and sign as printed in the table.
+- device: D1
+  quantity: F2Q
+  value: 79
+  uncertainty: 2
+  unit: percent
+  statistic: reported
+  data_location: Main text p. 4, Table S4 (Binomial, all, with FF)
+  notes: Inferred gate fidelity of the teleported CNOT in the binomial encoding, after subtracting encode and decode errors. The
+    measured process fidelity is 68 +- 2 percent. The logical two-qubit gate is between the two data qubits.
+- device: D1
+  quantity: F2Q
+  value: 87
+  unit: percent
+  statistic: reported
+  data_location: Table S4 (Fock, all, with FF)
+  notes: Inferred gate fidelity of the teleported CNOT in the Fock encoding, process fidelity 80 percent.
+- device: D2
+  quantity: P_excited
+  value: 1
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Supplement Sec. I D 4
+  notes: Equilibrium population of the cavities before feedback cooling.
+- device: D2
+  quantity: kappa
+  value: 160
+  unit: Hz
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplement Sec. I C (p. 10)
+  notes: Decay rate kappa/2pi of a data qubit cavity, given as the scale against which the unmeasured direct cavity to cavity
+    coupling is compared. Which of the two cavities is not said.
+- device: D3
+  quantity: T1
+  value: 230
+  unit: us
+  statistic: reported
+  data_location: Table S1 (Bus)
+- device: D3
+  quantity: f_res
+  value: 5692.8
+  unit: MHz
+  statistic: reported
+  data_location: Table S2 (Bus cavity)
+- device: D3
+  quantity: two_chi
+  value: 0.319
+  unit: MHz
+  statistic: reported
+  labels: [vs_comm1]
+  data_location: Table S2 (Bus cavity to Communication qubit 1)
+  notes: Bus cavity shift per excitation of communication qubit 1. The Hamiltonian writes this as minus chi a-dagger a b-dagger b, a
+    full shift, with the table printing the positive value. The photon-number dependent correction 0.001 MHz is not stored.
+- device: D3
+  quantity: two_chi
+  value: 0.455
+  unit: MHz
+  statistic: reported
+  labels: [vs_comm2]
+  data_location: Table S2 (Bus cavity to Communication qubit 2)
+  notes: As the entry for communication qubit 1.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [comm1, 4387.7]
+  - [comm2, 4559.2]
+  method: table
+  data_location: Table S2
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [comm1, -131.2]
+  - [comm2, -123.2]
+  method: table
+  data_location: Table S2 (Communication qubit, diagonal entry)
+  notes: The table prints the self-Kerr magnitudes 131.2 and 123.2 MHz. The sign is fixed by the Methods Hamiltonian, which enters the
+    Kerr as minus K/2 a-dagger-squared a-squared.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [comm1, 7720.0]
+  - [comm2, 7735.4]
+  method: table
+  data_location: Table S2 (Readout resonator)
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [comm1, 2.7]
+  - [comm2, 2.8]
+  method: table
+  data_location: Table S2 (Communication qubit to readout)
+  notes: Full g to e shift under the minus chi a-dagger a b-dagger b convention of the Methods. Positive as printed.
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [data1, 1150]
+  - [data2, 1100]
+  method: table
+  data_location: Table S1 (data modes)
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [data1, 390]
+  - [data2, 390]
+  method: table
+  data_location: Table S1 (data modes)
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [data1, 5123.6]
+  - [data2, 5275.0]
+  method: table
+  data_location: Table S2
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [data1, 0.573]
+  - [data2, 0.843]
+  method: table
+  data_location: Table S2 (Data qubit to Communication qubit)
+  notes: Full shift under the minus chi convention, printed positive. The photon-number dependent correction is not stored.
+- id: S9
+  device: D4
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [r1, 0.1]
+  - [r2, 0.1]
+  method: table
+  data_location: Table S1 (readout)
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4]
+  fridge: Dilution refrigerator, make not stated
+  shielding: [cryoperm, ir_shield]
+  data_location: Fig. S2 and caption, Supplement Sec. I D 1
+  details: The figure labels 300 K, 4 K and below 20 mK, and the coldest region is taken as the mixing chamber. The text gives a
+    10 to 20 mK operating range, so no single base temperature is stored. The figure draws two identical readout chains and two
+    identical combined inputs. Attenuators, low-pass filter (10 GHz, reflective) and Eccosorb filter are drawn on every control line as in the
+    parts, with the JPC pump lines carrying 50 dB at the coldest stage and omitting the low-pass filter box. The figure draws the 50 Ohm
+    load on the JPC idler port and a 50 Ohm terminated circulator near the device. Both JPCs give about 20 dB of gain over about
+    5 MHz with a 4 dB noise visibility ratio, in separate bracket and shield configurations on the mixing chamber.
+  lines:
+  - role: input
+    label: Readout and communication qubit combined input
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: drive
+    label: Data qubit
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: drive
+    label: Bus
+    parts:
+    - {stage: room_temperature, part: amplifier, model: MiniCircuits ZVA-183-S+, details: "Room temperature amplifier on the bus drive, followed by a fast switch (Hittite HMC-C019) named in the caption"}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: pump
+    label: JPC Pump
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 50}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: output
+    label: Readout output
+    count: 2
+    parts:
+    - {stage: mxc, part: circulator, count: 2, model: Quinstar}
+    - {stage: mxc, part: jpa, gain_dB: 20, details: "Josephson parametric converter in reflection, idler port terminated in 50 Ohm"}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNC4_8C}
+pending_figures:
+- {figure: Fig. 2, what: Teleported CNOT circuit and Wigner tomography of the data qubit}
+- {figure: Fig. 3, what: Process tomography of the teleported CNOT}
+- {figure: Fig. S3, what: Rabi measurement independence between the two communication qubits}
+- {figure: Fig. S6, what: Randomized benchmarking of optimal control pulses}
+- {figure: Fig. S7 and S8, what: Calibration of the Bell pair gate and communication qubit reset}
+- {figure: Fig. S12 and S13, what: Extended process tomography of the binomial and Fock encodings}

@@ -1,0 +1,114 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: hoffman2011coherent
+institution: Princeton University
+key_variable: Dynamically tunable qubit-cavity coupling of a tunable coupling qubit with fast flux pulses
+curation:
+  source_read: arXiv PDF v1 (the only arXiv version), full text, Figs. 1 to 4. Copy in the worker scratch folder
+    (sha256 58105551)
+  source_version: arXiv:1108.2705v1
+  tier: B
+  curated_by: Claude (intake labs batch 15)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  freq_GHz_min: 7.5
+  freq_GHz_max: 7.5
+  notes: A tunable coupling qubit (TCQ), two transmon-like islands each joined to a common third island by a split
+    junction pair, filed as a transmon. The paper calls it nearly identical to the device of its Ref. 18. Logical states
+    are 00 and the hybridized 10 state. The coupling can be turned off by more than a factor of 1500 at the zero
+    coupling point (a stated bound on the coupling change, not stored).
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    details: Fabricated in a notch between the center pin and the ground plane of a Nb coplanar waveguide resonator. Two
+      fast flux bias lines with separate low-noise current sources set the flux through the two SQUID loops. Whether
+      those lines are on chip is not stated, so flux_bias is left out.
+    data_location: Main text (device paragraph)
+  fabrication:
+    data_location: Main text (device paragraph)
+    substrate:
+      material: sapphire
+    base_film:
+      material: Nb
+      details: Superconducting Nb CPW resonator. Deposition of the Nb is not stated.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: Electron beam lithography and double-angle Al evaporation. Evaporation type not stated, so deposition
+        is left out.
+    packaging:
+      ir_shielding: true
+      details: Sample box encased in Eccosorb CR-124, cooled to 20 mK in a dilution refrigerator.
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.6
+  unit: us
+  statistic: single
+  data_location: Abstract, main text (coherence paragraph), Fig. 4b
+  conditions: {temperature_mK: 20, freq_GHz: 7.5}
+  notes: Qubit at rest at the zero coupling point, excited with a pi pulse synchronized with a fast flux pulse.
+- device: D1
+  quantity: T2E
+  value: 1.9
+  unit: us
+  statistic: single
+  data_location: Abstract, main text (coherence paragraph), Fig. 4c
+  conditions: {temperature_mK: 20, freq_GHz: 7.5}
+  notes: Hahn echo with each pulse synchronized with a pair of fast flux pulses, the qubit returned to the zero coupling
+    point after each pulse.
+- device: D1
+  quantity: T1
+  value: 1.9
+  unit: us
+  statistic: single
+  data_location: Main text (coherence paragraph)
+  conditions: {temperature_mK: 20, freq_GHz: 7.5}
+  notes: Reference value at high coupling without fast flux pulses, slightly longer than the 1.6 us value at the zero
+    coupling point.
+- device: D1
+  quantity: T2
+  value: 2.8
+  unit: us
+  statistic: single
+  data_location: Main text (coherence paragraph)
+  conditions: {temperature_mK: 20, freq_GHz: 7.5}
+  notes: Reference value at high coupling without fast flux pulses. The sentence gives T1 and T2 together and does not
+    state the protocol for this one, so the quantity is T2.
+- device: D1
+  quantity: f01
+  value: 7.5
+  unit: GHz
+  statistic: reported
+  data_location: Main text (spectroscopy paragraph), Fig. 2
+  notes: Dressed qubit frequency held fixed along the constant-frequency contour.
+- device: D1
+  quantity: f_readout
+  value: 9.54
+  unit: GHz
+  statistic: reported
+  data_location: Main text (device paragraph)
+  notes: Bare resonance frequency of the Nb CPW resonator.
+- device: D1
+  quantity: Ql
+  value: 470
+  unit: '1'
+  statistic: reported
+  data_location: Main text (device paragraph)
+  notes: The paper writes a Q of 470 for the resonator without saying loaded, taken as the loaded value of a bare CPW
+    resonator, reviewer please confirm.
+series: []
+pending_figures:
+- {figure: Fig. 2a and b, what: Constant-frequency contour and qubit response along it versus control voltage}
+- {figure: Fig. 3a to c, what: Rabi oscillations at three coupling strengths}
+- {figure: Fig. 4a to c, what: Rabi oscillations with fast flux pulses and T1 and Hahn echo decay traces}

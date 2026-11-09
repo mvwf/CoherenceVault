@@ -1,0 +1,213 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: leung2018deterministic
+institution: University of Chicago
+key_variable: Two multimode transmon modules linked by a 1 m coaxial cable, photon transfer through the dark hybridized communication mode
+curation:
+  source_read: arXiv PDF 1804.02028v1 (sha256 d543b2f1), full text with the appendix (setup, Hamiltonian, parameter table, calibrations)
+  source_version: arXiv:1804.02028v1
+  tier: B
+  curated_by: Claude (intake labs resume 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 4.742
+  freq_GHz_max: 4.7685
+  n_devices: 2
+  labels: [Q1, Q2]
+  notes: >-
+    One flux-tunable transmon per module (Q1 on module 1, Q2 on module 2), operated at their static frequencies. Tuning
+    ranges are about 3.0 to 5.9 GHz (Q1) and 3.5 to 5.5 GHz (Q2). Each transmon couples to a readout resonator, a
+    communication resonator (g about 50 MHz, detuned about 3 GHz) and two chains of four lumped-element memory resonators
+    (eight memory modes, 5.8 to 7.7 GHz in the text, 5.9 to 7.6 GHz in the parameter table, spaced about 200 MHz), all
+    addressed by parametric flux-modulation sidebands. The maximum effective sideband coupling to the communication
+    resonator is about 2 MHz. Photon transfer between the modules succeeds with about 61 percent probability in each
+    direction and a Bell state between the two transmons reaches fidelity 79.3 +/- 0.3 percent (Abstract, Fig. 3, Fig. 4).
+    The paper's simulation splits the transfer infidelity into 24 percent from photon loss and 15 percent from dephasing.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    ground_connection: floating
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: on_chip_line
+    details: Each module has three ports, a charge port carrying qubit and readout drives into the readout resonator, a flux
+      port for dc bias and rf sideband pulses, and an output port. The transmon sits between the readout and communication
+      resonators on one side and the memory chains on the other, so the memory is not Purcell damped by the low-Q resonators.
+    data_location: Fig. 1 circuit diagram and caption, Appendix (Cryogenic setup)
+  fabrication:
+    data_location: Acknowledgments
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    notes: No materials or process are given in the paper.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  freq_GHz_min: 7.88
+  freq_GHz_max: 7.88
+  n_devices: 1
+  labels: [comm, bright]
+  notes: >-
+    Communication channel, two on-chip CPW communication resonators (about 7.88 GHz, large centre pin and gap for
+    frequency robustness) each coupled with gc about 7 MHz to a 1 m coaxial cable (free spectral range about 200 MHz). The
+    resonators and the nearest cable mode form three normal modes. Label comm is the dark centre mode used for transfer,
+    label bright stands for the two neighbouring modes with large cable participation. A fit of Fig. 6 gives a cable mode
+    detuning of 4.25 MHz from the communication resonators and a cable coupling of 6.46 MHz, and the paper estimates less
+    than 5 percent cable participation of the dark mode. Its loss includes the cable, wirebonds, SMA solder and copper
+    sample holder leads.
+  resonator:
+    kind: cpw_unspecified
+    feedline_coupling: other
+    details: Each communication resonator couples to the transmon of its module on one side and to the coaxial cable on the other.
+    data_location: Fig. 1, main text (Multimode communication channel)
+measurements:
+- device: D1
+  quantity: T1
+  value: 10.1
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Appendix parameter table
+- device: D1
+  quantity: T1
+  value: 7.9
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Appendix parameter table
+- device: D2
+  quantity: T1
+  value: 550
+  unit: ns
+  statistic: single
+  labels: [comm]
+  data_location: Main text (Multimode communication channel)
+  conditions: {freq_GHz: 7.88}
+  notes: Measured by sandwiching qubit pulses between transmon-mode iSWAPs.
+- device: D2
+  quantity: T2R
+  value: 1
+  unit: us
+  statistic: single
+  labels: [comm]
+  data_location: Main text (Multimode communication channel)
+- device: D2
+  quantity: Q
+  value: 4000
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  labels: [comm]
+  data_location: Main text (Multimode communication channel)
+  notes: The paper's stated quality factor of the communication mode. It is well below 2 pi f T1 for 550 ns at 7.88 GHz,
+    so the reviewer should check how the paper defines it. Stored as printed.
+- device: D2
+  quantity: T1
+  value: 200
+  unit: ns
+  statistic: bound
+  qualifier: <
+  labels: [bright]
+  data_location: Main text (Multimode communication channel), Fig. 2b
+  notes: Upper bound of about 200 ns for the two bright normal modes, estimated from a fit to Fig. 2b.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1, 0.7]
+  - [Q2, 1.4]
+  method: table
+  data_location: Appendix parameter table, main text (Bidirectional communication)
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q1, 4.7685]
+  - [Q2, 4.7420]
+  method: table
+  data_location: Appendix parameter table, main text
+  notes: Static operating frequency.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1, 109.8]
+  - [Q2, 109.9]
+  method: table
+  data_location: Appendix parameter table, main text
+  notes: Printed as positive magnitudes without a sign.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q1, 5.7463]
+  - [Q2, 5.7405]
+  method: table
+  data_location: Appendix parameter table, main text
+pending_figures:
+- {figure: Fig. 3a,b, what: Populations vs sideband length for photon transfer in each direction}
+- {figure: Fig. 9, what: Sideband Rabi oscillations with the communication mode vs amplitude for both qubits}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Bluefors dilution refrigerator
+  shielding: [mu_metal, superconducting_shield]
+  data_location: Appendix (Cryogenic setup and control instrumentation), Fig. 5
+  details: Base stage 10 to 30 mK. Each module sits in a can with two mu-metal layers and a lead layer, thermalized by a
+    copper shim. Each module has its own identical set of lines (count 2). The text puts the 6 GHz K&L low-pass on the charge
+    line, while Fig. 5 draws a LP-6 GHz filter on the rf flux line, so it is listed on the charge line and noted on the flux
+    line. Readout from a Tektronix AWG5014C and Agilent E8257D, charge drive and flux pulses synthesized by a Keysight
+    M8195A, dc flux from a Yokogawa GS200, output amplified at room temperature by a Miteq (+25 dB) and Minicircuits
+    ZX60-83LN-S+ amplifiers and digitized by an AlazarTech card.
+  lines:
+  - role: input
+    label: Charge + readout drive
+    count: 2
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CR-117}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 6, model: K&L, details: Placed on this line by the text}
+  - role: flux
+    label: RF flux drive
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 3.4, model: Minicircuits VLF-3400+}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 0.4, model: Minicircuits SHP-400+}
+    - {stage: mxc, part: bias_tee, model: Minicircuits ZFBT-4R2GW+, details: 'Fig. 5 also draws a LP-6 GHz filter on this line'}
+  - role: flux
+    label: DC flux drive
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 2, model: Minicircuits VLF-1800+, details: Labelled LP-2 GHz}
+    - {stage: mxc, part: lowpass_filter, details: 'Labelled LP-2 MHz, the text gives a 1.9 MHz bandwidth'}
+    - {stage: mxc, part: bias_tee, model: Minicircuits ZFBT-4R2GW+, details: DC port}
+  - role: output
+    label: Output
+    count: 2
+    parts:
+    - {stage: mxc, part: circulator, count: 2, details: Each with a 50 Ohm termination}
+    - {stage: mxc, part: dc_block}
+    - {stage: 4K, part: hemt, gain_dB: 30}
+    - {stage: room_temperature, part: amplifier, gain_dB: 25, model: Miteq}

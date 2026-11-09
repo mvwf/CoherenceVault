@@ -1,0 +1,306 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: wang2014measurement
+institution: Yale University
+key_variable: Transmon electrode geometry (vortex-free narrow Type B vs large-pad Type A) and cooling magnetic field vs quasiparticle dynamics and T1
+curation:
+  source_read: arXiv v2 full text and supplement (21 pages, Supplementary Figure S1 and Table S1 rendered), copy downloaded from arxiv.org
+  source_version: arXiv:1406.7300v2
+  tier: B
+  curated_by: Claude (intake labs batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D (transmon in a rectangular waveguide cavity of Al or Cu)
+  base_metal: Al
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 6.01059
+  freq_GHz_max: 6.44094
+  n_devices: 4
+  notes: Type A transmons with a pair of large 500 um by 250 um electrodes, similar to the 3D transmons of Paik et al. 2011. Their
+    quasiparticle dynamics are dominated by trapping, attributed to about 20 vortices present even at nominally zero
+    cooling field. Quasiparticle numbers are in the sub-device notes because no vocabulary entry fits them, tau_ss (steady-state quasiparticle
+    lifetime) and 1/r (inverse recombination constant). For A1 the paper fits a trapping rate of s about 1/(1.5 +/- 0.1 ms) and
+    r = 1/(105 +/- 30 ns), and the zero-field T1 in Table S1 for A1 is from a different cool-down than Fig. 2.
+  sub_devices:
+  - {label: A1, attributes: {geometry: Type A large pads, packaging: Al 3D cavity Al1}, notes: 'tau_ss 1.5 ms and 1/r 105 ns at B about 0'}
+  - {label: A2, attributes: {geometry: Type A large pads, packaging: Al 3D cavity Al2}, notes: 'tau_ss 0.25 ms at B about 0, r not determined because of very strong trapping'}
+  - {label: A3, attributes: {geometry: Type A large pads, packaging: Al 3D cavity Al3}, notes: 'tau_ss 1.6 ms and 1/r 130 ns at B about 0, shares cavity Al3 with A4'}
+  - {label: A4, attributes: {geometry: Type A large pads, packaging: Al 3D cavity Al3}, notes: 'tau_ss 2.8 ms at B about 0, shares cavity Al3 with A3'}
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    pad_length_um: 500
+    pad_width_um: 250
+    details: Single junction shunted by a large coplanar Al capacitor with a pair of 500 um by 250 um electrodes. Supplementary
+      Figure S1a also lists necks of 30 and 40 um and a part E of 20 um near the junction. Chips hold one or two qubits and are mounted
+      in rectangular waveguide cavities. Quasiparticles are injected through the existing cavity input port with a high-power
+      pulse at the bare cavity frequency, so no extra circuit elements are added.
+    data_location: Main text p. 2, Fig. 1b, Supplementary Note 1 and Figure S1a (circuit fields)
+  fabrication:
+    data_location: Main text p. 2 and p. 4, Supplementary Note 6
+    substrate:
+      material: sapphire
+      orientation: c-plane
+    base_film:
+      material: Al
+      thickness_nm: 80
+      details: The text gives an 80 nm bi-layer Al film on sapphire (junction electrodes and capacitor in one Al layer stack).
+    junction:
+      stack: Al/AlOx/Al
+    packaging:
+      enclosure: 3D rectangular waveguide cavities of aluminum or copper, which of them per device is in the sub-device packaging attribute
+      magnetic_shield: true
+      ir_shielding: true
+      details: Shielding and filtering are said to follow Sears et al. 2012 (ref. 32 of the paper), and the residual field is about 1 to 2 mG.
+- id: D2
+  type: transmon
+  architecture: 3D (transmon in a rectangular waveguide cavity of Al or Cu)
+  base_metal: Al
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 5.67777
+  freq_GHz_max: 6.6131
+  n_devices: 5
+  notes: Type B transmons with a narrow coplanar gap capacitor and a pair of 80 um by 80 um pads. Recombination dominates their
+    quasiparticle dynamics when the device has no vortices (B1 fit tau_ss 18 +/- 2 ms, r = 1/(170 +/- 20 ns), and s = 1/(30, +24/-12
+    ms)). Cooling in a field of 10 to 200 mG traps vortices in the pads, shortens tau_ss, and more than doubles T1 for B1 and B2. The paper measures a
+    single-vortex trapping power P of (6.7 +/- 0.5) x 10^-2 cm2/s, a diffusion constant of 18 +/- 2 cm2/s, stray generation
+    rates g of 0.7e-4 per s (B1) and 1.3e-4 per s (B2), and non-quasiparticle relaxation limits 1/Gamma_ex of 26 us (B1) and 17 us
+    (B2) from Fig. 4 fits. These have no vocabulary entry and are not stored. The qubit excited population after injection stays below
+    5 percent across samples (Supplementary Note 5).
+  sub_devices:
+  - {label: B1, attributes: {geometry: Type B gap capacitor E=G=15 um, packaging: Al 3D cavity Al4}, notes: 'tau_ss 18 ms and 1/r 170 ns at B about 0'}
+  - {label: B2-Al5, physical: B2, attributes: {geometry: Type B gap capacitor E=G=10 um, packaging: Al 3D cavity Al5}, notes: 'B2 in cavity Al5 (a different cool-down from Cu1)'}
+  - {label: B2-Cu1, physical: B2, attributes: {geometry: Type B gap capacitor E=G=10 um, packaging: Cu 3D cavity Cu1}, notes: 'tau_ss 10 ms and 1/r 160 ns at B about 0'}
+  - {label: B3-Al6, physical: B3, attributes: {geometry: Type B gap capacitor E=G=30 um, packaging: Al 3D cavity Al6}, notes: 'B3 in cavity Al6 (a different cool-down from Cu2)'}
+  - {label: B3-Cu2, physical: B3, attributes: {geometry: Type B gap capacitor E=G=30 um, packaging: Cu 3D cavity Cu2}, notes: 'tau_ss 6.5 ms and 1/r 90 ns at B about 0'}
+  - {label: B4, attributes: {geometry: Type B gap capacitor, packaging: Cu 3D cavity Cu3}, notes: 'tau_ss 4.7 ms and 1/r 85 ns at B about 0, shares cavity Cu3 with B5'}
+  - {label: B5, attributes: {geometry: Type B gap capacitor, packaging: Cu 3D cavity Cu3}, notes: 'tau_ss 13.5 ms and 1/r 80 ns at B about 0, shares cavity Cu3 with B4'}
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: other
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    pad_length_um: 80
+    pad_width_um: 80
+    details: Single junction shunted by a coplanar gap capacitor of width E and spacing G (equal to each other and varied, 15 um for B1,
+      10 um for B2, 30 um for B3) and two 80 um square trapping pads connected through 6 um wide, 850 um long wires. Other
+      dimensions are in Supplementary Figure S1b. The vortex-trapping pads sit far from the junction, where the transmon mode
+      current is negligible, so vortices there add little vortex-flow loss.
+    data_location: Main text p. 2, Fig. 1c, Supplementary Note 1 and Figure S1b (circuit fields)
+  fabrication:
+    data_location: Main text p. 2 and p. 4, Supplementary Note 1
+    substrate:
+      material: sapphire
+      orientation: c-plane
+    base_film:
+      material: Al
+      thickness_nm: 80
+      details: The text gives an 80 nm bi-layer Al film on sapphire.
+    junction:
+      stack: Al/AlOx/Al
+    packaging:
+      enclosure: 3D rectangular waveguide cavities of aluminum or copper, which of them per device is in the sub-device packaging attribute
+      magnetic_shield: true
+      ir_shielding: true
+      details: Shielding and filtering as for the Type A devices, following Sears et al. 2012.
+measurements: []
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [A1, 75]
+  - [A2, 95]
+  - [A3, 75]
+  - [A4, 70]
+  method: table
+  data_location: Supplementary Table S1, column T1 at B about 0
+  notes: Qubit T1 cooled in nominally zero field. The A1 value is from a different cool-down from Fig. 2 of the main text. All qubits
+    measured at a base temperature of 15 to 20 mK.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [A1, 50]
+  - [A2, 65]
+  method: table
+  data_location: Supplementary Table S1, column T1 at B about 100 mG
+  notes: T1 after cooling in a field of about 100 mG. The A1 value is from a different cool-down from Fig. 2. Blank entries in the table mean unmeasured.
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [B1, 9.5]
+  - [B2-Al5, 8.0]
+  - [B2-Cu1, 7.5]
+  - [B3-Al6, 20]
+  - [B3-Cu2, 18]
+  - [B4, 16]
+  - [B5, 8.5]
+  method: table
+  data_location: Supplementary Table S1, column T1 at B about 0
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [B1, 25]
+  - [B2-Al5, 19]
+  - [B2-Cu1, 16]
+  - [B3-Al6, 30]
+  method: table
+  data_location: Supplementary Table S1, column T1 at B about 100 mG
+  notes: T1 after cooling in a field of about 100 mG, the value that the paper uses to show the factor of two or more
+    improvement. Blank entries in the table mean unmeasured.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A1, 6.01059]
+  - [A2, 6.06365]
+  - [A3, 6.44094]
+  - [A4, 6.29598]
+  method: table
+  data_location: Supplementary Table S1, column Qubit Freq
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [B1, 5.71200]
+  - [B2-Al5, 5.75975]
+  - [B2-Cu1, 5.67777]
+  - [B3-Al6, 5.88310]
+  - [B3-Cu2, 5.89244]
+  - [B4, 6.25856]
+  - [B5, 6.61310]
+  method: table
+  data_location: Supplementary Table S1, column Qubit Freq
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A1, 9.18639]
+  - [A2, 9.08685]
+  - [A3, 8.33612]
+  - [A4, 8.33612]
+  method: table
+  data_location: Supplementary Table S1, column Cavity Freq
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [B1, 9.26600]
+  - [B2-Al5, 9.22704]
+  - [B2-Cu1, 9.23181]
+  - [B3-Al6, 9.24689]
+  - [B3-Cu2, 9.24613]
+  - [B4, 9.12054]
+  - [B5, 9.12054]
+  method: table
+  data_location: Supplementary Table S1, column Cavity Freq
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [A1, 341.0]
+  - [A2, 341.8]
+  - [A3, 339.0]
+  - [A4, 335.0]
+  method: table
+  data_location: Supplementary Table S1, column E_C
+  notes: Measured from the transmon anharmonicity (difference of the g-e and e-f transitions), table footnote a.
+- id: S10
+  device: D2
+  kind: per_device
+  quantity: EC
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [B1, 291.7]
+  - [B2-Al5, 285.8]
+  - [B2-Cu1, 287.1]
+  - [B3-Al6, 294.6]
+  method: table
+  data_location: Supplementary Table S1, column E_C
+  notes: Measured from the transmon anharmonicity, table footnote a. Blank for B3-Cu2, B4 and B5.
+- id: S11
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [A1, 14.79]
+  - [A2, 15.01]
+  - [A3, 16.95]
+  - [A4, 16.41]
+  method: table
+  data_location: Supplementary Table S1, column E_J
+  notes: Calculated by the authors from the transmon relation between omega_q, EJ and EC (footnote b). Not independently measured.
+- id: S12
+  device: D2
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [B1, 15.45]
+  - [B2-Al5, 15.99]
+  - [B2-Cu1, 15.49]
+  - [B3-Al6, 16.19]
+  method: table
+  data_location: Supplementary Table S1, column E_J
+  notes: Calculated by the authors from the transmon relation (footnote b). Blank for B3-Cu2, B4 and B5.
+pending_figures:
+- {figure: Fig. 2a, what: Qubit decay rate vs time after quasiparticle injection for Device A1, with recombination and trapping fits}
+- {figure: Fig. 2b, what: Qubit decay rate vs time after quasiparticle injection for Device B1, with fits}
+- {figure: Fig. 3a-c, what: Qubit decay rate vs time for B1 at several cooling fields, trapping rate vs cooling field for B1, B2 and B3}
+- {figure: Fig. 4a-d, what: T1, T2E and tau_ss vs cooling field for B1 and B2, and 1/T1 vs tau_ss fits}
+- {figure: Supplementary Figure S2, what: Qubit decay rate vs time after injection pulses of different length for B2}
+- {figure: Supplementary Figure S5, what: Decay rate vs time for high-power and dispersive readout, B1 at several cooling fields}
+- {figure: Supplementary Figure S6, what: Excited-state population vs time after injection for A1 and B2}
+- {figure: Supplementary Figure S9, what: Trapping rate times area vs cooling field for B1, B2, B3 with vortex-number steps}
+- {figure: Supplementary Figure S10, what: Qubit frequency shift vs decay rate after injection for two devices}
+- {figure: Supplementary Figure S11, what: T1 vs cooling magnetic field for Type A devices A1 and A2}

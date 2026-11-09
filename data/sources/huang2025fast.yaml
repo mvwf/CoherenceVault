@@ -1,0 +1,284 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: huang2025fast
+institution: Rutgers University
+key_variable: Ten-mode flute Al storage cavity weakly coupled (chi about 100 to 200 kHz) to a Ta-capped Nb transmon,
+  controlled by charge-driven sidebands
+curation:
+  source_read: arXiv v1 PDF found by title search and downloaded from arxiv.org (sha256 4fd9a646, 31 pages, stamp
+    arXiv:2503.10623v1, arXiv title "Fast Sideband Control of a Weakly Coupled Multimode Bosonic Memory"), main text and
+    supplement; Table S1, Fig. S1 and Fig. S3 rendered
+  source_version: arXiv:2503.10623v1
+  tier: B
+  curated_by: Claude (intake labs resume 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Ta on Nb
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 4.606
+  freq_GHz_max: 4.606
+  n_devices: 1
+  notes: Ancilla transmon bridging a ten-mode storage cavity (D2) and a flute readout cavity (D3). Table S1 also gives the
+    e-f and f-h transitions (4.492 and 4.371 GHz), an f to e decay time of 28.85 us and g-f dephasing times T2* 36.58 us and
+    T2 41.06 us (no vocabulary quantity for higher-level coherence). Thermal population 0.32% with active reset, and the
+    main text quotes 0.3 +- 0.1%. Main-text values T1 about 56 us and T2 about 66 us match Table S1. The authors estimate an
+    inverse-Purcell limit of about 60 ms on the cavity modes. Readout fidelity 97.5% without a parametric amplifier.
+    Coherence changed over cooldowns as the shielding and output line were improved (Fig. S3b, wrapping in Eccosorb foam
+    lowered the thermal population, output changes raised T2* fourfold). Sideband SWAPs reach 30 times the bare dispersive
+    rate, and binomial encoding reaches an average post-selected fidelity of 96.3%.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    drive_line: dedicated
+    regime: Weak dispersive coupling to ten storage modes, chi about 100 to 200 kHz
+    details: Transmon chip inserted at the taller end of a tapered multimode waveguide cavity and coupled to a separate
+      flute readout cavity measured in transmission (input and output ports). Direct transmon, sideband and storage drive
+      ports. Bare couplings to the modes rise from about 36 to 74 MHz (Fig. S3d).
+    data_location: Main text Sec. II, Fig. 1a-b, Supplement S1 and S2, Fig. S1
+  fabrication:
+    data_location: Supplement S1 A (Device design and fabrication)
+    facility: SQMS (Fermilab) at the Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      details: Substrate named in Fig. S3c (cavity T1 with and without the transmon and sapphire chip).
+    base_film:
+      material: Ta on Nb
+      deposition: sputter
+      capping_layer: Ta
+      details: Sputtered Nb underlayer capped with Ta, made with the SQMS recipe of ref. 3.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      details: Double-angle shadow evaporation with a Dolan bridge.
+    packaging:
+      enclosure: Flute cavities drilled into one block of 5N5 aluminum, bolted to a copper plate in a mu-metal can with
+        Eccosorb foam
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+- id: D2
+  type: cavity_3d
+  architecture: 3D
+  base_metal: Al (5N5)
+  freq_GHz_min: 5.750
+  freq_GHz_max: 7.967
+  n_devices: 10
+  labels: [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10]
+  notes: Ten modes of one flute-style multimode storage cavity, spaced by about 250 MHz by tapering the cavity height. The
+    main text gives single-photon lifetimes of 0.6 to 1.3 ms. Mode T1 values were lower with the transmon chip in place,
+    which the authors attribute to the sapphire, and degraded over cooldowns (Fig. S3a,c). Thermal populations range from
+    0.29 to 1.93% (seven modes) and 0.26 to 0.73% with cavity reset. Dispersive shifts to the f state are -356 to -190 kHz.
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    details: Seamless rectangular waveguide cavity made by the flute method, overlapping evanescent holes drilled into a
+      monolithic 5N5 Al block, with a direct storage drive port. Etched in Transene Al Etchant A at 30 to 50 C in two
+      intervals (2 h and 1 h), removing about 45 um.
+    data_location: Main text Sec. II, Supplement S1 A, Fig. S1
+  fabrication:
+    data_location: Supplement S1 A
+    base_film:
+      material: Al
+      details: Bulk 5N5 Al, machined then chemically etched (about 45 um removed, checked on a test block).
+    post_treatment:
+      steps: [other]
+      details: Transene Aluminum Etchant Type A at 30 to 50 C with stirring at 800 RPM, 2 h then 1 h with fresh etchant, DI
+        water rinse and nitrogen dry.
+- id: D3
+  type: cavity_3d
+  architecture: 3D
+  base_metal: Al (5N5)
+  freq_GHz_min: 8.0174
+  freq_GHz_max: 8.0174
+  n_devices: 1
+  notes: Flute readout cavity in the same block. Thermal population 0.54%. The main text gives its frequency as 8.067 GHz,
+    while Table S1 gives 8.0174 GHz and Sec. S3 D a readout tone at 8.017 GHz, so the table value is stored.
+  resonator:
+    kind: rectangular_3d
+    port: inline_transmission
+    data_location: Supplement S1 A, Fig. S1
+measurements:
+- device: D1
+  quantity: T1
+  value: 55.83
+  unit: us
+  statistic: single
+  data_location: Supplement Table S1, main text Sec. II
+  conditions: {temperature_mK: 8, freq_GHz: 4.606}
+- device: D1
+  quantity: T2R
+  value: 47.20
+  unit: us
+  statistic: single
+  data_location: Supplement Table S1
+  conditions: {temperature_mK: 8, freq_GHz: 4.606}
+  notes: g-e T2* from Ramsey without echo.
+- device: D1
+  quantity: T2E
+  value: 65.65
+  unit: us
+  statistic: single
+  data_location: Supplement Table S1, main text Sec. II
+  conditions: {temperature_mK: 8, freq_GHz: 4.606}
+  notes: g-e T2 from Ramsey with a spin-echo pulse.
+- device: D1
+  quantity: f01
+  value: 4.606
+  unit: GHz
+  statistic: single
+  data_location: Supplement Table S1
+- device: D1
+  quantity: P_excited
+  value: 0.47
+  unit: percent
+  statistic: single
+  data_location: Supplement Table S1
+  notes: Without reset. 0.32% with transmon reset.
+- device: D1
+  quantity: f_readout
+  value: 8.0174
+  unit: GHz
+  statistic: single
+  data_location: Supplement Table S1
+  notes: The main text gives 8.067 GHz.
+- device: D1
+  quantity: two_chi
+  value: -845
+  unit: kHz
+  statistic: single
+  data_location: Supplement Table S1
+  notes: Readout dispersive shift chi_e with Hamiltonian term 2 pi chi_e b_r^dag b_r |e><e|, the full shift for e.
+- device: D3
+  quantity: f_res
+  value: 8.0174
+  unit: GHz
+  statistic: single
+  data_location: Supplement Table S1
+- device: D3
+  quantity: T1
+  value: 0.61
+  unit: us
+  statistic: single
+  data_location: Supplement Table S1
+  conditions: {freq_GHz: 8.0174}
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points: [[M1, 5.750], [M2, 5.994], [M3, 6.228], [M4, 6.479], [M5, 6.720], [M6, 6.962], [M7, 7.216], [M8, 7.461], [M9, 7.715], [M10, 7.967]]
+  method: table
+  data_location: Supplement Table S1
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: ms
+  columns: [label, value]
+  points: [[M1, 1.187], [M2, 1.253], [M3, 1.298], [M4, 1.175], [M5, 1.175], [M6, 0.899], [M7, 0.656], [M8, 0.851], [M9, 0.936], [M10, 0.989]]
+  method: table
+  data_location: Supplement Table S1
+  conditions: {temperature_mK: 8}
+  notes: Single-photon decay time from a photon swapped in with pi_ge, pi_ef and pi_f0g1 and swapped back after a wait.
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: ms
+  columns: [label, value]
+  points: [[M1, 1.932], [M2, 2.044], [M3, 2.0243], [M4, 1.926], [M5, 1.897], [M6, 1.559], [M7, 1.1613], [M8, 1.555], [M9, 1.662], [M10, 1.811]]
+  method: table
+  data_location: Supplement Table S1
+  conditions: {temperature_mK: 8}
+  notes: Single-photon dephasing time T2* from a cavity Ramsey experiment, values printed with uneven precision as in the
+    table.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: two_chi
+  unit: kHz
+  columns: [label, value]
+  points: [[M1, -197], [M2, -217], [M3, -202], [M4, -208], [M5, -171], [M6, -150], [M7, -165], [M8, -133], [M9, -117], [M10, -106]]
+  method: table
+  data_location: Supplement Table S1
+  notes: chi_e of each mode with Hamiltonian term 2 pi chi_e b^dag b |e><e|, the full shift for the transmon in e.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Bluefors LD-400
+  base_temperature_mK: 8
+  shielding: [mu_metal, ir_shield]
+  data_location: Supplement S2, Fig. S1
+  details: Plates drawn at 300 K, 50 K, 4 K, 1 K, 100 mK and 8 mK. Each line ends in an Eccosorb filter inside the mu-metal
+    can, which holds the cavity wrapped in Eccosorb foam inside the base-stage radiation shield. The triple circulator is
+    drawn between the 100 mK plate and the 8 mK shield, so its stage is not stated. Control by a Xilinx ZCU216 RFSoC with
+    QICK, readout LO from a Keysight N5183B. Room-temperature amplifiers are Mini-Circuits ZX60-83LN-S+ (and a ZHL-5W-422+
+    on the sideband line).
+  lines:
+  - role: readout_input
+    label: Readout
+    parts:
+    - {stage: room_temperature, part: amplifier, model: Mini-Circuits ZX60-83LN-S+}
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA 2082-6418-dB-CRYO}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: XMA 4880-5523-dB-CRYO}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA 4880-5523-dB-CRYO}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9.6, model: Marki FLP-0960}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA 4880-5523-dB-CRYO}
+    - {stage: sample, part: ir_filter}
+  - role: drive
+    label: Qubit
+    parts:
+    - {stage: room_temperature, part: highpass_filter, model: Mini-Circuits VHF-3800+}
+    - {stage: room_temperature, part: dc_block, model: Mini-Circuits BLKD-183-S+}
+    - {stage: room_temperature, part: amplifier, model: Mini-Circuits ZX60-83LN-S+}
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA 2082-6418-dB-CRYO}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: XMA 4880-5523-dB-CRYO}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA 4880-5523-dB-CRYO}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA 4880-5523S-dB-CRYO, details: sapphire-chip attenuator}
+    - {stage: sample, part: ir_filter}
+  - role: other
+    label: Sideband
+    parts:
+    - {stage: room_temperature, part: amplifier, model: Mini-Circuits ZX60-83LN-S+}
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 3.2, model: Mini-Circuits ZLSS-3R2G-S+}
+    - {stage: room_temperature, part: amplifier, model: Mini-Circuits ZHL-5W-422+}
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA 2082-6418-dB-CRYO}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: XMA 4880-5523-dB-CRYO}
+    - {stage: mxc, part: attenuator, dB: 3, model: XMA 4880-5523-dB-CRYO}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9.6, model: Marki FLP-0960}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 3.2, model: Mini-Circuits ZLSS-3R2G-S+}
+    - {stage: sample, part: ir_filter}
+  - role: drive
+    label: Storage
+    parts:
+    - {stage: room_temperature, part: bandpass_filter, model: Mini-Circuits VBFZ-5500-S+, details: 4.9 to 6.2 GHz}
+    - {stage: room_temperature, part: amplifier, model: Mini-Circuits ZX60-83LN-S+}
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA 2082-6418-dB-CRYO}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: XMA 4880-5523-dB-CRYO}
+    - {stage: mxc, part: attenuator, dB: 3, model: XMA 4880-5523-dB-CRYO}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9.6, model: Marki FLP-0960}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA 4880-5523-dB-CRYO}
+    - {stage: sample, part: ir_filter}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: sample, part: ir_filter}
+    - {stage: mxc, part: circulator, model: LNF-CIC4_8A}
+    - {stage: not_stated, part: circulator, count: 3, model: LNF-CICICIC4_8A, details: triple circulator}
+    - {stage: 4K, part: hemt, model: LNF-LNC4_8C}
+    - {stage: room_temperature, part: amplifier, count: 3, model: Mini-Circuits ZX60-83LN-S+}
+pending_figures:
+- {figure: Fig. 2, what: "Sideband SWAP rates against drive strength and photon number, and SWAP fidelities per mode"}
+- {figure: Fig. S3a, what: "Cavity mode T1 and T2 against frequency over four cooldowns"}
+- {figure: Fig. S3b, what: "Transmon T1, T2* and thermal population over cooldowns"}
+- {figure: Fig. S3c, what: "Cavity mode T1 against frequency with and without the transmon chip"}
+- {figure: Fig. S3d, what: "Bare transmon-mode coupling g per mode, measured and pyEPR"}

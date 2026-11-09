@@ -1,0 +1,192 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kou2017simultaneous
+institution: Yale University
+key_variable: Two fluxonium qubits read out by antennas in one copper waveguide, simultaneous quantum-jump monitoring
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org to work/w1 (sha256 f049aa09, 6 pages, stamp arXiv:1705.05712v2),
+    full text, pages 2 and 3 (Figs. 2 and 3) rendered
+  source_version: arXiv:1705.05712v2
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D waveguide
+  base_metal: Al
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle evaporation
+  freq_GHz_min: 0.565
+  freq_GHz_max: 0.579
+  n_devices: 2
+  notes: Two fluxonium qubits (A and B), each a small junction shunted by a 131-junction array (455 nH), on sapphire chips
+    in a WR-102 OFHC copper waveguide a quarter wavelength from a wall. Each is read out by its own dipole antenna, an LC
+    oscillator of junction inductance (SQUIDs, zero-field 22 nH for A and 20 nH for B) and electrode capacitance, sharing
+    8.35 nH of junctions with the fluxonium. Echo did not extend coherence. Readout at one photon gave 95 percent fidelity
+    in 5 us. The relaxation-time covariance shows correlated jump times for less than 0.5 percent of the monitoring time,
+    the detection threshold, so no correlation is seen. Larger readout photon numbers shortened the qubit lifetimes.
+  sub_devices:
+  - {label: A, attributes: {mode_freq_GHz: 0.565}}
+  - {label: B, attributes: {mode_freq_GHz: 0.579}}
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    n_array_junctions: 131
+    readout: other
+    readout_resonator: lumped_lc
+    readout_coupling: galvanic
+    readout_port: reflection
+    drive_line: dedicated_shared
+    flux_bias: global_coil
+    details: Each fluxonium shares junctions (8.35 nH) with a dipole antenna that couples directly to the lowest
+      propagating mode of the waveguide. The antennas are LC oscillators with SQUID inductance. Readout tones enter through
+      a 50 Ohm impedance-matched coupler and are measured in reflection. Qubit drive tones come through an input pin 3 mm
+      from the chips, shared by both qubits. Flux from superconducting wire wound around the waveguide.
+    data_location: Sec. II, Fig. 1, Fig. 3a
+  fabrication:
+    data_location: Sec. II
+    substrate:
+      material: sapphire
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      deposition: ebeam_evaporation
+      details: Bridge-free double-angle evaporation (reference to Lecocq et al.). Lithography and oxidation not stated, e-beam
+        evaporation assumed from the double-angle technique.
+    packaging:
+      enclosure: WR-102 waveguide (1.020 x 0.510 in) of OFHC copper with 50 Ohm adapters, aluminum tuning screws and an
+        indium seal
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Insertion loss -0.3 dB over 6 to 8 GHz at room temperature. Housed in an aluminum shield coated with infrared
+        absorber inside a mu-metal shield, on the mixing chamber plate (base about 20 mK).
+measurements:
+- device: D1
+  quantity: T1
+  value: 100
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract, Sec. III
+  conditions: {flux_Phi0: 0.5}
+  notes: Both qubits above 100 us, Fig. 2b gives the individual values.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [[A, 113], [B, 100]]
+  method: text
+  data_location: Fig. 2b legends
+  conditions: {flux_Phi0: 0.5}
+  notes: Values printed in the figure panels, not digitized.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points: [[A, 25], [B, 13]]
+  method: text
+  data_location: Sec. III, Fig. 2c legends
+  conditions: {flux_Phi0: 0.5}
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  columns: [label, value]
+  points: [[A, 565], [B, 579]]
+  method: text
+  data_location: Sec. III
+  conditions: {flux_Phi0: 0.5}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 9.08], [B, 8.76]]
+  method: text
+  data_location: Fig. 2a legends
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 3.31], [B, 3.14]]
+  method: text
+  data_location: Fig. 2a legends
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 0.38], [B, 0.39]]
+  method: text
+  data_location: Fig. 2a legends
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 7.430], [B, 7.979]]
+  method: text
+  data_location: Sec. II, Fig. 1d caption
+  notes: Readout antenna resonances.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points: [[A, 10], [B, 14]]
+  method: text
+  data_location: Sec. II
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: T_eff
+  unit: mK
+  columns: [label, qualifier, value]
+  points: [[A, '~', 20], [B, '~', 25]]
+  method: text
+  data_location: Fig. 3 caption
+  conditions: {flux_Phi0: 0.5}
+  notes: Effective temperature from the equilibrium histograms near 0.5 Phi0.
+pending_figures:
+- {figure: Fig. 2a, what: Qubit transition frequency against flux for devices A and B}
+- {figure: Fig. 3c, what: Simultaneous quantum-jump traces of both qubits}
+- {figure: Fig. 4, what: Time spent in each state and its covariance between the qubits against time offset}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  shielding: [superconducting_shield, mu_metal, ir_shield]
+  data_location: Sec. II, Sec. IV, Fig. 3a
+  details: Base temperature about 20 mK. The output is preamplified in reflection by two cascaded JPCs, each giving 20 dB
+    at one antenna frequency (bandwidths 6 and 5 MHz), routed by circulators, then a HEMT at 4 K. The stages of the
+    circulators and JPCs are not stated. The input line attenuation is not described.
+  lines:
+  - role: output
+    label: output
+    parts:
+    - {stage: not_stated, part: circulator, details: Separates readout drives from the reflected waveguide signal}
+    - {stage: not_stated, part: circulator}
+    - {stage: not_stated, part: jpa, gain_dB: 20, details: JPC1 at 7.430 GHz}
+    - {stage: not_stated, part: circulator}
+    - {stage: not_stated, part: circulator}
+    - {stage: not_stated, part: jpa, gain_dB: 20, details: JPC2 at 7.979 GHz}
+    - {stage: 4K, part: hemt}

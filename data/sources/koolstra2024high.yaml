@@ -1,0 +1,225 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: koolstra2024high
+institution: EeroQ Corporation and University of Chicago
+key_variable: High-impedance symmetrically coupled TiN nanowire resonators for electrons on helium, with and without a mock electrode and Al airbridge
+curation:
+  source_read: arXiv PDF 2410.19592v2 (sha256 34a63b18), full text with Appendices A to G, Figs. 3, 6 and 7 rendered
+  source_version: arXiv:2410.19592v2
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: TiN
+  substrate: undoped high-resistivity Si (100)
+  freq_GHz_min: 3
+  freq_GHz_max: 6
+  n_devices: 9
+  notes: >-
+    Device A. A test chip with nine symmetrically coupled resonators (SCR), R1 to R9, of meander length 0.60 to 1.08 mm,
+    each giving a common and a differential mode, so 18 measured resonances. Each SCR is two meandering TiN wires
+    (1.6 um wide) joined to ground through a short inductive tail, with no explicit capacitor (about 10 fF to the distant
+    ground plane), footprint below 250 by 180 um. The frequency range is the design range of the text. The paper infers a
+    differential-mode impedance of 2.5 to 2.8 kOhm (average about 2.5 kOhm) from a circuit model of simulated capacitances
+    and the measured sheet inductance, with one fitted capacitance scale factor gamma 0.61 +- 0.01. Simulated design values
+    per resonator (Table II) include wire inductance 64.9 to 117.1 nH, tail inductance 6.5 nH and capacitance to ground
+    13.8 to 21.8 fF per half, which have no vocabulary quantity and are not stored. Film Tc 2.80 +- 0.05 K, sheet
+    resistance 361 +- 26 Ohm, sheet inductance 178 +- 13 pH per square (Fig. 3e). The paper finds no statistical difference
+    between common and differential mode Qi.
+  resonator:
+    kind: other
+    feedline_coupling: capacitive
+    port: hanger
+    lumped_inductor: meander
+    n_per_feedline: 9
+    details: Two parallel kinetic-inductance LC halves coupled across a central dot capacitance, with an inductive tail to
+      ground that splits the common and differential modes by less than 150 MHz (measured splitting from +100 to -150 MHz).
+      The capacitance comes from the meander to ground. All nine resonators sit beside one feedline measured in S21, with
+      the distance to the feedline varied to set the coupling.
+    data_location: Sec. III A, Fig. 1a, Fig. 3a and 3c, Appendix A, Table II
+  fabrication:
+    data_location: Sec. III A and Appendix D (Resonator fabrication), Appendix E
+    facility: Pritzker Nanofabrication Facility, University of Chicago (acknowledged)
+    substrate:
+      material: si
+      orientation: (100)
+      grade: undoped high resistivity
+      preparation: [solvent_clean, hf_dip]
+      details: Standard solvent clean, then oxide removal in HF, loaded into the ALD tool right after.
+    base_film:
+      material: TiN
+      phase: (200) oriented
+      deposition: ald
+      deposition_temp_C: 270
+      thickness_nm: 12
+      vendor_or_tool: Ultratech/Cambridge Fiji G2
+      details: Plasma-enhanced ALD, 150 cycles, about 12 nm, following the process of the group's reference 21. XRD of a
+        100 nm film on Si (100) shows only the (200) peak.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Heidelberg MLA150 direct writer, Plasma-Therm ICP etch with Cl2, BCl3 and Ar at 30, 30 and 10 sccm, 400 W ICP,
+        50 W bias, 5 mTorr. Resist stripped in AZ NMP rinse at 80 C, then IPA.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Diced and cleaned before mounting.
+    packaging:
+      enclosure: Rogers interposer in an RF enclosure from Lotus Communications on the mixing-chamber plate
+      magnetic_shield: true
+      wirebonded: true
+      details: The setup figure draws a mu-metal shield around the sample.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: TiN
+  substrate: undoped high-resistivity Si (100)
+  freq_GHz_min: 3
+  freq_GHz_max: 6
+  n_devices: 9
+  notes: >-
+    Device B. Same SCR design and nine-resonator chip as Device A, plus a mock TiN electrode joined through an aluminum
+    airbridge that crosses the resonator near the tail along its symmetry axis (an ac voltage node). 18 resonances
+    measured. The paper concludes the electrode and airbridge do not limit Qi.
+  resonator:
+    kind: other
+    feedline_coupling: capacitive
+    port: hanger
+    lumped_inductor: meander
+    n_per_feedline: 9
+    details: As Device A, with a mock electrode and Al airbridge (Fig. 3b).
+    data_location: Sec. III A, Fig. 3b and 3c
+  fabrication:
+    data_location: Appendix D (Resonator fabrication)
+    facility: Pritzker Nanofabrication Facility, University of Chicago (acknowledged)
+    substrate:
+      material: si
+      orientation: (100)
+      grade: undoped high resistivity
+      preparation: [solvent_clean, hf_dip]
+    base_film:
+      material: TiN
+      phase: (200) oriented
+      deposition: ald
+      deposition_temp_C: 270
+      thickness_nm: 12
+      vendor_or_tool: Ultratech/Cambridge Fiji G2
+      details: As Device A. The TiN part of the mock electrode is patterned in the same step as the resonator.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: As Device A.
+    post_treatment:
+      steps: [solvent_clean, oxygen_plasma]
+      details: Airbridges by two more optical lithography rounds. A 3 um positive resist scaffold reflowed at 140 C, in-situ
+        ion milling of the TiN native oxide, 300 nm Al in a Plassys MEB550S e-beam evaporator, a second resist pattern
+        baked at 115 C, Al wet etch in Transene Type A, then dry (oxygen plasma) and wet (AZ NMP) resist strip and IPA.
+        Chips with airbridges were rinsed in IPA rather than water after dicing and blown dry.
+    packaging:
+      enclosure: Rogers interposer in an RF enclosure from Lotus Communications on the mixing-chamber plate
+      magnetic_shield: true
+      wirebonded: true
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Bluefors LD400
+  base_temperature_mK: 10
+  shielding: [mu_metal]
+  data_location: Appendix E, Fig. 6
+  details: Transmission (S21) with a Keysight E5071C network analyzer. Stages read from the shaded bands of Fig. 6. The
+    text gives the input attenuation as 73 dB, and Appendix F uses about 75 dB of line attenuation for the photon number.
+  lines:
+  - role: input
+    label: in
+    stated_attenuation_dB: 73
+    parts:
+    - {stage: room_temperature, part: dc_block, model: Inmet 8039}
+    - {stage: 50K, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10, details: Drawn in the 100 mK band}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: QMC-CRYOIRF-002, details: Weak IR filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L 6L250}
+  - role: output
+    label: out
+    parts:
+    - {stage: mxc, part: circulator, count: 2, model: LNF-CICIC4_8A, details: Double-junction circulator drawn as two
+        circulators each with a 50 Ohm termination}
+    - {stage: 4K, part: hemt, model: LNF-LNC0.3_14A}
+    - {stage: room_temperature, part: dc_block, model: Inmet 8039}
+    - {stage: room_temperature, part: amplifier, count: 2, model: Minicircuits ZX60}
+measurements:
+- device: D1
+  quantity: Qi_LP
+  value: 3.9e+5
+  unit: '1'
+  statistic: median
+  n: 18
+  data_location: Abstract, Sec. III B, Fig. 3g caption
+  conditions: {temperature_mK: 10}
+  notes: Median over the 18 resonances (common and differential modes) of Device A, probed at a mean photon number of
+    about 1 to 100.
+- device: D2
+  quantity: Qi_LP
+  value: 3.9e+5
+  unit: '1'
+  statistic: median
+  n: 18
+  data_location: Sec. III B, Fig. 3g caption
+  conditions: {temperature_mK: 10}
+  notes: Median over the 18 resonances of Device B (mock electrode and airbridge), probed at a mean photon number of
+    about 1 to 100.
+- device: D1
+  quantity: kappa_int
+  value: 11.7
+  unit: kHz
+  statistic: median
+  data_location: Sec. III B
+  conditions: {temperature_mK: 10}
+  notes: The paper's median internal loss rate kappa_i/2pi, stated as corresponding to the shared median Qi of Devices A
+    and B (the introduction calls it an average).
+- device: D2
+  quantity: kappa_int
+  value: 11.7
+  unit: kHz
+  statistic: median
+  data_location: Sec. III B
+  conditions: {temperature_mK: 10}
+  notes: Same stated value as Device A, given for the median Qi of both devices.
+- device: D1
+  quantity: Qi_LP
+  value: 1.0e+5
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Sec. III B
+  conditions: {temperature_mK: 10}
+  notes: The text says all resonators exceed Qi of about 1e5. Appendix F (Fig. 7) qualifies this for Device A, where
+    the common mode of R9 falls below 1e5 at the lowest photon numbers.
+- device: D2
+  quantity: Qi_LP
+  value: 1.0e+5
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Sec. III B
+  conditions: {temperature_mK: 10}
+  notes: The text says all resonators of both devices exceed Qi of about 1e5.
+- device: D1
+  quantity: f_res
+  value: 5.025
+  unit: GHz
+  statistic: single
+  data_location: Fig. 3f caption
+  notes: The sample resonance of Fig. 3f, one resonator of Device A (which one is not stated).
+pending_figures:
+- {figure: Fig. 3g, what: Cumulative histograms of Qi for the 18 resonances of Device A and of Device B}
+- {figure: Fig. 4a, what: Coupling Q against measured frequency for the 18 resonances of Device A, with mode classification}
+- {figure: Fig. 4b-c, what: Model against measured mode frequency and model error for Device A}
+- {figure: Fig. 4d, what: Differential-mode frequency and inferred impedance against meander length for R1 to R9}
+- {figure: Fig. 5b, what: Measured common-differential mode splitting against meander length for the 9 resonators}
+- {figure: Fig. 7, what: Qi against mean photon number for the common and differential modes of R1 to R9 on Device A}
+- {figure: Fig. 3e, what: Sheet resistance against temperature of a TiN test strip (Tc)}

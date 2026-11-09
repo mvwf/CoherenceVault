@@ -1,0 +1,279 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: zemlicka2022compact
+institution: Institute of Science and Technology Austria
+key_variable: Width of in-plane vacuum-gap Al capacitors (100 to 1000 nm) on suspended SOI membranes, in LC resonators and compact transmons
+curation:
+  source_read: arXiv PDF 2206.14104v3 (sha256 57fd397b), full text and Appendices A to E
+  source_version: arXiv:2206.14104v3
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: suspended 220 nm high-resistivity Si membrane (SOI)
+  freq_GHz_min: 8.6
+  freq_GHz_max: 9.8
+  n_devices: 4
+  notes: >-
+    Four lumped LC resonators, each a vacuum-gap finger capacitor (about 50 fF) in parallel with a meander inductor (about
+    5 nH), with capacitor gaps of 100, 200, 500 and 1000 nm, measured in reflection. Sub-device labels are Q-Vault names from
+    the gap width. Low-power and high-power Qi per gap are only plotted (Fig. 4b). For the 500 nm resonator the TLS fit gives
+    a critical photon number of 46 +- 19 and exponent 0.43 +- 0.04 (no vocabulary quantity). A fit of the high-power Qi
+    against gap with the field-dependent TLS model gives xi = 3e-3 K m2/V2 and a floor Q of 5.5e4 (Table I), not stored
+    because that floor is not the zero-power TLS Q of the vocabulary.
+  resonator:
+    kind: lumped_lc
+    port: reflection
+    lumped_capacitor: interdigitated
+    lumped_inductor: meander
+    details: In-plane vacuum-gap finger capacitor formed by Al coating the top and sidewalls of suspended Si beams, about 99.6
+      percent of the field energy in vacuum for the 100 nm gap, simulated metal-air participation about 3 percent.
+    data_location: Sec. II, Sec. IV A, Fig. 3, Fig. 8a
+  fabrication: &fab
+    data_location: Sec. III and Appendix A
+    facility: ISTA Nanofabrication Facility (acknowledged)
+    substrate:
+      material: si
+      orientation: (100)
+      grade: SOI, float-zone p-type device layer on a Czochralski handle wafer
+      resistivity_kohm_cm: 3
+      thickness_um: 725
+      preparation: [solvent_clean, boe]
+      details: Commercial smart-cut SOI diced into 1 cm chips. Device layer 220 nm (more than 3 kOhm cm), 3 um thermal oxide,
+        handle 725 um (more than 5 kOhm cm). Acetone, isopropanol and BHF clean. Capacitor gaps and 200 nm through-holes are
+        e-beam written in CSAR (Raith EBPG5150, 100 kV) and dry etched into the device layer by ICP-RIE in SF6 and C4F8, then a
+        BHF dip makes a 100 nm undercut.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 80
+      vendor_or_tool: Plassys MEB550S2 (UHV)
+      details: 80 nm evaporated at 45 degrees from both sides in interleaved steps to coat beam tops and sidewalls.
+    patterning:
+      lithography: ebeam
+      etch: dry_chlorine
+      details: Meander inductor, CPW launcher and bond pads patterned by e-beam lithography and ICP etched in Cl2 and BCl3.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550S2
+      uhv: true
+      ion_clean: true
+      bandage: true
+      details: MAA (600 nm) and PMMA (300 nm) bilayer, 60 and 120 nm Al at plus and minus 25 degrees, liftoff in NMP at 80 C.
+        A 200 nm Al patch layer after an in-situ ion-gun clean connects the junction to the capacitor. Oxidation not stated.
+        The resonator chips have no junction.
+    post_treatment:
+      steps: [vapor_hf]
+      details: The buried oxide is etched in HF vapor for about 7 h to release the membranes under the capacitor and circuit.
+    packaging:
+      enclosure: Copper box around a copper PCB with MMPX connectors
+      enclosure_material: cu
+      wirebonded: true
+  sub_devices:
+  - {label: R100, attributes: {geometry: vacuum gap 100 nm, mode_freq_GHz: 9.1}}
+  - {label: R200, attributes: {geometry: vacuum gap 200 nm, mode_freq_GHz: 9.5}}
+  - {label: R500, attributes: {geometry: vacuum gap 500 nm, mode_freq_GHz: 9.8}}
+  - {label: R1000, attributes: {geometry: vacuum gap 1000 nm, mode_freq_GHz: 8.6}}
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: suspended 220 nm high-resistivity Si membrane (SOI)
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 4.96
+  freq_GHz_max: 5.94
+  n_devices: 4
+  notes: >-
+    Four compact transmons whose shunt is the same vacuum-gap finger capacitor (gaps 100 to 1000 nm, footprint 39 by 36 um
+    to 39 by 239 um, Table II), each read through a lumped LC resonator near 9 GHz on the membrane, with a large
+    non-trenched coupling capacitor. T1 decays are double exponential, fitted with a phenomenological model giving an
+    initial and a residual time. The paper ties the initial decay to TLS loss and the residual decay to a small coherent TLS
+    ensemble. Q per footprint area (above 20 per um2 for the smallest qubit, about 40 with TLS pumping) is not stored.
+    Sub-device labels are Q-Vault names from the gap width.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: reflection
+    details: Single junction across a vacuum-gap finger capacitor. Meander LC readout resonator capacitively coupled to the
+      qubit and inductively coupled to a shorted coplanar line. Readout linewidth about 0.6 MHz.
+    data_location: Sec. IV B, Fig. 3a-b, Fig. 8b, Appendix D (Table II)
+  fabrication: *fab
+  sub_devices:
+  - {label: Q100, attributes: {geometry: 'vacuum gap 100 nm, 39 x 36 um2', mode_freq_GHz: 5.94}}
+  - {label: Q200, attributes: {geometry: 'vacuum gap 200 nm, 39 x 62 um2', mode_freq_GHz: 5.33}}
+  - {label: Q500, attributes: {geometry: 'vacuum gap 500 nm, 39 x 125 um2', mode_freq_GHz: 5.41}}
+  - {label: Q1000, attributes: {geometry: 'vacuum gap 1000 nm, 39 x 239 um2', mode_freq_GHz: 4.96}}
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: suspended 220 nm high-resistivity Si membrane (SOI)
+  n_devices: 1
+  notes: >-
+    Test transmon with a much larger finger capacitor (5 um fingers, 5 um gaps, 400 by 400 um) on a suspended membrane but
+    without vacuum gaps, so substrate interfaces participate. Single-exponential decay. Its frequency is not stated.
+  qubit:
+    junction_config: single_junction
+    capacitor_geometry: interdigitated
+    data_location: Appendix C
+  fabrication:
+    data_location: Appendix C and Appendix A
+    notes: The paper describes this test qubit only as a suspended-membrane finger capacitor without vacuum gaps, made in
+      the same work as the vacuum-gap devices. No separate process is given.
+measurements:
+- device: D1
+  quantity: tan_delta
+  value: 2.74e-4
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Sec. IV A, Fig. 4b, Table I
+  conditions: {temperature_mK: 10, freq_GHz: 9.25}
+  notes: Metal-air interface loss tangent of air-exposed e-beam evaporated Al oxide, from fitting low-power resonator Q
+    against gap width with simulated metal-air surface sensitivity and an assumed 3 nm layer of permittivity 10. The
+    temperature is the stated upper bound of about 10 mK.
+- device: D2
+  quantity: tan_delta
+  value: 1.47e-4
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Sec. IV B, Fig. 6a, Table I
+  conditions: {temperature_mK: 10, freq_GHz: 5.4}
+  notes: Metal-air interface loss tangent from fitting the qubit Q of the initial decay against gap width, same layer
+    assumptions. The paper attributes most of the factor 1.9 to the resonator value to the frequency difference.
+- device: D3
+  quantity: T1
+  value: 2.41
+  unit: us
+  statistic: single
+  data_location: Appendix C
+  conditions: {temperature_mK: 10}
+- device: D3
+  quantity: tan_delta
+  value: 3.0e-4
+  unit: '1'
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Appendix C
+  notes: Metal-substrate and substrate-air loss tangent (taken equal) backed out of the 2.41 us T1 using the qubit metal-air
+    loss tangent, 3 nm layers of permittivity 10. The authors call it imprecise.
+- device: D2
+  quantity: T1
+  value: 1.23
+  unit: us
+  statistic: max_single
+  labels: [Q100]
+  data_location: Appendix E
+  conditions: {temperature_mK: 10}
+  notes: Highest initial relaxation time of the smallest qubit, reached after a pi-pulse train or a long saturation pulse
+    right before the T1 sequence (TLS pumping), about twice its unpumped initial T1.
+- device: D2
+  quantity: kappa
+  value: 0.6
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. IV B
+  notes: Total linewidth of the lumped readout resonators near 9 GHz.
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [Q100, 0.71]
+  - [Q200, 0.9]
+  - [Q500, 1.57]
+  - [Q1000, 3.07]
+  method: table
+  data_location: Appendix D, Table II (also Fig. 5)
+  conditions: {temperature_mK: 10}
+  notes: Initial decay time T1,in from the double-exponential fit, the time the authors attribute to TLS loss.
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [Q100, 7.23]
+  - [Q200, 5.14]
+  - [Q500, 3.75]
+  - [Q1000, 3.22]
+  method: table
+  data_location: Appendix D, Table II (also Fig. 5)
+  conditions: {temperature_mK: 10}
+  notes: Residual decay time T1,res from the same fit, not the qubit's intrinsic T1.
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q100, 5.94]
+  - [Q200, 5.33]
+  - [Q500, 5.41]
+  - [Q1000, 4.96]
+  method: table
+  data_location: Appendix D, Table II
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: EC
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q100, 461]
+  - [Q200, 389]
+  - [Q500, 362]
+  - [Q1000, 342]
+  method: table
+  data_location: Appendix D, Table II
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q100, 11.11]
+  - [Q200, 10.51]
+  - [Q500, 11.51]
+  - [Q1000, 10.28]
+  method: table
+  data_location: Appendix D, Table II
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [R100, 9.1]
+  - [R200, 9.5]
+  - [R500, 9.8]
+  - [R1000, 8.6]
+  method: text
+  data_location: Sec. IV A
+pending_figures:
+- {figure: Fig. 4a, what: Qi against photon number for the 500 nm gap resonator with TLS fit}
+- {figure: Fig. 4b, what: Low-power and high-power Qi of the four resonators against gap width}
+- {figure: Fig. 5, what: Qubit population decays for the four gap widths with double-exponential fits}
+- {figure: Fig. 6a-b, what: Qubit Q of the initial and residual decay and Q per area against gap width}

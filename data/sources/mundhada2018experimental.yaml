@@ -1,0 +1,290 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: mundhada2018experimental
+institution: Yale University
+key_variable: Raman-assisted six-wave mixing exchanging two transmon excitations for four photons of a 3D storage resonator
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org to work/w1 (sha256 163348a7, 13 pages, stamp arXiv:1811.06589v2),
+    main text and supplement with Table I, page 13 (Fig. S1 wiring) rendered
+  source_version: arXiv:1811.06589v2
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: c-plane sapphire, double-side polished
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle evaporation
+  freq_GHz_min: 5.78
+  freq_GHz_max: 6.36
+  n_devices: 2
+  notes: Two transmons in the arms of a seamless high-purity Al re-entrant cavity, the conversion transmon (pumped through
+    a strongly coupled waveguide-mode pin, Q at most 100, above the 9.5 GHz cutoff of the enclosure) and the tomography
+    transmon used for Wigner tomography of the storage mode. Each has its own lambda/2 stripline readout resonator. Two
+    pumps at 10.397 and 10.294 GHz with detuning 5.1 MHz drive the f0 to g4 conversion, measured g4ph/2pi 0.32 MHz
+    against 0.33 MHz predicted, with calibrated g1 and g2 of 0.53 and 0.48 MHz from pump Stark shifts of 5.15 and 4.26
+    MHz. Modes were designed in HFSS with the energy-participation-ratio method.
+  sub_devices:
+  - {label: Conversion, attributes: {mode_freq_GHz: 5.78}}
+  - {label: Tomography, attributes: {mode_freq_GHz: 6.36}}
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: stripline
+    readout_port: reflection
+    drive_line: dedicated
+    coupler: bus_resonator
+    details: Both transmons couple dispersively to the storage post cavity. The conversion transmon readout resonator
+      (9.93 GHz) couples to the top waveguide pin, which also carries the pumps, and the conversion transmon is driven by a
+      separate weakly coupled pin. The tomography arm pin is strongly coupled to the tomography resonator (7.53 GHz) and
+      also addresses the tomography qubit and the storage mode. Coupling pins are coaxial with tunable exposed length.
+    data_location: Sec. II A, Fig. 1c,d, Supplement Sec. II B and III A, Fig. S1
+  fabrication: &fab
+    data_location: Supplement Sec. III A (sample fabrication)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      details: Double-side polished wafer.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      details: Bridge-free electron beam lithography (reference to Lecocq et al.). Deposition and oxidation not stated. The
+        low-Q readout resonators are lithographically defined lambda/2 striplines.
+    packaging:
+      enclosure: Seamless re-entrant cavity machined from a single block of high-purity aluminum
+      enclosure_material: al
+      magnetic_shield: true
+- id: D2
+  type: cavity_3d
+  architecture: lambda/4 coaxial post cavity
+  base_metal: Al (high purity)
+  freq_GHz_min: 8.03
+  freq_GHz_max: 8.03
+  n_devices: 1
+  notes: High-Q storage resonator, its lifetime limited by coupling to the tomography arm pin. Self-Kerr 122 kHz (no
+    vocabulary entry for a cavity Kerr).
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: reflection
+    details: High-purity aluminum lambda/4 post cavity in a seamless enclosure, addressed through the tomography arm pin.
+    data_location: Sec. II A, Fig. 1c, Supplement Sec. II B
+  fabrication: *fab
+- id: D3
+  type: resonator_stripline
+  architecture: On-chip lambda/2 stripline in the 3D enclosure
+  freq_GHz_min: 7.53
+  freq_GHz_max: 9.93
+  n_devices: 2
+  notes: Low-Q readout resonators of the conversion and tomography transmons.
+  sub_devices:
+  - {label: Conversion-res, attributes: {mode_freq_GHz: 9.93}}
+  - {label: Tomography-res, attributes: {mode_freq_GHz: 7.53}}
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: pin
+    port: reflection
+    details: Lambda/2 stripline resonators defined lithographically, each read through a coaxial pin, the conversion one
+      through the strongly coupled top waveguide pin. Kind stored as cpw_half_wave because no half-wave stripline value
+      exists.
+    data_location: Supplement Sec. II B, III A, Table I
+measurements:
+- device: D2
+  quantity: f_res
+  value: 8.03
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II A, Table I
+- device: D2
+  quantity: T1
+  value: 72
+  unit: us
+  statistic: single
+  data_location: Supplement Table I
+  notes: Storage resonator lifetime in Table I. The main text gives 76 us for the same mode (reviewer check).
+- device: D2
+  quantity: T1
+  value: 76
+  unit: us
+  statistic: single
+  data_location: Sec. II A
+  notes: Main-text value, differs from the 72 us of Table I.
+- device: D2
+  quantity: T2
+  value: 56
+  unit: us
+  statistic: single
+  data_location: Supplement Table I
+  notes: Storage mode coherence, protocol not stated.
+- device: D1
+  quantity: two_chi
+  value: 7.4
+  unit: MHz
+  statistic: reported
+  labels: [Conversion]
+  data_location: Sec. II A, Table I, Supplement Eq. (S7)
+  notes: Cross-Kerr with the storage resonator, in H = -chi_ab a^dag a b^dag b (full shift). Magnitude as printed.
+- device: D1
+  quantity: two_chi
+  value: 1.1
+  unit: MHz
+  statistic: reported
+  labels: [Tomography]
+  data_location: Sec. II A, Table I
+  notes: Cross-Kerr of the tomography transmon with the storage resonator, same convention.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [[Conversion, 50], [Tomography, 38]]
+  method: table
+  data_location: Supplement Table I, Sec. II A
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2
+  unit: us
+  columns: [label, value]
+  points: [[Conversion, 7.6], [Tomography, 8.8]]
+  method: table
+  data_location: Supplement Table I, Sec. II A
+  notes: Protocol not stated.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[Conversion, 5.78], [Tomography, 6.36]]
+  method: table
+  data_location: Supplement Table I
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points: [[Conversion, -122.6], [Tomography, -264]]
+  method: table
+  data_location: Sec. II A (conversion), Supplement Table I (tomography), Supplement Eq. (S7)
+  notes: Printed as positive self-Kerr chi_bb (122.6 MHz in the text, 122 MHz in Table I) with the Hamiltonian term
+    -(chi_bb/2) b^dag2 b^2, so the sign is negative.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  columns: [label, value]
+  points: [[Conversion, 5.7], [Tomography, 0.9]]
+  method: table
+  data_location: Supplement Table I
+  notes: Cross-Kerr of each transmon with its own readout resonator (conversion 9.93 GHz, tomography 7.53 GHz), taken as
+    the full shift by the same convention. The storage cross-Kerrs are in the measurements.
+- id: S6
+  device: D3
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points: [[Conversion-res, 9.93], [Tomography-res, 7.53]]
+  method: table
+  data_location: Supplement Table I
+- id: S7
+  device: D3
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points: [[Conversion-res, 5.32], [Tomography-res, 0.38]]
+  method: table
+  data_location: Supplement Table I
+pending_figures:
+- {figure: Fig. 2b, what: Rabi chevrons of the Fock 0 population against pump detuning and duration}
+- {figure: Fig. 3, what: Fock state populations of the storage mode and transmon populations against pump duration}
+- {figure: Fig. 4, what: Wigner tomography of the storage resonator during the conversion}
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  data_location: Supplement Sec. II B, Fig. S1
+  details: Stages drawn as 4 K, 0.7 K (taken as the still) and 20 mK. Low-pass filters have a 12 GHz cutoff. Band-pass
+    filters on the pump and conversion lines (9.7 to 10.7 GHz on the pump at base). Circulators 1 and 2 are labelled 4 to 8
+    GHz and 3 and 4 labelled 8 to 12 GHz in the legend. The conversion readout and pump tones are combined in two 10 dB
+    directional couplers at base, which send most of the pump power back up a 50 Ohm terminated line. The sample, JPC and
+    SPA each sit in magnetic shielding.
+  lines:
+  - role: drive
+    label: Conversion transmon
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: pump
+    label: Pump frequency
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: bandpass_filter, details: 9.7-10.7 GHz}
+    - {stage: mxc, part: directional_coupler, dB: 10}
+  - role: readout_input
+    label: Conversion resonator
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, dB: 10, details: Combines the pump tones}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: circulator}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: input
+    label: Tomography transmon and resonator, storage
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: circulator}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: pump
+    label: JPC pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: pump
+    label: SPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+  - role: output
+    label: Conversion output
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: jpa, details: JPC in reflection}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+  - role: output
+    label: Tomography output
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: jpa, details: 'SNAIL parametric amplifier (SPA) in reflection, behind a low-pass filter and the 20 dB pump coupler'}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}

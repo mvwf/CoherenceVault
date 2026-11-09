@@ -1,0 +1,302 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: marinelli2023dynamically
+institution: University of California, Berkeley and Lawrence Berkeley National Laboratory
+key_variable: Parametric photon exchange between transmons through a SQUID-terminated tunable multimode CPW bus on a flip-chip processor
+curation:
+  source_read: arXiv PDF 2303.03507v1 (sha256 dc18627a), full text and Supplementary Notes I to XI
+  source_version: arXiv:2303.03507v1
+  tier: B
+  curated_by: Claude (intake labs wave2 12)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: flip-chip
+  freq_GHz_min: 4.681
+  freq_GHz_max: 5.882
+  n_devices: 8
+  notes: >-
+    Eight flux-tunable transmons capacitively coupled along a 10.55 cm meandered CPW bus whose two ends are grounded through
+    symmetric SQUIDs (fitted asymmetry about 0.066), so that flux at the boundaries reshapes the bus modes (free spectral
+    range about 660 MHz, nine modes up to about 6 GHz). Modulating the boundary flux at a qubit-qubit detuning creates
+    parametric photon exchange. Five qubits (Q1, Q4, Q6, Q7, Q8) were operational, 8 of 10 possible pairwise exchange routes
+    were found, the largest exchange rate was 0.9 MHz, and exchange between Q1 and Q8 spans about 9.2 cm of bus.
+    Coherence (Supplementary Table II) was repeated 50 times over 12 hours. Modulating the bus cuts coherence by up to a
+    factor of four (driven values for Q1 and Q4, with the modulation detuned by 20 MHz from the gate), and the paper's
+    coherence-limited fSim process fidelity is 0.753. Readout assignment probabilities for joint Q1-Q4 states were only 0.30
+    to 0.60. Fitted bus EC is about 0.2 of its predicted value, which the paper links to ground metal on the facing chip.
+  labels: [Q1, Q4, Q6, Q7, Q8]
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    readout_coupling: capacitive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    coupler: bus_resonator
+    details: Each qubit has its own XY charge line, Z flux line and readout resonator, and the eight readout resonators share
+      one feedline for multiplexed readout. The qubits and readout resonators are on the top qubit chip, while the control
+      lines, bus and bus flux lines (Bus-Z) and bus drive line are on the bottom wiring chip. The readout line starts on the
+      wiring chip and crosses to the qubit chip through superconducting indium bumps. The bus is a chip-scale SQUID-terminated
+      CPW resonator rather than a fixed coupler.
+    data_location: Main text (Tunable CPW bus resonator), Fig. 1a,b,d, Supplementary Note XI
+  fabrication:
+    data_location: Main text (Tunable CPW bus resonator), Fig. 1a caption
+    packaging:
+      magnetic_shield: true
+      details: Flip-chip integration with superconducting indium bumps joining a qubit chip and a wiring chip, following the
+        cited 3D integration process. Materials and the junction process are not given.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: max
+  columns: [label, value]
+  points:
+  - [Q1, 5.347]
+  - [Q4, 5.432]
+  - [Q6, 5.801]
+  - [Q7, 5.882]
+  - [Q8, 5.831]
+  method: table
+  data_location: Supplementary Table II
+  notes: Maximum (flux-insensitive) frequency from two-tone spectroscopy.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: min
+  columns: [label, value]
+  points:
+  - [Q1, 4.681]
+  - [Q4, 4.698]
+  - [Q6, 5.072]
+  - [Q7, 5.112]
+  - [Q8, 5.088]
+  method: table
+  data_location: Supplementary Table II
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1, 217]
+  - [Q4, 227]
+  - [Q6, 264]
+  - [Q7, 263]
+  - [Q8, 262]
+  method: table
+  data_location: Supplementary Table II
+  notes: Printed as positive magnitudes.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 10.8, 1.1]
+  - [Q4, 13.3, 3.2]
+  - [Q6, 13.4, 3.6]
+  - [Q7, 12.0, 1.4]
+  - [Q8, 12.7, 3.6]
+  method: table
+  data_location: Supplementary Table II
+  notes: From 50 repetitions over 12 hours, without bus modulation. The spread is not defined in the table.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 5.3, 0.24]
+  - [Q4, 4.7, 0.20]
+  - [Q6, 3.9, 0.41]
+  - [Q7, 4.4, 2.8]
+  - [Q8, 4.3, 0.56]
+  method: table
+  data_location: Supplementary Table II
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 7.2, 0.34]
+  - [Q4, 11.6, 1.0]
+  - [Q6, 8.7, 1.2]
+  - [Q7, 6.3, 2.1]
+  - [Q8, 12.7, 3.6]
+  method: table
+  data_location: Supplementary Table II
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 10.2, 3.9]
+  - [Q4, 6.9, 0.80]
+  method: table
+  data_location: Supplementary Table II (T1,driven)
+  notes: With the bus boundary flux modulated at the fSim amplitude but detuned 20 MHz from the gate frequency.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 3.4, 0.23]
+  - [Q4, 3.2, 0.19]
+  method: table
+  data_location: Supplementary Table II (T2r,driven)
+  notes: With bus modulation, as S7.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 3.1, 0.14]
+  - [Q4, 3.0, 0.21]
+  method: table
+  data_location: Supplementary Table II (T2e,driven)
+  notes: With bus modulation, as S7.
+- id: S10
+  device: D1
+  kind: per_device
+  quantity: g_qq
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1, 18]
+  - [Q4, 17]
+  - [Q6, 15]
+  - [Q7, 15]
+  - [Q8, 15]
+  method: table
+  data_location: Supplementary Table II
+  notes: Static qubit-bus coupling g0i/2pi from qubit-bus avoided crossings, not a qubit-qubit coupling.
+measurements:
+- device: D1
+  quantity: F2Q
+  value: 68.8
+  unit: percent
+  statistic: mean
+  uncertainty: 1.6
+  labels: [Q1, Q4]
+  data_location: Main text p. 5, Supplementary Note V and Fig. S2c
+  notes: Process fidelity of the parametric fSim gate between Q1 and Q4 from quantum process tomography, repeated 31 times
+    over 12 hours, with readout correction but limited by readout fluctuations.
+- device: D1
+  quantity: g_qq
+  value: 0.9
+  unit: MHz
+  statistic: max
+  data_location: Abstract, Fig. 3c
+  notes: Largest parametric qubit-qubit photon exchange rate observed through the modulated bus.
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [magnetic_shield]
+  data_location: Supplementary Note XI, Fig. S8
+  details: Fig. S8 shows one set of qubit lines, repeated for all eight qubits. Stages are drawn as nested boxes (50 K, 4 K,
+    700 mK, 10 mK). A part on a box edge is assigned to that stage (700 mK entered as still), and a part between the
+    700 mK and 10 mK edges that touches the 10 mK edge is entered as mxc. The 10 GHz low-pass on the output drawn inside the
+    700 mK box is entered as still. Superconducting coax from the output to the HEMT, and superconducting twisted pairs for DC.
+    The DC line passes a 10 kHz low-pass at 4 K and joins the qubit and bus flux lines through bias tees at the mixing
+    chamber.
+  lines:
+  - role: drive
+    label: Qubit-XY
+    count: 8
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: RLC}
+    - {stage: mxc, part: highpass_filter, details: 4 GHz RLC high-pass}
+  - role: flux
+    label: Qubit-Z (AC)
+    count: 8
+    parts:
+    - {stage: room_temperature, part: dc_block, model: Pasternack PE8212}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: RLC}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1, model: Mini-Circuits VLFX-1050}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZX85-12G-S+, details: Adds the DC bias}
+  - role: flux
+    label: Bus-Z1 and Bus-Z2 (AC)
+    count: 2
+    parts:
+    - {stage: room_temperature, part: dc_block, model: Pasternack PE8212}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: RLC}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1, model: Mini-Circuits VLFX-1050}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZX85-12G-S+, details: Adds the DC bias}
+  - role: flux
+    label: DC
+    parts:
+    - {stage: 4K, part: lowpass_filter, details: 10 kHz DC low-pass on superconducting twisted pairs}
+  - role: drive
+    label: Bus Drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: RLC}
+    - {stage: mxc, part: highpass_filter, details: 4 GHz RLC high-pass}
+  - role: readout_input
+    label: Readout In
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10, count: 2}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: RLC}
+  - role: pump
+    label: TWPA Pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: RLC}
+    - {stage: mxc, part: directional_coupler, model: Pasternack PE2210-10}
+  - role: output
+    label: Readout Out
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: RLC}
+    - {stage: mxc, part: isolator, count: 2, model: LNF CIISC4_12A}
+    - {stage: mxc, part: directional_coupler, model: Pasternack PE2210-10}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: isolator, model: LNF ISC4_12A}
+    - {stage: still, part: lowpass_filter, cutoff_GHz: 10, model: RLC}
+    - {stage: 4K, part: hemt, model: LNF-LNC4_8C}
+    - {stage: room_temperature, part: amplifier, model: LNF-LNR4_14B}
+pending_figures:
+- {figure: Fig. 3c, what: Maximum parametric photon exchange rate for each of the 8 available qubit pairs}
+- {figure: Fig. 3b, what: Q1-Q4 exchange rate vs bus modulation amplitude with theory}
+- {figure: Fig. S2c, what: fSim process fidelity and conditional phase over 31 repetitions in 12 hours}
+- {figure: Fig. S3a, what: Q1-Q4 ZZ rate vs bus flux bias near the zero-coupling point}
+- {figure: Fig. S4a, what: Joint readout assignment probabilities over time}

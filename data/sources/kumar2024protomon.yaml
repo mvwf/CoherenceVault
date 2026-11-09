@@ -1,0 +1,237 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kumar2024protomon
+institution: Princeton University
+key_variable: Protomon (fluxonium molecule) qubit at two double flux sweet spots, four devices
+curation:
+  source_read: arXiv PDF v1 (the only version), main text, Table I and Appendices A to E, downloaded to the worker
+    scratch folder (sha256 34ffb917)
+  source_version: arXiv:2411.16648v1
+  tier: B
+  curated_by: Claude (intake labs batch 15)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Ta
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 4
+  notes: The protomon is a multimode qubit encoded in a fluxonium molecule, two fluxonium loops (each a Josephson junction
+    plus a junction-array superinductor) sharing a third junction-array inductor. Q-Vault has no device type for it, so it
+    is filed as fluxonium. Four devices with different circuit parameters (Table I). Devices 1 to 3 are all-aluminum
+    qubits on a tantalum ground plane, Device 4 has a small tantalum area in its capacitor. The logical states are not
+    always the two lowest levels, and the readout cannot resolve the logical state from its near-degenerate neighbour,
+    so the paper measures a subspace relaxation time T1s and a subspace Ramsey time T2Rs (Appendix B 4). The qubit
+    transition frequencies at the sweet spots are not stated as numbers (Fig. 5 shows the spectrum of Device 1).
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    superinductance: junction_array
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    flux_bias: line_and_coil
+    regime: Protomon regime, EL much smaller than EJ and ECJ below EJ, operated at double flux sweet spots I and II
+    details: Two small Josephson junctions, one per loop, with three dense Josephson-junction arrays as the inductors
+      (two loop inductors EL and one shared inductor ELs). Nodes are large metallic islands. Each qubit is capacitively
+      coupled to a nearby coplanar waveguide readout resonator read in transmission. Flux comes from one on-chip flux
+      bias line plus a concentric external solenoid magnet. The qubit drive tone is applied through the flux bias line,
+      for which there is no drive_line value. Array junction count and pad dimensions are not stated.
+    data_location: Sec. III, Fig. 1, Fig. 4 and caption, Appendix E (circuit fields from Fig. 4)
+  fabrication:
+    data_location: Sec. III, Appendix C, Appendix D, Acknowledgments
+    facility: PRISM Cleanroom, Princeton University
+    substrate:
+      material: sapphire
+    base_film:
+      material: Ta
+      deposition: sputter
+      thickness_nm: 200
+      details: Resonators, coplanar waveguides and ground planes are in the tantalum film. The qubit islands of
+        Devices 1 to 3 are aluminum, Device 4 also uses a small tantalum area in its capacitor.
+    patterning:
+      details: Optical lithography and dry etching of the tantalum. The lithography tool and the etch chemistry are not
+        named, so lithography and etch are left out.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      ion_clean: true
+      details: Junctions and junction arrays by electron beam lithography, developed in MIBK and IPA, argon ion beam
+        etch before deposition, aluminum evaporated at angles through a Dolan bridge, first layer oxidized to form the
+        barrier. The evaporator type, deposition tool and oxidation recipe are not stated, so deposition is left out.
+    packaging:
+      enclosure: Copper PCB, shielded with copper, Eccosorb-coated aluminum and mu-metal
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Mounted on the dilution refrigerator base plate at 17 mK. Devices 1, 2 and 4 were measured with the
+        QICK control system, Device 3 with a homodyne detection setup. No wiring diagram is given.
+  sub_devices:
+  - label: Device 1
+    notes: All-aluminum qubit. Table I EC/h (the small residual capacitance of the zeta mode) is 4.5 GHz.
+  - label: Device 2
+    notes: All-aluminum qubit. Table I EC/h is 7.8 GHz.
+  - label: Device 3
+    notes: All-aluminum qubit, measured only at sweet spot I by homodyne detection. Table I EC/h is 3.8 GHz.
+  - label: Device 4
+    notes: Small tantalum area in the capacitive part of the circuit. Table I EC/h is 5.0 GHz.
+measurements:
+- device: D1
+  quantity: T1
+  value: 64
+  unit: us
+  statistic: min
+  data_location: Abstract, Table I
+  labels: [Device 1]
+  conditions: {temperature_mK: 17, flux_Phi0: sweet_spot}
+  notes: Low end of the stated depolarization-time range of the selected qubit (Device 1), its subspace T1s at sweet
+    spot I, common flux 0 and differential flux 0. Exponential fit of the population of the subspace spanned by the
+    logical 0 and its unresolved neighbours after a selective pi pulse.
+- device: D1
+  quantity: T1
+  value: 73
+  unit: us
+  statistic: max
+  data_location: Abstract, Table I
+  labels: [Device 1]
+  conditions: {temperature_mK: 17, flux_Phi0: sweet_spot}
+  notes: High end of the stated range, Device 1 subspace T1s at sweet spot II, common flux 0.5 flux quanta and
+    differential flux 0.
+- device: D1
+  quantity: T2R
+  value: 0.2
+  unit: us
+  statistic: min
+  data_location: Abstract, Table I
+  labels: [Device 1]
+  conditions: {temperature_mK: 17, flux_Phi0: sweet_spot}
+  notes: Low end of the stated dephasing-time range of Device 1 (the abstract rounds the Table I value 0.21 us at sweet
+    spot II). Subspace Ramsey time T2Rs from an exponential fit of the Ramsey envelope of the subspace population.
+- device: D1
+  quantity: T2R
+  value: 0.5
+  unit: us
+  statistic: max
+  data_location: Abstract, Table I
+  labels: [Device 1]
+  conditions: {temperature_mK: 17, flux_Phi0: sweet_spot}
+  notes: High end of the stated range (the abstract rounds the Table I value 0.47 us at sweet spot I).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Device 1, 64]
+  - [Device 2, 38]
+  - [Device 3, 87]
+  - [Device 4, 15]
+  method: table
+  data_location: Table I, column T1s [I]
+  conditions: {temperature_mK: 17, flux_Phi0: sweet_spot}
+  notes: Subspace relaxation time at sweet spot I (common flux 0, differential flux 0). No uncertainties printed.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Device 1, 73]
+  - [Device 2, 44]
+  - [Device 4, 8]
+  method: table
+  data_location: Table I, column T1s [II]
+  conditions: {temperature_mK: 17, flux_Phi0: sweet_spot}
+  notes: Subspace relaxation time at sweet spot II (common flux 0.5 flux quanta, differential flux 0). Device 3 was not
+    measured there.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Device 1, 0.47]
+  - [Device 2, 0.25]
+  - [Device 3, 3.90]
+  - [Device 4, 1.40]
+  method: table
+  data_location: Table I, column T2Rs [I]
+  conditions: {temperature_mK: 17, flux_Phi0: sweet_spot}
+  notes: Subspace Ramsey dephasing time at sweet spot I.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Device 1, 0.21]
+  - [Device 2, 0.18]
+  - [Device 4, 0.35]
+  method: table
+  data_location: Table I, column T2Rs [II]
+  conditions: {temperature_mK: 17, flux_Phi0: sweet_spot}
+  notes: Subspace Ramsey dephasing time at sweet spot II. Device 3 was not measured there.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [Device 1, 5.9]
+  - [Device 2, 7.0]
+  - [Device 3, 11]
+  - [Device 4, 8.5]
+  method: table
+  data_location: Table I
+  notes: Josephson energy EJ/h of each small junction (both loops assumed identical), from a scQubits fit of the two-tone
+    spectrum.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [Device 1, 0.15]
+  - [Device 2, 0.30]
+  - [Device 3, 0.36]
+  - [Device 4, 0.48]
+  method: table
+  data_location: Table I
+  notes: Inductive energy EL/h of each loop inductor array. Table I gives the same value for the shared inductor ELs/h
+    of every device, which has no quantity in the vocabulary.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [Device 1, 2.4]
+  - [Device 2, 3.5]
+  - [Device 3, 2.5]
+  - [Device 4, 2.5]
+  method: table
+  data_location: Table I, column ECJ/h
+  notes: Junction charging energy ECJ/h = e^2/(2 CJ h) of each small junction, which sets the qubit modes. The paper
+    also lists a separate EC/h = e^2/(2 C h) for the small residual capacitance of the harmonic zeta mode (3.8 to 7.8 GHz,
+    in the sub-device notes), which is not stored to avoid two EC values per device.
+pending_figures:
+- {figure: Fig. 5, what: Two-tone spectroscopy of Device 1 versus common flux at zero differential flux with the fitted transition frequencies}

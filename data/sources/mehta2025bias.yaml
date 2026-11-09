@@ -1,0 +1,247 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: mehta2025bias
+institution: Quantum Circuits, Inc. (New Haven), with Yale University
+key_variable: SWAP-Wait-SWAP CZ gate between two dual-rail cavity qubits through a transmon coupler (one system characterized)
+curation:
+  source_read: arXiv v2 full text, main text and Supplement Appendices A to M, Tables I to VI, from the scratch copy
+    mehta_2503.10935v2.pdf (sha256 771e4090, arXiv stamp v2 checked), page 12 (Tables II and III) rendered and checked. The
+    lab library share was not mounted, so library.py listed no file and the scratch copy was read instead.
+  source_version: arXiv:2503.10935v2
+  tier: B
+  curated_by: Claude (intake labs batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: 3D, four lambda/4 coaxial microwave cavities forming two dual-rail qubits (cavities a1, a2 and b1, b2)
+  freq_GHz_min: 6.56
+  freq_GHz_max: 7.21
+  n_devices: 4
+  notes: Two dual-rail qubits built from pairs of 3D lambda/4 coaxial cavities, with three SQUID transmon couplers between
+    cavity pairs and an additional ancilla transmon plus readout resonator on each cavity for state preparation and
+    measurement (Fig. 1a). The paper says the system is similar to its ref. 34 (Chou et al.) and gives no cavity material,
+    fabrication, packaging or cryostat wiring, so no fabrication block and no setup are stored. Table II gives two values per
+    dual-rail qubit for T1, T2R and frequency without saying which is which cavity, so the labels are neutral (first and
+    second value listed) and are NOT mapped to a1, a2, b1, b2. The text uses typical idle values of about 500 us for a cavity
+    T1 and about 5 ms for dual-rail dephasing in a design estimate. The measured dephasing of the dual-rail qubits is in D3.
+    No coherence of the ancilla transmons is reported.
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Lambda/4 coaxial cavities, each coupled to an ancilla transmon and readout resonator, with SQUID transmon couplers
+      between pairs of cavity modes (Fig. 1a). How the cavities couple to their ports is not stated.
+    data_location: Fig. 1a and caption (circuit fields)
+  sub_devices:
+  - label: control-cav-1
+    attributes: {mode_freq_GHz: 7.03}
+    notes: First of the two cavities listed under the control qubit in Table II.
+  - label: control-cav-2
+    attributes: {mode_freq_GHz: 6.75}
+    notes: Second of the two cavities listed under the control qubit in Table II.
+  - label: target-cav-1
+    attributes: {mode_freq_GHz: 6.56}
+    notes: First of the two cavities listed under the target qubit in Table II.
+  - label: target-cav-2
+    attributes: {mode_freq_GHz: 7.21}
+    notes: Second of the two cavities listed under the target qubit in Table II.
+- id: D2
+  type: transmon
+  architecture: 3D, SQUID transmon coupler between cavities a2 and b1 (the entangling coupler c of the CZ gate)
+  n_devices: 1
+  notes: The entangling coupler c, the middle of three SQUID transmon couplers. Table II also gives its pure dephasing time,
+    327 us from Ramsey and 1001 us from echo, which are not stored because Q-Vault has no pure-dephasing-time quantity
+    (propose Tphi). The coupler frequency and anharmonicity are not stated. The parametric photon exchange rate between
+    cavity a2 and the coupler, gac/2pi of 4.23 MHz (Table II), has no vocabulary quantity and is not stored. The main text
+    assumes T1 of about 50 us and Tphi of about 500 us as typical transmon values in an estimate, which are not measurements
+    of this device and are not stored.
+  qubit:
+    junction_config: squid
+    details: SQUID transmon coupler driven by a flux pump at half the frequency difference of the two modes (Stark-shifted) to
+      create parametric beamsplitter and cavity-coupler swap interactions. Flux delivery and how the coupler itself is read out
+      are not described.
+    data_location: Fig. 1a caption, Appendix A 1 and Appendix B
+- id: D3
+  type: other
+  architecture: 3D dual-rail cavity qubits (a pair of cavities holding one photon encodes one qubit)
+  n_devices: 2
+  notes: The two dual-rail qubits made from the cavities of D1, control (a1, a2) and target (b1, b2). Beyond the values stored
+    below, Table III and Appendix A 2 report quantities with no vocabulary term yet. Bit-flip time 520 ms (control) and 1100 ms
+    (target). Single-round SPAM leakage detection error 3.46e-3 and 3.90e-3, erasure assignment 6.79e-2 and 6.43e-2. Two-round
+    misassignment 7e-6 and 1.2e-5, leakage detection error 1.5e-4 for both, erasure assignment 1.81e-1 and 1.41e-1. Erasure per
+    sqrt-X gate 8.56e-4 and 5.92e-4 (Fig. 5 caption gives 0.0856(5) percent and 0.0592(6) percent). Single-qubit gate durations
+    208 ns and 136 ns, beamsplitter rates 1.78 MHz and 2.55 MHz. CZ gate of about 500 ns, total erasure per CZ gate 0.53(2)
+    percent from repeated Bell tomography (0.400(4) percent control, 0.096(4) percent target, Fig. 3 and Table V), Z errors per CZ
+    gate 0.0112(9) percent target and 0.039(1) percent control at N 27, bit-flip error per CZ gate 2.8(4)e-6 (idle 0.5(2)e-6,
+    Fig. 3d). On-off ratio of the CZ gate about 230 (Appendix C). Vocabulary proposals are in the intake log.
+  sub_devices:
+  - label: control
+    notes: Control dual-rail qubit, cavities a1 and a2.
+  - label: target
+    notes: Target dual-rail qubit, cavities b1 and b2.
+measurements:
+- device: D1
+  quantity: T1
+  value: 500
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 3 (expected error structure paragraph)
+  notes: Typical idling single-photon decay time of a cavity, used by the paper in an error estimate. The measured per-cavity
+    values are series S1.
+- device: D2
+  quantity: T1
+  value: 70
+  unit: us
+  statistic: single
+  data_location: Table II (entangling coupler)
+  notes: Relaxation time of the entangling coupler c.
+- device: D2
+  quantity: two_chi
+  value: -1.51
+  unit: MHz
+  statistic: reported
+  data_location: Table II, main text p. 2, Appendix C (spectroscopy, Fig. 7a)
+  notes: Cross-Kerr chi_bc/2pi between cavity b1 and coupler c. Stored as two_chi because the paper writes the interaction as
+    chi_bc b1^dag b1 c^dag c, so this is the full shift of the cavity between coupler g and e. The appendix quotes the magnitude.
+- device: D2
+  quantity: two_chi
+  value: -1.26
+  unit: MHz
+  statistic: reported
+  data_location: Table II
+  notes: Cross-Kerr chi_ac/2pi between cavity a2 and coupler c, same number-operator convention as chi_bc.
+- device: D3
+  quantity: zz
+  value: -6.64
+  unit: kHz
+  statistic: reported
+  data_location: Table II, Appendix A 1, Appendix C (Ramsey fit, Fig. 7b)
+  notes: Cross-Kerr chi_ab/2pi between cavities a2 and b1, written as chi_ab a2^dag a2 b1^dag b1, which the paper treats as the
+    residual static coupling between the two dual-rail qubits. Stored as zz as the closest term, this is a photon-number
+    cross-Kerr of two cavities and not a sigma_z sigma_z coefficient. Appendix text gives the magnitude.
+- device: D3
+  quantity: F2Q
+  value: 99.97
+  unit: percent
+  statistic: reported
+  data_location: Main text p. 7 (Discussion), infidelity from p. 4
+  notes: Postselected CZ fidelity, from repeated-gate Bell state tomography at N up to 15 (linear fit of fidelity and purity,
+    postselected infidelity 0.03 percent per gate). The same data gives an end-to-end Bell fidelity of 99.60(1) percent at N 1,
+    and 87.4(1) percent at N 103, from which the paper infers a bound of 0.12 percent on the remaining error per gate after
+    postselecting erasures and with no SPAM correction.
+- device: D3
+  quantity: F2Q
+  value: 99.90
+  unit: percent
+  statistic: reported
+  data_location: Main text p. 7 (Discussion), Fig. 2d, p. 4
+  notes: Postselected CZ fidelity from two-qubit interleaved randomized benchmarking, linear fit at short depth, error about 0.1
+    percent per gate. Appendix E simulations suggest this method underestimates the infidelity by about 25 percent at this value,
+    moving 0.1 percent to 0.13 percent.
+- device: D3
+  quantity: F1Q
+  value: 99.98
+  unit: percent
+  statistic: bound
+  qualifier: '>'
+  data_location: Appendix A 1, Fig. 5 caption, Table III
+  notes: Gate fidelity of individual randomized benchmarking on each dual-rail qubit (postselected, excluding erasures). Fig. 5
+    gives errors 9.0(2)e-5 and 1.01(1)e-4 (control individual and simultaneous) and 1.08(1)e-4 and 1.36(1)e-4 (target).
+    Table III prints the target individual error as 1.08e-5, which disagrees with Fig. 5 by a factor of 10. Neither is stored as
+    a fidelity because only the lower bound is printed in fidelity form.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [control-cav-1, 231]
+  - [control-cav-2, 411]
+  - [target-cav-1, 652]
+  - [target-cav-2, 342]
+  method: table
+  data_location: Table II (cavity relaxation time)
+  notes: Single-photon relaxation time of each cavity. The two values per qubit are in the table's listed order, the paper does
+    not state which cavity each is.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [control-cav-1, 433]
+  - [control-cav-2, 638]
+  - [target-cav-1, 1001]
+  - [target-cav-2, 454]
+  method: table
+  data_location: Table II (cavity decoherence time, Ramsey)
+  notes: Ramsey decoherence time of each cavity, in the table's listed order.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [control-cav-1, 7.03]
+  - [control-cav-2, 6.75]
+  - [target-cav-1, 6.56]
+  - [target-cav-2, 7.21]
+  method: table
+  data_location: Table II (cavity resonance frequency)
+- id: S4
+  device: D3
+  kind: per_device
+  quantity: T2R
+  unit: ms
+  statistic: single
+  columns: [label, value]
+  points:
+  - [control, 3.1]
+  - [target, 1.5]
+  method: table
+  data_location: Table III (coherences, Ramsey time)
+  notes: Dual-rail qubit Ramsey time.
+- id: S5
+  device: D3
+  kind: per_device
+  quantity: T2E
+  unit: ms
+  statistic: single
+  columns: [label, value]
+  points:
+  - [control, 4.0]
+  - [target, 4.8]
+  method: table
+  data_location: Table III (coherences, echo time)
+  notes: Dual-rail qubit echo time. Appendix L uses these longer echo times as the dephasing times in its simulations.
+- id: S6
+  device: D3
+  kind: per_device
+  quantity: readout_error
+  unit: percent
+  statistic: single
+  columns: [label, value]
+  points:
+  - [control, 0.020]
+  - [target, 0.023]
+  method: text
+  data_location: Appendix A 2
+  notes: Logical misassignment of one round of end-of-line dual-rail SPAM, postselected on no erasure. Table III gives the same
+    values as 2e-4 and 2.3e-4. Appendix A 2 assigns erasure errors of 6.79 and 6.43 percent to target and control, Table III the
+    opposite way, so erasure assignment is not stored per qubit here.
+pending_figures:
+- {figure: Fig. 2c, what: Bell state fidelity purity and postselected fraction against number of CZ gates}
+- {figure: Fig. 2d, what: Two-qubit interleaved randomized benchmarking curves}
+- {figure: Fig. 3a and 3b, what: Erasure and Z error fractions against number of CZ gates by error category}
+- {figure: Fig. 3d and 3e, what: Bit-flip fraction per CZ gate and idle for control and target qubits}
+- {figure: Fig. 5, what: Single-qubit individual and simultaneous randomized benchmarking curves}
+- {figure: Fig. 7, what: Coupler-state dependent cavity spectroscopy and Ramsey phase against delay for the cross-Kerr}
+- {figure: Fig. 9, what: Residual coupler excitation against number of CZ gates}
+- {figure: Fig. 10, what: Bit-flip measurements for other initial logical states}

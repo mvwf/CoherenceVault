@@ -1,0 +1,310 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: brecht2016micromachined
+institution: Yale University
+key_variable: Transmon integrated with a superconducting micromachined cavity (multilayer integrated circuit)
+curation:
+  source_read: arXiv v1 full text and supplement (13 pages, Fig. 2 and Table I rendered), copy downloaded from arxiv.org
+  source_version: arXiv:1611.02166v1
+  tier: B
+  curated_by: Claude (intake labs batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D multilayer (aperture transmon on Si coupled to a micromachined cavity and a machined readout cavity)
+  base_metal: Al
+  substrate: (100) Si
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle shadow e-beam evaporation
+  freq_GHz_min: 7.3514
+  freq_GHz_max: 7.3514
+  n_devices: 1
+  notes: One aperture transmon (a Josephson junction across an annular opening in the cavity wall) that couples to the micromachined cavity
+    and the readout cavity at once. Coherence in Table I. The simulated surface participations for the chosen geometry are
+    6.08e-4 (metal-substrate), 3.24e-4 (substrate-air) and 3.56e-5 (metal-air), and the seam analysis puts a limit on T1 from the
+    Al/Au/In seam near 20 us (17 us in Table S1) and of the In/In seam at 91000 us, none of which is stored. The cross-Kerr
+    between the two cavities is -20 kHz (measured, -4.4 simulated), with no vocabulary entry. The two_chi values below are as printed,
+    and Table I also lists simulated values in italics (frequencies, anharmonicities, chis) that are not stored here.
+  sub_devices:
+  - {label: Q, attributes: {p_MS: 6.08e-4}, notes: 'Aperture transmon, 325 um Si with double-angle Al junction in an annular opening of the In cavity wall'}
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: other
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    readout_cavities: 1
+    details: A single junction connects a central island to the rest of the cavity wall across an annular opening, so that the qubit
+      electric field couples out of the plane of fabrication to both cavities. The aperture is a cardioid shape (r = 750 um) with a
+      piriform inner island (b = 100 um). The readout cavity (machined Cu, 28 x 30 x 3 mm) is read out through two coaxial pins
+      with coupling Qs of 430000 and 42000. The micromachined cavity is 22 x 24 x 0.3 mm.
+    data_location: Main text Sec. II and III, Fig. 1c,d and Fig. 2, Supplement Sec. II and III (circuit fields)
+  fabrication:
+    data_location: Main text Sec. III, Supplement Sec. II and Fig. S2
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 10
+      thickness_um: 325
+      details: Double-side-polished, resistivity above 10 kOhm cm.
+    base_film:
+      material: Al
+      details: The qubit metal is the double-angle Al of the junction step (70 nm of Al in the Fig. S2 cross section), surrounded by
+        electroplated In over Ti and Au that forms the cavity wall (see packaging details).
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: E-beam lithography and double-angle shadow evaporation, followed by liftoff, with a 50 um wide lead across the aperture.
+    packaging:
+      enclosure: Three bonded parts (transmon chip, micromachined cavity chip, machined Cu readout cavity)
+      enclosure_material: other
+      magnetic_shield: true
+      details: Transmon wafer gets 10 nm Ti and 100 nm Au by optical lithography and liftoff, then the Al junction, then 10 um electroplated In on the
+        gold with the Al masked. The readout cavity is OFHC Cu with 30 um of electroplated In, and a copper cover protects the stack.
+        Parts are bonded at 120 C between parallel plates of an Instron at 1 kN and 5 kN, after an HCl oxide etch for the In parts. A
+        Cryoperm shield surrounds the device. The main text gives a base temperature of 15 mK, and the supplement 10 mK.
+- id: D2
+  type: cavity_3d
+  architecture: Micromachined cavity (Si, In plated) and machined In-plated Cu readout cavity, bonded in a stack
+  base_metal: In (electroplated 10 um over Au on Si, 30 um on Cu)
+  freq_GHz_min: 6.9734
+  freq_GHz_max: 9.3772
+  n_devices: 2
+  notes: Micromachined storage cavity and machined readout cavity. Table I lists the micromachined cavity T1 as 34.3 us (also in the
+    abstract), while the main text and Fig. 3 give 34.7 us. Both are stored. The text says this lifetime corresponds to a total Q of
+    two million at single-photon energies. A simulated seam limit gives about 42 us for the Al/Au/In seam and 100 to 108 us for the In/In
+    seam. Cavity anharmonicities in Table I (-0.012 and -0.002 MHz) are calculated and not stored.
+  sub_devices:
+  - {label: micromachined, attributes: {mode_freq_GHz: 9.3772}, notes: 'Micromachined storage cavity, 22 x 24 x 0.3 mm pit in Si'}
+  - {label: readout, attributes: {mode_freq_GHz: 6.9734}, notes: 'Machined OFHC Cu readout cavity with 30 um In, 28 x 30 x 3 mm'}
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: inline_transmission
+    details: The micromachined storage cavity has no direct ports and is reached through the transmon and the readout cavity. Coaxial pins on the readout cavity give Qin 430000 and Qout 42000.
+    data_location: Main text Sec. III, Fig. 2, Supplement Sec. II (circuit fields)
+  fabrication:
+    data_location: Main text Sec. III, Supplement Sec. II
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 10
+      thickness_um: 1000
+      details: 22 x 24 mm pit etched to a depth of 300 um in the micromachined cavity chip.
+    base_film:
+      material: In
+      deposition: other
+      thickness_nm: 10000
+      seed_layer: 100 nm evaporated Au
+      details: Electroplated from an indium sulfamate bath at room temperature to 10 um (rate 150 nm/min, wafer plating system from Wafer Power Technology) with a Pt-Ti mesh anode.
+    patterning:
+      etch: wet
+      details: KOH etch at 85 C (30 percent by weight in water with 1 percent isopropanol) through a nitride mask, with a BOE strip
+        of the mask and RMS roughness 20 to 40 nm.
+    packaging:
+      enclosure: Stack of the Si cavity chip, transmon chip and In-plated Cu readout cavity
+      enclosure_material: other
+- id: D3
+  type: resonator_stripline
+  architecture: Half-wave microstrip resonators with Al to In transitions, on sapphire, in a coaxial stripline package
+  base_metal: Al with In/Au transition regions
+  substrate: sapphire
+  notes: Test resonators used to measure the seam conductance of the Al/Au/In transition. Half-wave modes in the 7 to 8 GHz range, measured in a
+    cryogen-free dilution refrigerator at 15 mK. Qi vs seam admittance is only plotted (Fig. S3d) and is pending, and the fit gives g_seam of (4.2, +0.6/-0.5) x 10^5 per Ohm m (no vocabulary entry).
+  fabrication:
+    data_location: Supplement Sec. V B, Fig. S3
+    substrate:
+      material: sapphire
+    base_film:
+      material: Al
+      details: Same fabrication sequence as the transmon wafer, with Al to In transitions through Au.
+measurements:
+- device: D1
+  quantity: T1
+  value: 6.4
+  unit: us
+  statistic: reported
+  data_location: Abstract, Table I, Fig. 3a
+  labels: [Q]
+- device: D1
+  quantity: T2R
+  value: 9.5
+  unit: us
+  statistic: reported
+  data_location: Table I, Fig. 3a caption
+  labels: [Q]
+- device: D1
+  quantity: T2E
+  value: 11.7
+  unit: us
+  statistic: reported
+  data_location: Abstract, Table I, Fig. 3a caption
+  labels: [Q]
+  notes: The text gives T2 echo as about 1.8 T1.
+- device: D1
+  quantity: f01
+  value: 7351.4
+  unit: MHz
+  statistic: reported
+  data_location: Table I
+  labels: [Q]
+- device: D1
+  quantity: anharmonicity
+  value: -209.8
+  unit: MHz
+  statistic: reported
+  data_location: Table I
+  labels: [Q]
+- device: D1
+  quantity: f_readout
+  value: 6973.4
+  unit: MHz
+  statistic: reported
+  data_location: Table I
+  labels: [Q]
+- device: D1
+  quantity: two_chi
+  value: -3.84
+  unit: MHz
+  statistic: reported
+  data_location: Table I, main text Sec. IV
+  labels: [Q]
+  notes: Qubit to readout cavity. The Hamiltonian (Eq. 1) has minus chi a-dagger a times b-dagger b, so the paper's chi is the full shift and the value is stored as printed.
+- device: D1
+  quantity: two_chi
+  value: -1.17
+  unit: MHz
+  statistic: reported
+  data_location: Abstract, Table I, main text Sec. IV
+  labels: [Q]
+  notes: Qubit to micromachined cavity, stored as printed in Table I. The Fig. 3c caption gives the same shift with a positive sign.
+- device: D1
+  quantity: g_qr
+  value: 38
+  unit: MHz
+  statistic: reported
+  data_location: Main text Sec. IV
+  labels: [Q]
+  notes: Coupling to the readout cavity, inferred by the authors from the measured chi and detuning.
+- device: D1
+  quantity: g_qr
+  value: 49
+  unit: MHz
+  statistic: reported
+  data_location: Abstract, main text Sec. IV
+  labels: [Q]
+  notes: Coupling to the micromachined cavity at a detuning of -2.03 GHz, inferred from the measured chi.
+- device: D1
+  quantity: P_excited
+  value: 3
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Main text Sec. IV
+  labels: [Q]
+- device: D1
+  quantity: EJ
+  value: 39
+  unit: GHz
+  statistic: reported
+  data_location: Main text Sec. III
+  labels: [Q]
+  notes: Design value, along with a design anharmonicity of -204 MHz.
+- device: D1
+  quantity: EJ_EC
+  value: 193
+  unit: '1'
+  statistic: reported
+  data_location: Main text Sec. III
+  labels: [Q]
+  notes: Design value.
+- device: D1
+  quantity: T1_purcell
+  value: 200
+  unit: us
+  statistic: bound
+  qualifier: '<'
+  data_location: Main text Sec. V
+  labels: [Q]
+  notes: Simulated upper bound on the qubit lifetime due to Purcell decay through the overcoupled readout cavity.
+- device: D2
+  quantity: T1
+  value: 34.3
+  unit: us
+  statistic: reported
+  data_location: Abstract, Table I
+  labels: [micromachined]
+  notes: Micromachined cavity lifetime. Table I and the abstract print 34.3 us, while the main text and Fig. 3b print 34.7 us, stored separately.
+- device: D2
+  quantity: T1
+  value: 34.7
+  unit: us
+  statistic: reported
+  data_location: Main text Sec. IV, Fig. 3b caption
+  labels: [micromachined]
+  notes: Micromachined cavity lifetime from a Poissonian decay fit at 9.4 GHz. The abstract and Table I print 34.3 us.
+- device: D2
+  quantity: T1
+  value: 1.0
+  unit: us
+  statistic: reported
+  data_location: Table I
+  labels: [readout]
+- device: D2
+  quantity: Ql
+  value: 2.0e+6
+  unit: '1'
+  statistic: reported
+  data_location: Abstract, main text Sec. IV, Fig. 3b caption
+  labels: [micromachined]
+  notes: Total Q at single-photon energies of the micromachined cavity, as the paper states it (the lifetime converted at 9.4 GHz).
+- device: D2
+  quantity: f_res
+  value: 9377.2
+  unit: MHz
+  statistic: reported
+  data_location: Table I
+  labels: [micromachined]
+- device: D2
+  quantity: f_res
+  value: 6973.4
+  unit: MHz
+  statistic: reported
+  data_location: Table I
+  labels: [readout]
+- device: D2
+  quantity: Qc
+  value: 4.3e+5
+  unit: '1'
+  statistic: reported
+  data_location: Supplement Sec. II
+  labels: [readout]
+  notes: Input coupling Qin of the readout cavity pin.
+- device: D2
+  quantity: Qc
+  value: 4.2e+4
+  unit: '1'
+  statistic: reported
+  data_location: Supplement Sec. II
+  labels: [readout]
+  notes: Output coupling Qout of the readout cavity pin.
+- device: D2
+  quantity: T1_purcell
+  value: 500
+  unit: us
+  statistic: bound
+  qualifier: '<'
+  data_location: Main text Sec. V
+  labels: [micromachined]
+  notes: Simulated upper bound on the cavity lifetime from Purcell decay through the readout cavity.
+pending_figures:
+- {figure: Supplement Fig. S3d, what: Measured internal Q of Al/In transition stripline resonators vs seam admittance, with fit giving g_seam}
+- {figure: Fig. 3a, what: Qubit T1 and Ramsey and echo decay traces}
+- {figure: Fig. 3b, what: Micromachined cavity energy decay vs delay}
+- {figure: Fig. 3d-e, what: Stark shift of qubit and micromachined cavity, and Ramsey revivals following displacement}

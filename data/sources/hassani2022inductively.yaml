@@ -1,0 +1,286 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: hassani2022inductively
+institution: Institute of Science and Technology Austria
+key_variable: Inductively shunted transmon (single junction plus geometric coil superinductor), EJ/EL of 21 vs 53
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 a7fd6f4e, 13 pages, stamp arXiv:2202.13917v1, the only arXiv
+    version), full text, Table I and Methods. The openly licensed Nat. Commun. 14, 3968 (2023) version was not read
+  source_version: arXiv:2202.13917v1
+  tier: B
+  curated_by: Claude (intake labs resume 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D
+  base_metal: Al
+  substrate: high-resistivity Si
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 6.122
+  freq_GHz_max: 6.720
+  n_devices: 3
+  sub_devices:
+  - label: A
+    attributes: {mode_freq_GHz: 6.122, ej_ec: 182}
+  - label: B
+    attributes: {mode_freq_GHz: 6.296}
+  - label: C
+    attributes: {mode_freq_GHz: 6.72, geometry: "first-generation coil with a few shorts, about three times lower inductance"}
+  notes: Three inductively shunted transmons (IST), rf-SQUID circuits deep in the transmon limit, a single junction with
+    EJ/h about 30 GHz and about 100 fF shunt capacitance closed by a planar coil superinductor of 100 to 300 nH. Stored as
+    type fluxonium because the circuit is an rf-SQUID with a superinductance; the paper places it next to the heavy
+    fluxonium. EJ/EL is about 53 for A and B and 21 for C. The plasmon transition varies by only 5.1, 5.6 and 40.0 MHz over a
+    full flux quantum (Table I, no vocabulary quantity). The phase particle stays trapped in its flux well, with no
+    switching seen over hours near half flux at base temperature, which the authors describe as minute-scale or longer
+    fluxon lifetimes; the published version adds a fluxon decay over 3 hours that is not in v1. Coil parasitic modes sit
+    at 6.1890 GHz (coupling 15.9 MHz) for A and 6.13 GHz (22 MHz) for B. Fits of T2 against flux give a 1/f flux noise
+    amplitude of 98 micro Phi0 for C and thermal resonator occupations of 0.009 (C) and 0.028 (A).
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: geometric
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_port: reflection
+    drive_line: cavity_port
+    flux_bias: global_coil
+    regime: Inductively shunted transmon, EJ/EC about 180 to 200, EJ/EL about 21 to 53
+    details: Based on the 3D transmon design, Al capacitor pads shunted by a single Dolan junction of about 250 x 250 nm and a
+      99-turn planar coil with 150 nm wire width and spacing, reached through an Al crosswire and airbridge. Flux from an
+      external bias coil. Controlled and read out in reflection through the cavity port.
+    data_location: Experimental realization section, Fig. 4, Table I, Methods (Device fabrication)
+  fabrication:
+    data_location: Methods (Device fabrication), Fig. 4
+    facility: IST Austria nanofabrication facility
+    substrate:
+      material: si
+      preparation: [oxygen_plasma, boe, solvent_clean]
+      details: High-resistivity Si chip, 10 x 10 mm. O2 plasma ash, buffered HF dip, acetone sonication at 50 C for 10 min,
+        IPA rinse. Alignment marks dry etched by ICP through CSAR 62.
+    base_film:
+      material: Al
+      deposition: other
+      thickness_nm: 150
+      details: Evaporated with the chip tilted 10 degrees and rotating to cover the reflowed resist over a 100 nm Al crosswire
+        (lifted off in CSAR 62). Evaporator type not stated.
+    patterning:
+      lithography: ebeam
+      etch: dry_chlorine
+      details: BCl3/Cl2 dry etch forms the coil and the capacitor pads. CSAR 62 reflowed at 180 C shapes the airbridges.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      ion_clean: true
+      bandage: true
+      oxidation: static oxidation at 5 mbar for 5 min
+      details: MMA/PMMA bilayer. Gentle in-situ Ar mill (250 V, 10 mA, 4.5 sccm) before 60 nm Al, oxidation, 120 nm Al,
+        aiming at EJ/h of 35 GHz with a 250 x 250 nm area. A 300 nm Al patch after a stronger Ar mill (400 V, 21 mA, 5 min)
+        connects all layers. Diced into 10 x 2.5 mm pieces.
+    packaging:
+      enclosure: Rectangular oxygen-free copper 3D cavity inside a Stycast and carbon coated radiation shield and a double
+        mu-metal shield
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+- id: D2
+  type: cavity_3d
+  architecture: 3D
+  base_metal: Cu
+  freq_GHz_min: 10.48
+  freq_GHz_max: 10.48
+  n_devices: 1
+  notes: The oxygen-free copper readout cavity that holds the qubits (first mode). The dressed readout frequency in Fig. 5d is
+    offset from 10.459 GHz.
+  resonator:
+    kind: rectangular_3d
+    port: reflection
+    data_location: Experimental realization section
+measurements:
+- device: D1
+  quantity: T1
+  value: 15.5
+  unit: us
+  statistic: mean
+  labels: [C]
+  data_location: Results, time-domain paragraph and Fig. 6a top inset
+  conditions: {temperature_mK: 7}
+  notes: Mean over 120 T1 sweeps spread over the full flux range of device C, about constant with flux. Table I gives 15.5 us
+    for device A and 17.4 us for C at zero flux, so a reviewer should confirm which device the text mean refers to.
+- device: D1
+  quantity: Q
+  value: 6.7e+5
+  unit: '1'
+  statistic: mean
+  labels: [C]
+  data_location: Results, time-domain paragraph
+  conditions: {temperature_mK: 7}
+  notes: The paper's effective quality factor for the mean T1 of 15.5 us.
+- device: D1
+  quantity: T1
+  value: 15.8
+  unit: us
+  statistic: single
+  labels: [C]
+  data_location: Fig. 6a caption
+  conditions: {temperature_mK: 7}
+  notes: Single-exponential fit to the mean of all relaxation traces of device C over flux. No double decay seen.
+- device: D1
+  quantity: T2R
+  value: 22.6
+  unit: us
+  statistic: max
+  labels: [C]
+  data_location: Fig. 6b caption, Table I
+  conditions: {temperature_mK: 7, flux_Phi0: sweet_spot}
+  notes: Ramsey, at the integer-flux sweet spot. Falls away from it due to flux noise.
+- device: D1
+  quantity: T2R
+  value: 13.6
+  unit: us
+  statistic: mean
+  labels: [A]
+  data_location: Fig. 6c caption
+  conditions: {temperature_mK: 7}
+  notes: Ramsey, mean over the full flux range with no clear flux dependence (EJ/EL = 53).
+- device: D1
+  quantity: T2R
+  value: 28.5
+  unit: us
+  statistic: max
+  qualifier: '~'
+  labels: [B]
+  data_location: Results, paragraph before the Discussion
+  conditions: {temperature_mK: 7, flux_Phi0: 0.25}
+  notes: Largest T2 of device B, at phi_ext = pi/2 (a quarter flux quantum). Data not shown.
+- device: D1
+  quantity: C_sigma
+  value: 100
+  unit: fF
+  statistic: reported
+  qualifier: '~'
+  data_location: Experimental realization section
+  notes: Shunting capacitance, design value for all three devices.
+- device: D2
+  quantity: f_res
+  value: 10.48
+  unit: GHz
+  statistic: single
+  qualifier: '~'
+  data_location: Experimental realization section
+- device: D2
+  quantity: Qi_LP
+  value: 2.7e+4
+  unit: '1'
+  statistic: single
+  data_location: Experimental realization section
+  notes: Internal Q of the first cavity mode, power not stated.
+- device: D2
+  quantity: kappa
+  value: 1
+  unit: MHz
+  statistic: single
+  qualifier: '~'
+  data_location: Experimental realization section
+  notes: Total loss rate.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 29.93], [B, 31.13], [C, 33.34]]
+  method: table
+  data_location: Table I
+  notes: Fitted from spectroscopy.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 0.164], [B, 0.165], [C, 0.170]]
+  method: table
+  data_location: Table I
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 0.56], [B, 0.56], [C, 1.60]]
+  method: table
+  data_location: Table I
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  columns: [label, value]
+  points: [[A, 107.7], [B, 119.6], [C, 86.3]]
+  method: table
+  data_location: Table I (g0/2pi)
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [[A, 15.5], [B, 21.0], [C, 17.4]]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 7, flux_Phi0: 0}
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points: [[A, 13.0], [B, 27.8], [C, 22.6]]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 7, flux_Phi0: 0}
+  notes: Table I says T2; Fig. 6 states the T2 values come from standard Ramsey measurements.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 6.122], [B, 6.296], [C, 6.720]]
+  method: table
+  data_location: Table I (nu_p01)
+  conditions: {flux_Phi0: 0}
+setups:
+- id: W1
+  devices: [D1, D2]
+  shielding: [magnetic_shield, ir_shield]
+  data_location: Experimental realization section (text only, no wiring figure)
+  details: Cavity attached to a dilution refrigerator plate at 7 mK (the text says cold plate) inside a radiation shield
+    coated with Stycast and carbon powder thermalized at the mixing chamber, on the bottom of a double cryogenic mu-metal
+    shield. Input attenuation is given only as multiple stages without values. A mixing-chamber heater raised the
+    temperature up to 250 mK for the tunneling study.
+  lines:
+  - role: input
+    label: cavity port
+    parts:
+    - {stage: not_stated, part: attenuator, details: "multiple stages, values not given"}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: ir_filter}
+    - {stage: not_stated, part: circulator}
+  - role: output
+    label: reflected signal
+    parts:
+    - {stage: not_stated, part: isolator, count: 2}
+    - {stage: not_stated, part: bandpass_filter, details: 8 to 12 GHz}
+    - {stage: 4K, part: hemt, details: the text says the 3 K stage}
+    - {stage: room_temperature, part: amplifier}
+pending_figures:
+- {figure: Fig. 5, what: "Plasmon spectroscopy against coil voltage at 7 to 250 mK showing flux-trapping jumps, and fits of qubit and resonator shift"}
+- {figure: Fig. 6a, what: "T1 decays and T1 against flux for device C with a histogram of 120 values"}
+- {figure: Fig. 6b, what: "Ramsey T2 against flux for device C"}
+- {figure: Fig. 6c, what: "Ramsey T2 against flux for device A"}

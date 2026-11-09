@@ -1,0 +1,403 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: junger2024implementation
+institution: University of California, Berkeley and Lawrence Berkeley National Laboratory
+key_variable: Junction array superinductors suspended by selective XeF2 etch vs on-substrate arrays, as resonators and in fluxonium qubits
+curation:
+  source_read: arXiv PDF 2411.10396v1 (main text and Supplementary Information), full text
+  source_version: arXiv:2411.10396v1
+  tier: B
+  curated_by: Claude (intake labs batch 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: Intrinsic Si, 6 inch wafer
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 5
+  notes: On-substrate junction arrays measured as resonators, one chip with five arrays of 100 to 500 junctions in series in steps
+    of 100, each shunted by Nb capacitor paddles and side coupled to a central line, plus one Nb CPW reference resonator on the same
+    chip. The array inductance per junction is from room temperature probing. Only three of the five arrays fall inside the measurement band on this chip. Extracted
+    ground capacitance C0 per junction (Table S2, no Q-Vault quantity) is 118 aF for N=300, 158 aF for N=200 and 293 aF for N=100, and
+    N=400 is not available. Probing also yields a substrate resistance of 670 kOhm for this chip type.
+  resonator:
+    kind: lumped_lc
+    port: hanger
+    lumped_capacitor: dipole_pads
+    lumped_inductor: other
+    n_per_feedline: 5
+    details: Series Josephson junction arrays of 100, 200, 300, 400 or 500 junctions as the inductor, Nb capacitor paddles provide the
+      shunt and the coupling to the central transmission line. The array is a multimode nonlinear resonator, and the record stores its
+      fundamental mode.
+    data_location: Main text (Suspended Resonators) and Fig. S4
+  fabrication: &fabres
+    data_location: Main text (Device Fabrication) and Fig. 1a
+    substrate:
+      material: si
+      details: 6 inch intrinsic Si wafer, cleaned with methods developed in house and described in a cited earlier paper.
+    base_film:
+      material: Nb
+      details: Ground plane and capacitor paddles of Nb, following the group's wafer-scale multi-qubit process given in a cited paper.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      details: Double angle evaporation in the Dolan style. Junction area 1 um2 from SEM and barrier thickness 2.5 nm from earlier TEM
+        (Table S1). Parallel plate junction capacitance taken as 20 fF.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: Intrinsic Si, 6 inch wafer, selectively etched under the junction arrays
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 5
+  notes: Suspended junction arrays measured as resonators, same five array lengths and reference Nb CPW resonator as D1, but on a second
+    chip whose array regions were etched. Four of the five arrays fall inside the measurement band on this chip. Self-Kerr coefficients of the
+    fundamental mode (Table I, no Q-Vault quantity, and the paper warns of uncertainty from the line attenuation calibration) are 9.0 kHz per
+    photon for N=400 (R0), 12.0 for N=300 (R1), 15.4 for N=200 (R2), 17.5 for N=100 (R3), and 0.0 for the CPW. Extracted ground capacitance C0 (Table S2) is 15 aF
+    for N=400, 14 aF for N=300, 60 aF for N=200, 83 aF for N=100. Mean reduction of C0 by etching is about 74 percent. Probing yields a substrate
+    resistance of 1000 kOhm for etched devices.
+  resonator:
+    kind: lumped_lc
+    port: hanger
+    lumped_capacitor: dipole_pads
+    lumped_inductor: other
+    n_per_feedline: 5
+    details: Same layout as D1, with the junction array released by a selective XeF2 etch so that it curls off the substrate while the Nb
+      paddles stay on the substrate.
+    data_location: Main text (Suspended Resonators), Fig. 1b and Fig. S4
+  fabrication: &fabsusp
+    data_location: Main text (Device Fabrication), Fig. 1a
+    substrate:
+      material: si
+      details: 6 inch intrinsic Si wafer, cleaned with methods developed in house and described in a cited earlier paper.
+    base_film:
+      material: Nb
+      details: Ground plane and capacitor paddles of Nb, following the group's wafer-scale multi-qubit process given in a cited paper.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      details: Double angle evaporation in the Dolan style. Junction area 1 um2 from SEM and barrier thickness 2.5 nm from earlier TEM
+        (Table S1).
+    post_treatment:
+      steps: [other, oxygen_ash]
+      details: A lithographically defined etch mask opens windows over the arrays and protects the Nb and the rest of the chip. XeF2 reactive
+        etch of the Si releases the strained Al array, which curls off the substrate. The mask is removed by oxygen ash because the suspended
+        arrays cannot withstand solvent surface tension. Suspended devices are therefore cleaned without liquids.
+- id: D3
+  type: fluxonium
+  architecture: 2D
+  base_metal: Nb
+  substrate: Intrinsic Si, 6 inch wafer
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 1
+  notes: Device A of the paper. Fully on-substrate fluxonium on a separate, conventionally cleaned chip with no etching, the control for chip-level
+    etch effects. Devices A and B have similar inductance. Room temperature probing statistics are in Table S3 (device D6).
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    flux_bias: global_coil
+    readout: planar_resonator
+    details: Single small junction in parallel with a capacitor and a Josephson junction array inductor. An off-chip coil sets the external flux.
+    data_location: Main text (Suspended Fluxoniums)
+  fabrication:
+    data_location: Main text (Device Fabrication and Suspended Fluxoniums)
+    substrate:
+      material: si
+      details: Same 6 inch intrinsic Si process as the arrays.
+    base_film:
+      material: Nb
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      details: Double angle evaporation in the Dolan style.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Conventional solvent based cleaning from a cited earlier paper.
+- id: D4
+  type: fluxonium
+  architecture: 2D
+  base_metal: Nb
+  substrate: Intrinsic Si, 6 inch wafer
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 1
+  notes: Device B. Fully on-substrate fluxonium on the same chip as the suspended fluxonium Device C, so it saw the chip-level etch and liquid-free
+    clean without its array being released. Skewed echo T2 histogram attributed by the authors to a time dependent TLS during data collection (Fig. 3c).
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    flux_bias: global_coil
+    readout: planar_resonator
+    details: Same circuit as Device A, on-substrate.
+    data_location: Main text (Suspended Fluxoniums)
+  fabrication: *fabsusp
+- id: D5
+  type: fluxonium
+  architecture: 2D
+  base_metal: Nb
+  substrate: Intrinsic Si, 6 inch wafer, etched under the junction array only
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 1
+  notes: Device C. Partially suspended fluxonium in which only the 250 junction array is released and the single junction stays on the Si. The inductance is
+    87 percent above that of Device B and 75 percent above that of Device A, which the authors link to the etch thickening the tunnel barrier. The
+    authors attribute its low coherence to thermal photon dephasing through the readout resonator (Fig. S6, Supplementary note on thermal photon dephasing).
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    flux_bias: global_coil
+    n_array_junctions: 250
+    readout: planar_resonator
+    details: Single junction and capacitor on the substrate in parallel with a suspended junction array. Off-chip coil for flux. Array length from the caption
+      of Fig. 1c.
+    data_location: Main text (Suspended Fluxoniums), Fig. 1c
+  fabrication: *fabsusp
+- id: D6
+  type: josephson_junction
+  architecture: 2D
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  notes: Room temperature two point probing of fluxonium qubits on the wafer, summarized for four populations in Table S3. Each entry is one qubit's two-point probe resistance.
+    3 chips of conventionally cleaned qubits and 7 etched chips.
+  labels: [non-etched chip, etched chip on-substrate, total on-substrate, suspended etched chip]
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 7.4e+4
+  unit: '1'
+  statistic: mean
+  uncertainty: 1.3e+4
+  data_location: Main text (Suspended Resonators)
+  conditions: {photon_number: 1}
+  notes: Mean over on-substrate arrays at about one photon, uncertainty is the standard deviation. Each array value is itself the mean of three adjacent power points around one photon (Supplementary text). Photon number
+    calibrated with a room temperature attenuation measurement corrected for cold cable loss.
+- device: D2
+  quantity: Qi_SP
+  value: 3.6e+4
+  unit: '1'
+  statistic: mean
+  uncertainty: 0.9e+4
+  data_location: Main text (Suspended Resonators)
+  conditions: {photon_number: 1}
+  notes: Mean over suspended arrays at about one photon, uncertainty is the standard deviation. The authors link the lower Qi to the gentler clean and to the new metal-air interface under the released array.
+- device: D1
+  quantity: L_J
+  value: 0.91
+  unit: nH
+  statistic: reported
+  data_location: Main text (Suspended Resonators), Table S1, Supplementary room temperature probing section
+  notes: Inductance per junction of on-substrate arrays, from room temperature probing with the Ambegaokar-Baratoff relation.
+- device: D2
+  quantity: L_J
+  value: 1.1
+  unit: nH
+  statistic: reported
+  data_location: Main text (Suspended Resonators), Table S1, Supplementary room temperature probing section
+  notes: Inductance per junction of suspended arrays, from room temperature probing with the Ambegaokar-Baratoff relation.
+- device: D3
+  quantity: EJ
+  value: 1.32
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (Suspended Fluxoniums)
+- device: D3
+  quantity: EC
+  value: 0.93
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (Suspended Fluxoniums)
+- device: D3
+  quantity: EL
+  value: 0.73
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (Suspended Fluxoniums)
+- device: D3
+  quantity: T1
+  value: 53
+  unit: us
+  statistic: time_avg
+  uncertainty: 9
+  data_location: Main text (Suspended Fluxoniums), Fig. 3b
+  conditions: {flux_Phi0: 0.5}
+- device: D3
+  quantity: Q
+  value: 4.6e+5
+  unit: '1'
+  statistic: reported
+  data_location: Main text (Suspended Fluxoniums), Fig. 3b inset
+  conditions: {flux_Phi0: 0.5}
+  notes: Stated by the paper as 2 pi f T1 at half flux.
+- device: D3
+  quantity: T2E
+  value: 82
+  unit: us
+  statistic: time_avg
+  uncertainty: 6
+  data_location: Main text (Suspended Fluxoniums), Fig. 3c
+  conditions: {flux_Phi0: 0.5}
+- device: D4
+  quantity: EJ
+  value: 2.56
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (Suspended Fluxoniums), Fig. S5
+- device: D4
+  quantity: EC
+  value: 0.96
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (Suspended Fluxoniums), Fig. S5
+- device: D4
+  quantity: EL
+  value: 0.78
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (Suspended Fluxoniums), Fig. S5
+- device: D4
+  quantity: T1
+  value: 33
+  unit: us
+  statistic: time_avg
+  uncertainty: 4
+  data_location: Main text (Suspended Fluxoniums), Fig. 3b
+- device: D4
+  quantity: Q
+  value: 1.8e+5
+  unit: '1'
+  statistic: reported
+  data_location: Main text (Suspended Fluxoniums), Fig. 3b inset
+- device: D4
+  quantity: T2E
+  value: 19
+  unit: us
+  statistic: time_avg
+  uncertainty: 7
+  data_location: Main text (Suspended Fluxoniums), Fig. 3c
+- device: D5
+  quantity: EJ
+  value: 2.59
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (Suspended Fluxoniums), Fig. 3a
+- device: D5
+  quantity: EC
+  value: 1.01
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (Suspended Fluxoniums), Fig. 3a
+- device: D5
+  quantity: EL
+  value: 0.42
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text (Suspended Fluxoniums), Fig. 3a
+- device: D5
+  quantity: T1
+  value: 59
+  unit: us
+  statistic: time_avg
+  uncertainty: 13
+  data_location: Main text (Suspended Fluxoniums), Fig. 3b
+- device: D5
+  quantity: Q
+  value: 1.7e+5
+  unit: '1'
+  statistic: reported
+  data_location: Main text (Suspended Fluxoniums), Fig. 3b inset
+- device: D5
+  quantity: T2E
+  value: 26
+  unit: us
+  statistic: time_avg
+  uncertainty: 6
+  data_location: Main text (Suspended Fluxoniums), Fig. 3c and Supplementary thermal photon note
+- device: D5
+  quantity: T2R
+  value: 20
+  unit: us
+  statistic: time_avg
+  uncertainty: 3
+  data_location: Supplementary note on thermal photon dephasing
+- device: D5
+  quantity: f_readout
+  value: 7.18
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary note on thermal photon dephasing
+- device: D5
+  quantity: kappa
+  value: 0.8
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary note on thermal photon dephasing
+- device: D5
+  quantity: g_qr
+  value: 100
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary note on thermal photon dephasing
+- device: D5
+  quantity: two_chi
+  value: 1.38
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary note on thermal photon dephasing, Eq. 7
+  notes: Magnitude only, calculated by the authors from the fitted spectrum and not measured. Stored as two_chi because Eq. 7 is the difference of the
+    resonator shifts for the qubit in 0 and in 1.
+- device: D6
+  quantity: Rn
+  value: 55.3
+  unit: kOhm
+  statistic: mean
+  uncertainty: 6.4
+  n: 24
+  labels: [non-etched chip]
+  data_location: Table S3
+  notes: Conventionally cleaned, on-substrate fluxonium on non-etched chips, uncertainty is the standard deviation.
+- device: D6
+  quantity: Rn
+  value: 47.6
+  unit: kOhm
+  statistic: mean
+  uncertainty: 4.5
+  n: 28
+  labels: [etched chip on-substrate]
+  data_location: Table S3
+  notes: On-substrate fluxonium on etched chips, like Device B.
+- device: D6
+  quantity: Rn
+  value: 52.6
+  unit: kOhm
+  statistic: mean
+  uncertainty: 6.9
+  n: 52
+  labels: [total on-substrate]
+  data_location: Table S3
+  notes: All on-substrate fluxonium of both chip conditions.
+- device: D6
+  quantity: Rn
+  value: 50.8
+  unit: kOhm
+  statistic: mean
+  uncertainty: 5.3
+  n: 28
+  labels: [suspended etched chip]
+  data_location: Table S3
+  notes: Fluxonium with suspended arrays, like Device C.
+pending_figures:
+- {figure: Fig. 2c, what: Resonator frequency shift against mean photon number for arrays and CPW, with self-Kerr fits}
+- {figure: Fig. 3b, what: Cumulative histogram of T1 for Devices A B and C, with a boxplot of Q}
+- {figure: Fig. 3c, what: Cumulative histogram of echo T2 for Devices A B and C}
+- {figure: Fig. S1, what: Room temperature resistance against junction number for on-substrate and suspended arrays}
+- {figure: Fig. S2, what: Per-array Qi and Qe at one photon for on-substrate and suspended arrays}
+- {figure: Fig. S6, what: Calculated dephasing time against thermal photon number for Device C}

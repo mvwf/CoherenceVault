@@ -1,0 +1,297 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: nguyen2025superconducting
+institution: University of California, Berkeley and Lawrence Berkeley National Laboratory
+key_variable: Gridium (grid-states) qubit from a Cooper-quartet KITE junction with a quantum phase-slip element in a superinductor, bit-flip time vs protection
+curation:
+  source_read: arXiv v1 full text, Extended Data and Supplementary Notes 1 to 12 (30 pages), copy 2509.14656v1.pdf (sha256 91175e0e)
+    left by an earlier worker in the scratchpad and copied to the worker scratch folder, because library.py path lists nothing (the
+    lab share is not mounted). The text layer contains control bytes and was cleaned before reading. Page 26 (Fig. S11 wiring)
+    rendered and checked.
+  source_version: arXiv:2509.14656v1
+  tier: B
+  curated_by: Claude (intake labs resume 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D gridium qubit (less protected device of Fig. 3c-e), KITE of two Josephson junctions and junction-array superinductors with a phase-slip junction, on Si with Nb pads
+  base_metal: Nb (ground plane and pads), Al junctions
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 1
+  notes: Fits of the gridium Hamiltonian (Eq. 2) to the spectrum at KITE flux pi give effective E2J, ES, EC, EL of 3.97, 2.95, 0.42 and
+    0.41 GHz (Fig. 3e), and the dualmon Hamiltonian (Eq. 3) at KITE flux 0 gives EJ, ES, EC, EL of 5.4, 2.26, 0.47 and 0.341 GHz.
+    E2J (Cooper-quartet energy) and ES (phase-slip energy) have no vocabulary quantity. Extended Data Fig. 2 shows slow
+    fluctuations of the resonator response with a 1/f^0.45 noise spectrum. The circuit is capacitively coupled to a quarter-wave
+    CPW readout resonator (7.47 GHz for the device of Supplementary Note 10) measured in reflection, a differential on-chip flux
+    line tunes the inner loop and carries RF drive and fast-flux pulses, and an external superconducting coil tunes both loops.
+    The design targets EC, cross-KITE and stray charging energies of about 0.75, 5.43 and 2.45 GHz and a qubit-resonator coupling
+    of about 120 MHz (HFSS, Supplementary Note 6). The 4-mode fit for the protected device of SI Note 11 gives [EJ, EC, EL, ELK,
+    EJS, ECS] = [6.67, 0.77, 0.3, 0.53, 1.25, 7.99] GHz with an array mode near 4.83 GHz.
+  fabrication: &gridfab
+    data_location: Supplementary Note 7, Supplementary Note 8 (packaging), main text (Device implementation)
+    substrate:
+      material: si
+      preparation: [piranha, hf_dip]
+      details: Piranha for 600 s, then 10:1 H2O:HF for 60 s, rinse and spin dry before Nb sputtering.
+    base_film:
+      material: Nb
+      deposition: sputter
+      details: Loadlock pumped for 15 h, Ar plasma sputtering for 720 s at 1.5 mTorr giving a compressively stressed Nb ground plane.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: AZ MIR 701 at 1 um, Heidelberg MLA 150 at 140 mJ/cm2, MF-26A develop, hard bake, BCl3-Cl2 plasma etch for 17 s,
+        strip in NMP overnight at 80 C. Photolithography defines capacitor pads, flux line and CPW readout resonator.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      tool: Plassys MEB (deposition), Raith EBPG 5200 at 100 keV (writing)
+      bandage: true
+      oxidation: 30 min at 20 mbar
+      details: 5:1 BOE for 30 s, IPA rinse and 200 C bake, then MMA EL 13 and CSAR 62 bilayer, doses 550 and 150 uC/cm2, CSAR
+        developed in N-amyl acetate at 0 C and MMA in 1:1 DI water and IPA, spin dried to protect the Dolan bridges. Oxygen
+        descum (YES-G 500), 15 h loadlock pump-down, double-angle shadow evaporation, liftoff in acetone at 67 C. The Al leads are
+        printed as 20 um (bottom) and 100 um (top) thick, the difference meant to suppress quasiparticle tunneling. Single
+        junctions, junction arrays and leads are written together. An Al bandaid layer on the Nb/Al overlap makes contact, made
+        like the junctions but with a 60 s sonicated MMA develop. Junction arrays use critical current densities of 300 to 750
+        nA/um2.
+    post_treatment:
+      steps: [oxygen_ash, solvent_clean, oxygen_ash]
+      details: Gentle oxygen plasma ash after the bandaid, room-temperature resistance probing, dicing under soft-baked AZ MIR 701,
+        overnight NMP, DI water, acetone and IPA spray clean, final oxygen plasma ash.
+    packaging:
+      enclosure: PCB in a round copper box sealed with indium, light tight
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Stored in vacuum before cooldown, anchored to a cold finger on the mixing chamber, with an external superconducting
+        coil attached perpendicular to the chip and a mu-metal shield (Fig. S11). The 1 cm chip also carries transmons, fluxonia
+        and inductively shunted KITE test circuits.
+- id: D2
+  type: other
+  architecture: 2D gridium qubit, more protected device with larger EJ and smaller EJS/ECS (Extended Data Fig. 3, Fig. 4c)
+  base_metal: Nb (ground plane and pads), Al junctions
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 1
+  notes: Fits give dualmon EJ, ES, EC, EL of 7.97, 3.39, 0.21 and 0.09 GHz at KITE flux 0 and gridium E2J, ES, EC, EL of 7.11, 3.42,
+    0.18 and 0.2 GHz at KITE flux pi (Extended Data Fig. 3), and a 4-mode fit [EJ, EC, EL, ELK, EJS, ECS] = [7.21, 0.77, 0.73,
+    0.73, 1.14, 8.13] GHz with array modes above 8 GHz (SI Note 11). Fig. 3f shows another device with larger energy ratios, fit
+    E2J, ES, EC, EL of 9.11, 3.94, 0.23 and 0.11 GHz, and Fig. 4a its Rabi chevron. The paper does not say whether Fig. 3f and
+    Extended Data Fig. 3 are the same device, so the Fig. 3f values are kept here as notes. Bit-flip times are relaxation (TX)
+    measurements, the ones near the symmetric point using predistorted fast-flux pulses.
+  fabrication: *gridfab
+- id: D3
+  type: other
+  architecture: Inductively shunted KITE prototype without the phase-slip element, same design and process
+  base_metal: Nb (pads), Al junctions
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 1
+  notes: Target parameters EJ, EC, EL of 2, 0.5 and 1 GHz. Fits at KITE flux pi give E2J, E1J, EC and EL' of 1.87, 0.29, 0.23 and
+    0.58 GHz (Fig. S3e caption), the residual E1J reflecting circuit asymmetry. The flux period halves from 44 uA to 22 uA in the
+    cos 2phi regime. Coherence measured at the doubly symmetric flux point [pi, pi].
+  fabrication: *gridfab
+- id: D4
+  type: fluxonium
+  architecture: Proxy fluxonium on the same chip, built from the same junctions, electrodes and external circuitry
+  n_devices: 1
+  notes: Used for process control and parameter extraction, no coherence is reported.
+  fabrication: *gridfab
+measurements:
+- device: D1
+  quantity: T1
+  value: 29
+  unit: us
+  statistic: single
+  uncertainty: 1
+  data_location: Main text p. 6, Fig. 4b
+  notes: Bit-flip (relaxation) time from a standard relaxation measurement at a flux bias with a visible 0-1 transition (symmetry
+    off).
+- device: D1
+  quantity: T1
+  value: 0.15
+  unit: ms
+  statistic: single
+  uncertainty: 0.02
+  data_location: Main text p. 6, Fig. 4b
+  notes: Bit-flip time with a predistorted flux pulse idling the qubit at the doubly symmetric flux, five times the symmetry-off value.
+- device: D1
+  quantity: EC
+  value: 0.42
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. 3e caption
+  notes: Effective charging energy from the gridium Hamiltonian (Eq. 2) fit at KITE flux pi.
+- device: D1
+  quantity: EL
+  value: 0.41
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. 3e caption
+  notes: Effective inductive energy from the same fit.
+- device: D2
+  quantity: T1
+  value: 0.63
+  unit: ms
+  statistic: single
+  uncertainty: 0.01
+  data_location: Main text p. 6, Fig. 4c
+  notes: Bit-flip time TX at the operating (asymmetric) flux point where the qubit is probed directly.
+- device: D2
+  quantity: T1
+  value: 1.46
+  unit: ms
+  statistic: single
+  uncertainty: 0.06
+  data_location: Main text p. 6, Fig. 4c
+  notes: Bit-flip time TX idling closer to the symmetry point with predistorted flux pulses.
+- device: D2
+  quantity: T1
+  value: 2.4
+  unit: ms
+  statistic: single
+  uncertainty: 0.2
+  data_location: Main text p. 6, Fig. 4c
+  notes: Bit-flip time TX as the qubit approaches the doubly symmetric flux bias, the longest reported.
+- device: D2
+  quantity: EC
+  value: 0.18
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Extended Data Fig. 3b caption
+  notes: Effective charging energy from the gridium Hamiltonian fit at KITE flux pi.
+- device: D2
+  quantity: EL
+  value: 0.2
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Extended Data Fig. 3b caption
+- device: D3
+  quantity: T1
+  value: 63
+  unit: us
+  statistic: single
+  uncertainty: 3
+  data_location: Supplementary Note 3, Fig. S3f
+  conditions: {flux_Phi0: 0.5}
+  notes: At the doubly symmetric bias (phi_ext, theta_ext) = (pi, pi), first-order insensitive to flux noise. Both loop fluxes are
+    pi, written here as half a flux quantum.
+- device: D3
+  quantity: T2E
+  value: 128
+  unit: us
+  statistic: single
+  uncertainty: 9
+  data_location: Supplementary Note 3, Fig. S3f
+  conditions: {flux_Phi0: 0.5}
+  notes: Hahn echo at the same bias, longer than T1 but within 2 T1.
+- device: D3
+  quantity: EC
+  value: 0.23
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. S3e caption
+- device: D3
+  quantity: EL
+  value: 0.58
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. S3e caption
+  notes: Effective inductive energy EL' of the inductively shunted KITE model (Eq. S17).
+- device: D4
+  quantity: EJ
+  value: 4
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplementary Note 9, Fig. S12 inset
+- device: D4
+  quantity: EC
+  value: 0.76
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplementary Note 9, Fig. S12 inset
+- device: D4
+  quantity: EL
+  value: 0.38
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplementary Note 9, Fig. S12 inset
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4]
+  fridge: Oxford Triton 300 or Bluefors LD 400
+  shielding: [mu_metal, light_tight]
+  data_location: Supplementary Note 8, Fig. S11
+  details: Four domains of lines, RF plus DC control, fast flux only, DC only and readout. The 100 mK plate is read as the cold
+    plate. 0 dB attenuators drawn as thermal anchors at 100 mK and on some MXC positions are not listed. DC currents come through
+    two dedicated NbTiN twisted pairs (10 MHz room-temperature low-pass, lowest cutoff in the DC chain 25 MHz in the text), one to
+    the bias tee of the differential flux line and one to the external coil. The RF drive joins the DC current on the differential
+    flux loop through a modified bias tee at the mixing chamber.
+  lines:
+  - role: drive
+    label: RF control
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: bias_tee, details: Modified bias tee joining the DC differential flux current}
+  - role: flux
+    label: Fast flux
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 0.45}
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 0.023}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1.5}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 6.5}
+    - {stage: mxc, part: ir_filter}
+  - role: readout_input
+    label: Readout in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CR110}
+    - {stage: mxc, part: circulator}
+  - role: output
+    label: Readout out
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler, details: Joins the TWPA pump}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: hemt}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Supporting data, available from the corresponding authors on request.
+  data_location: Data availability statement
+- id: R2
+  kind: analysis_code
+  availability: on_request
+  description: Numerical code used in the study, available from the corresponding authors on request.
+  data_location: Data availability statement
+pending_figures:
+- {figure: Fig. 4b, what: Bit-flip probability vs time for the less protected device with and without fast-flux idling at the symmetric point}
+- {figure: Fig. 4c, what: Bit-flip probability vs time for the more protected device at several flux points}
+- {figure: Fig. S3f, what: Rabi, T1 and T2E traces of the inductively shunted KITE prototype}
+- {figure: Extended Data Fig. 2, what: Time series and noise spectrum of the resonator response of the unprotected device}

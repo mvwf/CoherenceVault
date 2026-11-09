@@ -1,0 +1,44 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sank2011surface
+institution: University of California, Santa Barbara
+key_variable: Phase-qubit inductor loop geometry (trace width and inductance) against flux noise and Ramsey dephasing
+curation:
+  source_read: arXiv v1 PDF downloaded from arXiv (sha256 653dcf27), main text and supplementary material (8 pages)
+  source_version: arXiv:1111.2890v1
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  notes: Standard flux-biased Josephson phase qubit (no phase-qubit device type in the vocabulary, so type other) with
+    gradiometric inductor coils of 1.5 um trace width and 710 pH loop inductance (Fig. 1b), read out with a SQUID and
+    shunted by a capacitor. The paper gives no device count. Ramsey decay times T2* against nonlinearity for every
+    design are only in Fig. 2 and are not stated as numbers. Flux noise spectra of all designs scale as f^-1.1 with
+    extrapolated amplitudes at 1 Hz between 3.5 and 5.0 uPhi0 per root Hz (no vocabulary quantity).
+  fabrication: &fab
+    data_location: Acknowledgements
+    facility: UCSB Nanofabrication Facility
+    notes: No fabrication details are given. The devices of Fig. 4b were fabricated on the same chip.
+- id: D2
+  type: other
+  architecture: 2D
+  notes: Wide-trace phase qubit, coils with 6 um traces and 720 pH loop inductance (Fig. 1c). T2* and the integrated
+    flux noise power match the standard design within the scatter, so a wider trace did not lower the noise.
+  fabrication: *fab
+- id: D3
+  type: other
+  architecture: 2D
+  notes: High-inductance phase qubit, 1.5 um traces with more turns and 1330 pH loop inductance (Fig. 1d), coil length
+    about 400 um. T2* is 1.3 times that of the standard design at every bias point, below the 1.87 times expected from the
+    inductance alone, and the integrated flux noise power from 1 mHz to 0.1 Hz is 1.7 times higher. Two qubits 500 um
+    apart on one chip showed no flux noise cross correlation beyond that of simulated independent noise (Supplement Fig. 1).
+  fabrication: *fab
+measurements: []
+pending_figures:
+- {figure: Fig. 2, what: Ramsey T2* against nonlinearity for the standard, wide-trace and high-inductance designs}
+- {figure: Fig. 4a, what: Flux noise power spectral density for each inductor design}
+- {figure: Fig. 4b, what: Flux noise power integrated from 0.001 to 0.1 Hz at several bias points for each design}
+- {figure: Supplement Fig. 1, what: Cross correlation of the frequency noise of two qubits on one chip}

@@ -1,0 +1,88 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: meesala2023quantum
+institution: California Institute of Technology
+key_variable: NbN kinetic-inductance resonator hybridized with a piezo-optomechanical transducer for microwave-optical entanglement
+curation:
+  source_read: arXiv PDF 2312.13559v2 (sha256 b78c0dee), full text and supplementary information, Fig. S1 rendered
+  source_version: arXiv:2312.13559v2
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: NbN
+  substrate: silicon-on-insulator
+  n_devices: 1
+  notes: >-
+    Superconducting niobium nitride kinetic-inductance resonator whose terminals are galvanically joined to the electrodes
+    of an AlN piezoelectric element in a silicon optomechanical crystal transducer, so the electrical mode hybridizes
+    strongly with the 5 GHz acoustic mode (piezoelectric coupling 1.2 MHz, acoustic loss rate 150 kHz, optomechanical
+    coupling 270 kHz, optical mode 192.02 THz). The resonator couples capacitively to an on-chip transmission line read
+    out through a 50 Ohm coax. Typed other because the resonator geometry (CPW or lumped) is not given in this paper, which
+    refers to the group's earlier work for device geometry and fabrication. Operated near 20 mK.
+  fabrication:
+    data_location: Main text (device description) and Acknowledgments
+    base_film:
+      material: NbN
+      vendor_or_tool: Jet Propulsion Laboratory
+      details: NbN deposited at JPL (acknowledged). Geometry and process are described in the group's earlier paper (ref. 16),
+        not here.
+    substrate:
+      material: si
+      details: Silicon-on-insulator substrate (Fig. 1a).
+setups:
+- id: W1
+  devices: [D1]
+  data_location: Supplement Sec. 2, Fig. S1b
+  details: Only the microwave output chain is drawn. No attenuation values are given, and the drive is optical (pump laser
+    through a lensed fiber), so there is no microwave input line. The TWPA is from MIT Lincoln Laboratory. The pump-rejection
+    filter, bandpass filters and IQ demodulation are drawn outside the fridge. A detailed schematic is said to be in the
+    group's earlier work.
+  lines:
+  - role: output
+    label: MW out
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: twpa, details: Josephson traveling-wave parametric amplifier}
+    - {stage: mxc, part: circulator}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: other, details: TWPA pump rejection filter}
+    - {stage: room_temperature, part: amplifier}
+measurements:
+- device: D1
+  quantity: f_res
+  value: 5.004
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Table S1
+  conditions: {temperature_mK: 20}
+  notes: Microwave mode frequency of the transducer, to which the kinetic-inductance resonator is tuned. The temperature
+    is the approximate value of the main text.
+- device: D1
+  quantity: kappa_int
+  value: 550
+  unit: kHz
+  statistic: reported
+  data_location: Supplement Table S1
+  conditions: {temperature_mK: 20}
+  notes: Intrinsic loss rate of the superconducting resonator. The table does not say whether it was taken with the
+    optical pump on or off.
+- device: D1
+  quantity: kappa_ext
+  value: 1.2
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S1
+  conditions: {temperature_mK: 20}
+  notes: External coupling rate of the superconducting resonator to the output line.
+- device: D1
+  quantity: kappa
+  value: 1.75
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S1
+  conditions: {temperature_mK: 20}
+  notes: Total damping rate of the superconducting resonator.

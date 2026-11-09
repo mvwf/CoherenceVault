@@ -1,0 +1,269 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: odeh2023non
+institution: University of California, Berkeley and Lawrence Berkeley National Laboratory
+key_variable: Tunable Al transmon on a suspended silicon phononic bandgap membrane, qubit and TLS dynamics inside vs outside
+  the bandgap
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 e2adbf38, 13 pages, stamp arXiv:2312.01031v1), full text and
+    Appendices A to C; Fig. S6 rendered for the wiring
+  source_version: arXiv:2312.01031v1
+  tier: B
+  curated_by: Claude (intake labs resume 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: suspended 220 nm float-zone Si (100) device layer of an SOI wafer, patterned as a phononic crystal
+  junction_stack: Al/AlOx/Al
+  junction_method: double angle
+  freq_GHz_min: 4.0
+  freq_GHz_max: 6.3
+  n_devices: 1
+  notes: One all-aluminum tunable transmon whose interdigitated capacitor is etched through by a 2D phononic crystal (unit
+    cell a, b, p of 70, 320, 445 nm) on a released Si membrane. The junctions are not on the phononic crystal. Simulated
+    lower band edges are 5.6 GHz (bare Si cells) and 5.2 GHz (Si with Al), measured edges 5.4 and 5.05 GHz, and the
+    common bandgap is centred at 6.2 GHz with 1.2 GHz width. Main findings are about the TLS bath, which has no
+    vocabulary device, so they stay here. Inside the gap the average TLS lifetime is 34 us (below the 1 us detection
+    limit outside it), with slow components of 33.2 us and 0.64 ms at 6 GHz and 44.6 us and 1.1 ms at 5.6 GHz, rising
+    to 1.67 ms and 2.8 ms when the qubit is detuned during the wait. About 100 TLSs interact with the qubit at 6.28 GHz,
+    the hole-burning linewidth is 6.8 +- 0.2 MHz, and the TLS density is about 15 to 20 per MHz with coupling about 50
+    kHz. A model gives an intrinsic qubit decay rate of about 5 kHz and roughly twofold T1 gain from the bandgap. No
+    avoided crossings were seen from 6.3 down to 4 GHz. Single-shot readout fidelity is 58.9%, limited by T1.
+  qubit:
+    tunability: flux_tunable
+    junction_config: symmetric_squid
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    ground_connection: grounded
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    regime: Transmon limit, EJ/h about 30 GHz from the measured frequency and anharmonicity
+    details: Compact 260 x 60 um interdigitated capacitor with 1 um fingers and 1 um gaps, shunted to ground by two
+      symmetric junctions forming a SQUID that couples inductively to an on-chip Z line. Static bias from an aligned NbTi
+      superconducting coil. XY line capacitively coupled. Designed with an effective permittivity of 3.5 for the phononic
+      crystal. Al wire bonds act as airbridges against slot-line modes.
+    data_location: Main text (device paragraph), Fig. 1a,d,e, Appendix B (Qubit parameters), Appendix C (Cryogenic setup)
+  fabrication:
+    data_location: Appendix C (Device fabrication), Fig. S5
+    facility: UC Berkeley NanoLab
+    substrate:
+      material: si
+      orientation: (100)
+      grade: Shin-Etsu SOI, float-zone device layer on 3 um BOX and 725 um Czochralski handle
+      resistivity_kohm_cm: 3
+      thickness_um: 0.22
+      wafer_diameter_mm: 150
+      preparation: [piranha, other, hf_dip]
+      details: Thickness is the device layer. Wafer cut from 8 inch to 6 inch by MicroPE. Piranha, HCl dip against metals,
+        then HF to strip the native oxide before sputtering.
+    base_film:
+      material: Al
+      deposition: sputter
+      thickness_nm: 50
+      details: Sputtered at 15 nm/min. Nb alignment marks (200 nm, sputtered and lifted off after MLA150 lithography) are
+        added because Al and Si give poor contrast in EBL.
+    patterning:
+      lithography: ebeam
+      etch: dry_chlorine
+      details: Phononic crystal and release holes in 200 nm CSAR with proximity correction (BEAMER), Al etched in Cl2/BCl3
+        and 220 nm Si in Cl2/HBr/O2. Circuit then patterned in 400 nm PMMA A6 with 10 um field overlap and two passes, 50 nm
+        Al and 30 nm Si etched. Water rinses passivate the chlorinated Al and 1165 at 80 C strips resist.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550
+      ion_clean: true
+      bandage: true
+      oxidation: dynamic oxidation at 20 mbar for 20 min
+      details: EL9/CSAR bilayer, base pressure 4e-8 mTorr with Ti gettering. 30 nm Al, oxidation, 30 nm Al and 40 nm Al at
+        three planetary angles, 0.3 nm/s, liftoff in acetone then 1165. Bandage layer of 200 nm Al after an ion mill, which
+        also thickens the Z line to 250 nm. Done with help from the Siddiqi group.
+    post_treatment:
+      steps: [vapor_hf]
+      details: Release of the membrane by a 4 um isotropic vapor-HF oxide etch at 36 nm/min, after wire-bond airbridges.
+    packaging:
+      enclosure: PCB in a copper box, mounted vertically in a dual-cylinder Cryo-Netic magnetic shield with the bias coil
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: suspended 220 nm Si (100) device layer of an SOI wafer
+  freq_GHz_min: 7.06
+  freq_GHz_max: 7.06
+  n_devices: 1
+  notes: The half-wave CPW readout resonator of D1, on the same released SOI chip and made in the same steps.
+  resonator:
+    kind: cpw_half_wave
+    data_location: Main text (device paragraph), Appendix B
+  fabrication:
+    data_location: Appendix C (Device fabrication)
+    notes: Same chip and steps as D1, see the D1 fabrication block.
+measurements:
+- device: D1
+  quantity: T1
+  value: 0.42
+  unit: us
+  statistic: single
+  data_location: Main text p. 2, Appendix B, Fig. S2b
+  conditions: {temperature_mK: 10, freq_GHz: 6.3, flux_Phi0: sweet_spot}
+  notes: 200 us wait between shots so that the long-lived TLS bath re-thermalizes.
+- device: D1
+  quantity: T2R
+  value: 0.61
+  unit: us
+  statistic: single
+  data_location: Main text p. 2, Appendix B, Fig. S2c
+  conditions: {temperature_mK: 10, freq_GHz: 6.3, flux_Phi0: sweet_spot}
+- device: D1
+  quantity: T1
+  value: 0.58
+  unit: us
+  statistic: mean
+  qualifier: '~'
+  data_location: Main text p. 3-4, Fig. 2e
+  conditions: {freq_GHz: 6.28}
+  notes: Fast decay constant of a biexponential fit after 200 hole-burning pulses, averaged over g and e initialization. The
+    slow constant is the TLS lifetime.
+- device: D1
+  quantity: f01
+  value: 6.3
+  unit: GHz
+  statistic: single
+  data_location: Appendix B (Qubit parameters)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Maximum frequency.
+- device: D1
+  quantity: anharmonicity
+  value: -180
+  unit: MHz
+  statistic: single
+  data_location: Appendix B (Qubit parameters), Fig. S2a
+  notes: From two-photon excitation, alpha = omega21 - omega10.
+- device: D1
+  quantity: f_readout
+  value: 7.06
+  unit: GHz
+  statistic: single
+  data_location: Appendix B (Qubit parameters)
+- device: D1
+  quantity: chi
+  value: 1
+  unit: MHz
+  statistic: single
+  data_location: Appendix B (Qubit parameters)
+  notes: The paper defines 2 chi as the resonator shift between qubit 0 and 1, so this chi is half the shift. Lamb shift 4
+    MHz.
+- device: D1
+  quantity: g_qr
+  value: 55
+  unit: MHz
+  statistic: reported
+  data_location: Appendix B (Qubit parameters)
+  notes: Inferred by the authors from chi, the detuning and alpha.
+- device: D1
+  quantity: EJ
+  value: 30
+  unit: GHz
+  statistic: reported
+  data_location: Appendix B (Qubit parameters)
+  notes: Inferred by the authors in the transmon limit from f01 and alpha.
+- device: D1
+  quantity: T1_purcell
+  value: 13
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Appendix B (Qubit parameters)
+  notes: The authors state the Purcell decay rate through the readout is below 1/(13 us).
+- device: D1
+  quantity: P_excited
+  value: 2.8
+  unit: percent
+  statistic: single
+  qualifier: '~'
+  data_location: Appendix B, Fig. S2f
+  notes: From e-f Rabi amplitudes with and without a reference pi pulse. Fig. 2e caption gives p_th about 0.028.
+- device: D2
+  quantity: f_res
+  value: 7.06
+  unit: GHz
+  statistic: single
+  data_location: Appendix B (Qubit parameters)
+- device: D2
+  quantity: Qc
+  value: 3.7e+3
+  unit: '1'
+  statistic: single
+  data_location: Appendix B (Qubit parameters)
+  notes: The paper's extrinsic quality factor Qe.
+- device: D2
+  quantity: Qi_SP
+  value: 1.4e+4
+  unit: '1'
+  statistic: single
+  data_location: Appendix B (Qubit parameters)
+  conditions: {photon_number: 1}
+  notes: Low end of the stated Qi range 0.14 to 1.7e5, given for the single-photon limit.
+- device: D2
+  quantity: Qi_HP
+  value: 1.7e+5
+  unit: '1'
+  statistic: single
+  data_location: Appendix B (Qubit parameters)
+  notes: High end of the stated Qi range, the power-saturated limit.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Bluefors BF-LD250
+  shielding: [magnetic_shield]
+  data_location: Appendix C (Cryogenic setup), Fig. S6a
+  details: Mixing chamber about 10 mK. Attenuators and filters are drawn just above the plate they anchor to and are stored
+    at that plate. The text gives totals of 60, 60 and 20 dB for Tx, XY and Z. The Rx line runs on NbTi cable from the
+    mixing chamber to the HEMT. A separate twisted-pair DC bias line feeds the NbTi coil. Room-temperature RFSoC (QICK)
+    electronics are in Fig. S6b.
+  lines:
+  - role: drive
+    label: XY
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: QMC-CRYOIRF-002MF-S}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: readout_input
+    label: Tx
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: QMC-CRYOIRF-002MF-S}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: flux
+    label: Z
+    stated_attenuation_dB: 20
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: QMC-CRYOIRF-002MF-S}
+    - {stage: mxc, part: lowpass_filter, model: Minicircuits VLFX-1300+}
+  - role: output
+    label: Rx
+    parts:
+    - {stage: mxc, part: isolator, count: 2, model: LNF-CIC4_8A}
+    - {stage: mxc, part: bandpass_filter, model: Keenlion KBF-4/8-2S}
+    - {stage: 4K, part: hemt, gain_dB: 42, model: LNF-LNC4_8C}
+    - {stage: room_temperature, part: amplifier, gain_dB: 15}
+pending_figures:
+- {figure: Fig. 2b-d, what: "TLS equilibrium population against hole-burning pulse number and frequency, inside and outside the bandgap"}
+- {figure: Fig. 3b-d, what: "TLS amplitude, TLS lifetime and qubit lifetime against qubit frequency from 4 to 6.25 GHz"}
+- {figure: Fig. 3e, what: "Qubit slow relaxation up to 20 ms at 6, 5.6 and 4.5 GHz"}
+- {figure: Fig. S2d, what: "Qubit two-tone spectroscopy against flux"}

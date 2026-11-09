@@ -1,0 +1,168 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: anferov2019millimeter
+institution: University of Chicago
+key_variable: ALD NbN film thickness of W-band kinetic-inductance resonators at 1 K
+curation:
+  source_read: arXiv v1 full text and appendices (13 pages), arxiv_1909.01487v1.pdf downloaded from arxiv.org (sha256 931e0925),
+    Fig. 2, Fig. 3 and Fig. S3 rendered and checked
+  source_version: arXiv:1909.01487v1
+  tier: B
+  curated_by: Claude (intake labs batch 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_stripline
+  architecture: 2D chip in a WR-10 waveguide slot
+  base_metal: NbN
+  substrate: c-plane sapphire, 100 um
+  freq_GHz_min: 80
+  freq_GHz_max: 110
+  notes: Shorted quarter-wave balanced coplanar-stripline resonators with dipole antennas that couple directly to the TE10 mode of a
+    WR-10 waveguide, measured in transmission at 1 K. Each 3.3 x 2.3 mm chip holds 6 resonators, six chips in the study, so the
+    resonator count is not stored. Typical wire width 4 um, and the wire-width study uses a 29 nm film down to 0.5 um, grown by ALD.
+    Frequencies are the design spread. Measured Qi rises with power and is read as TLS-limited. Film properties have no vocabulary
+    quantity and are kept here. Tc saturates near 13.8 to 13.9 K for thick films and is 8.7 K for the 7 nm film, sheet inductance reaches
+    212 pH per square (Fig. 2a gives the per-film points). Growth rate 0.63 Angstrom per cycle. tTc against sheet resistance fits A 6487
+    +/- 1607, B 0.647 +/- 0.05. Kerr nonlinearity has no vocabulary quantity either, K/2pi is 1.21 kHz (+1.8, -0.8) for a 29 nm, 0.5 um
+    wire, and self-Kerr values are accurate only within a factor of about 10. Degenerate four-wave mixing reaches a forward gain of up to
+    +16 dB in a 95.1 GHz device (not a coherence value, not stored). Text gives the study range of thicknesses as 19.5 to 48.8 nm, while
+    Fig. 2c labels the columns 18.7, 24.3, 27.9 and 48.2 nm, so the sub-devices use the labels of Fig. 2c. Appendix F adds identical resonators from 30 nm e-beam evaporated Nb, shown only in Fig. S5a,b, which are not stored as a device.
+  resonator:
+    kind: stripline
+    feedline_coupling: waveguide_mode
+    port: hanger
+    details: Quarter-wave section of a balanced coplanar stripline, shorted at one end, with dipole antennas for coupling to the TE10
+      waveguide. Six per chip. Described as a side-coupled resonator in transmission (Appendix A).
+    data_location: Fig. 1a to d, main text resonator paragraph, Appendix A (circuit fields)
+  fabrication:
+    data_location: Appendix B (Device fabrication) and the main text deposition sentences
+    facility: Pritzker Nanofabrication Facility, University of Chicago (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane (0001)
+      thickness_um: 100
+      wafer_diameter_mm: 50.8
+      preparation: [solvent_clean, anneal, solvent_clean, other, in_situ_bake]
+      anneal_C: 1200
+      details: Wafer thickness 100 +/- 25 um. Ultrasonic organic solvent clean (toluene, acetone, methanol, isopropanol, DI), 1200 C anneal for
+        1.5 h, second solvent clean, 2 min Nano-Strip at 50 C, DI rinse, dehydration bake 180 C 3 min, then a 1 h vacuum bake at 300 C in
+        the ALD tool with an argon purge.
+    base_film:
+      material: NbN
+      deposition: ald
+      vendor_or_tool: Ultratech Fiji G2 plasma-enhanced ALD
+      details: TBTDEN niobium precursor at 100 C delivered by a Boost system, three 0.5 s boosted pulses and 40 s of 300 W plasma of 80 sccm H2
+        and 5 sccm N2 per cycle. Chamber walls match the substrate. Recipe adapted from the work cited as Ref. 32. Deposition temperature
+        is not stated apart from the 300 C pre-bake and cooling to 250 C afterwards. Thickness differs between chips (sub-device attribute).
+    patterning:
+      etch: dry_fluorine
+      details: Optical (AZ MiR 703, Heidelberg MLA150 direct writer, wafer on a Si handle) or e-beam (ARN 7520 with Elektra, Raith EBPG5000
+        Plus) lithography, not resolved per device, so lithography is left out. Plasma-Therm ICP etch with SF6 15 sccm, CHF3 40 sccm, Ar 10 sccm,
+        ICP and bias 100 W, 10 C, a fixed 30 s over-etch, etch time scaled to film thickness.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Resist stripped in acetone and 80 C Remover PG, solvents, photoresist protective coat for dicing, stripped again.
+    packaging:
+      enclosure: Copper box with WR-10 waveguides and a 200 um deep slot, coated with 200 nm of evaporated niobium
+      enclosure_material: other
+      details: Chip mounted with indium wire in the slot. Below 9 K the niobium coating screens stray field, but higher-Tc films cool through
+        their transition unshielded, which the authors link to possible trapped-vortex loss.
+  sub_devices:
+  - {label: t18.7, attributes: {film_thickness_nm: 18.7}}
+  - {label: t24.3, attributes: {film_thickness_nm: 24.3}}
+  - {label: t27.9, attributes: {film_thickness_nm: 27.9}}
+  - {label: t48.2, attributes: {film_thickness_nm: 48.2}}
+measurements:
+- device: D1
+  quantity: Qi
+  value: 1.0e+4
+  unit: '1'
+  statistic: min
+  labels: [t24.3, t27.9, t48.2]
+  data_location: Abstract
+  conditions: {temperature_mK: 1000}
+  notes: Lower end of the abstract's range 1 to 6e4 for films thicker than 20 nm. Fig. 2c shows these bars span the low and high power fitted limits, so this is the whole range across power, not a single-photon figure. Labels exclude the 18.7 nm column of Fig. 2c, whose bars reach below 1e4, because the statement is for films thicker than 20 nm.
+- device: D1
+  quantity: Qi
+  value: 6.0e+4
+  unit: '1'
+  statistic: max
+  labels: [t24.3, t27.9, t48.2]
+  data_location: Abstract
+  conditions: {temperature_mK: 1000}
+  notes: Upper end of the abstract's range for films thicker than 20 nm. See the note on the lower end.
+- device: D1
+  quantity: Qi
+  value: 1.0e+4
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  labels: [t24.3, t27.9, t48.2]
+  data_location: Main text (Fig. 2c paragraph)
+  conditions: {temperature_mK: 1000}
+  notes: Consistently above this value for films thicker than 20 nm.
+- device: D1
+  quantity: Qi_SP
+  value: 2.0e+4
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  labels: [t27.9, t48.2]
+  data_location: Conclusion
+  conditions: {temperature_mK: 1000}
+  notes: Internal Q at single-photon power, stated for NbN films thicker than 25 nm, so the two thicker columns of Fig. 2c. Photon-number calibration uncertain by about 5 dB (Appendix D).
+- device: D1
+  quantity: Qc
+  value: 2.901e+4
+  unit: '1'
+  statistic: single
+  labels: [t27.9]
+  data_location: Fig. 2 caption
+  conditions: {temperature_mK: 1000}
+  notes: Effective coupling Q* of the Fig. 2b resonator on the 27.9 nm film.
+- device: D1
+  quantity: f_res
+  value: 98.1713
+  unit: GHz
+  statistic: single
+  labels: [t27.9]
+  data_location: Fig. 2b inset
+  conditions: {temperature_mK: 1000, photon_number: 0.8}
+  notes: Resonator of Fig. 2b, frequency printed under the S21 inset (linewidth marked 6 MHz).
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Custom helium-4 adsorption refrigerator
+  base_temperature_mK: 900
+  data_location: Appendix D, Fig. S3
+  details: Millimeter-wave transmission setup. Room-temperature multipliers (VNAx-WR10 for single tone, QMC-MX6-10F10LP for two
+    tone with a Sage STA-30-10-M2 attenuator and Quinstar QJR-W20R00 coupler) feed a 1 mm stainless steel and beryllium copper coax. Cable
+    and converter loss runs from 55.6 to 75.8 dB across W band (drawn as 60 +/- 15 dB). Two 2 inch stainless steel waveguides block radiation
+    from the 4 K plate. Output down-converted by a VDI MixAMC 296 mixer at 4 K and amplified outside by Minicircuits ZX60 stages with 179 and
+    300 MHz filters, drawn in Fig. S3. Keysight N5242A and N5183B.
+  lines:
+  - role: input
+    label: Single tone and two tone
+    stated_attenuation_dB: 60
+    details: Stated as 60 +/- 15 dB in Fig. S3, frequency-dependent. Room-temperature multiplier and coupler parts are in the setup details.
+    parts:
+    - {stage: not_stated, part: other, details: '1 mm stainless steel and BeCu coax to the 1 K stage, Mi-Wave 411 adapters at both ends'}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator, model: Millitech WBI-IO-REC00, details: Faraday isolator on the 1 K stage (the mxc stage stands in for the sample stage of this helium-4 fridge)}
+    - {stage: 4K, part: amplifier, gain_dB: 21, model: LNF-LNC65-115WB, details: TN about 28 K}
+    - {stage: 4K, part: isolator, model: Quinstar QIF-W00000, details: Faraday isolator}
+    - {stage: 4K, part: other, model: VDI MixAMC 296, details: Multiplier and mixer}
+    - {stage: 4K, part: amplifier, gain_dB: 11, details: 'IF amplifier after the mixer, drawn inside the 4 K box of Fig. S3'}
+pending_figures:
+- {figure: Fig. 2a, what: Tc and sheet inductance vs film thickness}
+- {figure: Fig. 2b, what: Qi vs photon number for the 27.9 nm resonator at 1 K with TLS fit (about 25 points and nonlinear-model triangles)}
+- {figure: Fig. 2c, what: Fitted low- and high-power Qi limits of every resonator grouped by film thickness (bars)}
+- {figure: Fig. 3b, what: Self-Kerr K vs wire width}
+- {figure: Fig. S4a, what: High-power Qi vs normalized temperature for four film thicknesses}
+- {figure: Fig. S5b, what: Qi low and high power limits vs kinetic loss parameter, including 30 nm e-beam evaporated Nb resonators}
+- {figure: Fig. S5c, what: Transmission and Qi vs power of an 18.7 nm, 4 um wide device at 95.15 GHz with Qi dropping near bifurcation}
+- {figure: Fig. S4c, what: Fractional frequency shift vs normalized temperature for the four Fig. S4a resonators}
+- {figure: Fig. 4b, what: Forward parametric conversion gain vs reduced pump frequency of a 95.1 GHz device at several pump powers}

@@ -1,0 +1,277 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wang2019quantum
+institution: Yale University
+key_variable: Quantum-limited microwave radiometry by qubit dephasing from a tunable antenna converted by a JPC
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org to work/w1 (sha256 ddb6638c, 21 pages, stamp arXiv:1909.12295v2),
+    main text with Table I and Supplementary Material with Table S1, page 10 (Fig. S1 wiring) rendered
+  source_version: arXiv:1909.12295v2
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle evaporation
+  freq_GHz_min: 4.6820
+  freq_GHz_max: 4.6820
+  n_devices: 1
+  notes: Transmon (Al/AlOx/Al junction with a pair of rectangular Al pads) in a 3D indium-plated copper readout cavity,
+    used as a detector of thermal photons converted from the antenna into the readout mode by a JPC. The ef transition is
+    at 4.4487 GHz. The inherent dephasing rate (3 +/- 0.3)e4 per second, attributed to residual photons, gives a readout-mode
+    thermal population of (7 +/- 0.7)e-3 (no vocabulary entry). The Ramsey decoherence rate is (4 +/- 0.3)e4 per second.
+    Single-shot readout fidelity above 0.95 with a SNAIL parametric amplifier at 14 dB gain. The radiometric results
+    (system noise, external-bath and antenna temperatures, Table I) are not coherence data and are not stored.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_port: reflection
+    drive_line: readout_cavity_port
+    details: Qubit pulses and readout share the cQED input line into the cavity through a cavity-to-SMA coupler with an
+      Eccosorb filter inside the shield. The JPC idler resonator and the SPA are tuned to the readout cavity.
+    data_location: Supplementary Sec. I, Fig. S1, Table S1
+  fabrication:
+    data_location: Supplementary Sec. I
+    substrate:
+      material: sapphire
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: Junction defined by bridge-free electron-beam lithography and made by double-angle evaporation. Oxidation
+        not stated.
+    packaging:
+      enclosure: 3D indium-plated copper cavity
+      enclosure_material: other
+      magnetic_shield: true
+      ir_shielding: true
+      details: Cavity in an Amumetal 4K mu-metal shield on the 15 mK mixing chamber, with homemade Eccosorb filters on the
+        input and output lines and on the cavity coupler.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: NbN
+  substrate: sapphire
+  freq_GHz_min: 10.4
+  freq_GHz_max: 10.7
+  n_devices: 1
+  notes: Frequency-tunable antenna, a NbN LC resonator whose circular inductor arm has square holes so that a perpendicular
+    field of about 1 mT raises its kinetic inductance and lowers the frequency from 10.7 to 10.4 GHz (hysteresis about 30
+    kHz). It sits on a copper variable-temperature stage weakly linked to the still (1.03 K with the heater off, up to 2.2
+    K). The ratio gamma = kappa_i/kappa is about 0.3.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: inductive
+    port: reflection
+    details: NbN LC resonator inductively coupled to a NbTi superconducting transmission line, measured in reflection
+      through circulators.
+    data_location: Supplementary Sec. II, Fig. S2
+  fabrication:
+    data_location: Supplementary Sec. II
+    substrate:
+      material: sapphire
+    base_film:
+      material: NbN
+      details: Deposition not described.
+measurements:
+- device: D1
+  quantity: T1
+  value: 71
+  unit: us
+  statistic: single
+  uncertainty: 2
+  data_location: Supplementary Table S1
+  conditions: {temperature_mK: 15, freq_GHz: 4.6820}
+- device: D1
+  quantity: T2R
+  value: 24
+  unit: us
+  statistic: single
+  uncertainty: 2
+  data_location: Supplementary Table S1
+  conditions: {temperature_mK: 15, freq_GHz: 4.6820}
+- device: D1
+  quantity: T2E
+  value: 27
+  unit: us
+  statistic: single
+  uncertainty: 2
+  data_location: Supplementary Table S1
+  conditions: {temperature_mK: 15, freq_GHz: 4.6820}
+- device: D1
+  quantity: f01
+  value: 4.6820
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table S1
+- device: D1
+  quantity: P_excited
+  value: 3
+  unit: percent
+  statistic: single
+  uncertainty: 0.2
+  data_location: Supplementary Table S1
+  notes: Excited-state population without drives, printed as 0.03 +/- 0.002.
+- device: D1
+  quantity: two_chi
+  value: 3.1
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table S1, Eq. (S12)
+  notes: Printed as chi/2pi, with the readout frequencies f_r +/- chi/4pi for the two qubit states, so chi is the full shift.
+- device: D1
+  quantity: f_readout
+  value: 7.6011
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table S1
+- device: D1
+  quantity: kappa
+  value: 0.83
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table S1
+- device: D1
+  quantity: kappa_int
+  value: 0.06
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table S1
+- device: D1
+  quantity: kappa_ext
+  value: 0.77
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table S1
+- device: D2
+  quantity: f_res
+  value: 10.48
+  unit: GHz
+  statistic: min
+  data_location: Supplementary Table S1
+  notes: Range of antenna frequencies used, 10.48 to 10.52 GHz.
+- device: D2
+  quantity: f_res
+  value: 10.52
+  unit: GHz
+  statistic: max
+  data_location: Supplementary Table S1
+- device: D2
+  quantity: kappa_int
+  value: 0.10
+  unit: MHz
+  statistic: min
+  data_location: Supplementary Table S1
+  notes: Internal loss rate range 0.10 to 0.14 MHz over the antenna frequencies used.
+- device: D2
+  quantity: kappa_int
+  value: 0.14
+  unit: MHz
+  statistic: max
+  data_location: Supplementary Table S1
+- device: D2
+  quantity: kappa_ext
+  value: 0.26
+  unit: MHz
+  statistic: min
+  data_location: Supplementary Table S1
+  notes: Coupling rate range 0.26 to 0.30 MHz.
+- device: D2
+  quantity: kappa_ext
+  value: 0.30
+  unit: MHz
+  statistic: max
+  data_location: Supplementary Table S1
+- device: D2
+  quantity: kappa_int
+  value: 0.12
+  unit: MHz
+  statistic: single
+  data_location: Fig. S3(b) caption
+  conditions: {freq_GHz: 10.4961}
+  notes: Antenna reflection at a coil current of 48.765 mA, with kappa_c 0.27 MHz and gamma 0.31. The antenna stage was at
+    about 1.03 K.
+- device: D2
+  quantity: kappa_ext
+  value: 0.27
+  unit: MHz
+  statistic: single
+  data_location: Fig. S3(b) caption
+  conditions: {freq_GHz: 10.4961}
+pending_figures:
+- {figure: Fig. 2(c), what: Qubit-dephasing spectra (readout-mode thermal population against antenna frequency)}
+- {figure: Fig. 3, what: Classical radiometry of radiative cooling and heating of the antenna}
+- {figure: Fig. 4(b-c), what: Slopes and intercepts of the dephasing spectra against variable-stage temperature with the noise model}
+- {figure: Fig. S3, what: Antenna frequency and coupling rates against coil current}
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 15
+  shielding: [mu_metal, superconducting_shield, ir_shield]
+  data_location: Supplementary Sec. I, Fig. S1
+  details: Stages 3.5 K (stored as 4K), 0.9 K still, 0.1 K (cold plate) and 15 mK mixing chamber. The antenna sits on a
+    still-linked variable-temperature stage, and the last 30 dB attenuator of the probe input sits on a copper stage at the
+    mixing chamber. The antenna output reaches the JPC, which converts it into the readout cavity band, through
+    superconducting NbTi coax. JPC and SPA sit in aluminum cans inside mu-metal shields with DC flux coils. Filters
+    drawn on the output lines are taken as low-pass, reviewer check.
+  lines:
+  - role: other
+    label: Probe in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 30, details: On the mixing-chamber variable-temperature stage}
+    - {stage: mxc, part: circulator}
+  - role: input
+    label: cQED in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: circulator}
+    - {stage: sample, part: ir_filter, model: Eccosorb}
+  - role: pump
+    label: JPC pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+  - role: pump
+    label: SPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+  - role: output
+    label: Probe out
+    parts:
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: 4K, part: hemt}
+  - role: output
+    label: cQED out
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: jpa, gain_dB: 14, details: SNAIL parametric amplifier}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}

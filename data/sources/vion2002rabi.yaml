@@ -1,0 +1,89 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: vion2002rabi
+institution: CEA-Saclay
+key_variable: Quantronium at its optimal point, Rabi, Ramsey and spin-echo control with switching-junction readout
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org to work/w1 (sha256 cde343a4, 8 pages, stamp arXiv:cond-mat/0209315v1),
+    full text and Figs. 1 to 7; no supplement
+  source_version: arXiv:cond-mat/0209315v1
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al (only aluminum shadow-mask evaporation is stated)
+  freq_GHz_min: 16.4635
+  freq_GHz_max: 16.4635
+  n_devices: 1
+  notes: One quantronium, a Cooper pair box island between two small junctions in a loop closed by a large readout
+    junction (EJ0 about 20 EJ) shunted by an external 1 pF microwave capacitor. Stored as type other because the device
+    vocabulary has no charge qubit or quantronium type, as in vion2002manipulating (which reports the same circuit
+    concept, possibly the same sample, the paper does not say). Operated at the optimal point Ng = 0.5, zero reduced flux
+    and zero bias current. Spectroscopy fits give a reduced critical current i0 = 18.1 nA and EJ/ECP = 1.27, where ECP is
+    the Cooper-pair charging energy (2e)^2/2(Cg + Cj), so the ratio is not stored as EJ_EC. The large junction has
+    I0 = 0.77 uA and a plasma frequency of about 8 GHz. The optimal-point line has a 0.8 MHz FWHM, which the paper turns
+    into a line quality factor of 2e4, and it quotes a coherence quality factor Q_phi of 2.5e4. Neither is the vocabulary
+    Q (2 pi f T1), so both are left out. Readout efficiency was 0.6 against an expected 0.95 (no vocabulary entry), which
+    the authors trace to incomplete thermalization of the last bias-line filter. Linewidth slopes against gate charge
+    and phase correspond to rms deviations of 0.004 in Ng and 0.002 in delta/2pi. Oscillation contrast was three to four
+    times below the expected value. The gate line carries the microwave drive and a coil supplies the loop flux. No
+    qubit block is given because type other does not take one.
+  fabrication:
+    data_location: Main text p. 3 (sample description paragraph), Fig. 1 right
+    junction:
+      lithography: ebeam
+      deposition: other
+      details: Standard technique of aluminum evaporation through a shadow mask defined by e-beam lithography (evaporator
+        type, bridge geometry and oxidation not stated). The substrate is not stated.
+    packaging:
+      details: Sample and the last filtering stage anchored to the mixing chamber of a dilution refrigerator with 15 mK
+        base temperature. External 1 pF microwave capacitor across the large junction.
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.8
+  unit: us
+  statistic: single
+  data_location: Main text p. 4, Fig. 4 and caption
+  conditions: {temperature_mK: 15, freq_GHz: 16.4635}
+  notes: Exponential fit of the switching probability against the delay after a continuous excitation at the line centre,
+    at the optimal working point. A crude lumped model of the bias circuitry alone predicts about 10 us.
+- device: D1
+  quantity: T2R
+  value: 0.5
+  unit: us
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 6, Fig. 6 caption
+  conditions: {temperature_mK: 15, freq_GHz: 16.4635}
+  notes: The paper's T_phi, decay of an exponentially damped sinusoid fitted to Ramsey fringes at 20.6 MHz detuning at the
+    optimal point (caption 0.5 us, text about 0.5 us), acquired over 5 min.
+- device: D1
+  quantity: T2R
+  value: 30
+  unit: ns
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 7 caption (top panel)
+  conditions: {flux_Phi0: 0}
+  notes: Ramsey fringe decay away from the optimal point, at Ng = 0.52 and zero flux with 41 MHz detuning. Spin echoes at
+    this bias revive fringes up to a sequence length of about 1 us, but no echo time is fitted.
+- device: D1
+  quantity: f01
+  value: 16463.5
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Fig. 3 caption (right panel)
+  conditions: {temperature_mK: 15, flux_Phi0: sweet_spot}
+  notes: Centre of a Lorentzian fit to the line at the optimal working point (Ng = 0.5, zero flux), FWHM 0.8 MHz. The text
+    gives about 16.5 GHz.
+pending_figures:
+- {figure: Fig. 3, what: "Transition frequency and linewidth against gate charge at zero flux and against flux at Ng = 0.5, with the line shape at the optimal point"}
+- {figure: Fig. 4, what: Switching probability against delay after excitation (T1 decay)}
+- {figure: Fig. 5, what: Rabi oscillations for four drive amplitudes and Rabi frequency against drive amplitude}
+- {figure: Fig. 6, what: Ramsey fringes at the optimal point}
+- {figure: Fig. 7, what: Ramsey fringes at Ng = 0.52 and spin-echo signals for sequence lengths 0.39 to 1.19 us}

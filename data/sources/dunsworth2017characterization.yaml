@@ -1,0 +1,138 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: dunsworth2017characterization
+institution: University of California, Santa Barbara, with Google
+key_variable: Junction-electrode lift-off sites with an aggressive ion mill versus the bandage process, on resonators and Xmon qubits on Si
+curation:
+  source_read: arXiv v1 PDF downloaded from arXiv (sha256 3d4ae582), main text and supplementary material (9 pages, supplement Fig. 3 table checked)
+  source_version: arXiv:1706.00879v1
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si(100)
+  freq_GHz_min: 5.5
+  freq_GHz_max: 6.0
+  notes: Ten hanging quarter-wave Al CPW resonators per chip (w = g = 24 um) with 0 to 7 junction-electrode lift-off sites
+    added at the open end (each adds about 1 percent of the resonator capacitance). Bare resonators and resonators with
+    only base-wire hooks keep their Qi. With ion-milled lift-off electrodes the low-power loss rises linearly by 7.91e-7
+    per site, and with the bandage process by 5.35e-8 per site (Supplement Fig. 1, averages over at least 4 resonators on
+    two chips), with no vocabulary quantity for loss per site. Resonators with a single site vary by more than a factor
+    of two between neighbours, attributed to individual TLS.
+  sub_devices:
+  - {label: bare, notes: 'No lift-off sites'}
+  - {label: hooks, notes: 'Base-wire hooks only, no lift-off metal'}
+  - {label: ion_milled_sites, notes: '1 to 7 lift-off sites deposited after an in-situ ion mill that also hits the substrate'}
+  - {label: bandaged_4_sites, notes: '4 lift-off sites made with the wiring plus bandage process'}
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 10
+    center_width_um: 24
+    gap_um: 24
+    data_location: p. 2 and Fig. 1a
+  fabrication: &fab
+    data_location: p. 2-3 and supplementary material
+    facility: UCSB Nanofabrication Facility
+    substrate:
+      material: si
+      orientation: (100)
+      grade: intrinsic
+      resistivity_kohm_cm: 10
+      preparation: [solvent_clean, piranha, boe]
+      details: Sonication in acetone and isopropanol, DI rinse, heated piranha, DI rinse, buffered HF, nitrogen dry and immediate loading.
+    base_film: {material: Al, deposition: ebeam_evaporation, thickness_nm: 100, details: High-vacuum e-beam deposition tool.}
+    patterning:
+      lithography: contact_optical
+      etch: wet
+      details: Optical lithography (the paper does not say contact or stepper), with the Al wet etched by the AZ 300 MIF developer
+        during development.
+    junction:
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      details: Ion-milled process, EBL lift-off with an in-situ 400 V, 0.8 mA/cm2 Ar mill to remove the native AlOx, then Al at
+        normal incidence (about 300 nm gap between the mock electrodes, no junction). Bandage process, the electrodes are first
+        deposited with a downstream oxygen descum and no mill, then a second EBL (or optical) lift-off exposes only metal,
+        which is milled before the bandage Al so the substrate stays covered by resist.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si(100)
+  freq_GHz_min: 3.0
+  freq_GHz_max: 6.0
+  notes: Xmon qubits on Si with cross-capacitor CPW dimensions w = g = 24 um, made with the ion-milled or the bandaged
+    junction-electrode process. The bandage process raises the average effective qubit Q (2 pi f T1) by about a factor of
+    5, matching the resonators with 4 sites, which have a similar lift-off participation. TLS holes remain in the bandaged
+    qubit spectrum.
+  sub_devices:
+  - {label: ion_milled}
+  - {label: bandage}
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    readout_coupling: capacitive
+    flux_bias: on_chip_line
+    details: Xmon capacitively coupled to a readout resonator and inductively coupled to a SQUID bias line (Fig. 4a).
+    data_location: Fig. 4a caption and p. 1-2
+  fabrication:
+    <<: *fab
+    junction:
+      stack: Al/AlOx/Al
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      bandage: true
+      details: Shadow-evaporated sub-micron Al/AlOx/Al junctions in a SQUID, connected to the base wiring either by a direct
+        ion-milled lift-off (sub-device ion_milled) or by the bandage process (sub-device bandage).
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  notes: Supplement test of resonators whose entire centre trace is lifted off after the strong ion mill, against etched
+    witnesses (w 15 um, g 10 um). The base Al was e-beam deposited in a UHV MBE system (base pressure 6e-10 Torr) after
+    heating the HF-dipped wafer to about 900 C. HRTEM shows an interfacial layer of about 3.9 nm under the lifted-off trace.
+    The supplement table also lists sapphire values (etched 6e5, lift-off 3e5) without saying they were measured here,
+    so they are not stored.
+  sub_devices:
+  - {label: etched}
+  - {label: liftoff_center_trace}
+  resonator: {kind: cpw_quarter_wave, center_width_um: 15, gap_um: 10, data_location: Supplement Section III and Fig. 3}
+  fabrication:
+    data_location: Supplement Section III
+    substrate: {material: si, preparation: [hf_dip, anneal], anneal_C: 900}
+    base_film: {material: Al, deposition: ebeam_evaporation, thickness_nm: 100, base_pressure_torr: 6.0e-10}
+    patterning: {lithography: contact_optical, etch: other, details: Photolithography and a dry etch (chemistry not given).}
+measurements:
+- {device: D1, quantity: Qi_SP, value: 2.0e+6, unit: '1', statistic: min, labels: [bare], data_location: p. 2, conditions: {photon_number: 1,
+    temperature_mK: 50}, notes: Device-to-device range of low-power Qi of bare resonators, 2 to 3 million.}
+- {device: D1, quantity: Qi_SP, value: 3.0e+6, unit: '1', statistic: max, labels: [bare], data_location: p. 2, conditions: {photon_number: 1,
+    temperature_mK: 50}}
+- {device: D1, quantity: Qi_SP, value: 1.0e+6, unit: '1', statistic: typical, qualifier: '~', labels: [bandaged_4_sites], data_location: p. 3,
+    conditions: {photon_number: 1, temperature_mK: 50}, notes: About five times the ion-milled 4-site value.}
+- {device: D2, quantity: T1, value: 49.4, unit: us, statistic: mean, labels: [bandage], data_location: Supplement Section II, notes: Average
+    T1 of the bandaged-junction qubit over frequency (Supplement Fig. 2).}
+- {device: D2, quantity: T1, value: 9.5, unit: us, statistic: mean, labels: [ion_milled], data_location: Supplement Section II, notes: Average
+    T1 of the ion-milled-substrate qubit.}
+- {device: D3, quantity: Qi_SP, value: 2.0e+6, unit: '1', statistic: single, labels: [etched], data_location: Supplement Fig. 3 table, conditions: {
+    photon_number: 1}, notes: Single-photon Qi of etched witnesses on silicon.}
+- {device: D3, quantity: Qi_SP, value: 2.0e+5, unit: '1', statistic: single, labels: [liftoff_center_trace], data_location: Supplement Fig. 3 table,
+    conditions: {photon_number: 1}}
+- {device: D3, quantity: tan_delta, value: 7.0e-3, unit: '1', statistic: fit_parameter, qualifier: '~', labels: [liftoff_center_trace], data_location: p. 3
+    and Supplement Section III, notes: Intrinsic TLS loss tangent of the 3.9 nm interfacial layer from 2D simulation, permittivity 11.6, assuming all excess loss is at the substrate-metal interface.}
+pending_figures:
+- {figure: Fig. 2, what: Qi against photon number for resonators with 0 to 7 lift-off sites and hooks}
+- {figure: Fig. 4c, what: Effective qubit Q (2 pi f T1) against frequency for ion-milled and bandaged Xmons}
+- {figure: Fig. 4d, what: Qi against photon number for bare, ion-milled and bandaged 4-site resonators}
+- {figure: Supplement Fig. 1, what: Low-power loss against number of electrode sites for both processes}
+- {figure: Supplement Fig. 2, what: Qubit T1 against frequency for both junction processes}
+- {figure: Supplement Fig. 3e, what: Qi against photon number of lift-off centre-trace resonators and etched witnesses}

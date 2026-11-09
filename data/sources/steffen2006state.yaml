@@ -1,0 +1,75 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: steffen2006state
+institution: University of California, Santa Barbara
+key_variable: Small-area (about 1 um2) junction shunted by a SiNx capacitor instead of a large self-capacitance junction, to cut
+  junction TLS in a phase qubit
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 7ad6d56c, 5 pages, stamp arXiv:cond-mat/0602432v1), full text
+  source_version: arXiv:cond-mat/0602432v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  notes: Capacitively shunted phase qubit (device type other for lack of a phase qubit type). A junction of about 1 um2 with
+    50 fF self-capacitance is shunted by an about 3600 um2 SiNx capacitor of 800 fF and biased through a 720 pH inductor;
+    qubit frequency about 6 GHz. Spectroscopy shows about ten times fewer TLS splittings than the conventional single-element
+    design, with similar sizes (Fig. 2). Measurement fidelity close to 90% (about 40% better than the old design), Rabi
+    visibility about 85% with a 12.5 ns Rabi period. The authors expect T1 of about 170 ns from the SiNx loss tangent of
+    1.5e-4 measured earlier, close to the measured value. State tomography with a custom IQ pulse sequencer.
+  fabrication:
+    data_location: Main text p. 2, Fig. 1, Acknowledgments
+    facility: UCSB and Cornell Nanofabrication Facilities
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+      method: other
+      lithography: other
+      ion_clean: true
+      oxidation: Thermal oxidation of the Al base electrode after an Ar ion-mill clean
+      details: Junction defined by optical lithography and a reactive ion etch in an Ar/Cl plasma, area about 1 um2. The kind of
+        optical lithography is not stated, so lithography is other.
+    notes: Shunt capacitor dielectric is silicon nitride.
+measurements:
+- device: D1
+  quantity: T1
+  value: 110
+  unit: ns
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 3, Fig. 3c caption
+  conditions: {freq_GHz: 6}
+  notes: Qubit frequency stated as about 6 GHz.
+- device: D1
+  quantity: T2R
+  value: 90
+  unit: ns
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 3b caption
+  notes: T2* from non-exponential Ramsey fringes.
+- device: D1
+  quantity: T2E
+  value: 160
+  unit: ns
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 3c caption
+- device: D1
+  quantity: f01
+  value: 6
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 3
+pending_figures:
+- {figure: Fig. 2, what: Qubit frequency against bias for the conventional and shunted designs with TLS splittings}
+- {figure: Fig. 3, what: 'Rabi oscillations, Ramsey fringes, spin echo and T1 decay'}
+- {figure: Fig. 5, what: State tomography probability maps}

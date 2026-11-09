@@ -1,0 +1,199 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: frattini2022observation
+institution: Yale University
+key_variable: Squeezed Kerr oscillator (Kerr-cat qubit) in a two-SNAIL transmon with low Kerr, coherent-state lifetime vs squeezing amplitude
+curation:
+  source_read: arXiv v1 full text and Supplementary sections A to G (30 pages), copy 2209.03934v1.pdf (sha256 19216da4) left by an
+    earlier worker in the scratchpad and copied to the worker scratch folder, because library.py path lists nothing (the lab share
+    is not mounted). The arXiv title (The squeezed Kerr oscillator, spectral kissing and phase-flip robustness) differs from the
+    published title in the bib entry. Table II read from the text layer.
+  source_version: arXiv:2209.03934v1
+  tier: B
+  curated_by: Claude (intake labs resume 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: SNAIL-transmon (array of two SNAILs shunted by capacitor pads) on a sapphire chip in a 3D coaxline-style package
+  substrate: sapphire
+  freq_GHz_min: 6.079
+  freq_GHz_max: 6.079
+  n_devices: 1
+  notes: The addressed oscillator, operated at flux 0.33 flux quanta, where the paper drives it at twice its frequency to make the
+    squeezed Kerr oscillator. Table II gives its self-Kerr K/2pi as 320 kHz (no vocabulary quantity), a SNAIL asymmetry of 0.1 and
+    single-junction inductances of 0.6 nH (large) and 6 nH (small) from room-temperature resistance, a designed cubic nonlinearity
+    of about 10 MHz, frequencies 6.668 GHz at zero flux and 5.815 GHz at half flux, a Purcell filter at 8.703 GHz with 25 MHz
+    linewidth, a simulated readout cross-Kerr of about 10 kHz, and a lowest box mode at 12.46 GHz. The main text quotes a target
+    frequency of 6.3 GHz. Kerr-cat lifetimes have no Q-Vault quantity and are kept in the notes of device D3. The fridge base temperature is close to 30 mK (Supplementary Section G1), and no wiring is drawn, so no setup is stored.
+  qubit:
+    tunability: flux_tunable
+    junction_config: other
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: cavity_port
+    flux_bias: global_coil
+    coupler: direct_capacitive
+    details: Two SNAILs in series form the nonlinear element, with the capacitor pads offset from the array axis to couple to the
+      on-chip readout resonator. Each chip carries the SNAIL-transmon, a readout resonator and a Purcell filter. A beryllium copper
+      pin sets the readout port, and a second weakly coupled pin carries all drives. Each SNAIL-transmon is flux biased by its own
+      small coil in a counterbored hole of the copper bottom piece (crosstalk about 1e-2). Readout is a parametrically activated
+      beamsplitter to the readout resonator (cat-quadrature readout), not dispersive readout. The second chip's SNAIL-transmon is
+      a capacitively coupled spectator (device D2).
+    data_location: Fig. 1A-C and caption, Supplementary Section C, Table II
+  fabrication:
+    data_location: Fig. 1A caption, Supplementary Section C
+    substrate:
+      material: sapphire
+    packaging:
+      enclosure: Two tall, narrow rectangular waveguide cavities in a half aluminum, half copper package with a seam (coaxline
+        architecture), joined by an aperture
+      enclosure_material: other
+      details: Each sapphire chip is clamped to two copper posts with beryllium copper clips. The copper bottom piece lets the flux
+        of the bias coils reach the SNAIL loops. No chip fabrication recipe is given.
+- id: D2
+  type: transmon
+  architecture: Spectator SNAIL-transmon on the second sapphire chip of the same package
+  substrate: sapphire
+  freq_GHz_min: 6.302
+  freq_GHz_max: 6.302
+  n_devices: 1
+  notes: Not driven in this work. Table II gives its self-Kerr as 2.8 MHz, a spectator Purcell filter at 8.890 GHz with 14 MHz
+    linewidth, a simulated cross-Kerr to the oscillator of about 0.03 MHz and a lowest spectator box mode at 12.78 GHz.
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    flux_bias: global_coil
+    coupler: direct_capacitive
+    data_location: Fig. 1A caption, Supplementary Section C, Table II
+- id: D3
+  type: other
+  architecture: Kerr-cat qubit in the ground manifold of the squeezed Kerr oscillator of D1
+  n_devices: 1
+  notes: Lifetimes of the Kerr-cat qubit, which have no vocabulary quantity. At squeezing epsilon2/K = 10.7 the coherent-state
+    (phase-flip) time T_X is 485 +/- 1 us under repeated QND readout and 482 +/- 4 us in free decay (Fig. 2). At epsilon2/K = 1.85
+    and zero detuning T_+X = 101 +/- 4 us, T_-X = 103 +/- 4 us, T_+Y = 5.9 +/- 0.2 us, T_-Y = 6.5 +/- 0.2 us, T_+Z = 6.1 +/- 0.1 us,
+    T_-Z = 6.2 +/- 0.4 us, an autonomous error-correction gain of 2.8 over the Fock qubit (Fig. 4C,D). At epsilon2/K near 10 T_X
+    is about 500 us and T_YZ about 1 us. With detuning -4.5 MHz and epsilon2/K = 8.9 (mean photon number 15) T_X = 1.102 +/- 0.008
+    ms and T_YZ = 0.76 +/- 0.08 us (Fig. 4E,F). The coherent-state lifetime plateaus near 250 us for small cats and rises in steps
+    with squeezing (Fig. 3D). Models use a white dephasing rate of 500 per s and thermal population about 0.05.
+measurements:
+- device: D1
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: reported
+  uncertainty: 3
+  data_location: Main text p. 2, Table II
+  conditions: {freq_GHz: 6.079, flux_Phi0: 0.33}
+  notes: Undriven single-photon decay time, measured with fluorescence readout.
+- device: D1
+  quantity: T2R
+  value: 2.17
+  unit: us
+  statistic: reported
+  uncertainty: 0.5
+  data_location: Main text p. 2, Table II
+  conditions: {freq_GHz: 6.079, flux_Phi0: 0.33}
+  notes: Ramsey T2* with fluorescence readout.
+- device: D1
+  quantity: T2E
+  value: 13
+  unit: us
+  statistic: reported
+  data_location: Table II
+  conditions: {freq_GHz: 6.079, flux_Phi0: 0.33}
+  notes: Hahn echo with fluorescence readout.
+- device: D1
+  quantity: f01
+  value: 6.079
+  unit: GHz
+  statistic: reported
+  data_location: Table II
+  conditions: {flux_Phi0: 0.33}
+- device: D1
+  quantity: EC
+  value: 60
+  unit: MHz
+  statistic: reported
+  data_location: Table II
+  notes: Oscillator dipole capacitance energy from design simulation (HFSS), not measured.
+- device: D1
+  quantity: f_readout
+  value: 8.506
+  unit: GHz
+  statistic: reported
+  data_location: Table II, main text p. 2
+- device: D1
+  quantity: kappa
+  value: 0.40
+  unit: MHz
+  statistic: reported
+  data_location: Table II, main text p. 2
+  notes: Readout resonator linewidth from a direct reflection measurement.
+- device: D1
+  quantity: kappa_int
+  value: 0.04
+  unit: MHz
+  statistic: bound
+  qualifier: '<'
+  data_location: Table II
+  notes: Readout resonator internal linewidth bound.
+- device: D1
+  quantity: readout_error
+  value: 0.46
+  unit: percent
+  statistic: reported
+  data_location: Fig. 2A caption
+  notes: Kerr-cat cat-quadrature readout infidelity with a fair threshold, at epsilon2/K about 10.7, so a readout of the coherent
+    states of D3 through D1's readout resonator.
+- device: D1
+  quantity: g_qq
+  value: 9.4
+  unit: MHz
+  statistic: reported
+  data_location: Table II
+  notes: Capacitive coupling between the oscillator and the spectator SNAIL-transmon (D2), from the avoided crossing vs flux.
+- device: D2
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: reported
+  data_location: Table II
+  conditions: {freq_GHz: 6.302, flux_Phi0: 0.33}
+- device: D2
+  quantity: T2R
+  value: 2
+  unit: us
+  statistic: reported
+  data_location: Table II
+  conditions: {freq_GHz: 6.302, flux_Phi0: 0.33}
+- device: D2
+  quantity: f01
+  value: 6.302
+  unit: GHz
+  statistic: reported
+  data_location: Table II
+  conditions: {flux_Phi0: 0.33}
+- device: D2
+  quantity: f_readout
+  value: 8.775
+  unit: GHz
+  statistic: reported
+  data_location: Table II
+- device: D2
+  quantity: kappa
+  value: 0.58
+  unit: MHz
+  statistic: reported
+  data_location: Table II
+pending_figures:
+- {figure: Fig. 3D, what: Coherent-state lifetime T_X vs squeezing amplitude showing the staircase}
+- {figure: Fig. 3E, what: Cat-state lifetime T_YZ vs squeezing amplitude with the T1/2n prediction}
+- {figure: Fig. 3A-C, what: Spectroscopy of excited levels vs squeezing amplitude and probe frequency}
+- {figure: Fig. S8, what: Simulated coherent-state lifetime vs squeezing for several temperatures and dephasing rates}

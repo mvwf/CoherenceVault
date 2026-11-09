@@ -1,0 +1,293 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wang2018cavity
+institution: Yale University
+key_variable: Dissipative brass or copper cavity attenuator in front of a 3D transmon readout cavity to remove thermal photons
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org to work/w1 (sha256 86df0ff1, 8 pages, stamp arXiv:1807.04849v1),
+    full text with Tables I to III
+  source_version: arXiv:1807.04849v1
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  freq_GHz_min: 4.75
+  freq_GHz_max: 5.09
+  n_devices: 2
+  notes: Two transmons (A and B), each in an aluminum readout cavity whose only port is coupled through an aperture to a
+    cavity attenuator, so the qubit is read out in reflection through the hybridized mode with the larger aluminum
+    participation (79 percent for the brass case, 7.573 GHz, internal to external dissipation about 6 to 1). Sub-devices
+    are the measurement configurations of Table III and Figs. 5 and 6. The headline ratios T2e/2T1 at 25 mK are 0.72 +/-
+    0.12 without attenuator, 0.75 +/- 0.06 with the lossless Al filter, 0.98 (+0.02/-0.08) with the brass attenuator and
+    1.00 (+0.00/-0.12) with the copper attenuator, and 0.86 +/- 0.09 in the copper control with an added coax port (no
+    vocabulary entry for the ratio). The readout-mode thermal populations from Table III are at most 4e-3, 1e-3, 4e-4 and
+    2e-4 for the same four configurations (mode temperatures at most 65, 55, 46 and 44 mK), and the noise-injection
+    method gives 2 (+3/-2) e-4 for A and 2 (+4/-2) e-4 for B with copper attenuators (no vocabulary entry for a cavity
+    thermal population). Pure dephasing time Tphi is about 0.3 ms without attenuator and averages near 10 ms with the
+    attenuators. The transmon materials and fabrication are not described.
+  sub_devices:
+  - {label: A-none, physical: A, attributes: {packaging: no cavity attenuator}}
+  - {label: A-Al, physical: A, attributes: {packaging: 75 um gap aluminum cavity filter (lossless control)}}
+  - {label: A-brass, physical: A, attributes: {packaging: 300 um gap brass cavity attenuator}}
+  - {label: A-Cu, physical: A, attributes: {packaging: 75 um gap copper cavity attenuator}}
+  - {label: A-Cu-coax, physical: A, attributes: {packaging: '75 um gap copper cavity attenuator plus a weakly coupled copper coax port on the readout cavity'}}
+  - {label: B-brass, physical: B, attributes: {packaging: 300 um gap brass cavity attenuator}}
+  - {label: B-Cu, physical: B, attributes: {packaging: 125 um gap copper cavity attenuator}}
+  qubit:
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_port: reflection
+    drive_line: readout_cavity_port
+    details: Aluminum readout cavity with a single coupling aperture to the cavity attenuator, which connects to the lines
+      through a coaxial cable coupler. Qubit control and readout share that port, so control pulses are mostly filtered.
+    data_location: Sec. III, Fig. 3
+  fabrication:
+    data_location: Sec. III, Fig. 3
+    packaging:
+      enclosure: Aluminum readout cavity coupled through an aperture to a cavity attenuator
+      enclosure_material: al
+      details: Setup anchored to the base stage of a dilution refrigerator, measured from 13 to 120 mK. Transmon chip
+        materials and process not stated.
+- id: D2
+  type: cavity_3d
+  architecture: Seamless thin rectangular cavity cut by wire EDM in a single block
+  base_metal: brass or OFHC copper (Al for the control filter)
+  freq_GHz_min: 7.52
+  freq_GHz_max: 7.79
+  n_devices: 3
+  notes: Cavity attenuators made from a section of dissipative waveguide, a single block with WR-102 outer dimensions and
+    a thin gap (0.3 mm for brass) that sets the internal loss, the 22 mm long dimension setting the mode frequency. A
+    cylindrical hole in the middle starts the EDM cut. Couplers on both sides give kappa_c about kappa_i/10, so the brass
+    device shows a 14 dB insertion loss at room temperature. The block reached 15 mK by 60Co nuclear orientation
+    thermometry. Cooling lowers kappa_i by about 20 percent for brass and three times for copper, the copper value limited
+    by the anomalous skin effect. Copper dissipation is limited by the thinnest EDM wire available.
+  sub_devices:
+  - {label: brass-300, attributes: {packaging: brass, mode_freq_GHz: 7.67}}
+  - {label: Cu-75, attributes: {packaging: OFHC copper, mode_freq_GHz: 7.79}}
+  - {label: Cu-125, attributes: {packaging: OFHC copper, mode_freq_GHz: 7.75}}
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: waveguide_mode
+    port: inline_transmission
+    details: Two-port thin rectangular cavity with waveguide couplers on both sides, undercoupled (kappa_c about kappa_i/10).
+      Gap 300 um (brass), 75 um and 125 um (copper).
+    data_location: Sec. II, Fig. 2, Table I
+  fabrication:
+    data_location: Sec. II, Fig. 2
+    base_film:
+      material: brass or OFHC copper
+      details: Bulk block, no film. Machined by wire electrical discharge machining (Advanced Research Corporation) as a
+        single seamless piece.
+    packaging:
+      details: Thermalized directly to the mixing chamber through copper braids.
+measurements:
+- device: D1
+  quantity: f01
+  value: 4.75
+  unit: GHz
+  statistic: reported
+  labels: [A-none, A-Al, A-brass, A-Cu, A-Cu-coax]
+  data_location: Table II
+- device: D1
+  quantity: anharmonicity
+  value: -0.25
+  unit: GHz
+  statistic: reported
+  labels: [A-none, A-Al, A-brass, A-Cu, A-Cu-coax]
+  data_location: Table II
+  notes: Table II defines alpha = fge - fef = 0.25 GHz, so f12 - f01 is -0.25 GHz.
+- device: D1
+  quantity: f01
+  value: 5.09
+  unit: GHz
+  statistic: reported
+  labels: [B-brass, B-Cu]
+  data_location: Table II
+- device: D1
+  quantity: anharmonicity
+  value: -0.25
+  unit: GHz
+  statistic: reported
+  labels: [B-brass, B-Cu]
+  data_location: Table II
+  notes: Defined as fge - fef = 0.25 GHz in the table.
+- device: D1
+  quantity: T2E
+  value: 220
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  labels: [A-brass, A-Cu]
+  data_location: Sec. III, Fig. 4b
+  notes: Hahn echo of transmon A at base temperature can exceed 220 us with cavity attenuators, more than twice the value
+    without. Each Fig. 4 point averages ten measurements over about one hour.
+- device: D1
+  quantity: T2R
+  value: 28
+  unit: us
+  statistic: min
+  labels: [A-none]
+  data_location: Sec. III
+  notes: Ramsey range 28 to 35 us without attenuator (data not shown).
+- device: D1
+  quantity: T2R
+  value: 35
+  unit: us
+  statistic: max
+  labels: [A-none]
+  data_location: Sec. III
+- device: D1
+  quantity: T2R
+  value: 41
+  unit: us
+  statistic: min
+  labels: [A-brass]
+  data_location: Sec. III
+  notes: Ramsey range 41 to 43 us with the brass attenuator.
+- device: D1
+  quantity: T2R
+  value: 43
+  unit: us
+  statistic: max
+  labels: [A-brass]
+  data_location: Sec. III
+- device: D1
+  quantity: T2R
+  value: 35
+  unit: us
+  statistic: min
+  labels: [A-Cu]
+  data_location: Sec. III
+  notes: Ramsey range 35 to 40 us with the copper attenuator.
+- device: D1
+  quantity: T2R
+  value: 40
+  unit: us
+  statistic: max
+  labels: [A-Cu]
+  data_location: Sec. III
+- device: D1
+  quantity: T1
+  value: 100
+  unit: us
+  statistic: time_avg
+  uncertainty: 8
+  labels: [A-Cu-coax]
+  data_location: Sec. III (second control experiment)
+  conditions: {temperature_mK: 25}
+- device: D1
+  quantity: T2E
+  value: 171
+  unit: us
+  statistic: time_avg
+  uncertainty: 10
+  labels: [A-Cu-coax]
+  data_location: Sec. III (second control experiment)
+  conditions: {temperature_mK: 25}
+- device: D1
+  quantity: T1
+  value: 50
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  uncertainty: 10
+  labels: [B-brass]
+  data_location: Fig. 5 caption
+  notes: Transmon B below 100 mK with the brass attenuator.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[A-none, 7.573], [A-Al, 7.847], [A-brass, 7.573], [A-Cu, 7.857]]
+  method: table
+  data_location: Table III
+  conditions: {temperature_mK: 25}
+  notes: Readout mode frequency f_ro in each configuration (hybridized mode when an attenuator is present).
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: kappa_int
+  unit: MHz
+  columns: [label, value]
+  points: [[A-brass, 11.4], [A-Cu, 7.1]]
+  method: table
+  data_location: Table III
+  conditions: {temperature_mK: 25}
+  notes: Internal dissipation of the readout mode, which is mostly loss in the cavity attenuator. Below fitting error
+    without an attenuator and with the Al filter.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: kappa_ext
+  unit: MHz
+  columns: [label, value]
+  points: [[A-none, 16.5], [A-Al, 0.24], [A-brass, 1.9], [A-Cu, 0.9]]
+  method: table
+  data_location: Table III
+  conditions: {temperature_mK: 25}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  columns: [label, value]
+  points: [[A-none, 1.5], [A-Al, 1.1], [A-brass, 1.2], [A-Cu, 1.1]]
+  method: table
+  data_location: Table III
+  conditions: {temperature_mK: 25}
+  notes: Printed as chi/2pi without a Hamiltonian convention (Eq. 1 calls it the qubit shift per cavity photon), so it may
+    be the full shift.
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points: [[brass-300, 7.67], [Cu-75, 7.79], [Cu-125, 7.75]]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 15}
+  notes: At room temperature the frequencies are 7.52, 7.68 and 7.68 GHz.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: kappa_int
+  unit: MHz
+  columns: [label, value]
+  points: [[brass-300, 44], [Cu-75, 19], [Cu-125, 24]]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 15}
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: kappa_int
+  unit: MHz
+  columns: [label, value]
+  points: [[brass-300, 54], [Cu-75, 69], [Cu-125, 62]]
+  method: table
+  data_location: Table I, Sec. II
+  conditions: {temperature_mK: 296000}
+  notes: Room temperature (296 K) values from network analyzer measurements.
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points: [[brass-300, 7.52], [Cu-75, 7.68], [Cu-125, 7.68]]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 296000}
+  notes: Room temperature values.
+pending_figures:
+- {figure: Fig. 4, what: "T1, T2e and T2e/2T1 of transmon A against temperature (13 to 120 mK) for four attenuator configurations"}
+- {figure: Fig. 5, what: T2e/2T1 against temperature for transmons A and B over two cooldowns with brass attenuators}
+- {figure: Fig. 6, what: "T1, T2e and Tphi against injected photon number for transmons A and B with copper attenuators"}
+- {figure: Fig. 3c, what: Reflection of the hybridized readout and attenuator modes at 13 mK}

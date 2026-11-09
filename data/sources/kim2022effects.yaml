@@ -1,0 +1,173 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: kim2022effects
+institution: University of California, Berkeley and Lawrence Berkeley National Laboratory
+key_variable: Laser-annealing of Josephson junctions (qubit frequency, coherence before and after, wafer-scale aging)
+curation:
+  source_read: arXiv v1 PDF (sha 46f55cc1, 11 pages, full text and Supplemental Materials, Figs. 2, 3, S1 rendered)
+  source_version: arXiv:2206.03099v1
+  tier: B
+  curated_by: Claude (intake labs batch 8, checked by intake labs resume 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D, independent fixed-frequency transmons
+  base_metal: Nb
+  substrate: Si, resistivity above 10 kOhm as printed (no per-cm unit given)
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  n_devices: 5
+  notes: Five transmons (Q1 to Q5) measured before laser-annealing, roughly 17 hours of repeated T1 and T2 per qubit (statistics in Fig. 2, not printed). Numbers below are the values quoted in the text for Q5 only. Junction area about 0.1 um2, Al gap 170 ueV, nominal critical current about 35 nA. The Q5 consistent TLS is coupled with g 76 kHz and lies 7.81 MHz above the qubit in Fig. 3a (6.68 and 7.89 MHz in the two other cooldowns of Fig. S1).
+  labels: [Q1, Q2, Q3, Q4, Q5]
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    flux_bias: none
+    details: Nb planar capacitor shunting an Al/AlOx/Al junction, capacitively coupled to a quarter-wave CPW readout resonator and read through a bus. Q1 to Q4 are driven through the readout bus and Q5 has an additional CPW drive line used for Stark shifting. Device design simulated in Ansys HFSS.
+    data_location: Fig. 1b,c and Supplemental Materials (Device Parameters and Fabrication)
+  fabrication:
+    data_location: Supplemental Materials (Device Parameters and Fabrication)
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      preparation: [piranha, boe]
+      details: Stated as above 10 kOhm without a per-cm unit in the text. Piranha and BOE surface clean.
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 200
+    patterning:
+      lithography: ebeam
+      etch: reactive_ion
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: other
+      bandage: true
+      details: Shadow-evaporated Manhattan style after an additional BOE clean. Galvanic contact between Nb and Al through a bandaid process, details in the reference by Blok et al. Evaporation kind not stated.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Diced chips cleaned in N-Methylpyrrolidone. Laser-annealing comes after the first cooldown, see D2.
+    packaging:
+      enclosure: Copper cryopackage
+      enclosure_material: cu
+      wirebonded: true
+- id: D2
+  type: transmon
+  architecture: 2D, same qubits as D1 after laser-annealing
+  base_metal: Nb
+  substrate: Si, resistivity above 10 kOhm as printed (no per-cm unit given)
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  n_devices: 5
+  notes: The same five transmons after laser-annealing (Q1L to Q5L of Fig. 2), frequency shifted down by the annealing, Q5 by 94 MHz. Numbers quoted in the text are for Q5L only, the medians of Q1L to Q4L are in Fig. 2 but not printed. The text calls the box-plot point a median and the caption of Fig. 2 calls the star the mean. So the statistic of the quoted Q5 values is not certain.
+  labels: [Q1L, Q2L, Q3L, Q4L, Q5L]
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    flux_bias: none
+    details: As D1 after laser-annealing. Q1L to Q4L are driven through the readout bus and Q5L through its own CPW drive line.
+    data_location: Fig. 1b,c and Supplemental Materials (Device Parameters and Fabrication)
+  fabrication:
+    data_location: Main text p. 1-2 (Apparatus), Fig. 1a caption and Supplemental Materials
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      preparation: [piranha, boe]
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 200
+    patterning:
+      lithography: ebeam
+      etch: reactive_ion
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: other
+      bandage: true
+    post_treatment:
+      steps: [solvent_clean, anneal]
+      details: Laser-annealing of the junction with a 532 nm continuous beam of up to 40 mW focused to a 0.81 um waist through a confocal microscope, applied after an air exposure and a first cooldown. Simulated junction temperature reaches about 120 C at 40 mW.
+    packaging:
+      enclosure: Copper cryopackage
+      enclosure_material: cu
+      wirebonded: true
+- id: D3
+  type: josephson_junction
+  architecture: JJ test wafers (3000 junctions per 100 mm wafer) for the wafer-scale lasing studies
+  base_metal: Al
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  notes: Test wafers with a single Al deposition (no Nb, no piranha) with junctions shunted to large Al paddles for resistance probing. Sub-devices are the four data groups of Table 1, Wafer1 is newly fabricated and Wafer2 was aged 130 days before study. L marks the laser-annealed junctions. Fit aging constants are 10.40 +- 2.5 days (Wafer1L), 8.72 +- 1.7 (Wafer1), 41.15 +- 39.4 (Wafer2L) and 27.95 +- 21.5 (Wafer2), with no vocabulary quantity. Resistance change saturates near 1.8 percent with laser power.
+  sub_devices:
+  - {label: Wafer1L, notes: 'Laser-annealed, newly fabricated wafer'}
+  - {label: Wafer1, notes: 'Unannealed junctions of the newly fabricated wafer'}
+  - {label: Wafer2L, notes: 'Laser-annealed, 130 day aged wafer'}
+  - {label: Wafer2, notes: 'Unannealed junctions of the aged wafer'}
+  fabrication:
+    data_location: Supplemental Materials (Device Parameters and Fabrication)
+    substrate:
+      material: si
+    base_film:
+      material: Al
+      details: Single Al deposition without Nb. Junctions shunted by large Al paddles.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      details: Same junction process as the qubits without the piranha clean and Nb steps, process follows the reference by Kreikebaum et al.
+- id: D4
+  type: josephson_junction
+  architecture: Five junctions for SEM and HRTEM of barrier thickness
+  base_metal: Al
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  n_devices: 5
+  notes: Junctions of Table S2 on a diced section of a test wafer, barrier thickness from HRTEM/EELS has no vocabulary quantity and is kept in sub-device notes. Barrier thickness fit gives characteristic value 0.39 +- 0.23 nm.
+  sub_devices:
+  - {label: UA1, attributes: {junction_area_um2: 0.0997}, notes: 'Unannealed. Barrier 2.43 +- 0.71 nm'}
+  - {label: UA2, attributes: {junction_area_um2: 0.1679}, notes: 'Unannealed. Barrier 2.32 +- 0.39 nm'}
+  - {label: LA1, attributes: {junction_area_um2: 0.1125}, notes: 'Laser-annealed. Barrier 2.44 +- 0.54 nm'}
+  - {label: TA1, attributes: {junction_area_um2: 0.1967}, notes: 'Thermally annealed at 400 C. Barrier 2.44 +- 0.23 nm'}
+  - {label: TA2, attributes: {junction_area_um2: 0.1835}, notes: 'Thermally annealed at 400 C. Barrier 2.64 +- 0.07 nm'}
+  fabrication:
+    data_location: Supplemental Materials (Microscopic Imaging)
+    substrate:
+      material: si
+    junction:
+      stack: Al/AlOx/Al
+      details: Junctions on a 1 x 1 cm diced section of the test wafers. Surface area from SEM.
+measurements:
+- {device: D1, quantity: T1, value: 46.5, unit: us, statistic: reported, labels: [Q5], data_location: Main text p. 2, conditions: {temperature_mK: 20}, notes: Value quoted for Q5 before annealing. About 17 h of repeated data per qubit. Median or mean uncertain (see D2 notes). Temperature stated as about 20 mK}
+- {device: D1, quantity: T2, value: 29.0, unit: us, statistic: reported, labels: [Q5], data_location: Main text p. 2, conditions: {temperature_mK: 20}, notes: Protocol not stated in the text for T2}
+- {device: D2, quantity: T1, value: 95.0, unit: us, statistic: reported, labels: [Q5L], data_location: Main text p. 2, conditions: {temperature_mK: 20}, notes: Value quoted for Q5 after annealing. Median or mean uncertain (see notes)}
+- {device: D2, quantity: T2, value: 49.8, unit: us, statistic: reported, labels: [Q5L], data_location: Main text p. 2, conditions: {temperature_mK: 20}, notes: Protocol not stated in the text for T2}
+- {device: D1, quantity: EC, value: 275, unit: MHz, statistic: reported, qualifier: '~', data_location: Main text p. 2}
+- {device: D1, quantity: Ic, value: 35, unit: nA, statistic: reported, qualifier: '~', data_location: Main text p. 2, notes: 'Nominal, from Ambegaokar-Baratoff with room-temperature RN'}
+- {device: D1, quantity: Jc, value: 0.5, unit: uA/um2, statistic: reported, data_location: Supplemental Materials (Device Parameters and Fabrication), notes: 'Nominal, 500 nA per um2 (unit conversion)'}
+- {device: D1, quantity: g_qr, value: 50, unit: MHz, statistic: reported, labels: [Q1, Q2, Q3, Q4], data_location: Supplemental Materials (Device Parameters and Fabrication), notes: 'Simulated in HFSS, stated for the device of Fig. 1b (read as Q1 to Q4)'}
+- {device: D1, quantity: g_qr, value: 80, unit: MHz, statistic: reported, labels: [Q5], data_location: Supplemental Materials (Device Parameters and Fabrication), notes: 'Simulated in HFSS, device used for TLS spectroscopy (Q5)'}
+- {device: D1, quantity: kappa, value: 50, unit: kHz, statistic: min, labels: [Q1, Q2, Q3, Q4], data_location: Supplemental Materials (Device Parameters and Fabrication), notes: Simulated range low end for the Fig. 1b device}
+- {device: D1, quantity: kappa, value: 200, unit: kHz, statistic: max, labels: [Q1, Q2, Q3, Q4], data_location: Supplemental Materials (Device Parameters and Fabrication), notes: Simulated range high end for the Fig. 1b device}
+- {device: D1, quantity: kappa, value: 2.5, unit: MHz, statistic: reported, labels: [Q5], data_location: Supplemental Materials (Device Parameters and Fabrication), notes: Simulated for the TLS spectroscopy device}
+series:
+- {id: S1, device: D3, kind: per_device, quantity: Rn_change, unit: percent, statistic: fit_parameter, columns: [label, value, err], points: [[Wafer1L, 21, 1.2], [Wafer1, 16, 1.1], [Wafer2L, 11, 5.4], [Wafer2, 7, 4.0]], method: table, data_location: Table 1 (Final Resistance Change, parameter A of the fit), notes: Final plateau of the resistance change over 30 days of aging in atmosphere. Day 0 is the day of laser-annealing. Positive sign means RN increased}
+- {id: S2, device: D3, kind: per_device, quantity: Rn_change, unit: percent, statistic: fit_parameter, columns: [label, value, err], points: [[Wafer1L, 9, 1.7], [Wafer1, 3, 1.6], [Wafer2L, 3, 7.6], [Wafer2, 0, 5.6]], method: table, data_location: Table 1 (Initial Resistance Change, A minus B of the fit), notes: Initial resistance change at day 0 of the 30 day aging study}
+- {id: S3, device: D4, kind: per_device, quantity: Rn, unit: Ohm, statistic: single, columns: [label, value], points: [[UA1, 7781], [UA2, 5249], [LA1, 5979], [TA1, 13735], [TA2, 13867]], method: table, data_location: Table S2, notes: Normal resistance from Table S2 with the area in the sub-device attribute}
+pending_figures:
+- {figure: Fig. 1d, what: Normalized qubit frequency shift versus normal resistance change for annealed and unannealed qubits}
+- {figure: Fig. 2a, what: T1 distributions of Q1 to Q5 before and after laser-annealing over about 17 hours}
+- {figure: Fig. 2b, what: T2 distributions of Q1 to Q5 before and after laser-annealing over about 17 hours}
+- {figure: Fig. 3, what: TLS spectroscopy of Q5 before and after annealing (excited population versus Stark detuning and time)}
+- {figure: Fig. 4a-c, what: 'Resistance change versus laser power, spot displacement, and aging over 30 days on test wafers'}
+- {figure: Fig. S1, what: TLS spectroscopy across thermal cycles}
+- {figure: Fig. S2, what: Resistance change versus exposure time and repetition and the absorption model}

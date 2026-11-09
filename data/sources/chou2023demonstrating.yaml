@@ -1,0 +1,288 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chou2023demonstrating
+institution: Quantum Circuits, Inc. and Yale University
+key_variable: Dual-rail qubit in two 3D coaxial cavities with ancilla transmons, erasure-detected logical SPAM and idling error hierarchy
+curation:
+  source_read: arXiv v3 full text and Supplementary Materials (38 pages), the arXiv-stamped copy chou_2307.03169v3.pdf (sha256
+    002d3bca) in the worker scratch folder, because library.py path listed nothing (the lab share is not mounted here). Page 6
+    (Fig. 1) and page 13 (system properties table) rendered and checked.
+  source_version: arXiv:2307.03169v3
+  tier: B
+  curated_by: Claude (intake labs batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: 3D lambda/4 coaxial cavities in a cQED module, the two rails Alice and Bob of a dual-rail qubit
+  freq_GHz_min: 6.76
+  freq_GHz_max: 7.16
+  n_devices: 2
+  notes: Two cavities of a larger module (adjacent cavity systems in the same module are not used here, Fig. 1B), each with its own
+    ancilla transmon and readout resonator (device D2) and joined by a nonlinear coupler made of an array of three SNAIL elements
+    held at zero bias. The paper states no cavity material, machining, surface treatment, or coupling geometry, so no fabrication
+    block is given. Quantities in the Supplement Section I table without a vocabulary entry are not stored as values. Self-Kerr
+    K/2pi is -5.79 kHz (Alice) and -11.02 kHz (Bob), cavity-coupler cross-Kerr chi_cc/2pi is -99 and -110 kHz, and the cavity
+    thermal population n_th is 0.035 percent and 0.017 percent (main text p. 3 gives 3.5e-4 and 1.7e-4, Supplement Section I A
+    bounds it below 4e-4 from the saturated |00> heating experiment of Fig. 5).
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Three-dimensional lambda/4 coaxial cavities, each coupled to one ancilla transmon and to a shared SNAIL coupler that
+      enables the beamsplitter between them.
+    data_location: Fig. 1B and caption (circuit fields)
+  sub_devices:
+  - {label: Alice, attributes: {mode_freq_GHz: 7.16}}
+  - {label: Bob, attributes: {mode_freq_GHz: 6.76}}
+- id: D2
+  type: transmon
+  architecture: Ancilla transmons dispersively coupled to the 3D coaxial cavities
+  freq_GHz_min: 4.83
+  freq_GHz_max: 4.92
+  n_devices: 2
+  notes: One ancilla transmon per cavity, labelled by its cavity. Substrate, junction stack and fabrication are not stated in the
+    paper, so no fabrication block is given. Readout durations are 2.0 us (Alice) and 3.6 us (Bob) with 0.4 us processing time.
+    Single-shot misassignment probabilities are given in units of 1e-3, g read as e being 1.00 (Alice) and 3.22 (Bob), e read as
+    g being 4.03 and 1.18, and they are not stored because the vocabulary has percent only for readout_error and only one
+    combined error. The readout-driven T1 and thermal population (series S12, S13) come from a T1-versus-readout-amplitude
+    experiment at the nominal readout amplitude.
+  qubit:
+    qubits_per_resonator: 1
+    details: Each cavity has its own transmon ancilla and its own readout resonator, read out simultaneously with standard dispersive
+      readout. The readout resonator type, couplings and flux biasing are not stated.
+    data_location: Fig. 1B and caption, main text p. 2 (circuit fields)
+  sub_devices:
+  - {label: Alice, attributes: {mode_freq_GHz: 4.83}}
+  - {label: Bob, attributes: {mode_freq_GHz: 4.92}}
+- id: D3
+  type: other
+  architecture: Dual-rail logical qubit encoded in the single-photon subspace of the two cavities of D1
+  n_devices: 1
+  notes: Logical qubit with codewords |01> and |10>, one row of the module. Logical-level figures of merit without vocabulary
+    quantities are kept here in notes rather than stored as values. One-round SPAM gives logical misassignment (1.8 +/- 0.3)e-4,
+    erasure fraction (6.03 +/- 0.05)e-2 and leakage detection error (7.7 +/- 0.3)e-3. Two rounds give logical misassignment (4 +/- 2)e-5, (1.2 +/- 0.1)e-3
+    leakage detection error and an erasure fraction printed as (17 +/- 0.1)e-2. Using transmon and cavity checks for preparation
+    the logical SPAM error is (1.6 +/- 0.3)e-4 (Supplement Section IV A). Cavity decay is about 0.2 percent per microsecond, the
+    apparent bit-flip rate is on the order of 0.002 percent in 1 us, slower than 1/(66 +/- 16 ms) in the main text (the supplement
+    quotes a bound of about 1/(80 ms) and an estimated intrinsic rate near 1/(2.5 s)), with apparent bit-flip probabilities per
+    microsecond of (1.5 +/- 0.4)e-5 and (3 +/- 1)e-6 for the two logical states (Fig. 3 caption). Phase-flip probabilities per
+    microsecond are (0.023 +/- 0.003) percent Ramsey and (0.019 +/- 0.001) percent echo (Fig. 4 caption). Dual-rail randomized
+    benchmarking gives an error per Clifford of 8.4e-4 (Supplement Section II, Fig. 6), a value that the schema would hold only as
+    F1Q in percent. OCP state preparation is reported as (2.53 +/- 0.54) percent and (0.67 +/- 0.43) percent for Alice and Bob,
+    the paper calling these fidelities although they read as errors (Supplement Section IV A).
+measurements:
+- device: D1
+  quantity: T1
+  value: 592
+  unit: us
+  statistic: reported
+  data_location: Main text p. 3 (bit-flip section), Supplement Section I table
+  labels: [Alice]
+  notes: Cavity relaxation time, written in the main text as T1 = 1/kappa.
+- device: D1
+  quantity: T1
+  value: 350
+  unit: us
+  statistic: reported
+  data_location: Main text p. 3 (bit-flip section), Supplement Section I table
+  labels: [Bob]
+  notes: Cavity relaxation time, written in the main text as T1 = 1/kappa.
+- device: D3
+  quantity: T2R
+  value: 2.2
+  unit: ms
+  statistic: fit_parameter
+  uncertainty: 0.2
+  data_location: Main text p. 4 (dephasing section), Fig. 4A, Supplement Sections VII and VIII
+  notes: The paper reports a dephasing rate written as 1/(2.2 +/- 0.2 ms) for the Ramsey experiment on the dual-rail logical qubit,
+    from a linear fit of the contrast at short delays up to 20 us after erasures are discarded. It is stored as the printed time
+    constant rather than as a computed rate, so it is a post-selected dephasing time and not a conventional T2 including T1.
+- device: D3
+  quantity: T2E
+  value: 2.7
+  unit: ms
+  statistic: fit_parameter
+  uncertainty: 0.2
+  data_location: Main text p. 4 (dephasing section), Fig. 4B, Supplement Section VII
+  notes: Echo counterpart of the Ramsey value, written as 1/(2.7 +/- 0.2 ms), with the same post-selection and short-time linear
+    extraction caveats.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 592]
+  - [Bob, 350]
+  method: table
+  data_location: Supplement Section I table (cavity T1)
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 768]
+  - [Bob, 543]
+  method: table
+  data_location: Supplement Section I table (cavity Ramsey dephasing time)
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 932]
+  - [Bob, 588]
+  method: table
+  data_location: Supplement Section I table (cavity echo dephasing time)
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 7.16]
+  - [Bob, 6.76]
+  method: table
+  data_location: Supplement Section I table (cavity resonance frequency)
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, -2.14]
+  - [Bob, -3.72]
+  method: table
+  data_location: Supplement Section I table (cavity-transmon cross-Kerr), Supplement Section III A (definition)
+  notes: The paper shifts the transmon frequency by n times chi per cavity photon, so its chi_cm is the full g-e shift and is stored
+    as two_chi with the sign printed in the table.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 125]
+  - [Bob, 179]
+  method: table
+  data_location: Supplement Section I table (transmon T1)
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 92]
+  - [Bob, 206]
+  method: table
+  data_location: Supplement Section I table (transmon Ramsey dephasing time)
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 144]
+  - [Bob, 303]
+  method: table
+  data_location: Supplement Section I table (transmon echo dephasing time)
+- id: S9
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 4.83]
+  - [Bob, 4.92]
+  method: table
+  data_location: Supplement Section I table (transmon resonance frequency)
+- id: S10
+  device: D2
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, -184.63]
+  - [Bob, -185.71]
+  method: table
+  data_location: Supplement Section I table (transmon anharmonicity)
+- id: S11
+  device: D2
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 1]
+  - [Bob, 1]
+  method: table
+  data_location: Supplement Section I table (transmon thermal population)
+- id: S12
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 80]
+  - [Bob, 100]
+  method: table
+  data_location: Supplement Section I table (transmon relaxation time during readout), Section I B
+  notes: T1 measured under the readout tone at the nominal readout amplitude, not the idle T1 of S6.
+- id: S13
+  device: D2
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 2]
+  - [Bob, 11]
+  method: table
+  data_location: Supplement Section I table (transmon thermal population during readout), Section I B
+  notes: Effective thermal population during readout, taken from the offsets of the T1-versus-readout-amplitude fits.
+pending_figures:
+- {figure: Fig. 2B, what: One-round SPAM outcome fractions and counts for the four prepared states, with model}
+- {figure: Fig. 3, what: Assigned outcomes and logical bit-flip fraction vs delay for both logical states, with short-time inset to 20 us}
+- {figure: Fig. 4, what: Dual-rail Ramsey and echo outcomes and logical ZL vs delay, with short-time linear fit insets}
+- {figure: Fig. 5, what: Physical state probabilities vs delay after preparing |00>, bounding the cavity thermal population}
+- {figure: Fig. 6, what: Dual-rail randomized benchmarking survival vs Clifford depth (error per Clifford 8.4e-4)}
+- {figure: Fig. 9, what: Two-round SPAM outcome fractions and counts for the four prepared states}
+- {figure: Fig. 10, what: Short-time Ramsey oscillations and extracted contrast vs delay}
+- {figure: Fig. 18, what: Contributions of each assignment channel to the measured bit-flip probability, overlaid with data}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Data supporting the findings available from the corresponding author on reasonable request.
+  data_location: Data availability statement
+- id: R2
+  kind: analysis_code
+  availability: on_request
+  description: Code supporting the findings available from the corresponding author on reasonable request.
+  data_location: Code availability statement

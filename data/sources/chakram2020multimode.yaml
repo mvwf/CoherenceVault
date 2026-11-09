@@ -1,0 +1,269 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chakram2020multimode
+institution: University of Chicago
+key_variable: Multimode flute cavity with a 3D transmon used for multimode photon blockade
+curation:
+  source_read: arXiv v1 full text and supplementary information (18 pages), arxiv_2010.15292v1.pdf downloaded from arxiv.org (sha256
+    0b11b495), Supplementary Table 1, SFig. 1 and SFig. 2 rendered and checked
+  source_version: arXiv:2010.15292v1
+  tier: B
+  curated_by: Claude (intake labs batch 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: c-plane sapphire, 430 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 4.99
+  freq_GHz_max: 4.99
+  n_devices: 1
+  notes: One 3D transmon bridging a 5N5 aluminum multimode flute storage cavity (D2) and a smaller rectangular readout cavity, one capacitor
+    pad acting as the antenna to the storage cavity and the other coupling to the readout cavity. The readout cavity mode at 7.79 GHz is strongly
+    coupled to the microwave line, Qc about 15000. Thermal excited population 1.2 +/- 0.5 percent, given as the transmon thermal population in
+    Supplementary Table 1. Gate and state fidelities in this paper are blockade-based state preparations and are not stored.
+  qubit:
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    drive_line: readout_cavity_port
+    readout_cavities: 1
+    readout_coupling: capacitive
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    details: The second capacitor pad couples to the readout cavity and the first pad is the antenna into the storage cavity. All qubit and cavity drives
+      are applied through the readout cavity port. Junction count is read from the text, which speaks of one junction. The readout cavity
+      has two pin ports in SFig. 1, an input port and an output port, and the text measures the transmitted signal, hence inline transmission.
+      The drives are combined at the mixing chamber and enter through the third port of the lowest output circulator, so they reach the
+      readout cavity through its output port.
+    data_location: Main text (system paragraph), Fig. 1, Supplementary Section I and Supplementary Figure 1 (circuit fields)
+  fabrication:
+    data_location: Supplementary Section II (Fabrication of the transmon circuit)
+    facility: Pritzker Nanofabrication Facility, University of Chicago (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane (0001)
+      thickness_um: 430
+      wafer_diameter_mm: 50.8
+      preparation: [solvent_clean, anneal, solvent_clean]
+      anneal_C: 1200
+      details: Ultrasonic organic solvents (toluene, acetone, methanol, isopropanol, DI water), 1200 C anneal for 1.5 h, second solvent clean.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 120
+      details: 1 Angstrom per second. Carries the capacitor pads.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: AZ MiR 703 exposed on a Heidelberg MLA150 direct writer, AZ MIF 300 1 to 1 developer for 1 min, Plasma-Therm ICP with Cl2 30 sccm, BCl2 (as printed) 30
+        sccm, Ar 10 sccm. Second optical layer with thermally evaporated 50 nm Au alignment marks, resist removed in 80 C NMP for 4 h.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      oxidation: 20 mbar of 80 to 20 Ar and O2 for 12 min
+      details: MMA-PMMA bilayer, Raith EBPG5000 Plus, developed 1.5 min in 3 parts IPA and 1 part DI water. Overlap pads connect to the capacitors, those regions argon
+        milled in situ. 35 nm Al at 1 nm/s at 29 degrees, oxidation, 120 nm Al at 1 nm/s at 29 degrees and orthogonal azimuth. Liftoff in 80 C NMP for 3 h, ionizing fan
+        for 30 min after evaporation and after liftoff against electrostatic discharge.
+    packaging:
+      enclosure: Machined storage and readout flute cavities in one 5N5 aluminum block
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Heat sunk to an OFHC copper plate at the base stage, inside two layers of mu-metal and a copper-shim can painted inside with Berkeley black.
+- id: D2
+  type: cavity_3d
+  architecture: Rectangular multimode flute storage cavity, TE10n modes
+  base_metal: Al (bulk, 5N5)
+  freq_GHz_min: 5.46
+  freq_GHz_max: 7.51
+  n_devices: 1
+  notes: Nine TE10n storage modes (mode index from 0) used for operations out of a tapered rectangular flute cavity, with mode spacing near 250 MHz and qubit-mode dipole
+    couplings g/2pi of 50 to 125 MHz. Cooperativity is about 1e9. The lifetimes come from Ref. S1 of the supplement, which is chakram2020seamless, and are repeated here as a
+    statement about the same kind of cavity. Reviewer please check whether this device is the same as D2 of chakram2020seamless. The factor-of-two question on the
+    dispersive shifts is in the notes of those values.
+  resonator:
+    kind: rectangular_3d
+    details: Tapered rectangular waveguide cavity from high-purity 5N5 Al by the flute method. Modes are coupled to the transmon, not to a feedline directly.
+    data_location: Main text (system paragraph), Fig. 1 (circuit fields)
+  fabrication:
+    data_location: Supplementary Section I and Main text (system paragraph)
+    base_film:
+      material: Al
+      details: Bulk, machined from a single piece of 5N5 aluminum by the flute method of Ref. S1.
+measurements:
+- device: D1
+  quantity: T1
+  value: 86
+  unit: us
+  statistic: reported
+  uncertainty: 6
+  data_location: Main text, Supplementary Table 1
+- device: D1
+  quantity: T2
+  value: 58
+  unit: us
+  statistic: reported
+  uncertainty: 4
+  data_location: Main text, Supplementary Table 1
+  notes: Protocol not stated. The term in Supplementary Table 1 is the transmon dephasing term.
+- device: D1
+  quantity: f01
+  value: 4.99
+  unit: GHz
+  statistic: reported
+  data_location: Main text, Supplementary Table 1
+- device: D1
+  quantity: f_readout
+  value: 7.79
+  unit: GHz
+  statistic: reported
+  data_location: Main text, Supplementary Table 1
+- device: D1
+  quantity: two_chi
+  value: 1
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table 1
+  notes: Term written chi_r a^dag a |e><e| in the Hamiltonian, so the full shift. Sign not stated in the table.
+- device: D1
+  quantity: kappa
+  value: 0.52
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table 1
+- device: D1
+  quantity: P_excited
+  value: 1.2
+  unit: percent
+  statistic: reported
+  uncertainty: 0.5
+  data_location: Supplementary Table 1
+- device: D2
+  quantity: T1
+  value: 2
+  unit: ms
+  statistic: typical
+  qualifier: '~'
+  data_location: Abstract, main text, Supplementary Table 1
+  notes: Photon lifetimes of the storage modes, given as about 2 ms with a citation to Ref. S1 (chakram2020seamless). The supplement also says all manipulable modes exceed about 2 ms.
+- device: D2
+  quantity: T2
+  value: 2
+  unit: ms
+  statistic: min
+  qualifier: '~'
+  data_location: Main text, Supplementary Table 1
+  notes: Lower end of the stated 2 to 3 ms storage dephasing range, with a citation to Ref. S1. Protocol not stated.
+- device: D2
+  quantity: T2
+  value: 3
+  unit: ms
+  statistic: max
+  qualifier: '~'
+  data_location: Main text, Supplementary Table 1
+  notes: Upper end of the stated 2 to 3 ms storage dephasing range.
+- device: D2
+  quantity: Qi
+  value: 6.5e+7
+  unit: '1'
+  statistic: min
+  data_location: Main text (first and system paragraphs)
+  notes: Stated quality factor of the storage modes, called high quality factor modes and not specified internal or total. Same range as in chakram2020seamless.
+- device: D2
+  quantity: Qi
+  value: 9.5e+7
+  unit: '1'
+  statistic: max
+  data_location: Main text (first and system paragraphs)
+- device: D2
+  quantity: f_res
+  value: 5.46
+  unit: GHz
+  statistic: min
+  data_location: Supplementary Table 1
+- device: D2
+  quantity: f_res
+  value: 7.51
+  unit: GHz
+  statistic: max
+  data_location: Supplementary Table 1
+- device: D2
+  quantity: f_res
+  value: 6.223
+  unit: GHz
+  statistic: reported
+  data_location: Fig. 2 caption, main text
+  notes: Mode 3, the mode used for the qudit data.
+- device: D2
+  quantity: two_chi
+  value: -2.39
+  unit: MHz
+  statistic: min
+  data_location: Main text
+  notes: Dispersive shift of the first nine modes, written chi_m a^dag a |e><e| so the full shift. SFig. 2a is drawn from about -1.2 to -0.2 MHz, about half the text values, so either the figure plots chi/2 or the text does not. Reviewer please check.
+- device: D2
+  quantity: two_chi
+  value: -0.55
+  unit: MHz
+  statistic: max
+  data_location: Main text
+  notes: Smallest magnitude of the range, see the note on the -2.39 MHz value.
+- device: D2
+  quantity: two_chi
+  value: -1.136
+  unit: MHz
+  statistic: reported
+  data_location: Fig. 2 caption, main text
+  conditions: {freq_GHz: 6.223}
+  notes: Mode 3. Stated with this sign in the text and as a magnitude in Fig. 2.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Bluefors LD-400
+  base_temperature_mK: 8
+  shielding: [mu_metal, ir_shield]
+  data_location: Supplementary Section I, Supplementary Figure 1
+  details: Mixing chamber given as 7 to 8 mK in text and 8 mK in the figure. Copper shim can painted inside with Berkeley black inside two layers of mu-metal. Room-temperature parts include an AWG M8195A, DAC and ADC, YIG band-pass filter (80 MHz), Miteq and SRS preamplifiers. Parts below the mixing-chamber shield dashed box were assigned stage mxc or sample from the drawn enclosure. Qubit and cavity drive and the sideband drive are combined at the mixing chamber and enter through a circulator port on the output path, so all drives reach the device through the readout cavity output side, as drawn. SMA feedthroughs at the mixing-chamber shield on the sideband line and at the OFHC lid on the output line are drawn and not listed as parts. The readout line's last 10 dB attenuator sits at the OFHC lid. The output runs on NbTi cable from the circulators to the HEMT. The ir_shield entry stands for the Berkeley black painted can.
+  lines:
+  - role: readout_input
+    label: Readout
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA SS cryo attenuator}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: XMA SS cryo attenuator}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA copper threaded}
+    - {stage: mxc, part: lowpass_filter, model: K&L}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: sample, part: ir_filter, model: Eccosorb CR110, details: 6 dB at omega_r}
+  - role: drive
+    label: Qubit and cavity drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10, details: After the combiner with the sideband line}
+    - {stage: mxc, part: attenuator, dB: 10, details: Second attenuator after the combiner}
+  - role: other
+    label: Sideband drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: VLF 3800+}
+  - role: output
+    label: Output
+    parts:
+    - {stage: sample, part: ir_filter, model: Eccosorb CR110, details: 2 dB at omega_r}
+    - {stage: mxc, part: lowpass_filter, model: K&L}
+    - {stage: mxc, part: circulator, count: 3, model: LNF 4-8 GHz dual junction, details: 'Three circulators stated in the text, drawn as dual-junction packages'}
+    - {stage: 4K, part: hemt, model: LNF 4-8 GHz}
+pending_figures:
+- {figure: SFig. 2a, what: Dispersive shift vs mode number for nine storage modes}
+- {figure: SFig. 2b, what: Self-Kerr vs mode number for nine storage modes with error bars}
+- {figure: SFig. 2d, what: Cross-Kerr matrix of the storage modes}

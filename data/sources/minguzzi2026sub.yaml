@@ -1,0 +1,140 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: minguzzi2026sub
+institution: Amazon Center for Quantum Computing
+key_variable: Fast-flux-assisted SWAP spectroscopy resolving weakly coupled coherent TLS in flux-tunable transmons
+curation:
+  source_read: arXiv PDF v1 (arxiv_2610.11125v1.pdf, sha256 66ce4742), full text and Supplemental Material S1 to S3 with Table S1 and Figs. S1 to S4
+  source_version: arXiv:2610.11125v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  n_devices: 16
+  notes: Sixteen flux-tunable transmons of an I-mon design on five Al-on-Si chips, grouped in Table S1 into four device groups.
+    Group 1 is a planar process with atomic layer etching and deposition (ALE/ALD, following an earlier paper of the group), 3 qubits,
+    35 chevrons. Group 2 is flip-chip, 7 qubits on two nominally identical chips, 26 chevrons. Groups 3 and 4 are planar, 3 qubits
+    each, 15 and 42 chevrons. Qubit T1 values here are local single-exponential fits away from the TLS dropouts used to correct the
+    TLS relaxation time. The two low-T1 qubits of group 1 are said to sit closer to their readout resonators and to be Purcell limited.
+    The paper also quotes the kT/h estimate at T = 20 mK only inside a model argument, so no temperature condition is set.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: other
+    readout: planar_resonator
+    details: I-mon transmon design (not described further). Qubits are parked by DC flux at the spectroscopy frequency, and short
+      net-zero fast-flux pulses on the flux control line bring them to the upper sweet spot for excitation and readout. The flux
+      line includes a bias tee, and the fast pulses use IIR and FIR predistortion. Reference note [21] says the DC and fast-flux
+      lines are combined in a cryogenic bias tee (capacitor removed on the fast side) to thread flux through the transmon SQUID
+      loop, without saying whether the SQUID is symmetric or whether the line is on chip. capacitor_geometry other stands for the
+      I-mon layout, which the paper does not draw.
+    data_location: Main text p. 1 to 2, Fig. 2a, Ref. note [21], Supplement S1 (p. 8)
+  fabrication:
+    data_location: Main text p. 1 and 4, Table S1
+    substrate:
+      material: si
+    base_film:
+      material: Al
+    notes: Groups 1, 3 and 4 are planar chips and group 2 is a flip-chip assembly. Group 1 uses atomic layer etching and deposition
+      as described in the group's ACS Nano 2025 paper (Mahuli et al.). No further recipe is given here.
+- id: D2
+  type: other
+  architecture: Individual two-level-system defects coupled to the D1 transmons
+  n_devices: 118
+  notes: 118 coherent TLS detected as sub-MHz Rabi chevrons (2g/2pi from about 0.1 MHz to above 1 MHz) across the 16 qubits of D1,
+    88 with a resolved dressed-gap decoherence rate. The TLS relaxation time is derived per chevron from the fitted exponential tail
+    T_relax of the on-resonance swap trace and the local qubit T1, assuming T_relax equals twice the inverse total relaxation rate.
+    The Fig. 3 chevron (TLS at 3.6065 GHz, 2g/2pi 0.32 +/- 0.01 MHz) has a swap coherence time T_osc of 9 +/- 3 us and T_relax of
+    30 +/- 3 us. A second chevron on the same qubit sits at 3.6284 GHz with 2g/2pi 0.15 MHz. Over the 88 resolved chevrons the
+    median dressed-gap decoherence rate is 0.2 per us, below the flux-noise-predicted qubit Ramsey rate (median 0.8 per us) for 77
+    of them. These quantities have no vocabulary entry and stay in these notes.
+measurements:
+- device: D1
+  quantity: T1
+  value: 380
+  unit: us
+  statistic: best
+  qualifier: '~'
+  data_location: Main text p. 4 (Fig. 3 discussion) and Supplement S1 (p. 8)
+  conditions: {freq_GHz: 3.6065}
+  notes: Local qubit T1 near the Fig. 3 chevron on the group 1 (ALE/ALD) qubit used in Figs. 1 to 3, the highest local T1 the text names.
+    Fig. 1d shows a baseline of several hundred us away from the TLS dropouts.
+- device: D1
+  quantity: T1
+  value: 356
+  unit: us
+  statistic: single
+  uncertainty: 18
+  data_location: Fig. S2 caption, panel (a)
+  notes: Local qubit T1 next to a chevron with 2g/2pi about 0.3 MHz, on a different qubit from Fig. S2 panel (b). Qubit frequency not stated.
+- device: D1
+  quantity: T1
+  value: 29
+  unit: us
+  statistic: single
+  uncertainty: 1
+  data_location: Fig. S2 caption, panel (b)
+  notes: Local qubit T1 next to a chevron with 2g/2pi about 0.3 MHz, the case where T_relax is comparable to the qubit T1.
+- device: D1
+  quantity: T1
+  value: 6
+  unit: us
+  statistic: min
+  qualifier: '~'
+  data_location: Supplement S1 (p. 8)
+  notes: Lowest local qubit T1, on the two other group 1 qubits, which the authors call Purcell limited.
+- device: D1
+  quantity: T2R
+  value: 1
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 4 and Supplement S3 (p. 9 to 10)
+  notes: Ramsey T2* from independent experiments at a flux susceptibility of about 5 GHz per flux quantum, limited by flux noise.
+    Used by the authors to anchor the 1/f flux-noise amplitude.
+- device: D2
+  quantity: T1
+  value: 10
+  unit: us
+  statistic: median
+  qualifier: '~'
+  n: 118
+  data_location: Abstract, main text p. 4
+  notes: Median TLS energy-relaxation time over the 118 detected coherent TLS (Fig. 4a).
+- device: D2
+  quantity: T1
+  value: 16
+  unit: us
+  statistic: single
+  uncertainty: 3
+  data_location: Main text p. 4
+  conditions: {freq_GHz: 3.6065}
+  notes: TLS of the Fig. 3 chevron, 2g/2pi 0.32 MHz, with local qubit T1 about 380 us.
+- device: D2
+  quantity: T1
+  value: 1.0
+  unit: us
+  statistic: single
+  uncertainty: 0.3
+  data_location: Supplement S1 (p. 8) and Fig. S2 caption, panel (a)
+  notes: TLS with T_relax much shorter than the qubit T1 (356 us). T_osc and T_relax are both 2.1 us from the single-decay fit and the swap does not complete a full 3.4 us period.
+- device: D2
+  quantity: T1
+  value: 24
+  unit: us
+  statistic: single
+  uncertainty: 11
+  data_location: Supplement S1 (p. 8) and Fig. S2 caption, panel (b)
+  notes: TLS with T_relax 26 +/- 6 us comparable to the qubit T1 (29 us), hence the large error.
+pending_figures:
+- {figure: Fig. 1d, what: Qubit T1 versus qubit frequency (3.60 to 3.65 GHz) for the group 1 qubit, with TLS dropouts}
+- {figure: Fig. 4a, what: TLS T1 versus 2g/2pi for the 118 detected TLS}
+- {figure: Fig. 4b, what: Dressed-gap decoherence rate versus predicted qubit Ramsey rate for 88 TLS}
+- {figure: Fig. S1, what: Swap frequency and decay rates versus detuning for the chevrons at 3.6065 and 3.6284 GHz}
+- {figure: Fig. S2, what: Qubit T1 and relaxation rate versus detuning across two chevrons}
+- {figure: Fig. S3a, what: Local qubit T1, flux susceptibility, decoherence rate and 2g versus TLS frequency per device group}

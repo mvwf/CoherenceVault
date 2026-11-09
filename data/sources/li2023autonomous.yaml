@@ -1,0 +1,335 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: li2023autonomous
+institution: University of Chicago
+key_variable: Two Ta transmons joined by a SQUID inductive coupler running the autonomous Star-code error correction
+curation:
+  source_read: arXiv v1 PDF downloaded from arXiv (sha256 11cbcae0), main text and Appendices A to J with Tables I to V,
+    Fig. 21 (wiring) rendered
+  source_version: arXiv:2302.06707v1
+  tier: B
+  curated_by: Claude (intake labs wave2 13)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  substrate: c-plane sapphire, 430 um
+  junction_stack: Al/AlOx/Al (stack not stated, Dolan junctions evaporated in a Plassys)
+  junction_method: Dolan
+  freq_GHz_min: 3.2049
+  freq_GHz_max: 3.6625
+  n_devices: 2
+  labels: [Q1, Q2]
+  notes: Two transmons used as qutrits that share a path to ground through a SQUID (the coupler, EJc 1106 GHz from test
+    junctions), which is flux modulated for parametric qutrit-qutrit sidebands. Each transmon is capacitively coupled to a
+    lossy readout resonator that is also the cold reservoir (resonator T1 0.3 us for R1 and R2, Table I). Parameters are at
+    the coupler DC bias of 0.3795 Phi0 without drives. Simulated capacitances Cq1 165.9 fF, Cq2 123.4 fF, Cc 178.3 fF,
+    Cq12 2.0 fF (ANSYS Q3D). Other measured ZZ terms (Table II) ZZef1 -130, ZZef2 -301, ZZff1 -171, ZZff2 -289, ZZgf1 -619,
+    ZZgf2 -464 kHz, and calculated cross-Kerr J11 -312, J21 25, J12 -49, J22 -43 kHz. Logical-state results kept here
+    because they are not device coherence; experimental logical lifetimes with AQEC 23.4 +- 6.8 us (L0), 16.9 +- 3.7 us
+    (L1), 8.7 +- 4.6 us (Lx), against 11.8 us and 3.3 us for L0 and L1 in free decay; initial state fidelities 88.1, 89.1
+    and 88.7 percent. Table IV holds simulation inputs (tuned T1, Tphi, kappa 0.53 and 0.48 MHz), not stored. Q2 has the
+    lower T1 because of TLSs near its frequency.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    coupler: tunable_coupler
+    details: Single-junction transmons (EJ1 12.4 GHz, EJ2 12.1 GHz from room-temperature resistance of test junctions)
+      inductively connected through a SQUID loop that has an on-chip flux line for DC bias and RF sideband modulation
+      (SQUID shape optimized for mutual inductance to the flux line, Fig. 10). Single-qubit pulses go in through the
+      resonator input lines; qubit-resonator sidebands go through separate charge lines. The flux line is filtered by a
+      Ta-on-sapphire stepped-impedance Purcell filter chip with a 2.5 to 5.5 GHz stop band.
+    data_location: Main text Sec. II, Fig. 5, Appendix A (Table III), Appendix C, Appendix E (Figs. 10, 11); circuit fields from Fig. 5a,b (lumped Cr, Lr resonators with an input and an output port)
+  fabrication:
+    data_location: Appendix J (Device Fabrication and Measurement Setup), Acknowledgments
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      preparation: [anneal]
+      anneal_C: 1200
+      details: Annealed at 1200 C for 2 h.
+    base_film:
+      material: Ta
+      deposition: sputter
+      deposition_temp_C: 800
+      thickness_nm: 200
+    patterning:
+      lithography: laser_direct_write
+      etch: wet
+      details: AZ 1518 positive resist on a Heidelberg MLA 150 direct writer, 20 s wet etch in Transene Tantalum etchant 111.
+    junction:
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Raith EBPG5000 Plus, Plassys e-beam evaporator
+      details: MMA EL11 and 950 PMMA A7 bilayer, double-angle evaporation at plus and minus 23 degrees, for transmon and
+        coupler junctions. Oxidation recipe not stated. Wafer diced to 7 x 7 mm, then lift-off.
+    packaging:
+      enclosure: Printed circuit board in a mu-metal shielded sample can
+      magnetic_shield: true
+      wirebonded: true
+measurements:
+- device: D1
+  quantity: T1
+  value: 24.3
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Main text Sec. III A, Appendix A Table I
+  conditions: {freq_GHz: 3.2049}
+  notes: e to g relaxation at the operating point without drives.
+- device: D1
+  quantity: T1
+  value: 9.1
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Main text Sec. III A, Appendix A Table I
+  conditions: {freq_GHz: 3.6625}
+- device: D1
+  quantity: T2R
+  value: 15.2
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Main text Sec. III A, Appendix A Table I
+  conditions: {freq_GHz: 3.2049}
+- device: D1
+  quantity: T2R
+  value: 9.8
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Main text Sec. III A, Appendix A Table I
+  conditions: {freq_GHz: 3.6625}
+- device: D1
+  quantity: T2E
+  value: 24.6
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Appendix A Table I
+  conditions: {freq_GHz: 3.2049}
+- device: D1
+  quantity: T2E
+  value: 14.3
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Appendix A Table I
+  conditions: {freq_GHz: 3.6625}
+- device: D1
+  quantity: T1
+  value: 27.1
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Appendix A Table I
+  notes: f to e transition (second excited level), not the qubit g-e transition.
+- device: D1
+  quantity: T1
+  value: 26.7
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Appendix A Table I
+  notes: f to e transition, not the g-e transition.
+- device: D1
+  quantity: T2R
+  value: 16.7
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Appendix A Table I
+  notes: Ramsey time of the e-f transition.
+- device: D1
+  quantity: T2R
+  value: 20.1
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Appendix A Table I
+  notes: Ramsey time of the e-f transition.
+- device: D1
+  quantity: T2E
+  value: 29.3
+  unit: us
+  statistic: single
+  labels: [Q1]
+  data_location: Appendix A Table I
+  notes: Echo time of the e-f transition.
+- device: D1
+  quantity: T2E
+  value: 34.3
+  unit: us
+  statistic: single
+  labels: [Q2]
+  data_location: Appendix A Table I
+  notes: Echo time of the e-f transition.
+- device: D1
+  quantity: f01
+  value: 3.2049
+  unit: GHz
+  statistic: reported
+  labels: [Q1]
+  data_location: Appendix A Table II
+  conditions: {flux_Phi0: 0.3795}
+  notes: Flux is the coupler DC bias.
+- device: D1
+  quantity: f01
+  value: 3.6625
+  unit: GHz
+  statistic: reported
+  labels: [Q2]
+  data_location: Appendix A Table II
+  conditions: {flux_Phi0: 0.3795}
+- device: D1
+  quantity: anharmonicity
+  value: -116.4
+  unit: MHz
+  statistic: reported
+  labels: [Q1]
+  data_location: Appendix A Table II
+- device: D1
+  quantity: anharmonicity
+  value: -159.6
+  unit: MHz
+  statistic: reported
+  labels: [Q2]
+  data_location: Appendix A Table II
+- device: D1
+  quantity: f_readout
+  value: 4.9946
+  unit: GHz
+  statistic: reported
+  labels: [Q1]
+  data_location: Appendix A Table II
+- device: D1
+  quantity: f_readout
+  value: 5.4505
+  unit: GHz
+  statistic: reported
+  labels: [Q2]
+  data_location: Appendix A Table II
+- device: D1
+  quantity: two_chi
+  value: -180
+  unit: kHz
+  statistic: reported
+  labels: [Q1]
+  data_location: Appendix A Table II, Eq. B1
+  notes: Dispersive shift chi1 in H = chi n_q n_r (Eq. B1), the full resonator shift per qubit excitation, so two_chi.
+- device: D1
+  quantity: two_chi
+  value: -330
+  unit: kHz
+  statistic: reported
+  labels: [Q2]
+  data_location: Appendix A Table II, Eq. B1
+  notes: As for Q1.
+- device: D1
+  quantity: zz
+  value: -261
+  unit: kHz
+  statistic: reported
+  data_location: Appendix A Table II
+  notes: ZZge between Q1 and Q2 (E_ee - E_ge - E_eg + E_gg), measured from Ramsey fringe frequency differences.
+- device: D1
+  quantity: EJ
+  value: 12.4
+  unit: GHz
+  statistic: reported
+  labels: [Q1]
+  data_location: Appendix A Table III
+  notes: Calculated from room-temperature resistance of identical test junctions on the chip.
+- device: D1
+  quantity: EJ
+  value: 12.1
+  unit: GHz
+  statistic: reported
+  labels: [Q2]
+  data_location: Appendix A Table III
+  notes: Calculated from room-temperature resistance of identical test junctions on the chip.
+- device: D1
+  quantity: T1_purcell
+  value: 200
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Appendix C (after Eq. C8)
+  notes: Purcell limit through the readout resonator as the paper states it.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 15
+  shielding: [mu_metal]
+  data_location: Appendix J, Fig. 21
+  details: Parts follow the Appendix J text. The 20 dB attenuators at 4K are on every input line (Input, Charge, DC flux,
+    Red RF, Blue RF and the JPA pump lines). Fig. 21 draws the larger attenuator symbol at 15 mK on the Input lines and the
+    smaller one on the Charge lines, the reverse of the text (10 dB on In, 20 dB on Charge); the text values are stored,
+    reviewer check. Eccosorb strong is 20 dB at 4 GHz, weak is 1 dB at 4 GHz. Red and blue RF flux lines are combined
+    with a splitter and joined to the DC flux on a bias tee before the SIPF. Output parts below the 15 mK line are put on
+    mxc; the DC block drawn just under the HEMT between the 4K and 800 mK lines is put on 4K. JPA gain 15 dB, HEMT drawn
+    as +30 dB in the legend.
+  lines:
+  - role: input
+    label: Input1, Input2
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: "strong Eccosorb, 20 dB at 4 GHz"}
+  - role: drive
+    label: Charge1, Charge2
+    count: 2
+    details: Qubit-resonator sideband charge drives.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: "strong Eccosorb, 20 dB at 4 GHz"}
+    - {stage: mxc, part: bandpass_filter, details: passband 3.9 to 4.8 GHz}
+  - role: flux
+    label: DC Flux
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.0019}
+    - {stage: mxc, part: ir_filter, details: "weak Eccosorb, 1 dB at 4 GHz"}
+    - {stage: mxc, part: bias_tee}
+    - {stage: mxc, part: other, details: "stepped-impedance Purcell filter chip, stop band 2.5 to 5.5 GHz"}
+  - role: flux
+    label: Red RF
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: weak Eccosorb}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 0.2}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 2}
+  - role: flux
+    label: Blue RF
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: weak Eccosorb}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 6}
+  - role: output
+    label: Output1, Output2
+    count: 2
+    parts:
+    - {stage: mxc, part: circulator, count: 3}
+    - {stage: mxc, part: jpa, gain_dB: 15}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: 4K, part: dc_block}
+    - {stage: 4K, part: hemt, gain_dB: 30, model: LNF}
+pending_figures:
+- {figure: Fig. 2, what: Qutrit-resonator and qutrit-qutrit sideband oscillations against time with simulation}
+- {figure: Fig. 3, what: Error-state population against time for free decay, four-sideband echo and AQEC}
+- {figure: Fig. 4, what: Decay of logical coherence (expectation values) against time for free decay, echo and AQEC}

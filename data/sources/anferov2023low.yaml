@@ -1,0 +1,194 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: anferov2023low
+institution: University of Chicago and Stanford University
+key_variable: W-band (75 to 110 GHz) ground-shielded Nb lumped resonators coupled through a finline waveguide to slotline transition, with air exposure and BHF oxide removal
+curation:
+  source_read: arXiv PDF 2311.01670v3 (sha256 d4dd4af0), full text with Appendices A to C
+  source_version: arXiv:2311.01670v3
+  tier: B
+  curated_by: Claude (intake labs resume 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire, 100 um
+  freq_GHz_min: 93.24
+  freq_GHz_max: 98.56
+  notes: >-
+    Millimeter-wave lumped resonators (a capacitor island tied to the ground plane by a 2 um wide meandered inductor,
+    footprint about 100 to 200 um per side) placed five or six per chip beside a 40 um on-chip slotline, which is fed from
+    WR-10 waveguide through a tapered finline transition (insertion loss about 0.46 dB for two transitions back to back
+    in the 87.6 to 102.4 GHz band). Five chips A to E differ in air exposure after fabrication (less than 1 h, 5 days,
+    8 days, 1 day, less than 1 h) and in a 40 min 5 percent BHF dip just before mounting (C, D, E). The frequency range
+    given here is only that of the two resonators whose spectra are plotted (Fig. 8a, 8d axes), the full set is not listed.
+    The paper notes that Qi does not correlate with Qe (Fig. 9). Measured at 0.86 K, where the paper finds quasiparticle
+    loss negligible below about 1.5 K.
+  sub_devices:
+  - {label: A, attributes: {surface_treatment: native}, notes: 'Less than 1 h of air exposure, no BHF'}
+  - {label: B, attributes: {surface_treatment: native}, notes: '5 days of air exposure, no BHF'}
+  - {label: C, attributes: {surface_treatment: boe}, notes: '8 days of air exposure, then BHF'}
+  - {label: D, attributes: {surface_treatment: boe}, notes: '1 day of air exposure, then BHF'}
+  - {label: E, attributes: {surface_treatment: boe}, notes: 'Less than 1 h of air exposure, then BHF'}
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: other
+    port: hanger
+    lumped_capacitor: other
+    lumped_inductor: meander
+    details: Differential resonator in the ground plane next to a slotline, modeled as a single-ended LC with asymmetric
+      capacitive (CC) and mutual inductive (M) coupling. Coupling Q set by the distance to the slotline, with the paper's
+      empirical fit log10 Qe = 0.06491 + 0.0390 d/um. All resonators share one capacitor island and differ in inductor length.
+    data_location: Sec. 4, Fig. 6, Fig. 7
+  fabrication:
+    data_location: Appendix A (Device Fabrication)
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 100
+      preparation: [anneal, solvent_clean, piranha, in_situ_bake]
+      anneal_C: 1200
+      details: Wafers annealed at 1200 C for 1.5 h and slowly cooled, ultrasonic toluene, acetone, methanol, IPA and DI clean,
+        2 min piranha at 40 C, DI rinse, then baked above 200 C under vacuum for an hour in the evaporator load lock.
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      thickness_nm: 100
+      vendor_or_tool: Plassys MEB550S
+      details: High-purity Nb evaporated at more than 0.5 nm/s while rotating, after Ti gettering brought the load lock
+        below 5e-8 mbar. Cooled in vacuum for several minutes before air exposure.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Wafer mounted on a Si handle wafer with AZ1518, then 1 um AZ MiR 703 exposed at 375 nm on a Heidelberg MLA150, developed in AZ MIF 300.
+        Chlorine ICP RIE with Cl2, BCl3 and Ar in the ballistic regime, DI water quench right after the etch, resist strip in
+        80 C NMP with surfactant.
+    post_treatment:
+      steps: [solvent_clean, boe]
+      details: Acetone and IPA clean, protective resist for dicing, NMP strip and final acetone and IPA clean. Chips C, D
+        and E were then dipped in 5 percent buffered HF for 40 min right before mounting (sub-device attribute surface_treatment).
+    packaging:
+      enclosure: Copper WR-10 waveguide enclosure, chip clamped at its corners by indium wire
+      enclosure_material: cu
+      details: The chip sits in a constricted waveguide section, suspended away from metal except at the indium-filled corner
+        channels, which also thermalize it.
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 1.0e+5
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract
+  conditions: {temperature_mK: 860}
+  notes: The paper says single-photon Qi is consistently above 1e5.
+- device: D1
+  quantity: Q_TLS0
+  value: 1.0e+6
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract
+  conditions: {temperature_mK: 860}
+  notes: TLS loss limit above 1e6.
+- device: D1
+  quantity: Qi_SP
+  value: 0.827e+6
+  unit: '1'
+  statistic: best
+  data_location: Sec. 5, Fig. 8d,e
+  conditions: {temperature_mK: 860, photon_number: 1}
+  notes: Best resonator of the study (near 93.24 GHz on the Fig. 8d axis), sitting close to a broader resonance that
+    makes its coupling more asymmetric. Its chip is not stated (the text places it among the BHF-treated chips D and E).
+- device: D1
+  quantity: Q_TLS0
+  value: 1.03e+6
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Sec. 5, Fig. 8e
+  conditions: {temperature_mK: 860}
+  notes: TLS-model fit of the best resonator, which is TLS limited.
+- device: D1
+  quantity: Q_other
+  value: 4.18e+6
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Sec. 5, Fig. 8e
+  conditions: {temperature_mK: 860}
+  notes: Power-independent loss of the best resonator from the same fit.
+- device: D1
+  quantity: Q_TLS0
+  value: 0.953e+6
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Sec. 5, Fig. 8b
+  conditions: {temperature_mK: 860}
+  notes: Typical resonator (near 98.55 GHz on the Fig. 8a axis), limited mainly by power-independent loss.
+- device: D1
+  quantity: Q_other
+  value: 1.17e+5
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Sec. 5, Fig. 8b
+  conditions: {temperature_mK: 860}
+  notes: Power-independent loss of the typical resonator.
+- device: D1
+  quantity: Qi_SP
+  value: 1.4e+5
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  labels: [E]
+  data_location: Sec. 5.1
+  conditions: {temperature_mK: 860}
+  notes: Chip E (minimal air exposure and BHF), single-photon Qi consistently above this value.
+- device: D1
+  quantity: Q_TLS0
+  value: 1.04e+6
+  unit: '1'
+  statistic: mean
+  labels: [E]
+  data_location: Sec. 5.1, Fig. 8f
+  conditions: {temperature_mK: 860}
+  notes: Average Q_TLS,0 of the chip E resonators.
+pending_figures:
+- {figure: Fig. 8b, what: Qi vs photon number for a typical resonator with TLS fit}
+- {figure: Fig. 8e, what: Qi vs photon number for the best resonator with TLS fit}
+- {figure: Fig. 8c, what: Qi at about 1e5 photons vs temperature for chip D resonators with BCS fits}
+- {figure: Fig. 8f, what: Low- and high-power Qi limits and Q_TLS0 per resonator for chips A to E}
+- {figure: Fig. 9, what: Single-photon and high-power Qi vs coupling Qe}
+- {figure: Fig. 7, what: Measured and simulated Qe vs resonator separation from the slotline}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Custom-built helium-4 adsorption refrigerator
+  base_temperature_mK: 860
+  data_location: Appendix B.1, Fig. B1a
+  details: The fridge has a 4 K stage and a 1 K stage (base, 0.86 K, 3 h cycle), and the mxc stage stands in for the 1 K
+    stage here. The sample is thermally isolated from the 1 K stage and has a resistive heater for temperature sweeps.
+    Signals of 75 to 115 GHz come from a VNA (Keysight N5242A) with a x6 multiplier (VNAx-WR10) and a Sage STA-30-10-M2
+    variable attenuator at room temperature, travel through 1 mm stainless steel and BeCu coax (Mi-Wave 411 adapters,
+    Anritsu W102F hermetic connectors), with a combined cable and adapter loss of 38.6 to 49.8 dB across the W band. Path a0
+    is used for transmission and a1 for reflection. Output is downconverted by a x6 mixer outside the fridge and amplified
+    by two P103LN+ (+20 dB each) with a 300 MHz low-pass. A TRL calibration over sequential cooldowns de-embeds the sample.
+  lines:
+  - role: input
+    label: a0 (transmission)
+    parts:
+    - {stage: not_stated, part: other, details: '1 mm stainless steel coax and WR-10 adapters down to the 1 K stage'}
+    - {stage: mxc, part: attenuator, dB: 20, model: Quinstar QCX-W20, details: Cryogenic attenuator on the 1 K stage}
+  - role: input
+    label: a1 (reflection)
+    parts:
+    - {stage: not_stated, part: other, details: '1 mm stainless steel coax and WR-10 adapters down to the 1 K stage'}
+    - {stage: mxc, part: isolator, details: Unlabelled isolator symbol drawn on this path in Fig. B1a}
+    - {stage: mxc, part: directional_coupler, dB: 20, model: Quinstar QJR-W20R0ZCT, details: Copper-body cryogenic coupler used for reflection measurements}
+  - role: output
+    label: b2
+    parts:
+    - {stage: mxc, part: isolator, model: Millitech WBI-IO-REC00, details: Faraday isolator on the 1 K stage}
+    - {stage: 4K, part: amplifier, gain_dB: 21, model: LNF-LNC65-115WB, details: Cryogenic W-band low noise amplifier}
+    - {stage: 4K, part: isolator, model: MicroHarmonics FR100CM2, details: Faraday isolator}

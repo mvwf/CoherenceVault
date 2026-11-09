@@ -1,0 +1,49 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: gustavsson2012dynamical
+institution: Massachusetts Institute of Technology (RLE), with RIKEN and NEC
+key_variable: Refocusing flux pulses (dynamical decoupling) on the entangled state of a flux qubit and a junction TLS
+curation:
+  source_read: arXiv PDF v1 (sha e6c1b746), full text (5 pages)
+  source_version: arXiv:1204.6377v1
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  n_devices: 1
+  notes: Four-junction flux qubit with persistent current 180 nA, read out with a SQUID switching measurement. The device is
+    described in the group's earlier paper (Ref. 24), not here. The paper studies the qubit-TLS entangled state; its decay
+    time at resonance is about 800 ns (energy relaxation of the coupled system), and with refocusing pulses its 1/e decay
+    time away from resonance improves by more than four times (Fig. 4). Flux-noise amplitude from the fit is (1.4 uPhi0)^2
+    at 1 Hz, and the inferred detuning noise at 76 MHz is 2.8e6 rad/s, neither with a vocabulary quantity.
+  qubit:
+    tunability: flux_tunable
+    n_loop_junctions: 4
+    readout: other
+    details: Superconducting loop with four Josephson junctions embedded in a dc SQUID used as a magnetometer for switching
+      readout. Fast flux shift pulses with 1.5 ns Gaussian rise time detune the qubit from the TLS.
+    data_location: Main text p. 1-2 and p. 4
+  fabrication:
+    data_location: Main text p. 2
+    notes: No fabrication given; the paper refers to Ref. 24 for the device.
+- id: D2
+  type: other
+  architecture: Microscopic two-level system, likely an electric dipole in a junction barrier of D1
+  freq_GHz_min: 7.08
+  freq_GHz_max: 7.08
+  n_devices: 1
+  notes: TLS that is resonant with the qubit at a flux offset of plus or minus 4.15 mPhi0 from the symmetry point, with an
+    anticrossing splitting S of 76 MHz (coupling -(h/2) S sigma_x sigma_x), so an iSWAP takes 6 ns.
+measurements:
+- {device: D1, quantity: T1, value: 10, unit: us, statistic: reported, data_location: Main text p. 3, notes: Qubit relaxation time used in the decay model.}
+- {device: D1, quantity: f01, value: 5.4, unit: GHz, statistic: reported, data_location: Main text p. 2, conditions: {flux_Phi0: sweet_spot},
+   notes: Tunnel coupling Delta set by design, which is the qubit frequency at the symmetry point.}
+- {device: D2, quantity: T1, value: 1, unit: us, statistic: reported, data_location: Main text p. 3, notes: Relaxation time of the TLS used in the decay model.}
+- {device: D2, quantity: f_res, value: 7.08, unit: GHz, statistic: reported, data_location: Main text p. 2 and Fig. 1a, notes: Frequency where qubit and TLS are resonant.}
+pending_figures:
+- {figure: Fig. 1d,e, what: Decay time and frequency of qubit-TLS oscillations against flux detuning}
+- {figure: Fig. 4a, what: 1/e decay time of the qubit-TLS entangled state against flux detuning with and without a refocusing pulse}
+- {figure: Fig. 4b, what: Decay time against number of refocusing pulses}

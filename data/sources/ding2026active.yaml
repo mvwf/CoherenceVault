@@ -1,0 +1,239 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: ding2026active
+institution: Stanford University, with Yale Quantum Institute
+pi_lab: Schuster and Lehnert
+key_variable: Tunable inductive bridge switch in the readout chain, held transmitting (static) or flux-pulsed (isolating except during readout)
+curation:
+  source_read: arXiv PDF v1 (2610.27137v1.pdf, sha256 5e76f189), full text and Appendices A to E, Fig. 1a rendered
+  source_version: arXiv:2610.27137v1
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 3.393
+  freq_GHz_max: 3.393
+  n_devices: 1
+  notes: One fixed-frequency transmon of an MIT Lincoln Laboratory "standard candle" chip (six transmons with half-wave CPW
+    hanger resonators on one feedline), measured with a tunable inductive bridge (TIB), a Wheatstone bridge of DC-SQUID
+    arrays, in series between the package output and the first circulator. The switch is either held transmitting (static)
+    or held isolating and flux-pulsed to transmitting for the 10 us readout plus 150 ns on each side (pulsed). Qubit
+    coherence, residual population and readout do not differ between the modes. The e-f transition is at 3.242 GHz. The
+    statistical readout fidelity (overlap of fitted Gaussians) is 99.07 percent static and 99.82 percent pulsed. The switch
+    on-off ratio is 20 to 40 dB over 5 to 8 GHz (42 dB maximum at 6.17 GHz, 25 to 30 dB within 200 MHz of the resonator), and
+    injected-noise dephasing gives a suppression of 32 dB. The authors note that the limited delay range overestimated the
+    coherence times by about 25 percent (Appendix E). The paper gives no materials or process for the chip.
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_port: hanger
+    drive_line: through_feedline
+    flux_bias: none
+    qubits_per_resonator: 1
+    details: Six half-wave CPW resonators in hanger geometry on one central feedline, one per transmon. There are no dedicated
+      charge lines, so the qubit is driven through the feedline, and its pi pulse must be recalibrated per switch mode because
+      the switch turns a transmitting boundary into a reflecting one.
+    data_location: Appendix A, Fig. 1a, main text p. 3
+  fabrication:
+    data_location: Acknowledgements
+    facility: SQUILL Foundry, MIT Lincoln Laboratory
+    notes: The chip was made and supplied by the foundry. No process is given.
+    packaging:
+      enclosure: Lincoln Laboratory standard candle package in a mu-metal container
+      magnetic_shield: true
+      ir_shielding: true
+      details: IR filters (LNF QMC-003) on the input and output of the package.
+measurements:
+- device: D1
+  quantity: T1
+  value: 139
+  unit: us
+  statistic: reported
+  uncertainty: 33
+  data_location: Main text p. 3
+  conditions: {temperature_mK: 15, freq_GHz: 3.393}
+  notes: Switch static (held transmitting). The authors attribute the uncertainty mainly to the limited delay range.
+- device: D1
+  quantity: T1
+  value: 138
+  unit: us
+  statistic: reported
+  uncertainty: 30
+  data_location: Main text p. 3
+  conditions: {temperature_mK: 15, freq_GHz: 3.393}
+  notes: Switch pulsed (isolating during free evolution, transmitting during readout).
+- device: D1
+  quantity: T2E
+  value: 288
+  unit: us
+  statistic: reported
+  uncertainty: 88
+  data_location: Main text p. 3
+  conditions: {temperature_mK: 15, freq_GHz: 3.393}
+  notes: Switch static. Slightly above 2 T1 (278 us) at its central value, which the authors call within the uncertainty of
+    the 2 T1 limit.
+- device: D1
+  quantity: T2E
+  value: 263
+  unit: us
+  statistic: reported
+  uncertainty: 40
+  data_location: Main text p. 3
+  conditions: {temperature_mK: 15, freq_GHz: 3.393}
+  notes: Switch pulsed.
+- device: D1
+  quantity: P_excited
+  value: 0.18
+  unit: percent
+  statistic: reported
+  uncertainty: 0.11
+  data_location: Main text p. 3, Appendix C
+  notes: From the e-f Rabi amplitude ratio, switch static.
+- device: D1
+  quantity: P_excited
+  value: 0.25
+  unit: percent
+  statistic: reported
+  uncertainty: 0.08
+  data_location: Main text p. 3, Appendix C
+  notes: From the e-f Rabi amplitude ratio, switch pulsed.
+- device: D1
+  quantity: P_excited
+  value: 1
+  unit: percent
+  statistic: reported
+  uncertainty: 3
+  data_location: Main text p. 3, Appendix B
+  notes: From single-shot readout histograms, switch static.
+- device: D1
+  quantity: P_excited
+  value: 0.5
+  unit: percent
+  statistic: reported
+  uncertainty: 0.8
+  data_location: Main text p. 3, Appendix B
+  notes: From single-shot readout histograms, switch pulsed.
+- device: D1
+  quantity: T_eff
+  value: 25.87
+  unit: mK
+  statistic: reported
+  uncertainty: 2.36
+  data_location: Main text p. 3
+  notes: From the e-f Rabi population, switch static.
+- device: D1
+  quantity: T_eff
+  value: 27.26
+  unit: mK
+  statistic: reported
+  uncertainty: 1.47
+  data_location: Main text p. 3
+  notes: From the e-f Rabi population, switch pulsed.
+- device: D1
+  quantity: T_eff
+  value: 35
+  unit: mK
+  statistic: reported
+  uncertainty: 21
+  data_location: Main text p. 3
+  notes: From single-shot readout, switch static.
+- device: D1
+  quantity: T_eff
+  value: 30
+  unit: mK
+  statistic: reported
+  uncertainty: 10
+  data_location: Main text p. 3
+  notes: From single-shot readout, switch pulsed.
+- device: D1
+  quantity: f01
+  value: 3.393
+  unit: GHz
+  statistic: reported
+  data_location: Appendix A, Fig. 4c
+- device: D1
+  quantity: f_readout
+  value: 7.1717
+  unit: GHz
+  statistic: reported
+  data_location: Appendix A, main text p. 2
+- device: D1
+  quantity: kappa
+  value: 0.11
+  unit: MHz
+  statistic: reported
+  data_location: Appendix A, main text p. 4
+- device: D1
+  quantity: two_chi
+  value: 0.240
+  unit: MHz
+  statistic: reported
+  data_location: Appendix A, Fig. 4a,b, main text Eq. (1)
+  notes: The paper's chi_qr is read from resonator spectroscopy with the qubit in g and in e, and its photon-number formula
+    (Eq. 1) uses it as the full g-e shift, so it is stored as two_chi.
+- device: D1
+  quantity: F1Q
+  value: 94.4
+  unit: percent
+  statistic: reported
+  data_location: Appendix C
+  notes: Fidelity of the g-e pi pulse used in the e-f Rabi population method. The method of measuring it is not stated.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors LD50
+  base_temperature_mK: 15
+  shielding: [mu_metal, ir_shield]
+  data_location: Fig. 1a, Appendix A, Appendix D
+  details: Stages read from the dashed boxes of Fig. 1a (2.9 K, still, mixing chamber, mu-metal shield). Parts between the
+    2.9 K and still boxes are assigned to 4K, between still and mixing-chamber boxes to the still. The HEMTs sit at a measured
+    2.9 K. The three output circulators give about 20 dB each, 60 dB in total, per the text. The TIB switch is a separate
+    packaged chip in the output line, biased by two flux lines. A room-temperature gated noise source (50 MHz white noise
+    mixed onto a carrier) feeds the noise line.
+  lines:
+  - role: input
+    label: Input
+    stated_attenuation_dB: 70
+    details: Readout and qubit drive share the feedline input.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: sample, part: ir_filter, model: LNF QMC-003}
+  - role: output
+    label: Output
+    parts:
+    - {stage: sample, part: ir_filter, model: LNF QMC-003}
+    - {stage: mxc, part: switch, details: 'Tunable inductive bridge (TIB), flux-pulsed in pulsed mode'}
+    - {stage: mxc, part: circulator, count: 3, model: LNF-DJ4_8 (first), details: The noise line enters through a directional coupler on the third port of the first circulator}
+    - {stage: 4K, part: hemt, gain_dB: 30}
+  - role: other
+    label: Noise input
+    stated_attenuation_dB: 60
+    details: Injects broadband noise at the TIB output port, bypassing the circulators.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 6, model: Krytar 102020006}
+  - role: flux
+    label: Phi_g, Phi_u
+    count: 2
+    details: Gradiometric and uniform flux biases of the TIB. Phi_g carries the fast baseband pulse.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Data supporting the findings, from the corresponding author on reasonable request
+  data_location: Data availability statement
+pending_figures:
+- {figure: Fig. 3a, what: Resonator thermal photon number and dephasing time versus injected-noise detuning, static and pulsed}
+- {figure: Fig. 3b, what: Resonator thermal photon number and dephasing time versus injected-noise power, static and pulsed}
+- {figure: Fig. 9, what: Ramsey and echo T2 versus injected noise at low photon number}
+- {figure: Fig. 1c, what: Switch on-off ratio versus frequency 3 to 8 GHz}

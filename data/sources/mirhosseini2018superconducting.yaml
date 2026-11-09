@@ -1,0 +1,223 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: mirhosseini2018superconducting
+institution: California Institute of Technology
+key_variable: Qubit frequency across the bandgap of a lumped-resonator metamaterial waveguide
+curation:
+  source_read: arXiv PDF v1 (mirhosseini2018superconducting.pdf, sha256 51971852), full text including Appendices A to E
+  source_version: arXiv:1802.01708v1
+  tier: B
+  curated_by: Claude (intake labs batch 13)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si, 500 um
+  freq_GHz_max: 7.9
+  n_devices: 1
+  labels: [ge, fe]
+  notes: One flux-tunable transmon capacitively coupled to the end resonator of a 9-period metamaterial waveguide, whose far end
+    couples capacitively to a 50 Ohm CPW used for reflection readout. The qubit is tuned across the bandgap. The labels ge and
+    fe tell the two transitions apart, because the paper measures both lifetimes on this one qubit and the f-e lifetime is not
+    the usual T1. The paper reports a 24-fold lifetime enhancement near the upper band edge (group index 450) and attributes
+    narrow features deep in the gap to parasitic box modes of the package.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: other
+    readout_resonator: other
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    details: The transmon island is a long rectangular capacitor pad. Readout uses the state-dependent dispersive shift of a
+      band-edge mode of the metamaterial waveguide, measured in reflection at the 50 Ohm CPW input, and there is no separate
+      readout resonator. Separate XY and Z lines are labelled in Fig. 2b. The Fig. 3 fit assumes a symmetric SQUID.
+    data_location: Main text (qubit description), Fig. 2b and caption, Fig. 3 caption
+  fabrication:
+    data_location: Main text (fabrication paragraph), Fig. 2b
+    substrate:
+      material: si
+      thickness_um: 500
+      details: High resistivity silicon wafer.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 120
+    patterning:
+      etch: liftoff
+      details: Resonator pairs patterned by lift-off. The paper refers to Keller et al. (APL 111, 042603) for the fabrication details of
+        both the resonators and the qubit, and does not repeat the junction recipe.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si, 500 um
+  freq_GHz_min: 4.6
+  freq_GHz_max: 7.4
+  notes: The individual standing-wave modes of the finite metamaterial waveguide on the qubit device (9 unit cells of resonator
+    pairs, lattice constant 350 um, wire width 1 um). Midgap frequency 5.83 GHz, gap span 1.82 GHz.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: capacitive
+    port: reflection
+    lumped_capacitor: interdigitated
+    lumped_inductor: spiral
+    details: Pairs of identical resonators sit on opposite sides of the central conductor of a CPW, with interdigital capacitors at the
+      charge anti-nodes and double spiral coils near the current peak. Figure 1 shows the transmission version with 50 Ohm CPW
+      sections at both ends.
+    data_location: Main text (resonator design), Fig. 1b, Fig. 2b
+  fabrication:
+    data_location: Main text (fabrication paragraph)
+    substrate:
+      material: si
+      thickness_um: 500
+      details: High resistivity silicon wafer.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 120
+    patterning:
+      etch: liftoff
+      details: The paper refers to Keller et al. (APL 111, 042603) for fabrication details.
+- id: D3
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: silicon chip, 1 cm by 1 cm
+  labels: [Fig6b, Fig6c]
+  notes: Test chip with two arrays of coupled resonator pairs on a side-coupled waveguide, measured in transmission at 7 mK. Fig. 6b and
+    6c show two capacitively coupled pairs with very different external Q. The wire width of the Fig. 6b and 6c pairs is not stated.
+    Fig. 6d (9 resonators of 500 nm wire width) gives a random resonance-frequency spread of 0.3 percent after a scale factor of 0.85
+    to simulation. That spread is kept in these notes because freq_RSD is defined for qubits only.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: other
+    port: hanger
+    lumped_capacitor: interdigitated
+    lumped_inductor: spiral
+    details: Both inductively and capacitively coupled resonator pairs were made (Fig. 6a). Footprint 130 um by 76 um near 6 GHz with 500 nm
+      wire, and 155 um by 92 um near 10 GHz with 1 um wire.
+    data_location: Appendix D, Fig. 6a
+  fabrication:
+    data_location: Main text (fabrication paragraph), Fig. 6a
+    substrate:
+      material: si
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 120
+    patterning:
+      etch: liftoff
+      details: Fabrication paragraph describes the resonator pairs generally, details by reference to Keller et al. (APL 111, 042603).
+measurements:
+- device: D1
+  quantity: T1
+  value: 11
+  unit: us
+  statistic: single
+  labels: [ge]
+  data_location: Fig. 4a
+  notes: g-e transition tuned into the bandgap (f-e transition in the lower transmission band). Fit of one decay curve, red squares in the figure.
+- device: D1
+  quantity: T1
+  value: 1.1
+  unit: us
+  statistic: single
+  labels: [fe]
+  data_location: Fig. 4a
+  notes: Lifetime of the f-e transition, not of the g-e qubit transition, with g-e in the bandgap and f-e in the lower transmission
+    band. Blue circles in the figure.
+- device: D1
+  quantity: T1
+  value: 2.7
+  unit: us
+  statistic: single
+  labels: [ge]
+  data_location: Fig. 4b
+  notes: g-e transition tuned into the upper transmission band, with f-e in the bandgap. Red squares in the figure.
+- device: D1
+  quantity: T1
+  value: 5.7
+  unit: us
+  statistic: single
+  labels: [fe]
+  data_location: Fig. 4b
+  notes: Lifetime of the f-e transition, not of the g-e qubit transition, with f-e in the bandgap and g-e in the upper transmission
+    band. Blue circles in the figure.
+- device: D1
+  quantity: f01
+  value: 7.9
+  unit: GHz
+  statistic: reported
+  data_location: Main text (qubit description)
+  conditions: {flux_Phi0: 0}
+  notes: Bare qubit frequency at zero flux bias.
+- device: D1
+  quantity: EJ_EC
+  value: 100
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (qubit description)
+  conditions: {flux_Phi0: 0}
+- device: D1
+  quantity: anharmonicity
+  value: -290
+  unit: MHz
+  statistic: reported
+  data_location: Main text (multi-level discussion)
+  conditions: {flux_Phi0: 0}
+  notes: The text says the second transition lies 290 MHz below the fundamental at zero flux bias, which fixes the sign.
+- device: D2
+  quantity: Qi_SP
+  value: 72000
+  unit: '1'
+  statistic: reported
+  uncertainty: 4000
+  data_location: Main text (lifetime discussion after Fig. 4)
+  notes: Stated as 7.2 ± 0.4 x 10^4 for the individual waveguide modes between 4.6 and 7.4 GHz with a low-power probe in the single
+    photon regime. The paper gives no statistic for how the modes were combined.
+- device: D3
+  quantity: Qi
+  value: 256332
+  unit: '1'
+  statistic: fit_parameter
+  labels: [Fig6b]
+  data_location: Fig. 6b legend
+  conditions: {temperature_mK: 7}
+  notes: Fano line shape fit, probe power not stated. Resonance near 6.10 GHz in the figure axis.
+- device: D3
+  quantity: Qc
+  value: 1098
+  unit: '1'
+  statistic: fit_parameter
+  labels: [Fig6b]
+  data_location: Fig. 6b legend
+  conditions: {temperature_mK: 7}
+  notes: Extrinsic Q (the paper writes Qe).
+- device: D3
+  quantity: Qi
+  value: 485562
+  unit: '1'
+  statistic: fit_parameter
+  labels: [Fig6c]
+  data_location: Fig. 6c legend
+  conditions: {temperature_mK: 7}
+  notes: Fano line shape fit, probe power not stated. Resonance near 5.90 GHz in the figure axis.
+- device: D3
+  quantity: Qc
+  value: 325
+  unit: '1'
+  statistic: fit_parameter
+  labels: [Fig6c]
+  data_location: Fig. 6c legend
+  conditions: {temperature_mK: 7}
+  notes: Extrinsic Q (the paper writes Qe).
+pending_figures:
+- {figure: Fig. 3b, what: Qubit T1 versus qubit frequency across the bandgap with theory fit}
+- {figure: Fig. 3a, what: Lamb shift of the qubit versus frequency near the band edges}
+- {figure: Fig. 1c, what: Transmission of the 9-period metamaterial waveguide with lumped-element fit}
+- {figure: Fig. 6d, what: Normalized resonance frequency errors of 9 resonators of 500 nm wire width}

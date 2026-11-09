@@ -1,0 +1,144 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: heeres2015cavity
+institution: Yale University
+key_variable: Photon-number selective phase (SNAP) gates on a 3D storage cavity through a dispersively coupled transmon
+curation:
+  source_read: arXiv v1 PDF (sha256 654b8065) downloaded from arxiv.org, main text (4 pages) and supplemental material
+    (Table I and Figs. S1 to S6), read from the text layer
+  source_version: arXiv:1503.01496v1
+  tier: B
+  curated_by: Claude (intake labs resume 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  n_devices: 1
+  freq_GHz_min: 7.62705
+  freq_GHz_max: 7.62705
+  notes: A vertical transmon in a high-purity aluminium cavity, coupled to a long-lived storage cavity (D2) and a fast
+    readout cavity, read out with high-power (Jaynes-Cummings nonlinearity) readout. The supplement says the sample and
+    setup are identical to Vlastakis et al., Science 342, 607 (2013). The paper's Hamiltonian writes the dispersive term as
+    chi a^dag a |e><e|, so its chi is the full shift and is stored as two_chi on D2. Higher-order shift chi' is 48.8 +- 0.8 kHz
+    from phase evolution and 60.9 +- 1.6 kHz from spectroscopy, chi'' is 0.5 +- 0.2 kHz, with no vocabulary quantity. The
+    paper estimates a SNAP gate fidelity of about 0.96 limited by qubit T1 and T2, and finds a Fock state |1> fidelity of
+    0.90 after reconstruction (0.98 expected from simulation). The storage dispersive shift is stored on the cavity
+    device D2, as in heeres2016implementing.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_cavities: 1
+    flux_bias: none
+    details: Vertical transmon coupled to two cavities, one a long-lived storage cavity and the other a fast readout
+      cavity. All control is by microwaves with no flux-bias line (main text p. 1). Cavity geometry not stated in this
+      paper.
+    data_location: Main text p. 1 (cQED architecture paragraph), Supplement (System and parameters)
+  fabrication:
+    data_location: Supplement (System and parameters)
+    packaging:
+      enclosure: High-purity aluminium cavity
+      enclosure_material: al
+    notes: No process given. The sample is the one described in Vlastakis 2013 (Ref. 12 of the main text).
+- id: D2
+  type: cavity_3d
+  architecture: 3D storage cavity
+  base_metal: Al (high purity)
+  n_devices: 1
+  freq_GHz_min: 8.226787
+  freq_GHz_max: 8.226787
+  notes: The storage cavity manipulated with SNAP gates and displacements. Kerr K/2pi is -107.9 +- 0.5 kHz from phase
+    evolution and -106.2 kHz from Wigner-function free evolution, its correction K' 3.4 +- 0.1 kHz, with no vocabulary
+    quantity, so not stored. The Kerr-correction step fidelity (about 0.96 per 1 us step, 0.97 to a coherent state after
+    one step) is a gate figure, not stored.
+  resonator:
+    details: High-purity aluminium storage cavity coupled to the vertical transmon. Shape and coupling not stated in this
+      paper (see Vlastakis 2013).
+    data_location: Supplement (System and parameters)
+  fabrication:
+    data_location: Supplement (System and parameters)
+    base_film:
+      material: Al
+      details: High-purity aluminium cavity, purity and treatment not stated.
+    packaging:
+      enclosure: The cavity itself
+      enclosure_material: al
+measurements:
+- device: D1
+  quantity: T1
+  value: 21
+  unit: us
+  statistic: reported
+  data_location: Supplement (System and parameters)
+  conditions: {freq_GHz: 7.62705, temperature_mK: 20}
+  notes: Qubit relaxation time T1q. Base temperature stated as about 20 mK.
+- device: D1
+  quantity: T2R
+  value: 30
+  unit: us
+  statistic: reported
+  data_location: Supplement (System and parameters)
+  conditions: {freq_GHz: 7.62705, temperature_mK: 20}
+  notes: Stated as the Ramsey time T2q.
+- device: D1
+  quantity: f01
+  value: 7627.05
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table I
+- device: D1
+  quantity: f_readout
+  value: 9376.75
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table I
+  notes: Frequency of the readout cavity.
+- device: D2
+  quantity: two_chi
+  value: -8281.3
+  unit: kHz
+  statistic: fit_parameter
+  uncertainty: 1
+  data_location: Supplement Table I (Phase evolution column), Fig. 2d caption
+  notes: Dispersive shift of the storage cavity per qubit excitation from the SNAP phase-evolution measurement. The paper
+    calls it chi in H = chi a^dag a |e><e|, which is the full shift.
+- device: D2
+  quantity: two_chi
+  value: -8273
+  unit: kHz
+  statistic: fit_parameter
+  uncertainty: 25
+  data_location: Supplement Table I (Value 2 column), Fig. S1 caption
+  notes: Same shift from qubit spectroscopy against storage photon number. The paper notes a small discrepancy with the
+    phase-evolution value that it does not fully understand.
+- device: D2
+  quantity: f_res
+  value: 8226.787
+  unit: MHz
+  statistic: reported
+  uncertainty: 0.001
+  data_location: Supplement Table I
+- device: D2
+  quantity: T1
+  value: 50
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplement (System and parameters)
+  conditions: {freq_GHz: 8.226787}
+  notes: Storage cavity lifetime T1c.
+- device: D2
+  quantity: T1
+  value: 47.9
+  unit: us
+  statistic: fit_parameter
+  data_location: Supplement Fig. S4 caption
+  conditions: {freq_GHz: 8.226787}
+  notes: Cavity T1 as a free parameter of the global fit of Kerr-corrected Wigner functions to a decaying coherent-state
+    model. No uncertainty given.
+pending_figures:
+- {figure: Fig. 2c-d, what: Measured phase difference between neighbouring Fock states vs waiting time with qubit in g and in e}
+- {figure: Supplement Fig. S1, what: Qubit transition frequency vs storage photon number (peak positions)}
+- {figure: Supplement Fig. S5, what: Fidelity of the Kerr-corrected state vs time (number of corrections)}

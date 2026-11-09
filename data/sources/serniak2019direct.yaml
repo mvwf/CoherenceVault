@@ -1,0 +1,304 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: serniak2019direct
+institution: Yale University
+pi_lab: Schoelkopf and Devoret
+key_variable: Direct dispersive readout of charge parity in an offset-charge-sensitive transmon, added high-frequency filtering
+  of the input/output line
+curation:
+  source_read: arXiv v2 PDF left in the scratch folder by the earlier worker (sha256 f65a3288, 11 pages, stamp arXiv:1903.00113v2;
+    the lab library mount was not available), full text and Appendices A to C, Figs. 5 to 8 rendered
+  source_version: arXiv:1903.00113v2
+  tier: B
+  curated_by: Claude (intake labs batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: double_angle
+  freq_GHz_min: 3.7837
+  freq_GHz_max: 3.7837
+  n_devices: 1
+  notes: The same OCS transmon as in the group 2018 quasiparticle paper (their Ref. 21), after six months in air at room
+    temperature, during which the junction aged, EJ/EC going from 23 to 17, f01 from 4.4004 to 3.7837 GHz and charge dispersion
+    of the 0-1 transition from 1.6 to 6.3 MHz. Added high-frequency filtering (a 1 cm coaxial Eccosorb CR-110 filter inside
+    the shields) raises the charge-parity lifetime to about 6 ms (time average 5.6 ms, standard deviation 0.8 ms, Sec. V
+    B and C), which is the headline of the paper but has no vocabulary quantity, so it is kept here. Also not stored for
+    lack of a quantity, charge sensitivity near 4.4e-4 e per root Hz, single-shot parity fidelity about 0.99 at ng = 0.11,
+    chi of about 11 MHz for state |1,o> at ng = 0.11, residual dielectric Q of about 4.9e6 predicted in the earlier work.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: cavity_port
+    regime: Offset-charge sensitive, EJ/EC 17
+    details: Single-port Al 3D waveguide cavity measured in reflection in the overcoupled regime. Hamiltonian is the Cooper-pair-box
+      form with charge parity, Eq. 1. No separate drive line appears in Fig. 7 so qubit pulses share the single cavity input.
+    data_location: Sec. II, Sec. IV, Fig. 7, Appendix B
+  fabrication:
+    data_location: Appendix C (Device fabrication)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      preparation:
+      - solvent_clean
+      details: Sonication in NMP, acetone, methanol.
+    base_film:
+      material: Al
+      deposition: other
+      base_pressure_torr: 5.0e-09
+      vendor_or_tool: Plassys UMS-300
+      details: Junction electrodes are the only metal, 20 and 30 nm Al at plus and minus 20 degrees in a dedicated chamber
+        after a 4 min Ti evaporation with no deposition improves the vacuum to about 5e-9 Torr. Evaporator type not stated,
+        so deposition is other.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: 950PMMA A4 on MMA (8.5) MAA EL13 bilayer, each baked about 180 C, about 10 nm sputtered Au anticharge layer,
+        single-step Raith/Vistec EBPG-5000 100 kV exposure. Au removed in KI/I, then developed in 3:1 IPA:water at 6 C.
+        Liftoff in hot NMP for one hour with a 30 s sonication at the end.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: other
+      tool: Plassys UMS-300
+      ion_clean: true
+      oxidation: Thermal oxidation at ambient temperature in 17:3 Ar:O2 at 30 Torr for 10 min, in a third chamber between
+        the two evaporations; passivation oxidation at 50 Torr for 5 min after the second Al evaporation
+      details: In situ Ar/O2 ion-beam clean in the loadlock before the Al.
+    post_treatment:
+      steps:
+      - solvent_clean
+      details: Microposit SC-1827 protective resist, spun and baked at about 80 C, for dicing, then stripped in NMP, acetone
+        and methanol before mounting.
+    packaging:
+      enclosure: Al 3D waveguide readout cavity
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Cryoperm and Al shields, with a copper plate coated in carbon black inside, Eccosorb filter inside the shields
+        on the input/output port. The coldest radiation shield not drawn is at the still.
+measurements:
+- device: D1
+  quantity: T1
+  value: 207.0
+  unit: us
+  statistic: time_avg
+  data_location: Sec. V D, Fig. 6b
+  uncertainty: 42.0
+  conditions:
+    temperature_mK: 20
+  notes: Average of repeated T1 sampled about every 40 s. The uncertainty is the stated standard deviation of the time series.
+    Abstract and introduction round this to about 200 or 210 us.
+- device: D1
+  quantity: T1
+  value: 301.0
+  unit: us
+  statistic: max_single
+  data_location: Fig. 6c
+  conditions:
+    temperature_mK: 20
+  notes: Upper of the two extremal fits marked in Fig. 6a.
+- device: D1
+  quantity: T1
+  value: 102.0
+  unit: us
+  statistic: min
+  data_location: Fig. 6c
+  conditions:
+    temperature_mK: 20
+  notes: Lower of the two extremal fits marked in Fig. 6a.
+- device: D1
+  quantity: Q
+  value: 5000000.0
+  unit: '1'
+  statistic: reported
+  data_location: Sec. V D
+  notes: Total qubit quality factor the paper gives from the measured T1 and f01.
+- device: D1
+  quantity: f01
+  value: 3.7837
+  unit: GHz
+  statistic: reported
+  data_location: Sec. IV
+  notes: Mean of the even and odd charge-parity transition frequencies, equal to their time average under ergodic ng fluctuations.
+- device: D1
+  quantity: EJ
+  value: 6.14
+  unit: GHz
+  statistic: reported
+  data_location: Sec. III
+  notes: Parameter used for Figs. 1, 2 and quoted as reflecting the experimental device.
+- device: D1
+  quantity: EC
+  value: 356.0
+  unit: MHz
+  statistic: reported
+  data_location: Sec. III
+  notes: Parameter used for Figs. 1, 2.
+- device: D1
+  quantity: EJ_EC
+  value: 17.0
+  unit: '1'
+  statistic: reported
+  data_location: Sec. II, IV
+  notes: After aging, 23 before.
+- device: D1
+  quantity: P_excited
+  value: 1.4
+  unit: percent
+  statistic: reported
+  data_location: Sec. V B
+  uncertainty: 0.2
+  notes: Paper gives 0.014 +/- 0.002 as a fraction, stored in percent as a unit conversion only. Introduction rounds to
+    about 1.5 percent.
+- device: D1
+  quantity: T_eff
+  value: 40.0
+  unit: mK
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. V B, V D
+- device: D1
+  quantity: x_qp
+  value: 1.0e-09
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. V C
+  notes: Estimated effective residual density from scaling earlier TP against xQP pairs, not directly measured.
+- device: D1
+  quantity: kappa
+  value: 2.5
+  unit: MHz
+  statistic: reported
+  data_location: Sec. V A
+- device: D1
+  quantity: f_readout
+  value: 9.1979
+  unit: GHz
+  statistic: reported
+  data_location: Sec. V A
+  notes: Bare cavity frequency measured at high probe power, about 1 nW at the cavity input. The readout tone used for
+    the data was at 9.20178 GHz (Sec. IV) with about 10 photons and 4.16 us integration, which is a probe setting and is
+    not stored as a separate f_readout.
+- device: D1
+  quantity: g_qr
+  value: 40.0
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Sec. V A
+  notes: Chosen to match the data in the dispersive-shift model.
+setups:
+- id: W1
+  devices:
+  - D1
+  base_temperature_mK: 20
+  shielding:
+  - cryoperm
+  - superconducting_shield
+  - ir_shield
+  data_location: Fig. 7, Appendix A
+  details: Wiring read from Fig. 7. The Cryoperm, Al and carbon-black copper plate surround the sample, and the Al shield
+    is taken as the superconducting shield. An Eccosorb CR-110 filter sits inside the shields on the shared input and output
+    port. The JPC is reached through the second Pamtech circulator and a Krytar 180 degree hybrid inside its own shields.
+    Pump attenuators as printed.
+  lines:
+  - role: input
+    label: input
+    parts:
+    - stage: 4K
+      part: attenuator
+      dB: 20
+    - stage: still
+      part: attenuator
+      dB: 10
+    - stage: mxc
+      part: ir_filter
+      model: Eccosorb
+      details: Eccosorb filter on the input line.
+    - stage: mxc
+      part: attenuator
+      dB: 30
+    - stage: mxc
+      part: lowpass_filter
+      cutoff_GHz: 12.0
+      model: K and L
+    - stage: mxc
+      part: circulator
+      model: Pamtech
+    - stage: sample
+      part: ir_filter
+      model: Eccosorb CR-110
+      details: 1 cm coaxial Eccosorb filter inside the shields, shared with the reflected signal.
+  - role: pump
+    label: JPC pump
+    parts:
+    - stage: 4K
+      part: attenuator
+      dB: 20
+    - stage: mxc
+      part: ir_filter
+      model: Eccosorb
+    - stage: mxc
+      part: attenuator
+      dB: 30
+    - stage: mxc
+      part: other
+      model: Krytar 180 degree hybrid
+      details: Sum port feeds the JPC, drawn inside its shields.
+  - role: output
+    label: output
+    parts:
+    - stage: sample
+      part: ir_filter
+      model: Eccosorb CR-110
+      details: Shared with the input, drawn inside the shields.
+    - stage: mxc
+      part: circulator
+      model: Pamtech
+      details: Input side circulator.
+    - stage: mxc
+      part: circulator
+      model: Pamtech
+      details: Routes to the JPC and back.
+    - stage: mxc
+      part: jpa
+      details: JPC through the delta port of the Krytar hybrid.
+    - stage: mxc
+      part: lowpass_filter
+      details: Drawn with the same symbol as the labelled K and L 12 GHz filter on the input line, but its own model and
+        cutoff are not printed.
+    - stage: mxc
+      part: ir_filter
+      model: Eccosorb
+    - stage: mxc
+      part: isolator
+      count: 2
+      model: Pamtech
+    - stage: 4K
+      part: hemt
+      model: LNF 4-16 GHz
+pending_figures:
+- figure: Fig. 5a
+  what: Offset charge drift from Ramsey vs time
+- figure: Fig. 5c
+  what: Charge-parity lifetime TP vs time
+- figure: Fig. 6a,b
+  what: T1 vs time and histogram of T1, not digitized
+- figure: Fig. 9
+  what: Calculated charge-parity dependent dispersive shifts vs ng
+- figure: Fig. 8
+  what: Phase response histograms vs frequency at several ng
+- figure: Fig. 3
+  what: IQ histograms of the joint plasmon and charge-parity states and readout phase vs ng
+- figure: Fig. 4
+  what: Charge-parity time trace, histogram fit and autocorrelation decay giving TP about 6 ms

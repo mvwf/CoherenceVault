@@ -96,6 +96,7 @@ route("home", main => {
       h("div.mission-actions", {}, h("a.button", { href: "#/feedback" }, "Send feedback"), h("a.button.secondary", { href: "#/report" }, "Report a wrong number"), h("a.button.secondary", { href: "#/about" }, "About Q-Vault"))),
     tourCards(),
     h("section.cards", {},
+      card("explore", "Benchmark your device or paper", "Type what you just measured or paste an arXiv link, and see where it stands by material and by year. Your numbers stay in your browser.", "#/benchmark"),
       card("explore", "Explore the data", "Filter every value by quantity, device, material and tier, plot it, and download what you see.", "#/explore"),
       card("explore", "Compare devices side by side", "Pin devices from any paper and overlay their T1, Q or other values on one axis, then compare their parameters, fabrication and wiring field by field.", "#/compare"),
       card("explore", "Analyze fabrication, devices and setups", "What an etch, a clean or an enclosure did inside one paper, a quantity across papers grouped by how devices were made, and every fridge's wiring and components.", "#/analyze"),
@@ -279,6 +280,7 @@ route("paper", (main, [key]) => {
     h("div.actions", {},
       h("a.button", { href: `#/edit/${encodeURIComponent(key)}` }, "Edit this record"),
       h("a.button.secondary", { href: `#/report?source=${encodeURIComponent(key)}` }, "Report a wrong number"),
+      h("a.button.secondary", { href: `#/benchmark?paper=${encodeURIComponent(key)}` }, "See where it stands"),
       h("button.secondary", { onclick: async () => toast((await copyText(bib?.text || "")) ? "BibTeX copied" : "Copy failed, the entry is at the bottom of the page") }, "Copy BibTeX")),
     h("h2", {}, "Devices"),
     table((rec.devices || []).map(d => ({ ...d, freq: d.freq_GHz_min != null ? `${d.freq_GHz_min}${d.freq_GHz_max !== d.freq_GHz_min ? "–" + d.freq_GHz_max : ""}` : "" })), [
@@ -534,7 +536,8 @@ route("suggest", (main, _args, params) => {
       h("div.actions", {},
         h("a.button", { href: url, target: "_blank", rel: "noopener" }, "Submit on GitHub"),
         h("a.button.secondary", { href: mailtoURL(`Q-Vault paper suggestion: ${id}`, { Paper: fd.identifier.trim(), "Data it reports": fd.data, "Raw data or dataset": fd.dataset, "Author?": fd.author, Notes: fd.notes }) }, "Email the suggestion instead"),
-        QV_CONFIG.googleFormURL ? h("a.button.secondary", { href: QV_CONFIG.googleFormURL, target: "_blank", rel: "noopener" }, "Use the Google Form") : null),
+        QV_CONFIG.googleFormURL ? h("a.button.secondary", { href: QV_CONFIG.googleFormURL, target: "_blank", rel: "noopener" }, "Use the Google Form") : null,
+        h("a.button.secondary", { href: `#/benchmark?id=${encodeURIComponent(fd.identifier.trim())}` }, "See where it stands")),
       githubNote(),
       h("details", {}, h("summary", {}, "For contributors with a local clone"), h("pre.code", {}, cli))));
   };

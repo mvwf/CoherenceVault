@@ -15,6 +15,7 @@ const SEARCH_PAGES = [
   ["analyze", "Analyze", "Within-paper effects, groups by fabrication choice, setups and components", "effects confounded matched distributions"],
   ["analyze?tab=groups", "Analyze: by fabrication choice", "A quantity across papers, grouped by material or process", "groups metal substrate deposition etch"],
   ["analyze?tab=setups", "Analyze: setups and components", "Parts by stage, component catalogue, attenuation budgets", "wiring attenuation catalogue amplifier hemt twpa jpa"],
+  ["benchmark", "Benchmark", "Where your device or paper stands, by material and by year", "benchmark rank percentile where do I stand compare my device my qubit my paper preprint arxiv upload submit duplicate T1 trend by year Schoelkopf law"],
   ["fabrication", "Fabrication", "Qubit designs, materials and every recorded process step", "process materials substrate film junction"],
   ["fablab", "Fab Lab", "How chips and Josephson junctions are made, from resistance to EJ", "junction dolan manhattan shadow evaporation resistance ambegaokar baratoff"],
   ["setups", "Setups", "Cryostat wiring of every paper, drawn the same way", "fridge wiring cryostat attenuation"],

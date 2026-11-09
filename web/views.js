@@ -26,8 +26,10 @@ function sourceLabel(key) {
     QV._labelSuffix = {};
     Object.values(by).filter(ks => ks.length > 1).forEach(ks => ks.sort().forEach((k, i) => { QV._labelSuffix[k] = "abcdefgh"[i]; }));
   }
-  return `${s.first_author.replace(/^and /, "")} ${s.year}${QV._labelSuffix[key] || ""}`;
+  return `${s.first_author.replace(/^and /, "")} ${s.year}${QV._labelSuffix[key] || ""}${s.pi_lab ? ` (${s.pi_lab} lab)` : ""}`;
 }
+// The same label without the lab, for places where room is short (chart ticks, chips).
+function sourceLabelShort(key) { return sourceLabel(key).replace(/ \([^)]*\)$/, ""); }
 
 // A sortable table. cols are [key, label, render?]. Rows beyond `limit` sit behind a "show all" button.
 function table(rows, cols, { limit = 200, onRow, selKey } = {}) {
@@ -265,7 +267,7 @@ route("paper", (main, [key]) => {
   main.append(
     h("p.crumbs", {}, h("a", { href: "#/explore" }, "Explore"), " / ", key),
     h("h1", {}, plainBib(f.title) || s.title),
-    h("p", {}, shortAuthors(plainBib(f.author) || s.first_author), h("br"), h("i", {}, plainBib(f.journal || s.journal)), s.year ? ` (${s.year})` : ""),
+    h("p", {}, shortAuthors(plainBib(f.author) || s.first_author, s.pi_lab), h("br"), h("i", {}, plainBib(f.journal || s.journal)), s.year ? ` (${s.year})` : ""),
     h("p.links", {}, links.flatMap((a, i) => (i ? [" · ", a] : [a]))),
     paperSummary(key, rec, s),
     h("dl.facts", {},
@@ -443,9 +445,12 @@ function paperSummary(key, rec, s) {
         prow ? h("a.button.secondary", { href: levelsLink(prow).getAttribute("href") }, "Energy levels") : null)));
 }
 
-function shortAuthors(a) {
+// The author line of a paper page: the first authors, "et al." for long lists, and the lab the paper is from (the last
+// author's, or the record's pi_lab), so the PI is clear at a glance.
+function shortAuthors(a, lab) {
   const names = String(a).split(/\s+and\s+/);
-  return names.length > 6 ? `${names.slice(0, 5).join("; ")} et al. (${names.length} authors)` : names.join("; ");
+  const list = names.length > 6 ? `${names.slice(0, 5).join("; ")} et al. (${names.length} authors)` : names.join("; ");
+  return lab ? `${list} · ${lab} lab` : list;
 }
 
 function fact(k, v) { return v ? [h("dt", {}, k), h("dd", {}, v)] : []; }

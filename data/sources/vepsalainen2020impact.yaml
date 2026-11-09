@@ -1,0 +1,281 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: vepsalainen2020impact
+institution: MIT, MIT Lincoln Laboratory and Pacific Northwest National Laboratory
+key_variable: Ionizing radiation (64Cu source exposure, and a lead shield raised vs lowered) and transmon T1
+curation:
+  source_read: arXiv v2 full text, Methods, Extended Data and Supplementary material (arxiv_2001.09190v2.pdf, sha256
+    ecfe67c5), Extended Data Fig. 1 rendered for the wiring and the qubit table
+  source_version: arXiv:2001.09190v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 3.48
+  freq_GHz_max: 4.60
+  n_devices: 2
+  notes: Sample with two transmons Q1 and Q2 used for both the 64Cu exposure (over 400 h) and the lead-shield A/B test (65
+    cycles, N = 50). Their frequencies (3.48 and 4.60 GHz) match the two qubits of vonlupke2019two (3.483 and 4.600 GHz),
+    so this may be the same chip, a reviewer may want to link the records. The authors infer from their model that
+    environmental radiation alone would limit Gamma1 to about 1/4 ms^-1 (about 1/3950 and 1/3130 us^-1 for Q1 and Q2),
+    and that the lead shield lowered Gamma1 by about 1/22.7 ms^-1 (95 percent CI 1/75.8 to 1/12.4 ms^-1, p = 0.006).
+    These are model or difference values, kept here only. External radiation power density in the Al is 0.10 +/- 0.02
+    keV mm^-3 s^-1. Effective sample temperature about 40 mK.
+  sub_devices:
+  - {label: Q1, attributes: {mode_freq_GHz: 3.48}}
+  - {label: Q2, attributes: {mode_freq_GHz: 4.60}}
+  qubit:
+    junction_config: single_junction
+    readout: planar_resonator
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_readout_resonator
+    ground_connection: grounded
+    details: Each qubit has its own readout resonator (R1, R2), both inductively coupled to one transmission line that
+      carries control and readout pulses. Control pulses reach the qubit through its readout resonator, which filters
+      them, so strong pulses are used (25 ns excitation). The circuit schematic draws each qubit with one junction to
+      ground and a small capacitance between Q1 and Q2.
+    data_location: Fig. 1b caption, Methods (Measurement setup), Extended Data Fig. 1a
+  fabrication:
+    data_location: Methods (Measurement setup)
+    substrate:
+      material: si
+      grade: high resistivity
+    base_film:
+      material: Al
+      deposition: mbe
+    patterning:
+      lithography: other
+      details: Optical and electron-beam lithography.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      uhv: true
+      details: Double-angle shadow evaporation in a UHV evaporator separate from the MBE, with an extra aluminum oxide layer
+        between the leads. Process similar to ref. 41 (Yan et al. 2016).
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 3.00
+  freq_GHz_max: 3.33
+  n_devices: 5
+  notes: Second sample with five transmons Q3 to Q7, said to be similar to Q1 and Q2, added to speed up the lead-shield
+    A/B test (85 cycles, N = 10). Fabrication is described for both samples together.
+  sub_devices:
+  - {label: Q3, attributes: {mode_freq_GHz: 3.00}}
+  - {label: Q4, attributes: {mode_freq_GHz: 3.09}}
+  - {label: Q5, attributes: {mode_freq_GHz: 3.16}}
+  - {label: Q6, attributes: {mode_freq_GHz: 3.26}}
+  - {label: Q7, attributes: {mode_freq_GHz: 3.33}}
+  qubit:
+    readout: planar_resonator
+    details: Described only as similar to Q1 and Q2.
+    data_location: Main text (Shielding experiment), Methods
+  fabrication:
+    data_location: Methods (Measurement setup)
+    substrate:
+      material: si
+      grade: high resistivity
+    base_film:
+      material: Al
+      deposition: mbe
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      uhv: true
+      details: As for D1.
+setups:
+- id: W1
+  devices: [D1, D2]
+  data_location: Methods (Measurement setup), Extended Data Fig. 1a
+  details: Plates in the figure are room temperature, 50 K, 3 K, 1 K and 10 mK, stored as room_temperature, 50K, 4K,
+    still and mxc. Each part is assigned to the plate line it sits on or just below, and the HEMT to 3 K as the Methods
+    say. The 60 dB total of the drive line is the Methods value. Lead shield of 10 cm bricks outside the cryostat on a
+    scissor lift (Extended Data Fig. 1b-d).
+  lines:
+  - role: input
+    label: Qubit control and readout
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 7.2}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter before the sample}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, details: 'Joins the pump to the output, its other port goes through a 20 dB attenuator to a 50 Ohm termination'}
+  - role: output
+    label: Output
+    parts:
+    - {stage: sample, part: ir_filter, details: Eccosorb filter after the sample}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 14}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler}
+    - {stage: mxc, part: twpa, details: Gain up to 30 dB in the Methods}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt, model: LNF}
+    - {stage: room_temperature, part: amplifier}
+measurements:
+- device: D1
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: time_avg
+  labels: [Q1]
+  data_location: Main text (Radiation exposure experiment)
+  notes: Printed as an average energy-relaxation rate of 1/40 us^-1 for Q1, stored as the time it states.
+- device: D1
+  quantity: T1
+  value: 32
+  unit: us
+  statistic: time_avg
+  labels: [Q2]
+  data_location: Main text (Radiation exposure experiment)
+  notes: Printed as an average rate of 1/32 us^-1 for Q2.
+- device: D1
+  quantity: T1
+  value: 5.7
+  unit: us
+  statistic: min
+  labels: [Q1]
+  data_location: Main text (Radiation exposure experiment), Fig. 2a
+  notes: Q1 rate at the start of the 64Cu exposure, printed as 1/5.7 us^-1. Elevated radiation, not the native T1.
+- device: D1
+  quantity: T1
+  value: 35
+  unit: us
+  statistic: max
+  labels: [Q1]
+  data_location: Main text (Radiation exposure experiment), Fig. 2a
+  notes: Q1 rate after the 64Cu source decayed over the 400 h run, printed as 1/35 us^-1.
+- device: D1
+  quantity: T_eff
+  value: 40
+  unit: mK
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (p. 2)
+  notes: Called the effective temperature of the sample.
+- device: D1
+  quantity: x_qp
+  value: 7.0e-9
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (Radiation exposure experiment)
+  notes: Quasiparticle density the authors infer from their model for the measured external radiation alone. A model
+    estimate, not a direct measurement.
+- device: D1
+  quantity: x_qp
+  value: 1.0e-8
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (Shielding experiment)
+  notes: Model estimate for internal plus external radiation, using the internal power density inferred from the shield
+    experiment.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: median
+  columns: [label, value]
+  points:
+  - [Q1, 50.4]
+  - [Q2, 45.0]
+  method: table
+  data_location: Extended Data Fig. 1e
+  notes: Median T1 of each qubit over the lead-shield experiment. The Methods note these differ from the 64Cu-run values
+    because T1 fluctuates in time.
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: median
+  columns: [label, value]
+  points:
+  - [Q3, 76.8]
+  - [Q4, 71.8]
+  - [Q5, 61.8]
+  - [Q6, 69.4]
+  - [Q7, 72.8]
+  method: table
+  data_location: Extended Data Fig. 1e
+  notes: Median T1 of each qubit over the lead-shield experiment.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 3.48]
+  - [Q2, 4.60]
+  method: table
+  data_location: Extended Data Fig. 1e
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q3, 3.00]
+  - [Q4, 3.09]
+  - [Q5, 3.16]
+  - [Q6, 3.26]
+  - [Q7, 3.33]
+  method: table
+  data_location: Extended Data Fig. 1e
+- id: S5
+  device: D1
+  kind: sweep
+  label: Q1
+  quantity: T2R
+  unit: us
+  statistic: single
+  x: {variable: time, unit: h}
+  columns: [x, value]
+  points:
+  - [152, 0.7]
+  - [340, 5.8]
+  method: text
+  data_location: Supplementary material (T2 and qubit frequency shift), Extended Data Fig. 5c,e
+  notes: Ramsey T2 of Q1 at hours after installing the 64Cu source, rising as the source decays. The value at 212 h is
+    only in Extended Data Fig. 5d.
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Data supporting the findings, from the corresponding author on reasonable request with sponsor permission.
+  data_location: Data Availability
+- id: R2
+  kind: analysis_code
+  availability: on_request
+  description: Analysis code, from the corresponding author on reasonable request with sponsor permission.
+  data_location: Code Availability
+pending_figures:
+- {figure: Fig. 2a, what: Gamma1 of Q1 and Q2 versus time over 400 h of 64Cu exposure}
+- {figure: Fig. 2c, what: Gamma1 of Q1 and Q2 versus radiation power density with model fits}
+- {figure: Extended Data Fig. 3a-c, what: T1 of Q1 to Q7 over the lead-shield experiment (shield up and down) and their histogram}
+- {figure: Extended Data Fig. 2b, what: Gamma1 of Q1 after quasiparticle injection versus delay}
+- {figure: Extended Data Fig. 4e-f, what: Readout resonator frequency shift and linewidth versus time during the exposure}
+- {figure: Extended Data Fig. 5, what: Q1 frequency shift and Ramsey T2 at 152 h, 212 h and 340 h}

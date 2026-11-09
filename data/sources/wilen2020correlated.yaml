@@ -1,0 +1,172 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wilen2020correlated
+institution: University of Wisconsin-Madison
+key_variable: Correlated offset-charge jumps and correlated T1 suppression across a four-qubit chip from particle impacts
+curation:
+  source_read: arXiv v2 full text and Supplement A-J (2012.06029v2.pdf, sha256 979df363), Fig. 4, Table S1, Table S2 and Fig. S1 rendered
+  source_version: arXiv:2012.06029v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si(001), above 10 kOhm-cm, 375 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 4.2939
+  freq_GHz_max: 4.5641
+  n_devices: 4
+  notes: Four weakly charge-sensitive transmons (EJ/EC 24) on a 6.25 mm square chip. Q1 and Q2 sit 640 um apart on one side,
+    Q3 and Q4 340 um apart on the other, and the pairs are about 3 mm apart. Large offset-charge jumps (0.1e to 0.5e) occur
+    at 1.35(3) mHz averaged over the four qubits, with correlation probabilities 0.54(4) for Q3-Q4, 0.46(4) for Q1-Q2 and
+    0.00(1) for Q1-Q3 (Table S2). Using Q1 as a charge-burst trigger, the excited-state occupation of Q2 and Q4 after a 10 us
+    idle drops and recovers with a time constant of 130 +- 40 us (timing jitter 210 +- 30 us), read as phonon-mediated
+    quasiparticle poisoning across the chip (Fig. 4, Supplement D). The paper says the undisturbed occupations agree with
+    separately measured T1 times but does not state those T1 values. The relaxation-rate and x_qp transients are only in
+    Fig. 4d. Table S1 also lists a designed readout decay rate of 295 with unit ns^-1, which is not stored because the unit
+    looks inconsistent.
+  labels: [Q1, Q2, Q3, Q4]
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: concentric
+    ground_connection: grounded
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_feedline
+    regime: weakly charge-sensitive, EJ/EC 24
+    details: Circular Nb island of radius 70 um inside a circular opening of radius 90.5 um in the Nb ground plane, junction
+      across the gap to ground. Each qubit has its own readout resonator coupled to one common feedline, and its own charge
+      gate line that sets the quasistatic offset charge. Qubit control and readout tones are combined at room temperature and
+      share the feedline input. The circuit symbols show a single junction and no flux line.
+    data_location: Main text (sample geometry), Fig. 1a-c, Fig. S1 (circuit fields)
+  fabrication:
+    data_location: Supplement A, Supplement F (chip thickness and orientation)
+    substrate:
+      material: si
+      orientation: (001)
+      grade: high resistivity
+      resistivity_kohm_cm: 10
+      thickness_um: 375
+      preparation: [hf_dip]
+      details: Native SiOx stripped with HF before deposition. 6.25 x 6.25 mm2 chip with the 110 directions along the edges.
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 90
+      capping_layer: Al, 20 nm, grown in situ at 8 nm/min
+      details: Nb at 45 nm/min with parameters tuned for slight compressive stress.
+    patterning:
+      lithography: other
+      etch: dry_chlorine
+      details: i-line projection aligner for the islands and all readout and control structures, Cl2/BCl3 inductively coupled
+        plasma reactive ion etch.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      details: MMA/PMMA stack written with a 100 keV e-beam writer, shadow evaporation in a tool with base pressure 1e-8 Torr,
+        after an ion mill clean for contact to the base layer.
+    packaging:
+      enclosure: Al sample box inside a mu-metal shield, chip anchored at its four corners
+      enclosure_material: al
+      magnetic_shield: true
+      details: The phonon model assumes about a fifth of the chip perimeter is acoustically coupled to the enclosure.
+measurements: []
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: mean
+  columns: [label, value]
+  points: [[Q1, 4.5641], [Q2, 4.4330], [Q3, 4.2939], [Q4, 4.3973]]
+  method: table
+  data_location: Table S1
+  notes: Mean qubit transition frequency, the average over offset charge.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[Q1, 6.195], [Q2, 5.835], [Q3, 6.082], [Q4, 5.966]]
+  method: table
+  data_location: Table S1
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points: [[Q1, 435], [Q2, 434], [Q3, 430]]
+  method: table
+  data_location: Table S1
+  notes: Given as eta/2pi without a sign, stored as the bare magnitude. Not given for Q4.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points: [[Q1, 27], [Q2, 27], [Q3, 27], [Q4, 27]]
+  method: table
+  data_location: Table S1
+  notes: Designed coupling, one value given for all four qubits.
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [mu_metal]
+  data_location: Supplement C, Fig. S1
+  details: The figure draws a 4 K box (red) and a mK box (blue). Parts inside the mK box are stored at stage mxc and parts
+    between the boxes at 4K. Control and readout tones are combined at room temperature. The TWPA is used for the Fig. 4
+    measurements and is switched in and out of the chain by a pair of coaxial relays that the figure does not draw. The
+    sample sits in an Al box inside a mu-metal shield.
+  lines:
+  - role: input
+    label: Qubit control and cavity readout
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: HF Eccosorb 20 GHz low pass}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: isolator, count: 3}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: injects the TWPA pump}
+    - {stage: mxc, part: twpa, optional: true, details: provided by IARPA and Lincoln Laboratory}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: 4K, part: hemt}
+  - role: pump
+    label: TWPA pump tone
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: HF Eccosorb 20 GHz low pass}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: other
+    label: Qubit charge bias
+    details: Quasistatic gate charge, one line per qubit drawn once.
+    parts:
+    - {stage: 4K, part: other, details: 1 to 10 kOhm series resistor}
+    - {stage: mxc, part: ir_filter, details: LF Eccosorb 300 MHz low pass}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.25}
+pending_figures:
+- {figure: Fig. 2a, what: "Qubit spectroscopy versus applied offset charge with both parity bands"}
+- {figure: Fig. 2d-e, what: "Simultaneous offset-charge time series of four qubits over 10 h and joint charge-jump histograms"}
+- {figure: Fig. 4c-d, what: "Excited-state occupation of Q2 and Q4 after a charge burst, and the derived change in relaxation rate (1/us) and in x_qp versus time from the trigger"}
+- {figure: Fig. S3, what: "Measured and simulated charge-jump histograms and correlation probabilities"}

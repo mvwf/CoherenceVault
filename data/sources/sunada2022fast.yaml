@@ -1,0 +1,205 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sunada2022fast
+institution: The University of Tokyo and RIKEN
+key_variable: Output-coupler position on a half-wave readout resonator chosen as an intrinsic Purcell filter (fast readout and reset)
+curation:
+  source_read: arXiv v2 full text and appendices A-F (2202.06202v2.pdf, sha256 69e5925e), Table I and Fig. 5 rendered
+  source_version: arXiv:2202.06202v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D coax-line, transmon and half-wave stripline readout resonator on one Si chip in a hole of an Al block
+  base_metal: Nb
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 8.319
+  freq_GHz_max: 8.319
+  n_devices: 1
+  notes: A transmon coupled to a half-wave coaxial transmission-line resonator open at both ends. The output coupler sits a
+    quarter wavelength (at the qubit frequency) from the far open end, which puts a node of the dressed-qubit mode at the
+    coupler and suppresses decay of the qubit into the output line by more than two orders of magnitude over 600 MHz
+    (Fig. 2a). The qubit is detuned on purpose from the filter notch. The f-e transition is at 7.935 GHz, the f-e relaxation
+    time is 10 +- 1 us and the thermal excitation ratio Pe/Pg is 0.19 (Table I). The qubit-resonator coupling of 224 MHz is
+    computed from the measured parameters with a perturbative formula, and a single-mode model would limit T1 to 0.33 us. A
+    CW reflection fit of the qubit gives an external decay rate of 1.33 +- 0.09 kHz (rate/2pi), a total dephasing rate of 38
+    +- 3 kHz and a saturation of 0.7 +- 0.2 (Table II). A 40 ns readout pulse gives a readout fidelity of 99.1% and a QND
+    fidelity of 98.1%, the resonator photon number being about 35, 1.5 times the critical number of 24. An all-microwave
+    reset (f0-g1 drive at 5.611 GHz through the filter) leaves less than 1.7% residual excitation within 100 ns, less than
+    0.9% when starting in the g-e subspace.
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    purcell_filter: true
+    readout_resonator: stripline
+    readout_coupling: capacitive
+    feedline_coupling: pin
+    readout_port: reflection
+    drive_line: through_readout_resonator
+    details: The resonator inner conductor is patterned on the chip and the drilled Al block is its outer conductor. The
+      output coupler is a bulkhead SMA connector whose stub reaches toward the inner conductor at the optimized position.
+      Drive, reset and readout tones all enter through this one port and the resonator, and the reflected readout signal
+      leaves through a circulator to a JPA. The filter is the coupler placement itself, with no added filter element, so no
+      purcell_filter_type is set.
+    data_location: Sec. II, Fig. 1a-d, Appendix A, Fig. 5 (circuit fields)
+  fabrication:
+    data_location: Appendix A
+    substrate:
+      material: si
+    base_film:
+      material: Nb
+      details: Lithographically patterned Nb film for the transmon and the resonator inner conductor.
+    junction:
+      stack: Al/AlOx/Al
+    packaging:
+      enclosure: Si chip clamped in a hole drilled in an aluminum block that forms the resonator outer conductor
+      enclosure_material: al
+      magnetic_shield: true
+measurements:
+- device: D1
+  quantity: T1
+  value: 17
+  unit: us
+  uncertainty: 1
+  statistic: single
+  data_location: Table I, Sec. II
+  conditions: {freq_GHz: 8.319, temperature_mK: 40}
+- device: D1
+  quantity: T2R
+  value: 5.2
+  unit: us
+  uncertainty: 0.4
+  statistic: single
+  data_location: Table I
+  conditions: {freq_GHz: 8.319, temperature_mK: 40}
+- device: D1
+  quantity: T2E
+  value: 15
+  unit: us
+  uncertainty: 1
+  statistic: single
+  data_location: Table I
+  conditions: {freq_GHz: 8.319, temperature_mK: 40}
+- device: D1
+  quantity: T1_purcell
+  value: 130
+  unit: us
+  statistic: single
+  data_location: Sec. I, Sec. II, Appendix C
+  notes: Measured external decay time of the qubit into the output line, the inverse of the external decay rate from the CW
+    reflection spectrum (Table II, 1.33 +- 0.09 kHz as rate/2pi).
+- device: D1
+  quantity: f01
+  value: 8.319
+  unit: GHz
+  statistic: single
+  data_location: Table I
+- device: D1
+  quantity: f_readout
+  value: 10.5106
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table I, Appendix B
+  notes: Dressed resonator frequency from post-selected resonator spectroscopy.
+- device: D1
+  quantity: kappa_ext
+  value: 45.7
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Table I, Appendix B
+  notes: The fit assumes the internal decay of the resonator is negligible.
+- device: D1
+  quantity: two_chi
+  value: -6.9
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Table I, Appendix B
+- device: D1
+  quantity: g_qr
+  value: 224
+  unit: MHz
+  statistic: reported
+  data_location: Sec. II, Appendix A
+  notes: Calculated by the authors from the measured parameters with the perturbative transmon formula.
+- device: D1
+  quantity: readout_error
+  value: 0.9
+  unit: percent
+  statistic: single
+  data_location: Sec. IV
+  notes: Readout infidelity 1 - F for a 40 ns probe with a phase-sensitive JPA, F = 99.1%, from repeated readouts with
+    post-selection. The QND infidelity is 1.9%.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 40
+  shielding: [magnetic_shield]
+  data_location: Appendix A, Fig. 5
+  details: The figure labels the regions between dashed plate lines 56 K, 4 K, 0.75 K, 100 mK and 40 mK. Parts drawn in a
+    region are stored at that stage (56 K as 50K, 0.75 K as still, 100 mK as cold_plate, 40 mK as mxc). The drive line and the
+    readout probe line join at a -20 dB directional coupler at the mixing chamber and share the last 20 dB attenuator and the
+    circulator at the device port. The device and the JPA sit in magnetic shields. Base temperature about 40 mK.
+  lines:
+  - role: drive
+    label: Qubit drive and reset tones
+    details: Carries the f0-g1 reset tone and the g-e and f-e drives, combined at room temperature through a coupler.
+    parts:
+    - {stage: room_temperature, part: amplifier}
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: joins the readout probe line}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator}
+  - role: readout_input
+    label: Readout probe
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: coupled port of the -20 dB coupler on the drive line}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: circulator, details: shared with the input}
+    - {stage: mxc, part: bandpass_filter, details: 8 to 12 GHz}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: circulator, details: to the reflection JPA}
+    - {stage: mxc, part: jpa, details: lumped-element JPA in phase-sensitive mode}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: 50K, part: attenuator, dB: 1}
+    - {stage: room_temperature, part: amplifier}
+  - role: pump
+    label: JPA pump at twice the resonator frequency
+    parts:
+    - {stage: room_temperature, part: amplifier}
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: bandpass_filter, details: 18 to 22 GHz}
+  - role: flux
+    label: JPA flux bias
+    details: DC current for the JPA, not for the qubit.
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 0.001, details: 1 MHz}
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 0.000002, details: 2 kHz}
+pending_figures:
+- {figure: Fig. 2a, what: "Measured and simulated external coupling rate of the qubit to the output line versus frequency (filter transmission spectrum), with T1"}
+- {figure: Fig. 2b-d, what: "e-f and g-e Rabi oscillations through the filter and ac Stark shift per drive power versus drive frequency"}
+- {figure: Fig. 3, what: "Averaged readout waveforms with and without JPA and single-shot histograms (99.3/0.7 and 1.0/99.0 percent)"}
+- {figure: Fig. 4b, what: "Residual excitation versus reset drive length starting from e or f"}
+- {figure: Fig. 6, what: "Post-selected resonator spectroscopy ratio with fit"}
+- {figure: Fig. 7, what: "CW reflection spectrum of the qubit with fit"}

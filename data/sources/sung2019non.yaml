@@ -1,0 +1,191 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sung2019non
+institution: MIT Research Laboratory of Electronics and MIT Lincoln Laboratory, with Dartmouth College (theory)
+key_variable: Engineered non-Gaussian flux noise sensed by a flux qubit (bispectrum noise spectroscopy)
+curation:
+  source_read: arXiv v2 full text and Supplementary Information (arxiv_1903.01043v2.pdf, sha256 7cb54fa1), Table S1, Fig.
+    S1 and Fig. S2 rendered
+  source_version: arXiv:1903.01043v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 2.920
+  freq_GHz_max: 2.920
+  n_devices: 1
+  notes: One qubit sensor. A generalization of the C-shunt flux qubit in which the small junction is in parallel with a
+    series array of 8 identical larger junctions instead of 2. Operated at the flux degeneracy point, where Gaussian flux
+    noise injected through the local antenna becomes non-Gaussian frequency noise. Base and junction materials are not
+    restated here (process of ref. 37, Yan et al. 2016), so base_metal is left out.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    n_loop_junctions: 9
+    small_junction_ratio: 0.125
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: line_and_coil
+    details: Loop of one small-area junction and 8 large-area junctions, each array junction designed 0.2 x 1.2 um2, the
+      small one smaller by a factor of 8 (alpha = 1/8). Shunt capacitance Csh designed 20 fF. Flux is set globally by a
+      coil in the package and modulated by a local antenna inductively coupled to the loop. Read out through a half-wave
+      resonator in transmission. In Fig. S2 the XY drive is combined with the readout tone at room temperature and
+      enters on the one input line.
+    data_location: Main text (Fig. 1a,b and caption), Supplementary Note 1.1, Supplementary Note 1.3.1, Fig. S2
+  fabrication:
+    data_location: Supplementary Note 1.1
+    junction:
+      details: Fabricated as the C-shunt flux qubits of ref. 37 (Yan et al. 2016), not described again. Array junction
+        area designed 0.2 x 1.2 um2.
+    packaging:
+      magnetic_shield: true
+      details: Superconducting can surrounded by a Cryoperm-10 cylinder. A flux coil is installed in the device package.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Leiden CF-450
+  base_temperature_mK: 15
+  shielding: [superconducting_shield, cryoperm]
+  data_location: Supplementary Note 1.3.1, Fig. S2
+  details: Plates in Fig. S2 are 300 K, 3 K, still 0.8 K, C/P 0.05 K and M/C 15 mK, stored as room_temperature, 4K,
+    still, cold_plate and mxc. Parts are assigned to the plate line they sit on or just below. All cryogenic attenuators
+    are XMA. The TWPA is pumped through a directional coupler whose other branch is terminated in 50 Ohm through a 6 dB
+    attenuator at the still. System noise about 600 mK, set mainly by the JTWPA.
+  lines:
+  - role: input
+    label: Qubit XY and readout
+    stated_attenuation_dB: 52
+    details: The text gives 20 dB at 3 K, 6 dB at the still and 26 dB at 20 mK, which the figure draws as 20 + 3 + 3.
+    parts:
+    - {stage: room_temperature, part: amplifier, gain_dB: 30, model: Mini Circuits ZVE-8G+, details: On the XY branch only}
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 5.5, model: Mini Circuits VLF-5500+, details: On the XY branch only}
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: still, part: attenuator, dB: 6, model: XMA}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA}
+    - {stage: mxc, part: attenuator, dB: 3, model: XMA}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: RLC Electronics F-30-12.4-R}
+    - {stage: mxc, part: attenuator, dB: 3, model: XMA}
+    - {stage: sample, part: switch, model: Radiall R591763600}
+  - role: flux
+    label: Flux noise (local antenna)
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 6}
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 0.08, model: Mini Circuits VLFX-80+}
+    - {stage: room_temperature, part: attenuator, dB: 20}
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: still, part: attenuator, dB: 6, model: XMA}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.3, model: Mini Circuits VLFX-300+}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA}
+  - role: flux
+    label: DC global flux (coil)
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 0.0019, model: Mini Circuits BLP-1.9+}
+    - {stage: room_temperature, part: other, details: 1 kOhm series resistor}
+    - {stage: still, part: lowpass_filter, model: Custom-made RC filter}
+    - {stage: sample, part: other, details: 'Coil in the device package, reached by a twisted pair'}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: still, part: attenuator, dB: 6, model: XMA}
+    - {stage: mxc, part: directional_coupler, dB: 20, model: Marki C20-0116}
+  - role: output
+    label: Output
+    parts:
+    - {stage: sample, part: switch, model: Radiall R591763600}
+    - {stage: mxc, part: isolator, model: Quinstar QCI-075900XM00}
+    - {stage: mxc, part: switch, model: Teledyne CCR-33S60-N}
+    - {stage: mxc, part: directional_coupler, dB: 20, model: Marki C20-0116}
+    - {stage: mxc, part: twpa, details: JTWPA in a Cryoperm-10 shield}
+    - {stage: mxc, part: switch, model: Teledyne CCR-33S60-N}
+    - {stage: mxc, part: isolator, count: 2, model: Quinstar QCI-075900XM00}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: RLC Electronics F-30-12.4-R}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 4, model: RLC Electronics F-18948}
+    - {stage: 4K, part: hemt, model: Caltech Cryo-1-12 SN508D}
+    - {stage: room_temperature, part: amplifier, model: MITEQ AMF-5D-00101200-23-10P}
+measurements:
+- device: D1
+  quantity: T1
+  value: 27.0
+  unit: us
+  statistic: reported
+  uncertainty: 2.7
+  data_location: Supplement Table S1
+  conditions: {freq_GHz: 2.920, flux_Phi0: sweet_spot}
+- device: D1
+  quantity: T2E
+  value: 35.9
+  unit: us
+  statistic: reported
+  uncertainty: 4.4
+  data_location: Supplement Table S1
+  conditions: {freq_GHz: 2.920, flux_Phi0: sweet_spot}
+  notes: Called the spin-echo relaxation time T2 in the table.
+- device: D1
+  quantity: T2R
+  value: 12.2
+  unit: us
+  statistic: reported
+  uncertainty: 1.0
+  data_location: Supplement Table S1
+  conditions: {freq_GHz: 2.920, flux_Phi0: sweet_spot}
+  notes: Free induction decay time T2*.
+- device: D1
+  quantity: f01
+  value: 2.920
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Table S1
+  conditions: {flux_Phi0: sweet_spot}
+- device: D1
+  quantity: anharmonicity
+  value: 1.163
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Table S1
+  notes: Positive as printed, as expected for a flux qubit.
+- device: D1
+  quantity: f_readout
+  value: 7.348
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Table S1
+- device: D1
+  quantity: kappa
+  value: 2.548
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S1
+- device: D1
+  quantity: chi
+  value: 0.130
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S1
+  notes: Called dispersive coupling strength chi/2pi, the convention is not stated, reviewer check.
+- device: D1
+  quantity: Jc
+  value: 0.60
+  unit: uA/um2
+  statistic: reported
+  uncertainty: 0.01
+  data_location: Supplementary Note 1.1
+  notes: Measured critical current density of the junction process.
+- device: D1
+  quantity: F1Q
+  value: 99.91
+  unit: percent
+  statistic: reported
+  uncertainty: 0.0035
+  data_location: Supplementary Fig. S1
+  notes: Clifford randomized benchmarking, 50 randomizations per length, 11 ns cosine pulses with DRAG and 7 ns buffer.
+    The main text states above 99.9 percent at the degeneracy point.
+pending_figures:
+- {figure: Fig. 2, what: Decay constant and phase angle versus injected flux-noise power (second and third cumulants)}
+- {figure: Fig. 4-5, what: Reconstructed power spectral density and bispectrum of the engineered noise}

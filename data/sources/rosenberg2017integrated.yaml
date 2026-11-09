@@ -1,0 +1,191 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: rosenberg2017integrated
+institution: MIT Lincoln Laboratory and MIT Research Laboratory of Electronics
+key_variable: Flip-chip (bump-bonded) C-shunt flux qubit with off-chip readout and control vs single-chip control
+curation:
+  source_read: arXiv v2 full text (arxiv_1706.04116v2.pdf, sha256 b9670245), Fig. 2 and Fig. 3 rendered
+  source_version: arXiv:1706.04116v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  notes: Control qubits in the standard single-chip layout (Fig. 2a), six capacitively shunted flux qubits per chip with
+    readout resonators and flux lines on the same chip. The chip also carries the Ti/Pt/Au under-bump metallization so
+    that the controls see the same processing. The text gives only a range of T1 and T2E for these qubits. The large
+    loop area is chosen for annealing applications.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    n_loop_junctions: 3
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    drive_line: through_readout_resonator
+    flux_bias: on_chip_line
+    qubits_per_resonator: 1
+    details: Loop of three Josephson junctions shunted by a large capacitor (Csh). Each qubit couples capacitively to its
+      own quarter-wave resonator, used for both control and dispersive readout, and inductively to a flux bias line.
+      Resonators are spaced by about 50 MHz and couple inductively to one transmission line for multiplexed readout.
+    data_location: Main text (p. 2), Fig. 2a and its caption
+  fabrication:
+    data_location: Main text (p. 2)
+    substrate:
+      material: si
+      wafer_diameter_mm: 50
+      details: 2 inch silicon wafers.
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+      details: Qubits made with the process of the group's earlier C-shunt flux qubit paper (ref. 5, Yan et al. 2016),
+        not described again here.
+    post_treatment:
+      details: A patterned Ti/Pt/Au under-bump metallization layer is added to the standard qubit process to contact the
+        aluminum and act as a diffusion barrier against intermetallics.
+- id: D2
+  type: flux_qubit
+  architecture: 2D flip-chip
+  base_metal: Al
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  notes: Flip-chip qubit (Fig. 2b) whose flux bias line and readout resonator sit on a separate silicon chip bonded with
+    indium bumps at a 10 um standoff. Designed so that shunt capacitance, qubit-resonator coupling capacitance and flux
+    line mutual inductance match the single-chip design. The flip-chip die carries designs for 2, 5, 10 and 20 um
+    spacings. Only the 10 um standoff qubit is reported.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    n_loop_junctions: 3
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    drive_line: through_readout_resonator
+    flux_bias: on_chip_line
+    details: Same circuit as D1, but the quarter-wave resonator and flux bias line are on the readout/control chip and
+      couple capacitively and inductively to the qubit across the 10 um gap between chips. The qubit chip holds only the
+      qubits, under-bump metallization and ground-plane jumpers.
+    data_location: Main text (p. 2), Fig. 2b and its caption
+  fabrication:
+    data_location: Main text (p. 2)
+    substrate:
+      material: si
+      wafer_diameter_mm: 50
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+      details: Process of ref. 5 (Yan et al. 2016), not described here.
+    post_treatment:
+      details: Ti/Pt/Au under-bump metallization on the qubit chip. The readout/control (interposer) chip is silicon with
+        250 nm evaporated aluminum and its own under-bump metallization.
+    packaging:
+      details: Indium pillars 8 to 30 um tall and 15 or 30 um in diameter evaporated on the under-bump metal, bonded with a
+        commercial thermo-compression bonder in force or distance feedback mode. Tilt between chips below 0.4 mrad,
+        in-plane misalignment below 1 um, spacing controlled to better than 1 um across the 5 mm x 5 mm chips.
+- id: D3
+  type: resonator_cpw
+  architecture: 2D flip-chip
+  base_metal: Al
+  substrate: Si
+  freq_GHz_min: 4.5
+  freq_GHz_max: 5.5
+  n_devices: 10
+  notes: Quarter-wave CPW resonators split across two bonded chips and joined by one 15 um indium bump, either near the
+    middle of the resonator or at the shorted end, plus one control resonator per chip without a bump. Five resonators per
+    chip, two chips. Fig. 5 shows the bump-limited Q (Q from 1/Qi minus 1/Q of the control) for seven resonators and the
+    resistance inferred from it (0.1 to 0.5 mOhm). Neither is stored, because Q-Vault has no quantity for a bump-limited
+    Q or a resistance. A DC resistance of 240 nOhm per bump from a 2,704-bump chain is likewise kept here only.
+  resonator:
+    kind: cpw_quarter_wave
+    n_per_feedline: 5
+    details: Each chip has one control resonator and four with a bump interconnect, two near the middle and two near the
+      voltage node.
+    data_location: Main text (p. 4) and Fig. 4b-d caption
+measurements:
+- device: D1
+  quantity: T1
+  value: 10
+  unit: us
+  statistic: min
+  data_location: Main text (p. 3)
+  notes: Low end of the stated 10 to 20 us range of T1 and T2E for the single-chip control qubits, which the authors
+    attribute to quasiparticle number variations.
+- device: D1
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: max
+  data_location: Main text (p. 3)
+  notes: High end of the stated range.
+- device: D1
+  quantity: T2E
+  value: 10
+  unit: us
+  statistic: min
+  data_location: Main text (p. 3)
+  notes: Low end of the stated 10 to 20 us range of T1 and T2E for the control qubits.
+- device: D1
+  quantity: T2E
+  value: 20
+  unit: us
+  statistic: max
+  data_location: Main text (p. 3)
+  notes: High end of the stated range.
+- device: D1
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (p. 2)
+  notes: The paper says these large-loop qubits generally have T1 and T2 of about 20 us, without naming the T2 protocol.
+- device: D1
+  quantity: T2
+  value: 20
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (p. 2)
+  notes: Protocol not stated in this sentence.
+- device: D2
+  quantity: T1
+  value: 20.9
+  unit: us
+  statistic: time_avg
+  data_location: Main text (p. 3), Fig. 3
+  notes: Average over repeated interleaved T1 and echo scans taken over about 27 hours at the 10 um standoff.
+- device: D2
+  quantity: T2E
+  value: 24.6
+  unit: us
+  statistic: time_avg
+  data_location: Main text (p. 3), Fig. 3
+  notes: Average echo time over the same 27 hour run.
+- device: D2
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract
+  notes: The abstract states T1 and T2 echo above 20 us in the flip-chip geometry.
+- device: D2
+  quantity: T2E
+  value: 20
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract
+pending_figures:
+- {figure: Fig. 3, what: T1 and T2E of the flip-chip qubit versus trial number over about 27 hours (about 150 trials each)}
+- {figure: Fig. 5, what: Bump-limited Q versus photon number and inferred bump resistance for seven bump-interrupted resonators}

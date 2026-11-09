@@ -1,0 +1,281 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: liu2023single
+institution: University of Wisconsin-Madison
+key_variable: SFQ driver and qubits on separate chips of an indium bump-bonded multi-chip module (SFQ gate fidelity and QP poisoning)
+curation:
+  source_read: arXiv v1 full text and appendices A-F (2301.05696v1.pdf, sha256 a4ff444b), Fig. 1, Fig. 3 and Fig. S1 rendered
+  source_version: arXiv:2301.05696v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D flip-chip (indium bump-bonded multi-chip module)
+  base_metal: Nb
+  substrate: high-resistivity Si(100), above 10 kOhm-cm, 3-inch wafer
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 4.906
+  freq_GHz_max: 4.906
+  n_devices: 2
+  notes: Two flux-tunable transmons Q1 and Q2 on the qubit chip of a two-chip module. The SFQ driver chip (made at NIST
+    Boulder) carries two dc/SFQ converters, the readout feedline and the flux lines, and is joined to the qubit chip by
+    indium bumps. SFQ pulses reach the qubit through a patch capacitor of about 180 aF across the chip gap. The SFQ-qubit
+    pair used for the gates and Table S1 is not named. SFQ gates at one quarter of the qubit frequency (1.2264 GHz) give an
+    average Clifford error of 1.2(1)%, of which 0.96(2)% is incoherent by purity benchmarking, against a baseline incoherent
+    error of 0.27% computed from the microwave-measured coherence. At one half of the qubit frequency the Clifford error is
+    1.8(2)% (Appendix E). Off-resonant SFQ poisoning pulses give a relaxation time per quasiparticle T1,qp of 6.8(6) us and a
+    residual T1,R of 26(1) us from fits to Eq. 1, a QP generation rate of 0.14(2) per us and a removal time of 2.8(4) us,
+    which is 3.7(5)e-5 QPs per SFQ phase slip, 43 times fewer than leonard2018digital (Fig. 5). The poisoning is attributed to
+    pair-breaking photons from the picosecond SFQ pulses coupled through mm-wave antenna modes of the qubit and coupler
+    (Sec. V, Fig. 7, 8).
+  labels: [Q1, Q2]
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: concentric
+    ground_connection: grounded
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    flux_bias: on_chip_line
+    details: Circular qubit island in an opening of the Nb ground plane, with the junction to ground (Fig. 7a). Each qubit has
+      its own quarter-wave CPW readout resonator on the qubit chip. The readout feedline, shared by both qubits, and the flux
+      lines sit on the SFQ chip and couple to the resonators and SQUID loops inductively across the 6.4 um chip gap. The
+      digital drive is the SFQ driver through a capacitive patch coupler fed by a microstrip. How microwave gates used for the
+      baseline coherence reach the qubit is not stated. The Nb of the SFQ chip is removed in a circle opposite the qubit
+      island to lower the island capacitance to that chip.
+    data_location: Sec. II, Fig. 1a,b,d, Fig. 7a,b, Fig. S1 (circuit fields)
+  fabrication:
+    data_location: Appendix A 1 (qubit) and A 3 (MCM)
+    substrate:
+      material: si
+      orientation: (100)
+      grade: high resistivity
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 76.2
+      preparation: [hf_dip]
+      details: 3-inch wafer, native oxide stripped in 2% HF for 60 s right before loading into the sputter chamber.
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 100
+    patterning:
+      lithography: other
+      etch: dry_chlorine
+      details: i-line projection lithography for the islands and resonators, BCl3/Cl2 inductively coupled plasma reactive ion
+        etch.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      oxidation: thermal oxidation between the two evaporations
+    packaging:
+      enclosure: indium bump-bonded two-chip module in an Al box inside a mu-metal shield
+      enclosure_material: al
+      magnetic_shield: true
+      details: Under-bump and indium layers after an earlier recipe, target bump height 5 um (measured 4.6 +- 0.2 um, top area
+        260 um2, 2193 bumps per chip), no hydrogen plasma clean before bonding, flip-chip bonder alignment within 1 um and
+        coplanarity under 100 urad, 21.6 kN bonding force, expected chip gap 6.4 +- 0.3 um. The bumps are the only galvanic
+        link between the chips.
+- id: D2
+  type: josephson_junction
+  base_metal: Nb
+  substrate: Si with 150 nm thermal oxide
+  junction_stack: Nb/a-Si/Nb
+  junction_method: trilayer (NIST SFQ process)
+  notes: Junctions of the dc/SFQ converters on the SFQ driver chip, with amorphous Si barriers, external Pd/Au shunts for a
+    Stewart-McCumber parameter near 2, and a characteristic frequency of 240 GHz. The output junction has a critical
+    current of about 100 uA (Sec. V).
+  fabrication:
+    data_location: Appendix A 2
+    facility: NIST Boulder Microfabrication Facility
+    substrate:
+      material: si
+      wafer_diameter_mm: 76.2
+      details: 3-inch Si with 150 nm thermal oxide.
+    junction:
+      stack: Nb/a-Si/Nb
+      method: trilayer
+      details: The NIST SFQ digital process with three superconducting layers (one CMP step before the second Nb), the top Nb
+        layer as the ground plane, and Pd/Au shunt resistors of 2 Ohm per square by e-beam evaporation and bilayer liftoff.
+measurements:
+- device: D1
+  quantity: T1
+  value: 26
+  unit: us
+  statistic: single
+  data_location: Table S1
+  conditions: {temperature_mK: 20}
+  notes: Baseline T1 by microwave inversion recovery with the SFQ driver off. The QP fits of Sec. IV give a residual T1,R of
+    26(1) us.
+- device: D1
+  quantity: T2E
+  value: 20
+  unit: us
+  statistic: single
+  data_location: Table S1
+  conditions: {temperature_mK: 20}
+  notes: T2,white from a microwave echo sequence with the SFQ driver off.
+- device: D1
+  quantity: f01
+  value: 4.906
+  unit: GHz
+  statistic: single
+  data_location: Table S1
+  notes: Maximum operating frequency of the qubit.
+- device: D1
+  quantity: f_readout
+  value: 6.786
+  unit: GHz
+  statistic: single
+  data_location: Table S1
+- device: D1
+  quantity: Rn
+  value: 8.0
+  unit: kOhm
+  statistic: reported
+  data_location: Sec. V
+  notes: Normal-state resistance of the qubit junction used in the antenna model.
+- device: D1
+  quantity: F1Q
+  value: 98.8
+  unit: percent
+  uncertainty: 0.1
+  statistic: mean
+  data_location: Sec. III, Fig. 3c inset
+  conditions: {temperature_mK: 20}
+  notes: Average Clifford fidelity from reference RB of SFQ gates at one quarter of the qubit frequency, 150 random sequences
+    over 6 h. Given as 0.988(1). The weighted sum of the interleaved gates gives 0.988(3).
+- device: D1
+  quantity: F1Q
+  value: 99.2
+  unit: percent
+  uncertainty: 0.2
+  statistic: single
+  data_location: Fig. 3c inset
+  notes: SFQ X gate by interleaved RB, drive at one quarter of the qubit frequency. Given as 0.992(2).
+- device: D1
+  quantity: F1Q
+  value: 99.5
+  unit: percent
+  uncertainty: 0.2
+  statistic: single
+  data_location: Fig. 3c inset
+  notes: SFQ X/2 gate by interleaved RB. Given as 0.995(2).
+- device: D1
+  quantity: F1Q
+  value: 99.4
+  unit: percent
+  uncertainty: 0.1
+  statistic: single
+  data_location: Fig. 3c inset
+  notes: SFQ -X/2 gate by interleaved RB. Given as 0.994(1).
+- device: D1
+  quantity: F1Q
+  value: 99.1
+  unit: percent
+  uncertainty: 0.2
+  statistic: single
+  data_location: Fig. 3c inset
+  notes: SFQ Y gate by interleaved RB. Given as 0.991(2).
+- device: D1
+  quantity: F1Q
+  value: 99.4
+  unit: percent
+  uncertainty: 0.2
+  statistic: single
+  data_location: Fig. 3c inset
+  notes: SFQ Y/2 gate by interleaved RB. Given as 0.994(2).
+- device: D1
+  quantity: F1Q
+  value: 99.3
+  unit: percent
+  uncertainty: 0.2
+  statistic: single
+  data_location: Fig. 3c inset
+  notes: SFQ -Y/2 gate by interleaved RB. Given as 0.993(2).
+- device: D2
+  quantity: Jc
+  value: 1000
+  unit: A/cm2
+  statistic: reported
+  data_location: Appendix A 2
+  notes: Given as 1 kA/cm2 (stored in A/cm2, a prefix change only).
+- device: D2
+  quantity: Ic
+  value: 100
+  unit: uA
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. V
+  notes: Critical current of the output junction of the SFQ driver.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  statistic: reported
+  columns: [label, value]
+  points: [[Q1, 1.6], [Q2, 0.5]]
+  method: text
+  data_location: Sec. IV
+  notes: Baseline excited-state population measured with a 96 ns fast readout, before SFQ poisoning pulses.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: closed-cycle dilution refrigerator
+  base_temperature_mK: 20
+  shielding: [mu_metal]
+  data_location: Appendix B, Fig. S1
+  details: The figure draws a 4 K box (red) and a 20 mK box (blue). Parts inside the 20 mK box are stored at stage mxc and
+    parts between the two boxes at 4K. The module sits in an Al box inside a mu-metal shield. One line of each kind is drawn.
+  lines:
+  - role: readout_input
+    label: Cavity readout
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter, details: HF Eccosorb}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: isolator, count: 3}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: 4K, part: hemt}
+  - role: flux
+    label: Qubit flux bias
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1.35}
+    - {stage: mxc, part: ir_filter, details: HF Eccosorb}
+  - role: other
+    label: SFQ current bias
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1.35}
+    - {stage: mxc, part: ir_filter, details: HF Eccosorb}
+  - role: drive
+    label: SFQ trigger with DC offset
+    parts:
+    - {stage: room_temperature, part: bias_tee, model: Anritsu K250, details: adds the trigger DC offset}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: ir_filter, details: HF Eccosorb}
+pending_figures:
+- {figure: Fig. 2, what: "SFQ Rabi oscillations versus driver bias, Rabi chevron and generalized Rabi scan at one quarter of the qubit frequency"}
+- {figure: Fig. 3c, what: "Reference and interleaved RB decay curves of SFQ gates"}
+- {figure: Fig. 4, what: "Purity benchmarking decay and gate error versus gate duration"}
+- {figure: Fig. 5, what: "T1 decay with and without SFQ poisoning, and mean QP number versus poisoning pulse length"}
+- {figure: Fig. 6, what: "Excited-state population of Q1 and Q2 versus idle time after a 50 ns SFQ poisoning burst"}
+- {figure: Fig. S3, what: "Interleaved RB of SFQ gates at one half of the qubit frequency"}

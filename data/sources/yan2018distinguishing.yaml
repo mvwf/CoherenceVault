@@ -1,0 +1,232 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: yan2018distinguishing
+institution: MIT Research Laboratory of Electronics and MIT Lincoln Laboratory
+key_variable: Residual thermal cavity photons and input-line attenuation at the mixing chamber (23 dB vs 43 dB)
+curation:
+  source_read: arXiv v1 full text and supplementary materials (arxiv_1801.00467v1.pdf, sha256 d665b040), Fig. 1, Fig. 4
+    and Fig. S1 rendered
+  source_version: arXiv:1801.00467v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  n_devices: 1
+  freq_GHz_min: 3.70
+  freq_GHz_max: 3.70
+  notes: First device, a capacitively shunted flux qubit (CSFQ) in a coplanar half-wave transmission-line cavity, used
+    for the engineered coherent and thermal photon-noise spectroscopy (Figs. 2 and 3). Biased at its flux-insensitive
+    point. The paper gives no T1 or T2 for this device. Noise spectral widths (HWHM about 0.83 MHz coherent, 1.61 MHz
+    thermal) have no Q-Vault quantity and stay here.
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    details: Capacitively shunted flux qubit capacitively coupled to a half-wave coplanar transmission-line cavity. Design
+      and fabrication follow the group's earlier C-shunt flux qubit paper (ref. 8, Yan et al. 2016).
+    data_location: Main text (p. 2) and Fig. 1a
+  fabrication:
+    data_location: Main text (p. 2)
+    notes: Design and fabrication are given only by reference to Yan et al. 2016 (ref. 8).
+- id: D2
+  type: flux_qubit
+  architecture: 2D
+  n_devices: 1
+  freq_GHz_min: 4.7
+  freq_GHz_max: 4.7
+  notes: Second device of similar design, measured first in the original wiring (W1) and again after a thermal cycle with
+    20 dB more attenuation on the cavity input at the mixing chamber (W2). The text cites ref. 8 (Yan et al. 2016) next
+    to its T1 and T2E, so it may be a qubit already reported there (the 4.7 GHz frequency matches qubit B of that
+    paper), a reviewer may want to link the records. Residual thermal photon number about 0.006 before (equivalent 80 mK)
+    and below 0.0006 after (equivalent 55 mK) have no Q-Vault quantity and stay here.
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    readout_port: inline_transmission
+    details: Design similar to D1. The wiring figure shows separate cavity input and output lines, so the cavity is
+      measured in transmission.
+    data_location: Main text (p. 4) and Fig. S1
+  fabrication:
+    data_location: Main text (p. 2 and p. 4)
+    packaging:
+      enclosure: Aluminum can with a SiC layer
+      enclosure_material: al
+      details: As drawn in Fig. S1.
+    notes: Design and fabrication are given only by reference to Yan et al. 2016 (ref. 8).
+setups:
+- id: W1
+  devices: [D2]
+  base_temperature_mK: 15
+  shielding: [superconducting_shield, ir_shield]
+  data_location: Supplement Section A1, Fig. S1a
+  details: Original wiring used for the second device. Plates labelled 300 K, IVC 3 K, still 0.8 K, 50 mK shield and
+    M/C 15 mK, stored as room_temperature, 4K, still and mxc. Each part is assigned to the plate whose line it sits on
+    or just below. Lines between stages are ULT-05 and SS-SS coax with about 3 dB loss at 8 GHz each, and the text gives
+    collective attenuation from the 300 K, 3 K, 0.8 K and 20 mK stages to the cavity as 58, 35, 26 and 0 dB. Sample in
+    an Al can with a SiC layer. Microwave switches select the sample on both sides. The main text calls the
+    mixing-chamber attenuation 23 dB.
+  lines:
+  - role: input
+    label: Input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: switch}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: switch}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 4}
+    - {stage: mxc, part: isolator, count: 3}
+    - {stage: 4K, part: amplifier, details: 'Unlabelled amplifier symbol at the 3 K plate, reached through a Nb cable'}
+    - {stage: 4K, part: dc_block}
+- id: W2
+  devices: [D2]
+  base_temperature_mK: 15
+  shielding: [superconducting_shield, ir_shield]
+  data_location: Supplement Section A1, Fig. S1b, main text (p. 4)
+  details: Wiring after the thermal cycle. Same plate assignment as W1. The cavity input has 20 dB more at the mixing
+    chamber (43 dB there in the main text), and the output adds an isolator, a 20 dB directional coupler for the TWPA
+    pump and a TWPA. The text gives collective attenuation from the upper stages raised to 78, 55 and 46 dB (Fig. S2c).
+  lines:
+  - role: input
+    label: Input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: switch}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Couples the pump into the output line before the TWPA}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: switch}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 4}
+    - {stage: mxc, part: isolator, count: 3}
+    - {stage: 4K, part: amplifier, details: 'Unlabelled amplifier symbol at the 3 K plate, reached through a Nb cable'}
+    - {stage: 4K, part: dc_block}
+measurements:
+- device: D1
+  quantity: f01
+  value: 3.70
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (p. 2)
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 20}
+- device: D1
+  quantity: f_readout
+  value: 8.26
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (p. 2)
+  notes: Cavity centre frequency.
+- device: D1
+  quantity: kappa
+  value: 1.69
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (p. 2)
+- device: D1
+  quantity: chi
+  value: 0.31
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (p. 2)
+  notes: Called the effective dispersive coupling chi/2pi. The rotating-frame Hamiltonian (Eq. 1) writes chi a^dag a
+    sigma, which is the half-shift convention, reviewer check. The text gives chi/kappa about 0.18.
+- device: D2
+  quantity: f01
+  value: 4.7
+  unit: GHz
+  statistic: reported
+  data_location: Main text (p. 4)
+- device: D2
+  quantity: f_readout
+  value: 8.27
+  unit: GHz
+  statistic: reported
+  data_location: Main text (p. 4)
+- device: D2
+  quantity: kappa
+  value: 1.5
+  unit: MHz
+  statistic: reported
+  data_location: Main text (p. 4)
+- device: D2
+  quantity: chi
+  value: 0.45
+  unit: MHz
+  statistic: reported
+  data_location: Main text (p. 4)
+  notes: Same chi/2pi convention as D1, reviewer check.
+- device: D2
+  quantity: T1
+  value: 35
+  unit: us
+  statistic: min
+  data_location: Main text (p. 4)
+  notes: Low end of the stated 35 to 55 us T1 range in the original wiring (W1). The sentence cites ref. 8. T1 did not
+    change after the extra attenuation.
+- device: D2
+  quantity: T1
+  value: 55
+  unit: us
+  statistic: max
+  data_location: Main text (p. 4)
+  notes: High end of the stated range.
+- device: D2
+  quantity: T2E
+  value: 40
+  unit: us
+  statistic: reported
+  data_location: Main text (p. 4)
+  notes: Echo time in the original wiring with 23 dB at the mixing chamber (W1), limited by residual thermal photons. The
+    sentence cites ref. 8.
+- device: D2
+  quantity: T2E
+  value: 80
+  unit: us
+  statistic: reported
+  data_location: Main text (p. 4), Fig. 4b
+  notes: Echo time after adding 20 dB at the mixing chamber on the cavity input (W2), close to the 2 T1 limit. Fig. 4b
+    shows histograms of T2E before and after.
+- device: D2
+  quantity: Gamma_phi
+  value: 1.6e+3
+  unit: 1/s
+  statistic: mean
+  data_location: Supplement Section A2, Fig. S3
+  notes: Mean pure dephasing rate from about 60 interleaved T1 and echo traces over about six hours in W2, derived by the
+    authors as the echo rate minus half the relaxation rate, outliers included. Standard deviation 2.7e3 1/s, larger
+    than the mean. The authors relate it to a residual photon number of about 0.0006.
+pending_figures:
+- {figure: Fig. 4b, what: Histograms of T2E of the second device with 23 dB and 43 dB mixing-chamber attenuation, with the 2 T1 band}
+- {figure: Fig. S3, what: Relaxation, echo and pure dephasing rates of the second device versus trace number (about 60 traces over six hours)}
+- {figure: Fig. 3, what: Reconstructed photon-noise spectra and fitted Lorentzian centres and widths versus drive detuning (first device)}
+- {figure: Fig. 4a, what: Photon-noise spectra of the second device with injected coherent, injected thermal and no added photons}

@@ -1,0 +1,124 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: vonlupke2019two
+institution: MIT Research Laboratory of Electronics and MIT Lincoln Laboratory, with Dartmouth College (theory)
+key_variable: Two-qubit spin-locking spectroscopy of engineered correlated photon shot noise from a shared resonator
+curation:
+  source_read: arXiv v1 full text and appendices (arxiv_1912.04982v1.pdf, sha256 c68ef15a), Fig. 3 rendered
+  source_version: arXiv:1912.04982v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 3.483
+  freq_GHz_max: 4.600
+  n_devices: 2
+  notes: Two transmons capacitively coupled to a common quarter-wave resonator (7.471 GHz, kappa/2pi 198 kHz) that is
+    driven to make shared photon shot noise, each qubit also with its own readout resonator. Materials and fabrication
+    are not described. T2E below 2 T1 is attributed to native dephasing.
+  labels: [Q1, Q2]
+  qubit:
+    capacitor_geometry: xmon
+    ground_connection: grounded
+    readout: planar_resonator
+    readout_coupling: capacitive
+    readout_port: hanger
+    drive_line: through_feedline
+    coupler: bus_resonator
+    details: Cross-shaped (Xmon-like) qubits, each capacitively coupled to its own meandered readout resonator and to a
+      shared quarter-wave resonator whose port carries the noise drive. Readout resonators hang off a feedline that
+      carries readout, qubit control and noise drive tones (combined at room temperature in Fig. 3b). The shared
+      resonator acts here as a common bath, not as a gate bus.
+    data_location: Fig. 3a,b and caption, Section III
+  fabrication:
+    data_location: Affiliations and acknowledgements
+    notes: The paper gives no materials or fabrication details.
+measurements:
+- device: D1
+  quantity: f_res
+  value: 7.471
+  unit: GHz
+  statistic: reported
+  data_location: Table I
+  notes: Frequency of the shared (common) quarter-wave resonator, measured spectroscopically.
+- device: D1
+  quantity: kappa
+  value: 198
+  unit: kHz
+  statistic: fit_parameter
+  data_location: Table I
+  notes: Damping rate kappa/2pi of the shared resonator, from the fit to the Ramsey measurements (Fig. 4).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Q1, 3.483]
+  - [Q2, 4.600]
+  method: table
+  data_location: Table I
+  notes: Measured spectroscopically.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [Q1, 87]
+  - [Q2, 54]
+  method: table
+  data_location: Table I
+  notes: Average of repeated T1 measurements over 24 h.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [Q1, 54]
+  - [Q2, 68]
+  method: table
+  data_location: Table I
+  notes: Average of repeated echo measurements over 24 h.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: kHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [Q1, -29.1]
+  - [Q2, -59.5]
+  method: table
+  data_location: Table I
+  notes: Dispersive coupling chi_j/2pi to the shared resonator (not the readout resonator), from the Ramsey fits. The
+    model Hamiltonian (Eq. 16) writes chi_j a^dag a sigma_z, the half-shift convention.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: Gamma_phi
+  unit: 1/s
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [Q1, 8.77e+4]
+  - [Q2, 3.10e+4]
+  method: table
+  data_location: Table I
+  notes: Native dephasing rates gamma_phi from the Ramsey fits, printed as 87.7 and 31.0 x 10^3 rad/s, so these are
+    angular rates.
+pending_figures:
+- {figure: Fig. 4, what: Ramsey fringes and the two-qubit correlation C_zz versus wait time and injected photon number}
+- {figure: Fig. 5-7, what: Spin-locking decays and reconstructed self- and cross-spectra of the engineered noise versus frequency}

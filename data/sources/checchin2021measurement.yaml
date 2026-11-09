@@ -1,0 +1,96 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: checchin2021measurement
+institution: Fermi National Accelerator Laboratory (SQMS Center)
+key_variable: Temperature (74 mK to 1 K) and electric field dependence of the loss tangent of high-resistivity FZ Si(100)
+curation:
+  source_read: arXiv PDF v5 (sha 001a603b), full text, Fig. 1 rendered
+  source_version: arXiv:2108.08894v5
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: material_probe
+  architecture: Dielectric strip in the high-field region of a 3D elliptical Nb cavity
+  substrate: intrinsic float-zone Si(100), 675 um, 10 kOhm cm
+  freq_GHz_min: 2.6
+  freq_GHz_max: 2.6
+  n_devices: 1
+  notes: A 10 cm by 2 mm strip of a high-resistivity silicon wafer placed on the axis of the TM010 mode of the Nb cavity D2.
+    The loss tangent follows from the loaded Q of the ring-down after removing the cavity and antenna losses, with a simulated
+    silicon participation of 9e-4 (native oxide 3e-9, judged negligible). The loss tangent has a minimum near 80 mK and rises
+    below it, and it falls with decreasing field, saturating below about 10 V/m. The authors fit a variable-range-hopping
+    model (fit parameters not stored). The sample could not be cooled below 74 mK. Errors come from propagation with 10
+    percent on Q0, Q1 and Q2 and 25 percent on the participation.
+  fabrication:
+    data_location: Main text p. 2
+    substrate:
+      material: si
+      orientation: (100)
+      grade: intrinsic float zone, single-side polished
+      resistivity_kohm_cm: 10
+      thickness_um: 675
+      preparation: [solvent_clean]
+      details: Diced into 10 cm by 2 mm strips, cleaned 15 min in an ultrasonic isopropyl alcohol bath, dried in pure
+        nitrogen, mounted in the cavity and pumped below 1e-5 Torr.
+- id: D2
+  type: cavity_3d
+  architecture: Elliptical single-cell SRF cavity, TM010 mode
+  base_metal: Nb (bulk)
+  freq_GHz_min: 2.6
+  freq_GHz_max: 2.6
+  n_devices: 1
+  notes: Host cavity. Its intrinsic Q without the sample comes from an earlier paper (Ref. 11) and is shown in Fig. 2 for
+    comparison but not stated as a number here.
+  resonator:
+    kind: elliptical_srf
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Fundamental TM010 mode, driven through antenna 1 and read through antenna 2 in transmission with a power
+      ring-down.
+    data_location: Main text p. 1-2, Fig. 1a
+  fabrication:
+    data_location: Main text p. 1-2
+    base_film:
+      material: Nb
+      details: Bulk niobium elliptical accelerator-style resonator, no preparation given here.
+measurements:
+- {device: D1, quantity: tan_delta, value: 2.7e-6, unit: '1', statistic: single, data_location: Main text p. 3 and Fig. 3,
+   conditions: {temperature_mK: 74, freq_GHz: 2.6},
+   notes: Bulk loss tangent of the silicon at the lowest sample temperature, with a peak field on the sample of about 10 V/m (of order 5e9 photons in the cavity).}
+- {device: D2, quantity: Qc, value: 5.8e+9, unit: '1', statistic: reported, data_location: Main text p. 2 (Eq. 1),
+   conditions: {temperature_mK: 1500}, notes: External Q of antenna 1 (input), measured in a liquid helium bath at 1.5 K.}
+- {device: D2, quantity: Qc, value: 6.5e+11, unit: '1', statistic: reported, data_location: Main text p. 2 (Eq. 1),
+   conditions: {temperature_mK: 1500}, notes: External Q of antenna 2 (transmitted line), measured in a liquid helium bath at 1.5 K.}
+- {device: D2, quantity: f_res, value: 2.6, unit: GHz, statistic: reported, data_location: Main text p. 1}
+setups:
+- id: W1
+  devices: [D1, D2]
+  data_location: Main text p. 1-2, Fig. 1b
+  details: Mixing chamber at 10 to 20 mK as labelled in the figure. The text gives about 60 dB total input attenuation
+    including Eccosorb filters. The HEMT sits on the quasi-4 K plate, typically about 2.4 K. A warm 40 dB amplifier follows,
+    and the total gain of the transmitted line was measured as about 62 dB. Two RuOx thermometers, one on the mixing chamber
+    plate and one on the sample-holder flange.
+  lines:
+  - role: input
+    label: input (antenna 1)
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+  - role: output
+    label: output (antenna 2)
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: ir_filter, model: Eccosorb}
+    - {stage: 4K, part: hemt, gain_dB: 35}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40}
+pending_figures:
+- {figure: Fig. 2, what: Loaded Q of the cavity with the Si sample against temperature, with the empty-cavity Q0 from Ref. 11}
+- {figure: Fig. 3, what: Si loss tangent against temperature from 74 mK to 1 K with the hopping-model fit}
+- {figure: Fig. 4, what: Si loss tangent against peak field (and photon number) at 74, 82 and 200 mK}
+- {figure: Fig. 5, what: Si loss tangent against peak field at 82 mK for several input powers, with ring-down traces}

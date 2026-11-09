@@ -1,0 +1,111 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: dunsworth2017method
+institution: University of California, Santa Barbara, with Google
+pi_lab: Megrant and Martinis
+key_variable: SiO2-scaffolded Al airbridges released by vapor HF, against resonator loss and gmon and fluxmon T1
+curation:
+  source_read: arXiv v2 PDF downloaded from arXiv (sha256 db0cc2ca), main text and supplementary material (10 pages, Table I checked)
+  source_version: arXiv:1712.01671v2
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si(100)
+  notes: Ten quarter-wave Al CPW resonators per chip near 6 GHz (10 um centre, 5 um gap) on one feedline, with 0 to 98
+    ground-plane airbridges (3 um wide, 1 um above the centre trace) over the centre trace. With the SiO2 scaffold left in
+    place the low-power Qi falls to about 1e4, consistent with SiO2 loss tangent about 1e-3 at 10 percent participation.
+    After vapor-HF release, 12 bridges (about 0.7 percent of the length) leave Qi about two times below the bare
+    witnesses. A fit over bridge count gives an added low-power loss of 3.9e-8 per bridge, or 1.2e-7 per fF of added
+    capacitance (Supplement Fig. 1), with no vocabulary quantity for loss per element. Bare resonators show no change with
+    or without the VHF step.
+  sub_devices:
+  - {label: bare, notes: 'No bridges'}
+  - {label: scaffold_intact, notes: '12 bridges with the SiO2 scaffold left in place'}
+  - {label: airbridged_vhf, notes: '0 to 98 bridges after VHF release'}
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 10
+    center_width_um: 10
+    gap_um: 5
+    data_location: p. 2 and Fig. 1a
+  fabrication: &fab
+    data_location: p. 1-2, Table I and supplementary material
+    facility: UCSB Nanofabrication Facility
+    substrate: {material: si, orientation: (100), grade: intrinsic, resistivity_kohm_cm: 10}
+    base_film: {material: Al}
+    post_treatment:
+      steps: [other, vapor_hf]
+      details: Airbridges. Trilayer resist lift-off mask, 1 um e-beam deposited SiO2 scaffold (about 45 degree sidewalls), then
+        the bridge layer by the same lift-off after an in-situ 400 V, 0.8 mA/cm2 Ar ion mill of the base Al, with 600 nm Al.
+        After all other processing (including junctions) the SiO2 is removed in a PRIMAXX vapor HF etcher at 45 C and 125 Torr
+        (VHF 190, N2 1425, ethanol 210 sccm), two 15 s cycles, which also strips the native oxide of the exposed Si.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si(100)
+  freq_GHz_min: 3.0
+  freq_GHz_max: 6.0
+  n_devices: 4
+  notes: Gmon qubits (transmons with an inductive tap between the dc SQUID and ground for adjustable coupling), using
+    jumper airbridges over the SQUID bias lines (carrying up to 2 mA with no sign of heating) and in the coupler inductor,
+    and ground-plane airbridges. T1 spectra over 3 GHz follow a constant effective Q of about 6.5e5 with narrow dips,
+    which the authors attribute to surface loss near the SQUID, not to the bridges.
+  sub_devices:
+  - {label: q1}
+  - {label: q2}
+  - {label: q3}
+  - {label: q4}
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    flux_bias: on_chip_line
+    coupler: tunable_coupler
+    details: Gmon design with an adjustable coupler network, figure-8 gradiometric coupler inductor through jumper airbridges.
+    data_location: p. 3 and Fig. 2
+  fabrication: *fab
+- id: D3
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si(100)
+  n_devices: 3
+  notes: Fluxmon flux qubits (CPW segment shorted at one end and terminated by a dc SQUID at the other) on one chip, one
+    uncoupled, one coupled with an in-line jumper airbridge and one coupled without. T1 against frequency at zero tilt shows
+    no difference between the three (Fig. 3d).
+  sub_devices:
+  - {label: uncoupled}
+  - {label: coupled_series_bridge}
+  - {label: coupled_no_series_bridge}
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    details: CPW-loop fluxmon with ground-plane and jumper airbridges.
+    data_location: p. 3-4 and Fig. 3
+  fabrication: *fab
+measurements:
+- {device: D1, quantity: Qi_SP, value: 1.5e+6, unit: '1', statistic: typical, qualifier: '~', labels: [bare], data_location: p. 2 and Fig. 1d,
+    conditions: {photon_number: 1, temperature_mK: 50}, notes: Low-power Qi of a representative bare witness resonator.}
+- {device: D1, quantity: Qi_SP, value: 1.0e+4, unit: '1', statistic: typical, qualifier: '~', labels: [scaffold_intact], data_location: p. 2 and Fig. 1d,
+    conditions: {photon_number: 1, temperature_mK: 50}, notes: Twelve bridges with the SiO2 scaffold left in place.}
+- {device: D1, quantity: Qc, value: 5.0e+5, unit: '1', statistic: min, data_location: p. 2}
+- {device: D1, quantity: Qc, value: 1.0e+6, unit: '1', statistic: max, data_location: p. 2}
+- {device: D2, quantity: Q, value: 6.5e+5, unit: '1', statistic: typical, qualifier: '~', data_location: p. 3 and Fig. 2d, notes: Constant
+    effective qubit Q that represents the T1 spectra of four gmons from 3 to 6 GHz.}
+- {device: D2, quantity: T1, value: 20, unit: us, statistic: mean, qualifier: '~', n: 4, data_location: Fig. 2d caption, notes: Average
+    T1 of the four gmon qubits over their spectra.}
+- {device: D2, quantity: T1, value: 30, unit: us, statistic: bound, qualifier: '>', data_location: Abstract, notes: Characteristic gmon
+    lifetimes stated as in excess of 30 us.}
+pending_figures:
+- {figure: Fig. 1d, what: Qi against photon number for bare, scaffolded and VHF-released airbridged resonators}
+- {figure: Fig. 2d, what: T1 against frequency for four gmon qubits}
+- {figure: Fig. 3d, what: T1 against frequency for three fluxmon variants}
+- {figure: Supplement Fig. 1, what: Loss against number of airbridges at low and high power}
+- {figure: Supplement Fig. 3, what: Qi against photon number for different VHF treatments}

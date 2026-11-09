@@ -1,0 +1,578 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: putterman2024hardware
+institution: AWS Center for Quantum Computing
+key_variable: Distance-5 repetition code of dissipatively stabilized cat qubits in Ta CPW storage modes with transmon ancillas
+curation:
+  source_read: arXiv v2 full text with Supplemental information (Appendices A to K, 60 pages), scratch
+    putterman2024hardware_2409.13025v2.pdf (sha256 f7a68a6b), Figs. 6, 9, 10, 12, 13 rendered and read
+  source_version: arXiv:2409.13025v2
+  tier: B
+  curated_by: Claude (intake labs resume 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D flip-chip, storage modes on the Ta die
+  base_metal: Ta
+  substrate: high-resistivity silicon
+  freq_GHz_min: 5.24
+  freq_GHz_max: 5.41
+  n_devices: 5
+  notes: Five coplanar waveguide storage resonators S1 to S5 that host the data cat qubits. Each storage couples to a
+    lossy buffer mode (D3) that provides two-photon dissipation, and to its neighbouring ancilla transmons (D2) through
+    tunable transmon couplers. The main text gives an average storage T1 above 60 us and T2 above 80 us. The paper also
+    reports cat-qubit bit-flip and phase-flip times, logical error per cycle (minimum 1.75(2) percent averaged over the
+    distance-3 sections and 1.65(3) percent for distance 5) and two-photon dissipation strengths g2/2pi 309 to 446 kHz and
+    kappa2/2pi 27 to 65 kHz (Fig. 13b), none of which has a vocabulary quantity. Storage self Kerr is below 2 kHz and
+    storage-buffer cross Kerr below 120 kHz in most unit cells (Appendix D 1). Storage frequencies are with all couplers
+    at their idle (maximum frequency) position.
+  resonator:
+    kind: cpw_unspecified
+    details: Storage modes are CPW resonators on the bottom (Ta) die, each connected to a buffer mode on the top (Al) die
+      and displaced through a charge-coupled drive line (XY). Their lengths were tuned per device to target the measured
+      ancilla junction energies (Appendix E). Quarter- or half-wave not stated.
+    data_location: Sec. II, Fig. 1(b)-(d), Appendix A, Appendix B, Appendix E
+  fabrication:
+    data_location: Appendix A (Device fabrication)
+    substrate:
+      material: si
+      details: High-resistivity silicon, 20 x 20 mm2 die for the Ta layer.
+    base_film:
+      material: Ta
+      details: Thin-film tantalum die patterned into storage resonators, readout resonators, their Purcell filters and the
+        buffer filters. Deposition and patterning not given here, the paper refers to Ref. 25 (putterman2024preserving)
+        for the process.
+    packaging:
+      wirebonded: true
+      details: The Ta die is flip-chip bonded to the Al qubit die with indium bumps (under-bump metallization on the Al
+        die) and bond-stop spacers for a uniform gap. Signal pads at the edge of the Ta die are wire bonded with Al wire to
+        a PCB.
+  sub_devices:
+  - {label: S1, attributes: {mode_freq_GHz: 5.24}}
+  - {label: S2, attributes: {mode_freq_GHz: 5.28}}
+  - {label: S3, attributes: {mode_freq_GHz: 5.31}}
+  - {label: S4, attributes: {mode_freq_GHz: 5.36}}
+  - {label: S5, attributes: {mode_freq_GHz: 5.41}}
+- id: D2
+  type: transmon
+  architecture: 2D flip-chip, ancillas on the Al die
+  base_metal: Al
+  substrate: high-resistivity silicon
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 5.20
+  freq_GHz_max: 5.32
+  n_devices: 4
+  notes: Four fixed-frequency ancilla transmons A1 to A4 that measure the repetition-code stabilizers through noise-biased
+    CX gates with their neighbouring storage modes, using the g and f levels. Frequencies with the couplers idle. The
+    ancilla T1 values of Fig. 9c are a snapshot with couplers off and fluctuate over time. Each storage-ancilla pair
+    couples through a tunable transmon coupler with maximum frequency above 8.5 GHz and minimum 6.25 to 6.75 GHz (not
+    stored as a device, no coherence reported). Ancilla anharmonicities of A1 and A2 were tuned by 5 percent through the
+    capacitance cutouts in the Ta die (Appendix E). Readout pulses are 200 ns (A1 to A3) and 304 ns (A4), reset by
+    f0-g1 sideband plus e-f drive in 504 ns.
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    feedline_coupling: inductive
+    drive_line: dedicated
+    coupler: tunable_coupler
+    details: Each ancilla has an XY line and a dedicated readout resonator, inductively coupled to the feed line through
+      a single-pole quarter-wave Purcell filter. Two or three ancillas share one multiplexed readout line. The ancilla
+      junctions are on the Al die and the shunt capacitance is set partly by cutouts in the facing Ta die.
+    data_location: Sec. II, Appendix B, Appendix E, Appendix F 3
+  fabrication:
+    data_location: Appendix A (Device fabrication)
+    substrate:
+      material: si
+      details: High-resistivity silicon, 16 x 14 mm2 die.
+    base_film:
+      material: Al
+      details: Aluminum-based qubit die holding the ancillas, couplers and buffers, with an under-bump metallization layer
+        and indium bumps. Process details deferred to Ref. 25 (putterman2024preserving).
+    junction:
+      stack: Al/AlOx/Al
+      details: Room-temperature resistance of every ancilla junction is measured and converted to a cryogenic junction
+        energy with an empirical relation, including a model of junction aging, to tailor the Ta die design to each Al die
+        (Appendix E). No junction process is given.
+    packaging:
+      wirebonded: true
+      details: Flip-chip bonded to the Ta die with indium bumps and bond-stop spacers. The Ta die pads are wire bonded to
+        a PCB.
+  sub_devices:
+  - {label: A1, attributes: {mode_freq_GHz: 5.20}, notes: 'f to e decay time 16 us (Fig. 9d), readout resonator R1'}
+  - {label: A2, attributes: {mode_freq_GHz: 5.21}, notes: 'f to e decay time 24 us (Fig. 9d), readout resonator R2'}
+  - {label: A3, attributes: {mode_freq_GHz: 5.21}, notes: 'f to e decay time 21 us (Fig. 9d), readout resonator R3'}
+  - {label: A4, attributes: {mode_freq_GHz: 5.32}, notes: 'f to e decay time 25 us (Fig. 9d), readout resonator R4'}
+- id: D3
+  type: other
+  architecture: 2D flip-chip, buffer modes on the Al die
+  base_metal: Al
+  substrate: high-resistivity silicon
+  freq_GHz_min: 3.02
+  freq_GHz_max: 3.31
+  n_devices: 5
+  notes: Five buffer modes B1 to B5, each a version of the asymmetrically threaded SQUID, strongly damped through a 4-pole
+    metamaterial bandpass filter (about 1 GHz bandwidth) on the Ta die and flux pumped through the sigma line to make the
+    two-photon dissipation of its storage mode. Each buffer is parked at a flux saddle point inside the filter passband.
+    Frequency and loaded linewidth come from S21 fits (Fig. 13a).
+  fabrication:
+    data_location: Appendix A (Device fabrication)
+    substrate:
+      material: si
+    base_film:
+      material: Al
+      details: Nonlinear element on the Al die with Al/AlOx/Al junctions, process deferred to Ref. 25.
+  sub_devices:
+  - {label: B1, attributes: {mode_freq_GHz: 3.18}}
+  - {label: B2, attributes: {mode_freq_GHz: 3.25}}
+  - {label: B3, attributes: {mode_freq_GHz: 3.14}}
+  - {label: B4, attributes: {mode_freq_GHz: 3.02}}
+  - {label: B5, attributes: {mode_freq_GHz: 3.31}}
+measurements:
+- device: D1
+  quantity: T1
+  value: 60
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Sec. II
+  notes: The text says the storage modes have an average T1 of over 60 us, without two-photon dissipation. Stored as a
+    bound because the paper gives only the lower limit of the mean, per-mode values are series S2.
+- device: D1
+  quantity: T2R
+  value: 80
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Sec. II
+  notes: Average storage T2 above 80 us (lower limit of the mean). Measured by a Ramsey-type sequence (displacement and
+    vacuum-selective ancilla pulse, Appendix F 2).
+- device: D1
+  quantity: T1
+  value: 81.8
+  unit: us
+  statistic: single
+  uncertainty: 3.7
+  labels: [S1]
+  data_location: Fig. 10(a)
+  notes: Example parity-based T1 trace of S1 with two-photon dissipation off during the delay.
+- device: D1
+  quantity: T2R
+  value: 87
+  unit: us
+  statistic: single
+  uncertainty: 5
+  labels: [S1]
+  data_location: Fig. 10(b)
+  notes: Example Ramsey-type T2 trace of S1 with two-photon dissipation off during the delay.
+- device: D1
+  quantity: T1
+  value: 59.2
+  unit: us
+  statistic: single
+  uncertainty: 2.0
+  labels: [S1]
+  data_location: Fig. 10(c)
+  notes: S1 T1 with pure two-photon dissipation on during the delay, degraded by buffer-pump-induced storage heating.
+- device: D1
+  quantity: T2R
+  value: 65
+  unit: us
+  statistic: single
+  uncertainty: 3
+  labels: [S1]
+  data_location: Fig. 10(d)
+  notes: S1 T2 with pure two-photon dissipation on during the delay.
+- device: D1
+  quantity: T1
+  value: 57
+  unit: us
+  statistic: min
+  data_location: Sec. II
+  notes: Effective storage lifetime T1,eff under two-photon dissipation, inferred by the authors from the cat phase-flip
+    times of the five cat qubits in Fig. 1f. Low end of the stated range 57 to 68 us.
+- device: D1
+  quantity: T1
+  value: 68
+  unit: us
+  statistic: max
+  data_location: Sec. II
+  notes: High end of the stated T1,eff range 57 to 68 us under two-photon dissipation (Fig. 1f).
+- device: D1
+  quantity: T1
+  value: 63
+  unit: us
+  statistic: single
+  uncertainty: 2
+  labels: [S1]
+  data_location: Sec. III, Fig. 2(c) inset
+  notes: Effective storage lifetime T1,eff inferred from cat phase-flip times during repeated CX2 cycles (3 us cycles)
+    with ancilla A1 in g+f. The text compares it with 68 +/- 2 us from Fig. 1 without CX2 gates, taken here to be S1.
+- device: D1
+  quantity: T1
+  value: 50
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Appendix F 7, Fig. 16; Appendix H 8, Fig. 30
+  notes: All eight CX2 interactions show T1,eff above 50 us (linear fit of phase-flip rate vs photon number), and the
+    T1,eff extracted from the repetition code runs is also above 50 us for every storage, consistent to 5 percent between
+    code sections.
+- device: D2
+  quantity: readout_error
+  value: 1.5
+  unit: percent
+  statistic: mean
+  n: 4
+  data_location: Appendix F 3
+  notes: State preparation and measurement error for distinguishing g from e, mean over the four ancillas.
+- device: D2
+  quantity: readout_error
+  value: 2
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Appendix F 3
+  notes: SPAM error for g vs e below 2 percent on every ancilla.
+- device: D2
+  quantity: kappa
+  value: 5
+  unit: MHz
+  statistic: bound
+  qualifier: '>'
+  data_location: Appendix F 3
+  notes: Decay rates kappa_r/2pi of all readout resonators exceed 5 MHz.
+- device: D1
+  quantity: two_chi
+  value: -2.65
+  unit: MHz
+  statistic: fit_parameter
+  uncertainty: 0.01
+  labels: [S1]
+  data_location: Fig. 12 (A1<>S1 legend)
+  notes: Storage-ancilla chi_ge/2pi with ancilla A1 and coupler pulsed on (minimum frequency). The paper's H = chi_ge
+    a^dag a |e><e|, so this is the full storage shift (two_chi). chi_gf/2pi = -2.37 +/- 0.01 MHz (no vocabulary entry).
+- device: D1
+  quantity: two_chi
+  value: -1.80
+  unit: MHz
+  statistic: fit_parameter
+  uncertainty: 0.01
+  labels: [S2]
+  data_location: Fig. 12 (A1<>S2 legend)
+  notes: chi_ge/2pi for ancilla A1 with storage S2, coupler on. chi_gf/2pi = -1.69 +/- 0.01 MHz.
+- device: D1
+  quantity: two_chi
+  value: -1.49
+  unit: MHz
+  statistic: fit_parameter
+  uncertainty: 0.01
+  labels: [S2]
+  data_location: Fig. 12 (A2<>S2 legend)
+  notes: chi_ge/2pi for ancilla A2 with storage S2, coupler on. chi_gf/2pi = -1.36 +/- 0.01 MHz.
+- device: D1
+  quantity: two_chi
+  value: -1.18
+  unit: MHz
+  statistic: fit_parameter
+  uncertainty: 0.01
+  labels: [S3]
+  data_location: Fig. 12 (A2<>S3 legend)
+  notes: chi_ge/2pi for ancilla A2 with storage S3, coupler on. chi_gf/2pi = -1.14 +/- 0.01 MHz. Appendix D quotes a
+    chi_ge/chi_gf ratio of 1.04 for this pair.
+- device: D1
+  quantity: two_chi
+  value: -0.97
+  unit: MHz
+  statistic: fit_parameter
+  uncertainty: 0.01
+  labels: [S3]
+  data_location: Fig. 12 (A3<>S3 legend)
+  notes: chi_ge/2pi for ancilla A3 with storage S3, coupler on. chi_gf/2pi = -0.98 +/- 0.01 MHz.
+- device: D1
+  quantity: two_chi
+  value: -1.41
+  unit: MHz
+  statistic: fit_parameter
+  uncertainty: 0.01
+  labels: [S4]
+  data_location: Fig. 12 (A3<>S4 legend)
+  notes: chi_ge/2pi for ancilla A3 with storage S4, coupler on. chi_gf/2pi = -1.63 +/- 0.01 MHz.
+- device: D1
+  quantity: two_chi
+  value: -1.88
+  unit: MHz
+  statistic: fit_parameter
+  uncertainty: 0.01
+  labels: [S4]
+  data_location: Fig. 12 (A4<>S4 legend)
+  notes: chi_ge/2pi for ancilla A4 with storage S4, coupler on. chi_gf/2pi = -1.45 +/- 0.01 MHz, the most mismatched
+    pair (ratio about 1.3) because of a small storage-ancilla detuning.
+- device: D1
+  quantity: two_chi
+  value: -1.70
+  unit: MHz
+  statistic: fit_parameter
+  uncertainty: 0.01
+  labels: [S5]
+  data_location: Fig. 12 (A4<>S5 legend)
+  notes: chi_ge/2pi for ancilla A4 with storage S5, coupler on. chi_gf/2pi = -1.65 +/- 0.01 MHz.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [S1, 5.24]
+  - [S2, 5.28]
+  - [S3, 5.31]
+  - [S4, 5.36]
+  - [S5, 5.41]
+  method: table
+  data_location: Fig. 9(b) (values printed in the figure cells)
+  notes: Storage frequencies with all couplers idle.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [S1, 76]
+  - [S2, 71]
+  - [S3, 61]
+  - [S4, 75]
+  - [S5, 68]
+  method: table
+  data_location: Fig. 9(e) (values printed in the figure cells)
+  notes: Storage T1 without two-photon dissipation, averaged over the T1 datasets taken during the repetition code run
+    (Appendix F 1, F 2).
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [S1, 82]
+  - [S2, 58]
+  - [S3, 116]
+  - [S4, 116]
+  - [S5, 82]
+  method: table
+  data_location: Fig. 9(f) (values printed in the figure cells)
+  notes: Storage T2 (Ramsey-type, Appendix F 2) without two-photon dissipation, averaged over the run.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [S1, 59]
+  - [S2, 68]
+  - [S3, 53]
+  - [S4, 58]
+  - [S5, 56]
+  method: table
+  data_location: Fig. 9(g) (values printed in the figure cells)
+  notes: Storage T1 with pure two-photon dissipation applied during the delay, averaged over the run. Lower than S2
+    because of buffer-pump-induced heating in some unit cells.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points:
+  - [S1, 59]
+  - [S2, 47]
+  - [S3, 73]
+  - [S4, 64]
+  - [S5, 57]
+  method: table
+  data_location: Fig. 9(h) (values printed in the figure cells)
+  notes: Storage T2 with pure two-photon dissipation applied during the delay, averaged over the run.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A1, 5.20]
+  - [A2, 5.21]
+  - [A3, 5.21]
+  - [A4, 5.32]
+  method: table
+  data_location: Fig. 9(b) (values printed in the figure cells)
+  notes: Ancilla frequencies with all couplers idle.
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [A1, 33]
+  - [A2, 25]
+  - [A3, 35]
+  - [A4, 41]
+  method: table
+  data_location: Fig. 9(c) (values printed in the figure cells)
+  notes: Ancilla e to g T1 with couplers off, taken at the time of the CX2 characterization, described as an approximate
+    snapshot. The f to e times (Fig. 9d) are in the sub-device notes.
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A1, 7.23]
+  - [A2, 7.59]
+  - [A3, 7.34]
+  - [A4, 7.33]
+  method: table
+  data_location: Fig. 9(a),(b) (readout resonators R1 to R4 below A1 to A4)
+  notes: Readout resonator frequencies R1 to R4, matched to the ancilla above each in Fig. 9a.
+- id: S9
+  device: D3
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [B1, 3.18]
+  - [B2, 3.25]
+  - [B3, 3.14]
+  - [B4, 3.02]
+  - [B5, 3.31]
+  method: table
+  data_location: Fig. 9(b) and Fig. 13(a) legends
+  notes: Buffer frequencies at their chosen saddle points.
+- id: S10
+  device: D3
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [B1, 14.2]
+  - [B2, 19.9]
+  - [B3, 9.8]
+  - [B4, 19.6]
+  - [B5, 14.3]
+  method: table
+  data_location: Fig. 13(a) legends
+  notes: Loaded buffer linewidth kappa_b/2pi from S21 fits.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  data_location: Appendix B, Fig. 6
+  details: Wiring of one unit cell, duplicated for every unit cell. Stages in the figure are 300 K, 50 K, 4 K, 800 mK
+    (taken as still), 100 mK (taken as cold plate) and 10 mK (taken as mixing chamber); fridge make not stated. Eccosorb
+    filters, room-temperature switches and the crosstalk-cancellation lines are left out of the figure, so none are
+    listed. Room-temperature filtering and amplification of the AWG and VNA lines are drawn but not listed here. The
+    wiring follows Ref. 25 except the buffer output cryoswitch. The ancilla XY line and the sigma flux line each join a
+    second attenuated line (20 dB at 4 K, then 20 dB or 10 dB at 100 mK) through a 10 dB directional coupler at 10 mK
+    whose source is not labelled in the figure.
+  lines:
+  - role: other
+    label: Buffer filter input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter}
+  - role: output
+    label: Buffer filter output
+    parts:
+    - {stage: mxc, part: switch, details: Switch that terminates the buffer output in 50 Ohm when the buffer is not read}
+    - {stage: mxc, part: switch, details: Cryoswitch that lets several buffers share one output line}
+    - {stage: mxc, part: isolator, count: 3, details: Triple junction isolator}
+    - {stage: 4K, part: hemt}
+  - role: pump
+    label: Sigma flux
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: highpass_filter}
+    - {stage: mxc, part: directional_coupler, dB: 10}
+    - {stage: mxc, part: bias_tee}
+    details: RF flux pump combined in a bias tee with a DC bias that passes low-pass filters at 4 K and 10 mK.
+  - role: flux
+    label: Delta flux
+    parts:
+    - {stage: 4K, part: lowpass_filter}
+    - {stage: mxc, part: lowpass_filter}
+    details: DC line from a room-temperature source through a resistor.
+  - role: drive
+    label: Storage XY
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+  - role: flux
+    label: Coupler flux
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: bias_tee, details: Bias tee with capacitor removed}
+    details: Fast flux from the IF AWG combined with a DC bias that passes a low-pass filter at 4 K.
+  - role: drive
+    label: Ancilla XY
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: directional_coupler, dB: 10}
+    details: Two AWG channels combined at room temperature. The XY lines were set up to limit thermal population from the
+      reset pulses (Appendix F 3).
+  - role: readout_input
+    label: Readout input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: isolator, count: 3, details: Triple junction isolator}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Couples in the TWPA pump}
+    - {stage: mxc, part: twpa, model: MIT Lincoln Laboratory}
+    - {stage: mxc, part: isolator, count: 3, details: Triple junction isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    details: CW microwave source into the 20 dB coupler before the TWPA.
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Data available from the authors on reasonable request.
+  data_location: Data availability statement (Sec. X)
+pending_figures:
+- {figure: Fig. 1(f), what: Bit-flip and phase-flip times of the five cat qubits vs mean photon number under simultaneous two-photon dissipation}
+- {figure: Fig. 2(c), what: Cat bit-flip time vs photon number under repeated CX2 cycles for ancilla in g, g+e and g+f, inset phase-flip times}
+- {figure: Fig. 3(b),(f), what: Detection probabilities per stabilizer and logical phase-flip error per cycle and TX vs photon number for d=3 and d=5}
+- {figure: Fig. 4(b), what: Logical bit-flip error per cycle and TZ vs photon number for d=3 and d=5}
+- {figure: Fig. 5, what: Overall logical error per cycle vs photon number and the d=5 error budget}
+- {figure: Fig. 13(b),(c), what: Two-photon dissipation calibration per storage and bit-flip time vs storage phase shift}
+- {figure: Fig. 16, what: Bit-flip and phase-flip performance of all eight CX2 gates vs photon number}
+- {figure: Fig. 18, what: Device instability examples, storage T2 fluctuations and ancilla TLS spectroscopy}
+- {figure: Fig. 30, what: Phase-flip rate of each storage vs photon number during the repetition code, with fitted T1,eff}
+- {figure: Fig. 37(d), what: Repeated ancilla e and f T1 of A4 with coupler on, pulsed, and with storage photons}

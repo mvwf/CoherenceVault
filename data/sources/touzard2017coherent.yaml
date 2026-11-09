@@ -1,0 +1,271 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: touzard2017coherent
+institution: Yale University
+key_variable: Quantum Zeno rotations of a cat-state qubit stabilized by engineered two-photon loss through a lossy reservoir transmon
+curation:
+  source_read: arXiv:1705.02401v3 PDF (sha ebf19cb0), main text, supplementary methods and supplementary tables (21
+    pages), Tables I-II and Fig. S1 rendered and checked, downloaded from arXiv (lab library not reachable)
+  source_version: arXiv:1705.02401v3
+  tier: B
+  curated_by: Claude (intake pass, intake labs resume 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D (transmon on sapphire in a coaxial tunnel coupled to an Al post cavity)
+  substrate: sapphire
+  n_devices: 1
+  freq_GHz_min: 5.89064
+  freq_GHz_max: 5.89064
+  notes: The coherent Wigner transmon used for parity measurements and Wigner tomography of the storage. A parity
+    measurement takes 218 ns. Its equilibrium thermal population is 5 percent (Supplementary Methods, Simulations). The
+    transmon-reservoir coupling was designed small and not resolved.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: stripline
+    readout_port: reflection
+    details: Josephson junction on sapphire in a coaxial tunnel next to the post cavity, read out by a stripline resonator
+      on the chip. Fig. S1 shows the readout signal entering and leaving through a circulator, so the readout is in
+      reflection. The qubit drive is combined with the readout tone at room temperature.
+    data_location: Fig. 1b caption, Fig. S1, Supplementary Methods (Experimental setup)
+  fabrication:
+    data_location: Fig. 1b caption, Acknowledgements
+    substrate:
+      material: sapphire
+    packaging:
+      enclosure: Aluminium post cavity with coaxial tunnels for the two transmon chips
+      enclosure_material: al
+    notes: Process not described. Acknowledgements thank two people for the fabrication process and name the Yale SEAS
+      clean room and YINQE.
+- id: D2
+  type: transmon
+  architecture: 3D (reservoir transmon on sapphire in a second coaxial tunnel)
+  substrate: sapphire
+  n_devices: 1
+  freq_GHz_min: 6.6373
+  freq_GHz_max: 6.6373
+  notes: Transmon mode engineered to be short lived, used as the entropy reservoir that removes storage photons in pairs
+    when pumped (kappa2/2pi = 176 kHz). It is also read out by a stripline resonator. Its thermal population (1.5 percent
+    for n = 2 and 3, 2 percent for n = 5) was set in the simulations to reproduce the phase-flip data of Fig. S2, a
+    model input rather than a measurement, so it is not stored.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: stripline
+    details: Second Josephson junction on sapphire coupled strongly to the storage. The pump and the reservoir drive arrive
+      through its coupler, which can also be measured in reflection for diagnosis.
+    data_location: Fig. 1b caption, Fig. S1, Supplementary Methods (Experimental setup)
+  fabrication:
+    data_location: Fig. 1b caption
+    substrate:
+      material: sapphire
+- id: D3
+  type: cavity_3d
+  architecture: 3D aluminium post (coaxial stub) cavity, storage mode
+  base_metal: Al
+  n_devices: 1
+  freq_GHz_min: 8.10451
+  freq_GHz_max: 8.10451
+  notes: Storage mode holding the cat-state manifold. Its lifetime is attributed to the Purcell effect from the reservoir,
+    stated as a 92 us Purcell limit, against about 1 ms usual for such cavities. Its dephasing is attributed to thermal
+    population of the reservoir. Stabilized even cat states lose parity with time constants of 22, 14 and 8 us for n = 2, 3
+    and 5 (main text, Fig. 3a), encoded-qubit lifetimes that have no vocabulary quantity and are not stored. The Zeno
+    drive strength 7 kHz and the 1.8 us pi/2 gate are not stored.
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Aluminium post cavity coupled to the two transmon chips in coaxial tunnels, with its own coupler for
+      displacements and the slow rotation drive. Kind taken from the post-cavity design of ref. 23.
+    data_location: Fig. 1b and caption
+  fabrication:
+    data_location: Main text p. 3, Fig. 1b caption
+    base_film:
+      material: Al
+      details: Post cavity made of aluminium, surface treatment not stated.
+measurements:
+- device: D1
+  quantity: T1
+  value: 70
+  unit: us
+  statistic: reported
+  data_location: Supplementary Table I, main text p. 3
+  conditions: {temperature_mK: 18}
+- device: D1
+  quantity: T2R
+  value: 30
+  unit: us
+  statistic: reported
+  data_location: Supplementary Table I, main text p. 3 (T2*)
+  conditions: {temperature_mK: 18}
+  notes: The main text writes T2*, so stored as Ramsey.
+- device: D1
+  quantity: P_excited
+  value: 5
+  unit: percent
+  statistic: reported
+  data_location: Supplementary Methods (Simulations)
+- device: D1
+  quantity: f01
+  value: 5.89064
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table I
+- device: D1
+  quantity: anharmonicity
+  value: -268
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table II (qubit self-Kerr)
+  notes: Table entry chi_qq/2pi = 268 MHz with the Hamiltonian self-Kerr term written with a minus sign in the simulated
+    Hamiltonian, stored negative.
+- device: D2
+  quantity: T1
+  value: 0.317
+  unit: us
+  statistic: reported
+  data_location: Supplementary Table I, main text p. 3
+  conditions: {temperature_mK: 18}
+  notes: Short by design, the reservoir mode. No T2 is given.
+- device: D2
+  quantity: f01
+  value: 6.6373
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table I
+- device: D2
+  quantity: anharmonicity
+  value: -86
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table II (reservoir self-Kerr)
+  notes: Measured from the two-photon g to f transition. Stored negative as for D1.
+- device: D2
+  quantity: two_chi
+  value: 0.471
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table II (reservoir-storage), Supplementary Methods (Hamiltonian and parameters)
+  notes: Reservoir to storage cross-Kerr chi_RS, a full shift in the chi_ij (a_i-dagger a_i)(a_j-dagger a_j) convention,
+    stored with the table's positive value. Not measured spectroscopically but deduced from the pump Stark shifts as 2
+    chi_RR Delta_S / Delta_R.
+- device: D3
+  quantity: T1
+  value: 92
+  unit: us
+  statistic: reported
+  data_location: Supplementary Table I, Supplementary Methods (Hamiltonian and parameters)
+  conditions: {temperature_mK: 18}
+  notes: Storage single-photon lifetime, attributed to the Purcell effect through the reservoir.
+- device: D3
+  quantity: kappa
+  value: 1.7
+  unit: kHz
+  statistic: reported
+  data_location: Main text p. 3 (kappa1/2pi)
+  notes: Single-photon loss rate of the storage.
+- device: D3
+  quantity: T2
+  value: 40
+  unit: us
+  statistic: reported
+  data_location: Supplementary Table I
+  conditions: {temperature_mK: 18}
+  notes: Storage coherence time, protocol not stated. Attributed to thermal population of the reservoir.
+- device: D3
+  quantity: f_res
+  value: 8.10451
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table I
+- device: D3
+  quantity: two_chi
+  value: 2.29
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table II (qubit-storage), Supplementary Methods (Hamiltonian and parameters)
+  notes: Wigner qubit to storage cross-Kerr in the full-shift convention, used for the 218 ns parity measurement.
+- device: D3
+  quantity: anharmonicity
+  value: -0.003
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary Table II, main text p. 3 (chi_SS/2pi about 3 kHz)
+  notes: Storage self-Kerr, stored negative from the minus sign in the simulated Hamiltonian.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 18
+  shielding: [ir_shield]
+  data_location: Fig. S1, Supplementary Methods (Experimental setup)
+  details: The figure draws plates labelled 4 K, 1 K and 18 mK, taken as 4K, still and mxc. Parts drawn between the 4 K
+    and 1 K lines (two isolators on the pump-diagnosis line) are given stage not_stated. The pump line is combined with the
+    storage and reservoir drives in two directional couplers (-20 dB and -13 dB, the latter with a 50 Ohm termination) at
+    base, which send 99 percent of the pump power back up a separate line to 4 K, where it is amplified to an ADC for
+    tuning. A terminated line (50 Ohm at room temperature, 20 dB at 4 K, 10 dB at 1 K, Eccosorb and low-pass at base) feeds
+    the coupled port of the -20 dB coupler. Eccosorb filters also sit at the sample on the reservoir and qubit couplers. The
+    JPC sits in its own shield. The qubit drive is combined with the readout tone at room temperature.
+  lines:
+  - role: pump
+    label: Pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Lowpass Eccosorb}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: bandpass_filter, details: Drawn below the low-pass filter and read from the symbol}
+    - {stage: mxc, part: directional_coupler, dB: 13}
+    - {stage: sample, part: ir_filter}
+  - role: drive
+    label: Storage
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+  - role: input
+    label: Readout and qubit
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator}
+    - {stage: sample, part: ir_filter}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: jpa, details: Josephson parametric converter in its own shield}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: amplifier, details: Amplifier drawn at the 4 K line without a type label}
+  - role: pump
+    label: JPC Pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: attenuator, dB: 30}
+  - role: other
+    label: Pump diagnosis (to ADC for tuning)
+    parts:
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter}
+    - {stage: not_stated, part: isolator, count: 2}
+    - {stage: 4K, part: amplifier}
+pending_figures:
+- {figure: Fig. 2, what: "Wigner tomography of the stabilized cat states before and after a pi/2 Zeno rotation"}
+- {figure: Fig. 3, what: "Parity versus time of stabilized cat states for several drive strengths, fitted oscillation frequency and decay constant"}
+- {figure: Fig. 4, what: "Bloch-sphere octahedron of the encoded qubit under identity and pi/2 rotation"}
+- {figure: Fig. S2, what: "Phase-flip leakage versus time for n = 2, 3, 5 with finite-temperature simulations"}
+- {figure: Fig. S3, what: "Storage spectroscopy versus pump amplitude showing the Stark shift and anti-crossing"}
+- {figure: Fig. S4, what: "Storage population versus reservoir drive detuning and pump amplitude"}

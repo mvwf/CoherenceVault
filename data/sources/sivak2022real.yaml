@@ -1,0 +1,318 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sivak2022real
+institution: Yale University
+pi_lab: Schoelkopf and Devoret
+key_variable: Tantalum transmon ancilla with a high-purity Al coaxial stub cavity for GKP error correction beyond break-even
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 e343cc8a), main text, Methods and Supplementary Information
+    S1 to S4, Table S1 and Figs. S1, S2, S24 rendered and checked
+  source_version: arXiv:2211.09116v1
+  tier: B
+  curated_by: Claude (intake labs batch 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: 3D seamless coaxial stub cavity (storage oscillator of a hybrid planar-3D circuit QED system)
+  base_metal: Al (high purity, bulk)
+  freq_GHz_min: 4.479
+  freq_GHz_max: 4.479
+  n_devices: 1
+  notes: Storage oscillator that hosts the GKP grid code. The paper says it is the same physical cavity as in Rosenblum
+    et al. 2018 (Science 361, 266), with a lower coherence time than then because of about two years of storage. The
+    table also gives a Kerr nonlinearity K of -4.8 Hz and a second-order dispersive shift of 5.8 Hz (no vocabulary
+    entry). The thermal excitation rate of the oscillator is bounded below 1/(60 ms) from feedback cooling (S2 E). From
+    a week-long scan the paper quotes median pure dephasing rates of 1/(5.1 ms) measured and 1/(6.5 ms) predicted from
+    transmon shot noise, leaving an unexplained part of 1/(24 ms) (S2 E, Fig. S7b); these are not stored because they
+    are only given as inverse times. Logical GKP qubit lifetimes at peak performance are TX = TZ = 2.20 +/- 0.03 ms and
+    TY = 1.36 +/- 0.03 ms with a coherence gain of 2.27 +/- 0.07 over the Fock 0-1 qubit, whose fidelity decay constant
+    is (800 us)^-1 (no vocabulary entry).
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    details: The paper calls it a seamless superconducting coaxial stub cavity and does not state the mode order, so the
+      kind follows the usual meaning of a coaxial stub. Fig. 1a draws coupling pins into the cavity body and the
+      oscillator drive line of Fig. S2 ends at the cavity. The oscillator is read out only through the transmon.
+    data_location: Supplement S1 (Assembly), Fig. 1a, Fig. S2 (circuit fields)
+  fabrication:
+    data_location: Supplement S1 (Assembly), Fig. S1
+    base_film:
+      material: Al
+      details: Seamless cavity made of high-purity aluminum, treated with a chemical etch to improve the surface. The
+        same cavity as in Rosenblum et al. 2018, aged about two years in storage.
+    packaging:
+      enclosure: The cavity itself, anchored to a copper bracket inside a cryoperm shield, with a tunnel waveguide holding
+        the ancilla chip
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Thermalizing copper braids run from the chip clamp to the base plate. A copper plate painted with Stycast
+        mixed with carbon black wraps around the sample, and Eccosorb CR-110 filters sit inside the cryoperm shield on
+        the lines (Fig. S2).
+- id: D2
+  type: transmon
+  architecture: Hybrid planar-3D (sapphire chip in a tunnel waveguide coupled to the storage cavity)
+  base_metal: Ta
+  substrate: c-plane sapphire (HEM grown)
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 5.921
+  freq_GHz_max: 5.921
+  n_devices: 1
+  notes: Ancilla transmon whose g and e levels assist the oscillator QEC. The chip also carries a stripline readout
+    resonator and a stripline bandpass Purcell filter, all tantalum based, made with a process similar to Place et al.
+    2021. The intro rounds the table values to T1 = 280 us and T2E = 240 us. The e-state lifetime fluctuates over a week
+    (Fig. S7a, Fig. S24a) and depends on the readout photon number through a spurious resonance near sqrt(n) = 0.1
+    (Fig. S5d, Fig. S24c). Readout fidelities are 0.9997 for g and 0.9914 for e (S2 C, Fig. S5c), the diagonal of the Markov
+    transition matrix from a two-measurement experiment with a 500 ns delay, with a precision of about 1e-3 for e. They are
+    not stored because Q-Vault has no readout fidelity quantity and an error would be a value computed from them. Transmon leakage above f occurs at 1.3e-4 per QEC cycle.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    purcell_filter: true
+    readout_resonator: stripline
+    feedline_coupling: pin
+    readout_port: reflection
+    purcell_filter_type: bandpass_other
+    drive_line: through_readout_resonator
+    flux_bias: none
+    details: One Dolan-bridge junction, no flux line. Stripline readout resonator at 9.107 GHz coupled through a stripline
+      bandpass Purcell filter. The readout is measured in reflection (the reflected signal goes through a circulator to
+      the JAMPA and HEMT), and the transmon g-e and e-f drives share the readout line labelled Transmon, Readout in
+      Fig. S2. Fig. 1a draws the chip in the tunnel with a coupling pin next to it. The readout photon ringdown time
+      1/(kappa_c + kappa_i) is about 320 ns.
+    data_location: Supplement S1 (Ancilla chip fabrication, Control wiring), Table S1, Fig. 1a, Fig. S2 (circuit fields)
+  fabrication:
+    data_location: Supplement S1 (Ancilla chip fabrication), Acknowledgments
+    facility: Yale Institute for Nanoscience and Quantum Engineering and Yale SEAS Cleanroom (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: heat exchanger method (HEM)
+      preparation: [piranha, anneal]
+      anneal_C: 1200
+      details: Piranha 2 to 1 H2SO4 to H2O2 for 20 min, DI rinse, then a 1 h anneal at 1200 C in an oxygen-rich
+        environment, and transfer to the sputter system right after cooling.
+    base_film:
+      material: Ta
+      deposition: dc_sputter
+      deposition_temp_C: 800
+      thickness_nm: 150
+    patterning:
+      etch: reactive_ion
+      details: Purcell filter, readout resonator and transmon pads patterned subtractively through a positive photoresist
+        mask and reactive ion etching. The lithography tool is not stated.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      oxidation: static oxidation between the two angled Al depositions, parameters not stated
+      details: Electron-beam lithography, Dolan bridge, two-angle e-beam evaporation of aluminum with an interleaved
+        static oxidation.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Liftoff in NMP at 90 C, sonication in acetone, isopropanol and DI water. The wafer was coated with
+        photoresist for dicing, then cleaned again in NMP, acetone and isopropanol.
+    packaging:
+      enclosure: Chip inserted in a tunnel waveguide connected to the storage cavity and held by a copper clamp at one end
+      magnetic_shield: true
+      ir_shielding: true
+      details: Copper braids from the clamp to the base plate (Fig. S1b). Cryoperm shield, Eccosorb CR-110 filters inside
+        the shield and a carbon-black painted copper plate around the sample.
+measurements:
+- device: D1
+  quantity: T1
+  value: 606
+  unit: us
+  statistic: time_avg
+  uncertainty: 10
+  data_location: Table S1, Supplement S2 E
+  conditions: {freq_GHz: 4.479}
+  notes: Fock state 1 decay measured through a number-selective transmon pulse. Mean over a week-long monitoring, the
+    uncertainty is the standard deviation over that week. The intro rounds it to 610 us.
+- device: D1
+  quantity: T2R
+  value: 980
+  unit: us
+  statistic: time_avg
+  uncertainty: 30
+  data_location: Table S1, Supplement S2 E
+  conditions: {freq_GHz: 4.479}
+  notes: Dephasing within the Fock 0-1 manifold measured with two Y90 gates and a variable delay, with Ramsey
+    oscillations at chi/2 in the LO frame (no echo). One-week mean and standard deviation. The paper calls it T2 of the
+    cavity.
+- device: D1
+  quantity: f_res
+  value: 4.479
+  unit: GHz
+  statistic: reported
+  data_location: Table S1
+- device: D1
+  quantity: two_chi
+  value: 46.5
+  unit: kHz
+  statistic: reported
+  data_location: Table S1, main text (primitive operations), Supplement S2 B
+  notes: Dispersive shift between the storage cavity and the ancilla transmon. The paper writes H = chi sigma_z a^dag a / 2,
+    so chi is the full shift of the cavity between the transmon in g and e. Number-resolved spectroscopy gives 46.6 kHz
+    and the out-and-back method agrees within 1 percent.
+- device: D2
+  quantity: T1
+  value: 280
+  unit: us
+  statistic: time_avg
+  uncertainty: 30
+  data_location: Table S1
+  conditions: {freq_GHz: 5.921}
+  notes: Mean and standard deviation over a week-long period.
+- device: D2
+  quantity: T2R
+  value: 62
+  unit: us
+  statistic: time_avg
+  uncertainty: 5
+  data_location: Table S1
+  conditions: {freq_GHz: 5.921}
+  notes: Mean and standard deviation over a week-long period.
+- device: D2
+  quantity: T2E
+  value: 238
+  unit: us
+  statistic: time_avg
+  uncertainty: 8
+  data_location: Table S1
+  conditions: {freq_GHz: 5.921}
+  notes: Mean and standard deviation over a week-long period. Rounded to 240 us in the intro.
+- device: D2
+  quantity: P_excited
+  value: 4.3
+  unit: percent
+  statistic: time_avg
+  uncertainty: 0.8
+  data_location: Table S1
+  notes: Equilibrium population of the transmon e state, printed as 0.043 +/- 0.008, mean and standard deviation over
+    a week.
+- device: D2
+  quantity: f01
+  value: 5.921
+  unit: GHz
+  statistic: reported
+  data_location: Table S1
+- device: D2
+  quantity: anharmonicity
+  value: -222
+  unit: MHz
+  statistic: reported
+  data_location: Table S1
+  notes: Printed as alpha = -2 pi x 222 MHz.
+- device: D2
+  quantity: f_readout
+  value: 9.107
+  unit: GHz
+  statistic: reported
+  data_location: Table S1
+- device: D2
+  quantity: two_chi
+  value: 0.60
+  unit: MHz
+  statistic: reported
+  data_location: Table S1
+  notes: Transmon to readout resonator dispersive shift chi_qr. The table gives no Hamiltonian for it, so the convention
+    of Eq. S1 (chi is the full g-e shift) is assumed to carry over. A reviewer should check whether chi or two_chi fits.
+- device: D2
+  quantity: kappa_ext
+  value: 0.47
+  unit: MHz
+  statistic: reported
+  data_location: Table S1
+  notes: Readout resonator coupling strength kappa_r(c).
+- device: D2
+  quantity: kappa_int
+  value: 0.03
+  unit: MHz
+  statistic: reported
+  data_location: Table S1
+  notes: Readout resonator internal loss kappa_r(i).
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 30
+  shielding: [cryoperm, ir_shield]
+  data_location: Supplement S1 (Control wiring), Fig. S2
+  details: Stages in Fig. S2 are 300 K, 4 K, 1 K and 30 mK, taken as room temperature, 4K, still and mxc. Black filter
+    symbols are Eccosorb filters and white ones low-pass filters of 0 to 12 GHz in the legend. Two Eccosorb filters sit
+    inside the cryoperm shield on the oscillator and readout lines, assigned to the sample stage. The transmon g-e and
+    e-f drives and the readout pulse share one line that reaches the chip through a circulator, whose third port leads
+    through a second circulator to the JAMPA (Josephson array-mode parametric amplifier) and then up the output line.
+    The JAMPA flux bias is a twisted pair from a current source ending in a coil at the amplifier. Room-temperature
+    chains per line (IQ mixers, amplifiers, switches, bandpass filters at 4.45, 5.55 and 9.1 GHz) are drawn but not
+    stored, and the figure omits the 300 K attenuators. Readout is amplified by the JAMPA at 30 mK, a HEMT at 4 K and
+    room-temperature amplifiers.
+  lines:
+  - role: drive
+    label: Oscillator
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter inside the cryoperm shield}
+    details: Cavity displacement drive line.
+  - role: input
+    label: Transmon, Readout
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: circulator, details: '8 to 12 GHz, routes the reflected readout signal towards the JAMPA'}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter inside the cryoperm shield}
+    details: Carries the transmon g-e and e-f drives and the readout pulse.
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: circulator, details: '8 to 12 GHz, second circulator that sends the signal to the JAMPA and the
+        amplified reflection up the output line'}
+    - {stage: mxc, part: jpa, model: JAMPA, details: 'Josephson array-mode parametric amplifier, pumped and flux biased
+        through its own lines'}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: isolator, count: 2, details: 4 to 12 GHz}
+    - {stage: 4K, part: hemt, details: 7 to 10 GHz}
+    - {stage: room_temperature, part: dc_block}
+  - role: pump
+    label: JAMPA pump
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: mxc, part: attenuator, dB: 3}
+  - role: other
+    label: JAMPA flux bias
+    parts:
+    - {stage: mxc, part: other, details: Coil at the JAMPA fed by a twisted pair from a room-temperature current source}
+    details: Flux bias of the parametric amplifier, not of the qubit.
+pending_figures:
+- {figure: Fig. 3a-d, what: Decay of Pauli eigenstates of the transmon g-e qubit, the Fock 0-1 qubit and the GKP qubit with and without QEC, and fidelity lifetimes}
+- {figure: Fig. S5d, what: Transmon e-state lifetime vs steady-state readout photon number over time}
+- {figure: Fig. S7a, what: Histograms of T1 and T2 of the transmon and the oscillator and of logical lifetimes over a week}
+- {figure: Fig. S7b, what: Oscillator pure dephasing time measured and predicted from the dispersive coupling model}
+- {figure: Fig. S24a, what: Week-long time series of T1 and T2 of the cavity Fock qubit and the transmon (T1, T2E) and of the GKP lifetimes}
+- {figure: Fig. S24c, what: Transmon T1 vs readout photon number as a function of time over a week}
+resources:
+- id: R1
+  kind: other
+  availability: open
+  url: https://github.com/v-sivak/tf_quantum_simulator
+  license: not_stated
+  description: Keras-based code for optimizing the parametrized ECD control circuits (Fig. S9), with examples.
+  data_location: Supplement S3 A, reference 24

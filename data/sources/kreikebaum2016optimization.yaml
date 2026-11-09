@@ -1,0 +1,162 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: kreikebaum2016optimization
+institution: University of California, Berkeley
+key_variable: Infrared and magnetic shielding configuration around Al and TiN CPW resonators in an adiabatic demagnetization refrigerator
+curation:
+  source_read: arXiv v1 PDF (sha 2b987610, 8 pages, full text and Figs. 1 to 3 rendered), no supplement
+  source_version: arXiv:1608.06273v1
+  tier: B
+  curated_by: Claude (intake labs batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D coplanar waveguide, 5 quarter-wave resonators per die
+  base_metal: Al
+  substrate: Si
+  n_devices: 5
+  notes: Al CPW resonators on a 5 x 5 mm die, fabricated at MIT Lincoln Laboratory. Ground plane perforated with flux pinning
+    holes. Fabrication details beyond those stored here are deferred by the authors. Configurations A to I of Fig. 2 vary
+    the shielding. A has no shielding (lid off, 200 uT field), B lid, C cryoperm without lid, D lid and cryoperm, E/E' lid, cryoperm and
+    the 100 and 500 mK cans, F Sn on cans, G epoxy on lid and cans, H all shields except lid, I all shields except cryoperm.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 5
+    center_width_um: 10
+    gap_um: 5
+    details: Five frequency-multiplexed resonators coupled to one feedline, read in transmission (S21).
+    data_location: Main text p. 2 (device paragraph) and p. 3 (setup paragraph)
+  fabrication:
+    data_location: Main text p. 2 (device paragraph)
+    facility: MIT Lincoln Laboratory
+    substrate:
+      material: si
+    base_film:
+      material: Al
+      details: Evaporated. The kind of evaporation is not stated.
+    patterning:
+      lithography: other
+      etch: wet
+      details: Photolithographic patterning of 5 um gaps around 10 um wide resonators, wet etch.
+    packaging:
+      enclosure: Cu box with a cryopackage lid, varied by configuration
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Copper cryopackage, wirebonded chip. Shields are the experimental variable (see Device notes). IR-absorbing epoxy is 68 percent
+        Stycast 2850 LT, 5 percent Catalyst 24LV, 7 percent lampblack and 20 percent 350 um SiC grit by mass, about 2 mm thick.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D coplanar waveguide, 5 quarter-wave resonators per die
+  base_metal: TiN
+  substrate: Si
+  n_devices: 5
+  notes: TiN CPW resonators, same design as D1 except for the film process. Shielding configurations A to F of Fig. 3
+    (A none, B lid, C 100 and 500 mK cans, D cryoperm, E Sn plated cans, F epoxy on cans and lid). The paper states 1.3e6 only
+    for the sample as a whole and finds no significant change with shielding.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 5
+    center_width_um: 10
+    gap_um: 5
+    data_location: Main text p. 2 (device paragraph) and p. 3 (setup paragraph)
+  fabrication:
+    data_location: Main text p. 2 (device paragraph)
+    facility: MIT Lincoln Laboratory
+    substrate:
+      material: si
+    base_film:
+      material: TiN
+      deposition: sputter
+      details: Reactively sputtered.
+    patterning:
+      lithography: other
+      etch: other
+      details: Photolithographic patterning, dry etched, chemistry not stated.
+    packaging:
+      enclosure: Cu box with a cryopackage lid, varied by configuration
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 1.71e+5
+  unit: '1'
+  statistic: mean
+  n: 5
+  data_location: Main text p. 4 (configuration A)
+  conditions: {temperature_mK: 100, photon_number: 1}
+  notes: Mean over the five resonators in the minimally shielded configuration A (open cryopackage, directly exposed to 2.7 K).
+- device: D1
+  quantity: Qi_SP
+  value: 5.9e+5
+  unit: '1'
+  statistic: mean
+  n: 5
+  data_location: Main text p. 4 (configuration D)
+  conditions: {temperature_mK: 100, photon_number: 1}
+  notes: Closed cryopackage and cryoperm (configuration D).
+- device: D1
+  quantity: Qi_SP
+  value: 6.45e+5
+  unit: '1'
+  statistic: mean
+  n: 5
+  data_location: Main text p. 4 (configuration E)
+  conditions: {temperature_mK: 100, photon_number: 1}
+  notes: Configuration D plus the 100 and 500 mK Cu cans. A repeat three months later (E') gave a slightly higher value.
+- device: D1
+  quantity: Qc
+  value: 3.0e+5
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 2 (device paragraph)
+  notes: Design coupling Q, chosen below the Qi of the resonators. Applies to both film types.
+- device: D2
+  quantity: Qi_SP
+  value: 1.3e+6
+  unit: '1'
+  statistic: reported
+  data_location: Abstract
+  conditions: {temperature_mK: 100}
+  notes: Stated for the TiN samples at 100 mK. The abstract does not state photon number, but Fig. 3a shows single-photon Qi near this
+    value in all shielding configurations.
+pending_figures:
+- {figure: Fig. 2a, what: Single-photon Qi of the five Al resonators and their mean in shielding configurations A to I}
+- {figure: Fig. 2b, what: Qi versus photon number of the five Al resonators in configurations A and E}
+- {figure: Fig. 3a, what: Single-photon Qi of the five TiN resonators and their mean in shielding configurations A to F}
+- {figure: Fig. 3b, what: Qi versus photon number of the five TiN resonators in configurations A and E}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Adiabatic demagnetization refrigerator
+  base_temperature_mK: 100
+  shielding: [cryoperm, ir_shield, light_tight, other]
+  data_location: Fig. 1a and Main text p. 3 (setup paragraph)
+  details: Fully shielded setup. A 2.7 K radiation can is always present. Cu cans at 100 and 500 mK designed to be nearly light tight,
+    Sn plated on the Cu cans, Cryoperm 10 at 2.7 K, IR-absorbing epoxy inside the 100 mK can and on the lid. Sample in a Cu box.
+    VNA readout of S21. Stainless input coax, Sn plated Cu coax at the coldest stage, Nb coax to the HEMT. Stages in the figure
+    are drawn for an ADR, so the input attenuators are stored with stage not_stated and their position in details.
+  lines:
+  - role: input
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: not_stated, part: attenuator, dB: 20, details: Drawn between the 77 K and 4 K lines in Fig. 1a}
+    - {stage: not_stated, part: attenuator, dB: 20, details: Drawn inside the Cryoperm and 500 mK can above the 100 mK can}
+    - {stage: not_stated, part: other, details: 'Lossy thermalization filter (TF), 50 Ohm, 3.5 dB at 5 GHz, inside the 100 mK can, drawn at the coldest stage'}
+    - {stage: not_stated, part: attenuator, dB: 20, details: Drawn inside the 100 mK can after the TF}
+  - role: output
+    parts:
+    - {stage: not_stated, part: circulator, count: 2, details: 'Two circulators at 100 mK, about 36 dB isolation in total'}
+    - {stage: not_stated, part: other, details: 'Lossy thermalization filter (TF) on the output line at 100 mK, then Nb coax to the HEMT'}
+    - {stage: 4K, part: hemt, gain_dB: 40, model: LNF-LNC4_8A, details: Stated at 2.7 K}
+    - {stage: room_temperature, part: amplifier, gain_dB: 36, model: MITEQ, details: Room temperature amplifier before the VNA}

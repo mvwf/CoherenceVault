@@ -1,0 +1,203 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: majer2007coupling
+institution: Yale University
+key_variable: Two transmons coupled through a half-wave cavity bus (virtual-photon coupling)
+curation:
+  source_read: arXiv v1 full text (6 pages, no Methods or supplement in this version), downloaded from arxiv.org, Fig. 1 rendered for circuit fields
+  source_version: arXiv:0709.2135v1
+  tier: B
+  curated_by: Claude (intake labs batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 6.529
+  freq_GHz_max: 6.617
+  n_devices: 2
+  notes: Two flux-tunable transmons (qubit 1 on the left, qubit 2 on the right) 5 mm apart at the two ends of a
+    coplanar waveguide cavity. The paper gives the maximum transition frequencies (7.8 and 6.45 GHz) and the operating
+    points of the coherence measurements (6.617 and 6.529 GHz). The two SQUID loop areas differ by about 5/8 so an
+    external field biases them differentially. The qubit-qubit avoided crossing at degeneracy is 2J/2pi = 26 MHz
+    (Fig. 2b), which is not stored because Q-Vault has no quantity for a stated 2J splitting. The device frequency
+    range above is the pair of operating points of the coherence measurements. The Fig. 2a caption gives 6.45 GHz as the
+    maximum frequency of qubit 2, which lies below its 6.529 GHz operating point in the text and the 6.546 GHz starting
+    point in Fig. 4, so the source is internally inconsistent on that number. Materials, junction stack and fabrication
+    are not described in this arXiv version.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: global_coil
+    ground_connection: floating
+    qubits_per_resonator: 2
+    coupler: bus_resonator
+    details: Half-wave coplanar waveguide cavity (L = 12.3 mm) interrupted by two coupling capacitors, measured in
+      transmission with homodyne detection. Each transmon has two islands joined by a pair of Josephson junctions and
+      an interdigitated shunt capacitor, sitting at an electric-field antinode. Microwave signals enter the chip at the
+      input port and the cavity response is amplified at the output. The qubits are tuned with an applied magnetic
+      field (Fig. 2 axis in Gauss), read here as an external coil.
+    data_location: Fig. 1a,b and caption, main text (circuit fields from Fig. 1a,b)
+  sub_devices:
+  - label: Q1
+    notes: Left qubit, EC/h 424 MHz, EJmax/h 14.9 GHz, maximum frequency 7.8 GHz.
+  - label: Q2
+    notes: Right qubit, EC/h 442 MHz, EJmax/h 18.9 GHz, maximum frequency 6.45 GHz.
+setups:
+- id: W1
+  devices: [D1]
+  data_location: Fig. 4 caption
+  details: The paper states only a total attenuation of 67 dB before the cavity, used to convert the Stark tone power
+    to photon number (0.77 mW at room temperature corresponds to one photon in the resonator). No wiring is drawn.
+  lines:
+  - role: input
+    label: cavity input
+    stated_attenuation_dB: 67
+    parts:
+    - {stage: not_stated, part: attenuator, details: 'Only the 67 dB total before the cavity is stated, parts and stages are not given'}
+measurements:
+- device: D1
+  quantity: T1
+  value: 78
+  unit: ns
+  statistic: single
+  data_location: Main text p. 5 (multiplexed read-out paragraph)
+  labels: [Q1]
+  conditions: {freq_GHz: 6.617}
+  notes: Relaxation time of qubit 1 at the operating point where the qubits are 88 MHz apart.
+- device: D1
+  quantity: T1
+  value: 120
+  unit: ns
+  statistic: single
+  data_location: Main text p. 5 (multiplexed read-out paragraph)
+  labels: [Q2]
+  conditions: {freq_GHz: 6.529}
+  notes: Relaxation time of qubit 2 at the operating point.
+- device: D1
+  quantity: T2R
+  value: 120
+  unit: ns
+  statistic: single
+  data_location: Main text p. 5 (multiplexed read-out paragraph)
+  labels: [Q1]
+  conditions: {freq_GHz: 6.617}
+  notes: Ramsey coherence time of qubit 1.
+- device: D1
+  quantity: T2R
+  value: 160
+  unit: ns
+  statistic: single
+  data_location: Main text p. 5 (multiplexed read-out paragraph)
+  labels: [Q2]
+  conditions: {freq_GHz: 6.529}
+  notes: Ramsey coherence time of qubit 2.
+- device: D1
+  quantity: f_readout
+  value: 5.19
+  unit: GHz
+  statistic: single
+  data_location: Fig. 1 caption
+  notes: Resonant frequency of the half-wave cavity.
+- device: D1
+  quantity: kappa
+  value: 33
+  unit: MHz
+  statistic: single
+  data_location: Fig. 1 caption
+  notes: Cavity linewidth set by the coupling capacitors.
+- device: D1
+  quantity: g_qr
+  value: 105
+  unit: MHz
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 2a caption, main text p. 2
+  notes: Coupling of each qubit to the cavity from the vacuum Rabi splitting, the same for both qubits within the
+    measurement uncertainty.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 424]
+  - [Q2, 442]
+  method: text
+  data_location: Fig. 1 caption
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: max
+  columns: [label, value]
+  points:
+  - [Q1, 14.9]
+  - [Q2, 18.9]
+  method: text
+  data_location: Fig. 1 caption
+  notes: Maximum Josephson energy EJmax/h of each split junction pair.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: max
+  columns: [label, value]
+  points:
+  - [Q1, 7.8]
+  - [Q2, 6.45]
+  method: text
+  data_location: Fig. 2a caption
+  notes: Maximum transition frequency of each qubit (zero flux).
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, 6.617]
+  - [Q2, 6.529]
+  method: text
+  data_location: Fig. 3 caption, main text p. 5
+  notes: Operating frequencies for the multiplexed control and read-out and for the T1 and T2 measurements.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1, -5.9]
+  - [Q2, -7.4]
+  method: text
+  data_location: Fig. 3 caption
+  notes: Dispersive shifts chi_1 and chi_2 at the operating frequencies 6.617 and 6.529 GHz, defined through the
+    cavity shift chi_1 sigma_z1 + chi_2 sigma_z2 (half the g-e shift), so stored as chi.
+pending_figures:
+- figure: 'Fig. 2a'
+  what: 'Cavity transmission and two-qubit spectroscopy versus magnetic field, 5 to 8 GHz'
+- figure: 'Fig. 2b'
+  what: 'Spectroscopy of the qubit-qubit avoided crossing (26 MHz splitting) with dark state'
+- figure: 'Fig. 3b,c'
+  what: 'Rabi oscillations of qubit 1 and qubit 2'
+- figure: 'Fig. 3d'
+  what: 'Homodyne response after pi pulses on each qubit and on both'
+- figure: 'Fig. 4a,d'
+  what: 'Qubit frequencies versus Stark tone power, and the splitting and state-transfer oscillation frequency versus power'
+- figure: 'Fig. 4c'
+  what: 'Coherent state transfer versus Stark pulse length'

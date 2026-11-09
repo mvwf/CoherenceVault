@@ -1,0 +1,168 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kou2016fluxonium
+institution: Yale University
+key_variable: Two inductively coupled fluxonium atoms forming an artificial molecule with a flux-tunable magnetic moment
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org to work/w1 (sha256 aa93b951, 10 pages, stamp arXiv:1610.01094v2),
+    full text, Tables I and II and Appendices I to III
+  source_version: arXiv:1610.01094v2
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D waveguide
+  base_metal: Al
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle evaporation
+  freq_GHz_min: 0.105
+  freq_GHz_max: 0.197
+  n_devices: 3
+  notes: Artificial molecule of two fluxonium atoms, each a small junction in series with a 40-junction array (140 nH),
+    connected in parallel with a third 40-junction array that couples them inductively. Near half a flux quantum the g-e
+    manifold is gradiometric (insensitive to common-mode flux) and its splitting is set by double phase slips. Devices A
+    to C differ in the flux asymmetry alpha between the loops (C intentionally the most asymmetric). Spectroscopy spans
+    11.2 GHz at zero flux down to 105 MHz at half flux for device A. All time-domain values are at half flux. Echo
+    improves coherence by about four times, and the Ramsey dephasing against flux points to local (differential-mode)
+    flux noise, with fitted 1/f amplitudes A_com 4 to 8 uPhi0 and A_diff 4 to 11 uPhi0 (Table II, no vocabulary entry).
+    The small g-e splitting leaves about 45 percent thermal population in e. Appendix II says T1 lies between 70 and 300
+    us while Table I and the main text give 50 to 300 us, and the calculated Purcell limit exceeds 1 ms.
+  sub_devices:
+  - {label: A, attributes: {mode_freq_GHz: 0.105}, notes: 'Flux asymmetry alpha 0.006, the device in Fig. 2'}
+  - {label: B, attributes: {mode_freq_GHz: 0.110}, notes: 'Flux asymmetry alpha 0.007'}
+  - {label: C, attributes: {mode_freq_GHz: 0.197}, notes: 'Flux asymmetry alpha 0.03, lowest f_ge at 0.43 Phi0 rather than 0.5'}
+  qubit:
+    tunability: flux_tunable
+    junction_config: other
+    superinductance: junction_array
+    n_array_junctions: 40
+    readout: other
+    readout_resonator: lumped_lc
+    readout_coupling: galvanic
+    readout_port: reflection
+    drive_line: through_readout_resonator
+    flux_bias: global_coil
+    regime: Two coupled fluxonium loops, EJ about 9.5 GHz, EC about 3.4 GHz, EL about 1.2 GHz per atom
+    details: Each atom is a small junction with a 40-junction array, and a third 40-junction array between the atoms
+      couples them. The molecule shares junctions (3.0 nH) with an inductively loaded readout antenna, an LC oscillator
+      whose inductance is 14 junctions and whose capacitance is the long electrodes, at 7.875 GHz with a 6 MHz linewidth.
+      The chip sits in an impedance-matched copper waveguide that couples propagating microwaves to the antenna. The
+      readout is dispersive in reflected phase. Flux from a large coil around the device.
+    data_location: Sec. III, Fig. 1a, Fig. 2, Appendix I C
+  fabrication:
+    data_location: Sec. III (experimental realization)
+    substrate:
+      material: sapphire
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      deposition: ebeam_evaporation
+      details: Bridge-free double-angle evaporation (reference to Lecocq et al.). Molecule and antenna on one sapphire chip.
+        Lithography and oxidation not stated, e-beam evaporation assumed from the double-angle technique, reviewer check.
+    packaging:
+      enclosure: Impedance-matched copper waveguide
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Waveguide anchored to the mixing chamber (base about 16 mK) inside an aluminum shield coated with
+        infrared-absorbing material, itself inside a cryogenic mu-metal shield.
+measurements:
+- device: D1
+  quantity: f_readout
+  value: 7.875
+  unit: GHz
+  statistic: single
+  labels: [A]
+  data_location: Sec. III
+  notes: Resonant frequency of the readout antenna of device A.
+- device: D1
+  quantity: kappa
+  value: 6
+  unit: MHz
+  statistic: single
+  labels: [A]
+  data_location: Sec. III
+  notes: FWHM linewidth of the readout antenna of device A.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [[A, 60], [B, 50], [C, 300]]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: 0.5}
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points: [[A, 0.45], [B, 1.25], [C, 0.31]]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: 0.5}
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value]
+  points: [[A, 1.6], [B, 5.4], [C, 1.2]]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: 0.5}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 105], [B, 110], [C, 197]]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: 0.5}
+  notes: Molecule g-e transition frequency at half flux (for device C the minimum, 197 MHz, is at 0.43 Phi0 per the text).
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 9.4], [B, 9.5], [C, 9.8]]
+  method: table
+  data_location: Table I
+  notes: Josephson energy of each fluxonium atom, from a spectrum fit with EJ EC constrained by fabrication parameters.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 3.4], [B, 3.4], [C, 3.3]]
+  method: table
+  data_location: Table I
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 1.2], [B, 1.1], [C, 1.2]]
+  method: table
+  data_location: Table I
+pending_figures:
+- {figure: Fig. 3, what: Transition frequencies against external flux for devices A and C with model fits}
+- {figure: Fig. 4, what: Ramsey dephasing rate against flux near 0.5 Phi0 for devices A to C with flux-noise fits}
+- {figure: Fig. 6, what: Ramsey dephasing rate of device C with critical current noise limits}
+- {figure: Fig. 7, what: Ramsey dephasing rates of devices A and C with photon-noise limits}
+- {figure: Fig. 8, what: Higher-level spectroscopy and Rabi oscillations between g, e and f in device A}

@@ -1,0 +1,82 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: huang2026readout
+institution: Amazon Center for Quantum Computing, Pasadena (AWS)
+key_variable: Readout drive frequency and strength against readout-induced T1 degradation of a transmon near a TLS
+curation:
+  source_read: arXiv v2 full text (15 pages, main text and Appendices A to E, Table I, Figs. 3 and 5)
+  source_version: arXiv:2603.13857v2
+  tier: B
+  curated_by: Claude (intake labs batch 14)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 1
+  notes: Frequency-tunable transmon with a Purcell-filtered readout resonator, used to test a theory of readout-induced T1
+    degradation against a strongly coupled TLS. The paper reports T1 only as colour maps against readout frequency and SNR rate
+    (Fig. 3a,d) and gives no numerical T1 in the text or tables, so no T1 is stored here and the maps are listed in
+    pending_figures. The TLS fit values of Fig. 5 (coupling 0.20 and 0.19 MHz, TLS dephasing 0.14 and 0.21 MHz, background
+    decay gamma_1/2pi 24 kHz and 18 kHz) are given in frequency units and have no Q-Vault quantity, so they are not stored. A
+    leakage population below 1 percent and a measurement efficiency of 12.94 percent are also not stored. Materials and
+    fabrication are not given in the paper.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    purcell_filter: true
+    details: Flux-tunable transmon with a readout resonator coupled to a single-mode Purcell filter whose frequency is
+      6816.2 MHz, with a readout-Purcell coupling of 17.1 MHz (Table I). The resonator linewidth depends on the qubit state through
+      that hybridization.
+    data_location: Appendix D, Table I
+  labels: [Q1]
+measurements:
+- device: D1
+  quantity: f01
+  value: 4746.3
+  unit: MHz
+  statistic: single
+  data_location: Table I
+  conditions: {flux_Phi0: 0.183}
+  notes: Qubit frequency at the experiment flux bias of 0.183 Phi0. Appendix E says the idle frequency is 366 MHz below the upper sweet spot, which is not the same as the Table I difference of 381.0 MHz from the listed maximum.
+- device: D1
+  quantity: f01
+  value: 5127.3
+  unit: MHz
+  statistic: single
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Transmon maximum frequency, where state preparation, measurement, reset and most calibrations happen.
+- device: D1
+  quantity: f_readout
+  value: 6779.6
+  unit: MHz
+  statistic: single
+  data_location: Table I
+  notes: Dressed resonator frequency with the qubit in the ground state.
+- device: D1
+  quantity: two_chi
+  value: -8.8
+  unit: MHz
+  statistic: single
+  data_location: Table I, Main text Sec. II A
+  notes: The paper defines chi as the full dispersive shift, with the resonator frequency for the excited qubit equal to the ground-state frequency plus chi, so it is stored as two_chi.
+- device: D1
+  quantity: kappa
+  value: 9.0
+  unit: MHz
+  statistic: single
+  data_location: Table I
+  notes: Readout linewidth with the qubit in the ground state.
+- device: D1
+  quantity: kappa
+  value: 6.6
+  unit: MHz
+  statistic: single
+  data_location: Table I
+  notes: Readout linewidth with the qubit in the excited state.
+pending_figures:
+- {figure: Fig. 3a and Fig. 3d, what: Measured T1 (colour scale in us) against readout drive frequency and SNR rate for the two TLS configurations}
+- {figure: Fig. 3c and Fig. 3f, what: Horizontal linecuts of T1 against readout drive frequency at fixed SNR rate}
+- {figure: Fig. 5, what: Inversion recovery traces with double-exponential fits for the two TLS configurations}

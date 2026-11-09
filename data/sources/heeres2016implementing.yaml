@@ -1,0 +1,229 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: heeres2016implementing
+institution: Yale University
+key_variable: Universal optimal-control gate set on a cat-encoded logical qubit in a 3D coaxial cavity with a transmon ancilla
+curation:
+  source_read: arXiv:1608.02430v1 PDF (sha 2cb5493d), main text and supplement, Table I, Table SI, Fig. 1, Fig. S3 and
+    Fig. S4 rendered and checked, downloaded from arXiv (lab library not reachable and holds no copy)
+  source_version: arXiv:1608.02430v1
+  tier: B
+  curated_by: Claude (intake pass, intake labs batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  substrate: sapphire
+  n_devices: 1
+  freq_GHz_min: 5.664
+  freq_GHz_max: 5.664
+  notes: The ancilla transmon coupled to the coaxial storage cavity. The second-order dispersive shift chi' (-19.0 +- 0.4
+    kHz, Table SI) has no vocabulary quantity and is not stored. Table SI lists the dephasing as a pure dephasing time
+    T_phi of 43 +- 5 us, which is the value the main text calls T2, see the T2 measurement.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    details: A transmon and a readout resonator share a sapphire chip that reaches into the coaxial cavity from a tunnel
+      (Fig. 1a). Fig. S3 draws two pin couplers at the tunnel, one for the combined transmon and readout drive and one
+      for the readout output, so the readout is taken in transmission. The kind of the on-chip readout resonator is not
+      stated. The main text says the transmon drive is sent to a pin coupling to the transmon mode, so the drive line
+      field is left out rather than guessed.
+    data_location: Main text p. 2, Fig. 1a and caption, Fig. S3
+  fabrication:
+    data_location: Fig. 1a caption, Acknowledgments
+    facility: Yale SEAS cleanroom and Yale Institute for Nanoscience and Quantum Engineering (named in Acknowledgments
+      as facilities used, not tied to a specific step)
+    substrate:
+      material: sapphire
+    packaging:
+      enclosure: Tunnel of the seamless aluminum coaxial cavity
+      enclosure_material: al
+    notes: Junction and film process not stated.
+- id: D2
+  type: cavity_3d
+  architecture: 3D seamless lambda/4 coaxial stub cavity, storage oscillator
+  base_metal: Al
+  n_devices: 1
+  freq_GHz_min: 4.4526
+  freq_GHz_max: 4.4526
+  notes: The oscillator that holds the cat-encoded logical qubit. Its Kerr (-3.7 +- 0.1 kHz, Table SI, from Wigner
+    functions after free evolution) has no vocabulary quantity and is not stored. Fig. S8 gives process-fidelity decay
+    times of the cat qubit, 671 +- 34 us for natural decay and 319 +- 7, 458 +- 9 and 561 +- 13 us with stroboscopic Kerr
+    correction every 20, 50 and 100 us. These are logical-qubit decay constants, not cavity T1 or T2, and are not stored
+    as measurements.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: other
+    details: Seamless aluminum lambda/4 coaxial stub, driven through its own pin coupler (Fig. 1a, Fig. S3). It is read
+      only through the transmon.
+    data_location: Main text p. 2, Fig. 1a, Fig. S3
+  fabrication:
+    data_location: Main text p. 2
+    base_film:
+      material: Al
+      details: Seamless aluminum cavity. Purity and surface treatment are not stated here, the design follows ref. 23 of
+        the paper.
+    packaging:
+      enclosure: The cavity itself
+      enclosure_material: al
+measurements:
+- device: D1
+  quantity: T1
+  value: 170
+  uncertainty: 10
+  unit: us
+  statistic: reported
+  data_location: Supplement Table SI (Transmon relaxation)
+- device: D1
+  quantity: T1
+  value: 172
+  uncertainty: 1
+  unit: us
+  statistic: fit_parameter
+  data_location: Fig. S4b legend
+  notes: Fit of one transmon decay trace.
+- device: D1
+  quantity: T2
+  value: 43
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 4
+  notes: The main text calls this T2. Table SI gives 43 +- 5 us as the pure dephasing time T_phi in the Lindblad term, so
+    the paper uses the two names for one value. The protocol is not stated. A reviewer should decide which label holds.
+- device: D1
+  quantity: P_excited
+  value: 5
+  unit: percent
+  statistic: typical
+  qualifier: '~'
+  data_location: Supplement Sec. IV
+  notes: Steady-state transmon population before the feedback cooling.
+- device: D1
+  quantity: P_excited
+  value: 1
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplement Sec. IV, Fig. S4c
+  notes: Transmon population after the measurement-based feedback cooling protocol.
+- device: D1
+  quantity: f01
+  value: 5664.0
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table SI, main text p. 2
+- device: D1
+  quantity: anharmonicity
+  value: -236
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table SI
+  notes: The sign is printed in Table SI. The main text gives the magnitude only.
+- device: D1
+  quantity: two_chi
+  value: 1
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Fig. S4 caption (chi_r)
+  notes: Transmon line shift per readout photon, read from where the peak sits in transmon spectroscopy, so a full g to e
+    shift. The sign is not stated.
+- device: D1
+  quantity: F1Q
+  value: 99.1
+  unit: percent
+  statistic: reported
+  data_location: Main text p. 4 (average gate fidelity 0.991), Table I (average row)
+  notes: Average gate fidelity per gate on the encoded logical qubit from randomized benchmarking through the cat
+    encoding and decoding, not a bare transmon gate. The value is stated in the text as 0.991. Table I gives 0.90 +- 0.02
+    percent average RB infidelity over 8 gates, 0.75 percent from process tomography over 9 gates. The per-gate table
+    is stored in neither form because the vocabulary has no infidelity quantity.
+- device: D2
+  quantity: T1
+  value: 2.7
+  uncertainty: 0.1
+  unit: ms
+  statistic: reported
+  data_location: Supplement Table SI (Oscillator relaxation), main text p. 2
+- device: D2
+  quantity: T1
+  value: 2685
+  uncertainty: 40
+  unit: us
+  statistic: fit_parameter
+  data_location: Fig. S4b legend (tau C natural)
+  notes: Natural decay of the Fock state 1. With the Q-switching pumps on, the legend gives 78 +- 1 us.
+- device: D2
+  quantity: P_excited
+  value: 2
+  unit: percent
+  statistic: typical
+  qualifier: '~'
+  data_location: Supplement Sec. IV
+  notes: Steady-state thermal population of the storage oscillator before the feedback cooling.
+- device: D2
+  quantity: P_excited
+  value: 1
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Supplement Sec. IV
+  notes: The paper says much less than 1 percent after the feedback cooling.
+- device: D2
+  quantity: f_res
+  value: 4452.6
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table SI, main text p. 2
+- device: D2
+  quantity: two_chi
+  value: -2194
+  uncertainty: 3
+  unit: kHz
+  statistic: reported
+  data_location: Supplement Table SI (Dispersive shift)
+  notes: The Hamiltonian term is chi a-dagger a b-dagger b, so this is the full g to e shift. Sign as printed.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 30
+  data_location: Fig. S3 and caption
+  details: Fig. S3 labels only the plates RT, 4 K and 30 mK, and the 30 mK plate is taken as the mixing chamber. The storage
+    line and the combined readout and transmon line are both drawn with 20 dB at 4 K, and 30 dB and a 10 GHz low-pass at
+    30 mK. The boundary between plates steps down on the output side, so the two isolators are drawn on the 4 K side,
+    above the circulators. An unlabelled cylinder symbol appears on each line at the 4 K plate and is not stored. The
+    caption names home-built eccosorb low-pass filters without placing them, so they are stored with stage not_stated.
+  lines:
+  - role: drive
+    label: Storage
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: K&L 250-10000}
+    - {stage: not_stated, part: ir_filter, details: Home-built eccosorb}
+  - role: input
+    label: Readout and transmon
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: K&L 250-10000}
+    - {stage: not_stated, part: ir_filter, details: Home-built eccosorb}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: circulator, count: 2, model: Pamtech XTE0812KC, details: "One port of the pair terminated in 50 Ohm, they route the signal to the JPC and onward"}
+    - {stage: mxc, part: jpa, gain_dB: 20, details: "Josephson Parametric Converter in reflection, bandwidth about 6 MHz"}
+    - {stage: 4K, part: isolator, count: 2, model: Pamtech CWJ0312KI}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNR1_12A}
+pending_figures:
+- {figure: Fig. 4c, what: Randomized benchmarking of the encoded qubit with fitted decay constants}
+- {figure: Fig. S1, what: Transmon spectroscopy versus photon number used for chi and chi prime}
+- {figure: Fig. S4b, what: "Decay curves of the transmon and of the oscillator with and without Q-switching (fit values stored)"}
+- {figure: Fig. S8, what: Cat-qubit process fidelity versus time with and without stroboscopic Kerr correction}

@@ -1,0 +1,79 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: lenander2011measurement
+institution: University of California, Santa Barbara
+key_variable: Non-equilibrium quasiparticles injected from the readout SQUID, and the resulting qubit decay rate and frequency shift
+curation:
+  source_read: arXiv v1 PDF downloaded from arXiv (sha256 665c38b8), main text and supplementary material (12 pages, Table I checked)
+  source_version: arXiv:1101.0862v1
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  n_devices: 3
+  freq_GHz_min: 6.413
+  freq_GHz_max: 7.375
+  notes: Flux-biased Josephson phase qubits (no phase-qubit device type in the vocabulary, so type other) read out by a
+    resistively shunted dc SQUID (shunt 30 Ohm). Driving the SQUID into the voltage state above twice the gap injects
+    quasiparticles, which reach the qubit through the ground plane. Typical critical current about 2.0 uA and
+    capacitance about 1.0 pF (Fig. 1a). Labels are the five experiments of Table I on three devices, where experiments
+    3, 4 and 5 are one device measured at different times. Each experiment gives the slope of frequency shift against
+    decay rate (measured -1.42 to -0.67, within 14 percent of the theory), which has no vocabulary quantity and is kept
+    here. Quasiparticles recombine on a time scale of about 300 us after injection, and the decay rate returns to its
+    value without injection after about 500 us (Fig. 2b). Ramsey T2 dropped at high injection, while the pure dephasing
+    time inferred by the authors was unchanged within error. The paper states no T1 or T2 values as numbers. The
+    devices were made at the UCSB Nanofabrication Facility, with no process given.
+  sub_devices:
+  - {label: '1', physical: A, attributes: {mode_freq_GHz: 6.523}, notes: 'cos phi 0.12(3), bias (I0-I)/I0 0.042(5)'}
+  - {label: '2', physical: B, attributes: {mode_freq_GHz: 6.743}, notes: 'cos phi 0.17(4), bias 0.066(6); I0 2.03 uA, C 1.063 pF (Fig. 2 caption)'}
+  - {label: '3', physical: C, attributes: {mode_freq_GHz: 6.413}, notes: 'cos phi 0.19(4), bias 0.071(3)'}
+  - {label: '4', physical: C, attributes: {mode_freq_GHz: 7.375}, notes: 'cos phi 0.33(5), bias 0.130(3)'}
+  - {label: '5', physical: C, attributes: {mode_freq_GHz: 6.413}, notes: 'cos phi 0.19(4), bias 0.071(4)'}
+  fabrication:
+    data_location: Acknowledgements
+    facility: UCSB Nanofabrication Facility
+    notes: No fabrication details are given.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 1
+  notes: Aluminum coplanar resonator on sapphire, heated from 120 to 300 mK to vary the thermal quasiparticle density
+    (Supplement Fig. 1). The fractional frequency shift against 1/Q has a slope 0.77 times the Mattis-Bardeen prediction
+    above 200 mK, with deviations below about 120 mK attributed to two-level states. No Q values are stated as numbers.
+  fabrication:
+    data_location: Supplement, Quasiparticles in coplanar resonators
+    substrate: {material: sapphire}
+    base_film: {material: Al}
+measurements:
+- {device: D1, quantity: Ic, value: 2.03, unit: uA, statistic: single, labels: ['2'], data_location: Fig. 2 caption, notes: Critical current
+    of the qubit junction of qubit 2.}
+- {device: D1, quantity: C_sigma, value: 1063, unit: fF, statistic: single, labels: ['2'], data_location: Fig. 2 caption, notes: Qubit
+    capacitance C of qubit 2 as stated (1.063 pF), not said whether designed or measured.}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - ['1', 6.523]
+  - ['2', 6.743]
+  - ['3', 6.413]
+  - ['4', 7.375]
+  - ['5', 6.413]
+  method: table
+  data_location: Table I, E10 column
+  notes: Operating frequency of each experiment.
+pending_figures:
+- {figure: Fig. 2a, what: Qubit decay rate Gamma1 and frequency shift against SQUID injection current (injection 200 us, settling 300 us)}
+- {figure: Fig. 2b, what: Qubit decay rate Gamma1 against settling time after injection, with recombination model curves}
+- {figure: Fig. 3, what: Frequency shift against decay rate for various injection currents}
+- {figure: Supplement Fig. 1, what: Fractional frequency shift against 1/Q of the Al CPW resonator from 120 to 300 mK}

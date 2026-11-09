@@ -1,0 +1,167 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: brock2024quantum
+institution: Yale University
+key_variable: GKP qutrit and ququart error correction beyond break-even in a high-purity Al coaxial cavity with a Ta transmon
+  ancilla
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org (sha256 0dcfee4a, 43 pages, stamp arXiv:2409.15065v2), main text and
+    supplementary material including Table S I
+  source_version: arXiv:2409.15065v2
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Ta
+  substrate: sapphire
+  freq_GHz_min: 6.009
+  freq_GHz_max: 6.009
+  n_devices: 1
+  notes: Ancilla transmon, the same device as sivak2022real (the paper's Ref. 48), reclamped since then, which the authors
+    say lowered the transmon coherence. Spurious TLS moving in and out of resonance make the transmon lifetimes fluctuate
+    week by week, and a TLS causes beats in the Ramsey trace. The main-text headline values match Table S I.
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    readout_resonator: stripline
+    purcell_filter: true
+    purcell_filter_type: bandpass_other
+    details: Tantalum transmon on a sapphire chip inserted into a waveguide tunnel that joins a quarter-wave 3D coaxial cavity;
+      a stripline readout resonator and Purcell filter are co-fabricated on the chip.
+    data_location: Supplement Sec. I (Experimental device and methods), Fig. 1a
+  fabrication:
+    data_location: Supplement Sec. I
+    substrate:
+      material: sapphire
+    base_film:
+      material: Ta
+      details: Fabrication only by reference to the group's earlier tantalum transmon work and to Sivak et al. (same device).
+- id: D2
+  type: cavity_3d
+  architecture: 3D
+  base_metal: Al (high purity, bulk)
+  freq_GHz_min: 4.479
+  freq_GHz_max: 4.479
+  n_devices: 1
+  notes: Storage oscillator holding the GKP qudits, the same cavity as sivak2022real. Table S I also gives a second-order
+    dispersive shift of 4.3 Hz and a Kerr nonlinearity of -3.7 Hz (no vocabulary quantity). The measured cavity pure dephasing
+    rate (1/5.6 ms) exceeds the rate expected from transmon thermal population (1/13.4 ms), which the authors attribute to a
+    systematic error in the T2R measurement. Headline QEC results (no vocabulary quantity) are logical lifetimes of 1537
+    +- 12 us (qubit), 886 +- 3 us (qutrit) and 620 +- 2 us (ququart) against the best physical Fock qudit, with gains of
+    1.82 +- 0.03 for the qutrit and 1.87 +- 0.03 for the ququart.
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Quarter-wave 3D cavity machined from high-purity aluminum; its fundamental mode is the oscillator.
+    data_location: Supplement Sec. I
+  fabrication:
+    data_location: Supplement Sec. I
+    base_film:
+      material: Al
+      details: Machined from high-purity aluminum, by reference to earlier work.
+measurements:
+- device: D1
+  quantity: f01
+  value: 6.009
+  unit: GHz
+  statistic: single
+  data_location: Supplement Table S I
+- device: D1
+  quantity: anharmonicity
+  value: -221
+  unit: MHz
+  statistic: single
+  data_location: Supplement Table S I
+- device: D1
+  quantity: P_excited
+  value: 2.2
+  unit: percent
+  statistic: single
+  uncertainty: 0.1
+  data_location: Supplement Table S I, main text p. 4
+- device: D1
+  quantity: T1
+  value: 295
+  unit: us
+  statistic: single
+  uncertainty: 1
+  data_location: Supplement Table S I, Fig. S1a, main text p. 1
+- device: D1
+  quantity: T2R
+  value: 181
+  unit: us
+  statistic: single
+  uncertainty: 5
+  data_location: Supplement Table S I, Fig. S1a
+- device: D1
+  quantity: T2E
+  value: 286
+  unit: us
+  statistic: single
+  uncertainty: 1
+  data_location: Supplement Table S I, Fig. S1a, main text p. 1
+- device: D1
+  quantity: f_readout
+  value: 9.110
+  unit: GHz
+  statistic: single
+  data_location: Supplement Table S I
+- device: D1
+  quantity: two_chi
+  value: 0.60
+  unit: MHz
+  statistic: single
+  data_location: Supplement Table S I
+  notes: Transmon to readout resonator dispersive shift. No Hamiltonian is given for it, so the cavity convention of Eq. S1
+    (chi is the full g-e shift) is assumed, as in sivak2022real. Reviewer check.
+- device: D1
+  quantity: kappa_ext
+  value: 0.47
+  unit: MHz
+  statistic: single
+  data_location: Supplement Table S I
+  notes: Readout resonator coupling strength.
+- device: D1
+  quantity: kappa_int
+  value: 0.03
+  unit: MHz
+  statistic: single
+  data_location: Supplement Table S I
+- device: D2
+  quantity: f_res
+  value: 4.479
+  unit: GHz
+  statistic: single
+  data_location: Supplement Table S I
+- device: D2
+  quantity: two_chi
+  value: 41.8
+  unit: kHz
+  statistic: single
+  data_location: Supplement Table S I
+  notes: Eq. S1 writes the dispersive term as chi a^dag a sigma_z / 2, so chi is the full cavity shift between transmon g
+    and e.
+- device: D2
+  quantity: T1
+  value: 631
+  unit: us
+  statistic: single
+  uncertainty: 3
+  data_location: Supplement Table S I, Fig. S1b, main text p. 1
+  conditions: {freq_GHz: 4.479}
+- device: D2
+  quantity: T2R
+  value: 1030
+  unit: us
+  statistic: single
+  uncertainty: 20
+  data_location: Supplement Table S I, Fig. S1b, main text p. 1
+  conditions: {freq_GHz: 4.479}
+  notes: Measured with an echoed conditional displacement circuit; the authors suspect leakage out of the 0-1 Fock subspace
+    lowers the apparent value.
+pending_figures:
+- {figure: Fig. S1, what: Transmon and cavity T1 and T2 decay curves}
+- {figure: Fig. 4, what: Effective lifetimes of Fock and GKP qudits against dimension d}
+- {figure: 'Figs. S6, S12 and S18', what: 'Logical GKP qubit, qutrit and ququart Pauli expectation decays'}

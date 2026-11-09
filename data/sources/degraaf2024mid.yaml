@@ -1,0 +1,480 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: degraaf2024mid
+institution: Yale University
+key_variable: Beamsplitter drive amplitude relative to the dispersive shift, used for a mid-circuit erasure check of a dual-rail qubit in two stub cavities coupled by a SNAIL
+curation:
+  source_read: arXiv v2 full text (main text, Methods, Appendices A to M, Tables I and II), the PDF already in the batch scratch
+    folder as graaf_2406.14621v2.pdf (sha256 6c2313bc, arXiv stamp v2), because the lab library returned no files (its share is not
+    mounted here). Page 24 (Table II) rendered and checked.
+  source_version: arXiv:2406.14621v2
+  tier: B
+  curated_by: Claude (intake labs batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: 3D, two lambda/4 post (stub) cavities, Alice and Bob, machined from bulk aluminum
+  base_metal: Al (bulk, 99.999 percent purity)
+  freq_GHz_min: 2.973421
+  freq_GHz_max: 6.926368
+  n_devices: 2
+  notes: The two oscillators that hold a dual-rail qubit (one photon shared between Alice and Bob). This is the device of Chapman et
+    al. (reference 40 of the paper), reused here with one change, a longer readout pin for Bob's readout resonator that raised its
+    linewidth (Appendix M). Mounted on the mixing chamber plate of a Bluefors XLD400sl dilution refrigerator at 8 mK. No cryostat
+    wiring is drawn or described, so the record has no setup. Table II also gives residual thermal populations of 3.82 +/- 0.10
+    percent (Alice) and 0.53 +/- 0.03 percent (Bob), which have no vocabulary quantity for a cavity and are not stored. Erasure check
+    results, for which the vocabulary has no quantity (Abstract, main text p. 2 and 6 to 7, Fig. 3), are a total erasure rate per check of
+    2.92 +/- 0.01 percent, a Pauli error rate per check of 0.31 +/- 0.01 percent (0.20 +/- 0.01 percent when idling, at most 0.12 +/-
+    0.01 percent induced by the transmon), an intrinsic photon loss of 2.41 +/- 0.02 percent per check (2.43 +/- 0.02 percent idling),
+    a false positive part of 0.51 +/- 0.02 percent, a false negative rate of 3.7 +/- 0.2 percent and a missed erasure fraction of
+    (9.0 +/- 0.5)e-4. The check uses a transmon square pulse of 1.820 us with beamsplitter amplitude |gbs/chi| of 1.04. The largest
+    beamsplitter amplitude reached is |gbs|/2pi of 2.05 MHz. Appendix M says finite element simulations of Purcell loss and coil conductor
+    loss do not limit the cavity lifetimes below 2.66 ms and 810 us. Simulated error rates of Table I and the projections of
+    Appendix K are not measurements and are not stored.
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Lambda/4 post (stub) cavities machined from 99.999 percent purity aluminum, each with an inserted EFG sapphire chip carrying
+      a transmon, a readout resonator and a Purcell filter. A sapphire chip with the SNAIL sits in a tunnel that intersects both
+      cavities, giving a linear coupling from the SNAIL mode to each. The cavity input coupling is not described, so feedline_coupling and
+      port are left out.
+    data_location: Methods (Device) (circuit fields)
+  fabrication:
+    data_location: Methods (Device), Author contributions, Acknowledgements
+    facility: Yale Institute for Nanoscience and Quantum Engineering (YINQE) and Yale SEAS Cleanroom (acknowledged)
+    base_film:
+      material: Al
+      details: Bulk cavities machined from 99.999 percent purity aluminum. Any surface treatment is not described here, the paper points to
+        the earlier description of this device in Chapman et al. (reference 40).
+    packaging:
+      enclosure: Aluminum package holding the two cavities and the chips
+      enclosure_material: al
+      details: Package mounted on the mixing chamber plate. Magnetic flux reaches the SNAIL through a superconducting flux transformer.
+  sub_devices:
+  - label: Alice-cavity
+    attributes: {mode_freq_GHz: 2.973421}
+    notes: The Alice stub cavity.
+  - label: Bob-cavity
+    attributes: {mode_freq_GHz: 6.926368}
+    notes: The Bob stub cavity, the one the transmon used for the spectroscopy and the erasure check is coupled to.
+- id: D2
+  type: transmon
+  architecture: 3D, transmon on a sapphire chip inserted into a stub cavity
+  substrate: EFG sapphire
+  freq_GHz_min: 4.78372
+  freq_GHz_max: 5.402311
+  n_devices: 2
+  notes: One ancilla transmon per cavity, each on its own EFG sapphire chip with a readout resonator and a Purcell filter. The Bob transmon does the
+    spectroscopy of Fig. 1 and the erasure check of Fig. 3. Junction details are not given in this paper. Table II thermal populations
+    stored as P_excited in S9.
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    purcell_filter: true
+    feedline_coupling: pin
+    details: Fixed-frequency transmon on a sapphire chip with its own readout resonator and Purcell filter on the same chip. Appendix M
+      mentions a readout pin whose length sets the coupling of Bob's readout resonator. How the readout is measured and how the qubit is driven
+      are not described. The kind of on-chip readout resonator is not stated.
+    data_location: Methods (Device), Appendix M (circuit fields)
+  fabrication:
+    data_location: Methods (Device), Author contributions, Acknowledgements
+    facility: Yale Institute for Nanoscience and Quantum Engineering (YINQE) and Yale SEAS Cleanroom (acknowledged)
+    substrate:
+      material: sapphire
+      grade: EFG
+      details: Junction and pad process not described in this paper, the device is that of Chapman et al. (reference 40).
+    packaging:
+      enclosure: Chip inserted into its stub cavity in the aluminum package
+      enclosure_material: al
+  sub_devices:
+  - label: Alice-transmon
+    attributes: {mode_freq_GHz: 4.78372}
+    notes: Ancilla transmon in the Alice cavity, used for state preparation and readout.
+  - label: Bob-transmon
+    attributes: {mode_freq_GHz: 5.402311}
+    notes: Ancilla transmon in the Bob cavity, used for the spectroscopy and the erasure check.
+- id: D3
+  type: other
+  architecture: Capacitively shunted SNAIL coupler on a sapphire chip in a tunnel between the two stub cavities
+  substrate: sapphire
+  freq_GHz_min: 5.192429
+  freq_GHz_max: 5.192429
+  n_devices: 1
+  notes: Superconducting nonlinear asymmetric inductive element, a loop with three nominally identical junctions in series on one arm and a single
+    smaller junction, smaller by the factor alpha of 0.147 +/- 0.001 (no vocabulary quantity), on the other. Capacitor pads add the shunt
+    and the leads add a series linear inductance. A single microwave drive that couples to the SNAIL charge operator, at the difference of the
+    two cavity frequencies, gives the beamsplitter interaction by three-wave mixing. The main text says the drive goes through an on-chip Purcell
+    filter. DC flux bias, delivered through a superconducting flux transformer, is at 0.334 Phi0 for this work, away from the sweet spot. Table II
+    gives a thermal population of 4.1 +/- 0.6 percent, not stored because the vocabulary quantity P_excited is defined for a qubit. The paper
+    attributes the low T2R to low-frequency flux noise, echo extends it.
+  fabrication:
+    data_location: Methods (Device), Author contributions, Acknowledgements
+    facility: Yale Institute for Nanoscience and Quantum Engineering (YINQE) and Yale SEAS Cleanroom (acknowledged)
+    substrate:
+      material: sapphire
+      details: SNAIL patterned on a sapphire chip inserted in a tunnel intersecting both cavities. Junction and film process not described in this paper,
+        the device is that of Chapman et al. (reference 40).
+measurements:
+- device: D1
+  quantity: T1
+  value: 347
+  unit: us
+  statistic: single
+  uncertainty: 2
+  data_location: Table II, main text p. 6
+  labels: [Alice-cavity]
+  conditions: {temperature_mK: 8, freq_GHz: 2.973421}
+  notes: Alice cavity lifetime in this work. The main text quotes it as T1,a.
+- device: D1
+  quantity: T1
+  value: 108.5
+  unit: us
+  statistic: single
+  uncertainty: 0.6
+  data_location: Table II (main text p. 6 quotes 109 us as T1,b)
+  labels: [Bob-cavity]
+  conditions: {temperature_mK: 8, freq_GHz: 6.926368}
+- device: D1
+  quantity: T2R
+  value: 441
+  unit: us
+  statistic: single
+  uncertainty: 23
+  data_location: Table II
+  labels: [Alice-cavity]
+  conditions: {temperature_mK: 8, freq_GHz: 2.973421}
+- device: D1
+  quantity: T2R
+  value: 165
+  unit: us
+  statistic: single
+  uncertainty: 7
+  data_location: Table II
+  labels: [Bob-cavity]
+  conditions: {temperature_mK: 8, freq_GHz: 6.926368}
+- device: D1
+  quantity: T1
+  value: 485
+  unit: us
+  statistic: single
+  uncertainty: 14
+  data_location: Appendix M
+  labels: [Alice-cavity]
+  notes: Alice lifetime on an earlier cooldown, before the small increase in Bob's readout pin length, which coincided with the fall to 347 us.
+- device: D1
+  quantity: T1
+  value: 265
+  unit: us
+  statistic: single
+  uncertainty: 27
+  data_location: Appendix M
+  labels: [Bob-cavity]
+  notes: Bob lifetime on another cooldown with all chips inserted, showing the cooldown-to-cooldown variation the paper describes.
+- device: D1
+  quantity: T1
+  value: 2.3
+  unit: ms
+  statistic: single
+  data_location: Appendix M
+  notes: Lifetime of a bare cavity without chips inserted. The paper gives 2.3 ms and 460 us for the two bare cavities without naming which cavity
+    is which, so no label is set.
+- device: D1
+  quantity: T1
+  value: 460
+  unit: us
+  statistic: single
+  data_location: Appendix M
+  notes: Lifetime of the other bare cavity without chips inserted, see the note on the 2.3 ms value.
+- device: D1
+  quantity: two_chi
+  value: -1.066
+  unit: MHz
+  statistic: reported
+  data_location: Appendix K
+  labels: [Bob-cavity]
+  notes: Dispersive shift chi_ct of the Bob transmon on the Bob cavity, as Appendix K signs it (the magnitude is |chi|/2pi of 1.07 MHz in the main text). Eq. 1 defines
+    chi as the shift of the cavity between g and e, so it is the full shift and stored as two_chi.
+- device: D2
+  quantity: T1
+  value: 123.4
+  unit: us
+  statistic: single
+  uncertainty: 0.9
+  data_location: Table II
+  labels: [Alice-transmon]
+  conditions: {temperature_mK: 8, freq_GHz: 4.78372}
+- device: D2
+  quantity: T1
+  value: 42.4
+  unit: us
+  statistic: single
+  uncertainty: 0.4
+  data_location: Table II
+  labels: [Bob-transmon]
+  conditions: {temperature_mK: 8, freq_GHz: 5.402311}
+- device: D2
+  quantity: T2R
+  value: 31.6
+  unit: us
+  statistic: single
+  uncertainty: 0.9
+  data_location: Table II
+  labels: [Alice-transmon]
+  conditions: {temperature_mK: 8, freq_GHz: 4.78372}
+- device: D2
+  quantity: T2R
+  value: 33.1
+  unit: us
+  statistic: single
+  uncertainty: 0.9
+  data_location: Table II
+  labels: [Bob-transmon]
+  conditions: {temperature_mK: 8, freq_GHz: 5.402311}
+- device: D2
+  quantity: T2E
+  value: 40.5
+  unit: us
+  statistic: single
+  uncertainty: 0.7
+  data_location: Table II
+  labels: [Alice-transmon]
+  conditions: {temperature_mK: 8, freq_GHz: 4.78372}
+- device: D2
+  quantity: T2E
+  value: 63.2
+  unit: us
+  statistic: single
+  uncertainty: 0.8
+  data_location: Table II
+  labels: [Bob-transmon]
+  conditions: {temperature_mK: 8, freq_GHz: 5.402311}
+- device: D2
+  quantity: anharmonicity
+  value: -185
+  unit: MHz
+  statistic: reported
+  data_location: Appendix K
+  labels: [Bob-transmon]
+  notes: Anharmonicity of Bob's transmon, given as alpha of -2pi x 185 MHz.
+- device: D2
+  quantity: two_chi
+  value: -0.86
+  unit: MHz
+  statistic: reported
+  data_location: Appendix K
+  labels: [Bob-transmon]
+  notes: Dispersive shift chi_tr of Bob's transmon on Bob's readout resonator, given as -2pi x 0.86 MHz. The paper does not define this one separately. It is stored as
+    two_chi because it uses the same symbol as the chi of Eq. 1, whose convention is the full g to e shift. Reviewer please check.
+- device: D2
+  quantity: kappa
+  value: 1.77
+  unit: MHz
+  statistic: reported
+  uncertainty: 0.04
+  data_location: Appendix M, Appendix K
+  labels: [Bob-transmon]
+  notes: Linewidth of Bob's readout resonator after the pin length was increased for this work.
+- device: D2
+  quantity: kappa
+  value: 0.89
+  unit: MHz
+  statistic: reported
+  uncertainty: 0.05
+  data_location: Appendix M
+  labels: [Bob-transmon]
+  notes: Linewidth of Bob's readout resonator before the increase in coupling, as measured for the earlier use of this device.
+- device: D3
+  quantity: f_res
+  value: 5.192429
+  unit: GHz
+  statistic: reported
+  uncertainty: 1.0e-6
+  data_location: Table II
+  conditions: {flux_Phi0: 0.334}
+  notes: SNAIL mode frequency at the flux bias used.
+- device: D3
+  quantity: T1
+  value: 69
+  unit: us
+  statistic: single
+  uncertainty: 2
+  data_location: Table II
+  conditions: {temperature_mK: 8, flux_Phi0: 0.334, freq_GHz: 5.192429}
+- device: D3
+  quantity: T2R
+  value: 3.0
+  unit: us
+  statistic: single
+  uncertainty: 0.2
+  data_location: Table II
+  conditions: {temperature_mK: 8, flux_Phi0: 0.334, freq_GHz: 5.192429}
+- device: D3
+  quantity: T2E
+  value: 14.4
+  unit: us
+  statistic: single
+  uncertainty: 0.6
+  data_location: Table II
+  conditions: {temperature_mK: 8, flux_Phi0: 0.334, freq_GHz: 5.192429}
+- device: D3
+  quantity: EJ
+  value: 90.0
+  unit: GHz
+  statistic: reported
+  uncertainty: 0.3
+  data_location: Methods (Device)
+  notes: Josephson energy EJ/h of each of the three nominally identical series junctions.
+- device: D3
+  quantity: EC
+  value: 177
+  unit: MHz
+  statistic: reported
+  uncertainty: 2
+  data_location: Methods (Device)
+  notes: Charging energy EC/h of the capacitively shunted SNAIL.
+- device: D3
+  quantity: EL
+  value: 64
+  unit: GHz
+  statistic: reported
+  uncertainty: 2
+  data_location: Methods (Device)
+  notes: Inductive energy EL/h of the series linear inductance contributed by the leads.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [Alice-cavity, 2.973421, 1.0e-6]
+  - [Bob-cavity, 6.926368, 2.0e-6]
+  method: table
+  data_location: Table II (omega row)
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [Alice-cavity, 347, 2]
+  - [Bob-cavity, 108.5, 0.6]
+  method: table
+  data_location: Table II (T1 row)
+  conditions: {temperature_mK: 8}
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [Alice-cavity, 441, 23]
+  - [Bob-cavity, 165, 7]
+  method: table
+  data_location: Table II (T2R row)
+  conditions: {temperature_mK: 8}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [Alice-cavity, 0.7773, 0.0004]
+  - [Bob-cavity, 1.0660, 0.0009]
+  method: table
+  data_location: Table II (chi row)
+  notes: Dispersive coupling between each cavity and its ancilla transmon. The table prints magnitudes (Appendix K gives a negative sign for Bob). Stored as two_chi because
+    Eq. 1 defines chi as the full shift of the cavity between g and e.
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [Alice-transmon, 4.783720, 1.0e-6]
+  - [Bob-transmon, 5.402311, 3.0e-6]
+  method: table
+  data_location: Table II (omega row)
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [Alice-transmon, 123.4, 0.9]
+  - [Bob-transmon, 42.4, 0.4]
+  method: table
+  data_location: Table II (T1 row)
+  conditions: {temperature_mK: 8}
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [Alice-transmon, 31.6, 0.9]
+  - [Bob-transmon, 33.1, 0.9]
+  method: table
+  data_location: Table II (T2R row)
+  conditions: {temperature_mK: 8}
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [Alice-transmon, 40.5, 0.7]
+  - [Bob-transmon, 63.2, 0.8]
+  method: table
+  data_location: Table II (T2E row)
+  conditions: {temperature_mK: 8}
+- id: S9
+  device: D2
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [Alice-transmon, 0.23, 0.06]
+  - [Bob-transmon, 0.52, 0.07]
+  method: table
+  data_location: Table II (nth row)
+  notes: Table II calls this thermal population nth, in percent.
+pending_figures:
+- {figure: Fig. 1c, what: Transmon spectra against beamsplitter amplitude for N = 0 to 2 photons (colour plots and line cuts)}
+- {figure: Fig. 2b, what: Measured transition matrix elements against beamsplitter amplitude}
+- {figure: Fig. 3c, what: Transmon trajectories during the erasure check}
+- {figure: Fig. 3e, what: Success probability and logical subspace probability against the number of checks (the 2.92 percent and 2.41 percent per check fits)}
+- {figure: Fig. 3f, what: Pauli error against the number of checks for erasure checks and idling}
+- {figure: Fig. 6a-c, what: Beamsplitter chevron, fitted gbs against DAC amplitude, and frequency shift against DAC amplitude}
+- {figure: Fig. 10b, what: Probability of passing the end-of-line check against the number of checks}
+- {figure: Fig. 11, what: State fidelities of the six cardinal states against the number of checks, with per-check and per-idle slopes}
+- {figure: Fig. 12, what: Residual logical measurement results against the number of checks}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Data behind the study, available from the corresponding author on reasonable request.
+  data_location: Data and code availability statement
+- id: R2
+  kind: simulation
+  availability: on_request
+  description: Code used for the simulations, available from the corresponding author on reasonable request.
+  data_location: Data and code availability statement

@@ -1,0 +1,379 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: teoh2025robust
+institution: Yale University
+key_variable: Heralded entanglement and teleportation between two 3D cavity modules through a deliberately lossy NbTi coaxial bus mode
+curation:
+  source_read: arXiv:2509.18547v1 PDF (sha 94348a1a) downloaded from arxiv.org, main text and Appendices A to U in full,
+    Tables IV to VI (Appendix L) and Fig. 13 (wiring) rendered and checked. Lab library not reachable.
+  source_version: arXiv:2509.18547v1
+  tier: B
+  curated_by: Claude (intake labs batch 11)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  n_devices: 2
+  labels: [t1, t2]
+  freq_GHz_min: 4.759
+  freq_GHz_max: 5.358
+  notes: One transmon per module, each dispersively coupled to its storage cavity, to the shared bus mode and to its own
+    readout resonator. Used as ancilla for cat-state preparation, as the four-wave-mixing element for the cavity to bus
+    beamsplitter, and for the vacuum check and tomography. The readout resonator frequencies and linewidths (Tables IV and
+    VI) are stored here as f_readout and kappa. Readout used a SNAIL parametric amplifier with 20 dB gain. After a
+    number-selective pi pulse the transmon is read out excited with 94.5 percent (t1) and 96 percent (t2) probability
+    (Appendix U), a pulse figure, not stored. Bell-state fidelity 92 +- 1 percent and teleportation fidelity 90 +- 1 percent
+    are protocol results, not stored.
+  qubit:
+    capacitor_geometry: 3d_antenna
+    details: Each transmon has antenna pads, and the exposed inner conductor of the NbTi cable (outer conductor and Teflon
+      stripped back 8 mm) protrudes above one pad, giving capacitive coupling to the bus with no wire bond. Fig. 13 draws the
+      transmon drive and the pump tones entering the readout port through a 20 dB directional coupler at base temperature
+      (the text says the pumps go through the transmon port). The readout resonator type, the junction layout and the
+      tunability are not stated, so those fields are left out.
+    data_location: Sec. III, Fig. 2a caption, Appendix M Fig. 13
+  fabrication:
+    data_location: Sec. III, Acknowledgments, Appendix M Fig. 13
+    packaging:
+      magnetic_shield: true
+      details: Each module sits inside the Cryoperm shield drawn in Fig. 13. The cable is clamped to each module as in
+        ref. 13 of the paper so it can be exchanged between cooldowns. No chip fabrication details are given.
+- id: D2
+  type: cavity_3d
+  architecture: 3D stub cavities, one storage cavity per module
+  n_devices: 2
+  labels: [cav1, cav2]
+  freq_GHz_min: 6.487
+  freq_GHz_max: 6.509
+  notes: Storage cavities holding the cat-code qubits. Self-Kerr K1 = -0.023 MHz and K2 = -0.007 MHz and the chi-prime
+    corrections +0.017 and +0.004 MHz (Table V) have no vocabulary quantity and are not stored. The paper estimates their
+    Purcell limit through the transmons above 1 ms and the inherited bus loss as negligible. Cavity thermal population
+    1 percent.
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Described as 3D stub cavities (Fig. 2a), each coupled dispersively to its module's transmon. Fig. 13 draws a
+      separate cavity drive port.
+    data_location: Sec. III, Fig. 2a caption, Fig. 13
+  fabrication:
+    data_location: Sec. III
+    base_film:
+      material: Al
+      details: Stub cavities of 99.999 percent purity aluminum, etched. The etch recipe is not given.
+    packaging:
+      magnetic_shield: true
+- id: D3
+  type: other
+  architecture: Standing mode of a 6.7 cm commercial NbTi superconducting coaxial cable (bus between the modules)
+  base_metal: NbTi
+  n_devices: 1
+  labels: [vs_t1, vs_t2]
+  freq_GHz_min: 5.658
+  freq_GHz_max: 5.658
+  notes: The bus is the 3 lambda/2 harmonic of the cable, with free spectral range about 2 GHz (other harmonics measured at
+    3.834, 7.336 and 8.927 GHz). Its loss is raised on purpose to about 600 kHz by a 3D Purcell filter, a lambda/4 stub
+    mode in a 6061 Al housing with a copper centre pin and a Teflon tuning screw, coupled through a window in the cable's
+    outer conductor and galvanically to a 50 Ohm port. That filter mode was measured only at room temperature (Q 170 +- 10
+    at 5688 MHz), not stored. Internal loss of cable modes is typically about 100 kHz, and the single-pass loss is estimated
+    at about 1e-4. The labels separate the bus dispersive shifts to the two transmons. The kappa was fitted from transmon 2
+    to bus sideband oscillations (Appendix O, Fig. 15).
+  fabrication:
+    data_location: Sec. III, Appendix I Fig. 11
+    base_film:
+      material: NbTi
+      details: Commercially available NbTi coaxial cable with Teflon dielectric.
+measurements:
+- device: D2
+  quantity: T1
+  value: 385
+  unit: us
+  statistic: single
+  uncertainty: 5
+  labels: [cav1]
+  data_location: Sec. III, Table VI
+  conditions: {freq_GHz: 6.509}
+- device: D2
+  quantity: T1
+  value: 520
+  unit: us
+  statistic: single
+  uncertainty: 15
+  labels: [cav2]
+  data_location: Sec. III, Table VI
+  conditions: {freq_GHz: 6.487}
+- device: D2
+  quantity: two_chi
+  value: -3.75
+  unit: MHz
+  statistic: reported
+  labels: [cav1]
+  data_location: Table V (Cavity 1 - Transmon 1 dispersive)
+  notes: Appendix J says the transmon shifts by chi n for n cavity photons, so this is the full shift. Sign as printed.
+- device: D2
+  quantity: two_chi
+  value: -2.2
+  unit: MHz
+  statistic: reported
+  labels: [cav2]
+  data_location: Table V (row symbol chi_a2t2)
+  notes: The row name says Cavity 2 - Transmon 1 but the symbol is chi_a2t2 and Appendix J gives about 2 MHz for cavity 2
+    with its own transmon, so this is read as cavity 2 to transmon 2. Full shift, sign as printed.
+- device: D2
+  quantity: P_excited
+  value: 1
+  unit: percent
+  statistic: typical
+  data_location: Appendix U
+  notes: Cavity thermal population before measurement-based cooling.
+- {device: D3, quantity: f_res, value: 5658, unit: MHz, statistic: reported, data_location: Sec. III, Table IV}
+- device: D3
+  quantity: T1
+  value: 0.27
+  unit: us
+  statistic: single
+  data_location: Sec. III, Table VI
+  conditions: {freq_GHz: 5.658}
+- device: D3
+  quantity: kappa
+  value: 600
+  unit: kHz
+  statistic: fit_parameter
+  uncertainty: 10
+  data_location: Sec. III, Table VI, Appendix O
+  notes: Total loss of the bus mode with the Purcell filter, fitted from transmon to bus sideband oscillations; the
+    uncertainty reflects the assumption that the transmon T1 is unchanged by the pumps.
+- device: D3
+  quantity: Ql
+  value: 9400
+  unit: '1'
+  statistic: reported
+  data_location: Table VI (Quality Factor column)
+  notes: Quality factor of the bus mode as printed, including the deliberate Purcell-filter loss.
+- device: D3
+  quantity: two_chi
+  value: -2.1
+  unit: MHz
+  statistic: reported
+  labels: [vs_t1]
+  data_location: Table V (Bus mode - Transmon 1 dispersive)
+  notes: Full shift in the convention of Appendix J, sign as printed.
+- device: D3
+  quantity: two_chi
+  value: -2.5
+  unit: MHz
+  statistic: reported
+  labels: [vs_t2]
+  data_location: Table V (Bus mode - Transmon 2 dispersive)
+  notes: Full shift in the convention of Appendix J, sign as printed.
+- device: D1
+  quantity: zz
+  value: 0.05
+  unit: MHz
+  statistic: reported
+  data_location: Table V (Transmon 1 - Transmon 2 dispersive)
+  notes: Dispersive coupling between the two transmons in separate modules, mediated by the cable. Value and sign as printed.
+- device: D1
+  quantity: P_excited
+  value: 4
+  unit: percent
+  statistic: typical
+  labels: [t1]
+  data_location: Appendix U
+  notes: Thermal population of transmon 1 before cooling; 0.9 percent after the feedback cooling routine.
+- device: D1
+  quantity: P_excited
+  value: 6
+  unit: percent
+  statistic: typical
+  labels: [t2]
+  data_location: Appendix U
+  notes: Thermal population of transmon 2 before cooling; 0.5 percent after the feedback cooling routine.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value, err]
+  points:
+  - [t1, 31, 4]
+  - [t2, 52, 1]
+  method: table
+  data_location: Table VI
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value, err]
+  points:
+  - [t1, 27, 1]
+  - [t2, 21, 1]
+  method: table
+  data_location: Table VI
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value, err]
+  points:
+  - [t1, 34, 1]
+  - [t2, 36, 1]
+  method: table
+  data_location: Table VI
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [t1, 5358]
+  - [t2, 4759]
+  method: table
+  data_location: Table IV
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [t1, -182]
+  - [t2, -187]
+  method: table
+  data_location: Table V
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [t1, 7981]
+  - [t2, 7895]
+  method: table
+  data_location: Table IV (Readout resonator 1 and 2)
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: kHz
+  statistic: reported
+  columns: [label, value, err]
+  points:
+  - [t1, 360, 5]
+  - [t2, 730, 5]
+  method: table
+  data_location: Table VI (Readout resonator 1 and 2)
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value, err]
+  points:
+  - [cav1, 385, 5]
+  - [cav2, 520, 15]
+  method: table
+  data_location: Table VI
+- id: S9
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value, err]
+  points:
+  - [cav1, 235, 10]
+  - [cav2, 240, 10]
+  method: table
+  data_location: Table VI
+- id: S10
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [cav1, 6509]
+  - [cav2, 6487]
+  method: table
+  data_location: Table IV
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  base_temperature_mK: 20
+  shielding: [cryoperm]
+  data_location: Appendix M, Fig. 13
+  details: Fig. 13 draws system 1 in full and says system 2 is a mirrored duplicate except two filters, the band-pass on the
+    transmon drive (4.9 to 6 GHz instead of 5.6 to 7 GHz, at room temperature) and the base-temperature low-pass on the
+    transmon drive (5.5 GHz instead of 6.7 GHz). The lines below are system 1. Parts drawn in the 20 mK box are taken as the
+    mixing chamber and parts inside the Cryoperm shield box as sample. Room-temperature parts (IQ mixers with 0.3 GHz
+    low-pass filters on the DAC outputs, power amplifiers, switches, pump sources with tunable band-pass cavity filters, a
+    filter marked 6.3 GHz on the cavity line, the 10 dB and 20 dB couplers that add pumps and the ancilla tone to the
+    transmon drive) are not listed except the low-noise amplifier on the output. Filters marked 10 and 12 GHz are read as
+    low-pass from the symbol key. Fridge model not stated.
+  lines:
+  - role: other
+    label: Purcell filter port
+    details: The bus Purcell filter port, terminated in 50 Ohm at base temperature.
+    parts:
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: other, details: 50 Ohm termination}
+  - role: drive
+    label: cavity
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+  - role: drive
+    label: transmon and pumps
+    details: Joins the readout port through the coupled arm of a 20 dB directional coupler.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 6.7, details: 5.5 GHz on system 2}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+  - role: readout_input
+    label: readout in
+    details: Enters the output chain at its first circulator and reaches the chip through the output line's filters.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: circulator}
+  - role: pump
+    label: SPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 3}
+  - role: output
+    label: readout out
+    parts:
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Through arm while the coupled arm carries the transmon drive}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: circulator, details: Where the readout input enters}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa, gain_dB: 20, details: SNAIL parametric amplifier on the circulator port with gain from Appendix U}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: Room-temperature low-noise amplifier}
+pending_figures:
+- {figure: Fig. 15, what: Transmon 2 to bus sideband oscillations with the fit that gives the bus loss kappa_b}
+- {figure: Fig. 2d, what: Vacuum-check probability of bright and dark coherent states versus pump time (bus-mediated decay)}

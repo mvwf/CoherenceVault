@@ -293,6 +293,16 @@ def check_tls_refit(key, rec, F) -> None:
         p, rms = res
         qt, qo, nc, beta = math.exp(p[0]), math.exp(p[1]), math.exp(p[2]), p[3]
         lab = s.get("label")
+        # A fit pinned at a parameter bound has a flat direction: its values are not determined by the data, differ
+        # between machines in the last digits, and would make the committed audit table unreproducible.
+        pinned = [nm for k, nm in enumerate(("Q_TLS0", "Q_other", "n_c", "beta"))
+                  if abs(p[k] - LO_P[k]) < 1e-6 or abs(p[k] - HI_P[k]) < 1e-6]
+        if pinned:
+            F.add(key, s["device"], "tls_refit", "info",
+                  f"series {s['id']}{' label ' + str(lab) if lab else ''}: the TLS model is not constrained by these "
+                  f"{len(pts)} points ({', '.join(pinned)} at the fit bound), so no refit values are reported",
+                  s.get("data_location", ""))
+            continue
         text = (f"series {s['id']}{' label ' + str(lab) if lab else ''}: refit Q_TLS0 {fmt(qt)}, Q_other {fmt(qo)}, "
                 f"n_c {fmt(nc)}, beta {beta:.2f}, rms {rms:.3f} in ln(1/Qi), {len(pts)} points")
         stored = {}

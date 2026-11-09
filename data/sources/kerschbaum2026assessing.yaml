@@ -1,0 +1,233 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: kerschbaum2026assessing
+institution: ETH Zurich (Quantum Device Lab, ETH Zurich - PSI Quantum Computing Hub)
+key_variable: Base metal Nb vs Ta for offset-charge-sensitive transmons under infrared radiation and infrared filtering
+curation:
+  source_read: arXiv PDF v1 (sha 2a7730da), full text and Appendices A-E, Tables I-IV and Figs. 1, 3, 5 rendered
+  source_version: arXiv:2602.05806v1
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity (100) Si
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  n_devices: 3
+  notes: Niobium chips A, D and E, each with two offset-charge-sensitive transmons. The headline result is the quasiparticle
+    (charge-parity) tunneling rate under different infrared filter and foam configurations (Table I, Appendix E table) and
+    against power in a heated Manganin wire. Q-Vault has no quantity for a parity switching rate, so those rates are not
+    stored (see pending_figures). The paper gives coherence and parameter ranges only for all devices of both metals
+    together, stored on D3.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    capacitor_geometry: single_pad
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_resonator: cpw_unspecified
+    feedline_coupling: capacitive
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    ground_connection: grounded
+    regime: offset-charge sensitive, EJ/EC about 20, charge dispersion about 1 to 5 MHz
+    details: Two qubits per chip. Each qubit is a round island of about 125 um diameter in a ground cut-out, with an
+      asymmetric SQUID tuned by an inductively coupled flux line and operated at its lower flux sweet spot. Capacitively
+      coupled charge line for drive. Each qubit has its own readout resonator and Purcell filter pair, coupled to a common
+      feedline. Junction lead and bandage design dimensions are in Table III (lead length 5 um, lead widths 102 and 192 nm,
+      bandage 3 x 3 um and 300 nm thick).
+    data_location: Main text Sec. I and II, Appendix A, Fig. 1e,f, Table III
+  fabrication:
+    data_location: Appendix A
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 20
+      details: High-resistivity wafer (the paper states above 20 kOhm).
+    base_film:
+      material: Nb
+      details: Niobium film made as in the group's earlier process paper (Ref. 57), no recipe repeated here.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      bandage: true
+      oxidation: 20 min at 10 Torr in a 15/85 percent O2/Ar mixture
+      details: Samples ashed in a barrel asher at 200 W for 20 s at 1 mbar just before loading, 30 nm Al first layer,
+        oxidation, then the second junction layer and Al bandages as in Ref. 57. Junctions were not SEM-imaged, so only
+        target dimensions are given. Same junction process for the Nb and Ta chips.
+    packaging:
+      enclosure: Copper base with an aluminum lid, chip wirebonded to a PCB, one package per chip in a three-package holder
+      enclosure_material: other
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Chip glued with GE varnish. Notches at the copper-aluminum interface for light tightness. Shield assembly of
+        copper, aluminum and two mu-metal shields with a light-tight copper mezzanine. Eccosorb HR foam inside the copper
+        shield in some runs, and in-line Eccosorb filters at different positions in the readout output line.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: high-resistivity (100) Si
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  n_devices: 2
+  notes: Tantalum chips B and C, same design and junction process as D1. Tunneling rates were about three times higher than
+    for Nb in the baseline configuration and fell much more with infrared filtering and foam. Those rates are not stored
+    (no vocabulary). Coherence ranges for both metals together are stored on D3.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    capacitor_geometry: single_pad
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_resonator: cpw_unspecified
+    feedline_coupling: capacitive
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    ground_connection: grounded
+    regime: offset-charge sensitive, EJ/EC about 20
+    details: Same design as D1.
+    data_location: Main text Sec. I and II, Appendix A, Fig. 1e,f
+  fabrication:
+    data_location: Appendix A
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 20
+      preparation: [in_situ_bake]
+      details: Same wafers as the Nb devices, with an added vacuum bake before the Ta deposition to remove contaminants.
+    base_film:
+      material: Ta
+      phase: alpha
+      deposition: dc_sputter
+      deposition_temp_C: 600
+      details: DC sputtered from a confocal two-inch target at 2e-3 mTorr and 200 W, 7.5 nm/min, wafer heated to 600 C for
+        the alpha phase. Thickness not given. Otherwise as the Nb process of Ref. 57.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      bandage: true
+      oxidation: 20 min at 10 Torr in a 15/85 percent O2/Ar mixture
+      details: Same junction process as D1.
+    packaging:
+      enclosure: Copper base with an aluminum lid, as D1
+      enclosure_material: other
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Nb or Ta (D1 and D2 together)
+  substrate: high-resistivity (100) Si
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 4.80
+  freq_GHz_max: 5.55
+  n_devices: 5
+  notes: All qubits of chips A to E together (Nb and Ta). Table II gives measured parameter ranges at the lower sweet spot
+    only for this combined population, so they are stored here rather than split by metal. T1 ranges were measured with an
+    infrared filter in the readout output line.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    capacitor_geometry: single_pad
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    details: Union of D1 and D2, see those entries.
+    data_location: Appendix A, Table II
+  fabrication:
+    data_location: Appendix A
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      details: Union of D1 (Nb) and D2 (Ta), whose base films differ, see those entries.
+measurements:
+- {device: D3, quantity: T1, value: 30, unit: us, statistic: min, data_location: Appendix A Table II, conditions: {flux_Phi0: sweet_spot},
+   notes: Lower end of the measured T1 range over Nb and Ta qubits, with an infrared filter in the readout output line.}
+- {device: D3, quantity: T1, value: 80, unit: us, statistic: max, data_location: Appendix A Table II, conditions: {flux_Phi0: sweet_spot},
+   notes: Upper end of the measured T1 range over Nb and Ta qubits.}
+- {device: D3, quantity: T2R, value: 5, unit: us, statistic: min, data_location: Appendix A Table II, conditions: {flux_Phi0: sweet_spot},
+   notes: Lower end of the T2* range. In these offset-charge-sensitive qubits the Ramsey signal beats between the two parity frequencies.}
+- {device: D3, quantity: T2R, value: 20, unit: us, statistic: max, data_location: Appendix A Table II, conditions: {flux_Phi0: sweet_spot}}
+- {device: D3, quantity: T2R, value: 10, unit: us, statistic: typical, data_location: Appendix C, notes: Typical T2* the authors use to set the minimum parity frequency splitting.}
+- {device: D3, quantity: f01, value: 4.80, unit: GHz, statistic: min, data_location: Appendix A Table II, conditions: {flux_Phi0: sweet_spot}}
+- {device: D3, quantity: f01, value: 5.55, unit: GHz, statistic: max, data_location: Appendix A Table II, conditions: {flux_Phi0: sweet_spot}}
+- {device: D3, quantity: f_readout, value: 7.44, unit: GHz, statistic: min, data_location: Appendix A Table II}
+- {device: D3, quantity: f_readout, value: 7.68, unit: GHz, statistic: max, data_location: Appendix A Table II}
+- {device: D3, quantity: anharmonicity, value: -471, unit: MHz, statistic: min, data_location: Appendix A Table II, notes: Table II lists minus alpha as 460 to 471 MHz, so alpha is negative.}
+- {device: D3, quantity: anharmonicity, value: -460, unit: MHz, statistic: max, data_location: Appendix A Table II}
+- {device: D3, quantity: EJ_EC, value: 20, unit: '1', statistic: typical, qualifier: '~', data_location: Main text Sec. I}
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  data_location: Appendix B, Fig. 5a, Fig. 3a
+  shielding: [mu_metal, superconducting_shield, light_tight, ir_shield]
+  details: Wiring follows the group's earlier setup paper (Ref. 26) with stainless steel coax. Parts drawn between the 100 mK
+    and MXC lines are assigned to mxc, because the text says the Eccosorb filters are thermalized at the base plate, and the
+    parts drawn below the MXC line (switch, isolators, TWPA, coupler) are also assigned to mxc. The readout output Eccosorb
+    filter was moved between runs (none, after the TWPA, before the TWPA, inside the shield), see Fig. 3a. The isolators of
+    type (i) are LNF dual-junction 4-12 GHz and the one at 100 mK is an LNF single-junction 4-8 GHz. The legend also lists
+    a VHF-3800 high-pass filter that is not visible on any drawn line, so it is not stored. In-house Eccosorb filters use
+    CR110 (4.6 mm by 10 mm, 14 GHz 3 dB cutoff) on charge and output lines and CR124 (2 mm long, 4 GHz cutoff) on flux
+    lines. A 2 Ohm Manganin wire inside the shield served as an infrared source in Sec. II.
+  lines:
+  - role: drive
+    label: charge line
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: in-house Eccosorb CR110}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: readout_input
+    label: readout input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: in-house Eccosorb CR110}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: flux
+    label: flux line
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLFX-780+}
+    - {stage: mxc, part: ir_filter, model: in-house Eccosorb CR124}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, model: in-house Eccosorb CR110}
+    - {stage: mxc, part: directional_coupler, model: KRYTAR 120420}
+  - role: output
+    label: readout output
+    parts:
+    - {stage: mxc, part: switch, model: Radiall 6 to 1}
+    - {stage: mxc, part: isolator, model: LNF dual junction 4-12 GHz}
+    - {stage: mxc, part: directional_coupler, model: KRYTAR 120420}
+    - {stage: mxc, part: twpa, model: Lincoln Lab TWPA}
+    - {stage: mxc, part: isolator, model: LNF dual junction 4-12 GHz}
+    - {stage: mxc, part: ir_filter, optional: true, model: in-house Eccosorb CR110, details: Position varied between runs}
+    - {stage: mxc, part: bandpass_filter, model: Keenlion KBF4/8 2S}
+    - {stage: cold_plate, part: isolator, model: LNF single junction 4-8 GHz}
+    - {stage: 4K, part: hemt, model: LNF HEMT 4-8 GHz}
+pending_figures:
+- {figure: Table I, what: Mean quasiparticle tunneling rate per metal and filter configuration (no vocabulary quantity for a parity switching rate)}
+- {figure: Appendix E table, what: All 36 tunneling-rate datasets with device, qubit and days since cooldown (no vocabulary quantity)}
+- {figure: Fig. 2c, what: Tunneling rate against power in the Manganin wire for one Nb and one Ta qubit, with power-law exponents}
+- {figure: Fig. 2e, what: Qubit relaxation rate against tunneling rate under infrared illumination}
+- {figure: Fig. 3b, what: Tunneling rates for six filter and foam configurations}
+- {figure: Fig. 4, what: Tunneling rate against days since cooldown for one Nb and one Ta device, with and without foam}
+- {figure: Fig. 7, what: Tunneling rates corrected to a common time of one day after cooldown}

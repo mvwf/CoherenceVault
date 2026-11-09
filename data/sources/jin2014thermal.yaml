@@ -1,0 +1,222 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: jin2014thermal
+institution: Massachusetts Institute of Technology (RLE) and MIT Lincoln Laboratory
+key_variable: Mixing-chamber temperature (15 to 150 mK) versus residual excited-state population of a 3D transmon
+curation:
+  source_read: arXiv PDF v3 (sha 9dcc31f2), full text and supplementary material, Fig. S1 and Table S1 rendered
+  source_version: arXiv:1412.2772v3
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire, 5 x 5 mm chip
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 4.97
+  freq_GHz_max: 4.97
+  n_devices: 1
+  notes: Single-junction aluminum 3D transmon in an aluminum TE101 cavity. All data taken with standard dispersive readout
+    and no parametric amplifier. The coherence values were measured on several cooldowns of this one device, and the
+    ranges over cooldowns are stored as min and max. The paper also gives f12 of 4.70 GHz. From the residual population
+    the authors infer an upper bound on the quasiparticle density and, using a computed junction normal resistance of
+    9.5 kOhm and a gap of 170 ueV, a quasiparticle-limited T1 of 108 us. That T1 is a model estimate and is not stored.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    flux_bias: none
+    regime: EJ/EC 58, charge-insensitive transmon regime
+    details: Chip held at the geometric centre of the cavity with indium at its corners. The cavity has two ports at
+      opposite corners, coupled by semi-rigid coax pins with 15 mm of the centre conductor exposed, whose coupling is tuned
+      by turning a threaded shell. Net coupling Q of the two ports is 1e5. The readout tone is placed at the dressed cavity
+      frequency for the qubit excited state.
+    data_location: Main text p. 2 (sample paragraph), Supplement (Device parameters, cavity paragraph), Fig. S1
+  fabrication:
+    data_location: Main text p. 2 (sample paragraph), Supplement (Experimental set-up)
+    substrate:
+      material: sapphire
+      details: 5 x 5 mm chip.
+    base_film:
+      material: Al
+      details: The paper gives no deposition or patterning recipe for the transmon.
+    junction:
+      stack: Al/AlOx/Al
+      details: Single aluminum junction, no process given.
+    packaging:
+      enclosure: Aluminum 6061-T6 rectangular cavity, 19 x 17 x 4 mm, sealed with indium wire, inside an aluminum box
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: The cavity sits on a copper cold finger from the mixing chamber, inside an aluminum box lined with copper coated
+        with SiC grit and Stycast 2850FT. Outside that a mu-metal can on the mixing chamber plate, brass cans at the cold
+        plate and still, and the IVC can at 3 K. Line-of-sight paths between stages are blocked. The authors saw no clear T1
+        change with or without the absorbing box, but did not study it systematically.
+- id: D2
+  type: flux_qubit
+  architecture: 2D
+  freq_GHz_min: 4.7
+  freq_GHz_max: 4.7
+  n_devices: 1
+  notes: Capacitively shunted flux qubit used to cross-check the effective temperature, read out through a CPW resonator
+    with a coupling Q of 5000, ten times lower than the 3D transmon cavity. Measured with one cryogenic and one room
+    temperature amplifier and no band-pass cavity. The paper cites a separate publication for the device and gives no
+    fabrication. It also says that flux qubits, capacitively shunted flux qubits and 2D transmons in its lab, in two
+    refrigerators, gave effective temperatures of 30 to 45 mK, without device-level numbers.
+  qubit:
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    details: Capacitively shunted flux qubit, dispersively read out through a capacitively coupled CPW resonator with a
+      coupling Q of 5000.
+    data_location: Main text p. 4, Supplement (Effective temperature of a capacitively shunted flux qubit)
+- id: D3
+  type: cavity_3d
+  architecture: 3D rectangular cavity, TE101 mode
+  base_metal: Al (6061-T6)
+  freq_GHz_min: 10.976
+  freq_GHz_max: 10.976
+  n_devices: 1
+  notes: The readout cavity of D1, loaded with the sapphire chip. Its internal Q is stated only as a lower bound.
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Two coax-pin ports at opposite corners where the electric field is weak, coupling tuned by rotating the pins.
+    data_location: Main text p. 2, Supplement (cavity paragraph), Fig. S1b
+  fabrication:
+    data_location: Supplement (cavity paragraph)
+    base_film:
+      material: Al
+      details: Machined from aluminum 6061-T6, 19 x 17 x 4 mm, sealed with indium wire.
+measurements:
+- {device: D1, quantity: T1, value: 80, unit: us, statistic: reported, data_location: Abstract and main text p. 2, conditions: {temperature_mK: 15},
+   notes: Value the paper quotes for this sample; the range over cooldowns is stored as min and max.}
+- {device: D1, quantity: T1, value: 60, unit: us, statistic: min, data_location: Main text p. 2, notes: Lowest T1 over several cooldowns of the device.}
+- {device: D1, quantity: T1, value: 90, unit: us, statistic: max, data_location: Main text p. 2, notes: Highest T1 over several cooldowns of the device.}
+- {device: D1, quantity: T2R, value: 115, unit: us, statistic: reported, data_location: Main text p. 2, notes: Ramsey T2* the paper quotes for this sample.}
+- {device: D1, quantity: T2R, value: 90, unit: us, statistic: min, data_location: Main text p. 2, notes: Lowest T2* over several cooldowns.}
+- {device: D1, quantity: T2R, value: 115, unit: us, statistic: max, data_location: Main text p. 2, notes: Highest T2* over several cooldowns.}
+- {device: D1, quantity: T2E, value: 154, unit: us, statistic: reported, data_location: Main text p. 2, notes: Hahn echo time, which the authors note is close to 2 T1.}
+- {device: D1, quantity: f01, value: 4.97, unit: GHz, statistic: reported, data_location: Main text p. 2 and Supplement (Device parameters)}
+- {device: D1, quantity: EJ, value: 14.07, unit: GHz, statistic: reported, data_location: Supplement (Device parameters)}
+- {device: D1, quantity: EC, value: 0.24, unit: GHz, statistic: reported, data_location: Supplement (Device parameters)}
+- {device: D1, quantity: EJ_EC, value: 58, unit: '1', statistic: reported, data_location: Main text p. 2 and Supplement (Device parameters)}
+- {device: D1, quantity: C_sigma, value: 80, unit: fF, statistic: reported, data_location: Supplement (Device parameters), notes: Derived by the authors from EC.}
+- {device: D1, quantity: g_qr, value: 160, unit: MHz, statistic: reported, data_location: Main text p. 2}
+- {device: D1, quantity: f_readout, value: 10.976, unit: GHz, statistic: reported, data_location: Main text p. 2, notes: TE101 mode with the sapphire chip loaded.}
+- {device: D1, quantity: P_excited, value: 0.1, unit: percent, statistic: typical, qualifier: '~', data_location: Abstract, main text p. 3 and Fig. 3b,
+   notes: Saturation level of the excited-state population below about 35 mK, with error bars of about 0.04 percent.}
+- {device: D1, quantity: P_excited, value: 0.067, unit: percent, statistic: fit_parameter, data_location: Main text p. 3 and Fig. 2,
+   conditions: {temperature_mK: 15}, notes: Intercept of the linear fit in the pumped-population calibration; the paper prints the 95 percent confidence bounds as 0.025 and 0.011 percent.}
+- {device: D1, quantity: P_excited, value: 0.055, unit: percent, statistic: mean, uncertainty: 0.039, data_location: Supplement (Data processing) and Table S1,
+   conditions: {temperature_mK: 15}, notes: Sample mean over 3000 cycles (1.5e7 averages) with the two-point method; uncertainty is the standard error of the mean.}
+- {device: D1, quantity: T_eff, value: 35, unit: mK, statistic: reported, data_location: Abstract and main text p. 3, notes: Crossover from thermal equilibrium to the saturated population.}
+- {device: D1, quantity: x_qp, value: 2.2e-7, unit: '1', statistic: bound, qualifier: '<', data_location: Main text p. 3-4,
+   notes: Upper limit on the quasiparticle density per Cooper pair, assuming the whole residual population comes from hot quasiparticles.}
+- {device: D2, quantity: P_excited, value: 0.17, unit: percent, statistic: mean, uncertainty: 0.0097, data_location: Supplement (Effective temperature of a capacitively shunted flux qubit) and Fig. S3,
+   notes: Mean over 100 samples taken over about 16 hours; uncertainty is the standard error, the sample standard deviation is 0.097 percent.}
+- {device: D2, quantity: T_eff, value: 35, unit: mK, statistic: reported, uncertainty: 4, data_location: Main text p. 4 and Supplement}
+- {device: D2, quantity: f01, value: 4.7, unit: GHz, statistic: reported, data_location: Main text p. 4 and Supplement}
+- {device: D2, quantity: f_readout, value: 8.3, unit: GHz, statistic: reported, data_location: Main text p. 4 and Supplement}
+- {device: D2, quantity: g_qr, value: 100, unit: MHz, statistic: reported, data_location: Main text p. 4 and Supplement}
+- {device: D3, quantity: f_res, value: 10.976, unit: GHz, statistic: reported, data_location: Main text p. 2, notes: TE101 mode with the sapphire chip loaded.}
+- {device: D3, quantity: Qi_LP, value: 1.0e+6, unit: '1', statistic: bound, qualifier: '>', data_location: Main text p. 2 and Supplement (cavity paragraph),
+   notes: Internal Q of the loaded readout cavity, power not stated.}
+- {device: D3, quantity: Qc, value: 1.0e+5, unit: '1', statistic: reported, data_location: Main text p. 2, notes: Net coupling Q of the two ports.}
+series:
+- id: S1
+  device: D1
+  kind: sweep
+  quantity: P_excited
+  unit: percent
+  statistic: mean
+  x: {variable: temperature, unit: mK}
+  columns: [x, value, err]
+  points:
+  - [15, 0.055, 0.039]
+  - [20, 0.115, 0.042]
+  - [25, 0.098, 0.037]
+  - [30, 0.134, 0.039]
+  - [35, 0.141, 0.054]
+  - [40, 0.306, 0.051]
+  - [45, 0.412, 0.054]
+  - [50, 0.850, 0.076]
+  - [60, 1.818, 0.106]
+  method: table
+  data_location: Supplement Table S1
+  notes: Sample mean of the two-point estimator Asig/(Asig+Aref) against bath temperature, err is the standard error of the
+    mean. Table S1 also gives Gaussian-fit means and widths, sample standard deviations and skewness, which are not stored.
+- id: S2
+  device: D1
+  kind: sweep
+  quantity: T_eff
+  unit: mK
+  x: {variable: temperature, unit: mK}
+  columns: [x, value]
+  points:
+  - [15, 31.8]
+  - [20, 35.2]
+  - [25, 34.5]
+  - [30, 36.1]
+  - [35, 36.3]
+  - [40, 41.2]
+  - [45, 43.4]
+  - [50, 50.0]
+  - [60, 59.5]
+  method: table
+  data_location: Supplement Table S1
+  notes: Effective temperature against bath temperature. The table gives asymmetric errors (for example minus 2.5 and plus
+    4.5 mK at 15 mK), which do not fit the single err column and are left out.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Leiden Cryogenics CF-450 (cryogen-free)
+  base_temperature_mK: 15
+  shielding: [mu_metal, ir_shield, light_tight, other]
+  data_location: Supplement (Experimental set-up), Fig. S1a
+  details: Temperature set by a Lakeshore 370 with a 100 Ohm heater on the mixing chamber and a Speer thermometer near the
+    qubit. Two Radiall R591762600 switches on the cold finger let six samples share the lines. Parts are placed on stages
+    as the figure draws them; the dc block and the two cold amplifiers are drawn just below the 3 K plate and assigned to
+    4K. The isolators give about 15 to 20 dB isolation each. The figure labels the room temperature amplifiers 45 dB while
+    the text gives 43 dB, the text value is stored. The flux qubit D2 was measured with one cold and one warm amplifier and
+    no band-pass cavity. Other shielding is brass cans at the cold plate and still and an aluminum box lined with SiC-coated
+    copper.
+  lines:
+  - role: input
+    label: input
+    stated_attenuation_dB: 49
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: still, part: attenuator, dB: 6, model: XMA}
+    - {stage: mxc, part: attenuator, dB: 3, model: XMA}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 4, model: RLC F-18948}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4, model: RLC L-3615}
+    - {stage: mxc, part: switch, model: Radiall R591762600}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: switch, model: Radiall R591762600}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 4, model: RLC F-18948}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4, model: RLC L-3615}
+    - {stage: mxc, part: isolator, count: 3, model: Quinstar / Pamtech CWJ1019KS414}
+    - {stage: 4K, part: dc_block}
+    - {stage: 4K, part: amplifier, count: 2, gain_dB: 30, model: JPL/Caltech cryogenic preamplifier, details: "1 to 12 GHz, 4 to 6 K noise temperature, two in series for the transmon data"}
+    - {stage: room_temperature, part: amplifier, gain_dB: 43, model: MITEQ AMF-5D-00101200-23-10P}
+    - {stage: room_temperature, part: bandpass_filter, details: "Sapphire-loaded 3D cavity used as a narrow band-pass filter, Q about 500 at 10.98 GHz, 25 dB insertion loss"}
+    - {stage: room_temperature, part: amplifier, gain_dB: 43, model: MITEQ AMF-5D-00101200-23-10P}
+pending_figures:
+- {figure: Fig. 1a, what: Readout signal against readout frequency showing the dressed cavity peaks for g, e and f}
+- {figure: Fig. 1c, what: e-f Rabi oscillations with and without the swap pulse at 150 mK}
+- {figure: Fig. 2, what: Measured against pumped excited-state population in the calibration experiment}
+- {figure: Fig. 3a, what: Excited-state population ratio against bath temperature from 15 to 150 mK, trace fitting and two-point method}
+- {figure: Fig. S2, what: Histograms of the population estimator at 15 to 60 mK}
+- {figure: Fig. S3, what: Excited-state population of the capacitively shunted flux qubit over 16 hours and its histogram}

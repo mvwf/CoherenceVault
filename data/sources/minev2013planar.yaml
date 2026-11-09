@@ -1,0 +1,139 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: minev2013planar
+institution: Yale University
+key_variable: Two-wafer thin-film Al whispering-gallery ring resonator storing 98 percent of its energy in vacuum
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org to work/w1 (sha256 dcff6e5b, 3 pages, stamp arXiv:1308.1743v2),
+    full text, page 2 (Figs. 2 and 3) rendered
+  source_version: arXiv:1308.1743v2
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_stripline
+  architecture: 2.5D, two patterned sapphire wafers stacked in a 3D Al holder
+  base_metal: Al
+  substrate: sapphire (2 inch wafers)
+  n_devices: 1
+  notes: Whispering-gallery mode resonator made of two 300 nm Al rings on separate sapphire wafers, held 200 um apart by
+    sapphire spacers, so that the ring pair acts as a parallel-plate transmission line closed on itself. Breaking the
+    circular symmetry splits each mode into parallel and perpendicular standing modes. Differential modes (D) keep 98
+    percent of their energy in vacuum (HFSS), common modes (C) about 55 percent, with 44 to 45 percent in the sapphire.
+    The four lowest modes lie between about 2.4 and 3.3 GHz (Fig. 2a), the C modes about 0.5 GHz below the D modes, and
+    the D modes split by 75 MHz. No mode frequency is printed as a number, so none is stored. A Mattis-Bardeen fit of the
+    D-perpendicular frequency shift against temperature gives a kinetic inductance fraction of 1.4e-3 and an upper bound
+    on the Al surface resistance of 250 nOhm (surface quality factor above 4,800), with no vocabulary entry. Q changes
+    by less than 3 percent from 1 to 1000 photons, and a frequency shift of about 250 Hz above 100 photons is attributed
+    to trapped vortices. Q is reproducible over thermal cycles.
+  sub_devices:
+  - {label: D-perp, notes: 'Differential perpendicular mode, the highest-Q mode, 98 percent of the energy in vacuum'}
+  - {label: C-perp, notes: 'Common perpendicular mode, 44 percent sapphire participation'}
+  resonator:
+    kind: other
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Two stacked thin-film Al rings (whispering-gallery ring, parallel-plate line closed on itself) in a two-piece
+      5N5 Al holder. Non-magnetic pins through the lid above the thinnest and thickest parts of the rings act as drive and
+      readout ports, measured in S21 transmission.
+    data_location: Main text p. 1 to 2, Fig. 1
+  fabrication:
+    data_location: Main text p. 1 to 2 (fabrication and sample holder paragraph)
+    substrate:
+      material: sapphire
+      wafer_diameter_mm: 50.8
+      details: 2 inch sapphire wafers (converted from inches), separated by four 5 x 2 x 0.2 mm sapphire spacers at points
+        of low mode participation and bonded with PMMA.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 300
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: PMMA/MMA resist bilayer exposed by electron beam, followed by liftoff.
+    packaging:
+      enclosure: Two-piece pure Al 5N5 (99.9995 percent) sample holder
+      enclosure_material: al
+      magnetic_shield: true
+      details: Mounted inside a Cryoperm shield on the 15 mK mixing chamber plate.
+measurements:
+- device: D1
+  quantity: T1
+  value: 180
+  unit: us
+  statistic: single
+  labels: [D-perp]
+  data_location: Main text p. 1 and p. 2, Fig. 2c
+  conditions: {temperature_mK: 15}
+  notes: Heterodyne ring-down of the D-perpendicular mode fitted with a single exponential, power independent.
+- device: D1
+  quantity: Qi_SP
+  value: 3.37e+6
+  unit: '1'
+  statistic: single
+  uncertainty: 0.15e+6
+  labels: [D-perp]
+  data_location: Main text p. 2, Fig. 2b
+  conditions: {temperature_mK: 15, photon_number: 1}
+  notes: Q of the strongly undercoupled D-perpendicular mode (-40 dB insertion loss), dominated by internal loss, printed
+    as 3.37 x 10^6 +/- 0.15. The introduction rounds it to Qint = 3.4e6 and the abstract to above 3 million.
+- device: D1
+  quantity: T2
+  value: 340
+  unit: us
+  statistic: single
+  uncertainty: 15
+  labels: [D-perp]
+  data_location: Main text p. 2, Fig. 2b caption
+  conditions: {temperature_mK: 15, photon_number: 1}
+  notes: The paper's T2* inferred from the S21 linewidth of the D-perpendicular mode. The paper states that it agrees with
+    2 T1 within 6 percent and places a bound T_phi > 10 T1.
+- device: D1
+  quantity: Qc
+  value: 3.0e+8
+  unit: '1'
+  statistic: fit_parameter
+  labels: [D-perp]
+  data_location: Main text p. 2
+  notes: Fitted coupling quality factor of the D-perpendicular mode.
+- device: D1
+  quantity: Qi_SP
+  value: 2.1e+6
+  unit: '1'
+  statistic: single
+  labels: [C-perp]
+  data_location: Main text p. 3
+  conditions: {photon_number: 1}
+  notes: Power-independent single-photon Q of the undercoupled C-perpendicular mode.
+- device: D1
+  quantity: tan_delta
+  value: 1.0e-6
+  unit: '1'
+  statistic: bound
+  qualifier: <
+  labels: [C-perp]
+  data_location: Main text p. 3
+  conditions: {photon_number: 1}
+  notes: Bulk sapphire loss tangent bound from the C-perpendicular mode Q and its 44 percent sapphire participation, as
+    the paper states it.
+pending_figures:
+- {figure: Fig. 2a, what: S21 spectrum of the four lowest modes}
+- {figure: Fig. 2b, what: D-perpendicular resonance at photon numbers 1 to 1000}
+- {figure: Fig. 3, what: D-perpendicular frequency shift and Q against temperature from about 0.05 to 0.6 K with Mattis-Bardeen fit}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 15
+  shielding: [cryoperm]
+  data_location: Main text p. 2 (measurement paragraph)
+  details: Sample in a Cryoperm shield on the 15 mK mixing chamber plate. A low-temperature switch swaps the sample for a
+    through cable for calibration. Stages of the amplification chain parts are not stated.
+  lines:
+  - role: output
+    label: amplification chain
+    parts:
+    - {stage: not_stated, part: isolator, count: 2, model: Pamtech}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12, model: K&L multi-section}
+    - {stage: not_stated, part: hemt}

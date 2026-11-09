@@ -1,0 +1,480 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: mirhosseini2018waveguide
+institution: California Institute of Technology
+key_variable: Waveguide coupling rate of mirror transmons (type-I vs type-II) and the lifetime of their collective dark state
+curation:
+  source_read: arXiv v1 full text (19 pages, main text and Appendices A to E, Tables I to III, Figs. 1, 5 and 6 rendered), downloaded from arxiv.org
+  source_version: arXiv:1809.09752v1
+  tier: B
+  curated_by: Claude (intake labs batch 14)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si (10 kOhm cm)
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan bridge, double-angle evaporation
+  freq_GHz_min: 5.431
+  freq_GHz_max: 6.638
+  n_devices: 1
+  notes: The probe qubit Q4 at the centre of the chip. It is weakly coupled to the common coplanar waveguide (designed
+    waveguide decay rate about 1 MHz), has its own drive line XY4 and flux line Z4, and is the only qubit with a readout
+    resonator (R4, device D3). Its free decay was measured with the mirror qubits detuned. The paper also gives its
+    waveguide decay rate (Table I, 0.91 MHz at the maximum frequency; 1.1881 MHz at 6.6 GHz in Appendix C) and its
+    Purcell decay rate through the readout resonator (about 70 kHz), which have no Q-Vault quantity and are not stored.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    capacitor_geometry: single_pad
+    ground_connection: grounded
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    qubits_per_resonator: 1
+    details: Asymmetric SQUID (junction energies 18.4 and 3.5 GHz, asymmetry 0.68) chosen to limit flux-noise dephasing,
+      which restricts the tuning range to about 1.3 GHz. The lumped-element readout resonator has a capacitive claw around
+      the qubit island and a meander inductor of about 1 um pitch and is loaded onto the common waveguide, which is a
+      two-port CPW terminated in 50 Ohm, so the readout is a hanger measurement through the waveguide. The SEM of
+      Fig. 5b shows one island with the SQUID to ground, read here as a grounded single pad. Airbridges cross the
+      waveguide and control lines to suppress the slotline mode.
+    data_location: Appendix A 2 (Qubit), A 3 (Readout), A 4 (Airbridge), Fig. 1b and Fig. 5b,c (circuit fields)
+  fabrication:
+    data_location: Appendix A 1 (Fabrication)
+    substrate:
+      material: si
+      grade: high resistivity, 10 kOhm cm
+      resistivity_kohm_cm: 10
+      details: 1 cm by 1 cm chip.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 120
+      details: Ground plane, waveguides, resonator and qubit capacitors evaporated at 1 nm/s after electron-beam lithography,
+        lifted off in N-methyl-2-pyrrolidone at 80 C for 1.5 h.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: Double-angle electron-beam evaporation on suspended Dolan bridges, following the group's earlier process
+        (Keller et al., APL 111, 042603, 2017). No oxidation recipe is given.
+    post_treatment:
+      details: Aluminum airbridges added after the junctions. Grayscale electron-beam lithography developed in IPA and water,
+        2 h resist reflow at 105 C, 5 min Ar ion mill, then 140 nm Al evaporated at 1 nm/s and lifted off as before.
+    packaging:
+      magnetic_shield: true
+      details: Sample enclosed in a magnetic shield mounted on the mixing chamber plate.
+  labels: [Q4]
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si (10 kOhm cm)
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan bridge, double-angle evaporation
+  freq_GHz_min: 4.861
+  freq_GHz_max: 6.817
+  n_devices: 6
+  notes: The six mirror qubits, side-coupled to the common CPW with large waveguide decay rates and read out only through
+    waveguide transmission. Type-I qubits (Q2, Q3, Q5, Q6, designed waveguide decay about 20 MHz) sit in pairs across the
+    waveguide (Q2 with Q3, Q5 with Q6) and the two qubits of a pair couple directly. Type-II qubits (Q1, Q7, designed
+    waveguide decay about 100 MHz) sit at the ends of the array. Table I also lists each qubit's waveguide decay rate
+    Gamma_1D and parasitic decoherence rate Gamma' from waveguide spectroscopy, which have no Q-Vault quantity and are not
+    stored (see the intake log). Q3 was characterized at 6.6 GHz rather than at its maximum frequency, and Q3 and Q5
+    without the cold attenuator in the input line.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    capacitor_geometry: single_pad
+    ground_connection: grounded
+    readout: other
+    readout_resonator: none
+    drive_line: through_feedline
+    flux_bias: on_chip_line
+    coupler: direct_capacitive
+    details: No readout resonator. The mirror qubits are probed through the transmission of the common waveguide, and
+      their collective dark states through the probe qubit Q4 (device D1). Each has its own flux line Z1 to Z7. The SEM of
+      Fig. 5a shows rectangular islands beside the waveguide with the SQUID to ground, read here as grounded single pads.
+      The co-localized type-I pairs across the waveguide couple directly through near-field capacitance (46 MHz for Q2 and
+      Q3).
+    data_location: Appendix A 2 (Qubit), A 5 (Flux Crosstalk), Fig. 1b, Fig. 4a and Fig. 5a,c (circuit fields)
+  fabrication:
+    data_location: Appendix A 1 (Fabrication)
+    substrate:
+      material: si
+      grade: high resistivity, 10 kOhm cm
+      resistivity_kohm_cm: 10
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 120
+      details: Same chip and process as device D1.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: Same process as device D1.
+    packaging:
+      magnetic_shield: true
+  sub_devices:
+  - {label: Q1, attributes: {geometry: type-II mirror qubit, mode_freq_GHz: 6.052}}
+  - {label: Q2, attributes: {geometry: type-I mirror qubit, mode_freq_GHz: 6.678}}
+  - {label: Q3, attributes: {geometry: type-I mirror qubit, mode_freq_GHz: 6.750}}
+  - {label: Q5, attributes: {geometry: type-I mirror qubit, mode_freq_GHz: 6.702}}
+  - {label: Q6, attributes: {geometry: type-I mirror qubit, mode_freq_GHz: 6.817}}
+  - {label: Q7, attributes: {geometry: type-II mirror qubit, mode_freq_GHz: 6.175}}
+- id: D3
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si (10 kOhm cm)
+  freq_GHz_min: 5.156
+  freq_GHz_max: 5.156
+  n_devices: 1
+  notes: The lumped-element readout resonator R4 of the probe qubit. Its bare frequency, coupling to Q4 and dispersive shift
+    are stored on device D1 as readout parameters.
+  resonator:
+    kind: lumped_lc
+    lumped_inductor: meander
+    port: hanger
+    n_per_feedline: 1
+    details: Capacitive claw around the probe qubit island and a meander inductor of about 1 um pitch, acting as a compact
+      quarter-wave resonator, loaded onto the common two-port waveguide. The coupling element to the waveguide is not
+      described.
+    data_location: Appendix A 3 (Readout), Fig. 1b and Fig. 5b (circuit fields)
+  fabrication:
+    data_location: Appendix A 1 (Fabrication)
+    substrate:
+      material: si
+      grade: high resistivity, 10 kOhm cm
+      resistivity_kohm_cm: 10
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 120
+      details: Same chip and process as device D1.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+  labels: [R4]
+- id: D4
+  type: other
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si (10 kOhm cm)
+  n_devices: 4
+  notes: Collective sub-radiant (dark) states of mirror-qubit pairs of device D2, spaced half a wavelength along the
+    waveguide, measured through the probe qubit Q4 after an iSWAP. Not a physical device. The type-I pair is Q2 and Q6 at
+    6.6 GHz, the type-II pair Q1 and Q7 at 5.826 GHz. The compound rows use the four type-I qubits as two compound mirrors
+    (Q2 with Q3 and Q5 with Q6), whose dark and bright hybridized states form two atomic cavities. Table III also gives the
+    decoherence rate Gamma_2,D of each dark state (366, 838, 215 and 376 kHz), which has no Q-Vault quantity and is not
+    stored. The paper notes that the dark-state coherence time is shorter than its lifetime and attributes this to
+    correlated or non-Markovian dephasing of the qubits (Appendix D).
+  sub_devices:
+  - {label: type-I, notes: Dark state of the type-I pair Q2 and Q6 at 6.6 GHz}
+  - {label: type-II, notes: Dark state of the type-II pair Q1 and Q7 at 5.826 GHz}
+  - {label: dark-compound, notes: Dark state of the compound mirrors (Q2 Q3 and Q5 Q6) formed from their dark combinations}
+  - {label: bright-compound, notes: Dark state of the compound mirrors (Q2 Q3 and Q5 Q6) formed from their bright combinations}
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4]
+  base_temperature_mK: 8
+  shielding: [magnetic_shield]
+  data_location: Appendix A 6 (Experimental Setup), Fig. 6
+  details: 'Dilution refrigerator at 8 mK. Five kinds of line are drawn. The waveguide input and XY4 lines have a DC block
+    at room temperature, 20 dB at 4 K and 40 dB at the mixing chamber. The fast flux lines (Z3, Z4) have 20 dB at 4 K and a
+    225 MHz low-pass filter at the mixing chamber. The slow flux lines (Z1, Z2, Z5, Z6, Z7) have a 64 kHz low-pass filter
+    at 4 K and a 225 MHz low-pass filter at the mixing chamber. The output has three circulators between the sample and the
+    HEMT at 4 K (over 70 dB isolation) and low-pass and band-pass filters. A thin-film cold attenuator (20 dB, from the
+    Palmer group) on the waveguide input and a fourth circulator next to the sample on the output were added in a second
+    version of the setup and used for the second round of measurements (Table I values except Q3 and Q5, and the extinction
+    of Fig. 7 after). Stages are read from the figure: the parts between the 4 K and mixing-chamber plate lines are taken
+    as 4 K, and everything below the mixing-chamber line as mixing chamber. Filter order on the output is read from the
+    drawing, from the sample up.'
+  lines:
+  - role: input
+    label: Waveguide Input
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: mxc, part: attenuator, dB: 20, optional: true, details: Thin-film cold attenuator added in the second version of the setup}
+  - role: drive
+    label: XY4
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 40}
+  - role: flux
+    label: Fast Z (Z3, Z4)
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.225}
+  - role: flux
+    label: Slow Z (Z1, Z2, Z5, Z6, Z7)
+    count: 5
+    parts:
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 0.000064}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.225}
+  - role: output
+    label: Waveguide Output
+    parts:
+    - {stage: mxc, part: circulator, optional: true, details: Added next to the sample in the second version of the setup}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 7.5}
+    - {stage: mxc, part: bandpass_filter, details: 2 to 8.7 GHz pass band}
+    - {stage: mxc, part: circulator, count: 3, details: Together over 70 dB isolation of the sample from the amplifier}
+    - {stage: 4K, part: hemt}
+measurements:
+- device: D1
+  quantity: T1
+  value: 134
+  unit: ns
+  statistic: single
+  data_location: Fig. 3a (label of the free-decay curve)
+  labels: [Q4]
+  conditions: {freq_GHz: 6.55}
+  notes: Free population decay of the probe qubit with all mirror qubits tuned away. Dominated by radiative decay into
+    the waveguide.
+- device: D1
+  quantity: Gamma1
+  value: 1.1946
+  unit: 1/us
+  statistic: single
+  data_location: Appendix C 3 (Fitting of Rabi oscillation curves)
+  labels: [Q4]
+  conditions: {freq_GHz: 6.55}
+  notes: Stated as Gamma_1/2pi = 1.1946 MHz from a time-domain population decay, so this is the decay rate divided by 2pi
+    (1 MHz = 1 per us). 95 percent confidence interval 1.1644 to 1.2263 MHz. The same measurement as the 134 ns T1.
+- device: D1
+  quantity: Gamma_phi
+  value: 191
+  unit: 1/ms
+  statistic: reported
+  data_location: Table II (Gamma_phi,p)
+  labels: [Q4]
+  notes: Stated as Gamma_phi,p/2pi = 191 kHz (1 kHz = 1 per ms), obtained by the authors from the population decay and a
+    Ramsey measurement as Gamma_2 minus Gamma_1/2. Used as a fixed parameter in the Rabi-oscillation fits.
+- device: D1
+  quantity: f01
+  value: 6.638
+  unit: GHz
+  statistic: max
+  data_location: Table I (f_max)
+  labels: [Q4]
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Upper sweet spot.
+- device: D1
+  quantity: f01
+  value: 5.431
+  unit: GHz
+  statistic: min
+  data_location: Table I (f_min)
+  labels: [Q4]
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Lower sweet spot of the asymmetric SQUID.
+- device: D1
+  quantity: anharmonicity
+  value: -272
+  unit: MHz
+  statistic: single
+  data_location: Appendix A 2 (Qubit)
+  labels: [Q4]
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Measured at the maximum frequency.
+- device: D1
+  quantity: EJ_EC
+  value: 81
+  unit: '1'
+  statistic: reported
+  data_location: Appendix A 2 (Qubit)
+  labels: [Q4]
+  conditions: {flux_Phi0: sweet_spot}
+  notes: At the maximum frequency.
+- device: D1
+  quantity: EJ
+  value: 18.4
+  unit: GHz
+  statistic: reported
+  data_location: Appendix A 2 (Qubit)
+  labels: [Q4]
+  notes: Josephson energy of the larger junction of the asymmetric SQUID (E_J1/h). The total at the upper sweet spot is
+    not stated.
+- device: D1
+  quantity: EJ
+  value: 3.5
+  unit: GHz
+  statistic: reported
+  data_location: Appendix A 2 (Qubit)
+  labels: [Q4]
+  notes: Josephson energy of the smaller junction of the asymmetric SQUID (E_J2/h). Junction asymmetry d = 0.68.
+- device: D1
+  quantity: f_readout
+  value: 5.156
+  unit: GHz
+  statistic: reported
+  data_location: Appendix A 3 (Readout)
+  labels: [Q4]
+  notes: Bare frequency of the lumped-element readout resonator R4 (device D3), extracted from the dispersive model.
+- device: D1
+  quantity: g_qr
+  value: 116
+  unit: MHz
+  statistic: reported
+  data_location: Appendix A 3 (Readout)
+  labels: [Q4]
+- device: D1
+  quantity: chi
+  value: -2.05
+  unit: MHz
+  statistic: reported
+  data_location: Appendix A 3 (Readout)
+  labels: [Q4]
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Dispersive shift chi/2pi at the maximum frequency. It agrees with the transmon formula g^2/Delta times
+    alpha/(Delta + alpha) for the half-shift convention, so it is stored as chi.
+- device: D2
+  quantity: freq_RSD
+  value: 1
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  n: 4
+  data_location: Appendix A 2 (Qubit)
+  labels: [Q2, Q3, Q5, Q6]
+  notes: Standard deviation of 61 MHz in the maximum frequencies of the four identically designed type-I qubits, which the
+    paper equates to about 1 percent frequency disorder. The main text quotes the disorder as about 60 MHz.
+- device: D2
+  quantity: g_qq
+  value: 46
+  unit: MHz
+  statistic: single
+  data_location: Main text (N = 4 compound mirrors paragraph), Fig. 4a
+  labels: [Q2, Q3]
+  notes: Direct near-field coupling g/2pi between the co-localized type-I pair Q2 and Q3 on opposite sides of the waveguide,
+    from the avoided crossing of Fig. 4a. The main text quotes about 50 MHz as the typical pair coupling.
+- device: D3
+  quantity: Qi_SP
+  value: 1.3e+5
+  unit: '1'
+  statistic: single
+  data_location: Appendix A 3 (Readout)
+  labels: [R4]
+  notes: Internal quality factor of the readout resonator measured below the single-photon level.
+- device: D3
+  quantity: Qc
+  value: 980
+  unit: '1'
+  statistic: single
+  data_location: Appendix A 3 (Readout)
+  labels: [R4]
+  notes: External quality factor to the common waveguide, measured below the single-photon level.
+- device: D4
+  quantity: T1
+  value: 757
+  unit: ns
+  statistic: single
+  data_location: Main text (dark state decay paragraph), Fig. 3b
+  labels: [type-I]
+  conditions: {freq_GHz: 6.6}
+  notes: Population decay of the type-I dark state (Q2, Q6) after an iSWAP from the probe qubit, exponential fit.
+- device: D4
+  quantity: T1
+  value: 274
+  unit: ns
+  statistic: single
+  data_location: Main text (dark state decay paragraph), Fig. 3b
+  labels: [type-II]
+  conditions: {freq_GHz: 5.826}
+  notes: Population decay of the type-II dark state (Q1, Q7), exponential fit.
+- device: D4
+  quantity: T2R
+  value: 435
+  unit: ns
+  statistic: single
+  data_location: Main text (dark state coherence paragraph), Fig. 3c
+  labels: [type-I]
+  conditions: {freq_GHz: 6.6}
+  notes: Ramsey-like sequence on the type-I dark state through the probe qubit.
+- device: D4
+  quantity: T2R
+  value: 191
+  unit: ns
+  statistic: single
+  data_location: Main text (dark state coherence paragraph), Fig. 3c
+  labels: [type-II]
+  conditions: {freq_GHz: 5.826}
+  notes: Ramsey-like sequence on the type-II dark state through the probe qubit.
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: max
+  columns: [label, value]
+  points:
+  - [Q1, 6.052]
+  - [Q2, 6.678]
+  - [Q3, 6.750]
+  - [Q5, 6.702]
+  - [Q6, 6.817]
+  - [Q7, 6.175]
+  method: table
+  data_location: Table I (f_max)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Upper sweet spot of each mirror qubit.
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: min
+  columns: [label, value]
+  points:
+  - [Q1, 4.861]
+  - [Q2, 5.373]
+  - [Q3, 5.389]
+  - [Q5, 5.157]
+  - [Q6, 5.510]
+  - [Q7, 4.972]
+  method: table
+  data_location: Table I (f_min)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Lower sweet spot of each mirror qubit.
+- id: S3
+  device: D4
+  kind: per_device
+  quantity: Gamma1
+  unit: 1/ms
+  statistic: single
+  columns: [label, value]
+  points:
+  - [type-I, 210]
+  - [type-II, 581]
+  - [dark-compound, 146]
+  - [bright-compound, 253]
+  method: table
+  data_location: Table III (Gamma_1,D)
+  notes: Decay rate of each dark state stated as Gamma_1,D/2pi in kHz (1 kHz = 1 per ms), so the rate divided by 2pi, from
+    the time-domain decays of Fig. 3b and Fig. 4d. The type-I and type-II rows correspond to the 757 ns and 274 ns
+    lifetimes.
+pending_figures:
+- {figure: Fig. 1c, what: Waveguide transmission spectra across the probe qubit and one type-I and one type-II mirror qubit, giving Purcell factors 11, 98 and 219}
+- {figure: Fig. 3a, what: Probe qubit population versus interaction time, free decay (T1 134 ns) and vacuum Rabi oscillations with type-I and type-II atomic cavities}
+- {figure: Fig. 3b,c, what: Population decay and Ramsey fringes of the type-I and type-II dark states}
+- {figure: Fig. 4d, what: Decay of the two compound-mirror dark states versus time}
+- {figure: Fig. 7, what: Transmittance of Q1 versus detuning before and after the cold attenuator, minimum 1.7e-4 and 2.1e-5}

@@ -1,0 +1,241 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: hedrick2026quantifying
+institution: Princeton University
+pi_lab: Houck and de Leon
+key_variable: Al CPW resonators with varied film growth, patterning and surface treatment, surface loss of native AlOx
+curation:
+  source_read: arXiv PDF v2 (the newest arXiv version), main text, Tables I and II, Figs. 1 to 4, Materials and Methods
+    and the Supplementary Information S1 to S8. Copy in the worker scratch folder (sha256 3acef43d)
+  source_version: arXiv:2603.13183v2
+  tier: B
+  curated_by: Claude (intake labs batch 15, checked by intake labs resume 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire or (100) silicon (per chip)
+  n_devices: 40
+  notes: 40 aluminum CPW resonators across nine chips (Table II). Each chip has eight quarter-wave resonators of 2 to
+    16 um pitch on one feedline. Table II gives one surface loss tangent per chip, stored as the per_device series. The
+    last two rows of Table II carry the same chip name, so Q-Vault labels them RT, Si, 49% HF 10s (a) and (b) in table
+    order. Film properties in Table I (roughness, grain size, Tc, RRR) and the oxide thicknesses of Table II have no
+    vocabulary quantity and are given only in sub-device notes or left to the paper. The paper estimates Al surface
+    loss contributes about 27 percent of the relaxation rate of the Ta-on-Si qubits of its Ref. 20. The loss budget for
+    untreated resonators is AlOx (52.4 +- 21.5) percent, hydrocarbons (27.7 +- 7.2) percent and metal-substrate plus
+    substrate-air (19.8 +- 15.9) percent. These fractions and a junction barrier estimate (4.3 +- 3.7)e-7 at n = 1 are
+    not stored as values because they have no quantity or refer to another paper's qubit.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    n_per_feedline: 8
+    details: Eight quarter-wave CPW resonators of 2 to 16 um pitch, capacitively coupled to a microstrip feedline, 200 nm
+      Al on c-plane sapphire or Si. Measured by circle fits following Ref. 1 of the supplement.
+    data_location: Fig. 1a caption, Sec. II, Supplement S4
+  sub_devices:
+  - label: Wet etch
+    attributes: {base_metal_etch: wet, film_thickness_nm: 200}
+    notes: Film 200 C on c-plane sapphire, untreated, oxide 2.69 +- 0.07 nm.
+  - label: H2O2
+    attributes: {base_metal_etch: wet, film_thickness_nm: 200}
+    notes: Film 200 C on c-plane sapphire, 30 percent H2O2 treatment, oxide 2.66 +- 0.07 nm.
+  - label: Cryo
+    attributes: {film_thickness_nm: 200}
+    notes: Film -72 C on c-plane sapphire, patterned by lift-off (no etch attribute value exists), untreated, oxide
+      2.73 +- 0.08 nm.
+  - label: Dry etch
+    attributes: {base_metal_etch: dry_chlorine, film_thickness_nm: 200}
+    notes: Film 200 C on c-plane sapphire, reactive ion etch with chlorine chemistry, untreated, oxide 2.70 nm estimated
+      from air exposure time.
+  - label: H2O2, 49% HF 5s
+    attributes: {base_metal_etch: wet, film_thickness_nm: 200}
+    notes: Film 200 C on c-plane sapphire, 49 percent HF, oxide 1.90 +- 0.05 nm.
+  - label: 49% HF, 3 months
+    attributes: {base_metal_etch: wet, film_thickness_nm: 200}
+    notes: Film 200 C on c-plane sapphire, 49 percent HF then oxide saturation over 3 months, oxide 3.11 +- 0.09 nm.
+  - label: 49% HF 15s
+    attributes: {base_metal_etch: wet, film_thickness_nm: 200}
+    notes: Film 200 C on c-plane sapphire, 49 percent HF, oxide 1.91 +- 0.05 nm.
+  - label: RT, Si, 49% HF 10s (a)
+    attributes: {base_metal_etch: wet, film_thickness_nm: 200}
+    notes: Film 25 C on (100) silicon, 49 percent HF, oxide 1.87 +- 0.05 nm. Label suffix added by Q-Vault for the eighth
+      row of Table II.
+  - label: RT, Si, 49% HF 10s (b)
+    attributes: {base_metal_etch: wet, film_thickness_nm: 200}
+    notes: Film 25 C on (100) silicon, 49 percent HF, oxide 2.00 nm estimated from air exposure time. Label suffix added
+      by Q-Vault for the ninth row of Table II.
+  fabrication:
+    data_location: Sec. V A to C (Materials and Methods), Fig. 1, Fig. 2
+    facility: Princeton Micro/Nano Fabrication Laboratory
+    substrate:
+      preparation: [piranha, in_situ_bake, hf_dip]
+      details: Chip dependent. c-plane HEMEX sapphire (Crystal Systems) cleaned with 2 to 1 piranha, heated in situ to
+        300 C for one hour before the 200 C film. High-resistivity (above 20 kOhm cm) (100) silicon from Siegert cleaned
+        with piranha then 10 to 1 HF for 3 min, into the loadlock within 10 min. Cryogenic films are grown on patterned
+        resist on sapphire. Material and orientation are left out because they differ between chips.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 200
+      vendor_or_tool: Plassys MEB550S
+      details: Thickness 200 +- 10 nm by quartz crystal monitor. Deposition temperature differs by chip (200 C or 25 C
+        or -72 C, see sub-device notes). 0.25 nm/s from an unlined copper crucible for sapphire films, 0.4 nm/s for the
+        silicon film. The paper prints base pressure 2.9e-10 mTorr and loadlock 5e-7 mTorr.
+    patterning:
+      lithography: laser_direct_write
+      details: AZ1518 on HMDS, Heidelberg DWL66+ 10 mm write head, AZ300MIF. Etch varies by chip (wet Transene Aluminum
+        Etchant Type A at room temperature, chlorine ICP-RIE with Cl2, BCl3 and Ar in a PlasmaTherm Takachi SLM, or
+        lift-off with a LOR 3A and AZ1518 bilayer), so etch is left out.
+    post_treatment:
+      details: Remover PG 80 C 2 h, then acetone and IPA sonication. Then one of a solvent series (two cycles of polar
+        aprotic, polar protic and nonpolar solvents), 30 percent H2O2 for 30 min, or 49 percent HF for 5 to 20 s followed
+        by DI water and IPA. Some Si devices had a 500 W O2 ash before HF. The treatment differs by chip so the steps
+        list is left out.
+    packaging:
+      enclosure: QDevil QCage.24
+      wirebonded: true
+measurements:
+- device: D1
+  labels: [Wet etch, Cryo]
+  quantity: tan_delta
+  value: 3.19e-3
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.22e-3
+  data_location: Sec. II (surface loss tangents)
+  notes: Surface loss tangent from QTLS,0 versus metal-substrate participation, wet-etch and lift-off devices combined,
+    no post-fabrication treatment. The fit uses a 3 nm dielectric thickness in the participation simulation.
+- device: D1
+  labels: [Dry etch]
+  quantity: tan_delta
+  value: 5.43e-3
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.14e-3
+  data_location: Sec. II (surface loss tangents), Table II
+  notes: Dry-etch (chlorine) devices, untreated.
+- device: D1
+  labels: ['H2O2, 49% HF 5s', 49% HF 15s, 'RT, Si, 49% HF 10s (a)', 'RT, Si, 49% HF 10s (b)']
+  quantity: tan_delta
+  value: 1.77e-3
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.08e-3
+  data_location: Sec. II (49% HF treatment paragraph), Fig. 3b
+  notes: Surface loss tangent of devices treated with 49 percent HF, on sapphire or silicon, measured soon after
+    treatment (oxide regrowth 1.7 to 2.1 nm).
+- device: D1
+  quantity: tan_delta
+  value: 1.74e-2
+  unit: '1'
+  statistic: reported
+  uncertainty: 0.7e-2
+  data_location: Sec. III, Supplement S7 Eq. S7
+  notes: Intrinsic loss tangent of amorphous surface AlOx, from the difference between HF-treated devices measured soon
+    after treatment and after 90 days of oxide regrowth, with the paper's assumed participation scaling.
+- device: D1
+  quantity: tan_delta
+  value: 1.82e-3
+  unit: '1'
+  statistic: reported
+  uncertainty: 0.74e-3
+  data_location: Sec. III
+  notes: Surface-scaled AlOx loss, (pMA/pMS) tan delta AlOx, in the units of the fit against pMS.
+- device: D1
+  quantity: tan_delta
+  value: 6.19e-4
+  unit: '1'
+  statistic: reported
+  uncertainty: 4.96e-4
+  data_location: Sec. III, Supplement S7 Eq. S8
+  notes: Combined surface-scaled loss of the substrate-air and metal-substrate interfaces, for aluminum devices.
+- device: D1
+  quantity: tan_delta
+  value: 3.9e-3
+  unit: '1'
+  statistic: reported
+  uncertainty: 1.1e-3
+  data_location: Sec. III, Supplement S7 Eq. S10
+  notes: Estimated loss tangent of photoresist residue (hydrocarbons). The supplement gives (3.89 +- 1.12)e-3.
+- device: D1
+  quantity: tan_delta
+  value: 4.9e-3
+  unit: '1'
+  statistic: reported
+  uncertainty: 1.4e-3
+  data_location: Sec. III
+  notes: Surface-scaled photoresist residue loss, ((pMA + pSA)/pMS) tan delta HC.
+- device: D1
+  quantity: tan_delta
+  value: 12.39e-4
+  unit: '1'
+  statistic: reported
+  uncertainty: 0.4e-4
+  data_location: Supplement Fig. S7 caption
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Surface loss tangent at one photon for devices measured after HF treatment.
+- device: D1
+  quantity: tan_delta
+  value: 13.66e-4
+  unit: '1'
+  statistic: reported
+  uncertainty: 1.0e-4
+  data_location: Supplement Fig. S7 caption
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Surface loss tangent at one photon for HF-treated devices after 90 days.
+- device: D1
+  quantity: tan_delta
+  value: 21.8e-4
+  unit: '1'
+  statistic: reported
+  uncertainty: 1.4e-4
+  data_location: Supplement Fig. S7 caption
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Surface loss tangent at one photon for untreated devices.
+- device: D1
+  quantity: tan_delta
+  value: 2.99e-3
+  unit: '1'
+  statistic: reported
+  uncertainty: 0.23e-3
+  data_location: Supplement S7
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: AlOx loss tangent rescaled to one photon.
+- device: D1
+  quantity: tan_delta
+  value: 1.04e-3
+  unit: '1'
+  statistic: reported
+  uncertainty: 0.01e-3
+  data_location: Supplement S7
+  conditions: {photon_number: 1, temperature_mK: 10}
+  notes: Combined metal-substrate and substrate-air loss rescaled to one photon.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err]
+  points:
+  - [Wet etch, 2.53e-3, 0.14e-3]
+  - [H2O2, 2.91e-3, 0.17e-3]
+  - [Cryo, 3.60e-3, 0.21e-3]
+  - [Dry etch, 5.43e-3, 0.14e-3]
+  - ['H2O2, 49% HF 5s', 1.86e-3, 0.18e-3]
+  - ['49% HF, 3 months', 2.51e-3, 0.29e-3]
+  - [49% HF 15s, 1.68e-3, 0.14e-3]
+  - ['RT, Si, 49% HF 10s (a)', 1.34e-3, 0.07e-3]
+  - ['RT, Si, 49% HF 10s (b)', 1.95e-3, 0.08e-3]
+  method: table
+  data_location: Table II
+  notes: Loss tangents per chip as printed in Table II (printed in units of 1e-3).
+pending_figures:
+- {figure: Fig. 2a and h, what: XRD and resistivity versus temperature for the three film growths}
+- {figure: Fig. 3a, what: Qint versus temperature at powers from -10 to -90 dB for a 10 um pitch CPW resonator}
+- {figure: Fig. 3b, what: QTLS0 versus metal-substrate participation with fitted loss tangents per treatment}
+- {figure: Fig. 4b, what: Oxide thickness versus time in air}
+- {figure: Supplement Fig. S7, what: QTLS at one photon versus surface participation}

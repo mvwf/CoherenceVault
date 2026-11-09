@@ -1,0 +1,195 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: elder2019high
+institution: Yale University
+key_variable: Readout fidelity of qubits encoded in multilevel transmon states and in Fock and binomial codes of a coaxial cavity
+curation:
+  source_read: arXiv:1908.01869v2 PDF (sha d00740f8), main text and supplementary material (14 pages), Figs. 2 and 5, Table
+    I and Table S1 rendered and checked, downloaded from arXiv (lab library not reachable)
+  source_version: arXiv:1908.01869v2
+  tier: B
+  curated_by: Claude (intake pass, intake labs resume 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D (ancilla transmon dispersively coupled to a coaxial storage cavity and a readout resonator)
+  n_devices: 1
+  labels: [ge, ef, fh, gf]
+  freq_GHz_min: 4.2
+  freq_GHz_max: 4.2
+  notes: Ancilla transmon whose levels g, e, f and h are used for shelved readout. The labels mark the transitions whose
+    decay and coherence times Table S1 lists separately (ge, ef and fh decays, ge and gf coherences). Shelving to higher
+    levels lowers the misassignment of the excited manifold (Fig. 2). The g-e pi-pulse error bound of (1.4 +- 0.3) x 10^-3
+    from shelved calibration (against (1.2 +- 0.1) x 10^-2 without shelving) is a gate-error bound, not a fidelity, and is
+    not stored. The transmon readout is 99.98 percent QND with respect to the storage (Fig. S1).
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    details: Transmon dispersively coupled to a readout resonator at 9.33 GHz and to a lambda/4 coaxial storage cavity in one
+      cQED package. The resonator geometry is not stated, and the setup is said to be essentially that of Rosenblum et al.
+      2018.
+    data_location: Main text Sec. II, Supplement (Experimental setup), Table S1
+  fabrication:
+    data_location: Supplement (Experimental setup)
+    notes: Materials and fabrication are not described. Facilities named are the Yale SEAS cleanroom and YINQE.
+- id: D2
+  type: cavity_3d
+  architecture: Lambda/4 coaxial superconducting cavity, storage mode
+  n_devices: 1
+  freq_GHz_min: 4.5
+  freq_GHz_max: 4.5
+  labels: [fock_2, fock_3, fock_4, fock_5, binomial_s, binomial_s_sdag]
+  notes: Storage mode used for multilevel encodings. The labels are the logical encodings of Table I, Fock encodings with
+    logical 0 = |0> and logical 1 = |2> to |5> (distance 2 to 5), and the binomial codes protecting against loss
+    (|2> vs (|0>+|4>)/sqrt2) and against loss and gain (|3> vs (|0>+|6>)/sqrt2).
+  resonator:
+    kind: coaxial_quarter_wave
+    data_location: Main text Sec. II
+  fabrication:
+    data_location: Main text Sec. II
+    notes: Material not stated.
+measurements:
+- device: D1
+  quantity: T1
+  value: 51
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  labels: [ge]
+  data_location: Table S1 (Ancilla e lifetime), Fig. 2 caption
+- device: D1
+  quantity: T1
+  value: 47
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  labels: [ef]
+  data_location: Table S1 (Ancilla f lifetime)
+- device: D1
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  labels: [fh]
+  data_location: Table S1 (Ancilla h lifetime)
+- device: D1
+  quantity: T2
+  value: 74
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  labels: [ge]
+  data_location: Table S1 (g + e coherence time)
+  notes: Protocol not stated.
+- device: D1
+  quantity: T2
+  value: 57
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  labels: [gf]
+  data_location: Table S1 (g + f coherence time)
+  notes: Coherence of the g-f superposition, protocol not stated.
+- device: D1
+  quantity: P_excited
+  value: 0.4
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Table S1 (Ancilla thermal population), Fig. 2 caption
+- device: D1
+  quantity: f01
+  value: 4.2
+  unit: GHz
+  statistic: reported
+  data_location: Table S1 (Ancilla frequency)
+- device: D1
+  quantity: anharmonicity
+  value: -137
+  unit: MHz
+  statistic: reported
+  data_location: Table S1 (Ancilla anharmonicity)
+  notes: Convention alpha/2 t-dagger t-dagger t t, so alpha equals f12 minus f01, printed sign kept.
+- device: D1
+  quantity: f_readout
+  value: 9.33
+  unit: GHz
+  statistic: reported
+  data_location: Table S1 (Readout frequency)
+- device: D2
+  quantity: T1
+  value: 0.99
+  unit: ms
+  statistic: reported
+  data_location: Table S1 (Storage lifetime, 1/kappa_down)
+- device: D2
+  quantity: P_excited
+  value: 2.1
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Table S1 (Storage thermal population)
+  notes: Stated as a mean thermal photon number of about 2.1 percent.
+- device: D2
+  quantity: f_res
+  value: 4.5
+  unit: GHz
+  statistic: reported
+  data_location: Table S1 (Storage frequency)
+- device: D2
+  quantity: anharmonicity
+  value: -0.0022
+  unit: MHz
+  statistic: reported
+  data_location: Table S1 (Storage anharmonicity)
+  notes: K_s/2pi = -2.2 kHz in the K_s/2 s-dagger s-dagger s s convention, converted to MHz as a unit change only.
+- device: D2
+  quantity: two_chi
+  value: -900
+  unit: kHz
+  statistic: reported
+  data_location: Table S1 (Storage-ancilla interaction strength)
+  notes: Term chi_st s-dagger s |e><e|, the full shift with the ancilla in e, printed sign kept.
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: readout_error
+  unit: percent
+  statistic: best
+  columns: [label, value, err]
+  points:
+  - [fock_2, 2.33, 0.03]
+  - [fock_3, 0.096, 0.006]
+  - [fock_4, 0.013, 0.002]
+  - [fock_5, 0.0058, 0.0013]
+  - [binomial_s, 0.55, 0.02]
+  - [binomial_s_sdag, 0.42, 0.02]
+  method: table
+  data_location: Table I (Measurement infidelity)
+  notes: Logical measurement infidelity 1 - F with F = 1 - P(S|1_L) - P(not S|0_L) (Eq. 3), the sum of the two
+    misassignment probabilities rather than their average, from a Bayesian classifier at the number of repeated
+    ancilla readouts that minimizes each value. Printed as fractions (for example (2.33 +- 0.03) x 10^-2) and converted
+    to percent as a unit change only. Not the usual single-qubit assignment error.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Dilution refrigerator, make not stated
+  data_location: Supplement (Experimental setup)
+  details: The package is mounted on the base stage. Drives pass unspecified filtering and attenuation, and the setup is
+    said to be essentially that of Rosenblum et al. 2018. Only the output amplifiers are named.
+  lines:
+  - role: output
+    label: readout output
+    parts:
+    - {stage: mxc, part: jpa, details: Josephson parametric converter at base temperature}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: MITEQ}
+pending_figures:
+- {figure: Fig. 2, what: "Misassignment probability of g, e, f and h versus integration time for the shelved transmon readout"}
+- {figure: Fig. 3, what: "g-e pi-pulse calibration with and without shelving giving the gate-error bound"}
+- {figure: Fig. 5, what: "Misassignment probability versus number of votes for Fock encodings of distance 1 to 5"}
+- {figure: Fig. 6, what: "Measurement infidelity versus number of readouts with the Bayesian classifier for each code"}
+- {figure: Fig. S1, what: "Storage decay versus readout interval used to extract the readout demolition probability"}

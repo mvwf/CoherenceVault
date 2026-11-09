@@ -1,0 +1,245 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: nambisan2025quantum
+institution: Karlsruhe Institute of Technology
+key_variable: Vortex states trapped in a granular aluminum microstrip resonator by field cooling, used as qubits
+curation:
+  source_read: arXiv v2 PDF (main text and Appendices A to J, Figs. 3 and 14 rendered and checked), downloaded from arxiv.org
+  source_version: arXiv:2510.19769v2
+  tier: B
+  curated_by: Claude (intake labs resume 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: Vortex qubit (two-level state of a pinned vortex) inside a 2D granular aluminum microstrip resonator, in a 3D copper waveguide holder
+  base_metal: granular Al (grAl)
+  substrate: c-plane sapphire, double-side polished
+  freq_GHz_min: 2
+  freq_GHz_max: 2
+  n_devices: 1
+  notes: The vortex qubit (VQ) is a two-level system that appears after field cooling the grAl resonator (D2) in a
+    perpendicular field of 820 uT (flux bias about 1.0 phi_S, one to three vortices per square). The authors model it as a
+    vortex tunneling between two pinning sites (asymmetric quantum Rabi model). Sub-device A-FC is the field-cooled VQ of
+    Sample A of the main text, with its sweet spot at 2 GHz and B0 = 128 uT. A-ZFC is a VQ in the same resonator after zero-field
+    cooling and ramping the field to 1 mT (Appendix J, Fig. 15). In all, 32 field-cooled VQ spectra were taken in six grAl
+    resonators from two wafers, with sweet-spot parameters that vary between cycles (Fig. 8, not digitized), and gyromagnetic
+    ratios gamma/2pi of 3 to 25 GHz/mT (20 GHz/mT for A-FC). Readout is dispersive through the resonator in reflection with a
+    1.2 us pulse at about 7 photons, and a 20 ns pi pulse. Thermal initialization gives a population inversion of 70 percent
+    and conditional pi pulses prepare g and e with fidelities 96.8 and 91.7 percent, limited by readout (Appendix D, no
+    vocabulary entry for preparation fidelity). The Ramsey fringes beat at about 2 MHz (1.9 MHz in the Fig. 3b legend),
+    which the authors read as toggling of the VQ frequency. No qubit block, because the device type is other.
+  sub_devices:
+  - label: A-FC
+    notes: Field-cooled VQ of Sample A, the main-text VQ
+  - label: A-ZFC
+    notes: VQ of Sample A after zero-field cooling and ramping to 1 mT
+  fabrication:
+    data_location: Appendix B (Sample and Fabrication Details), Fig. 6, Appendix A (sample holder)
+    facility: KIT Nanostructure Service Laboratory (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: double-side polished
+      preparation: [solvent_clean, ar_ion_clean]
+      details: Acetone bath at 50 C and ethanol rinse, then an Ar/O2 ion descum with a Kaufman source in the PreVac evaporator
+        (an Ar/O2 descum, mapped to ar_ion_clean).
+    base_film:
+      material: granular Al (grAl)
+      deposition: ebeam_evaporation
+      deposition_temp_C: room_temperature
+      thickness_nm: 20
+      vendor_or_tool: PreVac evaporation system (Samples C to F from a different e-beam evaporator)
+      details: Ti gettering, then Al evaporated at 1 nm/s with dynamic oxidation. Sheet resistance 1.5 kOhm per square,
+        resistivity 3600 uOhm cm, within a factor of three of the superconductor to insulator transition. Grains of 3 to 4
+        nm separated by amorphous AlOx, coherence length about 7 nm and London penetration depth about 4 um (from the
+        literature the paper cites). AFM gives a film thickness of 24 nm.
+    patterning:
+      lithography: ebeam
+      etch: wet
+      details: 300 nm ARN 7520.18 negative resist, 50 keV e-beam writer, develop 40 s in AR 300-47 and water 4 to 1, wet etch
+        in MF 319. SEM shows slanted edges about 250 nm wide.
+    packaging:
+      enclosure: Cylindrical copper waveguide sample holder of 3 mm diameter (60 GHz cutoff), coupled through the evanescent
+        field of a coaxial pin
+      enclosure_material: cu
+      details: Anchored to the 20 mK base plate, field from a Helmholtz coil calibrated to 72.8 mT/A with a gralmonium flux
+        qubit and ESR of g = 2 spins.
+- id: D2
+  type: resonator_stripline
+  architecture: 2D grAl half-wave microstrip resonator in a 3D copper waveguide holder
+  base_metal: granular Al (grAl)
+  substrate: c-plane sapphire, double-side polished
+  freq_GHz_min: 7.572
+  freq_GHz_max: 7.572
+  n_devices: 1
+  notes: The host resonator of the VQ (Sample A), 3 um wide and 400 um long, measured after zero-field cooling at 20 mK. It
+    behaves as a weakly anharmonic oscillator whose frequency drops parabolically with perpendicular field from the
+    kinetic inductance. Fig. 7 gives Sample A as about 7.5 GHz and Sample B (same film and geometry) as about 8.1 GHz.
+    Samples C to F come from another evaporator, and the length grows from 400 um (Sample C) to 720 um (Sample F). A
+    separate grAl resonator at 7.627 GHz served for the ESR field calibration (Appendix A).
+  resonator:
+    kind: stripline
+    feedline_coupling: waveguide_mode
+    port: reflection
+    length_mm: 0.4
+    details: Lambda/2 microstrip of grAl, 3 um wide and 400 um long, placed in a cylindrical copper waveguide and coupled to
+      the readout line through the evanescent field of a coaxial pin, measured in reflection (S11).
+    data_location: Main text p. 1 to 2, Fig. 1a, Appendix A and Fig. 4
+  fabrication:
+    data_location: Appendix B (Sample and Fabrication Details), Fig. 6
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: double-side polished
+      preparation: [solvent_clean, ar_ion_clean]
+      details: Same chip as D1, see the D1 fabrication block.
+    base_film:
+      material: granular Al (grAl)
+      deposition: ebeam_evaporation
+      deposition_temp_C: room_temperature
+      thickness_nm: 20
+      details: Same film as D1, 1.5 kOhm per square.
+    patterning:
+      lithography: ebeam
+      etch: wet
+    packaging:
+      enclosure: Cylindrical copper waveguide sample holder, 3 mm diameter
+      enclosure_material: cu
+measurements:
+- device: D1
+  quantity: T1
+  value: 186
+  unit: us
+  statistic: single
+  data_location: Main text p. 4 and Fig. 3a
+  labels: [A-FC]
+  conditions: {temperature_mK: 20}
+  notes: Exponential fit of one free-decay trace at the sweet spot B0 after a 20 ns pi pulse. The Fig. 3a inset shows T1
+    over several hours, mostly between about 150 and 200 us (not digitized).
+- device: D1
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: min
+  data_location: Main text p. 4
+  labels: [A-FC]
+  notes: Low end of the range of T1 over several VQ preparation cycles.
+- device: D1
+  quantity: T1
+  value: 300
+  unit: us
+  statistic: max
+  data_location: Main text p. 4
+  labels: [A-FC]
+  notes: High end of the range of T1 over several VQ preparation cycles.
+- device: D1
+  quantity: T1
+  value: 110
+  unit: us
+  statistic: single
+  data_location: Appendix J, Fig. 14c
+  labels: [A-FC]
+  notes: From quantum-jump dwell times at the sweet spot (mean excitation time 570 us, mean relaxation time 135 us),
+    combined by the authors into one T1. From 5e6 single-shot readouts with 1.2 us pulses every 5 us at about 7 photons.
+- device: D1
+  quantity: T2R
+  value: 440
+  unit: ns
+  statistic: single
+  data_location: Main text p. 4 and Fig. 3b
+  labels: [A-FC]
+  conditions: {temperature_mK: 20}
+  notes: Ramsey at the sweet spot, fringes beating at about 2 MHz. The Fig. 3b legend rounds it to 0.4 us.
+- device: D1
+  quantity: T2E
+  value: 1.2
+  unit: us
+  statistic: single
+  data_location: Main text p. 4 and Fig. 3c
+  labels: [A-FC]
+  conditions: {temperature_mK: 20}
+  notes: Hahn echo at the sweet spot.
+- device: D1
+  quantity: f01
+  value: 2
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2, Fig. 1e inset
+  labels: [A-FC]
+  notes: Minimum VQ frequency at the sweet spot B0 = 128 uT after field cooling at 820 uT.
+- device: D1
+  quantity: g_qr
+  value: 92.5
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Main text p. 2, Fig. 1d caption
+  labels: [A-FC]
+  notes: VQ to grAl resonator coupling from a joint fit of Fig. 1d,e to the asymmetric quantum Rabi model.
+- device: D1
+  quantity: two_chi
+  value: -1.32
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Main text p. 3, Fig. 2c
+  labels: [A-FC]
+  notes: The paper defines chi/2pi as the resonator frequency with the VQ in e minus that in g, the full shift, so it is
+    stored as two_chi. Fit of the resonator phase from the IQ cloud centres at the sweet spot.
+- device: D1
+  quantity: two_chi
+  value: -0.47
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Appendix J, Fig. 15a caption
+  labels: [A-ZFC]
+  notes: Same full-shift convention. The Appendix J text gives the magnitude as 0.5 MHz.
+- device: D1
+  quantity: kappa
+  value: 0.75
+  unit: MHz
+  statistic: reported
+  data_location: Appendix J (text on Fig. 15)
+  labels: [A-ZFC]
+  notes: Resonator linewidth stated for the zero-field-cooled VQ measurement.
+- device: D1
+  quantity: f_readout
+  value: 7.5714
+  unit: GHz
+  statistic: single
+  data_location: Fig. 2c caption
+  labels: [A-FC]
+  notes: Readout frequency used for the IQ clouds of Fig. 2a.
+- device: D1
+  quantity: T_eff
+  value: 74
+  unit: mK
+  qualifier: '~'
+  statistic: single
+  data_location: Main text p. 3, Fig. 2a caption
+  labels: [A-FC]
+  notes: From the steady-state populations of g and e at the sweet spot.
+- device: D2
+  quantity: f_res
+  value: 7.572
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 1
+  conditions: {temperature_mK: 20}
+  notes: Fundamental mode after zero-field cooling.
+- device: D2
+  quantity: Qi_SP
+  value: 6.0e+4
+  unit: '1'
+  statistic: single
+  data_location: Main text p. 1
+  conditions: {photon_number: 1, temperature_mK: 20, freq_GHz: 7.572}
+  notes: Single-photon internal quality factor after zero-field cooling (no vortices).
+pending_figures:
+- {figure: 'Fig. 1b,d,e', what: 'Resonator phase versus field after zero-field and field cooling, and VQ frequency versus field'}
+- {figure: 'Fig. 2d', what: 'Dispersive shift chi versus field near the sweet spot with model curves'}
+- {figure: 'Fig. 3a-c insets', what: 'T1, T2 Ramsey and T2 echo of the main VQ over several hours'}
+- {figure: 'Fig. 8', what: 'Sweet-spot frequency, offset field, gyromagnetic ratio and coupling g for 32 field-cooling cycles of six resonators'}
+- {figure: 'Fig. 14a', what: 'T1, T2 Ramsey and T2 echo versus field detuning from the sweet spot for the main VQ'}
+- {figure: 'Fig. 14c', what: 'Dwell-time histograms of quantum jumps'}
+- {figure: 'Fig. 15c', what: 'T1, T2 Ramsey and T2 echo versus field detuning for the zero-field-cooled VQ'}
+- {figure: 'Fig. 5', what: 'Field calibration and Qi of a grAl resonator versus coil current (ESR dip)'}

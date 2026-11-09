@@ -1,0 +1,62 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: neill2013fluctuations
+institution: University of California, Santa Barbara
+key_variable: Time fluctuations of internal loss and frequency of Al CPW resonators from a small number of edge TLS
+curation:
+  source_read: arXiv v1 PDF downloaded from arXiv (sha256 065db7b9), full text (4 pages, Table I checked)
+  source_version: arXiv:1306.3718v1
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire, 600 um
+  freq_GHz_min: 4.88
+  freq_GHz_max: 5.03
+  n_devices: 12
+  notes: Twelve quarter-wave Al CPW resonators on one 6 x 6 mm die, capacitively coupled to one transmission line. The
+    paper shows two of them in Fig. 4 (labels a and b). At one photon the variances of the loss and frequency fluctuations
+    are each about 1/30 of the squared loss, so the loss fluctuates by almost 20 percent of its mean, and the authors
+    infer about 30 TLS coupled to the device. A finite-element model with a 3 nm, permittivity 10 lossy layer on every
+    interface fits best with a saturation field of 10 V/m, an intrinsic loss tangent of 1.1e-3 and a TLS density of 2 per
+    um3. The model puts 88 percent of the noise but only 29 percent of the loss within 10 nm of the metal-substrate
+    corners (Table I). The die sat on the 50 mK stage of an adiabatic demagnetization refrigerator; wiring is given only by
+    reference (Refs. 14 and 15), so no setup is stored.
+  sub_devices:
+  - {label: a, notes: 'Fig. 4a resonator'}
+  - {label: b, notes: 'Fig. 4b resonator'}
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 12
+    center_width_um: 6
+    gap_um: 4
+    length_mm: 6
+    data_location: p. 1 and Fig. 1
+  fabrication:
+    data_location: p. 1 and Acknowledgements
+    facility: UCSB Nanofabrication Facility
+    substrate: {material: sapphire, thickness_um: 600}
+    base_film:
+      material: Al
+      thickness_nm: 100
+      details: Growth conditions are given only by reference (Refs. 14 and 15).
+    packaging:
+      enclosure: Aluminum sample mount
+      enclosure_material: al
+      wirebonded: true
+measurements:
+- {device: D1, quantity: Qi_LP, value: 250000, unit: '1', statistic: single, labels: [a], data_location: Fig. 4 caption,
+    notes: Low-power internal Q (Qi,0) of the Fig. 4a resonator.}
+- {device: D1, quantity: Qi_LP, value: 725000, unit: '1', statistic: single, labels: [b], data_location: Fig. 4 caption,
+    notes: Low-power internal Q (Qi,0) of the Fig. 4b resonator, which shows about ten times lower fluctuation variance.}
+- {device: D1, quantity: tan_delta, value: 1.1e-3, unit: '1', statistic: fit_parameter, data_location: p. 4, notes: Intrinsic TLS
+    loss tangent of an assumed 3 nm, permittivity 10 interface layer, from matching a finite-element simulation to the Fig. 4a data.}
+pending_figures:
+- {figure: Fig. 3, what: Power spectral densities of the loss and frequency fluctuations at 7500 photons}
+- {figure: Fig. 4, what: Loss squared and fluctuation variances against photon number for two resonators, with simulation}

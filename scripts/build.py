@@ -26,7 +26,7 @@ import export_web
 from qvlib import (BUILD_DIR, PARAM_COLS, parameter_rows, design_columns, design_map, load_sources, load_vocab, read_bib, series_points,
                    sub_device_map, to_si)
 
-SRC_COLS = ["citekey", "first_author", "year", "title", "journal", "volume", "pages", "doi", "arxiv",
+SRC_COLS = ["citekey", "first_author", "last_author", "pi_lab", "year", "title", "journal", "volume", "pages", "doi", "arxiv",
             "qv_status", "qv_extracted_from", "qv_vor_checked", "tier", "human_verified", "institution",
             "key_variable", "proposal_ref", "n_devices_records", "n_measurements", "n_series"]
 # qubit_* and fab_* columns come from the device's qubit and fabrication blocks, empty where not recorded.
@@ -58,18 +58,34 @@ SUMMARY_COLS = ["citekey", "series_id", "device_id", "quantity", "statistic", "u
                 "mean_si", "max_si", "method", "tier", "status", "derived"]
 
 
-def first_author(author: str) -> str:
-    """Family name of the first author, from "Family, Given and ..." or "Given Family and ..." BibTeX author lists.
-    A stray leading "and" (a collaboration name dropped in an export) is ignored; particles such as "van" stay."""
-    names = [n.strip("{} ") for n in re.split(r"\s+and\s+", " " + author.strip()) if n.strip("{} ")]
-    a = names[0] if names else ""
+def family_name(a: str) -> str:
+    """Family name of one BibTeX author, "Family, Given" or "Given Family"; particles such as "van" or "de" stay."""
+    a = a.strip("{} ")
     if "," in a:
         return a.split(",")[0].strip()
     parts = a.split()
-    for i, w in enumerate(parts[:-1]):          # "Jasper van Schijndel" -> "van Schijndel"
+    for i, w in enumerate(parts[:-1]):          # "Jasper van Schijndel" -> "van Schijndel", "Nathalie P. de Leon" -> "de Leon"
         if w.lower() in ("van", "von", "de", "der", "den", "da", "di", "le", "la", "du", "del"):
             return " ".join(parts[i:])
     return parts[-1] if parts else ""
+
+
+def author_names(author: str) -> list[str]:
+    """The authors of a BibTeX author list, in order. A stray leading "and" (a collaboration name dropped in an export)
+    is ignored."""
+    return [n.strip("{} ") for n in re.split(r"\s+and\s+", " " + author.strip()) if n.strip("{} ")]
+
+
+def first_author(author: str) -> str:
+    """Family name of the first author."""
+    names = author_names(author)
+    return family_name(names[0]) if names else ""
+
+
+def last_author(author: str) -> str:
+    """Family name of the last author, who in this field is normally the principal investigator."""
+    names = author_names(author)
+    return family_name(names[-1]) if names else ""
 
 
 def main() -> None:
@@ -83,7 +99,10 @@ def main() -> None:
         b = bibmap.get(key, {})
         cur = s.get("curation", {})
         src_rows.append({
-            "citekey": key, "first_author": first_author(b.get("author", "")), "year": b.get("year"),
+            "citekey": key, "first_author": first_author(b.get("author", "")), "last_author": last_author(b.get("author", "")),
+            # The lab a paper comes from, shown after "et al." on the website: the record's pi_lab when a curator set it
+            # (consortium author lists, co-last authors), otherwise the last author's family name.
+            "pi_lab": s.get("pi_lab") or last_author(b.get("author", "")), "year": b.get("year"),
             "title": b.get("title"), "journal": b.get("journal"), "volume": b.get("volume"), "pages": b.get("pages"),
             "doi": b.get("doi"), "arxiv": b.get("eprint"), "qv_status": b.get("qv_status"),
             "qv_extracted_from": b.get("qv_extracted_from"), "qv_vor_checked": b.get("qv_vor_checked"),

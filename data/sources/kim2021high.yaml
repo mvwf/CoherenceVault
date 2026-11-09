@@ -1,0 +1,94 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: kim2021high
+institution: Lawrence Berkeley National Laboratory and University of California, Berkeley
+key_variable: Three-qubit iToffoli gate on fixed-frequency transmons (coherence-limited process fidelity)
+curation:
+  source_read: arXiv v3 PDF (sha 45338cf2, 12 pages, full text and supplement, Fig. 1 and Fig. S1 rendered). Re-checked by a second worker, who corrected the pump and output lines and the shielding of W1
+  source_version: arXiv:2108.10288v3
+  tier: B
+  curated_by: Claude (intake labs batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D, three transmons of an 8-qubit processor
+  freq_GHz_min: 5.254
+  freq_GHz_max: 5.491
+  n_devices: 3
+  labels: [Qc1, Qt, Qc2]
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    purcell_filter: true
+    drive_line: dedicated
+    coupler: bus_resonator
+    qubits_per_resonator: 1
+    details: Top-left three transmons of the 8-qubit processor of Hashim et al. (Ref. 1 of the supplement), with the target Qt between the two controls. Neighbors coupled by coplanar
+      stripline resonators. Each readout resonator is coupled to a shared common bus which provides multiplexed readout and Purcell protection.
+    data_location: Fig. 1a caption and Supplementary Note 1
+  notes: Readout frequencies 6.564, 6.623 and 6.679 GHz are stored in series S5. Single-shot assignment fidelities P(0|0) are 0.998, 0.997, 0.996 and P(1|1) are 0.948, 0.982, 0.981 for Qc1, Qt, Qc2. iToffoli process fidelity by cycle benchmarking is
+    98.26(2) percent for the 353 ns gate (no three-qubit gate quantity in the vocabulary). Fabrication is not described in this paper.
+measurements:
+- {device: D1, quantity: zz, value: 96, unit: kHz, statistic: single, labels: [Qc1, Qt], data_location: Methods (Device parameters), notes: Static ZZ from conditional Ramsey}
+- {device: D1, quantity: zz, value: 171, unit: kHz, statistic: single, labels: [Qt, Qc2], data_location: Methods (Device parameters), notes: Static ZZ from conditional Ramsey}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: f01, unit: GHz, statistic: single, columns: [label, value], points: [[Qc1, 5.254], [Qt, 5.331], [Qc2, 5.491]], method: text, data_location: Methods (Device parameters)}
+- {id: S2, device: D1, kind: per_device, quantity: anharmonicity, unit: MHz, statistic: single, columns: [label, value], points: [[Qc1, -277.1], [Qt, -272.1], [Qc2, -271.8]], method: text, data_location: Methods (Device parameters)}
+- {id: S3, device: D1, kind: per_device, quantity: T1, unit: us, statistic: single, columns: [label, value, err], points: [[Qc1, 70, 7], [Qt, 61, 3], [Qc2, 57, 9]], method: text, data_location: Methods (Device parameters), notes: Bare (no drive) relaxation times. Uncertainty printed in parentheses}
+- {id: S4, device: D1, kind: per_device, quantity: T2E, unit: us, statistic: single, columns: [label, value, err], points: [[Qc1, 60, 5], [Qt, 73, 9], [Qc2, 66, 9]], method: text, data_location: Methods (Device parameters), notes: Bare (no drive) Hahn echo times}
+- {id: S5, device: D1, kind: per_device, quantity: f_readout, unit: GHz, statistic: single, columns: [label, value], points: [[Qc1, 6.564], [Qt, 6.623], [Qc2, 6.679]], method: text, data_location: Methods (Device parameters)}
+pending_figures:
+- {figure: Fig. 4, what: Process fidelity of iToffoli gates versus gate duration compared with the coherence limit and the reduced coherence limit under drive}
+- {figure: Fig. S5c, what: Relaxation rate and Hahn echo dephasing rate of the control qubits versus relative iToffoli drive amplitude}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors XLD
+  base_temperature_mK: 10
+  shielding: [mu_metal, superconducting_shield, other]
+  data_location: Supplementary Note 1, Fig. S1
+  details: Magnetically shielded with Cu, Sn (stored as superconducting_shield) and mu-metal cylinders. Filter boxes on horizontal wires are read by rotating the legend glyphs, so the boxes between sample and circulator and on the pump branch are low-pass filters. The attenuators and K&L low-pass filters are at the stages drawn in Fig. S1.
+    The pump tone is 16.5 dBm at 7.42 GHz. HEMT at 4 K, TWPA at 10 mK. Boxes of Fig. S1 are read as drawn with the figure legend.
+  lines:
+  - role: drive
+    count: 3
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, details: K&L low-pass filter at the base stage}
+  - role: readout_input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: circulator}
+  - role: pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: lowpass_filter, details: Second low-pass box drawn on the horizontal pump branch inside the mu-metal TWPA enclosure}
+    - {stage: mxc, part: directional_coupler, details: Pump injection into the TWPA line}
+  - role: output
+    parts:
+    - {stage: mxc, part: lowpass_filter, details: Box drawn between the sample and the circulator in Fig. S1}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: still, part: isolator}
+    - {stage: 4K, part: lowpass_filter}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: highpass_filter, details: Drawn after the HEMT in the 300 K section before the demodulation box}

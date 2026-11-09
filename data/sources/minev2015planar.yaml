@@ -1,0 +1,429 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: minev2015planar
+institution: Yale University
+pi_lab: Schoelkopf and Devoret
+key_variable: Multilayer planar cQED with an aperture transmon patterned in a whispering-gallery resonator ring
+curation:
+  source_read: arXiv v2 PDF left in the scratch folder by the earlier worker (sha256 53731b77, 9 pages, stamp arXiv:1509.01619v2;
+    the lab library mount was not available), full text and Appendices A to E, page 2 rendered. Rechecked against the same PDF in intake labs resume 2 with page 4 (Fig. 4, Table
+    I) rendered
+  source_version: arXiv:1509.01619v2
+  tier: B
+  curated_by: Claude (intake labs batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: multilayer planar
+  base_metal: Al
+  substrate: c-plane sapphire, 430 um, double-side polished
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge_free
+  freq_GHz_min: 4.89
+  freq_GHz_max: 4.89
+  n_devices: 1
+  notes: One aperture transmon, an island in an aperture of one thin-film ring of a two-layer whispering-gallery resonator,
+    coupled to two standing modes (storage D2, readout D3). The nominal design gives EJ/EC of 44 and a maximum charge dispersion
+    of 30 kHz. The 100 um gap holds about 15 percent of the qubit energy in vacuum. CPMG lifts the coherence time above
+    T1 (Fig. A2) but the paper gives no value for it in text, so it is pending.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: other
+    readout: other
+    readout_resonator: other
+    readout_coupling: other
+    feedline_coupling: pin
+    details: Island of 0.05 by 0.5 mm in a 0.23 by 1 mm aperture in the ring, connected through one junction. Nominally
+      60 fF of island capacitance to its own ring and 5 fF to the opposite ring. Coupling to the modes is out of plane,
+      set by interference of a charge and a current (shared inductance) contribution and tunable through the angular position
+      around the ring (Fig. 3).
+    data_location: Sections II and III, Fig. 2, Fig. 3, Appendix B
+  fabrication:
+    data_location: Appendix B (Fabrication), Section II
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      details: Double-side-polished wafer holding both chip layers, diced to 15.5 by 25.4 mm. Cleaning is not stated.
+    base_film:
+      material: Al
+      deposition: other
+      base_pressure_torr: 5.0e-08
+      details: Rings and qubit metal come from the same double-angle evaporation of 20 nm and 30 nm Al in a Plassys UMS300
+        at 5e-8 Torr. Thickness per layer is listed in junction details, thickness_nm is left out.
+    patterning:
+      lithography: ebeam
+      details: 100 kV Vistec e-beam pattern generator, single lithography step for rings and qubit on a PMMA/MAA bilayer.
+        Etch or lift-off not stated explicitly.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      deposition: other
+      tool: Plassys UMS300
+      oxidation: Thermal oxidation for 6 minutes at static 100 Torr of 85 percent Ar and 15 percent O2
+      details: Double-angle, bridge-free. Junction 130 by 700 nm with a 1 um thin wire to the island (Appendix B). Evaporator
+        type is not stated, so deposition is other.
+    packaging:
+      enclosure: Aluminum sample holder with machined ledges keeping a 100 um vacuum gap between the two chips
+      enclosure_material: al
+      magnetic_shield: true
+      details: Top piece has four legs that press the chips down with indium. Aluminum and permalloy shield. Coupling through
+        two non-magnetic pins through the lid.
+- id: D2
+  type: resonator_stripline
+  architecture: multilayer planar
+  base_metal: Al
+  substrate: c-plane sapphire, 430 um, double-side polished
+  freq_GHz_min: 7.07
+  freq_GHz_max: 7.07
+  n_devices: 1
+  notes: Storage mode (perpendicular mode D-perp) of the multilayer whispering-gallery resonator. About 90 percent of the
+    cavity energy sits in the 100 um vacuum gap, and the simulated inductive participation of the sample holder is 1e-8
+    or less. Spectroscopy at mean photon number about 100 gives a 4 kHz linewidth that includes self-Kerr broadening. Cross-Kerr
+    with readout is 0.25 kHz (Fig. A3 caption, no vocabulary quantity).
+  resonator:
+    kind: other
+    feedline_coupling: pin
+    details: One of the two TEM modes of a multilayer whispering-gallery resonator made of two thin-film Al rings on separate
+      sapphire chips with a 100 um vacuum gap. Two pins through the lid couple capacitively at the thinnest and thickest
+      parts of the rings, and spatial orthogonality selects which mode couples. Type resonator_stripline is the closest
+      device type available.
+    data_location: Sections I and II, Appendix A (I/O coupling), Fig. A1
+  fabrication:
+    data_location: Appendix B (Fabrication), Section II
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      details: Double-side-polished wafer holding both chip layers, diced to 15.5 by 25.4 mm. Cleaning is not stated.
+    base_film:
+      material: Al
+      deposition: other
+      base_pressure_torr: 5.0e-08
+      details: Rings and qubit metal come from the same double-angle evaporation of 20 nm and 30 nm Al in a Plassys UMS300
+        at 5e-8 Torr. Thickness per layer is listed in junction details, thickness_nm is left out.
+    patterning:
+      lithography: ebeam
+      details: 100 kV Vistec e-beam pattern generator, single lithography step for rings and qubit on a PMMA/MAA bilayer.
+        Etch or lift-off not stated explicitly.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      deposition: other
+      tool: Plassys UMS300
+      oxidation: Thermal oxidation for 6 minutes at static 100 Torr of 85 percent Ar and 15 percent O2
+      details: Double-angle, bridge-free. Junction 130 by 700 nm with a 1 um thin wire to the island (Appendix B). Evaporator
+        type is not stated, so deposition is other.
+    packaging:
+      enclosure: Aluminum sample holder with machined ledges keeping a 100 um vacuum gap between the two chips
+      enclosure_material: al
+      magnetic_shield: true
+      details: Top piece has four legs that press the chips down with indium. Aluminum and permalloy shield. Coupling through
+        two non-magnetic pins through the lid.
+- id: D3
+  type: resonator_stripline
+  architecture: multilayer planar
+  base_metal: Al
+  substrate: c-plane sapphire, 430 um, double-side polished
+  freq_GHz_min: 7.267
+  freq_GHz_max: 7.267
+  n_devices: 1
+  notes: Readout mode (parallel mode D-par) of the same resonator, over-coupled to the amplification chain.
+  resonator:
+    kind: other
+    feedline_coupling: pin
+    details: One of the two TEM modes of a multilayer whispering-gallery resonator made of two thin-film Al rings on separate
+      sapphire chips with a 100 um vacuum gap. Two pins through the lid couple capacitively at the thinnest and thickest
+      parts of the rings, and spatial orthogonality selects which mode couples. Type resonator_stripline is the closest
+      device type available.
+    data_location: Sections I and II, Appendix A (I/O coupling), Fig. A1
+  fabrication:
+    data_location: Appendix B (Fabrication), Section II
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      details: Double-side-polished wafer holding both chip layers, diced to 15.5 by 25.4 mm. Cleaning is not stated.
+    base_film:
+      material: Al
+      deposition: other
+      base_pressure_torr: 5.0e-08
+      details: Rings and qubit metal come from the same double-angle evaporation of 20 nm and 30 nm Al in a Plassys UMS300
+        at 5e-8 Torr. Thickness per layer is listed in junction details, thickness_nm is left out.
+    patterning:
+      lithography: ebeam
+      details: 100 kV Vistec e-beam pattern generator, single lithography step for rings and qubit on a PMMA/MAA bilayer.
+        Etch or lift-off not stated explicitly.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      deposition: other
+      tool: Plassys UMS300
+      oxidation: Thermal oxidation for 6 minutes at static 100 Torr of 85 percent Ar and 15 percent O2
+      details: Double-angle, bridge-free. Junction 130 by 700 nm with a 1 um thin wire to the island (Appendix B). Evaporator
+        type is not stated, so deposition is other.
+    packaging:
+      enclosure: Aluminum sample holder with machined ledges keeping a 100 um vacuum gap between the two chips
+      enclosure_material: al
+      magnetic_shield: true
+      details: Top piece has four legs that press the chips down with indium. Aluminum and permalloy shield. Coupling through
+        two non-magnetic pins through the lid.
+measurements:
+- device: D1
+  quantity: T1
+  value: 70.0
+  unit: us
+  statistic: single
+  data_location: Fig. 4a, Table I
+  conditions:
+    temperature_mK: 15
+- device: D1
+  quantity: T2R
+  value: 8.0
+  unit: us
+  statistic: single
+  data_location: Table I, Fig. A2 inset, Section IV
+  conditions:
+    temperature_mK: 15
+  notes: Table I marks this decay as Gaussian, time constant of a Gaussian envelope.
+- device: D1
+  quantity: T2E
+  value: 20.0
+  unit: us
+  statistic: single
+  data_location: Table I, Section IV
+  conditions:
+    temperature_mK: 15
+- device: D1
+  quantity: f01
+  value: 4.89
+  unit: GHz
+  statistic: single
+  data_location: Table I, Section IV
+  notes: The nominal design frequency is 4.85 GHz.
+- device: D1
+  quantity: anharmonicity
+  value: 310.0
+  unit: MHz
+  statistic: single
+  data_location: Table I, Section IV
+  notes: Paper gives a positive magnitude. Nominal design value is 320 MHz.
+- device: D1
+  quantity: EJ
+  value: 12.0
+  unit: GHz
+  statistic: reported
+  data_location: Section II
+  notes: Nominal.
+- device: D1
+  quantity: EC
+  value: 275.0
+  unit: MHz
+  statistic: reported
+  data_location: Section II
+  notes: Nominal, from junction and geometric capacitances.
+- device: D1
+  quantity: EJ_EC
+  value: 44.0
+  unit: '1'
+  statistic: reported
+  data_location: Appendix B (Qubit design details)
+  notes: Nominal.
+- device: D1
+  quantity: P_excited
+  value: 4.0
+  unit: percent
+  statistic: bound
+  qualifier: <
+  data_location: Appendix C
+  notes: Inferred from quantum jump measurements not shown in the paper.
+- device: D2
+  quantity: f_res
+  value: 7.07
+  unit: GHz
+  statistic: single
+  data_location: Table I, Section IV
+- device: D2
+  quantity: T1
+  value: 45.0
+  unit: us
+  statistic: single
+  data_location: Fig. 4b, Table I, Section IV
+  conditions:
+    temperature_mK: 15
+    photon_number: 2.5
+  notes: From photon number parity after a displacement to mean photon number 2.5. Fig. A3 gives the same value at higher
+    photon number.
+- device: D2
+  quantity: T1
+  value: 45.0
+  unit: us
+  statistic: single
+  data_location: Fig. A3 caption, Appendix C
+  conditions:
+    temperature_mK: 15
+  notes: Dispersive ring-down at photon numbers from 10 to 200, no power dependence stated up to mean photon number 200.
+- device: D2
+  quantity: T2
+  value: 80.0
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Section IV, Table I
+  conditions:
+    temperature_mK: 15
+    photon_number: 100.0
+  notes: Approximate lower bound the paper infers from the 4 kHz linewidth, 2 over the linewidth.
+- device: D2
+  quantity: Ql
+  value: 2000000.0
+  unit: '1'
+  statistic: reported
+  data_location: Introduction
+  notes: Round total Q quoted for the storage mode in the introduction.
+- device: D2
+  quantity: Qc
+  value: 100000000.0
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Section II, Appendix A, Appendix C
+  notes: Nominal coupling Q, and a lower bound on the measured one from shortening the pins with no change in lifetime.
+- device: D2
+  quantity: two_chi
+  value: 0.25
+  unit: MHz
+  statistic: single
+  data_location: Table I, Appendix D
+  notes: Cross-Kerr with the qubit. The paper defines it through H = -chi a^dag a |e><e| (Eq. A1, D), the full shift, so
+    two_chi. Magnitude as printed.
+- device: D2
+  quantity: anharmonicity
+  value: 0.0001
+  unit: MHz
+  statistic: reported
+  data_location: Table I
+  notes: Calculated by the authors, not measured. Positive magnitude.
+- device: D3
+  quantity: f_res
+  value: 7.267
+  unit: GHz
+  statistic: single
+  data_location: Table I, Section IV
+- device: D3
+  quantity: T1
+  value: 0.42
+  unit: us
+  statistic: single
+  data_location: Table I
+  conditions:
+    temperature_mK: 15
+  notes: Over-coupled readout mode lifetime.
+- device: D3
+  quantity: kappa
+  value: 0.35
+  unit: MHz
+  statistic: single
+  data_location: Section IV
+- device: D3
+  quantity: Ql
+  value: 10000.0
+  unit: '1'
+  statistic: reported
+  data_location: Introduction
+  notes: Round over-coupled Q quoted in the introduction. It is about a factor of two below what the stated linewidth and
+    lifetime imply, so treat it as an order of magnitude.
+- device: D3
+  quantity: Qc
+  value: 18000.0
+  unit: '1'
+  statistic: reported
+  data_location: Section II, Appendix A
+  notes: Nominal coupling Q. Fig. A1 caption rounds it to 1e4.
+- device: D3
+  quantity: two_chi
+  value: 0.3
+  unit: MHz
+  statistic: single
+  data_location: Table I, Section IV
+  notes: Dispersive shift with the qubit in the Eq. A1 convention (full shift). Agrees with simulation within 10 percent.
+- device: D3
+  quantity: anharmonicity
+  value: 0.00015
+  unit: MHz
+  statistic: reported
+  data_location: Table I
+  notes: Calculated by the authors, not measured. Positive magnitude.
+setups:
+- id: W1
+  devices:
+  - D1
+  - D2
+  - D3
+  fridge: Cryoconcept DR-JT-S-200-10
+  base_temperature_mK: 15
+  shielding:
+  - magnetic_shield
+  data_location: Appendix B (Measurement setup)
+  details: Aluminum and permalloy shield. Stages are stated for the input attenuators only. Amplifier noise rise is 8 dB,
+    and NbTi coax connects the sample to the JPC. The text names the two circulators and the two low-pass filters between
+    JPC and HEMT without giving their order, so the listed order of those four parts is not from the source. Room-temperature sources are a Tektronix 5014C AWG, an Agilent E8257D
+    and Vaunix Lab Bricks, and the 50 MHz heterodyne chain uses a reference tone.
+  lines:
+  - role: input
+    label: SMA input
+    parts:
+    - stage: 4K
+      part: attenuator
+      dB: 20
+    - stage: cold_plate
+      part: attenuator
+      dB: 10
+      details: On the 0.1 K stage.
+    - stage: mxc
+      part: attenuator
+      dB: 30
+  - role: output
+    label: Output
+    parts:
+    - stage: not_stated
+      part: circulator
+      count: 2
+      model: Pamtech 4-8 GHz
+    - stage: not_stated
+      part: jpa
+      gain_dB: 21
+      details: JPC, phase preserving, bandwidth 5.6 MHz.
+    - stage: not_stated
+      part: circulator
+      count: 2
+      details: 4-8 GHz.
+    - stage: not_stated
+      part: lowpass_filter
+      cutoff_GHz: 12.0
+      model: K&L multi-section
+    - stage: not_stated
+      part: ir_filter
+      model: Eccosorb CR-110 box-type
+    - stage: not_stated
+      part: hemt
+      gain_dB: 40
+      model: Low Noise Factory
+    - stage: room_temperature
+      part: amplifier
+      gain_dB: 30
+      model: Miteq
+pending_figures:
+- figure: Fig. A2
+  what: CPMG coherence time vs number of pulses, reaching above T1
+- figure: Fig. 3d
+  what: Simulated qubit-resonator coupling g vs angular position around the ring
+- figure: Fig. A1b
+  what: Simulated coupling Qc vs pin depth
+- figure: Fig. A3
+  what: Storage photon number decay

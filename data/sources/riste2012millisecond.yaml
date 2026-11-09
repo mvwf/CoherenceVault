@@ -1,0 +1,186 @@
+# Q-Vault source record. Written by an intake worker from arXiv:1212.5459v1.
+citekey: riste2012millisecond
+institution: Delft University of Technology
+key_variable: Real-time charge-parity (quasiparticle tunneling) detection with a 3D transmon, versus fridge temperature
+curation:
+  source_read: arXiv v1 PDF (sha 80328ebd), full text, Methods and Supplementary Methods (appended), figures rendered
+  source_version: arXiv:1212.5459v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire
+  freq_GHz_min: 4.387
+  freq_GHz_max: 4.387
+  n_devices: 1
+  notes: One single-junction transmon with EJ/EC of 25, chosen so that the two charge parities give a small but resolvable
+    split of the qubit frequency. It sits in a copper 3D cavity. The device and setup follow the authors' earlier
+    papers (their Refs. 10 and 11), changed here by swapping the Al cavity for a Cu one, better thermal anchoring and
+    added low-pass filters on both cavity ports. The junction stack is not spelled out in the paper (pads labelled Al in Fig. 2e and
+    the Al gap used in the text), so junction_stack is left out. Fig. 2e shows a qubit of the same geometry,
+    not this exact chip. The parity switching time, the QP-induced and non-QP relaxation times, the excitation rate
+    and the QP density have no vocabulary entry and are not stored, see the curation flags.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    flux_bias: none
+    regime: transmon, EJ/EC 25, residual charge dispersion up to 0.04 percent of f01
+    details: Two Al pads joined by a single junction (Fig. 2e, 500 um scale bar). The qubit couples to the fundamental
+      mode of a copper cavity at 6.551 GHz. Readout is homodyne with a 400 ns pulse near the cavity frequency, with a
+      JPA. Feedback reset by a home-built CPLD controller (Altera MAX V) applies a 32 ns Gaussian pi pulse 2 us after
+      the readout. Cavity input and output ports each carry a K&L low-pass filter. Readout port taken as transmission
+      because filters are named on an input and an output port of the cavity.
+    data_location: Main text p. 1, Fig. 2e, Methods (Device parameters, Experimental setup), Supplementary Methods (Experimental setup)
+  fabrication:
+    data_location: Fig. 2e, Methods (Device parameters), Supplementary Methods (Experimental setup, Slow frequency fluctuations)
+    substrate:
+      material: sapphire
+      details: Sapphire named only where the authors attribute slow frequency drift to background charges on the substrate.
+    base_film:
+      material: Al
+      details: Pads labelled Al in Fig. 2e. No deposition details in this paper, the device follows the authors' earlier work.
+    junction:
+      details: Single Josephson junction with a room-temperature normal resistance of 15.2 kOhm, from which the authors
+        estimate an Al gap of 170 ueV. No process given.
+    packaging:
+      enclosure: Copper 3D cavity (replacing the Al cavity of the earlier experiments), low-pass filters on input and output ports
+      enclosure_material: cu
+measurements:
+- device: D1
+  quantity: T1
+  value: 0.14
+  unit: ms
+  statistic: reported
+  data_location: Main text p. 3 (T1 = 1/Gamma10)
+  conditions: {temperature_mK: 20, freq_GHz: 4.387}
+  notes: Overall relaxation time measured from the equilibration time after a pi pulse (Methods, Eq. 3).
+- device: D1
+  quantity: T2R
+  value: 10
+  unit: us
+  statistic: min
+  data_location: Methods (Device parameters)
+  notes: Ramsey T2* stated as a range of 10 to 25 us, limited by background charge fluctuations. The Supplement says the
+    maximum of about 20 to 25 us occurs at the charge sweet spot (largest parity splitting).
+- device: D1
+  quantity: T2R
+  value: 25
+  unit: us
+  statistic: max
+  data_location: Methods (Device parameters); Supplementary Methods (Slow frequency fluctuations)
+  notes: Upper end of the stated T2* range, reached near the charge sweet spot.
+- device: D1
+  quantity: T1_purcell
+  value: 240
+  unit: us
+  statistic: reported
+  data_location: Methods (Device parameters)
+  notes: Simple Purcell estimate by the authors including only the fundamental cavity mode.
+- device: D1
+  quantity: f01
+  value: 4.387
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 1 and Fig. 1 caption
+  notes: Average of the two parity-split transition frequencies.
+- device: D1
+  quantity: EJ
+  value: 8.442
+  unit: GHz
+  statistic: reported
+  data_location: Methods (Device parameters)
+- device: D1
+  quantity: EC
+  value: 0.334
+  unit: GHz
+  statistic: reported
+  data_location: Methods (Device parameters)
+- device: D1
+  quantity: EJ_EC
+  value: 25
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 1
+- device: D1
+  quantity: Rn
+  value: 15.2
+  unit: kOhm
+  statistic: single
+  data_location: Methods (Device parameters)
+  notes: Room-temperature normal resistance of the qubit's single junction.
+- device: D1
+  quantity: f_readout
+  value: 6.551
+  unit: GHz
+  statistic: reported
+  data_location: Methods (Device parameters)
+  notes: Fundamental mode of the copper cavity.
+- device: D1
+  quantity: kappa
+  value: 720
+  unit: kHz
+  statistic: reported
+  data_location: Methods (Device parameters)
+- device: D1
+  quantity: g_qr
+  value: 66
+  unit: MHz
+  statistic: reported
+  data_location: Methods (Device parameters)
+- device: D1
+  quantity: two_chi
+  value: -1.0
+  unit: MHz
+  statistic: reported
+  data_location: Methods (Device parameters)
+  notes: Stated as 2chi/2pi with a negative sign.
+- device: D1
+  quantity: T_eff
+  value: 55
+  unit: mK
+  statistic: reported
+  data_location: Supplementary Methods (Experimental setup)
+  notes: Transmon temperature after the cavity, anchoring and filter changes, down from 127 mK in the earlier configuration
+    (not stored, a different setup).
+- device: D1
+  quantity: P_excited
+  value: 2
+  unit: percent
+  qualifier: '~'
+  statistic: reported
+  data_location: Supplementary Methods (Experimental setup)
+  notes: Total steady-state excitation after the setup changes, down from about 16 percent before (not stored).
+setups:
+- id: W1
+  devices: [D1]
+  fridge: cryogen-free dilution refrigerator (pulse tube)
+  data_location: Supplementary Methods (Experimental setup), Fig. S2 caption, Methods (Experimental setup)
+  details: Only described in words, no wiring figure. Setup otherwise as in the authors' earlier papers. Stages of the
+    filters and the JPA are not given. Fridge temperature during the main data is 20 mK.
+  lines:
+  - role: input
+    label: cavity input
+    parts:
+    - {stage: not_stated, part: lowpass_filter, model: K&L Microwave 6L250-8000/T18000-O/O}
+  - role: output
+    label: cavity output
+    parts:
+    - {stage: not_stated, part: lowpass_filter, model: K&L Microwave 6L250-8000/T18000-O/O}
+    - {stage: not_stated, part: jpa}
+pending_figures:
+- {figure: Fig. 4c, what: "QP tunneling times 1/Gamma00eo, 1/Gamma11eo and 1/Gamma_rts versus fridge temperature 20 to 170 mK"}
+- {figure: Fig. 4d, what: T1 = 1/Gamma10 and QP-induced and non-QP relaxation times versus fridge temperature 20 to 170 mK}
+- {figure: Fig. S4a, what: T2* versus parity frequency splitting Delta f (scatter)}
+- {figure: Fig. 1c, what: Parity-split qubit frequencies fe and fo versus time over repeated Ramsey experiments}

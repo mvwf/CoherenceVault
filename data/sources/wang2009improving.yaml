@@ -1,0 +1,173 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wang2009improving
+institution: University of California, Santa Barbara
+key_variable: CPW resonator metal (MBE Re vs sputtered Al), gap width, layout geometry and cooling field, compared by low-power
+  Q and qubit-measured single-photon T1
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 10c83c1d, 5 pages, stamp arXiv:0909.0547v1), full text,
+    supplementary material and Table I (rendered)
+  source_version: arXiv:0909.0547v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Re
+  freq_GHz_min: 6.3
+  freq_GHz_max: 7.0
+  n_devices: 8
+  notes: Rhenium half-wave (loop, zigzag, wrap; about 8.8 mm of line) and quarter-wave (straight) CPW resonators, the Re
+    rows of Table I. Fits of Q against voltage (Fig. 3c) split the loss into a power-independent Q0 and a TLS part QTLS that
+    grows with gap width; Re TLS loss is about three times lower than Al, which the authors assign to the metal surface
+    oxide (a 3 nm oxide with loss tangent about 0.01 explains the Al TLS loss). Simulations put about 2000 ppm of the energy
+    in the substrate surface and 600 ppm in the metal surface (3 nm, permittivity 10). Trapped vortices lower Q unless the
+    cooling field is tuned (Fig. 4), and all data were taken at the optimum field. Low-power Q agrees with qubit-measured
+    single-photon T1 when resonators and qubit devices share a wafer.
+  sub_devices:
+  - label: L2-loop-wc5-wg2
+    attributes: {geometry: 'half-wave loop, wc 5 um, wg 2 um', resonator_kind: cpw_half_wave, mode_freq_GHz: 6.3}
+  - label: L2-zigzag-wc5-wg2
+    attributes: {geometry: 'half-wave zigzag, wc 5 um, wg 2 um', resonator_kind: cpw_half_wave, mode_freq_GHz: 6.6}
+  - label: L2-wrap-wc5-wg2
+    attributes: {geometry: 'half-wave wrap, wc 5 um, wg 2 um', resonator_kind: cpw_half_wave, mode_freq_GHz: 6.6}
+  - label: L2-zigzag-wc10-wg4
+    attributes: {geometry: 'half-wave zigzag, wc 10 um, wg 4 um', resonator_kind: cpw_half_wave, mode_freq_GHz: 6.8}
+  - label: L4-straight-wc5-wg2
+    attributes: {geometry: 'quarter-wave straight, wc 5 um, wg 2 um', resonator_kind: cpw_quarter_wave, mode_freq_GHz: 6.8}
+  - label: L4-straight-wc8-wg3.2
+    attributes: {geometry: 'quarter-wave straight, wc 8 um, wg 3.2 um', resonator_kind: cpw_quarter_wave, mode_freq_GHz: 6.9}
+  - label: L4-straight-wc16-wg6.4
+    attributes: {geometry: 'quarter-wave straight, wc 16 um, wg 6.4 um', resonator_kind: cpw_quarter_wave, mode_freq_GHz: 7.0}
+  - label: L4-straight-wc16-wg12
+    attributes: {geometry: 'quarter-wave straight, wc 16 um, wg 12 um', resonator_kind: cpw_quarter_wave, mode_freq_GHz: 7.0}
+  resonator:
+    feedline_coupling: capacitive
+    port: inline_transmission
+    details: Two-port transmission measurement; twin resonators on the same wafer couple to a phase qubit for T1. Widths chosen
+      for 50 Ohm except the wg 12 um resonator. Kind varies by sub-device (resonator_kind attribute).
+    data_location: Fig. 1, Table I
+  fabrication:
+    data_location: Main text p. 1, Table I caption
+    facility: UCSB Nanofabrication Facility
+    base_film:
+      material: Re
+      deposition: ebeam_evaporation
+      deposition_temp_C: 850
+      vendor_or_tool: Molecular beam epitaxy system
+      details: Electron-beam evaporated in an MBE system at 850 C substrate temperature, 110 to 130 nm.
+    patterning:
+      etch: dry_fluorine
+      details: SF6/O2 reactive ion etch, as part of a multilayer qubit process.
+    notes: Film thickness is given as 110 to 130 nm for all films. Substrate not stated.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  freq_GHz_min: 6.7
+  freq_GHz_max: 7.1
+  n_devices: 6
+  notes: Sputtered Al half-wave and quarter-wave CPW resonators, the Al rows of Table I, with systematically lower Q than Re
+    (Fig. 3b). No qubit-measured T1 for the Al resonators.
+  sub_devices:
+  - label: L2-loop-wc5-wg2
+    attributes: {geometry: 'half-wave loop, wc 5 um, wg 2 um', resonator_kind: cpw_half_wave, mode_freq_GHz: 6.7}
+  - label: L2-wrap-wc5-wg2
+    attributes: {geometry: 'half-wave wrap, wc 5 um, wg 2 um', resonator_kind: cpw_half_wave, mode_freq_GHz: 7.0}
+  - label: L2-zigzag-wc10-wg4
+    attributes: {geometry: 'half-wave zigzag, wc 10 um, wg 4 um', resonator_kind: cpw_half_wave, mode_freq_GHz: 7.1}
+  - label: L4-straight-wc5-wg2
+    attributes: {geometry: 'quarter-wave straight, wc 5 um, wg 2 um', resonator_kind: cpw_quarter_wave, mode_freq_GHz: 7.0}
+  - label: L4-straight-wc8-wg3.2
+    attributes: {geometry: 'quarter-wave straight, wc 8 um, wg 3.2 um', resonator_kind: cpw_quarter_wave, mode_freq_GHz: 7.0}
+  - label: L4-straight-wc16-wg6.4
+    attributes: {geometry: 'quarter-wave straight, wc 16 um, wg 6.4 um', resonator_kind: cpw_quarter_wave, mode_freq_GHz: 7.1}
+  resonator:
+    feedline_coupling: capacitive
+    port: inline_transmission
+    details: Same layouts as D1; kind varies by sub-device.
+    data_location: Fig. 1, Table I
+  fabrication:
+    data_location: Main text p. 1, Table I caption
+    facility: UCSB Nanofabrication Facility
+    base_film:
+      material: Al
+      deposition: sputter
+      details: Film thickness 110 to 130 nm.
+    patterning:
+      etch: dry_chlorine
+      details: Cl2/BCl3 reactive ion etch.
+    notes: Substrate not stated.
+measurements:
+- device: D1
+  quantity: Ql
+  value: 330000
+  unit: '1'
+  statistic: max
+  labels: [L4-straight-wc16-wg6.4]
+  data_location: Table I
+  notes: Highest low-power measured Q in the table; the abstract-level text quotes 200,000 to 400,000 for optimized resonators.
+- device: D1
+  quantity: T1
+  value: 6.4
+  unit: us
+  statistic: max
+  labels: [L4-straight-wc16-wg12]
+  data_location: Table I
+  conditions: {photon_number: 1}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points: [[L2-loop-wc5-wg2, 6.3], [L2-zigzag-wc5-wg2, 6.6], [L2-wrap-wc5-wg2, 6.6], [L2-zigzag-wc10-wg4, 6.8], [L4-straight-wc5-wg2, 6.8], [L4-straight-wc8-wg3.2, 6.9], [L4-straight-wc16-wg6.4, 7.0], [L4-straight-wc16-wg12, 7.0]]
+  method: table
+  data_location: Table I
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Ql
+  unit: '1'
+  columns: [label, value]
+  points: [[L2-loop-wc5-wg2, 100000], [L2-zigzag-wc5-wg2, 40000], [L2-wrap-wc5-wg2, 90000], [L2-zigzag-wc10-wg4, 200000], [L4-straight-wc5-wg2, 150000], [L4-straight-wc8-wg3.2, 210000], [L4-straight-wc16-wg6.4, 330000], [L4-straight-wc16-wg12, 230000]]
+  method: table
+  data_location: Table I
+  notes: Measured (loaded) Q at low power from two-port transmission, with the coupling Q (estimated about 400k for half-wave, about 1M for quarter-wave) not subtracted; the table prints Q in thousands. Measured after optimizing the cooling field.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [[L2-loop-wc5-wg2, 2.0], [L2-zigzag-wc5-wg2, 1.0], [L2-wrap-wc5-wg2, 3.5], [L2-zigzag-wc10-wg4, 5.1], [L4-straight-wc16-wg12, 6.4]]
+  method: table
+  data_location: Table I
+  conditions: {photon_number: 1}
+  notes: Single-photon decay time from qubit-resonator swap experiments on twin resonators coupled to phase qubits.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points: [[L2-loop-wc5-wg2, 6.7], [L2-wrap-wc5-wg2, 7.0], [L2-zigzag-wc10-wg4, 7.1], [L4-straight-wc5-wg2, 7.0], [L4-straight-wc8-wg3.2, 7.0], [L4-straight-wc16-wg6.4, 7.1]]
+  method: table
+  data_location: Table I
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: Ql
+  unit: '1'
+  columns: [label, value]
+  points: [[L2-loop-wc5-wg2, 60000], [L2-wrap-wc5-wg2, 60000], [L2-zigzag-wc10-wg4, 110000], [L4-straight-wc5-wg2, 72000], [L4-straight-wc8-wg3.2, 110000], [L4-straight-wc16-wg6.4, 170000]]
+  method: table
+  data_location: Table I
+  notes: Measured (loaded) Q at low power from two-port transmission, with the coupling Q (estimated about 400k for half-wave, about 1M for quarter-wave) not subtracted; the table prints Q in thousands. Measured after optimizing the cooling field.
+pending_figures:
+- {figure: Fig. 2, what: Q and fractional frequency shift against temperature for Re quarter-wave resonators}
+- {figure: Fig. 3, what: Q against rms voltage for Re and Al resonators and fitted Q0 and QTLS against gap width}
+- {figure: Fig. 4, what: Normalized Q and qubit-measured T1 against cooling field}

@@ -1,0 +1,244 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: sun2013tracking
+institution: Yale University
+key_variable: Repeated QND parity measurement of a 3D storage cavity with a transmon ancilla (photon-jump tracking)
+curation:
+  source_read: arXiv v1 full text and supplement (20 pages, Fig. 1 and Supplement Fig. 1 rendered), copy downloaded from arxiv.org
+  source_version: arXiv:1311.2534v1
+  tier: B
+  curated_by: Claude (intake labs batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D (transmon in a trench, coupled to a storage and a readout waveguide cavity)
+  base_metal: Al
+  substrate: c-plane sapphire
+  freq_GHz_min: 5.938
+  freq_GHz_max: 5.938
+  n_devices: 1
+  labels: [Q]
+  notes: One transmon used as a parity ancilla. T1 and T2 Ramsey are stated once in the main text and again in the supplement
+    with no statistic, and the paper does not state a Hahn echo time. Parity statistics are outside the coherence scope and are
+    not stored, such as the 80 percent single parity readout fidelity, the 99.8 percent QND probability per parity measurement,
+    and the fraction of jumps detected. A second-order correction to the storage dispersive shift of 1.9 +/- 0.1 kHz is given
+    by the Fig. S2 fit, with no vocabulary entry for chi prime, and is not stored.
+  qubit:
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: readout_cavity_port
+    readout_cavities: 1
+    details: A single transmon in a trench machined between two waveguide cavities. The higher-frequency cavity is used only for
+      fast readout, and the lower-frequency one stores the photon states. Fig. S1 shows coax couplers, with the qubit drive sharing
+      the readout cavity input line and the storage cavity driven on its own separate line. The qubit is read out by a
+      double-pumped Josephson bifurcation amplifier with about 20 readout photons.
+    data_location: Fig. 1a and caption, main text p. 2, Supplement Sec. A and Fig. 1 (circuit fields)
+  fabrication:
+    data_location: Supplement Sec. A
+    substrate:
+      material: sapphire
+      orientation: c-plane
+    base_film:
+      material: Al
+    junction:
+      lithography: ebeam
+      method: double_angle
+      details: Double-angle evaporation of aluminum after a single electron-beam lithography step. The paper does not give
+        film thicknesses or the oxidation recipe.
+    packaging:
+      enclosure: Trench in the Al 6061 alloy block between the two waveguide cavities
+      enclosure_material: al
+- id: D2
+  type: cavity_3d
+  architecture: 3D waveguide cavities (storage and readout) in one Al 6061 assembly
+  base_metal: Al (alloy 6061)
+  freq_GHz_min: 7.216
+  freq_GHz_max: 8.174
+  n_devices: 2
+  notes: Two waveguide cavities. The storage lifetime is 55 us from a global fit to the free evolution of the parity of coherent
+    states, and 49 us when the parity is measured every 1 us. A background photon population of 0.02 in the storage cavity
+    is inferred from the n = 1 number-split peak with no displacement (Fig. S2), and no vocabulary entry fits it.
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Waveguide cavities with coax couplers (Fig. S1). The storage cavity has one drive line terminated by 50 Ohm on the
+      far side of the cavity, and the readout cavity output goes through a circulator to the JBA.
+    data_location: Fig. 1a, Supplement Fig. 1 (circuit fields)
+  fabrication:
+    data_location: Supplement Sec. A
+    base_film:
+      material: Al
+      details: Both cavities made of aluminum alloy 6061.
+    packaging:
+      enclosure_material: al
+  sub_devices:
+  - {label: storage, attributes: {mode_freq_GHz: 7.216}, notes: 'Storage cavity holding the photon states'}
+  - {label: readout, attributes: {mode_freq_GHz: 8.174}, notes: 'Readout cavity'}
+measurements:
+- device: D1
+  quantity: T1
+  value: 8
+  unit: us
+  statistic: reported
+  data_location: Main text p. 2, Supplement Sec. A
+  labels: [Q]
+  conditions: {temperature_mK: 10}
+  notes: The supplement states the fridge base temperature as about 10 mK.
+- device: D1
+  quantity: T2R
+  value: 5
+  unit: us
+  statistic: reported
+  data_location: Main text p. 2, Supplement Sec. A
+  labels: [Q]
+  conditions: {temperature_mK: 10}
+- device: D1
+  quantity: f01
+  value: 5.938
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 2, Supplement Sec. A
+  labels: [Q]
+- device: D1
+  quantity: anharmonicity
+  value: -240
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Sec. A
+  labels: [Q]
+  notes: The paper defines alpha_q as (omega_ge minus omega_ef) and gives 240 MHz, so the f12 minus f01 value stored here is negative.
+- device: D1
+  quantity: f_readout
+  value: 8.174
+  unit: GHz
+  statistic: reported
+  data_location: Fig. 1a caption, main text p. 2
+  labels: [Q]
+- device: D1
+  quantity: two_chi
+  value: 1.789
+  unit: MHz
+  statistic: reported
+  uncertainty: 0.002
+  data_location: Main text p. 2 and Supplement Fig. 2 caption
+  labels: [Q]
+  notes: Qubit-state dependent shift of the storage cavity. The Hamiltonian is written with minus chi_qs |e><e| a-dagger a, so
+    the paper's chi is the full shift and is stored as two_chi with the positive magnitude the paper gives. The uncertainty is from
+    the second-order polynomial fit in Fig. S2.
+- device: D1
+  quantity: two_chi
+  value: 0.930
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Sec. A
+  labels: [Q]
+  notes: Same convention as the storage cavity (state-dependent frequency shift between the qubit and the readout cavity).
+- device: D1
+  quantity: P_excited
+  value: 11
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplement Sec. A
+  labels: [Q]
+  notes: At the lowest base temperature the qubit is about 86 percent in g, about 11 percent in e and about 3 percent in higher states (called f).
+- device: D2
+  quantity: T1
+  value: 55
+  unit: us
+  statistic: fit_parameter
+  data_location: Fig. 1a caption, main text p. 2, Supplement Fig. 3 caption
+  labels: [storage]
+  conditions: {temperature_mK: 10}
+  notes: Photon lifetime tau_0 of the storage cavity from a global fit to the free evolution of parity of coherent states.
+- device: D2
+  quantity: T1
+  value: 49
+  unit: us
+  statistic: fit_parameter
+  data_location: Fig. 4 caption, Supplement Sec. C
+  labels: [storage]
+  notes: Total parity decay time tau_tot of the storage cavity from the global fit of Fig. 4, under repeated parity measurements
+    with a 1 us repetition interval. Not an intrinsic free lifetime.
+- device: D2
+  quantity: T1
+  value: 52
+  unit: us
+  statistic: reported
+  data_location: Supplement Sec. D, end
+  labels: [storage]
+  notes: The supplement gives 52 us as the lifetime of a single-photon Fock state in the storage cavity, without saying how it was measured.
+- device: D2
+  quantity: T1
+  value: 30
+  unit: ns
+  statistic: reported
+  data_location: Fig. 1a caption, main text p. 2
+  labels: [readout]
+- device: D2
+  quantity: f_res
+  value: 7.216
+  unit: GHz
+  statistic: reported
+  data_location: Fig. 1a caption, main text p. 2
+  labels: [storage]
+- device: D2
+  quantity: f_res
+  value: 8.174
+  unit: GHz
+  statistic: reported
+  data_location: Fig. 1a caption, main text p. 2
+  labels: [readout]
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Cryogen-free dilution refrigerator, make not stated
+  base_temperature_mK: 10
+  data_location: Supplement Sec. A and Supplement Fig. 1
+  details: Storage cavity and readout cavity have separate input lines, and qubit pulses share the readout cavity input line
+    (combined at room temperature through a switch). Fig. S1 prints the 4 K attenuator value only once (20 dB, on the storage
+    line), so the other 4 K attenuators are listed without a value. Each input line also has a second coax with a 4 K attenuator
+    leading to a room-temperature ground, drawn into the far port of the directional coupler, and these terminations are not listed.
+    The readout cavity output goes through a circulator, a directional coupler that brings in the JBA pump (20 dB), a second
+    circulator at the JBA port, and three isolators before the HEMT at 4 K (noise temperature 5 K), then a room-temperature
+    mixer to 50 MHz digitized at 1 GS/s. The directional coupler for the JBA pump line and its 10 dB attenuator at base temperature
+    follow the figure. Parts at the 10 mK stage are assigned to the mxc stage.
+  lines:
+  - role: drive
+    label: Storage
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: input
+    label: Qubit and Readout
+    parts:
+    - {stage: 4K, part: attenuator}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: pump
+    label: JBA pump
+    parts:
+    - {stage: 4K, part: attenuator}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Brings in the JBA pump}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa, details: Josephson bifurcation amplifier in double-pumped mode}
+    - {stage: mxc, part: isolator, count: 3}
+    - {stage: 4K, part: hemt, details: Noise temperature 5 K}
+pending_figures:
+- {figure: Fig. 4, what: Ensemble averaged parity vs time under repeated parity measurement, for displacements 0.3 to 2.0}
+- {figure: Fig. 4 inset, what: Total parity decay time tau_tot vs parity repetition interval 1 to 5 us}
+- {figure: Supplement Fig. 3, what: Free parity evolution of coherent states vs time for displacements 0.3 to 2.0}
+- {figure: Supplement Fig. 2, what: Photon number probabilities vs displacement and number-split qubit spectroscopy}
+- {figure: Supplement Fig. 5, what: Qubit and parity readout histograms and conditional probabilities}
+- {figure: Supplement Fig. 9, what: Histograms of the number of detected photon jumps for even and odd cats at three displacements}

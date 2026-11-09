@@ -1,0 +1,125 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: chu2017quantum
+institution: Yale University
+key_variable: Flux-tunable 3D transmon strongly coupled through an AlN piezoelectric disk to bulk acoustic phonon modes of its sapphire substrate
+curation:
+  source_read: arXiv:1703.00342v1 PDF (sha 92ad6b3a), main text and Supplementary Information, Fig. 1 rendered and
+    checked, simulation sections (Secs. 4 and 5) read for what is measured and what is simulated, downloaded from arXiv
+    (lab library not reachable and holds no copy)
+  source_version: arXiv:1703.00342v1
+  tier: B
+  curated_by: Claude (intake pass, intake labs batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 1
+  notes: Frequency-tunable aluminum transmon whose one electrode covers an AlN transducer disk (about 900 nm thick and
+    200 um in diameter) on 420 um thick sapphire. The ground state population of the qubit is 92 percent as measured and 98
+    percent after a swap with the phonon, stated in the main text as populations, so no excited-state population is stored.
+    Coupling to the l = 503, m = 0 phonon mode is g = 260 +- 10 kHz (Fig. 2 simulation fit) against a predicted 300 kHz.
+    Cooperativity is 260 by the authors. Neither has a vocabulary quantity. The AlN loss tangent of about 1e-3 and the 1
+    ms qubit limit are from a cited reference and the authors' extrapolation, not measured here.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    flux_bias: global_coil
+    details: Standard 3D transmon geometry with an AlN disk under one electrode of the antenna. Readout is dispersive through
+      a copper rectangular cavity. The SQUID loop is tuned by coils attached outside the cavity, and qubit-phonon interaction
+      is switched with a Stark shift drive detuned 100 MHz from the cavity.
+    data_location: Main text p. 7 and 8, Fig. 1
+  fabrication:
+    data_location: Supplementary Information Sec. 1, Fig. S1, main text p. 4 and 7
+    facility: Yale SEAS cleanroom and Yale Institute for Nanoscience and Quantum Engineering (named in Acknowledgements)
+    substrate:
+      material: sapphire
+      thickness_um: 420
+      grade: double side polished 2 inch sapphire carrying 1 um of c-axis AlN, MTI Corporation part AN-AT-50-U-1000-C2-US
+      details: The AlN film has 0.78 nm RMS roughness and a (002) XRD peak FWHM below 20 arcsec (Fig. S1). AlN is patterned
+        into disks with a 300 nm e-beam Cr hard mask by liftoff, then an ICP RIE in an Oxford 100 etcher with Cl2/BCl3/Ar.
+        The text gives 4/26/10 sccm and Fig. S1 gives 25.2/9.1/6.0 sccm, so the recipe conflicts. RF 70 W, ICP 350 W, 8
+        mTorr. Cr is removed with Cr-7 and the AlN is thinned to about 900 nm with the same etch, slightly over-etched so
+        no AlN remains elsewhere, which also etches the sapphire slightly.
+    base_film:
+      material: Al
+      details: Deposited in the same Dolan bridge evaporation as the junction, and covers the edges of the AlN disk so the
+        disk top connects to the electrode.
+    patterning:
+      lithography: ebeam
+      details: Pattern aligned to Cr markers.
+    junction:
+      method: dolan
+      lithography: ebeam
+      details: Standard e-beam and Dolan bridge evaporation, the parameters are not given.
+    packaging:
+      enclosure: Copper rectangular 3D cavity at 9.16 GHz with external flux tuning coils
+      enclosure_material: cu
+- id: D2
+  type: other
+  architecture: High-overtone bulk acoustic wave resonator (HBAR), phonon mode l = 503, m = 0 of the sapphire substrate
+  substrate: sapphire
+  n_devices: 1
+  notes: Longitudinal Fabry-Perot phonon modes of the 420 um sapphire chip, coupled to the qubit through the AlN transducer.
+    The free spectral range is 13.2 MHz. Simulated single-phonon decay (about 4 us for T1 and 7 us for T2, Fig. S6) is a
+    diffraction estimate, not measured, and is not stored. The measured T1 fit also needs a decaying sinusoid at 340 +- 10
+    kHz, which the authors assign to the frequency difference between transverse modes m = 0 and m = 1.
+  fabrication:
+    data_location: Main text p. 4, Fig. 1
+    substrate:
+      material: sapphire
+      thickness_um: 420
+      details: The phonon resonator is the substrate itself, its surfaces forming the mirrors. See D1 for the AlN transducer process.
+measurements:
+- device: D1
+  quantity: T1
+  value: 6
+  unit: us
+  statistic: reported
+  data_location: Main text p. 8
+  notes: Qubit energy relaxation far from the anticrossing with a phonon mode, in the same frequency region as Fig. 2c.
+- device: D1
+  quantity: f_readout
+  value: 9.16
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 7
+  notes: Frequency of the copper 3D cavity.
+- device: D2
+  quantity: T1
+  value: 17
+  uncertainty: 1
+  unit: us
+  statistic: fit_parameter
+  data_location: Main text p. 10, Fig. 4a
+  notes: Decay of the n = 1 phonon Fock state prepared and read with swap operations. Exponential plus decaying sinusoid fit.
+- device: D2
+  quantity: T2R
+  value: 27
+  uncertainty: 1
+  unit: us
+  statistic: fit_parameter
+  data_location: Main text p. 10, Fig. 4b
+  notes: Phonon coherence from a modified Ramsey sequence with an artificial detuning.
+- device: D2
+  quantity: f_res
+  value: 6.65
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 5
+  notes: Frequency of the l = 503, m = 0 phonon mode, given in the main text where the simplified model of the HBAR modes is
+    introduced. The Fig. 2 caption says the l = 503 anticrossing is the one used for Figs. 2 to 4, so this is the mode of the
+    phonon T1 and T2 values.
+pending_figures:
+- {figure: Fig. 2c, what: Qubit T1 and vacuum Rabi oscillations versus qubit frequency near the l = 503 anticrossing}
+- {figure: Fig. 3b, what: Rabi measurement of the g-e and e-f populations for the qubit ground state with and without a phonon swap}
+- {figure: Fig. 4, what: Phonon T1 and T2 traces with fits (fit values stored)}
+- {figure: Fig. S2, what: Spectroscopy and T1 near the l = 429 mode and mode frequency versus longitudinal mode number}
+- {figure: Fig. S3c, what: Effective phonon T1 versus Stark pulse amplitude}

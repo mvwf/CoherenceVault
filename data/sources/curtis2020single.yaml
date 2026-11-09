@@ -1,0 +1,84 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: curtis2020single
+institution: Yale University
+key_variable: Single-shot bitwise photon-number-resolving detection of a coaxial cavity mode with a transmon ancilla and hidden-Markov error mitigation
+curation:
+  source_read: arXiv:2010.04817v3 PDF (sha 91fba691), main text and Appendices A-G (15 pages), Tables I and II checked,
+    downloaded from arXiv (lab library not reachable)
+  source_version: arXiv:2010.04817v3
+  tier: B
+  curated_by: Claude (intake pass, intake labs resume 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D (ancilla transmon dispersively coupled to a storage cavity and a readout resonator)
+  n_devices: 1
+  notes: The paper states that the device is the same as in Elder et al. (elder2019high) and Reinhold et al., with similar
+    parameters unless noted, so this record may describe the same hardware as elder2019high. The ancilla maps each bit of
+    the storage photon number with a 1200 ns optimal-control pulse, and each bit measurement including readout and reset
+    takes about 2.9 us. Table I gives per-bit ancilla misassignment rates of the combined map and readout (epsilon_g 0.011
+    to 0.019, epsilon_e 0.026 to 0.035), which are not plain readout errors and are not stored. The detector results (Fock
+    state error reduced from 13.5 to 1.1 percent by error mitigation) are outside the coherence scope.
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    details: Ancilla transmon read out dispersively through a readout resonator (Eq. 1), with dynamic reset by feedback. The
+      resonator geometry and the package are not described in this paper.
+    data_location: Main text Sec. II.B (Eq. 1)
+  fabrication:
+    data_location: Main text Sec. II.B
+    notes: Fabrication not described. The device is said to be the one of refs. 51 and 52.
+- id: D2
+  type: cavity_3d
+  architecture: 3D storage cavity whose photon number is measured
+  n_devices: 1
+  notes: Storage mode with decay rate kappa, 1/kappa about 1 ms. The per-bit single-photon loss probabilities kappa t of
+    Table I (about 0.003 to 0.004) are model parameters derived from the decay rate and are not stored. The cavity geometry
+    is not stated here, the same device in elder2019high is a lambda/4 coaxial cavity.
+  fabrication:
+    data_location: Main text Sec. II.B
+    notes: Not described.
+measurements:
+- device: D1
+  quantity: T1
+  value: 25
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text Sec. II.C
+- device: D1
+  quantity: anharmonicity
+  value: -132
+  unit: MHz
+  statistic: reported
+  data_location: Table II (alpha/2pi), Eq. D1
+  notes: Table II prints 132 MHz, and Eq. D1 writes the term as minus alpha/2 a-dagger a-dagger a a, so it is stored negative
+    in the f12 minus f01 convention. These are the parameters used for the optimal-control pulses.
+- device: D2
+  quantity: T1
+  value: 1
+  unit: ms
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text Sec. II.C, Table I caption
+- device: D2
+  quantity: two_chi
+  value: 885
+  unit: kHz
+  statistic: reported
+  data_location: Table II (chi_s sigma/2pi), Eq. 1
+  notes: Eq. 1 writes the interaction as minus chi/2 s-dagger s sigma_z, so chi is the full g to e shift. The printed
+    positive value is kept. The second-order shift chi' = 3.67 kHz has no vocabulary quantity.
+- device: D2
+  quantity: anharmonicity
+  value: -0.00259
+  unit: MHz
+  statistic: reported
+  data_location: Table II (K/2pi), Eq. D1
+  notes: Storage self-Kerr 2.59 kHz with the term minus K/2 s-dagger s-dagger s s, stored negative in MHz as a unit change.
+pending_figures:
+- {figure: Fig. 3, what: "Measured misassignment probabilities (error syndromes) of prepared Fock states against the hidden Markov model prediction"}
+- {figure: Fig. 4, what: "Photon number distributions of coherent and Fock states before and after error mitigation"}
+- {figure: Fig. 5, what: "Ancilla dynamic reset probabilities versus number of attempts"}

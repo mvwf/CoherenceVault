@@ -1,0 +1,199 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: connolly2023coexistence
+institution: Yale University
+key_variable: Thermally activated charge-parity switching in a gap-asymmetric 3D Al transmon after improved Eccosorb filtering
+  and a light-tight indium-sealed shield
+curation:
+  source_read: arXiv v4 PDF downloaded from arxiv.org (sha256 e6a5dc9c, 26 pages, stamp arXiv:2302.12330v4), main text and
+    supplementary information, Fig. S1 and Fig. 2 rendered
+  source_version: arXiv:2302.12330v4
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: c-plane sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge_free
+  freq_GHz_min: 3.826
+  freq_GHz_max: 3.826
+  n_devices: 1
+  notes: The same offset-charge-sensitive 3D transmon as serniak2019direct (the supplement says the device of its Ref. 3 was
+    reused). The headline results are charge-parity switching rates, which have no vocabulary quantity and are kept here.
+    In the ground state the rate is 0.14 +- 0.01 per second and in the excited state 4.76 +- 0.04 per second at base
+    temperature, from extrapolating the rate against excited-state population. Both rates follow Arrhenius laws between
+    about 30 and 100 mK, with activation energies that differ by 3.4 +- 0.2 GHz, close to the qubit frequency. A joint fit
+    gives a gap difference of 4.52 GHz and a gap of 46 GHz (both as E/h) and the residual quasiparticle density stored below.
+    Supplement Table S1 lists the ground-state parity switching rate for each filter length and shield variant over several
+    cooldowns, from 25,000 per second with no Eccosorb in the final shield down to 0.14 per second with 63 mm of filter in
+    the indium-sealed shield. Parity can be pumped by a parity-selective drive (Fig. 4).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: readout_cavity_port
+    regime: Offset-charge sensitive, EJ/EC 17.5, operated at ng 0.163
+    details: Transmon embedded in a 3D aluminum cavity read out in reflection; qubit and readout tones are combined at room
+      temperature onto one input line (Fig. S1). The offset charge is set with a voltage on the resonator coupling pin through
+      a bias tee at the mixing chamber. Readout uses an 11 us pulse at high power because the in-shield Eccosorb filter adds
+      about 13 dB of insertion loss.
+    data_location: Main text p. 2, Supplement I C and I D, Fig. S1
+  fabrication:
+    data_location: Supplement I E (Qubit fabrication) and I B (Device shielding)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+    base_film:
+      material: Al
+      details: Two Al films of 20 nm and 30 nm deposited in one double-angle evaporation; the thickness difference gives the
+        gap difference across the junction.
+    patterning:
+      lithography: ebeam
+      details: PMMA/MMA bilayer resist with standard electron-beam lithography.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      details: Bridge-free junction from the single double-angle deposition. Further details by reference to Serniak et al.
+        2019 (same device).
+    packaging:
+      enclosure: Aluminum cavity inside a custom light-tight shield on the mixing chamber plate, seams sealed with indium
+        O-rings, interior painted with Stycast 2850 FT, catalyst and carbon powder
+      enclosure_material: al
+      ir_shielding: true
+      details: All lines enter the final shield through a connectorized flange; Eccosorb CR-110 coaxial filters (up to 63 mm)
+        sit inside it. Several shield and filter variants were tried across cooldowns (Supplement Table S1).
+measurements:
+- device: D1
+  quantity: T1
+  value: 193
+  unit: us
+  statistic: reported
+  uncertainty: 25
+  data_location: Main text p. 2, Supplement I C
+  conditions: {freq_GHz: 3.826}
+- device: D1
+  quantity: T2R
+  value: 3
+  unit: us
+  statistic: reported
+  uncertainty: 1
+  data_location: Main text p. 2
+  notes: T2* at the operating offset charge ng 0.163 (units of 2e).
+- device: D1
+  quantity: T2R
+  value: 5
+  unit: us
+  statistic: reported
+  uncertainty: 1
+  data_location: Supplement I C
+  notes: T2* at offset charge ng 0.
+- device: D1
+  quantity: f01
+  value: 3.826
+  unit: GHz
+  statistic: single
+  data_location: Supplement I C, Fig. 3 caption
+- device: D1
+  quantity: EJ
+  value: 6.24
+  unit: GHz
+  statistic: single
+  data_location: Supplement I C
+- device: D1
+  quantity: EC
+  value: 357
+  unit: MHz
+  statistic: single
+  data_location: Supplement I C
+- device: D1
+  quantity: EJ_EC
+  value: 17.5
+  unit: '1'
+  statistic: single
+  data_location: Main text p. 2
+- device: D1
+  quantity: f_readout
+  value: 9.201
+  unit: GHz
+  statistic: single
+  data_location: Supplement I C, Fig. S3 caption
+  notes: Dressed cavity frequency.
+- device: D1
+  quantity: P_excited
+  value: 0.2
+  unit: percent
+  statistic: bound
+  qualifier: <
+  data_location: Main text p. 2, Supplement I D
+  conditions: {temperature_mK: 21}
+  notes: Stated as at most about 0.2% at ng 0.163; about 1% at ng 0.06.
+- device: D1
+  quantity: T_eff
+  value: 29
+  unit: mK
+  statistic: reported
+  data_location: Supplement I D
+  notes: Effective qubit temperature corresponding to the 0.2% excited population.
+- device: D1
+  quantity: x_qp
+  value: 5.6e-10
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Main text p. 4 (joint fit of Fig. 3b)
+  notes: Residual (temperature-independent) quasiparticle density normalized to the Cooper-pair density, from the joint
+    fit of ground- and excited-state parity switching rates with a gap-difference tunneling model.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  shielding: [light_tight, ir_shield]
+  data_location: Supplement Fig. S1, Supplement I B
+  details: Fridge not named. Plates drawn as 300 K, 50 K, 4 K, 1 K and 20 mK; the 1 K plate is stored as still and the 20 mK
+    plate as mxc. Qubit drive and readout are combined at room temperature into one input line. The offset-charge voltage
+    enters through a low-pass filter at the mixing chamber and a bias tee on the input line. The SNAIL parametric amplifier
+    is pumped through its own line (20, 10, Eccosorb, 10 dB) and flux-biased by a coil.
+  lines:
+  - role: input
+    label: qubit drive and readout
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb low-pass filter (0.9 cm) on the mixing chamber plate}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: bias_tee, details: Applies the offset-charge voltage to the cavity coupling pin}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: circulator, details: Separates input and reflected signal}
+    - {stage: sample, part: ir_filter, details: 'Eccosorb CR-110 filter inside the light-tight can, up to 63 mm long'}
+  - role: output
+    label: output
+    parts:
+    - {stage: sample, part: ir_filter, details: Shared with the input line inside the light-tight can}
+    - {stage: mxc, part: circulator, details: Shared with the input line}
+    - {stage: mxc, part: circulator, details: Routes the signal to the SNAIL amplifier in reflection}
+    - {stage: mxc, part: jpa, gain_dB: 20, details: SNAIL parametric amplifier}
+    - {stage: mxc, part: dc_block}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: mxc, part: ir_filter, details: Eccosorb low-pass filter (0.9 cm)}
+    - {stage: 4K, part: hemt, gain_dB: 30}
+  - role: pump
+    label: SPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb low-pass filter (0.9 cm)}
+    - {stage: mxc, part: attenuator, dB: 10}
+pending_figures:
+- {figure: Fig. 3a, what: Parity switching rate against excited-state population at 21 to 95 mK}
+- {figure: Fig. 3b, what: Ground- and excited-state parity switching rates against inverse temperature with model fit}
+- {figure: Fig. 4c, what: Steady-state parity polarization against parity-selective drive strength}
+- {figure: Supplement Table S1 and Fig. S2, what: Ground-state parity switching rate against Eccosorb filter length and
+    shield variant (no vocabulary quantity)}
+- {figure: Fig. S5, what: Parity switching rate against readout repetition delay and thermalization after a temperature step}

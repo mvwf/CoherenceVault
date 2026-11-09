@@ -1,0 +1,203 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: brecht2015demonstration
+institution: Yale University
+key_variable: Seam location and material (Al, In-plated Cu, In-bonded Si) vs internal Q of machined and micromachined 3D cavities
+curation:
+  source_read: arXiv v2 full text and supplement (6 pages, Fig. S1 table and Figs. 2 and 3 rendered), copy downloaded from arxiv.org
+  source_version: arXiv:1509.01119v2
+  tier: B
+  curated_by: Claude (intake labs batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: Rectangular waveguide cavities machined from bulk metal with E-plane or H-plane seams
+  base_metal: Al 6061, Al 4N, or OFHC Cu electroplated with In
+  freq_GHz_min: 9.151
+  freq_GHz_max: 9.543
+  n_devices: 9
+  notes: Nine machined cavity constructions (rows a to i of Supplement Fig. S1), measured at about 20 mK in hanger configuration
+    with pin coupling. Each is listed with its seam location and material in the sub-device notes, together with the seam admittance the paper
+    calculates (Y_seam, no vocabulary entry). The paper extracts a seam conductance per unit length g_seam of about 1e4 per
+    Ohm m as a likely limit for the Al alloy cavities and 1e8 per Ohm m for In seams, and a bound on the In surface quality
+    Q_S above 3e3, neither of which has a vocabulary entry. Bulk Al cavities in the E-plane geometry are said to typically reach
+    Qint 1e6 to 1e7. Fig. 2 plots the same Q values against y_seam, using its own panel labels (a) to (d) that differ from the
+    Fig. S1 rows.
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: hanger
+    details: TE101 mode of rectangular cavities, pin coupled through a sub-cutoff waveguide and measured in hanger configuration.
+      All nine are bolted together with four screws that stay on during measurement. Rows a to e have an E-plane seam
+      (rows c and d with 5 and 10 percent asymmetry), rows f to i an H-plane seam with increased seam participation.
+    data_location: Fig. 2 caption, main text p. 2 to 3, Supplement Fig. S1 (circuit fields)
+  fabrication:
+    data_location: Main text p. 3, Supplement Fig. S1
+    base_film:
+      material: Al or In, per sub-device
+      details: Bulk machined Al 6061 or Al of above 4N purity, or OFHC Cu electroplated with In (100 um for row e, 10 um for rows h and i).
+    packaging:
+      enclosure: The cavity itself, two halves bolted together with four screws
+  sub_devices:
+  - {label: a, attributes: {mode_freq_GHz: 9.451, geometry: E-plane seam 33x18x5 mm}, notes: 'Al 6061, seam admittance below 2.2e-5 per Ohm'}
+  - {label: b, attributes: {mode_freq_GHz: 9.455, geometry: E-plane seam 33x18x5 mm}, notes: 'Al of above 4N purity, seam admittance below 2.2e-5 per Ohm'}
+  - {label: c, attributes: {mode_freq_GHz: 9.392, geometry: E-plane seam 5 percent asymmetric 33x18x5 mm}, notes: 'Al 6061, seam admittance 7.5e-5 per Ohm'}
+  - {label: d, attributes: {mode_freq_GHz: 9.151, geometry: E-plane seam 10 percent asymmetric 33x19x5 mm}, notes: 'Al 6061, seam admittance 3.8e-4 per Ohm'}
+  - {label: e, attributes: {mode_freq_GHz: 9.489, geometry: E-plane seam 33x18x5 mm}, notes: 'OFHC Cu with 100 um In, seam admittance below 2.2e-5 per Ohm'}
+  - {label: f, attributes: {mode_freq_GHz: 9.543, geometry: H-plane seam 28x19x5 mm}, notes: 'Al 6061, seam admittance 9.4e-2 per Ohm'}
+  - {label: g, attributes: {mode_freq_GHz: 9.442, geometry: H-plane seam 28x19x0.3 mm}, notes: 'Al 6061, seam admittance 1.6 per Ohm'}
+  - {label: h, attributes: {mode_freq_GHz: 9.537, geometry: H-plane seam 28x19x5 mm}, notes: 'Cu with 10 um In, seam admittance 9.4e-2 per Ohm'}
+  - {label: i, attributes: {mode_freq_GHz: 9.525, geometry: H-plane seam 28x19x0.3 mm}, notes: 'Cu with 10 um In, seam admittance 1.6 per Ohm'}
+- id: D2
+  type: cavity_3d
+  architecture: Micromachined rectangular cavity (Si pit, In plated) bonded to an In-plated Cu lid, pin coupled
+  base_metal: In (electroplated 10 um on Si and Cu)
+  freq_GHz_min: 9.429
+  freq_GHz_max: 9.429
+  n_devices: 1
+  labels: [j]
+  notes: Row j of Supplement Fig. S1 and the blue diamond of Fig. 2, a 22 x 24 x 0.3 mm pit in Si (coated and electroplated with In) bonded
+    without screws to an In-plated Cu block with a sub-cutoff waveguide for pin coupling. Seam admittance 1.5 per Ohm. The abstract calls it
+    a Q of two million and the main text (p. 3 to 4) says such a bond can give a Qint above 1e6.
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: hanger
+    details: Si chip with etched pit, In plated, bonded to In-plated Cu containing the sub-cutoff pin coupler, with no screws or clamping during the measurement.
+    data_location: Main text p. 3 to 4, Fig. 2 caption, Supplement Fig. S1 row j (circuit fields)
+  fabrication:
+    data_location: Supplement Sec. II, main text p. 3 to 4
+    substrate:
+      material: si
+      orientation: (100)
+      thickness_um: 1000
+      details: 1 mm thick Si wafer etched to a 22 x 24 mm pit 300 um deep. RMS surface roughness 20 nm.
+    base_film:
+      material: In
+      deposition: other
+      thickness_nm: 10000
+      seed_layer: 6 nm Ti plus 100 nm Cu or Au
+      details: Indium electroplated from a sulfamate bath at room temperature, with a rotating Pt-Ti mesh anode.
+    patterning:
+      etch: wet
+      details: Wet KOH etch (30 percent in water at 80 C) through a lithographically patterned silicon nitride mask, anisotropic between (100) and (111) planes.
+    packaging:
+      enclosure: Bonded with an In-plated Cu block containing the pin coupler
+      details: Mating halves bonded with an Instron 5969 at 4 to 40 kN over In contact areas of 50 to 500 mm2 after an HCl dip
+        that removes the oxide. A thin oxide of 10 to 30 Angstrom likely reforms within minutes in air.
+- id: D3
+  type: cavity_3d
+  architecture: Micromachined rectangular cavity (Si pit with In plating) with planar aperture coupling through a PCB lid
+  base_metal: In (electroplated 10 um)
+  n_devices: 4
+  notes: The best of the devices with planar aperture coupling (Fig. 3) has Qint 4.6e5, which the paper attributes to seam loss, voids
+    and thermal-contraction mismatch at the bond. The supplement (Fig. S2) shows four devices with different aperture radii, all with Qint
+    below 5e5. Fig. 3e shows the TE101 resonance near 9.38 GHz; no frequency is stated as a number, so the frequency is left out.
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: other
+    port: inline_transmission
+    details: Etched cavity under a TMM10i PCB chip that holds a coplanar waveguide. A circular aperture in the back-side metallization (radius 675 um for the device of Fig. 3)
+      couples the mode through the dielectric to the CPW above it.
+    data_location: Fig. 3 and caption, Supplement Sec. III (circuit fields)
+  fabrication:
+    data_location: Fig. 3 caption, Supplement Sec. II
+    substrate:
+      material: si
+      orientation: (100)
+      thickness_um: 1000
+      details: Pit 22 x 24 mm in a 1 mm thick Si wafer, 300 um deep.
+    base_film:
+      material: In
+      deposition: other
+      thickness_nm: 10000
+      seed_layer: 100 nm evaporated Cu
+      details: Electroplated with 10 um In. The top chip is TMM10i PCB with Cu plated vias and 10 um In electroplated on the back side.
+    patterning:
+      etch: wet
+      details: Wet KOH etch through a nitride mask.
+measurements:
+- device: D1
+  quantity: Qi
+  value: 8.0e+7
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 1 and p. 3
+  labels: [e]
+  conditions: {temperature_mK: 20}
+  notes: Internal Q of the In-plated Cu cavity quoted in the main text as 8e7. The Fig. S1 table gives 7.7e7 for the same row, stored in S1.
+- device: D2
+  quantity: Qi
+  value: 2.0e+6
+  unit: '1'
+  statistic: reported
+  data_location: Abstract, Fig. 2 (blue diamond), Supplement Fig. S1 row j
+  labels: [j]
+  conditions: {temperature_mK: 20}
+  notes: Internal Q of the In-plated micromachined cavity bonded to In-plated Cu. Photon number not stated.
+- device: D2
+  quantity: f_res
+  value: 9.429
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Fig. S1 row j
+  labels: [j]
+- device: D3
+  quantity: Qi
+  value: 4.6e+5
+  unit: '1'
+  statistic: best
+  data_location: Main text p. 4, Fig. 3 caption
+  conditions: {temperature_mK: 20, photon_number: 7000}
+  notes: Best internal Q among planar-coupled micromachined cavities with various designed couplings, from a fit to the asymmetric lineshape.
+- device: D3
+  quantity: Qc
+  value: 1.4e+5
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 4, Fig. 3 caption
+  conditions: {temperature_mK: 20, photon_number: 7000}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [a, 5.2e+6]
+  - [b, 4.2e+7]
+  - [c, 2.0e+6]
+  - [d, 8.0e+5]
+  - [e, 7.7e+7]
+  - [f, 5.0e+3]
+  - [g, 1.1e+3]
+  - [h, 2.7e+6]
+  - [i, 1.0e+7]
+  method: table
+  data_location: Supplement Fig. S1 (table in figure)
+  conditions: {temperature_mK: 20}
+  notes: Internal Q of each construction, same data as Fig. 2. Photon number is not stated for this table, and the temperature is given
+    as about 20 mK in the Fig. 2 caption.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [a, 9.451]
+  - [b, 9.455]
+  - [c, 9.392]
+  - [d, 9.151]
+  - [e, 9.489]
+  - [f, 9.543]
+  - [g, 9.442]
+  - [h, 9.537]
+  - [i, 9.525]
+  method: table
+  data_location: Supplement Fig. S1 (table in figure)
+pending_figures:
+- {figure: Supplement Fig. S2, what: Measured Qtot, Qc and Qint and simulated Qc of four micromachined cavities vs aperture radius 0.3 to 0.8 mm}
+- {figure: Fig. 3e, what: Transmission spectrum of a planar-coupled micromachined cavity with the fitted TE101 resonance at 7e3 photons}

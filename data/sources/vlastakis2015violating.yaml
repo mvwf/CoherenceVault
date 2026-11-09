@@ -1,0 +1,199 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: vlastakis2015violating
+institution: Yale University
+key_variable: Bell test between a transmon and a cat state in a 3D storage cavity with sequential QND detection and feedback
+curation:
+  source_read: arXiv v1 PDF (sha256 43edb439) downloaded from arxiv.org, main text and Supplemental Materials (20 pages),
+    page 7 (Fig. S1, Fig. S2 wiring) and page 8 (Tables S1 and S2) rendered and checked
+  source_version: arXiv:1504.02512v1
+  tier: B
+  curated_by: Claude (intake labs resume 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  n_devices: 1
+  freq_GHz_min: 5.7651
+  freq_GHz_max: 5.7651
+  notes: A single vertical transmon strongly coupled to a long-lived storage cavity (D2) and a fast readout cavity (D3)
+    machined side by side in one block (Fig. S1a, 45 mm scale bar). Read out through a double-pumped Josephson bifurcation
+    amplifier with single-shot qubit assignment P(g|g) 0.985 and P(e|e) 0.975 (stated single-shot fidelity 98 percent,
+    with no vocabulary home as a fidelity) and storage parity detection fidelity 95.5 percent. Table S2 gives a ground
+    state population of 90 percent for the qubit, above 98 percent for the storage cavity and above 99.8 percent for the
+    readout cavity, stored only here because the vocabulary holds the excited population. Gate and state benchmarks (Bell
+    signals 2.30 +- 0.04 and 2.14 +- 0.03, state fidelity 87 +- 2 percent at beta = sqrt 3, visibility 85 +- 1 percent)
+    are not coherence data and are not stored.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_cavities: 1
+    readout_port: reflection
+    drive_line: readout_cavity_port
+    details: Vertical transmon bridging two waveguide cavities, storage and readout (Fig. S1a). Qubit and readout pulses
+      share one input line that reaches the readout cavity through a coax coupler, and the readout signal leaves through a
+      second coax coupler on the readout cavity (Fig. S2). The storage cavity has its own input, and its other port ends in
+      a 50 Ohm load. Fabrication of the transmon and design of the cavities follow Vlastakis et al., Science 2013 (Ref. 12).
+    data_location: Main text p. 2 (architecture paragraph), Supplement Sec. 1 (Measurement setup), Figs. S1 and S2
+  fabrication:
+    data_location: Supplement Sec. 1 (Measurement setup), Fig. S1
+    notes: The paper gives no process of its own and says the transmon fabrication and cavity design follow Ref. 12
+      (Vlastakis 2013). The cavity metal is not named in this paper.
+- id: D2
+  type: cavity_3d
+  architecture: 3D waveguide storage cavity
+  n_devices: 1
+  freq_GHz_min: 7.2164
+  freq_GHz_max: 7.2164
+  notes: Long-lived storage cavity holding the cat state. Its Kerr Ks/2pi of 1.5 kHz (Table S1, from Wigner tomography
+    of a displaced state) has no vocabulary quantity and is not stored. The cross-Kerr chi_rs/2pi 1.7 kHz and the readout
+    Kerr Kr/2pi 2 kHz are predictions in parentheses in Table S1, not measured.
+  resonator:
+    feedline_coupling: pin
+    details: Waveguide cavity next to the readout cavity in one block, driven through a coax coupler from the storage input
+      line, with a second port ending in a 50 Ohm termination at the mixing-chamber stage (Fig. S2). Shape not stated in
+      this paper.
+    data_location: Main text p. 2, Figs. S1a and S2
+- id: D3
+  type: cavity_3d
+  architecture: 3D waveguide readout cavity
+  n_devices: 1
+  freq_GHz_min: 8.1740
+  freq_GHz_max: 8.1740
+  notes: Fast readout cavity used for repeated QND measurements. Its frequency is stored as f_readout on D1, from
+    transmission spectroscopy.
+  resonator:
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Two coax couplers on the readout cavity, one for the shared qubit and readout input and one for the readout
+      output (Fig. S2).
+    data_location: Main text p. 2, Fig. S2
+measurements:
+- device: D1
+  quantity: T1
+  value: 10
+  unit: us
+  statistic: reported
+  data_location: Supplement Table S2, main text p. 2 (about 10 us)
+  conditions: {freq_GHz: 5.7651}
+- device: D1
+  quantity: T2
+  value: 10
+  unit: us
+  statistic: reported
+  data_location: Supplement Table S2, main text p. 2 (about 10 us)
+  conditions: {freq_GHz: 5.7651}
+  notes: Stated as T2 with no protocol (Ramsey or echo) given.
+- device: D1
+  quantity: f01
+  value: 5.7651
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Table S1 (omega_q/2pi)
+  notes: The methods text swaps the symbols for qubit and storage frequency, the table assigns them clearly.
+- device: D1
+  quantity: anharmonicity
+  value: -240
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S1 (K_q/2pi), Eq. S1
+  notes: Table S1 prints the magnitude 240 MHz, measured from the 0-2 two-photon transition. The sign follows Eq. S1,
+    where the qubit term enters as minus K_q/2 b-dagger-squared b-squared, so f12 minus f01 is negative (as done in
+    ofek2016demonstrating).
+- device: D1
+  quantity: f_readout
+  value: 8.1740
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Table S1 (omega_r/2pi)
+  notes: Readout cavity frequency (device D3), from transmission spectroscopy.
+- device: D1
+  quantity: two_chi
+  value: 1
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S1 (chi_qr/2pi), Supplement Sec. 1 (Qubit-cavity parameters)
+  notes: Readout cavity shift between qubit g and e, measured as the difference of the readout resonance frequencies.
+    Eq. S1 writes the term as minus chi_qr a_r-dagger a_r b-dagger b, so this is the full shift. Sign as printed.
+- device: D2
+  quantity: T1
+  value: 55
+  unit: us
+  statistic: reported
+  data_location: Supplement Table S2 (tau_cav), main text p. 2 (tau_s)
+  conditions: {freq_GHz: 7.2164}
+  notes: Storage cavity relaxation time from displacing to a coherent state and measuring the overlap with vacuum after a
+    variable wait.
+- device: D2
+  quantity: f_res
+  value: 7.2164
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Table S1 (omega_s/2pi)
+- device: D2
+  quantity: two_chi
+  value: 1.43
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S1 (chi_qs/2pi)
+  notes: Dispersive shift between qubit and storage cavity from number-split qubit spectroscopy and Ramsey revivals. The
+    main text Hamiltonian writes (omega_q - chi a-dagger a)|e><e| and Eq. S1 minus chi_qs a-dagger a b-dagger b, so this
+    is the full shift, stored with the sign as printed. The main text rounds it to 1.4 MHz.
+- device: D3
+  quantity: T1
+  value: 30
+  unit: ns
+  statistic: reported
+  data_location: Supplement Table S2 (tau_cav), main text p. 2 (tau_r)
+  conditions: {freq_GHz: 8.1740}
+  notes: Readout cavity field decay time, found from its linewidth.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Cryogen-free dilution refrigerator, make not stated
+  base_temperature_mK: 10
+  data_location: Supplement Sec. 1 (Measurement setup), Fig. S2
+  details: Fig. S2 draws three stages, 290 K, 4 K and 10 mK, and the 10 mK stage is taken as the mixing chamber. Each input
+    reaches its directional coupler on the input arm, while a second line with its own 4 K attenuator, ending in a
+    290 K ground, feeds the other arm. One "20 dB" label stands beside the 4 K attenuators of the two left-hand lines, so
+    it is given only for the storage line it sits next to. On the pump side one "20 dB" label at 4 K and one "10 dB" label
+    at 10 mK stand between the two lines, and are given on the pump line. The figure says the wiring and filters are
+    similar to Sun et al. (Ref. 13) with an added FPGA feedback system (Fig. S3). HEMT noise temperature printed as 5 K.
+  lines:
+  - role: drive
+    label: Storage input
+    details: Drives the storage cavity only
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: input
+    label: Qubit and readout input
+    parts:
+    - {stage: 4K, part: attenuator, details: dB not printed beside this line}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: pump
+    label: JBA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Pump joins the readout signal on its way to the JBA}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler, details: 'Through arm, the pump enters on the coupled arm'}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa, model: Josephson bifurcation amplifier (JBA), details: 'Double-pumped, used in reflection through the circulator'}
+    - {stage: mxc, part: isolator, count: 3}
+    - {stage: 4K, part: hemt, details: Noise temperature 5 K}
+pending_figures:
+- {figure: Fig. 2, what: Measured joint Wigner functions of the Bell-cat state}
+- {figure: Fig. 3, what: Qubit-cavity correlation cuts vs cat amplitude beta from 0 to 2}
+- {figure: Fig. 4c-d, what: CHSH Bell signal vs cat amplitude with photon-loss and visibility predictions}
+- {figure: Supplement Fig. S8, what: Information capacity (entropy) of the stored state vs cat amplitude}
+- {figure: Supplement Fig. S10, what: Entanglement witness and direct fidelity estimate vs cat amplitude}

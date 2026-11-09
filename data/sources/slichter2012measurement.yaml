@@ -1,0 +1,154 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: slichter2012measurement
+institution: University of California, Berkeley
+key_variable: Measurement-induced qubit transitions from flux noise at the qubit-readout detuning, used as a GHz flux-noise probe
+curation:
+  source_read: arXiv PDF 1206.6946v2 (sha256 f1ada567), full text (no separate supplement)
+  source_version: arXiv:1206.6946v2
+  tier: B
+  curated_by: Claude (intake labs wave2 12)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 5.075
+  freq_GHz_max: 5.705
+  n_devices: 1
+  notes: >-
+    One flux-tunable transmon (EJ,max 21.7 GHz, EC 220 MHz) capacitively coupled (g 106 MHz) to a quasi-lumped readout
+    resonator (meander inductor 3.7 nH, interdigital capacitor 175 fF, bare frequency 6.2724 GHz) measured in transmission
+    through an asymmetric pair of ports, read out with a Josephson paramp. Coherence was measured at bias points between
+    5.075 and 5.705 GHz and changed monotonically between them. The paper places T1 about a factor of two below the Purcell
+    limit and pure dephasing much longer than T1. Flux noise at about 705 MHz was extracted from measurement-induced
+    excitation, 0.009 +- 0.004 micro-Phi0 per root Hz, against 0.011 +- 0.002 from the dressed-dephasing theory, and a 1/f^alpha
+    fit to Ramsey frequency fluctuations gave alpha 0.57 +- 0.03 and 1.5 +- 0.1 micro-Phi0 per root Hz at 1 Hz (no
+    vocabulary quantity for flux noise). Without added noise, readout adds about 1 percent excited population per 10
+    photons, up to 10 to 15 percent near 40 photons. Materials and fabrication are not described.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: on_chip_line
+    details: Fig. 1 draws the qubit as a SQUID loop with its shunt capacitor coupled capacitively to the lumped readout
+      resonator, which couples inductively (transformer symbols) to a weak input port and a strong output port. Qubit pulses
+      enter through the weak port. A weakly coupled fast flux line (120 mA per flux quantum, 2.2 GHz bandwidth) couples
+      inductively to the SQUID loop and also carries the DC bias.
+    data_location: Fig. 1 and main text p. 2
+measurements:
+- device: D1
+  quantity: T1
+  value: 290
+  unit: ns
+  statistic: single
+  data_location: Main text p. 2
+  conditions: {freq_GHz: 5.705, temperature_mK: 50}
+  notes: Shortest T1, at the highest bias point used.
+- device: D1
+  quantity: T2R
+  value: 550
+  unit: ns
+  statistic: single
+  data_location: Main text p. 2
+  conditions: {freq_GHz: 5.705, temperature_mK: 50}
+  notes: Printed as T2*.
+- device: D1
+  quantity: T1
+  value: 910
+  unit: ns
+  statistic: single
+  data_location: Main text p. 2
+  conditions: {freq_GHz: 5.075, temperature_mK: 50}
+  notes: Longest T1, at the lowest bias point used, where Figs. 2 and 3 were taken.
+- device: D1
+  quantity: T2R
+  value: 1.35
+  unit: us
+  statistic: single
+  data_location: Main text p. 2
+  conditions: {freq_GHz: 5.075, temperature_mK: 50}
+  notes: Printed as T2*.
+- device: D1
+  quantity: P_excited
+  value: 1.4
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 2, Fig. 3b caption
+  notes: Thermal excited-state population between measurement runs.
+- device: D1
+  quantity: T_eff
+  value: 60
+  unit: mK
+  statistic: reported
+  data_location: Main text p. 2
+- device: D1
+  quantity: EJ
+  value: 21.7
+  unit: GHz
+  statistic: max
+  data_location: Main text p. 2
+  notes: EJ,max.
+- device: D1
+  quantity: EC
+  value: 220
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2
+- device: D1
+  quantity: g_qr
+  value: 106
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2
+- device: D1
+  quantity: f_readout
+  value: 6.2724
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2
+  notes: Bare resonator frequency.
+- device: D1
+  quantity: kappa
+  value: 7
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2
+  notes: Set by the strongly coupled output port.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 50
+  data_location: Fig. 1 and main text p. 2
+  details: The paper calls the input a heavily attenuated injection line without numbers. Four circulators between the
+    resonator and the paramp, then cryogenic and room-temperature amplifiers that are not shown. The 100 mK stage is
+    entered as cold_plate and the 50 mK stage as mxc (the stated base temperature).
+  lines:
+  - role: input
+    label: INPUT
+    details: Weakly coupled resonator port, carries both readout and qubit pulses.
+    parts:
+    - {stage: not_stated, part: attenuator, details: The paper says heavily attenuated without numbers or stages}
+  - role: output
+    label: OUTPUT
+    parts:
+    - {stage: not_stated, part: circulator, count: 4}
+    - {stage: not_stated, part: jpa, details: Superconducting parametric amplifier}
+  - role: flux
+    label: FAST FLUX LINE
+    details: Bandwidth 2.2 GHz. Also used to apply coherent tones and amplified room-temperature Johnson noise.
+    parts:
+    - {stage: 4K, part: lowpass_filter, details: Lossy impedance-matched low-pass filter}
+    - {stage: cold_plate, part: lowpass_filter, details: Reactive filter at 100 mK that sets the 2.2 GHz bandwidth}
+    - {stage: cold_plate, part: lowpass_filter, details: Lossy impedance-matched low-pass filter at 100 mK}
+    - {stage: mxc, part: lowpass_filter, details: Lossy impedance-matched low-pass filter at 50 mK}
+pending_figures:
+- {figure: Fig. 4, what: 'Flux noise spectral density vs frequency from Ramsey, Rabi decay and measurement-induced excitation'}
+- {figure: Fig. 3, what: Steady-state and initial excited population vs photon number and added flux noise}
+- {figure: Fig. 2, what: 'Excited population vs fast-flux tone frequency and photon number, with simulation'}

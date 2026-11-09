@@ -1,0 +1,240 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: gao2018entanglement
+institution: Yale University
+key_variable: Exponential-SWAP entangling gate between two 3D cavity modes, driven through a transmon mixing element
+curation:
+  source_read: arXiv v1 PDF (sha1 dc2758d7), main text and supplementary material (13 pages), Tables SI and SII rendered
+    and checked, downloaded from arXiv (library not reachable)
+  source_version: arXiv:1806.07401v1
+  tier: B
+  curated_by: Claude (intake labs batch 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  n_devices: 3
+  sub_devices:
+  - label: qA
+    notes: Ancilla of cavity Alice, one transmon coupled to one cavity, with its own readout resonator RA.
+  - label: qB
+    notes: Ancilla of cavity Bob and the control mode of the eSWAP angle, with its own readout resonator RB.
+  - label: qC
+    attributes: {geometry: Y-shaped antenna reaching into both cavities, junction_config: single_junction}
+    notes: Mixing element used only for the four-wave-mixing bilinear coupling between the cavities, single junction.
+  notes: Three transmons in one aluminum package, in tunnels machined beside and between the two cavities. The authors
+    attribute the low Ramsey-type T2 of qA and qC to low-frequency mechanical vibrations. The coherence values are stated
+    as ranges because the device fluctuates. Table SIII gives the state preparation error budget, Table SIV the operation
+    error budget (for example qC heating below about 2 percent, stated in the text as measured after two beamsplitters).
+  qubit:
+    capacitor_geometry: 3d_antenna
+    readout: planar_resonator
+    readout_resonator: stripline
+    readout_coupling: capacitive
+    details: Hybrid planar-3D half-wave stripline readout, formed by a strip of the junction trilayer film on the same chip
+      together with the wall of the tunnel, capacitively coupled to the transmon. The chip is inserted in the tunnel so
+      that the antenna protrudes into the cavity. Single junction stated only for the Y-shaped transmon qC.
+    data_location: Supplement, Device architecture and system parameters, Fig. S1 (circuit fields)
+  fabrication:
+    data_location: Supplement, Device architecture and system parameters
+    substrate:
+      material: sapphire
+    junction:
+      stack: Al/AlOx/Al
+      lithography: ebeam
+      details: Standard shadow-mask evaporation, no recipe given. A strip of the same film forms the readout resonator in
+        the same step.
+    packaging:
+      enclosure: Single block of high-purity 4N aluminum holding the two cavities, three transmons and three readout resonators
+      enclosure_material: al
+- id: D2
+  type: cavity_3d
+  architecture: 3D coaxial transmission line cavity, shorted at one end and open at the other through a narrow circular waveguide
+  base_metal: Al (bulk, 4N)
+  n_devices: 2
+  freq_GHz_min: 5.46725
+  freq_GHz_max: 6.54818
+  labels: [Alice, Bob]
+  notes: The two bosonic memories. Coaxial line lengths 4.8 mm (Alice) and 5.6 mm (Bob) set the fundamental mode
+    frequency. Self-Kerr at most about 0.005 MHz in Table SI (no vocabulary quantity). Estimates of the effective self-Kerr
+    during the operation are KA about 6 kHz and KB about 4 kHz (Fig. S5, Table SIV). The cavity lifetimes in Table SII are
+    lower than those of the same device several thermal cycles earlier, which the authors link to degraded surfaces.
+    Thermal populations are in the P_excited series.
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Coaxial cavity with the open end defined by a narrow circular waveguide, coupled to the fridge lines by
+      standard SMA couplers. Separate tunnels hold the transmon chips.
+    data_location: Supplement, Device architecture and system parameters, Fig. S1 (circuit fields)
+  fabrication:
+    data_location: Supplement, Device architecture and system parameters
+    base_film:
+      material: Al
+      details: Cavities machined in a single block of high-purity 4N aluminum.
+    post_treatment:
+      steps: [other]
+      details: The block is chemically etched after machining to improve the surface, chemistry not given.
+    packaging:
+      enclosure: Single block of high-purity 4N aluminum
+      enclosure_material: al
+measurements:
+- device: D1
+  quantity: T2
+  value: 30
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  labels: [qB]
+  data_location: Main text p. 2
+  notes: Transmon decoherence quoted as the main limit of the Fredkin gate, qB is the control ancilla. Protocol not stated.
+- device: D2
+  quantity: T1
+  value: 1
+  unit: ms
+  statistic: reported
+  qualifier: '~'
+  data_location: Table SII caption
+  notes: Stated for Alice and Bob several thermal cycles before this experiment, not the values of Table SII.
+- device: D1
+  quantity: readout_error
+  value: 1.0
+  unit: percent
+  statistic: min
+  data_location: Table SIII
+  notes: Lower end of the error per readout in the SPAM budget, stated as an estimate entry.
+- device: D1
+  quantity: readout_error
+  value: 1.5
+  unit: percent
+  statistic: max
+  data_location: Table SIII
+  notes: Upper end of the error per readout in the SPAM budget.
+- device: D2
+  quantity: F2Q
+  value: 84
+  unit: percent
+  statistic: mean
+  uncertainty: 2
+  data_location: Main text p. 4
+  notes: Process fidelity of the eSWAP between the cavities in the 0,1 Fock encoding, from process tomography, averaged
+    over the three control angles 0, pi/4 and pi/2, no SPAM correction. The encoding plus measurement alone gives 88 +/- 2 percent.
+- device: D2
+  quantity: F2Q
+  value: 60
+  unit: percent
+  statistic: mean
+  qualifier: '~'
+  data_location: Main text p. 4
+  notes: Average process fidelity of the eSWAP in the binomial encoding over the same three angles, no SPAM correction.
+    The encoding alone gives 77 +/- 2 percent.
+- device: D2
+  quantity: F2Q
+  value: 86
+  unit: percent
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 4 caption
+  notes: Identity, control angle 0, Fock encoding, Pauli transfer representation, SPAM errors included.
+- device: D2
+  quantity: F2Q
+  value: 84
+  unit: percent
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 4 caption
+  notes: Entangling setting, control angle pi/4, Fock encoding, SPAM errors included.
+- device: D2
+  quantity: F2Q
+  value: 83
+  unit: percent
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 4 caption
+  notes: Full SWAP, control angle pi/2, Fock encoding, SPAM errors included.
+series:
+- {id: S1, device: D2, kind: per_device, quantity: f_res, unit: MHz, columns: [label, value], points: [[Alice, 5467.25], [Bob, 6548.18]], method: table, data_location: Table SI}
+- {id: S2, device: D1, kind: per_device, quantity: f01, unit: MHz, columns: [label, value], points: [[qA, 4602.56], [qB, 4944.66], [qC, 5985.56]], method: table, data_location: Table SI}
+- {id: S3, device: D1, kind: per_device, quantity: f_readout, unit: MHz, columns: [label, value], points: [[qA, 7724.58], [qB, 7722.30], [qC, 8062.70]], method: table, data_location: Table SI, notes: Frequencies of the readout resonators RA RB and RC.}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points: [[qA, 174.20], [qB, 178.34], [qC, 71.25]]
+  method: table
+  data_location: Table SI
+  notes: Diagonal entries of the nonlinearity table, printed as bare magnitudes without a sign.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  columns: [label, value]
+  points: [[qA, 0.79], [qB, 1.26]]
+  method: table
+  data_location: Table SI, sign and meaning from the main text p. 2-3 controlled phase gate
+  notes: Dispersive coupling of each ancilla to its own cavity (qA with Alice, qB with Bob). Stored as two_chi because the
+    controlled phase needs a time pi over chi with the transmon excited, so chi is the full g to e shift. Printed unsigned.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  columns: [label, value]
+  points: [[qC, 0.37]]
+  method: table
+  data_location: Table SI
+  notes: Coupling of qC to Alice.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  columns: [label, value]
+  points: [[qC, 0.30]]
+  method: table
+  data_location: Table SI
+  notes: Coupling of qC to Bob.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  columns: [label, value, qualifier]
+  points: [[qA, 1, '~'], [qB, 1, '~'], [qC, 1, '~']]
+  method: table
+  data_location: Table SI (rows RA, RB, RC)
+  notes: Dispersive coupling of each transmon to its readout resonator, given only as about 1 MHz.
+- {id: S9, device: D1, kind: per_device, quantity: T1, statistic: min, unit: us, columns: [label, value], points: [[qA, 45], [qB, 70], [qC, 10]], method: table, data_location: Table SII, notes: Lower end of the stated range.}
+- {id: S10, device: D1, kind: per_device, quantity: T1, statistic: max, unit: us, columns: [label, value], points: [[qA, 55], [qB, 80], [qC, 20]], method: table, data_location: Table SII, notes: Upper end of the stated range.}
+- {id: S11, device: D1, kind: per_device, quantity: T2, statistic: min, unit: us, columns: [label, value], points: [[qA, 5], [qB, 25], [qC, 8]], method: table, data_location: Table SII, notes: Lower end of the stated range. Protocol not stated.}
+- {id: S12, device: D1, kind: per_device, quantity: T2, statistic: max, unit: us, columns: [label, value], points: [[qA, 10], [qB, 35], [qC, 16]], method: table, data_location: Table SII, notes: Upper end of the stated range. Protocol not stated.}
+- {id: S13, device: D1, kind: per_device, quantity: T2E, statistic: min, unit: us, columns: [label, value], points: [[qA, 40], [qB, 75], [qC, 15]], method: table, data_location: Table SII, notes: Lower end of the stated range.}
+- {id: S14, device: D1, kind: per_device, quantity: T2E, statistic: max, unit: us, columns: [label, value], points: [[qA, 50], [qB, 85], [qC, 20]], method: table, data_location: Table SII, notes: Upper end of the stated range.}
+- {id: S15, device: D2, kind: per_device, quantity: T1, statistic: min, unit: us, columns: [label, value], points: [[Alice, 200], [Bob, 300]], method: table, data_location: Table SII, notes: Lower end of the stated range.}
+- {id: S16, device: D2, kind: per_device, quantity: T1, statistic: max, unit: us, columns: [label, value], points: [[Alice, 300], [Bob, 350]], method: table, data_location: Table SII, notes: Upper end of the stated range.}
+- {id: S17, device: D2, kind: per_device, quantity: T2, statistic: min, unit: us, columns: [label, value], points: [[Alice, 350], [Bob, 450]], method: table, data_location: Table SII, notes: Lower end of the stated range. Protocol not stated.}
+- {id: S18, device: D2, kind: per_device, quantity: T2, statistic: max, unit: us, columns: [label, value], points: [[Alice, 400], [Bob, 500]], method: table, data_location: Table SII, notes: Upper end of the stated range. Protocol not stated.}
+- id: S19
+  device: D1
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  columns: [label, value, qualifier]
+  points: [[qA, 2, '<'], [qB, 4, '<'], [qC, 1, '<']]
+  method: table
+  data_location: Table SII
+  notes: Printed as fractions, at most about 0.02, 0.04 and 0.01, converted to percent only because the vocabulary has no fraction unit.
+- id: S20
+  device: D2
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  columns: [label, value, qualifier]
+  points: [[Alice, 1, '<'], [Bob, 1, '<']]
+  method: table
+  data_location: Table SII
+  notes: Printed as fractions, at most about 0.01, converted to percent only because the vocabulary has no fraction unit.

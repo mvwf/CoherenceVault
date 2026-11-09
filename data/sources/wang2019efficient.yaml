@@ -1,0 +1,114 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: wang2019efficient
+institution: Yale University
+key_variable: Two-cavity bosonic processor with a pumped coupler transmon used to sample molecular Franck-Condon spectra; intrinsic and pump-induced cavity T1
+curation:
+  source_read: arXiv:1908.03598v2 PDF (sha dda8fc98), main text and supplementary material (40 pages, the supplement mostly
+    molecular parameters and data tables), Supplement Tables III and IV checked, downloaded from arXiv (lab library not
+    reachable)
+  source_version: arXiv:1908.03598v2
+  tier: B
+  curated_by: Claude (intake pass, intake labs resume 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: Two 3D lambda/4 coaxial cavity modes (A and B) coupled by a coupler transmon, each with its own ancilla transmon and readout resonator
+  n_devices: 2
+  labels: [A, B]
+  notes: Cavity A holds the symmetric-stretching mode and cavity B the bending mode of the simulated triatomic molecule. A
+    coupler transmon with its own readout resonator drives beamsplitter and squeezing operations by four-wave mixing, and
+    ancilla transmons A and B with readout resonators prepare and measure the cavity states. The paper gives no mode
+    frequencies, no transmon coherence times and no materials. The cavity T1 values of Supplement Table IV are labelled as
+    estimates. Pumped operations shorten the cavity T1, which the authors attribute to hybridization with the shorter-lived
+    coupler transmon. The second-order dispersive shifts chi' (1.31 and 1.35 kHz) and the calibrated operation rates
+    (g_sq about 60 kHz, g_BS/2pi about 44 kHz, 72 ns displacement for alpha = 1) are not stored.
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Two 3D lambda/4 coaxial cavities with local coupling ports for displacements, each coupled to an ancilla
+      transmon module and both to a coupler transmon module.
+    data_location: Main text Sec. III, Fig. 1, Fig. 2a caption
+  fabrication:
+    data_location: Acknowledgements
+    notes: Materials and process not described. Fabrication facilities named are YINQE and the Yale SEAS clean room.
+measurements:
+- device: D1
+  quantity: two_chi
+  value: 748
+  unit: kHz
+  statistic: reported
+  labels: [A]
+  data_location: Main text Sec. IV
+  notes: Dispersive interaction of cavity A with ancilla transmon A, written as minus chi c-dagger c t-dagger t, a full
+    shift per excitation. The positive printed value is kept, the Hamiltonian carries the minus sign.
+- device: D1
+  quantity: two_chi
+  value: 1240
+  unit: kHz
+  statistic: reported
+  labels: [B]
+  data_location: Main text Sec. IV
+  notes: Cavity B with ancilla transmon B, same convention.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [A, 280]
+  - [B, 320]
+  method: table
+  data_location: Supplement Table IV (Native)
+  notes: Intrinsic single-photon T1 of each cavity without pumps, labelled estimated in the table title, from T1 experiments
+    with post-selection on the ancilla ground state (Supplement Fig. 3).
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [A, 200]
+  - [B, 280]
+  method: table
+  data_location: Supplement Table IV (Squeezing)
+  notes: Cavity T1 during off-resonant squeezing pumps (one pump detuned by 20 kHz).
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [A, 170]
+  - [B, 170]
+  method: table
+  data_location: Supplement Table IV (Beamsplitter)
+  notes: Cavity T1 during the beamsplitter operation, from the fit of the beamsplitter calibration (Supplement Fig. 1C)
+    assuming equal decay rates for both cavities.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [A, -0.0018]
+  - [B, -0.0032]
+  method: table
+  data_location: Supplement Table IV (Native K/2pi), Supplement Sec. III.B
+  notes: Static self-Kerr K/2pi printed as 1.8 and 3.2 kHz with the Hamiltonian term minus K/2 c-dagger c-dagger c c, stored
+    negative in MHz as a unit change. With squeezing pumps the table gives 2 and 1.9 kHz, with beamsplitter pumps 30 and 5
+    kHz, not stored because no condition key holds the pump state.
+pending_figures:
+- {figure: Fig. 3, what: "Measured Franck-Condon factors against theory for the simulated molecules"}
+- {figure: Supplement Fig. 1, what: "Displacement, squeezing and beamsplitter calibrations as photon-number populations versus pulse amplitude or length"}
+- {figure: Supplement Fig. 2, what: "Effective cavity frequency versus photon number giving static and pump-induced self-Kerr"}
+- {figure: Supplement Fig. 3, what: "Cavity T1 decays with and without off-resonant squeezing pumps for cavities A and B"}

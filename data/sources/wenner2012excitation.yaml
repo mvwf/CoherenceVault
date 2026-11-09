@@ -1,0 +1,112 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wenner2012excitation
+institution: University of California, Santa Barbara
+key_variable: Injected hot non-equilibrium quasiparticles and the resulting qubit excitation (excited-state probability) and decay
+curation:
+  source_read: arXiv v2 PDF downloaded from arXiv (sha256 f3254692), main text and supplementary material (Table S1 checked)
+  source_version: arXiv:1209.1674v2
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  n_devices: 2
+  freq_GHz_min: 5.5
+  freq_GHz_max: 6.1
+  notes: Two Josephson phase qubits of slightly different design (no phase-qubit device type in the vocabulary, so type
+    other), qubit 1 from the design of Ref. 4 and qubit 2 from Ref. 44, each read out by a dc SQUID shunted by 30 Ohm.
+    Quasiparticles are injected by a voltage pulse on the readout SQUID and reach the qubit junction through about 700 um
+    of ground plane. Labels are the four data sets of Table S1 and Figs. 4-5 (two per qubit). The Table S1 values are
+    measured without injection. Injection raised the excited-state probability by more than 10 percent. A third device of
+    design 1 (not shown) behaved similarly.
+  sub_devices:
+  - {label: 1-triangles, physical: qubit 1, notes: 'Diffusion time varied; injection voltage 0.57 mV (3.5 Delta/e)'}
+  - {label: 1-circles, physical: qubit 1, notes: 'Injection time varied; injection voltage 0.57 mV (3.5 Delta/e)'}
+  - {label: 2-open, physical: qubit 2, notes: 'Injection voltage 0.41 mV (2.6 Delta/e)'}
+  - {label: 2-closed, physical: qubit 2, notes: 'Injection voltage 0.59 mV (3.7 Delta/e)'}
+  fabrication:
+    data_location: Supplementary material (device description) and Acknowledgements
+    facility: UCSB Nanofabrication Facility
+    substrate: {material: sapphire}
+    junction:
+      stack: Al/AlOx/Al
+      details: Qubit and SQUID junctions are Al/AlOx/Al.
+    patterning:
+      lithography: contact_optical
+      details: Multi-layer process with optical lithography (the paper does not say contact or stepper). The qubit is
+        shunted by a 1 pF parallel-plate capacitor with a hydrogenated amorphous silicon dielectric.
+measurements:
+- {device: D1, quantity: P_excited, value: 3, unit: percent, statistic: min, labels: [1-triangles], data_location: Table S1, notes: Pe0
+    without injection, stated as a 3 to 4 percent range across data points.}
+- {device: D1, quantity: P_excited, value: 4, unit: percent, statistic: max, labels: [1-triangles], data_location: Table S1}
+- {device: D1, quantity: P_excited, value: 1, unit: percent, statistic: min, labels: [1-circles], data_location: Table S1, notes: Pe0
+    without injection, stated as a 1 to 9 percent range across data points.}
+- {device: D1, quantity: P_excited, value: 9, unit: percent, statistic: max, labels: [1-circles], data_location: Table S1}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: ns
+  statistic: single
+  columns: [label, value]
+  points:
+  - [1-triangles, 880]
+  - [1-circles, 880]
+  - [2-open, 380]
+  - [2-closed, 380]
+  method: table
+  data_location: Table S1, 1/Gamma0 column
+  notes: Inverse decay rate without quasiparticle injection.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [1-triangles, 5.8]
+  - [1-circles, 5.5]
+  - [2-open, 6.1]
+  - [2-closed, 6.1]
+  method: table
+  data_location: Table S1, Ege/h column
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: Ic
+  unit: uA
+  statistic: single
+  columns: [label, value]
+  points:
+  - [1-triangles, 1.0]
+  - [1-circles, 1.0]
+  - [2-open, 1.7]
+  - [2-closed, 1.7]
+  method: table
+  data_location: Table S1, Ic column
+  notes: Qubit junction critical current.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  statistic: single
+  columns: [label, value]
+  points:
+  - [2-open, 4.0]
+  - [2-closed, 4.7]
+  method: table
+  data_location: Table S1, Pe0 column
+  notes: Excited-state probability without injection. Qubit 1 rows give ranges, stored as min and max measurements.
+pending_figures:
+- {figure: Fig. 4, what: Increase of qubit decay rate and of excited-state probability against diffusion time and injection time}
+- {figure: Fig. 5, what: Increase of excited-state probability against increase of decay rate with model curves}
+- {figure: Supplement Fig. S1, what: SQUID current-voltage curves of both devices}

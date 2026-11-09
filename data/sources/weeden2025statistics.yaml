@@ -1,0 +1,112 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: weeden2025statistics
+institution: University of Wisconsin-Madison, with Qolab
+pi_lab: McDermott and Martinis
+key_variable: Island-to-ground gap and length of the lifted-off junction leads of tunable transmons against T1 and strongly coupled TLS
+curation:
+  source_read: arXiv v2 PDF downloaded from arXiv (sha256 b320d5d2), main text and Appendices A-E (Fig. 3 page rendered to map the panels)
+  source_version: arXiv:2506.00193v2
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  junction_stack: Al/AlOx/Al
+  junction_method: bandaged Dolan
+  n_devices: 12
+  notes: Twelve single-ended flux-tunable transmons in six geometries (two nominally identical qubits each), a circular
+    island in a circular cavity in the ground plane with island-to-ground gap of 5, 20 or 100 um at fixed EC/h of about
+    270 MHz. Long-liftoff qubits have the whole junction lead made in the junction liftoff, short-liftoff qubits only the
+    last 2 um. Maximum frequencies 5.4 to 5.6 GHz, EJ/EC about 60. T1 was measured by swap spectroscopy from 4.0 to 4.5 GHz
+    every 20 minutes for 24 hours (about 80000 T1 values per geometry). Labels are the six Fig. 3 panels (one swap map per
+    geometry). Fits to Gamma1 peaks give qubit-TLS couplings up to 0.3 MHz and TLS relaxation rates of 2 to 30 per us. The
+    modelling uses an SA-interface defect density of 2 per GHz per um2 with a 5 Debye maximum dipole, and lead-edge
+    densities of 0.4 to 0.7 per GHz per um, putting the strongest defects within 500 nm of the junction. The spread of T1
+    scales as T1 to the power 1.1 across geometries (Fig. 14).
+  sub_devices:
+  - {label: gap5_long, attributes: {geometry: 'circular island, 5 um gap, long-liftoff leads'}, notes: 'Fig. 3a'}
+  - {label: gap5_short, attributes: {geometry: 'circular island, 5 um gap, short-liftoff leads'}, notes: 'Fig. 3b'}
+  - {label: gap20_long, attributes: {geometry: 'circular island, 20 um gap, long-liftoff leads'}, notes: 'Fig. 3c'}
+  - {label: gap20_short, attributes: {geometry: 'circular island, 20 um gap, short-liftoff leads'}, notes: 'Fig. 3d'}
+  - {label: gap100_long, attributes: {geometry: 'circular island, 100 um gap, long-liftoff leads'}, notes: 'Fig. 3e'}
+  - {label: gap100_short, attributes: {geometry: 'circular island, 100 um gap, short-liftoff leads'}, notes: 'Fig. 3f'}
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: single_pad
+    ground_connection: grounded
+    readout: planar_resonator
+    details: Single-ended circular island inside a circular ground-plane cavity, compound Al/AlOx/Al junction. Readout
+      resonators and feedline are patterned in the base layer (Appendix A). The gap is a sub-device attribute.
+    data_location: Section II, Fig. 1 and Fig. 6
+  fabrication:
+    data_location: Appendix A and Acknowledgements
+    facility: UW-Madison Wisconsin Center for Nanoscale Technology and Pritzker Nanofabrication Facility (University of Chicago)
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      preparation: [hf_dip]
+      details: 3-inch wafer, 60 s in 2 percent HF just before deposition.
+    base_film: {material: Al, deposition: sputter, thickness_nm: 100}
+    patterning:
+      lithography: laser_direct_write
+      etch: wet
+      details: AZ-703 resist on a Heidelberg DWL 66+, developed and etched in one step in AZ 300 MIF.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      bandage: true
+      details: Three-angle in-situ bandaged Dolan bridge, MMA EL-13 and PMMA 950k A4 bilayer, Elionix 100 keV, developed 2 min
+        at 6 C in 3:1 IPA:water, descum ash and vapor HF before loading. Nominal junction area 0.04 um2. Liftoff in heated
+        NMP with sonication in IPA.
+    post_treatment:
+      steps: [oxygen_ash, vapor_hf]
+      details: Final descum ash and vapor HF etch after dicing and before packaging.
+measurements:
+- {device: D1, quantity: EC, value: 270, unit: MHz, statistic: typical, qualifier: '~', data_location: Section II}
+- {device: D1, quantity: EJ_EC, value: 60, unit: '1', statistic: typical, qualifier: '~', data_location: Section II}
+- {device: D1, quantity: f01, value: 5.4, unit: GHz, statistic: min, data_location: Section II, conditions: {flux_Phi0: sweet_spot}, notes: Range
+    of maximum qubit frequencies over all devices.}
+- {device: D1, quantity: f01, value: 5.6, unit: GHz, statistic: max, data_location: Section II, conditions: {flux_Phi0: sweet_spot}}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: mean
+  columns: [label, value, err]
+  points:
+  - [gap5_long, 32, 7]
+  - [gap5_short, 45, 12]
+  - [gap20_long, 84, 23]
+  - [gap20_short, 95, 26]
+  - [gap100_long, 85, 24]
+  - [gap100_short, 132, 34]
+  method: text
+  data_location: Fig. 3 caption
+  conditions: {temperature_mK: 10}
+  notes: Mean T1 over 4.0 to 4.5 GHz and 24 hours of repeated swap scans. The err column is the stated standard deviation
+    of the T1 values, not an uncertainty of the mean. Mixing chamber at 10 to 15 mK.
+resources:
+- id: R1
+  kind: raw_data
+  availability: open
+  url: https://data.mendeley.com/datasets/zk2mcxvkhy/1
+  license: not_stated
+  description: Data behind the figures (Mendeley Data)
+  data_location: Data availability statement and Ref. 26
+pending_figures:
+- {figure: Fig. 3, what: Repeated swap spectroscopy T1 maps over 24 hours for the six geometries}
+- {figure: Fig. 4, what: Cumulative T1 distributions for the six geometries (about 80000 values each)}
+- {figure: Fig. 2b, what: Gamma1 against frequency for short-liftoff 5 and 100 um gap qubits}
+- {figure: Fig. 5 and Fig. 9, what: Cumulative histograms of (2 pi/g)^2 for TLS couplings, measured and simulated}
+- {figure: Fig. 8, what: TLS relaxation rate against coupling for all qubits}
+- {figure: Fig. 14, what: T1 standard deviation against mean T1 for the six geometries}

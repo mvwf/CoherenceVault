@@ -1,0 +1,570 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: gupta2024low
+institution: Yale University
+key_variable: grAl room-temperature resistivity and sheet inductance, all-grAl vs hybrid grAl/Al and grAl/Ta lumped-element resonators
+curation:
+  source_read: arXiv v1 full text (main text, Tables I and II, Appendices A to K) from gupta_2411.12611v1.pdf (sha256 e3f2a0af), an arXiv PDF in the worker scratch folder because the lab library share was not mounted. Pages 4, 6, 7, 12, 13 and 16 rendered and checked.
+  source_version: arXiv:2411.12611v1
+  tier: B
+  curated_by: Claude (intake labs batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 3D, lumped-element grAl resonator on an EFG sapphire chip clamped in a multiplexed aluminum coaxial tunnel package
+  base_metal: granular aluminum (grAl), inductor strip and capacitor pads in one film
+  substrate: EFG sapphire, 2 inch wafers, unannealed except where the sub-device notes say otherwise
+  freq_GHz_min: 4.60
+  freq_GHz_max: 6.78
+  n_devices: 18
+  notes: Lumped-element resonators in a linear version of the 3D transmon design, a narrow grAl strip (width 2 to 10 um, length 30 to
+    500 um, film 91 +/- 1 nm thick) joined by 50 um wide leads to two 0.5 mm by 1 mm capacitor pads, minimum pad separation 300 um.
+    Table II lists 18 all-grAl resonators, while the conclusion says a total of 20 were characterized. Simulated Cs is about 84 to
+    100 fF and Lg about 360 to 930 pH, circuit impedance 200 to 400 Ohm, kinetic inductance fraction above 90 percent, Lk 4 to 12 nH,
+    sheet inductance about 30 to 320 pH per square (no vocabulary quantity for sheet inductance or self-Kerr, so these stay in notes).
+    Self-Kerr magnitude 0.2 to 20 Hz per photon, modelled as a 1D array of effective junctions (NJJ about 4000 to 30000, effective
+    size 10 to 30 nm, critical current density about 1e5 to 1e6 A per cm2 from that model, not stored as Jc because it describes
+    effective grains, not a junction). Critical temperature of the grAl film 2.15 K from a Mattis-Bardeen fit of the frequency shift
+    of an all-grAl resonator (Appendix J, Fig. 14, alpha fixed at 0.96). Quasiparticle burst dynamics of a 4.60 GHz resonator with
+    rho_n about 4160 uOhm cm and Qc about 400 (Fig. 7a), exponential tail tau_ss 1.2 +/- 0.1 ms, recombination 1/(16 +/- 3 ns), trapping
+    1/(1.3 +/- 0.2 ms), generation (6.5 +/- 0.7)e-4 per s, no vocabulary quantity. Package loss limit Qpkg at least about 78e6 (Appendix
+    A, Table I, simulated) and bulk dielectric loss from the literature, unannealed EFG (26.6 +/- 6.9)e-8 (refs 10 and 76, Qbulk about
+    4.5e6) and annealed (3.64 +/- 2.5)e-8 (ref 10, Qbulk about 33e6), are not this paper's measurements and are not stored. Simulated
+    psurf of grAl 0.6 to 0.9e-4 (Sec. VI). Qint fluctuates under plus or minus 10 percent around its mean over 32 h for an all-grAl
+    resonator and 180 h for a grAl/Al one (Appendix G, Fig. 11). The Al tripole of Appendix H is not reported numerically.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: capacitive
+    port: hanger
+    lumped_capacitor: dipole_pads
+    lumped_inductor: other
+    details: Chips (about 4 by 20 mm) clamped on one end with BeCu leaf springs in cylindrical tunnel waveguides of a 5N5 aluminum package
+      with four tunnels. Each resonator couples capacitively to a common feedline at a distance d of about 8 to 9 mm and is measured in
+      transmission in a hanger configuration (Fig. 2c), critically coupled or undercoupled. The inductor is a straight grAl strip, not a
+      meander or spiral. Fig. 2b and Fig. 9 show four tunnels, but Table II does not say how many resonators shared one cooldown.
+    data_location: Sec. II, Fig. 2, Fig. 9 (circuit fields)
+  fabrication:
+    data_location: Sec. II, Sec. III A, Appendix B, Fig. 8
+    facility: Yale University Cleanroom (acknowledged)
+    substrate:
+      material: sapphire
+      grade: EFG (edge-fed film growth)
+      wafer_diameter_mm: 50.8
+      preparation: [solvent_clean, oxygen_plasma]
+      details: 2 inch wafers (50.8 mm is the unit conversion), not annealed. Sonicated in NMP, acetone and isopropanol, DI water rinse, then
+        dehydrated and primed with HMDS in a YES-310TA vapor prime oven. After resist development the wafers got an oxygen plasma in an
+        AutoGlow 200 at 100 W and 300 mTorr for 2 min before deposition. Wafer GH23, which also carries grAl/Ta devices, is labelled EFG(A)
+        (annealed) in Fig. 6d.
+    base_film:
+      material: granular aluminum (grAl)
+      deposition: ebeam_evaporation
+      thickness_nm: 91
+      vendor_or_tool: Plassys electron-beam evaporator
+      details: 91 +/- 1 nm film, zero-angle evaporation of 5N aluminum at 1 nm per s while oxygen flows and the wafer rotates at about 25 degrees
+        per s. The oxygen partial pressure, about 5e-5 (mbar in Sec. III A and the Fig. 8 caption, Torr in Appendix B), set by the oxygen
+        flow rate with simultaneous pumping, tunes the normal-state resistivity (555 to 4162 uOhm cm for the all-grAl rows of Table II). Resistivity varies
+        radially by about 7 percent across a wafer, so each resonator takes its rho_n from van der Pauw test structures next to it.
+    patterning:
+      lithography: laser_direct_write
+      etch: liftoff
+      details: Bilayer LOR 5A and S1805 resist exposed on a Heidelberg MLA 150 direct writer, 75 s development in Microposit MF319, liftoff in
+        hot NMP at about 90 C for a few hours followed by NMP, acetone, isopropanol and DI water rinses.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Coated with protective resist, diced on an ADT ProVectus 7100, and cleaned in NMP, acetone, isopropanol and DI water.
+    packaging:
+      enclosure: Multiplexed coaxial tunnel package of high-purity 5N5 aluminum with four cylindrical tunnel waveguides, chips clamped on one
+        end with BeCu leaf springs
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: The tunnels are well below cutoff at the resonator frequencies, so package seams contribute little. Custom CR-110 Eccosorb
+        low-pass filters on the package ports, package and filters inside a MuMetal can.
+  sub_devices:
+  - label: AH24-827
+    attributes: {mode_freq_GHz: 4.79, film_thickness_nm: 91, geometry: 'grAl strip 480 um by 2 um'}
+    notes: 'Table II. Rsq 91 Ohm, rho_n 827 uOhm cm, kinetic inductance fraction alpha 0.93.'
+  - label: AH24-786
+    attributes: {mode_freq_GHz: 5.23, film_thickness_nm: 91, geometry: 'grAl strip 400 um by 2 um'}
+    notes: 'Table II. Rsq 86 Ohm, rho_n 786 uOhm cm, kinetic inductance fraction alpha 0.93.'
+  - label: AH24-839
+    attributes: {mode_freq_GHz: 5.67, film_thickness_nm: 91, geometry: 'grAl strip 320 um by 2 um'}
+    notes: 'Table II. Rsq 92 Ohm, rho_n 839 uOhm cm, kinetic inductance fraction alpha 0.93.'
+  - label: AH24-938
+    attributes: {mode_freq_GHz: 6.32, film_thickness_nm: 91, geometry: 'grAl strip 240 um by 2 um'}
+    notes: 'Table II. Rsq 103 Ohm, rho_n 938 uOhm cm, kinetic inductance fraction alpha 0.91.'
+  - label: AG24-1293
+    attributes: {mode_freq_GHz: 5.27, film_thickness_nm: 91, geometry: 'grAl strip 240 um by 2 um'}
+    notes: 'Table II. Rsq 142 Ohm, rho_n 1293 uOhm cm, kinetic inductance fraction alpha 0.94.'
+  - label: AG24-1248
+    attributes: {mode_freq_GHz: 5.69, film_thickness_nm: 91, geometry: 'grAl strip 200 um by 2 um'}
+    notes: 'Table II. Rsq 137 Ohm, rho_n 1248 uOhm cm, kinetic inductance fraction alpha 0.94.'
+  - label: AG24-1323
+    attributes: {mode_freq_GHz: 6.16, film_thickness_nm: 91, geometry: 'grAl strip 160 um by 2 um'}
+    notes: 'Table II. Rsq 145 Ohm, rho_n 1323 uOhm cm, kinetic inductance fraction alpha 0.93.'
+  - label: AG24-1329
+    attributes: {mode_freq_GHz: 6.78, film_thickness_nm: 91, geometry: 'grAl strip 120 um by 2 um'}
+    notes: 'Table II. Rsq 146 Ohm, rho_n 1329 uOhm cm, kinetic inductance fraction alpha 0.92.'
+  - label: FO23-2111
+    attributes: {mode_freq_GHz: 6.04, film_thickness_nm: 91, geometry: 'grAl strip 150 um by 3 um'}
+    notes: 'Table II. Rsq 232 Ohm, rho_n 2111 uOhm cm, kinetic inductance fraction alpha 0.94.'
+  - label: FO23-1920
+    attributes: {mode_freq_GHz: 6.72, film_thickness_nm: 91, geometry: 'grAl strip 400 um by 10 um'}
+    notes: 'Table II. Rsq 211 Ohm, rho_n 1920 uOhm cm, kinetic inductance fraction alpha 0.9.'
+  - label: I24-2320
+    attributes: {mode_freq_GHz: 6.13, film_thickness_nm: 91, geometry: 'grAl strip 400 um by 10 um'}
+    notes: 'Table II. Rsq 255 Ohm, rho_n 2320 uOhm cm, kinetic inductance fraction alpha 0.92.'
+  - label: I24-2575
+    attributes: {mode_freq_GHz: 5.32, film_thickness_nm: 91, geometry: 'grAl strip 500 um by 10 um'}
+    notes: 'Table II. Rsq 283 Ohm, rho_n 2575 uOhm cm, kinetic inductance fraction alpha 0.92.'
+  - label: AI24-4162
+    attributes: {mode_freq_GHz: 4.60, film_thickness_nm: 91, geometry: 'grAl strip 60 um by 2 um'}
+    notes: 'Table II. Rsq 457 Ohm, rho_n 4162 uOhm cm, kinetic inductance fraction alpha 0.96. The quasiparticle and Tc measurements of Fig. 7a, Fig. 12 and Fig. 14 use a resonator with these strip dimensions, frequency and resistivity but Qc about 400 (deliberately overcoupled), so it is a differently coupled device, not stored under this label.'
+  - label: AI24-4045
+    attributes: {mode_freq_GHz: 4.92, film_thickness_nm: 91, geometry: 'grAl strip 50 um by 2 um'}
+    notes: 'Table II. Rsq 445 Ohm, rho_n 4045 uOhm cm, kinetic inductance fraction alpha 0.96.'
+  - label: AI24-3952
+    attributes: {mode_freq_GHz: 5.31, film_thickness_nm: 91, geometry: 'grAl strip 40 um by 2 um'}
+    notes: 'Table II. Rsq 434 Ohm, rho_n 3952 uOhm cm, kinetic inductance fraction alpha 0.96.'
+  - label: AI24-3966
+    attributes: {mode_freq_GHz: 5.67, film_thickness_nm: 91, geometry: 'grAl strip 30 um by 2 um'}
+    notes: 'Table II. Rsq 436 Ohm, rho_n 3966 uOhm cm, kinetic inductance fraction alpha 0.95.'
+  - label: GH23-2730
+    attributes: {mode_freq_GHz: 4.88, film_thickness_nm: 91, geometry: 'grAl strip 400 um by 10 um'}
+    notes: 'Table II. Rsq 300 Ohm, rho_n 2730 uOhm cm, kinetic inductance fraction alpha 0.95. Wafer GH23 is shared with the grAl/Ta resonators, and Fig. 6d labels this kind of sample all-grAl on EFG(A) (annealed), although the all-grAl recipe in Appendix B and Sec. II describes unannealed wafers. Not in Fig. 5b.'
+  - label: GH23-555
+    attributes: {mode_freq_GHz: 6.03, film_thickness_nm: 91, geometry: 'grAl strip 400 um by 2 um'}
+    notes: 'Table II. Rsq 61 Ohm, rho_n 555 uOhm cm, kinetic inductance fraction alpha 0.9. Wafer GH23 is shared with the grAl/Ta resonators, and Fig. 6d labels this kind of sample all-grAl on EFG(A) (annealed), although the all-grAl recipe in Appendix B and Sec. II describes unannealed wafers. Not in Fig. 5b.'
+- id: D2
+  type: resonator_lumped
+  architecture: 3D, hybrid lumped-element resonator with a grAl inductor strip and Al capacitor pads, in the same coaxial tunnel package
+  base_metal: grAl inductor strip with Al capacitor electrodes and Al bandage contacts
+  substrate: EFG sapphire
+  freq_GHz_min: 5.70
+  freq_GHz_max: 7.29
+  n_devices: 2
+  notes: Same geometry as the all-grAl resonators, but the pads and leads are 80 nm Al. The grAl strip is contacted ex situ through an Al
+    bandage. Temporal stability of the Qint of the 7.29 GHz device was followed for 180 h (Appendix G, Fig. 11), fluctuations under plus or
+    minus 10 percent. Losses at the contacts are not measured independently.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: capacitive
+    port: hanger
+    lumped_capacitor: dipole_pads
+    lumped_inductor: other
+    details: Same layout as D1, the grAl strip joined to the Al leads and capacitor electrodes by small 150 nm Al bandage regions.
+    data_location: Sec. V, Fig. 6a, Appendix B (circuit fields)
+  fabrication:
+    data_location: Sec. V, Appendix B
+    facility: Yale University Cleanroom (acknowledged)
+    substrate:
+      material: sapphire
+      grade: EFG (edge-fed film growth)
+      wafer_diameter_mm: 50.8
+      preparation: [solvent_clean, oxygen_plasma]
+      details: As for the all-grAl devices. The paper states annealed substrates only for the grAl/Ta devices.
+    base_film:
+      material: grAl inductor strip (91 nm) and Al electrodes (80 nm)
+      deposition: ebeam_evaporation
+      vendor_or_tool: Plassys electron-beam evaporator
+      details: Three lithography rounds following the all-grAl procedure. First the 91 +/- 1 nm grAl strip, then the 80 nm Al pads without contact
+        to the strip, then the contact region, where the third round adds a thin (under 100 nm) 495 PMMA A3 layer below the resist to protect the
+        earlier films from the MF319 developer. The PMMA is removed by oxygen plasma in the AutoGlow 200 at 100 W and 300 mTorr for 3 min, and an
+        in-situ Ar ion mill at 400 V, 15 mA and 4 sccm for 4 min removes the oxides before the 150 nm Al bandage is deposited.
+    patterning:
+      lithography: laser_direct_write
+      etch: liftoff
+      details: Same direct-write and liftoff process as the all-grAl devices, for the strip, pads and bandage in turn.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Protective resist, dicing, and solvent cleaning as for the all-grAl devices.
+    packaging:
+      enclosure: Same 5N5 aluminum coaxial tunnel package as D1
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+  sub_devices:
+  - label: I24-2155
+    attributes: {mode_freq_GHz: 5.70, geometry: 'grAl strip 200 um by 3.3 um'}
+    notes: 'Table II. Rsq 237 Ohm, rho_n 2155 uOhm cm, kinetic inductance fraction alpha 0.94.'
+  - label: I24-2247
+    attributes: {mode_freq_GHz: 7.29, geometry: 'grAl strip 294 um by 10 um'}
+    notes: 'Table II. Rsq 247 Ohm, rho_n 2247 uOhm cm, kinetic inductance fraction alpha 0.9.'
+- id: D3
+  type: resonator_lumped
+  architecture: 3D, hybrid lumped-element resonator with a grAl inductor strip and Ta capacitor pads, in the same coaxial tunnel package
+  base_metal: grAl inductor strip with Ta capacitor electrodes and Al bandage contacts
+  substrate: annealed EFG sapphire
+  freq_GHz_min: 4.85
+  freq_GHz_max: 7.00
+  n_devices: 6
+  notes: Same geometry as D1, the leads and pads being 75 nm Ta. The bandage layer of Al connects the grAl strip to the Ta electrodes.
+    The grAl/Ta resonator with rho_n 3094 uOhm cm and Qc 1e4 (Table II row with no Qint) was used for the
+    quasiparticle dynamics of Fig. 7b, with exponential decay tau_ss (2.8 +/- 0.1) ms, recombination 1/(30 +/- 3 ns), trapping 1/(2.9 +/- 0.3 ms) and
+    generation (2.0 +/- 0.5)e-4 per s (Fig. 7b caption), no vocabulary quantity. Its residual loss is comparable to the all-grAl resonators at similar
+    resistivity rather than reaching the Ta transmon level, which the paper reads as conductor or contact loss dominating over surface loss (Sec. VI).
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: capacitive
+    port: hanger
+    lumped_capacitor: dipole_pads
+    lumped_inductor: other
+    details: Same layout as D1, grAl strip bandaged to Ta leads and capacitor electrodes.
+    data_location: Sec. V, Fig. 6a, Appendix B (circuit fields)
+  fabrication:
+    data_location: Sec. V, Appendix B
+    facility: Yale University Cleanroom (acknowledged)
+    substrate:
+      material: sapphire
+      grade: EFG (edge-fed film growth)
+      wafer_diameter_mm: 50.8
+      preparation: [piranha, anneal]
+      anneal_C: 1200
+      details: Cleaned in piranha (2 to 1 H2SO4 to H2O2) and annealed at 1200 C in an oxygen-rich environment. 50.8 mm is the unit conversion of 2 inches.
+    base_film:
+      material: Ta
+      deposition: dc_sputter
+      deposition_temp_C: 800
+      thickness_nm: 75
+      details: Ta capacitor electrodes and leads, 75 nm deposited on the whole wafer by DC magnetron sputtering at 800 C and 6 mTorr Ar at 2.5 Angstrom per s.
+        Phase not stated. The 91 +/- 1 nm grAl strip and the Al bandage follow, patterned by the all-grAl procedure.
+    patterning:
+      etch: dry_fluorine
+      details: Ta patterned with S1827 photoresist, developed in MF319, hard-baked 1 min at 120 C, ashed in an AutoGlow 200 at 150 W and 300 mTorr for 2 min, then
+        reactive-ion etched in an Oxford 80+ with SF6 at 20 sccm, 10 mTorr and 50 W at 100 nm per min. grAl and bandage layers by the direct-write and
+        liftoff procedure of the all-grAl devices. The exposure tool for the Ta step is not named separately.
+    post_treatment:
+      steps: [solvent_clean, piranha, boe, solvent_clean]
+      details: After the Ta etch, sonicated in NMP, acetone, isopropanol and DI water, then piranha again and a 20 min Transene 10 to 1 BOE strip of the Ta oxide, followed by
+        the grAl and bandage patterning and finally protective resist, dicing and solvent cleaning.
+    packaging:
+      enclosure: Same 5N5 aluminum coaxial tunnel package as D1
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+  sub_devices:
+  - label: GH23-2639
+    attributes: {mode_freq_GHz: 4.85, geometry: 'grAl strip 400 um by 8 um'}
+    notes: 'Table II. Rsq 290 Ohm, rho_n 2639 uOhm cm, kinetic inductance fraction alpha 0.95.'
+  - label: GH23-2912
+    attributes: {mode_freq_GHz: 5.97, geometry: 'grAl strip 294 um by 10 um'}
+    notes: 'Table II. Rsq 320 Ohm, rho_n 2912 uOhm cm, kinetic inductance fraction alpha 0.93.'
+  - label: GH23-3094
+    attributes: {mode_freq_GHz: 5.19, geometry: 'grAl strip 200 um by 5 um'}
+    notes: 'Table II. Rsq 340 Ohm, rho_n 3094 uOhm cm, kinetic inductance fraction alpha 0.95. Table II gives no Qint (printed as much larger than Qc). This is the grAl/Ta device of the quasiparticle measurement of Fig. 7b, whose rho_n is given as 3090 there, 3094 in Sec. VII and Table II, and 2700 in the Fig. 13 caption.'
+  - label: GH23-582
+    attributes: {mode_freq_GHz: 5.61, geometry: 'grAl strip 480 um by 2 um'}
+    notes: 'Table II. Rsq 64 Ohm, rho_n 582 uOhm cm, kinetic inductance fraction alpha 0.9.'
+  - label: GH23-564
+    attributes: {mode_freq_GHz: 6.26, geometry: 'grAl strip 360 um by 2 um'}
+    notes: 'Table II. Rsq 62 Ohm, rho_n 564 uOhm cm, kinetic inductance fraction alpha 0.9.'
+  - label: GH23-600
+    attributes: {mode_freq_GHz: 7.00, geometry: 'grAl strip 240 um by 2 um'}
+    notes: 'Table II. Rsq 66 Ohm, rho_n 600 uOhm cm, kinetic inductance fraction alpha 0.9.'
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  base_temperature_mK: 25
+  shielding: [mu_metal]
+  data_location: Appendix C, Fig. 9, Sec. II
+  details: The text states about 90 dB total input attenuation over 4 to 8 GHz from a room temperature calibration, 20 dB at 4 K and 70 dB at the mixing chamber with 20 dB
+    of that in a directional coupler (similar to ref 10). The figure draws 3 dB at room temperature, 20 dB at 4 K and at 25 mK a 20 dB coupler plus 30 and 10 dB attenuators,
+    60 dB in all at the mixing chamber, so the figure and the text differ by 10 dB at the mixing chamber. The figure's two 300 K and 4 K boundary lines give the stages, and everything
+    below the 25 mK line is assigned to mxc, with parts inside the drawn MuMetal shield assigned to sample. Fridge model not stated.
+  lines:
+  - role: input
+    label: VNA input
+    stated_attenuation_dB: 90
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Coupled port feeds the sample and the isolated port is terminated in 50 Ohm}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter drawn just outside the MuMetal shield}
+    - {stage: sample, part: ir_filter, details: Custom CR-110 Eccosorb low-pass filter at the package input inside the MuMetal shield}
+  - role: output
+    label: VNA output
+    parts:
+    - {stage: sample, part: ir_filter, details: Custom CR-110 Eccosorb low-pass filter at the package output inside the MuMetal shield}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: MITEQ AMF}
+    - {stage: room_temperature, part: attenuator, dB: 3}
+  - role: other
+    label: coupler through arm
+    details: Fig. 9 draws the through path of the directional coupler returning up to a 20 dB attenuator at 4 K, with the figure ending there at the 300 K line.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [AH24-827, 2.67e+6]
+  - [AH24-786, 2.30e+6]
+  - [AH24-839, 1.83e+6]
+  - [AH24-938, 2.38e+6]
+  - [AG24-1293, 1.67e+6]
+  - [AG24-1248, 1.59e+6]
+  - [AG24-1323, 1.61e+6]
+  - [AG24-1329, 1.33e+6]
+  - [FO23-2111, 1.78e+6]
+  - [FO23-1920, 1.97e+6]
+  - [I24-2320, 1.89e+6]
+  - [I24-2575, 1.45e+6]
+  - [AI24-4162, 0.52e+6]
+  - [AI24-4045, 0.56e+6]
+  - [AI24-3952, 0.58e+6]
+  - [AI24-3966, 0.46e+6]
+  - [GH23-2730, 0.90e+6]
+  - [GH23-555, 3.66e+6]
+  method: table
+  data_location: Table II (Qint column)
+  conditions: {temperature_mK: 25, photon_number: 1}
+  notes: Internal Q in the single-photon regime, printed in units of 1e6. Table II gives it only where the internal to coupling Q ratio allows it. The paper extracts the single-photon value from the power-dependence fit used as an interpolating function (Sec. IV, Appendix E).
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [AH24-827, 1.65e+6]
+  - [AH24-786, 1.48e+6]
+  - [AH24-839, 1.60e+6]
+  - [AH24-938, 2.15e+6]
+  - [AG24-1293, 1.97e+6]
+  - [AG24-1248, 2.73e+6]
+  - [AG24-1323, 0.93e+6]
+  - [AG24-1329, 1.62e+6]
+  - [FO23-2111, 1.30e+6]
+  - [FO23-1920, 1.95e+6]
+  - [I24-2320, 1.38e+6]
+  - [I24-2575, 1.08e+6]
+  - [AI24-4162, 0.68e+6]
+  - [AI24-4045, 0.98e+6]
+  - [AI24-3952, 0.43e+6]
+  - [AI24-3966, 0.47e+6]
+  - [GH23-2730, 0.80e+6]
+  - [GH23-555, 0.57e+6]
+  method: table
+  data_location: Table II (Qc column)
+  conditions: {temperature_mK: 25}
+  notes: External (coupling) Q printed in units of 1e6, from the circle fit of the hanger response.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [AH24-827, 4.79]
+  - [AH24-786, 5.23]
+  - [AH24-839, 5.67]
+  - [AH24-938, 6.32]
+  - [AG24-1293, 5.27]
+  - [AG24-1248, 5.69]
+  - [AG24-1323, 6.16]
+  - [AG24-1329, 6.78]
+  - [FO23-2111, 6.04]
+  - [FO23-1920, 6.72]
+  - [I24-2320, 6.13]
+  - [I24-2575, 5.32]
+  - [AI24-4162, 4.60]
+  - [AI24-4045, 4.92]
+  - [AI24-3952, 5.31]
+  - [AI24-3966, 5.67]
+  - [GH23-2730, 4.88]
+  - [GH23-555, 6.03]
+  method: table
+  data_location: Table II (fr column)
+  conditions: {temperature_mK: 25}
+  notes: Measured resonance frequency.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [I24-2155, 2.23e+6]
+  - [I24-2247, 2.11e+6]
+  method: table
+  data_location: Table II (Qint column)
+  conditions: {temperature_mK: 25, photon_number: 1}
+  notes: Internal Q in the single-photon regime, printed in units of 1e6. Table II gives it only where the internal to coupling Q ratio allows it. The paper extracts the single-photon value from the power-dependence fit used as an interpolating function (Sec. IV, Appendix E).
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [I24-2155, 1.99e+6]
+  - [I24-2247, 1.71e+6]
+  method: table
+  data_location: Table II (Qc column)
+  conditions: {temperature_mK: 25}
+  notes: External (coupling) Q printed in units of 1e6, from the circle fit of the hanger response.
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [I24-2155, 5.70]
+  - [I24-2247, 7.29]
+  method: table
+  data_location: Table II (fr column)
+  conditions: {temperature_mK: 25}
+  notes: Measured resonance frequency.
+- id: S7
+  device: D3
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [GH23-2639, 1.50e+6]
+  - [GH23-2912, 1.33e+6]
+  - [GH23-582, 4.72e+6]
+  - [GH23-564, 3.52e+6]
+  - [GH23-600, 2.37e+6]
+  method: table
+  data_location: Table II (Qint column)
+  conditions: {temperature_mK: 25, photon_number: 1}
+  notes: Internal Q in the single-photon regime, printed in units of 1e6. Table II gives it only where the internal to coupling Q ratio allows it. The paper extracts the single-photon value from the power-dependence fit used as an interpolating function (Sec. IV, Appendix E).
+- id: S8
+  device: D3
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [GH23-2639, 0.69e+6]
+  - [GH23-2912, 1.30e+6]
+  - [GH23-3094, 0.01e+6]
+  - [GH23-582, 1.77e+6]
+  - [GH23-564, 6.98e+6]
+  - [GH23-600, 1.06e+6]
+  method: table
+  data_location: Table II (Qc column)
+  conditions: {temperature_mK: 25}
+  notes: External (coupling) Q printed in units of 1e6, from the circle fit of the hanger response.
+- id: S9
+  device: D3
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [GH23-2639, 4.85]
+  - [GH23-2912, 5.97]
+  - [GH23-3094, 5.19]
+  - [GH23-582, 5.61]
+  - [GH23-564, 6.26]
+  - [GH23-600, 7.00]
+  method: table
+  data_location: Table II (fr column)
+  conditions: {temperature_mK: 25}
+  notes: Measured resonance frequency.
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 3.5e+6
+  unit: '1'
+  statistic: best
+  data_location: Abstract
+  conditions: {temperature_mK: 25}
+  notes: Highest single-photon quality factor stated for the lowest-resistivity all-grAl resonators. Table II lists 3.66e6 for the all-grAl row with rho_n 555 uOhm cm (series S1, label GH23-555).
+- device: D3
+  quantity: Qi_SP
+  value: 4.7e+6
+  unit: '1'
+  statistic: best
+  data_location: Sec. V
+  labels: [GH23-582]
+  conditions: {temperature_mK: 25}
+  notes: Highest internal Q of the study, a hybrid grAl/Ta resonator at rho_n about 580 uOhm cm. Table II prints 4.72e6 for this device.
+- device: D3
+  quantity: Qi_SP
+  value: 4.5e+6
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Sec. I, Abstract
+  labels: [GH23-582]
+  conditions: {temperature_mK: 25}
+  notes: The introduction says the best hybrid grAl/Ta resonator goes above 4.5e6, the abstract says quality factors reaching 4.5e6 for hybrid grAl/Ta devices.
+- device: D1
+  quantity: Qi_SP
+  value: 2.67e+6
+  unit: '1'
+  statistic: max
+  data_location: Sec. IV, Fig. 5b
+  labels: [AH24-827]
+  conditions: {temperature_mK: 25, photon_number: 1}
+  notes: Upper end of the all-grAl Qint range shown in Fig. 5b at rho_n about 830 uOhm cm. The GH23 all-grAl rows of Table II are not in Fig. 5b, so this is not the highest all-grAl value of the paper.
+- device: D1
+  quantity: Qi_SP
+  value: 0.46e+6
+  unit: '1'
+  statistic: min
+  data_location: Sec. IV, Fig. 5b
+  labels: [AI24-3966]
+  conditions: {temperature_mK: 25, photon_number: 1}
+  notes: Lower end of the same range at rho_n about 3970 uOhm cm.
+- device: D1
+  quantity: Qi_SP
+  value: 1.86e+6
+  unit: '1'
+  statistic: single
+  uncertainty: 0.01e+6
+  data_location: Fig. 5a caption
+  labels: [FO23-2111]
+  conditions: {temperature_mK: 25, photon_number: 1, freq_GHz: 6.04}
+  notes: Single-photon internal Q of the critically coupled resonator of Fig. 5a. The main text of Sec. IV gives about 1.8e6 for the same resonator and Table II prints 1.78e6.
+- device: D1
+  quantity: x_qp
+  value: 8.0e-7
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Sec. VII, Appendix I
+  conditions: {temperature_mK: 25, freq_GHz: 4.60}
+  notes: Steady-state quasiparticle density assumed in the fit of the Fig. 7a burst, estimated from the residual loss of a 4.60 GHz resonator (Qc about 400). Appendix I calls it an upper bound. Its strip size and frequency match the Table II row AI24-4162 but its Qc does not, so no label is set.
+pending_figures:
+- {figure: Fig. 3a, what: Transmission amplitude and phase of the 6.04 GHz all-grAl resonator near one photon, with circle fit}
+- {figure: Fig. 3b, what: Kinetic inductance fraction and total Lk against number of squares for selected wafers, with sheet inductance fits}
+- {figure: Fig. 4a, what: Self-Kerr magnitude of all-grAl resonators against strip length, measured and inferred}
+- {figure: Fig. 4b, what: Number of effective junctions against strip length}
+- {figure: Fig. 4c, what: Critical current density from the effective junction model against resistivity}
+- {figure: Fig. 5a, what: Internal loss against photon number for the 6.04 GHz all-grAl resonator with TLS fit}
+- {figure: Fig. 5b, what: Single-photon Qint of all-grAl resonators against resistivity with error bars}
+- {figure: Fig. 6b, what: Single-photon Qint of all-grAl and hybrid resonators against resistivity}
+- {figure: Fig. 6c, what: Residual loss against resistivity with Al and Ta transmon reference levels}
+- {figure: Fig. 6d, what: Loss budget of three marked samples}
+- {figure: Fig. 7a, what: Frequency shift and quasiparticle density after an impact event in an all-grAl resonator}
+- {figure: Fig. 7b, what: Frequency shift and quasiparticle density after an impact event in a grAl/Ta resonator}
+- {figure: Fig. 8, what: Room-temperature resistivity against oxygen flow rate during evaporation}
+- {figure: Fig. 10, what: Residual loss against photon number for six samples}
+- {figure: Fig. 11, what: Histogram of Qint over 32 h and 180 h for an all-grAl and a grAl/Al resonator}
+- {figure: Fig. 12, what: Complex S21 time trace of the all-grAl impact in Fig. 7a}
+- {figure: Fig. 13, what: Complex S21 time trace of the grAl/Ta impact in Fig. 7b}
+- {figure: Fig. 14, what: Temperature dependence of resonance frequency with Mattis-Bardeen fit giving Tc}

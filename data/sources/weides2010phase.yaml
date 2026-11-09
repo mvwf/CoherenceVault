@@ -1,0 +1,77 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: weides2010phase
+institution: University of California, Santa Barbara
+key_variable: Sputtered Al/AlOx/Al trilayer junction with an anodic side-wall oxide in place of the standard overlap junction of a phase qubit
+curation:
+  source_read: arXiv v2 PDF downloaded from arXiv (sha256 1f53fbbc), full text (7 pages, Table 1 checked)
+  source_version: arXiv:1101.0232v2
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  junction_method: trilayer with anodic side-wall passivation
+  n_devices: 1
+  notes: Flux-biased Josephson phase qubit (no phase-qubit device type in the vocabulary, so type other) read out with a
+    SQUID coupled through a tunable mutual inductance. The junction is cut from an in-situ sputtered trilayer and its
+    bottom electrode is isolated from the top wiring by a thin anodic oxide grown only on the etched edge, so the extra
+    dielectric volume is small. The junction is shunted by an a-Si:H parallel-plate capacitor of about 1250 fF, and the
+    paper estimates the tunnel-barrier capacitance at 116 fF and the side-wall oxide at 3.2 fF (Table 1). Spectroscopy
+    over more than 2.5 GHz shows only two avoided crossings, of 40 to 50 MHz coupling, at 6.96 and 7.32 GHz, with a qubit
+    linewidth of about 3 MHz at weak power and a visibility of about 86 percent measured separately. Apart from the
+    junction, the design is the group's standard phase qubit.
+  fabrication:
+    data_location: Section 2 and Fig. 1, Section 3 (shunt capacitor), Acknowledgements (facility)
+    facility: UCSB Nanofabrication Facility
+    base_film:
+      material: Al
+      deposition: sputter
+      details: Bottom electrode, barrier and top electrode deposited as an in-situ sputtered Al/AlOx/Al trilayer, then an
+        edge etched into the stack.
+    junction:
+      stack: Al/AlOx/Al
+      method: trilayer
+      deposition: sputter
+      ion_clean: true
+      oxidation: Thermal oxide grown in situ for 10 min at 140 mTorr at room temperature
+      details: After the edge etch, the exposed Al edge is anodized in an ammonium pentaborate, ethylene glycol and water
+        electrolyte at room temperature through a resist mask, giving a side-wall oxide of about 5 nm whose thickness is
+        set by the voltage. A light ion clean and the top wiring follow, then resist defines the junction area and the
+        trilayer is etched below the barrier. The standard process for comparison is an overlap junction with an oxide
+        grown on an ion-milled, chlorine-etched Al edge and a top wiring etched back with an argon-chlorine mixture.
+    notes: The shunt capacitor dielectric is hydrogenated amorphous silicon with relative permittivity about 11.8.
+- id: D2
+  type: josephson_junction
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  junction_method: trilayer with anodic side-wall passivation
+  n_devices: 1
+  notes: Reference trilayer junction of about 3 um2 from the same process, measured in transport at 100 mK (Fig. 2). The
+    measured superconducting gap is 190 uV, against which the authors compare the Ambegaokar-Baratoff IcRn of 298 uV
+    (measured IcRn 270 uV). The retrapping current is about 1 percent of Ic, and Tc from Ic(T) is 1.2 K.
+  fabrication:
+    data_location: Section 2.1
+    junction:
+      stack: Al/AlOx/Al
+      method: trilayer
+      deposition: sputter
+      details: Same side-wall passivated trilayer process as the qubit junction.
+measurements:
+- {device: D1, quantity: T1, value: 400, unit: ns, statistic: single, qualifier: '~', data_location: Abstract, Section 3.2
+    and Fig. 3 lower inset, notes: Measured away from the avoided level crossings. The authors say overlap-junction qubits
+    of similar junction size give 300 to 500 ns.}
+- {device: D1, quantity: tan_delta, value: 6.6e-5, unit: '1', statistic: reported, qualifier: '~', data_location: Section
+    5 and Table 1, notes: Effective qubit loss tangent computed by the authors as 1/(T1 omega10) from T1 400 ns at an
+    assumed 6 GHz qubit frequency. The other Table 1 loss tangents are taken from earlier papers and are not stored.}
+- {device: D2, quantity: Ic, value: 1.80, unit: uA, statistic: single, data_location: Section 2.1 and Fig. 2, conditions: {
+    temperature_mK: 100}}
+- {device: D2, quantity: Rn, value: 150, unit: Ohm, statistic: single, data_location: Section 2.1, conditions: {temperature_mK: 100},
+    notes: Normal resistance from the low-temperature current-voltage curve.}
+pending_figures:
+- {figure: Fig. 2, what: Current-voltage curve at 100 mK and Ic against temperature of the reference trilayer junction}
+- {figure: Fig. 3, what: 2D qubit spectroscopy at 25 mK with two TLS avoided crossings, and the T1 decay trace (inset)}

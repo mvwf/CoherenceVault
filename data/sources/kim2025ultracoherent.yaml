@@ -1,0 +1,397 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kim2025ultracoherent
+institution: Fermi National Accelerator Laboratory (SQMS Center), Northwestern University and Rutgers University
+key_variable: Two-cell TESLA-shape Nb SRF cavity (two modes) with a weakly coupled ancilla transmon, bare and integrated coherence
+curation:
+  source_read: arXiv PDF 2506.03286v4 (sha256 efe6b1df), full text, Methods and Supplementary Information I to XV, Table S2 and Fig. S13 rendered
+  source_version: arXiv:2506.03286v4
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: 3D
+  base_metal: Nb
+  freq_GHz_min: 5.779
+  freq_GHz_max: 6.872
+  n_devices: 1
+  notes: >-
+    One two-cell elliptical niobium cavity of the TESLA shape. The TM010 modes of the two cells hybridize into a symmetric
+    mode (Alice, 5.779 GHz) and an antisymmetric mode (Bob, 6.872 GHz). Sub-devices Alice-bare and Bob-bare are the modes
+    measured by classical ringdown before the transmon was integrated, Alice and Bob the same modes with the transmon chip
+    inserted. Not stored for lack of vocabulary: pure dephasing times (bare 1700 +- 181 ms and 807 +- 148 ms, integrated
+    43.2 and 59.8 ms), the bare phase-sensitive ringdown constants (T2/2 of 24.8 and 18.4 ms), residual surface resistance
+    (73.2 and 116.5 nOhm), geometry factors (295 and 298 Ohm), self-Kerr (-2 and -19 Hz) and readout cross-Kerr (-34 and
+    -131 Hz). Fock state lifetimes follow T1/n up to n = 20, with the n = 20 lifetime above 1 ms (Fig. 1d). The authors
+    attribute the high residual resistance to furnace contamination and expect an extra BCP to remove it.
+  resonator:
+    kind: elliptical_srf
+    feedline_coupling: pin
+    port: reflection
+    details: Two elliptical cells joined by a circular iris, with cylindrical beam pipes (cutoff about 35 GHz) on both ends,
+      each pipe carrying two ports. One pipe holds the transmon chip. Bare ringdown measured in reflection with a VNA. In the
+      experiment three of the four ports are used (cavity drive, transmon drive, readout).
+    data_location: Sec. 2, Fig. 1a,b, Supplement Sec. II and Sec. III
+  fabrication:
+    data_location: Sec. 2, Methods 6.1, Supplement Sec. II
+    base_film:
+      material: Nb
+      details: Bulk high-purity niobium (RRR about 300), CNC-machined in three parts and electron-beam welded along the
+        equators so that there are no seams at the joints.
+    post_treatment:
+      steps: [other, other, anneal]
+      details: Buffered chemical polish removing about 120 um, high-pressure water rinse, then vacuum bake at 800 C for
+        3 h to degas hydrogen.
+    packaging:
+      enclosure: Vertical cage of OFHC copper straight and semicircular clamps holding the cavity
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Cage wrapped in Eccosorb foam, inside a copper can on the base plate (about 8 mK), with a mu-metal shield
+        around the vacuum chamber.
+  sub_devices:
+  - {label: Alice-bare, physical: Alice, attributes: {mode_freq_GHz: 5.779}, notes: Bare cavity before transmon integration}
+  - {label: Bob-bare, physical: Bob, attributes: {mode_freq_GHz: 6.872}, notes: Bare cavity before transmon integration}
+  - {label: Alice, physical: Alice, attributes: {mode_freq_GHz: 5.779}, notes: With the ancilla transmon inserted}
+  - {label: Bob, physical: Bob, attributes: {mode_freq_GHz: 6.872}, notes: With the ancilla transmon inserted}
+- id: D2
+  type: transmon
+  architecture: 3D
+  freq_GHz_min: 6.402
+  freq_GHz_max: 6.402
+  n_devices: 1
+  notes: >-
+    Ancilla transmon on a chip inserted through the narrow beam pipe of the cavity, sharing the chip with a stripline
+    readout resonator and an on-chip Purcell filter (Purcell resonator 8.529 GHz). Chip substrate, films and junction
+    process are not given in this paper. Not stored for lack of vocabulary: f-state lifetime 80.1 us and g-f coherence
+    45 us. The transmon is not flux tuned in this experiment (no flux line in Fig. S13), but the paper does not state that
+    it is fixed frequency.
+  qubit:
+    junction_config: single_junction
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_resonator: stripline
+    readout_port: reflection
+    drive_line: cavity_port
+    details: Couples dispersively to both cavity modes with dispersive shifts in the 50 to 100 kHz design range. Readout
+      linewidth about 0.5 MHz through the Purcell filter, with readout-limited linewidths of about 20 Hz for the qubit and
+      0.02 Hz for the cavity modes. Transmon drive through a port on the beam pipe.
+    data_location: Fig. 1a caption, Methods 6.1, Supplement Sec. I (Table S1), Sec. III and Sec. XV
+  fabrication:
+    data_location: Methods 6.1 and Supplement Sec. III
+    packaging:
+      enclosure: Inserted through a narrow, high-cutoff cylindrical tunnel (beam pipe) at one end of the cavity
+      details: Chip materials and junction process are not given.
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 8
+  shielding: [mu_metal, ir_shield, other]
+  data_location: Supplement Sec. XV, Fig. S13
+  details: Quantum Machines OPX+ and Octave. Stages read from Fig. S13, each part assigned to the band it is drawn in (3 K
+    as 4K, 800 mK as still, 100 mK as cold_plate, 8 mK as mxc). A copper can on the base plate encloses the base-temperature
+    parts (shielding other). Eccosorb filters are thermalized with OFHC copper braids. The 13 GHz filter sits between the
+    readout port and the first circulator, so input and output share it. The JPA is read in reflection through a second
+    circulator, pumped at 8.375 GHz through a 20 dB directional coupler and biased by a Yokogawa GS200.
+  lines:
+  - role: drive
+    label: Cavity drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 11}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter inside the foam wrap}
+  - role: drive
+    label: Transmon drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 11}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter inside the foam wrap}
+  - role: readout_input
+    label: Readout in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 11}
+    - {stage: mxc, part: circulator}
+    - {stage: sample, part: lowpass_filter, cutoff_GHz: 13, details: Drawn between the readout port and the circulator and
+        shared with the output}
+  - role: output
+    label: Readout out
+    parts:
+    - {stage: sample, part: lowpass_filter, cutoff_GHz: 13, details: Same filter as on the input}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: JPA pump enters on the coupled port}
+    - {stage: mxc, part: jpa, details: Phase-insensitive first stage read in reflection}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 11}
+    - {stage: mxc, part: isolator, count: 2, details: Drawn as double-junction isolators}
+    - {stage: 4K, part: hemt}
+  - role: pump
+    label: JPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+  - role: other
+    label: JPA DC bias
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.08}
+measurements:
+- device: D1
+  quantity: T1
+  value: 25.545
+  unit: ms
+  statistic: single
+  uncertainty: 0.009
+  labels: [Alice-bare]
+  data_location: Supplement Sec. II, Fig. S1a (main text Sec. 2 gives 25.5 ms)
+  notes: Bare-cavity energy relaxation from the phase-insensitive ringdown (200 ms drive, first 100 ms of the decay fitted).
+- device: D1
+  quantity: T1
+  value: 19.299
+  unit: ms
+  statistic: single
+  uncertainty: 0.004
+  labels: [Bob-bare]
+  data_location: Supplement Sec. II, Fig. S1b (main text Sec. 2 gives 19.3 ms)
+  notes: Bare-cavity energy relaxation from the phase-insensitive ringdown.
+- device: D1
+  quantity: Ql
+  value: 9.4e+8
+  unit: '1'
+  statistic: single
+  qualifier: '~'
+  labels: [Alice-bare]
+  data_location: Sec. 2
+  notes: Loaded Q the paper gives for the bare Alice ringdown.
+- device: D1
+  quantity: Ql
+  value: 8.4e+8
+  unit: '1'
+  statistic: single
+  qualifier: '~'
+  labels: [Bob-bare]
+  data_location: Sec. 2
+  notes: Loaded Q the paper gives for the bare Bob ringdown.
+- device: D1
+  quantity: tan_delta
+  value: 0.12
+  unit: '1'
+  statistic: fit_parameter
+  labels: [Alice-bare]
+  data_location: Supplement Table S2, Fig. S1c
+  notes: Zero-temperature TLS loss tangent of the surface oxide from a TLS plus residual-resistance fit of Q0 against
+    temperature, divided by the simulated filling factor F = 6.7e-9. The fitted product F delta0 is 8.0e-10.
+- device: D1
+  quantity: tan_delta
+  value: 0.05
+  unit: '1'
+  statistic: fit_parameter
+  labels: [Bob-bare]
+  data_location: Supplement Table S2, Fig. S1c
+  notes: As for Alice, with F = 1.5e-8 and fitted F delta0 = 7.9e-10.
+- device: D1
+  quantity: T1
+  value: 20.6
+  unit: ms
+  statistic: single
+  uncertainty: 0.4
+  labels: [Alice]
+  data_location: Abstract, Sec. 2, Fig. 1c, Table S1
+  conditions: {temperature_mK: 8}
+  notes: Single-photon lifetime of the Alice mode with the transmon integrated. The temperature is the stated base-plate value.
+- device: D1
+  quantity: T1
+  value: 15.6
+  unit: ms
+  statistic: single
+  uncertainty: 0.2
+  labels: [Bob]
+  data_location: Abstract, Sec. 2, Fig. 1c, Table S1
+  conditions: {temperature_mK: 8}
+  notes: Single-photon lifetime of the Bob mode with the transmon integrated.
+- device: D1
+  quantity: T2R
+  value: 21.1
+  unit: ms
+  statistic: single
+  uncertainty: 0.7
+  labels: [Alice]
+  data_location: Sec. 2, Fig. 1c, Table S1
+  conditions: {temperature_mK: 8}
+  notes: Ramsey coherence of a 0 and 1 Fock superposition in the Alice mode.
+- device: D1
+  quantity: T2R
+  value: 20.5
+  unit: ms
+  statistic: single
+  uncertainty: 0.3
+  labels: [Bob]
+  data_location: Sec. 2, Fig. 1c, Table S1
+  conditions: {temperature_mK: 8}
+  notes: Ramsey coherence of a 0 and 1 Fock superposition in the Bob mode.
+- device: D1
+  quantity: P_excited
+  value: 0.1
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  labels: [Alice]
+  data_location: Table S1
+  notes: Thermal population of the Alice cavity mode (a cavity mode, not a qubit).
+- device: D1
+  quantity: P_excited
+  value: 0.1
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  labels: [Bob]
+  data_location: Table S1
+  notes: Thermal population of the Bob cavity mode.
+- device: D1
+  quantity: T1_purcell
+  value: 1.17
+  unit: s
+  statistic: reported
+  labels: [Alice]
+  data_location: Supplement Sec. I
+  notes: The authors' estimate of the inverse-Purcell limit from the transmon relaxation and echo dephasing.
+- device: D1
+  quantity: T1_purcell
+  value: 0.34
+  unit: s
+  statistic: reported
+  labels: [Bob]
+  data_location: Supplement Sec. I
+  notes: Inverse-Purcell estimate for Bob.
+- device: D1
+  quantity: f_res
+  value: 5.779
+  unit: GHz
+  statistic: reported
+  labels: [Alice]
+  data_location: Sec. 2, Table S1
+- device: D1
+  quantity: f_res
+  value: 6.872
+  unit: GHz
+  statistic: reported
+  labels: [Bob]
+  data_location: Sec. 2, Table S1
+- device: D1
+  quantity: g_qr
+  value: 5.841
+  unit: MHz
+  statistic: reported
+  labels: [Alice]
+  data_location: Table S1
+  notes: Transmon to Alice-mode vacuum Rabi coupling (a storage mode, not the readout resonator).
+- device: D1
+  quantity: g_qr
+  value: 8.114
+  unit: MHz
+  statistic: reported
+  labels: [Bob]
+  data_location: Table S1
+  notes: Transmon to Bob-mode vacuum Rabi coupling.
+- device: D1
+  quantity: two_chi
+  value: -71
+  unit: kHz
+  statistic: reported
+  labels: [Alice]
+  data_location: Sec. 2, Table S1
+  notes: Stored as two_chi because the Hamiltonian writes the shift as chi a^dag a |e><e| (full g-e shift).
+- device: D1
+  quantity: two_chi
+  value: -96
+  unit: kHz
+  statistic: reported
+  labels: [Bob]
+  data_location: Sec. 2, Table S1
+  notes: As for Alice.
+- device: D2
+  quantity: T1
+  value: 147.4
+  unit: us
+  statistic: single
+  data_location: Sec. 2, Table S1
+  conditions: {temperature_mK: 8, freq_GHz: 6.402}
+- device: D2
+  quantity: T2R
+  value: 47.3
+  unit: us
+  statistic: single
+  data_location: Sec. 2, Table S1
+  conditions: {temperature_mK: 8, freq_GHz: 6.402}
+- device: D2
+  quantity: T2E
+  value: 205.8
+  unit: us
+  statistic: single
+  data_location: Table S1
+  conditions: {temperature_mK: 8, freq_GHz: 6.402}
+- device: D2
+  quantity: P_excited
+  value: 0.25
+  unit: percent
+  statistic: reported
+  data_location: Table S1
+- device: D2
+  quantity: f01
+  value: 6.402
+  unit: GHz
+  statistic: reported
+  data_location: Sec. 2, Table S1
+- device: D2
+  quantity: anharmonicity
+  value: -245
+  unit: MHz
+  statistic: reported
+  data_location: Table S1
+  notes: Sign fixed by the Hamiltonian, where the f level sits at 2 omega_q + alpha.
+- device: D2
+  quantity: EJ
+  value: 24.46
+  unit: GHz
+  statistic: reported
+  data_location: Table S1
+- device: D2
+  quantity: f_readout
+  value: 8.379
+  unit: GHz
+  statistic: reported
+  data_location: Table S1
+- device: D2
+  quantity: two_chi
+  value: -411
+  unit: kHz
+  statistic: reported
+  data_location: Table S1
+  notes: Transmon to readout dispersive shift, written as chi |e><e| r^dag r (full shift).
+- device: D2
+  quantity: kappa
+  value: 0.5
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Methods 6.1, Supplement Sec. III
+  notes: Readout resonator linewidth set through the Purcell filter. Table S1 gives a readout lifetime of 266 ns.
+pending_figures:
+- {figure: Fig. 1c, what: T1 and Ramsey traces of the single-photon state of Alice and Bob}
+- {figure: Fig. 1d, what: Relaxation times of Alice Fock states up to n = 20}
+- {figure: Fig. S1c, what: Internal Q of the bare Alice and Bob modes against mixing-chamber temperature with TLS fits}
+- {figure: Fig. S1a-b, what: Phase-insensitive and phase-sensitive ringdown traces of the bare modes}
+- {figure: Fig. 3b, what: Beamsplitter rate, cavity decay and dephasing rates and gate fidelity against Raman detuning}

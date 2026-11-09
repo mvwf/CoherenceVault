@@ -1,0 +1,117 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: vool2017driving
+institution: Yale University
+key_variable: SNAIL nonlinear coupling of a fluxonium to its antenna resonator to drive parity-forbidden transitions at the sweet spot
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org to work/w1 (sha256 3269268b, 10 pages, stamp arXiv:1711.07508v2),
+    full text and Appendices A to E
+  source_version: arXiv:1711.07508v2
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D waveguide
+  base_metal: Al
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle evaporation
+  freq_GHz_min: 0.5
+  freq_GHz_max: 0.5
+  n_devices: 1
+  notes: One fluxonium whose 126-junction array inductance is partly shared with an antenna resonator through five SNAILs
+    (three large junctions in parallel with a small one, area ratio 0.4 +/- 0.02), giving a third-order coupling that
+    drives the g0 to e1 and e0 to g1 transitions at the fluxonium sweet spots. The SNAIL loops are much smaller than the
+    fluxonium loop (area ratio about 60), so the SNAIL flux grows slowly as the fluxonium is biased through the sweet
+    spots at 0.5, 2.5, 4.5 and 6.5 Phi0. Raman cooling with a 5 us tone brought the ground population from 60 to 94
+    percent (about 9 mK), and the e-preparation reached 91.5 percent in e. The Raman analysis gives g3/2pi of 0.87 MHz
+    for the cooling drive and 3 MHz for the stimulated Raman drive, and a fitted direct drive of 2pi x 50.8 MHz (effective
+    Rabi rate 2 MHz). These are drive rates, not stored.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    n_array_junctions: 126
+    readout: other
+    readout_resonator: lumped_lc
+    readout_coupling: galvanic
+    readout_port: reflection
+    drive_line: through_readout_resonator
+    details: The antenna resonator inductance is the five shared SNAILs plus six unshared junctions, and its capacitance
+      is two 0.5 mm leads. The sample sits in a WR-102 waveguide and is measured in reflection through an impedance-matched
+      waveguide to SMA adapter. All qubit control uses tones near 7 GHz through the resonator. How flux is applied is not
+      stated.
+    data_location: Sec. II, Fig. 2, Appendix B
+  fabrication:
+    data_location: Sec. II
+    substrate:
+      material: sapphire
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      details: Bridge-free fabrication technique (references 25 and 26). Lithography, deposition and oxidation not stated.
+    packaging:
+      enclosure: WR-102 waveguide with an impedance-matched waveguide to SMA adapter
+measurements:
+- device: D1
+  quantity: T2R
+  value: 6
+  unit: us
+  statistic: single
+  data_location: Sec. III
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Identical at the 0.5 and 6.5 Phi0 sweet spots.
+- device: D1
+  quantity: T1
+  value: 5.7
+  unit: us
+  statistic: reported
+  data_location: Appendix D
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Qubit lifetime used as a known input to the Raman cooling model, at the 6.5 Phi0 sweet spot where the Raman data
+    were taken.
+- device: D1
+  quantity: f01
+  value: 500
+  unit: MHz
+  statistic: single
+  data_location: Sec. II
+  conditions: {flux_Phi0: sweet_spot}
+- device: D1
+  quantity: f_readout
+  value: 6.82
+  unit: GHz
+  statistic: single
+  data_location: Sec. II
+  notes: Antenna resonator frequency, which decreases slightly at larger external flux.
+- device: D1
+  quantity: kappa
+  value: 16.8
+  unit: MHz
+  statistic: reported
+  data_location: Appendix D
+  notes: Resonator decay rate, printed as kappa = 2pi x 16.8 MHz.
+- device: D1
+  quantity: two_chi
+  value: 0.7
+  unit: MHz
+  statistic: reported
+  data_location: Appendix E, Eq. (16)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Printed as chi = 2pi x 0.7 MHz in a Hamiltonian with the term (chi/2) a^dag a sigma_z, so chi is the full g-e
+    shift and is stored as two_chi. Estimated from the I-Q response.
+- device: D1
+  quantity: T_eff
+  value: 62
+  unit: mK
+  statistic: single
+  data_location: Sec. IV, Fig. 4a caption, Appendix D
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Equilibrium qubit temperature from the thermal Rabi amplitude (60 percent in g).
+pending_figures:
+- {figure: Fig. 3, what: Two-tone spectroscopy of the g0 to e1 transition at four fluxonium sweet spots}
+- {figure: Fig. 4, what: Rabi oscillations after Raman cooling or inversion and Raman Rabi oscillations against detuning}
+- {figure: Fig. 6, what: Calculated bare third-order coupling coefficient against flux}
+- {figure: Fig. 7, what: Stimulated Raman Rabi oscillation at 100 kHz detuning with master-equation fit}

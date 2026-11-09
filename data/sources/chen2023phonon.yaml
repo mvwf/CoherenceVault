@@ -1,0 +1,713 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: chen2023phonon
+institution: California Institute of Technology
+key_variable: TLS relaxation inside and outside a phononic bandgap around the junctions of a transmon
+curation:
+  source_read: arXiv PDF v1 (chen2023phonon.pdf, sha256 0e466b51), main text and Supplementary Sections I and II.A-II.E and tables. Sections II.F-II.I (anharmonicity, temperature models, loss channels, direct TLS control) searched for coherence values and read only there. Rechecked against Tables S1 and S3 to S5, Fig. S8 and Section II.I.2 in the intake resume pass
+  source_version: arXiv:2310.03929v1
+  tier: B
+  curated_by: Claude (intake labs batch 13)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: SOI, 220 nm Si device layer released from 3 um oxide
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 5.44
+  freq_GHz_max: 6.48
+  n_devices: 7
+  sub_devices:
+  - label: A-Q1
+  - label: A-Q2
+  - label: A-Q3
+  - label: A-Q4
+  - label: B-Q1
+  - label: B-Q2
+  - label: B-Q3
+  notes: Seven flux-tunable transmons on two nominally identical chips (A for the upper bandgap edge, B for the lower), four qubits per chip with one
+    Chip-B qubit excluded because its Z line appears open. The whole device area is suspended on the Si device layer and each junction sits on a micron-scale Si platform
+    tethered through nine periods of a cross-shield acoustic bandgap structure (bandgap 1.372 GHz wide centered at 5.128 GHz). The paper describes T1 as limited by dielectric
+    loss at the shunt capacitor and by Purcell decay. Junctions are about 0.83 um2 each and contribute about 60 fF, or 60 percent, of the total capacitance, close to a merged-element design.
+  qubit:
+    tunability: flux_tunable
+    junction_config: symmetric_squid
+    ground_connection: grounded
+    readout: planar_resonator
+    purcell_filter: false
+    readout_resonator: cpw_quarter_wave
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    details: Each qubit has its own quarter-wave readout resonator, Z-control line and XY-control line (capacitive coupling about 80 aF). SQUID loop of two junctions in parallel between the shunt capacitor and ground. Readout resonators sit about 700 MHz above the qubit upper sweet spot and share a feedline.
+    data_location: Main text, Fig. 1b, 1c, 1e, Supplement Section I.A
+  fabrication:
+    data_location: Supplement Section I.B, Fig. S4
+    substrate:
+      material: si
+      thickness_um: 0.22
+      resistivity_kohm_cm: 5
+      details: SOI wafer from SEH. Device layer 220 nm Si, resistivity at or above 5 kOhm cm. Buried oxide 3 um. Handle 750 um, resistivity at or above 5 kOhm cm. Diced along the 100 direction into 20 mm by 10 mm chips. thickness_um is the device layer.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      vendor_or_tool: Plassys MEB 550S
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: All patterning by 100 keV electron-beam lithography (Raith EBPG5200). The Si device layer is first patterned by C4F8/SF6 ICP-RIE (Oxford Plasmalab 100) to define the cross-shield metamaterial and release holes. Al ground plane by lift-off after the junction step.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB 550S
+      ion_clean: true
+      bandage: true
+      oxidation: 130 mbar, 84 min for Chip-A and 102 min for Chip-B
+      details: 30 degree double-angle evaporation, 30 nm and 50 nm Al, using a single resist layer of ZEP520A. Junction lead width 45 nm, narrower than the 72 nm Si tether. Shadow about 150 nm. An Ar ion mill and bandage deposition follow, the bandage layer patterned by lift-off.
+    post_treatment:
+      steps: [vapor_hf]
+      details: Device release in anhydrous vapor HF (SPTS uEtch).
+- id: D2
+  type: other
+  architecture: 2D
+  base_metal: Al
+  substrate: AlOx junction barrier on released SOI
+  n_devices: 56
+  notes: Individual two-level-system defects strongly coupled to the seven transmons of D1, located in the junction barriers on the phononically engineered Si platforms. 56 unique-frequency TLS were characterized over two chips and two cool-downs. Labels follow the supplement index, TLS1-34 on Chip-A and TLS35-56 on Chip-B. The main text calls the five TLS of Chip-A Q1 TLS1 to TLS5. Main-text TLS4 and TLS5 appear in Table S3 as TLS12 and TLS13 with matching frequency and T1. Its TLS density of 0.6 per GHz and per um2 (Supplement Section II.B) is kept in these notes because TLS_density is defined per GHz per device.
+  sub_devices:
+  - label: TLS1
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 6.3935
+    notes: Chip-A Q1 CD1, g/2pi 9.4 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS2
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.8818
+    notes: Chip-A Q1 CD1, g/2pi 7.4 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS3
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.2063
+    notes: Chip-A Q1 CD1, g/2pi 21.1 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS4
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.073
+    notes: Chip-A Q1 CD1, g/2pi 22.3 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS5
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.8996
+    notes: Chip-A Q1 CD1, g/2pi 7.2 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS6
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.798
+    notes: Chip-A Q1 CD1, g/2pi 20.3 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS7
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 6.1647
+    notes: Chip-A Q1 CD1, g/2pi 3.7 MHz (marked as low confidence in the table), direct TLS control, the paper expects this to read shorter
+  - label: TLS8
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.4359
+    notes: Chip-A Q1 CD1, g/2pi 19.6 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS9
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 6.1819
+    notes: Chip-A Q1 CD2, g/2pi 3.4 MHz (marked as low confidence in the table)
+  - label: TLS10
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 6.0677
+    notes: Chip-A Q1 CD2, g/2pi 26.6 MHz
+  - label: TLS11
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 5.9024
+    notes: Chip-A Q1 CD2, g/2pi 16.2 MHz
+  - label: TLS12
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 5.7953
+    notes: Chip-A Q1 CD2, g/2pi 6.9 MHz
+  - label: TLS13
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 5.6563
+    notes: Chip-A Q1 CD2, g/2pi 21.7 MHz
+  - label: TLS14
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 6.274
+    notes: Chip-A Q2 CD1, g/2pi 4.5 MHz (marked as low confidence in the table)
+  - label: TLS15
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.6891
+    notes: Chip-A Q2 CD1, g/2pi 4.8 MHz (marked as low confidence in the table), direct TLS control, the paper expects this to read shorter
+  - label: TLS16
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.6534
+    notes: Chip-A Q2 CD1, g/2pi 9.7 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS17
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 4.9745
+    notes: Chip-A Q2 CD1, g/2pi 15.3 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS18
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 6.0877
+    notes: Chip-A Q3 CD1, g/2pi 30.2 MHz
+  - label: TLS19
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.9581
+    notes: Chip-A Q3 CD1, g/2pi 24.9 MHz
+  - label: TLS20
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.7359
+    notes: Chip-A Q3 CD1, g/2pi 3.8 MHz (marked as low confidence in the table)
+  - label: TLS21
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.4867
+    notes: Chip-A Q3 CD1, g/2pi 10.2 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS22
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 4.8196
+    notes: Chip-A Q3 CD1, g/2pi 4.2 MHz (marked as low confidence in the table)
+  - label: TLS23
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 4.6952
+    notes: Chip-A Q3 CD1, g/2pi 8.1 MHz
+  - label: TLS24
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 5.2905
+    notes: Chip-A Q3 CD2, g/2pi 9.4 MHz
+  - label: TLS25
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.6925
+    notes: Chip-A Q3 CD2, g/2pi 6.9 MHz
+  - label: TLS26
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.5098
+    notes: Chip-A Q3 CD2, g/2pi 15.7 MHz
+  - label: TLS27
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.4604
+    notes: Chip-A Q3 CD2
+  - label: TLS28
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.4069
+    notes: Chip-A Q4 CD1, direct TLS control, the paper expects this to read shorter
+  - label: TLS29
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.4097
+    notes: Chip-A Q4 CD1, direct TLS control, the paper expects this to read shorter
+  - label: TLS30
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.2404
+    notes: Chip-A Q4 CD1, g/2pi 7.3 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS31
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.1759
+    notes: Chip-A Q4 CD1, g/2pi 47.7 MHz
+  - label: TLS32
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 5.8521
+    notes: Chip-A Q4 CD2, g/2pi 11.3 MHz
+  - label: TLS33
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.9567
+    notes: Chip-A Q4 CD2, g/2pi 10.4 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS34
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.3428
+    notes: Chip-A Q4 CD2, g/2pi 6.4 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS35
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.6481
+    notes: Chip-B Q1 CD1, g/2pi 11.7 MHz
+  - label: TLS36
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 4.9813
+    notes: Chip-B Q1 CD1, g/2pi 9.2 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS37
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 4.7006
+    notes: Chip-B Q1 CD1, g/2pi 11.3 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS38
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 4.4365
+    notes: Chip-B Q1 CD1, g/2pi 28.4 MHz, direct TLS control, the paper expects this to read shorter
+  - label: TLS39
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.2866
+    notes: Chip-B Q1 CD1, g/2pi 4.8 MHz (marked as low confidence in the table), direct TLS control, the paper expects this to read shorter
+  - label: TLS40
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.8542
+    notes: Chip-B Q1 CD2
+  - label: TLS41
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.7279
+    notes: Chip-B Q1 CD2, g/2pi 19.6 MHz
+  - label: TLS42
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.5474
+    notes: Chip-B Q1 CD2, g/2pi 11.7 MHz
+  - label: TLS43
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.3888
+    notes: Chip-B Q1 CD2, g/2pi 7.5 MHz
+  - label: TLS44
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.2304
+    notes: Chip-B Q1 CD2
+  - label: TLS45
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 3.6385
+    notes: Chip-B Q1 CD2, g/2pi 30.2 MHz
+  - label: TLS46
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 5.2956
+    notes: Chip-B Q2 CD1, g/2pi 10.9 MHz
+  - label: TLS47
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 4.4225
+    notes: Chip-B Q2 CD1, g/2pi 12.1 MHz
+  - label: TLS48
+    cooldown: 1
+    attributes:
+      mode_freq_GHz: 4.0957
+    notes: Chip-B Q2 CD1, g/2pi 23.2 MHz
+  - label: TLS49
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.8908
+    notes: Chip-B Q2 CD2, g/2pi 3.9 MHz
+  - label: TLS50
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.3205
+    notes: Chip-B Q2 CD2, g/2pi 27.4 MHz
+  - label: TLS51
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.0277
+    notes: Chip-B Q2 CD2, g/2pi 10.3 MHz
+  - label: TLS52
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 5.1151
+    notes: Chip-B Q3 CD2, g/2pi 3.0 MHz
+  - label: TLS53
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.987
+    notes: Chip-B Q3 CD2, g/2pi 9.2 MHz
+  - label: TLS54
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 4.3282
+    notes: Chip-B Q3 CD2, g/2pi 9.2 MHz
+  - label: TLS55
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 3.7421
+    notes: Chip-B Q3 CD2
+  - label: TLS56
+    cooldown: 2
+    attributes:
+      mode_freq_GHz: 3.7567
+    notes: Chip-B Q3 CD2
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value, err]
+  points_file: S1.csv
+  method: table
+  data_location: Supplement Tables S3 and S4
+  notes: TLS T1 values with one standard deviation. Sub-device notes give the host qubit, the cool-down and the coupling g when the paper gives it. A dagger in the tables marks direct TLS control measurements, which the paper says likely read shorter from microwave-generated quasiparticles.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: typical
+  columns: [label, value]
+  points:
+  - [A-Q1, 4.5]
+  - [A-Q2, 2.1]
+  - [A-Q3, 3.0]
+  - [A-Q4, 3.2]
+  - [B-Q1, 1.5]
+  - [B-Q2, 6.0]
+  - [B-Q3, 3.5]
+  method: table
+  data_location: Supplement Table S1
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Typical T1 at the sweet spot. The paper says these values change slightly after each thermal cycle.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A-Q1, 6.48]
+  - [A-Q2, 6.29]
+  - [A-Q3, 6.11]
+  - [A-Q4, 5.98]
+  - [B-Q1, 5.77]
+  - [B-Q2, 5.57]
+  - [B-Q3, 5.44]
+  method: table
+  data_location: Supplement Table S1
+  conditions: {flux_Phi0: sweet_spot}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [A-Q1, -182.5]
+  - [A-Q2, -166.7]
+  - [A-Q3, -159.3]
+  - [A-Q4, -152.6]
+  - [B-Q1, -182.1]
+  - [B-Q2, -171.3]
+  - [B-Q3, -162.7]
+  method: table
+  data_location: Supplement Table S1
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A-Q1, 7.26]
+  - [A-Q2, 7.13]
+  - [A-Q3, 7.00]
+  - [A-Q4, 6.88]
+  - [B-Q1, 6.22]
+  - [B-Q2, 6.11]
+  - [B-Q3, 6.01]
+  method: table
+  data_location: Supplement Table S1
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [A-Q1, 74.0]
+  - [A-Q2, 71.6]
+  - [A-Q3, 66.8]
+  - [A-Q4, 67.5]
+  - [B-Q1, 71.8]
+  - [B-Q2, 71.0]
+  - [B-Q3, 70.1]
+  method: table
+  data_location: Supplement Table S1
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Bluefors LD400
+  base_temperature_mK: 7
+  data_location: Supplement Section I.C, Fig. S8
+  details: Parts are assigned to the plate where Fig. S8 draws them. The 0 dB entries are inner and outer DC blocks at the 50 K, still and 4 K plates. The Slow Z and Fast Z lines combine at a DC-coupled bias tee (Mini-Circuits ZFBT-4R2GW+ with its capacitor shorted). The Slow Z source is a QDevil QDAC through a 2.8 kOhm resistor at room temperature. Amplification after the HEMT is at room temperature. Eccosorb filters are custom made and added where appropriate at the MXC plate. The JTWPA pump line is not drawn. The XY, RO input and RO output lines carry an inner/outer DC block at the 300 K flange, stored as room_temperature.
+  lines:
+  - role: flux
+    label: Qubit Slow Z
+    parts:
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 0.000064, details: Aivon Therma-uD25-G RCR filter}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZFBT-4R2GW+}
+  - role: flux
+    label: Qubit Fast Z
+    parts:
+    - {stage: 50K, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: dc_block}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.4, model: Mini-Circuits}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZFBT-4R2GW+}
+    - {stage: mxc, part: ir_filter}
+  - role: drive
+    label: Qubit XY
+    stated_attenuation_dB: 50
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 50K, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: still, part: dc_block}
+    - {stage: cold_plate, part: attenuator, dB: 10, model: XMA}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: ir_filter}
+  - role: readout_input
+    label: RO Input
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 50K, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: dc_block}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: ir_filter}
+  - role: output
+    label: RO Output
+    details: The JTWPA is flanked by two sets of Low Noise Factory LNF-CICI4_12 dual-junction circulators (4-12 GHz).
+    parts:
+    - {stage: mxc, part: circulator, count: 2, model: Low Noise Factory LNF-CICI4_12}
+    - {stage: mxc, part: twpa, details: JTWPA}
+    - {stage: mxc, part: circulator, count: 2, model: Low Noise Factory LNF-CICI4_12}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNC4_16B or LNF-LNC0.3_14A}
+    - {stage: 4K, part: dc_block}
+    - {stage: 50K, part: dc_block}
+    - {stage: room_temperature, part: dc_block}
+measurements:
+- device: D1
+  quantity: T1
+  value: 3
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (Transmon Qubit and TLS Characterization)
+  notes: Excited-to-ground relaxation of the transmons of this work.
+- device: D1
+  quantity: T1
+  value: 1.5
+  unit: us
+  statistic: min
+  n: 7
+  data_location: Supplement Section I.A
+  notes: Stated span of T1 across the seven working qubits.
+- device: D1
+  quantity: T1
+  value: 6.0
+  unit: us
+  statistic: max
+  n: 7
+  data_location: Supplement Section I.A
+- device: D1
+  quantity: Q
+  value: 50000
+  unit: '1'
+  statistic: min
+  n: 7
+  data_location: Supplement Section I.A
+  notes: Stated as Q between 0.5 and 2 x 10^5.
+- device: D1
+  quantity: Q
+  value: 200000
+  unit: '1'
+  statistic: max
+  n: 7
+  data_location: Supplement Section I.A
+- device: D1
+  quantity: T1_purcell
+  value: 10
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplement Section I.A
+  notes: Purcell limit of the design with no Purcell filter, same order as the qubit T1.
+- device: D1
+  quantity: kappa
+  value: 2
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplement Section I.A
+  notes: Designed readout resonator linewidth.
+- device: D2
+  quantity: T1
+  value: 215
+  unit: us
+  statistic: single
+  uncertainty: 15
+  labels: [TLS12]
+  data_location: Main text and Fig. 3b
+  notes: TLS4 of Chip-A Q1 in the main text. Its frequency lies within the acoustic bandgap.
+- device: D2
+  quantity: T1
+  value: 1100
+  unit: us
+  statistic: single
+  uncertainty: 200
+  labels: [TLS13]
+  data_location: Main text, Fig. 3b
+  notes: TLS5 of Chip-A Q1 in the main text. Table S3 gives 1116 ± 203 for the same TLS.
+- device: D2
+  quantity: T1
+  value: 0.25
+  unit: us
+  statistic: min
+  uncertainty: 0.02
+  n: 56
+  labels: [TLS38]
+  data_location: Main text (T1 range of all TLS)
+  notes: Lower end of the stated T1 range across all 56 TLS.
+- device: D2
+  quantity: T1
+  value: 5400
+  unit: us
+  statistic: max
+  uncertainty: 800
+  n: 56
+  labels: [TLS22]
+  data_location: Main text (T1 range of all TLS)
+  notes: Upper end of the stated T1 range across all 56 TLS (Table S4 lists this TLS as 5424 ± 830 us).
+- device: D2
+  quantity: T1
+  value: 4.1
+  unit: us
+  statistic: fit_parameter
+  uncertainty: 0.2
+  data_location: Main text, Fig. 3c
+  notes: Median parameter of the log-normal fit to family A of family A, the short-T1 TLS below the 35 to 85 us gap in the T1 distribution. Fit, not the median of the listed labels.
+- device: D2
+  quantity: T1
+  value: 414
+  unit: us
+  statistic: fit_parameter
+  uncertainty: 17
+  data_location: Main text, Fig. 3c
+  notes: Median parameter of the log-normal fit to family B of family B, the long-T1 TLS above the gap in the distribution. Fit, not the median of the listed labels.
+- device: D2
+  quantity: T1
+  value: 4.4
+  unit: us
+  statistic: median
+  n: 28
+  labels: [TLS1, TLS2, TLS5, TLS6, TLS7, TLS9, TLS10, TLS11, TLS12, TLS14, TLS18, TLS19, TLS20, TLS26, TLS27, TLS32, TLS34, TLS38, TLS43, TLS44, TLS45, TLS47, TLS48, TLS50, TLS51, TLS54, TLS55, TLS56]
+  data_location: Main text and Supplement Table S5 (avg. BG row)
+  notes: Median over the TLS outside the empirically defined central frequency band (edges 4.510-4.547 and 5.690-5.735 GHz). TLS35 is excluded from all medians and means because its T1 is near its Purcell limit through the transmon (Supplement Section II.A). The labels are the TLS of Tables S3 and S4 outside the band, which reproduce the stated median.
+- device: D2
+  quantity: T1
+  value: 506
+  unit: us
+  statistic: median
+  n: 27
+  labels: [TLS3, TLS4, TLS8, TLS13, TLS15, TLS16, TLS17, TLS21, TLS22, TLS23, TLS24, TLS25, TLS28, TLS29, TLS30, TLS31, TLS33, TLS36, TLS37, TLS39, TLS40, TLS41, TLS42, TLS46, TLS49, TLS52, TLS53]
+  data_location: Main text and Supplement Table S5 (avg. BG row)
+  notes: Median over the TLS inside the empirically defined central frequency band around 5.1 GHz, TLS35 excluded. The labels are the TLS inside the band, which reproduce the stated median. Using the simulated bandgap instead gives medians of 462 and 4.3 us (Table S5, sim. BG row).
+- device: D2
+  quantity: T1
+  value: 796
+  unit: us
+  statistic: mean
+  n: 27
+  labels: [TLS3, TLS4, TLS8, TLS13, TLS15, TLS16, TLS17, TLS21, TLS22, TLS23, TLS24, TLS25, TLS28, TLS29, TLS30, TLS31, TLS33, TLS36, TLS37, TLS39, TLS40, TLS41, TLS42, TLS46, TLS49, TLS52, TLS53]
+  data_location: Supplement Table S5 (avg. BG row)
+  notes: Mean T1 of the TLS inside the empirically defined central frequency band, TLS35 excluded.
+- device: D2
+  quantity: T1
+  value: 24.6
+  unit: us
+  statistic: mean
+  n: 28
+  labels: [TLS1, TLS2, TLS5, TLS6, TLS7, TLS9, TLS10, TLS11, TLS12, TLS14, TLS18, TLS19, TLS20, TLS26, TLS27, TLS32, TLS34, TLS38, TLS43, TLS44, TLS45, TLS47, TLS48, TLS50, TLS51, TLS54, TLS55, TLS56]
+  data_location: Supplement Table S5 (avg. BG row)
+  notes: Mean T1 of the TLS outside the empirically defined central frequency band, TLS35 excluded.
+- device: D2
+  quantity: T2R
+  value: 0.91
+  unit: us
+  statistic: single
+  uncertainty: 0.05
+  labels: [TLS13]
+  data_location: Main text, Fig. 4a
+  notes: TLS Ramsey coherence with a stretched envelope exponent 1.8 ± 0.3. The paper says it is not improved over TLS without acoustic engineering.
+- device: D2
+  quantity: Q
+  value: 2.5e+7
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  labels: [TLS13]
+  data_location: Main text (temperature dependence), Fig. 4b
+  notes: Roughly constant TLS Q for mixing plate temperatures below 75 mK, so no single temperature is given. The paper defines Q as omega T1 for this plot.
+- device: D2
+  quantity: Q
+  value: 5.0e+4
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  labels: [TLS13]
+  data_location: Main text (temperature dependence), Fig. 4b
+  conditions: {temperature_mK: 193}
+  notes: TLS Q at 193 mK after dropping three orders of magnitude.
+- device: D2
+  quantity: f_res
+  value: 5.6563
+  unit: GHz
+  statistic: fit_parameter
+  labels: [TLS13]
+  data_location: Fig. 2 caption, inset fit
+  notes: Frequency of TLS5 from the avoided crossing fit, with g/2pi = 21.7 MHz.
+- device: D2
+  quantity: T1
+  value: 129
+  unit: us
+  statistic: single
+  uncertainty: 5
+  labels: [TLS31]
+  data_location: Supplement Section II.I.2, Fig. S21
+  notes: TLS31 T1 when the TLS is excited directly with a strong TLS pi pulse, against 177 +/- 10 us with the SWAP
+    preparation (the Table S3 value). The paper attributes the shorter value to quasiparticles from the strong drive and
+    used SWAP preparation only after the first cool-down.
+pending_figures:
+- {figure: Fig. 3c, what: Cumulative distribution of TLS T1 for 55 TLS with log-normal fits per family}
+- {figure: Fig. 3d, what: TLS T1 versus TLS frequency with band edges}
+- {figure: Fig. 4b, what: Q factor of TLS5 and transmon versus mixing plate temperature from about 7 to 193 mK}
+- {figure: Fig. S14, what: Thermal-cycling dependence of TLS on individual devices (Supplement Section II.E)}

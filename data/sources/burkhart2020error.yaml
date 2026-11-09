@@ -1,0 +1,264 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: burkhart2020error
+institution: Yale University
+key_variable: Two post-cavity modules joined by a demountable NbTi coaxial bus resonator, driven by conversion transmons
+curation:
+  source_read: arXiv v1 PDF (sha1 5ebc61b2), main text and Supplementary Information (29 pages), Table S2 and Fig. S3
+    rendered and checked, downloaded from arXiv (library not reachable)
+  source_version: arXiv:2004.06168v1
+  tier: B
+  curated_by: Claude (intake labs batch 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: Central post cavity with two orthogonal tunnels in a solid aluminum module
+  base_metal: Al (bulk, 99.99 percent)
+  freq_GHz_min: 6.5052
+  freq_GHz_max: 6.5143
+  n_devices: 2
+  labels: [module1, module2]
+  notes: Storage cavities holding the encoded qubits, one per nominally identical module. Self-Kerr of -3.9e-3 and
+    -4.1e-3 MHz (Table S2, no vocabulary). The two cavities are detuned by only 8 MHz and a wide-band displacement of one
+    leaks 2 to 3 percent in amplitude into the other. Decay parameters fluctuate by about 10 percent and typical values
+    are given. Transfer and entanglement figures of merit (Bell fidelity 0.94 at success probability 79 percent,
+    single-photon transfer efficiency 0.84, deterministic tracked cat transfer fidelity 0.92(2)) are protocol results
+    and are not stored here. Steady-state cavity population is stored as P_excited.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    details: Central post cavity in a solid aluminum block, driven through a coupling pin port (Fig. S1a), intersected by
+      two tunnels for the ancilla and conversion chips.
+    data_location: Supplement Sec. I A, Fig. S1a (circuit fields)
+  fabrication:
+    data_location: Supplement Sec. I A
+    base_film:
+      material: Al
+      details: Each module machined from a solid piece of 99.99 percent aluminum.
+    post_treatment:
+      steps: [other]
+      details: Chemically etched as in the group's earlier reference to improve the surface.
+    packaging:
+      enclosure: Solid 99.99 percent aluminum module, anchored to the base stage with copper bracket
+      enclosure_material: al
+      magnetic_shield: true
+- id: D2
+  type: transmon
+  architecture: 3D
+  substrate: sapphire
+  n_devices: 2
+  labels: [module1, module2]
+  notes: Ancilla transmons of the storage cavities. The Ramsey decay of the module 1 ancilla is not a simple exponential
+    (frequency instability), the 15 us is the decay scale at short times. Purcell filter frequencies 9077 and 9114 MHz
+    with T1 0.004 and 0.005 us, and readout resonator T1 of 0.10 us in both modules (Table S2, no vocabulary for filter or resonator lifetime as a qubit-device quantity). Dispersive coupling to
+    the readout resonator -1 MHz.
+  qubit:
+    readout: planar_resonator
+    readout_resonator: stripline
+    readout_port: reflection
+    purcell_filter: true
+    drive_line: dedicated
+    details: Ancilla chip with transmon pads, meander stripline readout and stripline Purcell filter. Readout in reflection
+      off a port strongly coupled to the Purcell filter. A separate port drives the ancilla.
+    data_location: Supplement Sec. I A and I C, Fig. S1b (circuit fields)
+  fabrication:
+    data_location: Supplement Sec. I A
+    substrate:
+      material: sapphire
+      details: Double-polished sapphire chips.
+    base_film:
+      material: Al
+    patterning:
+      lithography: ebeam
+      details: Aluminum films defined in a single electron-beam lithography step.
+    junction:
+      method: dolan
+      lithography: ebeam
+      details: Double-angle evaporation in a Dolan bridge process.
+    packaging:
+      enclosure: Tunnel of the aluminum module
+      enclosure_material: al
+      magnetic_shield: true
+- id: D3
+  type: transmon
+  architecture: 3D
+  substrate: sapphire
+  n_devices: 2
+  labels: [module1, module2]
+  notes: Conversion transmons coupling each storage cavity to the bus through four-wave mixing with two pumps about 100 and
+    1200 MHz above the transmon frequency (Table S2 lists pump frequencies 5222 and 6098 MHz in module 1, 5228 and 6095 MHz
+    in module 2). The dispersive shift between the two conversion transmons is +2 MHz (Sec. I E). Self-Kerr not measured
+    for module 1.
+  qubit:
+    details: Conversion transmon chip in a second tunnel, with the bus coupling pin near one capacitor pad.
+    data_location: Supplement Sec. I A and I B, Fig. S1c (circuit fields)
+  fabrication:
+    data_location: Supplement Sec. I A
+    substrate:
+      material: sapphire
+      details: Double-polished sapphire chips.
+    base_film:
+      material: Al
+    patterning:
+      lithography: ebeam
+    junction:
+      method: dolan
+      lithography: ebeam
+      details: Double-angle evaporation in a Dolan bridge process.
+    packaging:
+      enclosure: Second tunnel of the aluminum module
+      enclosure_material: al
+      magnetic_shield: true
+- id: D4
+  type: cavity_3d
+  architecture: Coaxial cable resonator, third harmonic (l = 3 lambda over 2) of a 6.6 cm NbTi cable joining the two modules
+  base_metal: NbTi cable (Coax Co. SC-086/50-NbTi-NbTi, PTFE dielectric)
+  freq_GHz_min: 5.643
+  freq_GHz_max: 5.643
+  n_devices: 1
+  notes: Multi-mode resonator with 1.9 GHz free spectral range. The outer conductor is lightly sanded and clamped to the
+    aluminum modules with a brass screw and a bit of indium, the seam quality is irreproducible and likely limits the Q.
+  resonator:
+    kind: other
+    feedline_coupling: other
+    details: Demountable commercial NbTi coaxial cable with 7.5 mm of the outer conductor and dielectric removed at each end,
+      the exposed inner conductor sits near a pad of each conversion transmon. Ex situ the cable is coupled in reflection
+      with a coupling pin in a 6061 aluminum tunnel that acts as a waveguide below cutoff.
+    data_location: Supplement Sec. I B, Sec. III B
+measurements:
+- device: D4
+  quantity: Ql
+  value: 51000
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 1 (quality factor of the bus mode)
+  notes: Bus mode quality factor stated with its linewidth. Internal or total not said, taken as the loaded Q in situ.
+- device: D4
+  quantity: kappa
+  value: 110
+  unit: kHz
+  statistic: reported
+  data_location: Main text p. 1
+- device: D4
+  quantity: kappa
+  value: 100
+  unit: kHz
+  statistic: reported
+  data_location: Supplement Sec. III B 2
+  notes: From the in situ ring-down, the same measurement as the 1.6 us lifetime.
+- device: D4
+  quantity: T1
+  value: 1.6
+  unit: us
+  statistic: reported
+  data_location: Table S2 and Supplement Sec. III B 2, Fig. S5b
+- device: D4
+  quantity: f_res
+  value: 5643
+  unit: MHz
+  statistic: reported
+  data_location: Table S2
+- device: D4
+  quantity: Qi
+  value: 50000
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Supplement Sec. III B 1
+  notes: Typical ex situ quality factor of this kind of cable mode measured in near-critical reflection. The text says only
+    quality factor, Fig. S4c plots internal and coupling Q, so internal is assumed, reviewer please check.
+- device: D4
+  quantity: Qi
+  value: 160000
+  unit: '1'
+  statistic: best
+  qualifier: '~'
+  data_location: Supplement Sec. III B 1
+  notes: Highest ex situ quality factor observed, same caveat as the typical value. Q changes by a factor 2 to 3 when the
+    mounting screws are reset between cooldowns.
+series:
+- {id: S1, device: D1, kind: per_device, quantity: f_res, unit: MHz, columns: [label, value], points: [[module1, 6514.3], [module2, 6505.2]], method: table, data_location: Table S2}
+- {id: S2, device: D2, kind: per_device, quantity: f01, unit: MHz, columns: [label, value], points: [[module1, 5838.5], [module2, 5668.7]], method: table, data_location: Table S2}
+- {id: S3, device: D3, kind: per_device, quantity: f01, unit: MHz, columns: [label, value], points: [[module1, 5081.6], [module2, 5149.2]], method: table, data_location: Table S2}
+- {id: S4, device: D2, kind: per_device, quantity: f_readout, unit: MHz, columns: [label, value], points: [[module1, 8970.7], [module2, 9014.9]], method: table, data_location: Table S2}
+- {id: S5, device: D2, kind: per_device, quantity: two_chi, unit: MHz, columns: [label, value], points: [[module1, -1.138], [module2, -0.953]], method: table, data_location: Table S2, notes: Cross-Kerr between storage cavity and ancilla transmon. Stored as two_chi because a cross-Kerr term is the full shift. The paper does not write the Hamiltonian so please check.}
+- {id: S6, device: D3, kind: per_device, quantity: two_chi, unit: MHz, columns: [label, value], points: [[module1, -0.765], [module2, -1.077]], method: table, data_location: Table S2, notes: "Cross-Kerr between storage cavity and conversion transmon, same convention remark."}
+- {id: S7, device: D3, kind: per_device, quantity: two_chi, unit: MHz, columns: [label, value], points: [[module1, -4.3], [module2, -2.7]], method: table, data_location: Table S2, notes: "Cross-Kerr between bus and conversion transmon, same convention remark."}
+- {id: S8, device: D2, kind: per_device, quantity: anharmonicity, unit: MHz, columns: [label, value], points: [[module1, -213.5], [module2, -203.4]], method: table, data_location: Table S2, notes: Listed as self-Kerr of the ancilla. Convention (alpha or alpha over two) not written in this paper.}
+- {id: S9, device: D3, kind: per_device, quantity: anharmonicity, unit: MHz, columns: [label, value], points: [[module2, -112]], method: table, data_location: Table S2, notes: Self-Kerr of the conversion transmon. Not measured for module 1.}
+- {id: S10, device: D1, kind: per_device, quantity: T1, statistic: typical, unit: us, columns: [label, value], points: [[module1, 300], [module2, 450]], method: table, data_location: Table S2, notes: Typical value. Decay parameters fluctuate by about 10 percent.}
+- {id: S11, device: D2, kind: per_device, quantity: T1, statistic: typical, unit: us, columns: [label, value], points: [[module1, 35], [module2, 65]], method: table, data_location: Table S2}
+- {id: S12, device: D3, kind: per_device, quantity: T1, statistic: typical, unit: us, columns: [label, value], points: [[module1, 10], [module2, 20]], method: table, data_location: Table S2}
+- {id: S14, device: D1, kind: per_device, quantity: T2R, statistic: typical, unit: us, columns: [label, value], points: [[module1, 100], [module2, 140]], method: table, data_location: Table S2}
+- {id: S15, device: D2, kind: per_device, quantity: T2R, statistic: typical, unit: us, columns: [label, value], points: [[module1, 15], [module2, 30]], method: table, data_location: Table S2, notes: The module 1 ancilla Ramsey is non-exponential and 15 us is its short-time decay scale.}
+- {id: S16, device: D3, kind: per_device, quantity: T2R, statistic: typical, unit: us, columns: [label, value], points: [[module1, 10], [module2, 20]], method: table, data_location: Table S2}
+- {id: S17, device: D2, kind: per_device, quantity: T2E, statistic: typical, unit: us, columns: [label, value], points: [[module1, 35], [module2, 80]], method: table, data_location: Table S2}
+- {id: S18, device: D3, kind: per_device, quantity: T2E, statistic: typical, unit: us, columns: [label, value], points: [[module1, 20], [module2, 40]], method: table, data_location: Table S2}
+- {id: S19, device: D2, kind: per_device, quantity: P_excited, unit: percent, columns: [label, value], points: [[module1, 10], [module2, 12]], method: table, data_location: Table S2, notes: "Steady state one minus P(g) of the ancilla printed as 0.10 and 0.12, converted to percent."}
+- {id: S20, device: D3, kind: per_device, quantity: P_excited, unit: percent, columns: [label, value], points: [[module1, 10], [module2, 10]], method: table, data_location: Table S2, notes: "Steady state one minus P(g) of the converter printed as 0.1, converted to percent."}
+- {id: S21, device: D1, kind: per_device, quantity: P_excited, unit: percent, columns: [label, value], points: [[module1, 1], [module2, 1]], method: table, data_location: Table S2, notes: "Cavity steady-state n-bar printed as 0.01, converted to percent."}
+pending_figures:
+- {figure: Fig. S4c, what: Internal and coupling Q and decay rate of four modes of the bus cable}
+- {figure: Fig. S5b, what: Ring-down of the bus in situ}
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 20
+  shielding: [cryoperm]
+  data_location: Supplement Sec. I C, Fig. S3
+  details: The wiring is duplicated for the two modules, three local oscillators are shared between the halves for phase
+    locking. Figure draws Eccosorb filters inside the cryoperm shield. Two SNAIL parametric amplifiers at base (one per
+    module) with about 23 dB gain, HEMT at 4 K of 40 dB, then 30 dB at room temperature. The 20 mK stage is taken as the
+    mixing chamber plate. Some room temperature attenuation and filtering is not drawn.
+  lines:
+  - role: pump
+    label: converter pumps (X, Y)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: sample, part: ir_filter}
+  - role: drive
+    label: cavity drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: sample, part: ir_filter}
+  - role: drive
+    label: ancilla drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: sample, part: ir_filter}
+  - role: readout_input
+    label: readout in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: sample, part: ir_filter}
+  - role: pump
+    label: SPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: attenuator, dB: 3}
+  - role: output
+    label: readout out
+    parts:
+    - {stage: sample, part: ir_filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa, details: SNAIL parametric amplifier, gain_dB: 23}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt, gain_dB: 40}

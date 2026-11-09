@@ -1,0 +1,260 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: wang2022observation
+institution: Yale University
+key_variable: Engineered conical intersection between a driven transmon and two coaxial cavity modes (quantum simulation of wave-packet branching)
+curation:
+  source_read: arXiv:2202.02364v1 PDF (sha 59673cdc) downloaded from arxiv.org, main text, Methods and Supplemental Material
+    in full, Table I (system parameters), Table II and Fig. S3 (wiring) rendered and checked. Lab library not reachable.
+  source_version: arXiv:2202.02364v1
+  tier: B
+  curated_by: Claude (intake labs batch 11)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  n_devices: 1
+  freq_GHz_min: 4.850
+  freq_GHz_max: 4.850
+  notes: The main transmon (the electronic qubit of the simulation), coupled dispersively to both coaxial cavities Alice and
+    Bob and read out through its own readout resonator with a Purcell filter. Operated under a strong Rabi drive (Rabi
+    frequency about 80 MHz) so that the dressed qubit has a driven transverse coherence time T2rho of about 27 us (Supplement
+    Fig. 2c, main text), and 36 to 58 us with the conditional displacements on (Supplement Table II). Q-Vault has no
+    quantity for a driven (rotating-frame) coherence time, so these values are not stored. The device closely resembles
+    those of Wang 2020 (PRX 10, 021060) and Gao 2019 (Nature 566, 509), except that this transmon has a larger
+    anharmonicity (about 240 MHz instead of about 70 MHz) so that it behaves as a standard qubit. Leakage to f is post-selected
+    away, always below 5 percent of the data.
+  qubit:
+    readout: planar_resonator
+    purcell_filter: true
+    capacitor_geometry: 3d_antenna
+    details: Fig. 1c and Fig. S3 draw a transmon chip whose Y-shaped antenna reaches into both coaxial cavities, with a
+      readout resonator and a Purcell filter on the same chip (following the architecture of Axline 2016, ref. 27). Fig. S3
+      draws two ports on the chip tunnel, one carrying the qubit drive and one the readout input and output. The resonator
+      type, the junction layout and the tunability are not stated, so those fields are left out.
+    data_location: Fig. 1c and caption, Methods (Experimental details), Supplement Fig. 3
+  fabrication:
+    data_location: Methods (Experimental details), Acknowledgments, Supplement Fig. 3
+    facility: Yale SEAS cleanroom and YINQE (named in Acknowledgments)
+    packaging:
+      enclosure: 3D package with two lambda/4 coaxial cavities and the transmon chips in tunnels (package design credited to Y. Gao and B. Lester)
+      magnetic_shield: true
+      details: The sample sits inside a Cryoperm shield (Fig. S3). Materials and the fabrication recipe are not given; the
+        device is said to closely resemble earlier Yale devices (refs. 12 and 37 of the paper).
+- id: D2
+  type: transmon
+  architecture: 3D
+  n_devices: 1
+  freq_GHz_min: 4.509
+  freq_GHz_max: 4.509
+  notes: Ancilla transmon in a separate module coupled to Alice only, with its own readout resonator, used for Wigner
+    tomography and number-selective pulses on Alice.
+  qubit:
+    readout: planar_resonator
+    details: Fig. 1c and Fig. S3 draw an ancilla chip in a tunnel next to Alice with a transmon and a readout resonator, one
+      port for the ancilla drive and one for its readout in reflection through a circulator.
+    data_location: Fig. 1c caption, Supplement Fig. 3
+  fabrication:
+    data_location: Methods (Experimental details), Supplement Fig. 3
+    packaging:
+      magnetic_shield: true
+      details: Same package and Cryoperm shield as the main transmon. No process details given.
+- id: D3
+  type: cavity_3d
+  architecture: 3D lambda/4 coaxial cavities Alice (tuning mode) and Bob (coupling mode)
+  n_devices: 2
+  labels: [Alice, Bob]
+  freq_GHz_min: 5.436
+  freq_GHz_max: 6.506
+  notes: Alice is a long-lived storage mode, Bob is deliberately overcoupled to a 50 Ohm line (linewidth about 320 kHz, from
+    a fit of the sideband calibration data, Supplement Sec. V A). The dispersive shifts follow the Hamiltonian of Supplement
+    Eq. 9, which writes the cross-Kerr as minus chi c-dagger c q-dagger q (a full g-e shift), so they are stored as two_chi
+    with the positive values printed in Table I.
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Two 3D lambda/4 coaxial resonators sharing the main transmon; Bob is coupled strongly to a transmission line
+      through its own port (Fig. S3).
+    data_location: Fig. 1c caption, main text p. 3, Supplement Fig. 3
+  fabrication:
+    data_location: Methods (Experimental details), Acknowledgments
+    packaging:
+      magnetic_shield: true
+      details: Material of the cavities not stated in this paper.
+measurements:
+- {device: D1, quantity: T1, value: 80, unit: us, statistic: single, data_location: Supplement Table I (Transmon relaxation)}
+- device: D1
+  quantity: T2
+  value: 7
+  unit: us
+  statistic: single
+  data_location: Supplement Table I (Transmon decoherence)
+  notes: Undriven transmon coherence, protocol not stated.
+- {device: D1, quantity: f01, value: 4850, unit: MHz, statistic: reported, data_location: Supplement Table I}
+- device: D1
+  quantity: anharmonicity
+  value: -244
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table I, Supplement Eq. 9
+  notes: Table I prints 244 MHz. The Hamiltonian of Eq. 9 writes minus alpha/2 q-dagger q-dagger q q, so f12 - f01 is
+    negative; sign set from that Hamiltonian. The Methods round it to about 240 MHz.
+- {device: D2, quantity: T1, value: 60, unit: us, statistic: single, data_location: Supplement Table I (Ancilla relaxation)}
+- device: D2
+  quantity: T2
+  value: 10
+  unit: us
+  statistic: single
+  data_location: Supplement Table I (Ancilla decoherence)
+  notes: Protocol not stated.
+- {device: D2, quantity: f01, value: 4509, unit: MHz, statistic: reported, data_location: Supplement Table I}
+- device: D3
+  quantity: two_chi
+  value: 295
+  unit: kHz
+  statistic: reported
+  labels: [Alice]
+  data_location: Supplement Table I (Alice - Transmon coupling)
+  notes: Alice to main transmon dispersive shift chi_aq, full shift in the convention of Supplement Eq. 9.
+- device: D3
+  quantity: two_chi
+  value: 210
+  unit: kHz
+  statistic: reported
+  labels: [Bob]
+  data_location: Supplement Table I (Bob - Transmon coupling)
+  notes: Bob to main transmon dispersive shift chi_bq, full shift in the convention of Supplement Eq. 9.
+- device: D3
+  quantity: two_chi
+  value: 845
+  unit: kHz
+  statistic: reported
+  labels: [Alice]
+  data_location: Supplement Table I (Alice - Ancilla coupling)
+  notes: Alice to ancilla transmon dispersive shift chi_a,qa (not the main transmon). Convention assumed the same as for the
+    main transmon, the paper writes no separate Hamiltonian for the ancilla.
+series:
+- id: S1
+  device: D3
+  kind: per_device
+  quantity: f_res
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 5436]
+  - [Bob, 6506]
+  method: table
+  data_location: Supplement Table I
+- id: S2
+  device: D3
+  kind: per_device
+  quantity: kappa
+  unit: kHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 0.23]
+  - [Bob, 320]
+  method: table
+  data_location: Supplement Table I (Alice and Bob linewidth), main text p. 4
+  notes: Alice's linewidth is its intrinsic decay (the long-lived tuning mode); Bob's is dominated by the deliberate
+    overcoupling to a 50 Ohm line and was extracted from a fit of the sideband calibrations (Supplement Sec. V A).
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  base_temperature_mK: 20
+  shielding: [cryoperm]
+  data_location: Supplement Sec. IV A and Fig. 3
+  details: Fig. S3 draws three temperature regions, 300 K, 4 K and 20 mK; parts in the 20 mK region are taken as the mixing
+    chamber plate (the text says they are anchored to it with OFHC copper braids) and parts inside the Cryoperm shield box as
+    sample. Room-temperature IQ mixers, ZX60, ZVA and MITEQ amplifiers, RF switches, an FPGA controller and a bandstop
+    filter on Alice's pump branch (centred on Alice) are drawn above the 300 K line; only the parts on lines that enter the
+    cryostat directly are listed. DC blocks around each active component and at the cryostat boundary are mentioned but not
+    drawn. JPCs are quantum-limited amplifiers, only their signal port is drawn. The qubit drive chain is temperature
+    stabilized in a box at room temperature (Supplement Sec. IV B).
+  lines:
+  - role: readout_input
+    label: ancilla readout in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: circulator, details: Joins the ancilla output chain and then shares its filters to the ancilla chip}
+  - role: output
+    label: ancilla readout out
+    parts:
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: circulator, details: Where the ancilla readout input enters}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa, details: JPC on the circulator port}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: MITEQ}
+  - role: drive
+    label: ancilla drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+  - role: drive
+    label: Alice
+    details: Resonant drive and sideband pumps combined at room temperature, never played together.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+  - role: drive
+    label: Bob
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+  - role: drive
+    label: qubit
+    details: Rabi drive of the main transmon, from the temperature-stabilized room-temperature chain.
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 15}
+    - {stage: room_temperature, part: amplifier, model: MITEQ}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, dB: 10, details: Both other ports terminated in 50 Ohm}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+  - role: readout_input
+    label: qubit readout in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: circulator, details: Joins the qubit output chain and then shares its filters to the chip}
+  - role: output
+    label: qubit readout out
+    parts:
+    - {stage: sample, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: circulator, details: Where the qubit readout input enters}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa, details: JPC on the circulator port}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: MITEQ}
+pending_figures:
+- {figure: Supplement Fig. 2c, what: Driven transverse (rotating-frame) coherence decay of the Rabi-driven qubit with exponential fit (T2rho about 27 us)}
+- {figure: Fig. 3b, what: Driven coherence T2rho along x versus initial displacement of Alice (values in Supplement Table II)}
+- {figure: Supplement Fig. 4, what: Rabi frequency, lab temperature and driven coherence T2rho tracked over 24 hours}
+- {figure: Fig. 2d, what: Measurement-induced dephasing of the driven qubit for three detunings of Bob's conditional displacement}

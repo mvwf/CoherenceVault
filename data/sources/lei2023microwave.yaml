@@ -1,0 +1,557 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: lei2023microwave
+institution: Yale University
+key_variable: Surface treatment of bulk Al (chemical etch, diamond turning, Al thin-film coating) in multi-mode cavities that separate conductor, surface dielectric and seam loss
+curation:
+  source_read: arXiv v1 full text and Supplemental Materials (22 pages), copy 2305.01872v1.pdf (sha256 986103e1) downloaded from
+    arxiv.org into the worker scratch folder because library.py path lists nothing (the lab share is not mounted). Page 20 (Fig.
+    S6 setup) rendered and checked. Tables I and II transcribed from the text layer.
+  source_version: arXiv:2305.01872v1
+  tier: B
+  curated_by: Claude (intake labs resume 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: Forky whispering-gallery-mode resonator (FWGMR), two machined planar ring-and-fork parts on Teflon spacers inside a truncated cylindrical cavity
+  base_metal: Al (bulk 5N5 or 6061 alloy)
+  freq_GHz_min: 3.183
+  freq_GHz_max: 11.081
+  n_devices: 5
+  notes: Physical devices F1 to F5, several measured again after a surface treatment (suffix e etched, d diamond turned, ed etched
+    then diamond turned 25 um). Each sub-device is one mode of one device state, and its spr attribute is the simulated metal-air
+    participation pMA of Table I (for a 3 nm oxide with relative permittivity 10). Table I also lists the inverse geometric factor
+    1/G and the seam admittance per unit length of each mode, which have no attribute in the vocabulary. The plane separation
+    (gap) is inferred from the gap-sensitive mode frequencies. Differential modes were measured with the pulse tube off to avoid
+    vibration-induced frequency jitter. Per-device surface resistance and seam resistance per unit length are in the tan_delta
+    measurement notes. Supplementary Section S-I bounds the loss tangent of the dielectric screws and washers below 6.9e-6 from
+    the DIEL-2 mode of F2(e) (Qi 1.2e6 at 6 photons). The paper averages the chemically etched 5N5 Al results to a surface
+    resistance of 500 +/- 250 nOhm, scaled loss tangent 0.033 +/- 0.021 and seam resistance 26 +/- 19 uOhm m (Fig. 9 caption,
+    Sec. V), a factor 44 lower surface resistance than untreated 5N5 Al. From TEM, the untreated 5N5 Al oxide is 3 to 16 nm thick
+    (mean 8.82 nm), which the paper turns into an unscaled loss tangent of 0.109, and the etched oxide is a uniform 3 nm (0.055).
+    Stylus roughness Ra is 1.71 um as machined 5N5, 617 nm etched 5N5, 590 nm as machined 6061 and 23 nm after a 25 um diamond
+    turn of 6061 (Supplementary Section S-V).
+  resonator:
+    kind: other
+    feedline_coupling: pin
+    port: reflection
+    details: Two planar components, each an elliptical ring with a pair of forks inside and two support arms, about 100 um apart on
+      Teflon spacers and held by nylon screws in a truncated cylindrical cavity, all galvanically isolated. Modes are differential
+      and common whispering-gallery modes, differential fork modes and cavity-like modes. Driven by a pin coupler through a tunnel
+      at the top of the cavity, near critical coupling or undercoupled.
+    data_location: Sec. III, Fig. 1, Fig. 2a,c-e, Sec. V (first paragraph)
+  fabrication:
+    data_location: Sec. V and Table I caption
+    base_film:
+      material: Al
+      details: Cavity and planar parts are conventionally machined from high-purity 5N5 (99.9995 percent) Al or from 6061 alloy.
+        The material of each device is in the sub-device notes.
+    post_treatment:
+      details: Chemical etch in Transene aluminum etchant type A at 50 C for 2 hours, removing about 100 um, followed by a DI water
+        rinse and nitrogen blow-dry. Diamond turning removes 25 um (DT25) or 150 um (DT150) of surface with a precision lathe and
+        diamond tool, average roughness about 20 nm. Which device got which treatment is in the sub-device notes.
+    packaging:
+      enclosure: The truncated cylindrical cavity itself
+      enclosure_material: al
+      magnetic_shield: true
+  sub_devices:
+  - {label: 'F1 DWGM-1', physical: 'F1', attributes: {mode_freq_GHz: 5.59, spr: 6.4e-6}, notes: '5N5Al, untreated, gap 65 um'}
+  - {label: 'F1 DFM-2', physical: 'F1', attributes: {mode_freq_GHz: 7.997, spr: 5.9e-6}, notes: '5N5Al, untreated, gap 65 um'}
+  - {label: 'F1 CWGM-1', physical: 'F1', attributes: {mode_freq_GHz: 10.862, spr: 1.5e-7}, notes: '5N5Al, untreated, gap 65 um'}
+  - {label: 'F1(e) DWGM-1', physical: 'F1', attributes: {mode_freq_GHz: 5.756, spr: 5.1e-6}, notes: '5N5Al, chemically etched, gap 80 um'}
+  - {label: 'F1(e) DFWGM-1', physical: 'F1', attributes: {mode_freq_GHz: 6.465, spr: 1.8e-6}, notes: '5N5Al, chemically etched, gap 80 um'}
+  - {label: 'F1(e) CWGM-1', physical: 'F1', attributes: {mode_freq_GHz: 10.879, spr: 1.6e-7}, notes: '5N5Al, chemically etched, gap 80 um'}
+  - {label: 'F2 DWGM-1', physical: 'F2', attributes: {mode_freq_GHz: 6.043, spr: 2.2e-6}, notes: '5N5Al, untreated, gap 155 um'}
+  - {label: 'F2 DFM-1', physical: 'F2', attributes: {mode_freq_GHz: 3.696, spr: 1.5e-6}, notes: '5N5Al, untreated, gap 155 um'}
+  - {label: 'F2 CWGM-1', physical: 'F2', attributes: {mode_freq_GHz: 10.873, spr: 2.0e-7}, notes: '5N5Al, untreated, gap 155 um'}
+  - {label: 'F2(e) DWGM-1', physical: 'F2', attributes: {mode_freq_GHz: 6.04, spr: 2.3e-6}, notes: '5N5Al, chemically etched, gap 150 um'}
+  - {label: 'F2(e) DFM-2', physical: 'F2', attributes: {mode_freq_GHz: 10.562, spr: 1.9e-6}, notes: '5N5Al, chemically etched, gap 150 um'}
+  - {label: 'F2(e) CAV-1', physical: 'F2', attributes: {mode_freq_GHz: 8.698, spr: 2.3e-7}, notes: '5N5Al, chemically etched, gap 150 um'}
+  - {label: 'F2(ed) DWGM-1', physical: 'F2', attributes: {mode_freq_GHz: 5.79, spr: 6.2e-6}, notes: '5N5Al, chemically etched then diamond turned 25 um, gap 68 um'}
+  - {label: 'F2(ed) DFM-1', physical: 'F2', attributes: {mode_freq_GHz: 3.208, spr: 4.1e-6}, notes: '5N5Al, chemically etched then diamond turned 25 um, gap 68 um'}
+  - {label: 'F2(ed) CWGM-1', physical: 'F2', attributes: {mode_freq_GHz: 10.881, spr: 1.4e-7}, notes: '5N5Al, chemically etched then diamond turned 25 um, gap 68 um'}
+  - {label: 'F5(d) DWGM-1', physical: 'F5', attributes: {mode_freq_GHz: 5.734, spr: 4.6e-6}, notes: '5N5Al, diamond turned 150 um, gap 88 um'}
+  - {label: 'F5(d) DFM-2', physical: 'F5', attributes: {mode_freq_GHz: 3.281, spr: 3.3e-6}, notes: '5N5Al, diamond turned 150 um, gap 88 um'}
+  - {label: 'F5(d) CAV-1', physical: 'F5', attributes: {mode_freq_GHz: 8.631, spr: 2.4e-7}, notes: '5N5Al, diamond turned 150 um, gap 88 um'}
+  - {label: 'F3 DWGM-1', physical: 'F3', attributes: {mode_freq_GHz: 5.802, spr: 3.8e-6}, notes: '6061Al, untreated, gap 100 um'}
+  - {label: 'F3 DFM-1', physical: 'F3', attributes: {mode_freq_GHz: 3.417, spr: 2.7e-6}, notes: '6061Al, untreated, gap 100 um'}
+  - {label: 'F3 CAV-2', physical: 'F3', attributes: {mode_freq_GHz: 11.081, spr: 8.2e-7}, notes: '6061Al, untreated, gap 100 um'}
+  - {label: 'F3(d) DWGM-1', physical: 'F3', attributes: {mode_freq_GHz: 5.784, spr: 5.7e-6}, notes: '6061Al, diamond turned 25 um, gap 72 um'}
+  - {label: 'F3(d) DFM-1', physical: 'F3', attributes: {mode_freq_GHz: 3.183, spr: 4.2e-6}, notes: '6061Al, diamond turned 25 um, gap 72 um'}
+  - {label: 'F3(d) CWGM-1', physical: 'F3', attributes: {mode_freq_GHz: 10.865, spr: 1.6e-7}, notes: '6061Al, diamond turned 25 um, gap 72 um'}
+  - {label: 'F4 DWGM-1', physical: 'F4', attributes: {mode_freq_GHz: 5.858, spr: 3.8e-6}, notes: '6061Al, untreated, gap 100 um'}
+  - {label: 'F4 DFM-2', physical: 'F4', attributes: {mode_freq_GHz: 9.199, spr: 3.5e-6}, notes: '6061Al, untreated, gap 100 um'}
+  - {label: 'F4 CWGM-1', physical: 'F4', attributes: {mode_freq_GHz: 10.863, spr: 1.5e-7}, notes: '6061Al, untreated, gap 100 um'}
+- id: D2
+  type: cavity_3d
+  architecture: Ellipsoidal (oblate spheroid) cavity of two machined halves bolted with twenty Al screws
+  base_metal: Al (bulk 5N5 or 6061 alloy, some coated with Al thin films)
+  freq_GHz_min: 4.839
+  freq_GHz_max: 12.002
+  n_devices: 4
+  notes: Physical devices E1 to E4 (E1 measured untreated and etched, E4 diamond turned, then coated with e-beam Al, then with
+    sputtered Al on top). Each sub-device is one mode of one device state, and its spr attribute is the simulated pMA of Table II.
+    The modes fall into seam-sensitive (TM), seam-insensitive (TE n11) and conductor-loss-sensitive (TE011) types. The text says
+    the seam-insensitive TE311 mode of E3(eb) exceeds an internal Q of one billion with no clear power dependence (Fig. 8), but
+    the Fig. 8 caption and the Conclusions call that mode TM311, and Table II lists neither for E3(eb).
+  resonator:
+    kind: other
+    feedline_coupling: pin
+    port: reflection
+    details: Oblate spheroid with 28 mm major and 22.4 mm minor axis, made of two halves bolted by twenty aluminum screws, the top
+      half carrying a coupling tunnel for a pin coupler measured in reflection. Participations are simulated with the tunnel and a
+      100 um offset between the halves.
+    data_location: Sec. IV, Fig. 3a,c-e, Sec. V (first paragraph)
+  fabrication:
+    data_location: Sec. V and Table II caption
+    base_film:
+      material: Al
+      details: Halves conventionally machined from 5N5 Al or 6061 alloy. Coated devices carry 600 nm of e-beam evaporated Al
+        (ebAl) on a hand-polished (sandpaper then an alumina-based polishing compound, Pikal Care) or 25 um diamond-turned surface,
+        and E4(sp) a further 1.6 um of DC magnetron sputtered Al on top of the 600 nm e-beam film. Which device got which is in the
+        sub-device notes.
+    post_treatment:
+      details: Chemical etch for E1(e) as for the FWGMR (Transene type A, 50 C, 2 hours), diamond turning of 25 um for E4.
+    packaging:
+      enclosure: The ellipsoidal cavity itself
+      enclosure_material: al
+      magnetic_shield: true
+  sub_devices:
+  - {label: 'E1 TM310', physical: 'E1', attributes: {mode_freq_GHz: 11.556, spr: 4.3e-8}, notes: '5N5Al, untreated'}
+  - {label: 'E1 TE111', physical: 'E1', attributes: {mode_freq_GHz: 8.45, spr: 8.0e-9}, notes: '5N5Al, untreated'}
+  - {label: 'E1 TE011', physical: 'E1', attributes: {mode_freq_GHz: 10.723, spr: 6.7e-10}, notes: '5N5Al, untreated'}
+  - {label: 'E1(e) TM110', physical: 'E1', attributes: {mode_freq_GHz: 7.225, spr: 3.3e-8}, notes: '5N5Al, chemically etched'}
+  - {label: 'E1(e) TE211', physical: 'E1', attributes: {mode_freq_GHz: 10.216, spr: 1.6e-8}, notes: '5N5Al, chemically etched'}
+  - {label: 'E1(e) TE011', physical: 'E1', attributes: {mode_freq_GHz: 10.731, spr: 6.7e-10}, notes: '5N5Al, chemically etched'}
+  - {label: 'E2 TM020', physical: 'E2', attributes: {mode_freq_GHz: 10.001, spr: 3.9e-8}, notes: '6061Al, untreated'}
+  - {label: 'E2 TE111', physical: 'E2', attributes: {mode_freq_GHz: 8.479, spr: 8.0e-9}, notes: '6061Al, untreated'}
+  - {label: 'E2 TE011', physical: 'E2', attributes: {mode_freq_GHz: 10.756, spr: 6.7e-10}, notes: '6061Al, untreated'}
+  - {label: 'E3(eb) TM310', physical: 'E3', attributes: {mode_freq_GHz: 11.588, spr: 4.3e-8}, notes: '6061Al, hand polished, coated with 600 nm e-beam evaporated Al'}
+  - {label: 'E3(eb) TE211', physical: 'E3', attributes: {mode_freq_GHz: 10.267, spr: 1.6e-8}, notes: '6061Al, hand polished, coated with 600 nm e-beam evaporated Al'}
+  - {label: 'E3(eb) TE011', physical: 'E3', attributes: {mode_freq_GHz: 10.783, spr: 6.7e-10}, notes: '6061Al, hand polished, coated with 600 nm e-beam evaporated Al'}
+  - {label: 'E4(d) TM010', physical: 'E4', attributes: {mode_freq_GHz: 4.839, spr: 2.8e-8}, notes: '6061Al, diamond turned 25 um'}
+  - {label: 'E4(d) TE111', physical: 'E4', attributes: {mode_freq_GHz: 8.482, spr: 8.0e-9}, notes: '6061Al, diamond turned 25 um'}
+  - {label: 'E4(d) TE011', physical: 'E4', attributes: {mode_freq_GHz: 10.759, spr: 6.7e-10}, notes: '6061Al, diamond turned 25 um'}
+  - {label: 'E4(eb) TM310', physical: 'E4', attributes: {mode_freq_GHz: 11.573, spr: 4.3e-8}, notes: '6061Al, diamond turned 25 um, coated with 600 nm e-beam evaporated Al'}
+  - {label: 'E4(eb) TE311', physical: 'E4', attributes: {mode_freq_GHz: 12.002, spr: 2.5e-8}, notes: '6061Al, diamond turned 25 um, coated with 600 nm e-beam evaporated Al'}
+  - {label: 'E4(eb) TE011', physical: 'E4', attributes: {mode_freq_GHz: 10.759, spr: 6.7e-10}, notes: '6061Al, diamond turned 25 um, coated with 600 nm e-beam evaporated Al'}
+  - {label: 'E4(sp) TM210', physical: 'E4', attributes: {mode_freq_GHz: 9.457, spr: 3.9e-8}, notes: '6061Al, diamond turned 25 um, 600 nm e-beam Al then 1.6 um DC magnetron sputtered Al'}
+  - {label: 'E4(sp) TE311', physical: 'E4', attributes: {mode_freq_GHz: 12.002, spr: 2.5e-8}, notes: '6061Al, diamond turned 25 um, 600 nm e-beam Al then 1.6 um DC magnetron sputtered Al'}
+  - {label: 'E4(sp) TE011', physical: 'E4', attributes: {mode_freq_GHz: 10.758, spr: 6.7e-10}, notes: '6061Al, diamond turned 25 um, 600 nm e-beam Al then 1.6 um DC magnetron sputtered Al'}
+measurements:
+- device: D1
+  quantity: tan_delta
+  value: 0.32
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.02
+  data_location: Table I (device F1, scaled tan delta column)
+  labels: ['F1 DWGM-1', 'F1 DFM-2', 'F1 CWGM-1']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 5N5Al, untreated (F1), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 41.8 +/- 2.4 uOhm and a seam resistance per unit length of 153 +/- 16 uOhm m (no vocabulary quantity).
+- device: D1
+  quantity: tan_delta
+  value: 0.029
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.006
+  data_location: Table I (device F1(e), scaled tan delta column)
+  labels: ['F1(e) DWGM-1', 'F1(e) DFWGM-1', 'F1(e) CWGM-1']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 5N5Al, chemically etched (F1(e)), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 0.44 +/- 0.11 uOhm and a seam resistance per unit length of 12.5 +/- 1.3 uOhm m (no vocabulary quantity).
+- device: D1
+  quantity: tan_delta
+  value: 0.22
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table I (device F2, scaled tan delta column)
+  labels: ['F2 DWGM-1', 'F2 DFM-1', 'F2 CWGM-1']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 5N5Al, untreated (F2), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 21.5 +/- 1.1 uOhm and a seam resistance per unit length of 512 +/- 32 uOhm m (no vocabulary quantity). The table prints an upper bound.
+- device: D1
+  quantity: tan_delta
+  value: 0.055
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.003
+  data_location: Table I (device F2(e), scaled tan delta column)
+  labels: ['F2(e) DWGM-1', 'F2(e) DFM-2', 'F2(e) CAV-1']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 5N5Al, chemically etched (F2(e)), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 0.78 +/- 0.10 uOhm and a seam resistance per unit length of 47.8 +/- 2.4 uOhm m (no vocabulary quantity).
+- device: D1
+  quantity: tan_delta
+  value: 0.0065
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.0013
+  data_location: Table I (device F2(ed), scaled tan delta column)
+  labels: ['F2(ed) DWGM-1', 'F2(ed) DFM-1', 'F2(ed) CWGM-1']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 5N5Al, chemically etched then diamond turned 25 um (F2(ed)), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 0.20 +/- 0.03 uOhm and a seam resistance per unit length of 72.8 +/- 3.9 uOhm m (no vocabulary quantity).
+- device: D1
+  quantity: tan_delta
+  value: 0.030
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.004
+  data_location: Table I (device F5(d), scaled tan delta column)
+  labels: ['F5(d) DWGM-1', 'F5(d) DFM-2', 'F5(d) CAV-1']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 5N5Al, diamond turned 150 um (F5(d)), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 0.95 +/- 0.11 uOhm and a seam resistance per unit length of 152 +/- 8 uOhm m (no vocabulary quantity).
+- device: D1
+  quantity: tan_delta
+  value: 0.023
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table I (device F3, scaled tan delta column)
+  labels: ['F3 DWGM-1', 'F3 DFM-1', 'F3 CAV-2']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 6061Al, untreated (F3), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 5.96 +/- 0.21 uOhm and a seam resistance per unit length of 15.4 +/- 3.6 uOhm m (no vocabulary quantity). The table prints an upper bound.
+- device: D1
+  quantity: tan_delta
+  value: 0.010
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table I (device F3(d), scaled tan delta column)
+  labels: ['F3(d) DWGM-1', 'F3(d) DFM-1', 'F3(d) CWGM-1']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 6061Al, diamond turned 25 um (F3(d)), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 3.01 +/- 0.17 uOhm and a seam resistance per unit length of 162 +/- 10 uOhm m (no vocabulary quantity). The table prints an upper bound.
+- device: D1
+  quantity: tan_delta
+  value: 0.11
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.01
+  data_location: Table I (device F4, scaled tan delta column)
+  labels: ['F4 DWGM-1', 'F4 DFM-2', 'F4 CWGM-1']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 6061Al, untreated (F4), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 6.48 +/- 0.43 uOhm and a seam resistance per unit length of 39.1 +/- 3.5 uOhm m (no vocabulary quantity).
+- device: D2
+  quantity: tan_delta
+  value: 0.14
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table II (device E1, scaled tan delta column)
+  labels: ['E1 TM310', 'E1 TE111', 'E1 TE011']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 5N5Al, untreated (E1), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 1.93 +/- 0.08 uOhm and a seam resistance per unit length of 45.9 +/- 2.3 uOhm m (no vocabulary quantity). The table prints an upper bound.
+- device: D2
+  quantity: tan_delta
+  value: 0.014
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table II (device E1(e), scaled tan delta column)
+  labels: ['E1(e) TM110', 'E1(e) TE211', 'E1(e) TE011']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 5N5Al, chemically etched (E1(e)), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 0.29 +/- 0.02 uOhm and a seam resistance per unit length of 18.0 +/- 0.90 uOhm m (no vocabulary quantity). The table prints an upper bound.
+- device: D2
+  quantity: tan_delta
+  value: 0.26
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table II (device E2, scaled tan delta column)
+  labels: ['E2 TM020', 'E2 TE111', 'E2 TE011']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 6061Al, untreated (E2), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 3.32 +/- 0.20 uOhm and a seam resistance per unit length of 28.0 +/- 1.4 uOhm m (no vocabulary quantity). The table prints an upper bound.
+- device: D2
+  quantity: tan_delta
+  value: 0.015
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table II (device E3(eb), scaled tan delta column)
+  labels: ['E3(eb) TM310', 'E3(eb) TE211', 'E3(eb) TE011']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 6061Al, hand polished, coated with 600 nm e-beam evaporated Al (E3(eb)), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 0.63 +/- 0.028 uOhm and a seam resistance per unit length of 0.070 +/- 0.005 uOhm m (no vocabulary quantity). The table prints an upper bound.
+- device: D2
+  quantity: tan_delta
+  value: 0.73
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table II (device E4(d), scaled tan delta column)
+  labels: ['E4(d) TM010', 'E4(d) TE111', 'E4(d) TE011']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 6061Al, diamond turned 25 um (E4(d)), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 9.65 +/- 0.56 uOhm and a seam resistance per unit length of 26.9 +/- 1.4 uOhm m (no vocabulary quantity). The table prints an upper bound.
+- device: D2
+  quantity: tan_delta
+  value: 0.024
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table II (device E4(eb), scaled tan delta column)
+  labels: ['E4(eb) TM310', 'E4(eb) TE311', 'E4(eb) TE011']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 6061Al, diamond turned 25 um, coated with 600 nm e-beam evaporated Al (E4(eb)), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of 1.62 +/- 0.06 uOhm and a seam resistance per unit length of 0.065 +/- 0.006 uOhm m (no vocabulary quantity). The table prints an upper bound.
+- device: D2
+  quantity: tan_delta
+  value: 0.048
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table II (device E4(sp), scaled tan delta column)
+  labels: ['E4(sp) TM210', 'E4(sp) TE311', 'E4(sp) TE011']
+  conditions: {temperature_mK: 20}
+  notes: Scaled metal-air surface oxide loss tangent of 6061Al, diamond turned 25 um, 600 nm e-beam Al then 1.6 um DC magnetron sputtered Al (E4(sp)), from the multi-mode fit of the three listed modes with tMA 3 nm and relative permittivity 10. The same fit gives a surface resistance of at most 0.52 uOhm and a seam resistance per unit length of at most 0.017 uOhm m (no vocabulary quantity). The table prints an upper bound.
+- device: D1
+  quantity: tan_delta
+  value: 0.033
+  unit: '1'
+  statistic: mean
+  uncertainty: 0.021
+  data_location: Fig. 9 caption, Sec. V
+  conditions: {temperature_mK: 20}
+  notes: Average scaled surface oxide loss tangent of chemically etched high-purity Al, with the stated spread. The paper does not
+    list which etched devices it averages, so no labels are given and the value may also include E1(e) of D2.
+- device: D2
+  quantity: Qi_LP
+  value: 1.0e+9
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Sec. V (thin-film coating paragraph), Fig. 8, Conclusions
+  conditions: {temperature_mK: 20}
+  notes: Internal Q above one billion for a seam-insensitive mode of E3(eb), named TE311 in the text and TM311 in the Fig. 8 caption,
+    with no appreciable power dependence. Not in Table II, so no label.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi_LP
+  unit: '1'
+  columns: [label, value]
+  points:
+  - ['F1 DWGM-1', 4.7e+4]
+  - ['F1 DFM-2', 4.3e+5]
+  - ['F1 CWGM-1', 1.74e+6]
+  - ['F1(e) DWGM-1', 3.2e+6]
+  - ['F1(e) DFWGM-1', 1.2e+7]
+  - ['F1(e) CWGM-1', 5.9e+7]
+  - ['F2 DWGM-1', 1.7e+5]
+  - ['F2 DFM-1', 9.6e+5]
+  - ['F2 CWGM-1', 8.8e+5]
+  - ['F2(e) DWGM-1', 3.5e+6]
+  - ['F2(e) DFM-2', 8.7e+6]
+  - ['F2(e) CAV-1', 3.6e+4]
+  - ['F2(ed) DWGM-1', 6.0e+6]
+  - ['F2(ed) DFM-1', 1.3e+7]
+  - ['F2(ed) CWGM-1', 1.9e+7]
+  - ['F5(d) DWGM-1', 2.1e+6]
+  - ['F5(d) DFM-2', 5.0e+6]
+  - ['F5(d) CAV-1', 2.4e+4]
+  - ['F3 DWGM-1', 5.6e+5]
+  - ['F3 DFM-1', 3.4e+6]
+  - ['F3 CAV-2', 6.5e+4]
+  - ['F3(d) DWGM-1', 7.7e+5]
+  - ['F3(d) DFM-1', 3.67e+6]
+  - ['F3(d) CWGM-1', 7.97e+6]
+  - ['F4 DWGM-1', 4.5e+5]
+  - ['F4 DFM-2', 2.2e+6]
+  - ['F4 CWGM-1', 7.4e+6]
+  method: table
+  data_location: Table I (Qint column, printed in units of 1e6)
+  conditions: {temperature_mK: 20}
+  notes: Internal Q from circle fits of the reflection spectra. The photon number of each row is not stated.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  columns: [label, value]
+  points:
+  - ['F1 DWGM-1', 3.2e+6]
+  - ['F1 DFM-2', 3.6e+5]
+  - ['F1 CWGM-1', 6.4e+6]
+  - ['F1(e) DWGM-1', 7.0e+6]
+  - ['F1(e) DFWGM-1', 1.5e+6]
+  - ['F1(e) CWGM-1', 1.2e+7]
+  - ['F2 DWGM-1', 4.4e+5]
+  - ['F2 DFM-1', 1.6e+6]
+  - ['F2 CWGM-1', 5.7e+6]
+  - ['F2(e) DWGM-1', 4.1e+6]
+  - ['F2(e) DFM-2', 1.1e+8]
+  - ['F2(e) CAV-1', 1.1e+4]
+  - ['F2(ed) DWGM-1', 5.5e+6]
+  - ['F2(ed) DFM-1', 9.0e+6]
+  - ['F2(ed) CWGM-1', 3.7e+7]
+  - ['F5(d) DWGM-1', 3.3e+6]
+  - ['F5(d) DFM-2', 2.3e+7]
+  - ['F5(d) CAV-1', 7.8e+3]
+  - ['F3 DWGM-1', 7.3e+6]
+  - ['F3 DFM-1', 1.5e+7]
+  - ['F3 CAV-2', 2.1e+4]
+  - ['F3(d) DWGM-1', 8.6e+5]
+  - ['F3(d) DFM-1', 3.0e+6]
+  - ['F3(d) CWGM-1', 2.6e+7]
+  - ['F4 DWGM-1', 1.6e+6]
+  - ['F4 DFM-2', 1.4e+7]
+  - ['F4 CWGM-1', 5.7e+6]
+  method: table
+  data_location: Table I (Qc column, printed in units of 1e6)
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - ['F1 DWGM-1', 5.59]
+  - ['F1 DFM-2', 7.997]
+  - ['F1 CWGM-1', 10.862]
+  - ['F1(e) DWGM-1', 5.756]
+  - ['F1(e) DFWGM-1', 6.465]
+  - ['F1(e) CWGM-1', 10.879]
+  - ['F2 DWGM-1', 6.043]
+  - ['F2 DFM-1', 3.696]
+  - ['F2 CWGM-1', 10.873]
+  - ['F2(e) DWGM-1', 6.04]
+  - ['F2(e) DFM-2', 10.562]
+  - ['F2(e) CAV-1', 8.698]
+  - ['F2(ed) DWGM-1', 5.79]
+  - ['F2(ed) DFM-1', 3.208]
+  - ['F2(ed) CWGM-1', 10.881]
+  - ['F5(d) DWGM-1', 5.734]
+  - ['F5(d) DFM-2', 3.281]
+  - ['F5(d) CAV-1', 8.631]
+  - ['F3 DWGM-1', 5.802]
+  - ['F3 DFM-1', 3.417]
+  - ['F3 CAV-2', 11.081]
+  - ['F3(d) DWGM-1', 5.784]
+  - ['F3(d) DFM-1', 3.183]
+  - ['F3(d) CWGM-1', 10.865]
+  - ['F4 DWGM-1', 5.858]
+  - ['F4 DFM-2', 9.199]
+  - ['F4 CWGM-1', 10.863]
+  method: table
+  data_location: Table I (Freq column)
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: Qi_LP
+  unit: '1'
+  columns: [label, value]
+  points:
+  - ['E1 TM310', 2.1e+5]
+  - ['E1 TE111', 1.83e+8]
+  - ['E1 TE011', 1.95e+8]
+  - ['E1(e) TM110', 4.3e+5]
+  - ['E1(e) TE211', 6.44e+8]
+  - ['E1(e) TE011', 1.2e+9]
+  - ['E2 TM020', 2.9e+5]
+  - ['E2 TE111', 9.1e+7]
+  - ['E2 TE011', 1.5e+8]
+  - ['E3(eb) TM310', 1.08e+8]
+  - ['E3(eb) TE211', 6.0e+8]
+  - ['E3(eb) TE011', 8.63e+8]
+  - ['E4(d) TM010', 2.5e+5]
+  - ['E4(d) TE111', 3.2e+7]
+  - ['E4(d) TE011', 5.5e+7]
+  - ['E4(eb) TM310', 8.7e+7]
+  - ['E4(eb) TE311', 3.02e+8]
+  - ['E4(eb) TE011', 2.49e+8]
+  - ['E4(sp) TM210', 5.36e+8]
+  - ['E4(sp) TE311', 4.43e+8]
+  - ['E4(sp) TE011', 4.24e+8]
+  method: table
+  data_location: Table II (Qint column, printed in units of 1e6)
+  conditions: {temperature_mK: 20}
+  notes: Internal Q from circle fits of the reflection spectra. The photon number of each row is not stated.
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  columns: [label, value]
+  points:
+  - ['E1 TM310', 1.2e+5]
+  - ['E1 TE111', 4.6e+7]
+  - ['E1 TE011', 2.4e+10]
+  - ['E1(e) TM110', 4.4e+5]
+  - ['E1(e) TE211', 9.2e+7]
+  - ['E1(e) TE011', 7.0e+9]
+  - ['E2 TM020', 1.0e+5]
+  - ['E2 TE111', 3.7e+7]
+  - ['E2 TE011', 1.1e+9]
+  - ['E3(eb) TM310', 1.21e+8]
+  - ['E3(eb) TE211', 7.95e+8]
+  - ['E3(eb) TE011', 4.7e+9]
+  - ['E4(d) TM010', 4.4e+4]
+  - ['E4(d) TE111', 1.7e+7]
+  - ['E4(d) TE011', 5.1e+7]
+  - ['E4(eb) TM310', 3.8e+9]
+  - ['E4(eb) TE311', 3.6e+10]
+  - ['E4(eb) TE011', 1.4e+10]
+  - ['E4(sp) TM210', 2.6e+9]
+  - ['E4(sp) TE311', 2.9e+9]
+  - ['E4(sp) TE011', 4.5e+9]
+  method: table
+  data_location: Table II (Qc column, printed in units of 1e6)
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - ['E1 TM310', 11.556]
+  - ['E1 TE111', 8.45]
+  - ['E1 TE011', 10.723]
+  - ['E1(e) TM110', 7.225]
+  - ['E1(e) TE211', 10.216]
+  - ['E1(e) TE011', 10.731]
+  - ['E2 TM020', 10.001]
+  - ['E2 TE111', 8.479]
+  - ['E2 TE011', 10.756]
+  - ['E3(eb) TM310', 11.588]
+  - ['E3(eb) TE211', 10.267]
+  - ['E3(eb) TE011', 10.783]
+  - ['E4(d) TM010', 4.839]
+  - ['E4(d) TE111', 8.482]
+  - ['E4(d) TE011', 10.759]
+  - ['E4(eb) TM310', 11.573]
+  - ['E4(eb) TE311', 12.002]
+  - ['E4(eb) TE011', 10.759]
+  - ['E4(sp) TM210', 9.457]
+  - ['E4(sp) TE311', 12.002]
+  - ['E4(sp) TE011', 10.758]
+  method: table
+  data_location: Table II (Freq column)
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Cryogen-free dilution refrigerator, make not stated
+  base_temperature_mK: 20
+  shielding: [cryoperm]
+  data_location: Supplementary Section S-III, Fig. S6
+  details: Reflection measurement with a vector network analyzer. A microwave switch at 20 mK selects one of up to four devices.
+    The directional coupler and switch are drawn on the 20 mK plate, read as the mixing chamber.
+  lines:
+  - role: input
+    label: Input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: directional_coupler, dB: 10, details: Input enters the -10 dB coupled port}
+    - {stage: mxc, part: switch}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: switch}
+    - {stage: mxc, part: directional_coupler, details: Through port}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, details: Room-temperature low-noise amplifier}
+pending_figures:
+- {figure: Fig. 4, what: Measured vs predicted internal Q of all modes of F4 and E3(eb)}
+- {figure: Fig. 5d-f, what: Surface resistance, scaled loss tangent and seam resistance vs average photon number for the FWGMRs}
+- {figure: Fig. 8b, what: Internal Q vs average photon number of the TM311 (TE311) mode of E3(eb), above 1e9}
+- {figure: Fig. 9a, what: Predicted Q of FWGMR, ellipsoidal, coaxial stub and rectangular cavity modes from the etched 5N5 Al loss factors}
+- {figure: Fig. S7, what: Monte-Carlo distributions of the loss factors for F4, E3(eb), E1(e) and E1}

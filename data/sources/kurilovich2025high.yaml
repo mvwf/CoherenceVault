@@ -1,0 +1,194 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kurilovich2025high
+institution: Yale University
+key_variable: Readout resonator twelve times above a low-frequency (0.758 GHz) Ta transmon to suppress multi-excitation
+  resonances, without a Purcell filter
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 66de1e21, 27 pages, stamp arXiv:2501.09161v1), main text and
+    supplementary materials, Fig. S1 rendered
+  source_version: arXiv:2501.09161v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  substrate: EFG sapphire, annealed
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge_free
+  freq_GHz_min: 0.758
+  freq_GHz_max: 0.758
+  n_devices: 1
+  notes: Low-frequency flux-tunable transmon with a 9.227 GHz readout resonator, a ratio of about 12. The headline is a
+    QND measurement fidelity of 99.93% with 0.02% residual leakage, from a 320 ns pulse with a peak AC Stark shift of 0.11
+    of the qubit frequency (about 92 readout photons); no vocabulary quantity, so kept here. The naive Purcell formula
+    would limit T1 to 30 us, while the corrected high-frequency formula gives the 11 ms stored below, so the authors
+    attribute the measured T1 to materials loss. Measurement efficiency with the phase-sensitive SPA is 89%. A fit of the
+    resonator pulls against flux gives a bare resonator frequency of 9.2233 GHz and a coupling ratio eta 0.38. The QND
+    fidelity is stable over 12 hours (Fig. S7).
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: other
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: reflection
+    purcell_filter: false
+    drive_line: through_readout_resonator
+    flux_bias: global_coil
+    details: Large interdigitated coupling capacitor between transmon and readout resonator, giving g comparable to the
+      qubit frequency. The resonator is inductively coupled to the readout line and measured in reflection. The SQUID has a
+      third arm left open, and on-chip flux lines are shorted to ground with wirebonds and not used, so flux comes from a
+      coil in the package. Qubit drive, an extra drive and readout tones are combined at room temperature into one input
+      line (Fig. S1). Spurious capacitor modes were designed above 15 GHz.
+    data_location: Main text Sec. III, Fig. 3a-b, Supplement I A and Fig. S2
+  fabrication:
+    data_location: Supplement I B (Fabrication details) and I C (Packaging details)
+    substrate:
+      material: sapphire
+      grade: EFG
+      preparation: [anneal]
+    base_film:
+      material: Ta
+      details: Transmon pads, readout resonator and ground plane are tantalum, made following the group's earlier tantalum
+        process (their Ref. 2).
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      ion_clean: true
+      oxidation: 50 Torr for 30 min, higher pressure and longer than the reference recipe, to lower EJ without shrinking the
+        junction
+      details: Bridge-free junction similar to their Ref. 3, with more aggressive ion milling for the Ta to Al contact.
+    packaging:
+      enclosure: Copper package with air gaps carved above and below the 7 mm chip, inside a light-tight shield and mu-metal
+        shields
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Silver paste dots at the chip corners thermalize it to the package. A HERD-1 low-pass filter inside the
+        shield blocks infrared radiation on the readout line. Flux bias coil in the package.
+measurements:
+- device: D1
+  quantity: T1
+  value: 388
+  unit: us
+  statistic: single
+  data_location: Main text Sec. III
+  conditions: {freq_GHz: 0.758}
+- device: D1
+  quantity: f01
+  value: 0.758
+  unit: GHz
+  statistic: single
+  data_location: Main text Sec. III, Fig. 3 caption
+- device: D1
+  quantity: EC
+  value: 36
+  unit: MHz
+  statistic: single
+  data_location: Main text Sec. III
+- device: D1
+  quantity: EJ
+  value: 2.2
+  unit: GHz
+  statistic: single
+  data_location: Main text Sec. III
+  notes: At the operating flux point.
+- device: D1
+  quantity: f_readout
+  value: 9.227
+  unit: GHz
+  statistic: single
+  data_location: Main text Sec. III, Fig. 3 caption
+- device: D1
+  quantity: g_qr
+  value: 0.515
+  unit: GHz
+  statistic: single
+  data_location: Main text Sec. III
+- device: D1
+  quantity: two_chi
+  value: 0.90
+  unit: MHz
+  statistic: single
+  data_location: Main text Sec. III
+  notes: The supplement writes the resonator pulls as chi_n = chi_0 - n chi, so this chi is the full difference between the
+    pulls for transmon states 0 and 1, stored as two_chi with the paper's sign.
+- device: D1
+  quantity: kappa
+  value: 1.80
+  unit: MHz
+  statistic: single
+  data_location: Main text Sec. III
+  notes: Coupling of the inductively coupled resonator to the transmission line, which the paper calls kappa.
+- device: D1
+  quantity: P_excited
+  value: 3
+  unit: percent
+  statistic: single
+  data_location: Main text Sec. III
+- device: D1
+  quantity: T_eff
+  value: 11
+  unit: mK
+  statistic: reported
+  data_location: Main text Sec. III
+- device: D1
+  quantity: T1_purcell
+  value: 11
+  unit: ms
+  statistic: reported
+  data_location: Main text Sec. III
+  notes: Purcell bound from the high-frequency formula including the frequency dependence of the couplings. The standard
+    RWA formula gives 30 us.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 16
+  shielding: [light_tight, mu_metal, ir_shield]
+  data_location: Supplement Fig. S1, I C
+  details: Plates drawn as 300 K, 50 K, 4 K, 1 K and 16 mK; 1 K is stored as still and 16 mK as mxc. Readout, qubit drive
+    and an extra drive are combined at room temperature into one input line. The two circulators drawn next to each other are
+    labelled LNF-CICIC8_12A and a component between the SPA and the circulators is labelled DPX-1114 (drawn as a low-pass
+    filter). A DC voltage line with an infrared and a low-pass filter runs to the device shield, and twisted pairs feed the
+    flux coils of the device and of the SPA (mu-metal shield around the SPA). The SPA is used in reflection in phase-sensitive
+    mode.
+  lines:
+  - role: input
+    label: readout, qubit drive, extra drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: directional_coupler, dB: 30}
+    - {stage: mxc, part: circulator, count: 2, model: LNF-CICIC8_12A}
+    - {stage: sample, part: ir_filter, model: HERD-1, details: Low-loss infrared low-pass filter inside the light-tight shield}
+  - role: output
+    label: output
+    parts:
+    - {stage: sample, part: ir_filter, model: HERD-1, details: Shared with the input}
+    - {stage: mxc, part: circulator, count: 2, model: LNF-CICIC8_12A, details: Shared with the input; route the signal to the
+        SPA and back}
+    - {stage: mxc, part: lowpass_filter, model: DPX-1114, details: Drawn between the circulators and the SPA}
+    - {stage: mxc, part: jpa, details: SNAIL parametric amplifier in reflection}
+    - {stage: mxc, part: bandpass_filter}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: ir_filter}
+    - {stage: 4K, part: hemt, details: Drawn as a semiconducting amplifier on the 4 K plate}
+  - role: pump
+    label: SPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter}
+pending_figures:
+- {figure: Fig. 4, what: QND fidelity and leakage against readout pulse duration and power}
+- {figure: Fig. S4, what: Resonator frequencies for transmon states 0 and 1 against flux bias with fit}
+- {figure: Fig. S6, what: QND fidelity and residual photon number against readout power and duration}
+- {figure: Fig. S7, what: QND fidelity over 12 hours}

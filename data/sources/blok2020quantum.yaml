@@ -1,0 +1,176 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: blok2020quantum
+institution: University of California, Berkeley
+key_variable: Transmon qutrit processor with high EJ/EC (coherence of the third level)
+curation:
+  source_read: arXiv v2 PDF (sha 498cd20a, 21 pages). Device, fabrication, setup and characterization sections read in full, Fig. 6 and Table II rendered. Scrambling theory appendices skimmed, not extracted. Re-checked by a second worker against Table I, Table II and Fig. 6 (rendered at 450 dpi), who fixed the Cu filter boxes of W1
+  source_version: arXiv:2003.03307v2
+  tier: B
+  curated_by: Claude (intake labs batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D, five qutrits used of an eight-transmon ring
+  base_metal: Nb
+  substrate: Si (100), intrinsic, above 8000 Ohm cm
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 5.431
+  freq_GHz_max: 5.776
+  n_devices: 5
+  notes: Values of the 0-1 subspace of each qutrit. The per-Clifford errors of Table II (for example 3.6e-4 in the 1/0 subspace of Q1) and the readout fidelities (0.92 to 0.99, average 0.96 for three states) are not stored as
+    vocabulary quantities because the table gives Clifford error rather than fidelity. An EPR preparation fidelity of 0.98 is given in the main text. The pair labels Q1/Q2 etc. are the nearest-neighbor pairs of Table I.
+    Charge dispersions of 12 kHz and 250 Hz (main text) or 261 Hz (Appendix) for the 2 and 1 states are given for EJ/EC about 73, against 102 kHz and under 10 kHz for EJ/EC about 50.
+  sub_devices:
+  - {label: Q1, notes: f12 5.177 GHz}
+  - {label: Q2, notes: f12 5.368 GHz}
+  - {label: Q3, notes: f12 5.512 GHz}
+  - {label: Q4, notes: f12 5.351 GHz}
+  - {label: Q5, notes: f12 5.160 GHz}
+  - {label: Q1/Q2}
+  - {label: Q2/Q3}
+  - {label: Q3/Q4}
+  - {label: Q4/Q5}
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: shared_half_wave
+    drive_line: dedicated
+    coupler: bus_resonator
+    regime: EJ/EC about 73 chosen to reduce charge noise of the third level
+    details: Each transmon has its own readout resonator, a microwave drive line and two coupling resonators to nearest neighbours. The readout resonators share a half-wave Purcell filter resonator with external Q about 10.
+    data_location: Appendix A (Processor and fabrication details) and Fig. 1a
+  fabrication:
+    data_location: Appendix A (Processor and fabrication details)
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 8
+      preparation: [piranha, boe]
+      details: Intrinsic Si wafers above 8000 Ohm cm. Piranha at 120 C for 10 minutes, then 5:1 BOE for 30 s.
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 200
+      details: Sputtering pressures tuned to give a slightly compressive film.
+    patterning:
+      lithography: ebeam
+      etch: dry_chlorine
+      details: Three rounds of electron-beam lithography with MMA EL-13 developed in 3:1 IPA:MIBK, chlorine ICP etch with about 50 nm overetch into the Si, resist strip in Microposit 1165 at 80 C.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550s evaporator, Raith EBPG 5150 lithography
+      ion_clean: true
+      bandage: true
+      oxidation: 95/5 Ar/O mix at 10 mbar for 10 min
+      details: Native Nb and Si oxides stripped in BOE for 30 s before resist, and a further 15 s BOE dip after developing. Manhattan-style pattern at 100 keV with 500 nm MMA EL-13 and 150 nm AR-P 6200.9. A third evaporation climbs the 250 nm capacitor step edge. Connection between Al and Nb through a 6 x 8 um Al wire, then ion-milled contact windows and Al evaporation to ensure a galvanic Nb-Al connection.
+    post_treatment:
+      steps: [solvent_clean, oxygen_plasma]
+      details: After dicing, 12 hours in Microposit 1165 at 80 C, sonication in DI water, acetone and IPA, oxygen descum at 100 W for 1 minute.
+    packaging:
+      enclosure: Gold plated copper cryopackage on a 300 um air gap
+      enclosure_material: cu
+      wirebonded: true
+      details: Ground planes connected with extensive wirebonds.
+- id: D2
+  type: transmon
+  architecture: 2D, same five qutrits as D1
+  n_devices: 5
+  notes: Same physical qutrits as D1, entries here are for the 1-2 subspace (relaxation 2 to 1, Ramsey and echo between 2 and 1).
+  sub_devices:
+  - {label: Q1, physical: Q1}
+  - {label: Q2, physical: Q2}
+  - {label: Q3, physical: Q3}
+  - {label: Q4, physical: Q4}
+  - {label: Q5, physical: Q5}
+- id: D3
+  type: transmon
+  architecture: 2D, same five qutrits as D1
+  n_devices: 5
+  notes: Same physical qutrits as D1, entries here are for the coherence between the 2 and 0 states.
+  sub_devices:
+  - {label: Q1, physical: Q1}
+  - {label: Q2, physical: Q2}
+  - {label: Q3, physical: Q3}
+  - {label: Q4, physical: Q4}
+  - {label: Q5, physical: Q5}
+measurements:
+- {device: D1, quantity: T1, value: 56.0, unit: us, uncertainty: 10, statistic: mean, n: 5, data_location: Main text p. 3, notes: 'Decay from 1 to 0, average over the five qutrits (Table II rows)'}
+- {device: D2, quantity: T1, value: 34.8, unit: us, uncertainty: 4, statistic: mean, n: 5, data_location: Main text p. 3, notes: Decay from 2 to 1 averaged over the five qutrits}
+- {device: D1, quantity: T2R, value: 39, unit: us, uncertainty: 21, statistic: mean, n: 5, data_location: Main text p. 3, notes: 0-1 transition Ramsey averaged over the five qutrits}
+- {device: D2, quantity: T2R, value: 14, unit: us, uncertainty: 5, statistic: mean, n: 5, data_location: Main text p. 3, notes: 1-2 transition Ramsey averaged over the five qutrits}
+- {device: D1, quantity: T2E, value: 61.2, unit: us, uncertainty: 11, statistic: mean, n: 5, data_location: Main text p. 3, notes: 0-1 transition Hahn echo averaged over the five qutrits}
+- {device: D2, quantity: T2E, value: 28, unit: us, uncertainty: 5, statistic: mean, n: 5, data_location: Main text p. 3, notes: 1-2 transition Hahn echo averaged over the five qutrits}
+- {device: D1, quantity: EJ_EC, value: 73, unit: '1', statistic: reported, qualifier: '~', data_location: Main text p. 3 and Appendix B 2}
+- {device: D1, quantity: anharmonicity, value: 250, unit: MHz, statistic: reported, qualifier: '~', data_location: Appendix B 2 (Coherence of third transmon level), notes: 'Magnitude only, as stated roughly 250 MHz for EJ/EC about 73, compared with roughly 300 MHz for about 50'}
+- {device: D1, quantity: kappa_ext, value: 1, unit: MHz, statistic: reported, qualifier: '~', data_location: Appendix A}
+- {device: D1, quantity: g_qq, value: 3, unit: MHz, statistic: reported, qualifier: '~', data_location: Appendix B 1, notes: 'Exchange coupling g between neighbours, measured from avoided crossing on a nominally identical chip with tunable transmons'}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: f01, unit: GHz, statistic: single, columns: [label, value], points: [[Q1, 5.447], [Q2, 5.634], [Q3, 5.776], [Q4, 5.619], [Q5, 5.431]], method: table, data_location: Table II}
+- {id: S2, device: D1, kind: per_device, quantity: f_readout, unit: GHz, statistic: single, columns: [label, value], points: [[Q1, 6.384], [Q2, 6.324], [Q3, 6.731], [Q4, 6.673], [Q5, 6.618]], method: table, data_location: Table II}
+- {id: S3, device: D1, kind: per_device, quantity: T1, unit: us, statistic: single, columns: [label, value], points: [[Q1, 70], [Q2, 49], [Q3, 43], [Q4, 55], [Q5, 63]], method: table, data_location: Table II, notes: Decay from 1 to 0}
+- {id: S4, device: D1, kind: per_device, quantity: T2R, unit: us, statistic: single, columns: [label, value], points: [[Q1, 73], [Q2, 13], [Q3, 41], [Q4, 48], [Q5, 20]], method: table, data_location: Table II, notes: Ramsey decay for the 1/0 coherence}
+- {id: S5, device: D1, kind: per_device, quantity: T2E, unit: us, statistic: single, columns: [label, value], points: [[Q1, 71], [Q2, 51], [Q3, 46], [Q4, 64], [Q5, 74]], method: table, data_location: Table II, notes: Echo for the 1/0 coherence}
+- {id: S6, device: D2, kind: per_device, quantity: T1, unit: us, statistic: single, columns: [label, value], points: [[Q1, 38], [Q2, 29], [Q3, 39], [Q4, 32], [Q5, 36]], method: table, data_location: Table II, notes: Decay from 2 to 1}
+- {id: S7, device: D2, kind: per_device, quantity: T2R, unit: us, statistic: single, columns: [label, value], points: [[Q1, 13], [Q2, 10], [Q3, 16], [Q4, 23], [Q5, 10]], method: table, data_location: Table II, notes: Ramsey for the 2/1 coherence}
+- {id: S8, device: D2, kind: per_device, quantity: T2E, unit: us, statistic: single, columns: [label, value], points: [[Q1, 29], [Q2, 22], [Q3, 22], [Q4, 35], [Q5, 32]], method: table, data_location: Table II, notes: Echo for the 2/1 coherence}
+- {id: S9, device: D3, kind: per_device, quantity: T2R, unit: us, statistic: single, columns: [label, value], points: [[Q1, 16], [Q2, 6], [Q3, 15], [Q4, 26], [Q5, 11]], method: table, data_location: Table II, notes: Ramsey for the 2/0 coherence}
+- {id: S10, device: D3, kind: per_device, quantity: T2E, unit: us, statistic: single, columns: [label, value], points: [[Q1, 39], [Q2, 26], [Q3, 34], [Q4, 45], [Q5, 39]], method: table, data_location: Table II, notes: Echo for the 2/0 coherence}
+- {id: S11, device: D1, kind: per_device, quantity: zz, unit: kHz, statistic: single, columns: [label, value], points: [['Q1/Q2', -279], ['Q2/Q3', -138], ['Q3/Q4', -276], ['Q4/Q5', -262]], method: table, data_location: Table I (alpha11), notes: 'Cross-Kerr coefficient alpha11 between nearest neighbors'}
+- {id: S12, device: D1, kind: per_device, quantity: zz, unit: kHz, statistic: single, columns: [label, value], points: [['Q1/Q2', 160], ['Q2/Q3', 158], ['Q3/Q4', -631], ['Q4/Q5', -495]], method: table, data_location: Table I (alpha12), notes: 'Cross-Kerr coefficient alpha12, qutrit level pair'}
+- {id: S13, device: D1, kind: per_device, quantity: zz, unit: kHz, statistic: single, columns: [label, value], points: [['Q1/Q2', -528], ['Q2/Q3', -335], ['Q3/Q4', 243], ['Q4/Q5', -528]], method: table, data_location: Table I (alpha21), notes: 'Cross-Kerr coefficient alpha21, qutrit level pair'}
+- {id: S14, device: D1, kind: per_device, quantity: zz, unit: kHz, statistic: single, columns: [label, value], points: [['Q1/Q2', -743], ['Q2/Q3', -342], ['Q3/Q4', -748], ['Q4/Q5', -708]], method: table, data_location: Table I (alpha22), notes: 'Cross-Kerr coefficient alpha22, qutrit level pair'}
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: BlueFors XLD
+  base_temperature_mK: 10
+  data_location: Appendix B (Experimental setup) and Fig. 6
+  details: Fig. 6 draws eight control lines through the fridge, a readout input line and a pump line. Attenuators are read off the figure, by plate. Boxes labeled KL are read as K&L low-pass filters from their symbol, and boxes labeled Cu carry
+    the same low-pass glyph, so they are stored as low-pass filters with the label in details. TWPA at 10 mK, HEMT at 4 K, per Appendix B. Room temperature electronics are omitted.
+  lines:
+  - role: drive
+    count: 8
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, details: Box labeled KL in Fig. 6}
+  - role: readout_input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, details: Box labeled KL in Fig. 6}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, details: 'Box with the low-pass glyph labeled Cu in Fig. 6, before the circulator. The Cu label is not explained'}
+    - {stage: mxc, part: circulator}
+  - role: pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, details: Box labeled KL}
+    - {stage: mxc, part: lowpass_filter, details: 'Box with the low-pass glyph labeled Cu in Fig. 6 on the pump branch. The Cu label is not explained'}
+    - {stage: mxc, part: directional_coupler, details: Into the TWPA line}
+  - role: output
+    parts:
+    - {stage: mxc, part: lowpass_filter, details: Box labeled KL between sample and circulator}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: lowpass_filter, details: Box labeled KL at the top of the MXC plate}
+    - {stage: still, part: isolator}
+    - {stage: 4K, part: lowpass_filter, details: 'Box with the low-pass glyph labeled Cu in Fig. 6. The Cu label is not explained'}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: highpass_filter, details: Drawn after the HEMT in the 300 K section before the demodulation box}

@@ -1,0 +1,157 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: manucharyan2009fluxonium
+institution: Yale University
+key_variable: First fluxonium, a small junction shunted by a 43-junction array superinductance, charge-offset free
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org to work/w1 (sha256 b5753e46, 13 pages, stamp arXiv:0906.0831v2),
+    full text and Supporting Material (methods, supplementary text, Table 1)
+  source_version: arXiv:0906.0831v2
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si, 300 um
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation
+  n_devices: 1
+  notes: One fluxonium with a 43-junction array (about 20 um long, loop 3 x 20 um2) shunting a small junction, read out
+    through a quarter-wave coupled-microstrip resonator with a loaded Q of 400 set by its two 50 Ohm ports. Spectroscopy
+    was taken at flux offsets up to 20 percent of a flux quantum around zero flux. The paper reports transition
+    linewidths, not time-domain coherence. A parasitic array self-resonance near 10.78 GHz is included in the extended
+    model fit. From the fitted wavefunctions the ground-state charge and flux spreads are 0.53 and 0.95 (ratio 0.56). The
+    main text rounds the energies to EL 0.52, EJ 9.0 and EC 2.5 GHz, the inductively shunted junction model of Table 1
+    gives EC 2.39, EJ 8.93 and EL 0.52 GHz, and the stored values are those of the extended model. The 50 MHz vacuum
+    Rabi splitting with the 0-1 transition (Fig. 4A) is a splitting, so it is not stored as g.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    n_array_junctions: 43
+    readout: planar_resonator
+    readout_resonator: microstrip
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: reflection
+    drive_line: through_readout_resonator
+    flux_bias: global_coil
+    ground_connection: floating
+    regime: Single Cooper pair regime with the small junction reactive impedance about 1.5 RQ and array junctions about
+      0.5 RQ
+    details: Both leads of the small junction couple capacitively to a quarter-wave parallel-wire (coupled microstrip)
+      line shorted at the far end, probed symmetrically from two 50 Ohm ports driven differentially through a 180 degree
+      hybrid and measured in reflection. The spectroscopy tone is combined with the readout tone at room temperature.
+      Designed junction areas 0.2 x 0.3 um2 (small) and 0.25 x 2 um2 (array), array junctions spaced below 200 nm. Flux
+      from a superconducting coil glued to the sample holder.
+    data_location: Main text pp. 2 to 4, Fig. 1A to D, Supporting Material (sample fabrication, sample mount, cryogenic
+      setup)
+  fabrication:
+    data_location: Fig. 1 caption, Supporting Material (sample fabrication and sample mount)
+    substrate:
+      material: si
+      thickness_um: 300
+      details: High-resistivity Si, resistivity value not stated.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: Junctions and the readout resonator are made in the same single double-angle Al evaporation in an e-gun
+        evaporator at pressures below 1e-5 Pa.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      oxidation: 680 Pa of 15 percent oxygen in argon for 10 minutes
+      details: Single step for the small junction, the 43 array junctions and the resonator. Designed areas 0.2 x 0.3 um2
+        (small junction) and 0.25 x 2 um2 (array junctions).
+    packaging:
+      enclosure: Fully enclosing custom microwave sample holder with a copper base, chip glued with GE varnish, PCB
+        microstrip launchers to K connectors
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: The holder shields from residual RF, infrared and optical photons. Holder and flux coil sit inside a
+        Cryoperm cylinder.
+measurements:
+- device: D1
+  quantity: T2
+  value: 350
+  unit: ns
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 5, Fig. 3
+  conditions: {flux_Phi0: 0.05}
+  notes: Lower-bound decoherence time of the 0-1 transition from Lorentzian linewidths extrapolated to zero spectroscopy
+    power at 0.05 Phi0. The same analysis gives more than 250 ns for 0-2 and more than 80 ns for 0-3 (transitions from the
+    ground state to levels 2 and 3, not stored because the quantity is defined for the qubit transition).
+- device: D1
+  quantity: EC
+  value: 2.47
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supporting Material Table 1 (extended fluxonium model)
+  notes: Fit of the extended model including the resonator and an array self-resonance. EC = e^2/2CJ with CJ renormalized
+    by the coupling capacitance.
+- device: D1
+  quantity: EJ
+  value: 8.97
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supporting Material Table 1 (extended fluxonium model)
+- device: D1
+  quantity: EL
+  value: 0.52
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supporting Material Table 1 (extended fluxonium model), main text p. 2
+  notes: Both fit models and the main text give 0.52 GHz.
+- device: D1
+  quantity: f_readout
+  value: 8.1755
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. 2 caption
+  notes: Bare resonator frequency inferred from the flux modulation. Table 1 gives the resonator mode as 8.18 GHz.
+- device: D1
+  quantity: g_qr
+  value: 0.135
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supporting Material Table 1 (extended fluxonium model)
+  notes: Coupling g1/2pi to the readout resonator, expressed for the fluxonium 0-1 transition. The coupling to the array
+    self-resonance mode at 10.78 GHz is 0.324 GHz.
+pending_figures:
+- {figure: Fig. 2, what: Reflected readout signal against external flux showing the anticrossings}
+- {figure: Fig. 3, what: "Spectroscopy lines of the 0-1, 0-2 and 0-3 transitions at 0.05 Phi0 with peak height and width against power"}
+- {figure: Fig. 4B, what: Measured transition frequencies against flux with the model fits}
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [cryoperm]
+  data_location: Supporting Material (cryogenic setup)
+  details: Dilution refrigerator with base temperature 10 to 20 mK. The sample is driven differentially through the
+    difference port of a 180 degree hybrid (Krytar, 2 to 18 GHz) whose outputs feed the two sample ports, and incoming and
+    reflected signals are separated by a directional coupler (Krytar, 2 to 20 GHz). Their stages are not stated. The input
+    line carries 10 and 20 dB XMA attenuators at all temperature stages, without a per-stage list, so no attenuator parts
+    are stored. Stainless steel SMA cables between stages. Isolators are 4 to 12 GHz with 15 dB isolation, the 800 mK
+    stage taken as the still.
+  lines:
+  - role: input
+    label: input
+    parts:
+    - {stage: not_stated, part: directional_coupler, model: 'Krytar, 2-20 GHz'}
+    - {stage: not_stated, part: other, model: 'Krytar 180 degree hybrid, 2-18 GHz', details: Splits the drive differentially onto the two sample ports}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: isolator, model: Pamtech 4-12 GHz}
+    - {stage: still, part: isolator, model: Pamtech 4-12 GHz, details: At the 800 mK stage}
+    - {stage: 4K, part: hemt, gain_dB: 30, model: 'Caltech, 1-12 GHz'}

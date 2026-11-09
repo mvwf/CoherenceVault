@@ -1,0 +1,210 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: antony2021miniaturizing
+institution: Raytheon BBN Technologies and Columbia University
+key_variable: vdW parallel-plate shunt capacitor (NbSe2/hBN/NbSe2) vs planar Nb capacitor
+curation:
+  source_read: arXiv v3 PDF (5 pages, main text only). The Supporting Information (fabrication details, qubit parameter
+    table, conventional qubit and second vdW qubit data) is not in the arXiv PDF and was not read.
+  source_version: arXiv:2109.02824v3
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: silicon
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 5.2815
+  freq_GHz_max: 5.2815
+  n_devices: 2
+  notes: Flux-tunable transmon shunted by a van der Waals parallel-plate capacitor (NbSe2 / hBN / NbSe2, area 109 um2,
+    hBN 35 nm). Two such qubits were made and measured, but the main text reports data for one of them only (the second
+    is in the Supporting Information, not read). The paper states the capacitor is about 1400 times smaller in area than
+    the planar shunt capacitor of the control qubit, and that simulations put 87% of the capacitive energy inside the
+    parallel-plate capacitor.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: parallel_plate
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: global_coil
+    ground_connection: grounded
+    details: SQUID of two Al/AlOx/Al junctions in parallel with the vdW capacitor, frequency set by current through an
+      off-chip coil, sweet spot at a coil current of about 0.2 mA. The readout resonator and control line couple
+      capacitively to the qubit. Both qubits on the chip are read out through CPW resonators on one common bus line.
+      The schematic draws one side of the SQUID to ground.
+    data_location: Main text p. 1-2, Fig. 1b and Fig. 1d
+  fabrication:
+    data_location: Main text p. 1 and Fig. 1a caption
+    substrate:
+      material: si
+    base_film:
+      material: Nb
+      details: Pre-patterned Nb layer (resonators, feedline) with a void where the vdW heterostructure is placed. Film
+        recipe is in the Supporting Information, not read.
+    junction:
+      stack: Al/AlOx/Al
+      details: Al contacts are deposited onto the heterostructure, then the junctions and interconnects. Recipe in the
+        Supporting Information, not read.
+    notes: The NbSe2 / hBN / NbSe2 stack is assembled by dry polymer pick-up of the three flakes in an inert atmosphere
+      to avoid oxidation and contamination of the interfaces, then transferred onto the Nb-patterned substrate.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: silicon
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  notes: Conventional control transmon with a planar Nb shunt capacitor and a single junction, made on the same chip and
+    at the same time as D1. Frequency not given in the main text.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_port: hanger
+    ground_connection: grounded
+    details: Planar Nb capacitor, read out through its own CPW resonator on the shared bus line.
+    data_location: Main text p. 1, Fig. 1b and Fig. 1e
+  fabrication:
+    data_location: Main text p. 1 and p. 3
+    substrate:
+      material: si
+    base_film:
+      material: Nb
+    junction:
+      stack: Al/AlOx/Al
+    notes: Same substrate and fabrication run as D1.
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.06
+  unit: us
+  statistic: time_avg
+  uncertainty: 0.09
+  data_location: Abstract, main text p. 3 and Fig. 3c
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Mean of repeated T1 measurements over 8 hours, uncertainty is the standard deviation of that distribution.
+- device: D1
+  quantity: T2R
+  value: 1.67
+  unit: us
+  statistic: reported
+  uncertainty: 0.2
+  data_location: Main text p. 3 and Fig. 3d
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Ramsey T2*. The Fig. 3d inset shows a histogram of repeated values; the text does not say whether 1.67 is the
+    mean of the distribution or one fit.
+- device: D1
+  quantity: T2E
+  value: 1.72
+  unit: us
+  statistic: reported
+  uncertainty: 0.27
+  data_location: Main text p. 3 and Fig. 3f
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Hahn echo. Same caveat on the statistic as the Ramsey value. Authors call it close to the 2 T1 limit.
+- device: D1
+  quantity: tan_delta
+  value: 2.83e-5
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Main text p. 3
+  notes: Upper bound the authors derive for the vdW capacitor by attributing all relaxation to capacitive loss
+    (1/T1 = omega01 tan delta). They say it is not the intrinsic hBN loss tangent.
+- device: D1
+  quantity: f01
+  value: 5.2815
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2 and Fig. 2c
+  conditions: {flux_Phi0: sweet_spot}
+- device: D1
+  quantity: anharmonicity
+  value: -131
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2 and Fig. 2c
+  notes: From the two-photon 0-2 transition at 5.216 GHz (omega02/2 in the figure). Sign as printed.
+- device: D1
+  quantity: f_readout
+  value: 6.9073
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2 and Fig. 2a
+  notes: Bare cavity frequency measured at high probe power, where the qubit does not shift it. At low power the
+    cavity is shifted by 1.00 MHz (the qubit-induced shift from the bare value, not stored because it is neither chi nor
+    two_chi). Detuning from the qubit at the sweet spot is given as 1.6258 GHz.
+- device: D1
+  quantity: kappa
+  value: 290
+  unit: kHz
+  statistic: single
+  data_location: Main text p. 2 and Fig. 2a
+  notes: Cavity linewidth at high power, taken as the total linewidth.
+- device: D1
+  quantity: g_qr
+  value: 40.3
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 2
+  notes: Computed by the authors from the dispersive shift and the detuning.
+- device: D1
+  quantity: EJ
+  value: 28.0
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 2
+  notes: Calculated by the authors from omega01 (and EC taken equal to minus the anharmonicity).
+- device: D1
+  quantity: EJ_EC
+  value: 214
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 2
+- device: D2
+  quantity: T1
+  value: 11.5
+  unit: us
+  statistic: reported
+  uncertainty: 0.4
+  data_location: Main text p. 3
+  notes: Conventional control qubit. Data shown in the Supporting Information, not read.
+- device: D2
+  quantity: T2R
+  value: 10.5
+  unit: us
+  statistic: reported
+  uncertainty: 0.6
+  data_location: Main text p. 3
+  notes: T2* of the conventional control qubit.
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 20
+  data_location: Fig. 1b
+  details: Only the output chain is drawn. The two circulators sit inside the 20 mK box of the schematic and are
+    assigned to the mixing-chamber stage. Amplifiers are labelled LNA at 3 K and at 300 K, type not stated.
+  lines:
+  - role: output
+    label: Readout
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: 4K, part: amplifier, details: "LNA at 3 K, type not stated"}
+    - {stage: room_temperature, part: amplifier, details: LNA at 300 K}
+pending_figures:
+- {figure: Fig. 3c inset, what: Histogram of D1 T1 over 8 hours of repeated measurements}
+- {figure: Fig. 3d inset, what: Histogram of D1 Ramsey T2*}
+- {figure: Fig. 3f inset, what: Histogram of D1 Hahn echo T2E}
+- {figure: Fig. 2d, what: D1 qubit frequency versus flux-bias coil current}
+- {figure: Fig. 2a, what: Readout cavity resonance versus probe power at the sweet spot (dispersive to bare transition)}

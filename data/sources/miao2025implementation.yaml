@@ -1,0 +1,213 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: miao2025implementation
+institution: Stanford University
+key_variable: Four fixed-frequency transmons with strong ZZ used as a quantum addressable router (controlled-iSWAP via eg-gf sidebands)
+curation:
+  source_read: arXiv v2 PDF downloaded from arXiv (sha256 d63ea8bc), full text and Appendices A to H
+  source_version: arXiv:2503.04295v2
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 3.448
+  freq_GHz_max: 4.761
+  n_devices: 4
+  notes: One chip with four fixed-frequency grounded transmons (switch, input, output 1, output 2) with fixed capacitive
+    couplings, the input coupled at about 50 MHz to each of the other three, and a designed 5.4 MHz ZZ between switch and
+    input. Each qubit has its own charge line and readout resonator. Base metal, substrate and junction process are not
+    stated, the chip was made and packaged by the MIT Lincoln Laboratory SQUILL foundry.
+  sub_devices:
+  - label: Switch
+    attributes: {mode_freq_GHz: 4.109}
+  - label: Input
+    attributes: {mode_freq_GHz: 3.448}
+  - label: Output1
+    attributes: {mode_freq_GHz: 4.761}
+  - label: Output2
+    attributes: {mode_freq_GHz: 4.379}
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    ground_connection: grounded
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: none
+    coupler: direct_capacitive
+    details: Fixed capacitive couplings between all pairs, strongest between the input and each of the other qubits. The
+      four readout resonators hang off one common feedline (one readout input and one output line in Fig. A1).
+    data_location: Sec. II, Fig. 1(a,b), Fig. A1
+  fabrication:
+    data_location: Sec. II, Acknowledgments, Appendix A
+    facility: MIT Lincoln Laboratory SQUILL Foundry
+    packaging:
+      enclosure: Gold-plated OFHC copper housing made by the SQUILL foundry, inside an OFHC copper can blackened on the inside
+      enclosure_material: other
+      magnetic_shield: true
+      ir_shielding: true
+      details: The can is coated inside with Berkeley black for IR absorption and sits in two MuShield mu-metal cans.
+        Heat sunk by OFHC copper to the mixing chamber.
+    notes: Materials and process of the qubit chip are not described in the paper.
+measurements:
+- device: D1
+  quantity: F2Q
+  value: 97.77
+  unit: percent
+  statistic: single
+  uncertainty: 0.13
+  labels: [Input, Output1]
+  data_location: Sec. I and Sec. III B (interleaved subspace RB, Fig. 3e)
+  notes: Fidelity of the controlled-iSWAP (X_pi in the eg-gf subspace) between input and output 1, from interleaved
+    randomized benchmarking within the valid subspace (error 2.24 percent per gate, photon-loss part 1.32 percent).
+- device: D1
+  quantity: F2Q
+  value: 98.62
+  unit: percent
+  statistic: single
+  uncertainty: 0.02
+  labels: [Input, Output2]
+  data_location: Sec. I and Sec. III B (interleaved subspace RB, Fig. 3f)
+  notes: Same for input and output 2 (error 1.38 percent per gate, photon-loss part 0.85 percent). This gate is shorter.
+- {device: D1, quantity: zz, value: -5.39, unit: MHz, statistic: single, labels: [Switch, Input], data_location: Table II, notes: Measured ZZ shift between switch and input from a conditional Ramsey sequence.}
+- {device: D1, quantity: zz, value: -0.14, unit: MHz, statistic: single, labels: [Switch, Output1], data_location: Table II}
+- {device: D1, quantity: zz, value: -0.56, unit: MHz, statistic: single, labels: [Switch, Output2], data_location: Table II}
+- {device: D1, quantity: zz, value: -1.11, unit: MHz, statistic: single, labels: [Input, Output1], data_location: Table II}
+- {device: D1, quantity: zz, value: -1.31, unit: MHz, statistic: single, labels: [Input, Output2], data_location: Table II}
+- {device: D1, quantity: zz, value: -0.58, unit: MHz, statistic: single, labels: [Output1, Output2], data_location: Table II}
+- {device: D1, quantity: g_qq, value: 52.4, unit: MHz, statistic: fit_parameter, labels: [Switch, Input], data_location: Table II, notes: Bare coupling obtained by numerically fitting the all-to-all Hamiltonian B1 to the measured dressed parameters.}
+- {device: D1, quantity: g_qq, value: 4.86, unit: MHz, statistic: fit_parameter, labels: [Switch, Output1], data_location: Table II, notes: Bare coupling from the Hamiltonian fit (parasitic).}
+- {device: D1, quantity: g_qq, value: 2.67, unit: MHz, statistic: fit_parameter, labels: [Switch, Output2], data_location: Table II, notes: Bare coupling from the Hamiltonian fit (parasitic).}
+- {device: D1, quantity: g_qq, value: 55.1, unit: MHz, statistic: fit_parameter, labels: [Input, Output1], data_location: Table II, notes: Bare coupling from the Hamiltonian fit.}
+- {device: D1, quantity: g_qq, value: 43.6, unit: MHz, statistic: fit_parameter, labels: [Input, Output2], data_location: Table II, notes: Bare coupling from the Hamiltonian fit.}
+- {device: D1, quantity: g_qq, value: 6.76, unit: MHz, statistic: fit_parameter, labels: [Output1, Output2], data_location: Table II, notes: Bare coupling from the Hamiltonian fit (parasitic).}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[Switch, 6.810], [Input, 5.796], [Output1, 7.702], [Output2, 6.971]]
+  method: table
+  data_location: Table I
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[Switch, 4.109], [Input, 3.448], [Output1, 4.761], [Output2, 4.379]]
+  method: table
+  data_location: Table I
+  notes: Dressed g-e frequency from Ramsey.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: GHz
+  columns: [label, value]
+  points: [[Switch, -0.226], [Input, -0.100], [Output1, -0.188], [Output2, -0.173]]
+  method: table
+  data_location: Table I
+  notes: Dressed anharmonicity f_ef - f_ge from Ramsey on the e-f subspace.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points: [[Switch, 53, 5], [Input, 92, 17], [Output1, 61, 3], [Output2, 59, 5]]
+  method: table
+  data_location: Table I
+  notes: g-e relaxation time. Errors are standard errors of the fit.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points: [[Switch, 58, 4], [Input, 52, 5], [Output1, 54, 4], [Output2, 81, 6]]
+  method: table
+  data_location: Table I
+  notes: g-e Hahn echo time. Errors are standard errors of the fit.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points: [[Output1, 18, 2], [Output2, 51, 12]]
+  method: table
+  data_location: Table I
+  notes: Relaxation time of the e-f transition (f to e decay), measured only on the two output qubits, which hold the
+    routed state in g-f.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points: [[Output1, 14, 2], [Output2, 35, 6]]
+  method: table
+  data_location: Table I
+  notes: Hahn echo time of the e-f subspace, output qubits only.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors LD400
+  base_temperature_mK: 10
+  shielding: [mu_metal, ir_shield]
+  data_location: Appendix A, Fig. A1
+  details: Fig. A1 draws plates labelled 300K, 50K, 4K, 700mK, 100mK and 10mK, with each attenuator just below a plate
+    line. Each attenuator is assigned to the plate line above it (700 mK as still, 100 mK as cold plate, 10 mK as mixing
+    chamber). Control and readout use a QICK RFSoC ZCU216 board, the room-temperature filtering and amplifier chain is
+    drawn in Fig. A1 and not itemized here. The CRYOIRF-003 filters sit inside the innermost can. The TWPA (MIT Lincoln
+    Laboratory) gives about 20 to 30 dB and the HEMT about 35 dB of gain. The TWPA pump comes from a SignalCore 5511A and
+    joins the output line through a QMC cryocoupler.
+  lines:
+  - role: drive
+    label: charge (input, switch, out 1, out 2)
+    count: 4
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: sample, part: ir_filter, model: CRYOIRF 003}
+  - role: readout_input
+    label: readout input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8, model: K&L LP DC-8 GHz 6L250-8160/T24000}
+    - {stage: sample, part: ir_filter, model: CRYOIRF 003}
+  - role: output
+    label: readout output
+    parts:
+    - {stage: sample, part: ir_filter, model: CRYOIRF 003}
+    - {stage: mxc, part: circulator, model: LNF CI4-12, details: Terminated with a QMC CRYOTERM 0412}
+    - {stage: mxc, part: directional_coupler, dB: 20, model: QMC CRYOCOUPLER, details: Couples in the TWPA pump}
+    - {stage: mxc, part: twpa, model: MIT Lincoln Laboratory TWPA}
+    - {stage: mxc, part: circulator, model: LNF CI4-12}
+    - {stage: mxc, part: circulator, count: 2, model: LNF CICI4-8, details: "Dual circulator, terminated with QMC CRYOTERM 0412"}
+    - {stage: 4K, part: hemt, model: LNF HEMT 4-8, gain_dB: 35, details: about 35 dB as stated}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 1}
+    - {stage: mxc, part: attenuator, dB: 10}
+pending_figures:
+- {figure: Fig. 3(c-f), what: Reference and interleaved subspace RB populations against number of Cliffords}
+- {figure: Fig. 4(c-d), what: Routing fidelity per configuration and error-amplification decay}

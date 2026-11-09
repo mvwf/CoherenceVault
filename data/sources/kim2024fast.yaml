@@ -1,0 +1,178 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: kim2024fast
+institution: California Institute of Technology
+key_variable: Flux-modulated coupling of a tunable transmon to a strongly damped metamaterial waveguide for reset and leakage reduction
+curation:
+  source_read: arXiv v2 full text (17 pages, main text and Appendices A to H, page 5 rendered for Fig. 4). The supplementary Fig. S1 and Fig. S5 and S6 of the earlier device paper are not part of this file
+  source_version: arXiv:2411.02950v2
+  tier: B
+  curated_by: Claude (intake labs batch 14)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 1
+  freq_GHz_min: 3.78
+  freq_GHz_max: 7.63
+  notes: Flux-tunable transmon Q1 capacitively coupled to one unit cell of a metamaterial waveguide (device D2) that serves
+    as both a Purcell filter and a damped bath for reset. Same chip as the earlier device paper (Zhang et al., cited as
+    ref. 30), which holds the circuit and wiring details, so materials and fabrication are not stated here and are left
+    out. The transition frequency is modulated by a flux tone to bring sidebands into the waveguide passband. Pure
+    dephasing times, which have no Q-Vault quantity as a time, are recorded here only and not stored as measurements. The paper
+    gives idle T_phi about 7.3 us in Appendix G text but 5.7 us for this device in the legend of Fig. A7 and the following
+    text, and T_phi 3.7 us during modulation, with the source of the difference not explained. Also not stored because
+    there is no quantity, a bare f-e relaxation time of about 4.7 us (Appendix G) and reset, leakage and readout results.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    purcell_filter: true
+    purcell_filter_type: bandpass_other
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    qubits_per_resonator: 1
+    details: Dedicated XY drive line and flux line per main text. Readout resonator modeled as a lumped LC with inductance 4.5
+      nH coupled capacitively to the qubit and to the waveguide unit cell, and the metamaterial waveguide (with a passband of
+      about 5 to 7 GHz and 50 Ohm ports through tapers) acts as the Purcell filter for readout. Readout signals are collected
+      from both the reflected and transmitted ports to gain about 3 dB in signal to noise ratio.
+    data_location: Main text p. 2 (Results), Appendix B, Appendix C
+  labels: [Q1]
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  n_devices: 1
+  notes: Modes of the coupled-resonator metamaterial waveguide (52 lumped-element unit cells plus tapers of four resonators on
+    each end), and in particular the long-lived resonance near 7.1 GHz (mode M) at the upper band edge that the paper studies
+    with Landau-Zener interference. The paper identifies M only as a long-lived resonance and, in the main text, says the
+    resonances found near band edges include such waveguide modes, so a reviewer should confirm it is a waveguide mode. M couples to Q1
+    with about 23.6 MHz. Another lossy band-edge mode used by the leakage reduction has fit values 6.93 GHz, coupling 46.7
+    MHz and linewidth 17.6 MHz (Fig. A7a), which are not stored because they are model fit values for a different mode from M.
+  resonator:
+    kind: lumped_lc
+    details: Coupled array of 52 lumped-element microwave resonators with tapering sections to two 50 Ohm lines.
+    data_location: Main text p. 2 (Results)
+  labels: [M]
+measurements:
+- device: D1
+  quantity: T1
+  value: 12.0
+  unit: us
+  statistic: single
+  data_location: Fig. 4e (label of the idle curve), Appendix G
+  labels: [Q1]
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 7.63}
+  notes: Idle relaxation at the upper sweet spot without flux modulation.
+- device: D1
+  quantity: T1
+  value: 3.3
+  unit: us
+  statistic: single
+  data_location: Main text p. 5, Fig. 4e
+  labels: [Q1]
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 7.63}
+  notes: Relaxation during continuous flux modulation at 179 MHz and amplitude 0.13 Phi0, the LRU parameters. The text says 3.3
+    us and the Fig. 4e curve is labelled 3.4 us.
+- device: D1
+  quantity: T1
+  value: 30
+  unit: us
+  statistic: single
+  qualifier: '~'
+  data_location: Appendix F 1
+  labels: [Q1]
+  conditions: {flux_Phi0: 0.5, freq_GHz: 3.78}
+  notes: Relaxation at the lower sweet spot.
+- device: D1
+  quantity: f01
+  value: 7.63
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2 (Results)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: g-e transition at the upper sweet spot.
+- device: D1
+  quantity: f01
+  value: 3.78
+  unit: GHz
+  statistic: single
+  data_location: Appendix F 1
+  conditions: {flux_Phi0: 0.5}
+  notes: g-e transition at the lower sweet spot.
+- device: D1
+  quantity: anharmonicity
+  value: -179
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2 (Results)
+- device: D1
+  quantity: T1_purcell
+  value: 1
+  unit: s
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 6 (Summary and Outlook)
+  notes: Stated Purcell-limited T1 through the waveguide at the upper sweet spot, as a lower bound.
+- device: D1
+  quantity: P_excited
+  value: 0.11
+  unit: percent
+  statistic: fit_parameter
+  uncertainty: 0.02
+  data_location: Main text p. 3, Fig. 2e
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 7.63}
+  notes: Steady-state excited-state population after reset, from a fit, read in the paper as close to the thermal population
+    of the waveguide.
+- device: D1
+  quantity: P_excited
+  value: 0.15
+  unit: percent
+  statistic: fit_parameter
+  data_location: Appendix F 1
+  conditions: {flux_Phi0: 0.5, freq_GHz: 3.78}
+  notes: Steady-state residual population after reset at the lower sweet spot, from an exponential fit.
+- device: D1
+  quantity: T_eff
+  value: 43
+  unit: mK
+  statistic: typical
+  qualifier: '~'
+  data_location: Appendix D
+  conditions: {freq_GHz: 6}
+  notes: Effective temperature of the waveguide from the about 0.1 percent thermal population at 6 GHz. The main text gives about
+    45 mK for the waveguide and an excess attributed to backward TWPA pump leakage.
+- device: D1
+  quantity: T_eff
+  value: 28
+  unit: mK
+  statistic: typical
+  qualifier: '~'
+  data_location: Appendix F 1
+  conditions: {freq_GHz: 3.78}
+  notes: Effective temperature corresponding to the residual population at the lower sweet spot.
+- device: D2
+  quantity: T1
+  value: 1.7
+  unit: us
+  statistic: single
+  data_location: Appendix E, Fig. A3g
+  labels: [M]
+  conditions: {freq_GHz: 7.1}
+  notes: Relaxation time of the long-lived resonance M near the upper band edge, from a flux-pulse duration sweep with filter
+    width 15 ns.
+- device: D2
+  quantity: f_res
+  value: 7.1
+  unit: GHz
+  statistic: single
+  data_location: Appendix E
+  labels: [M]
+pending_figures:
+- {figure: Fig. 4e, what: Qubit decay curves idle and under flux modulation (T1 3.3 or 3.4 us and 12.0 us)}
+- {figure: Fig. 4f, what: T1 and T_phi under modulation against modulation amplitude at 179 MHz}
+- {figure: Fig. A2, what: Residual excited population against qubit frequency from 4.5 to 7.6 GHz}
+- {figure: Fig. A3g, what: Decay of the long-lived resonance M (T1 1.7 us)}

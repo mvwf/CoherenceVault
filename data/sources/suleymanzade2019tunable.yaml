@@ -1,0 +1,184 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: suleymanzade2019tunable
+institution: University of Chicago
+key_variable: Seamless Nb mm-wave cavity from intersecting evanescent waveguides, Q vs power and temperature at 1 K
+curation:
+  source_read: arXiv v1 full text and appendices (7 pages), arxiv_1911.00553v1.pdf downloaded from arxiv.org (sha256 ade6fe8e),
+    Fig. 1, 2 and 3 rendered and checked
+  source_version: arXiv:1911.00553v1
+  tier: B
+  curated_by: Claude (intake labs batch 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: 3D seamless cavity formed by three intersecting evanescent tubes (1.5 mm diameter)
+  base_metal: Nb (bulk, high purity stock)
+  freq_GHz_min: 98.2
+  freq_GHz_max: 98.2
+  n_devices: 1
+  notes: Hybrid mm-wave cavity crossed with an optical Fabry-Perot cavity for Rydberg-atom experiments, machined so that three evanescent
+    tubes intersect and bind a mode below the tube cutoff, mode volume 0.14 lambda cubed. Tuned about 18 MHz at 1 K with a piezo stack
+    on a thinned wall, about 0.1 MHz per V, several GHz at room temperature. Qi shows no power dependence from one to about ten
+    thousand photons, read as not TLS limited (Fig. 3c). Qi follows Mattis-Bardeen down to 2.3 K where temperature-independent loss takes
+    over (Fig. 3d). Tc of Nb stated 9.2 K. Thinning for tunability couples the cavity to pulse-tube vibration, so its frequency fluctuates by many
+    linewidths. Appendix C compares resonator types and Appendix B estimates cooperativities with atoms, which are not stored.
+  resonator:
+    kind: other
+    feedline_coupling: waveguide_mode
+    port: reflection
+    details: Intersection of three evanescent tubes in one block with no seam, coupled to a WR10 waveguide through a sub-cutoff in-coupling tube whose
+      diameter and length set the coupling, measured in S11 reflection.
+    data_location: Fig. 1a, Fig. 1c and the design and setup paragraphs (circuit fields)
+  fabrication:
+    data_location: Main text (manufacturing paragraph)
+    base_film:
+      material: Nb
+      details: Bulk, drilled from high purity Nb stock, no film.
+    post_treatment:
+      steps: [solvent_clean, other]
+      details: Machined cavity cleaned in solvents and etched 20 min at room temperature in BCP, 2 H3PO4 to HNO3 to HF as the paper writes the ratio, rinsed and dried,
+        immediately mounted in the cryostat to limit oxidation.
+    packaging:
+      enclosure: The cavity itself
+      details: No magnetic shielding, which the authors say could be improved. Rectangular to circular transition at the coupling port is not sealed.
+- id: D2
+  type: cavity_3d
+  architecture: 3D seamless cavities of varying tube number and in-coupling
+  base_metal: Nb (bulk)
+  freq_GHz_min: 74.4
+  freq_GHz_max: 103.9
+  n_devices: 4
+  notes: Cavities of Fig. 3a and Fig. 3b, whose printed row gives frequency and total Q. All have mode volume below 0.2 lambda cubed and internal Q
+    of tens of millions (no per-cavity number stated). The 98.2 GHz column is likely the hybrid cavity D1, but the paper does not say so.
+    Reviewer please check whether Qtot 30e6 and Qi 3e7 are consistent.
+  resonator:
+    kind: other
+    feedline_coupling: waveguide_mode
+    port: reflection
+    details: Same evanescent-tube design as D1 with different tube count and in-coupling length and diameter. Geometries in Fig. 2 are simulated examples.
+    data_location: Fig. 2, Fig. 3a,b (circuit fields)
+  sub_devices:
+  - {label: f103.9, attributes: {mode_freq_GHz: 103.9}}
+  - {label: f74.4, attributes: {mode_freq_GHz: 74.4}}
+  - {label: f86.6, attributes: {mode_freq_GHz: 86.6}}
+  - {label: f98.2, attributes: {mode_freq_GHz: 98.2}}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 3.0e+7
+  unit: '1'
+  statistic: single
+  data_location: Abstract, main text, Fig. 3c
+  conditions: {temperature_mK: 1000, freq_GHz: 98.2, photon_number: 1}
+  notes: Internal Q of the hybrid cavity at single-photon power.
+- device: D1
+  quantity: T1
+  value: 50
+  unit: us
+  statistic: reported
+  data_location: Main text (hybrid cavity paragraph)
+  conditions: {temperature_mK: 1000, freq_GHz: 98.2}
+  notes: Photon lifetime as stated by the paper, which says it corresponds to the Qi of 3e7. Not a measured decay.
+- device: D1
+  quantity: Qi
+  value: 3.0e+7
+  unit: '1'
+  statistic: single
+  data_location: Appendix A
+  conditions: {temperature_mK: 1000, photon_number: 10000, power_dBm: -130}
+  notes: Q1 of the lower metastable (linear Lorentzian) response at about 1e4 photons in Fig. 5.
+- device: D1
+  quantity: Qi
+  value: 1.3e+7
+  unit: '1'
+  statistic: single
+  data_location: Appendix A
+  conditions: {temperature_mK: 1000, power_dBm: -80}
+  notes: Q2 of the second metastable state (at f1 + 24 kHz) that the response falls into at high power.
+- device: D1
+  quantity: f_res
+  value: 98.218508
+  unit: GHz
+  statistic: single
+  data_location: Appendix A and Fig. 5 caption
+  conditions: {temperature_mK: 1000}
+  notes: f1 of the low-power metastable state. The Appendix A text prints it without a unit, the Fig. 5 caption gives GHz.
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: Ql
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [f103.9, 4.0e+6]
+  - [f74.4, 7.0e+6]
+  - [f86.6, 1.8e+7]
+  - [f98.2, 3.0e+7]
+  method: table
+  data_location: Fig. 3b (printed row of Q_tot)
+  conditions: {temperature_mK: 1000}
+  notes: Total Q printed above each S11 trace. Which coupling each has is not stated.
+- id: S2
+  device: D1
+  kind: sweep
+  quantity: Qi
+  unit: '1'
+  statistic: single
+  x: {variable: photon_number, unit: '1'}
+  columns: [x, value]
+  points:
+  - [0.124, 3.40e+7]
+  - [0.243, 2.63e+7]
+  - [0.516, 3.57e+7]
+  - [0.771, 2.60e+7]
+  - [1.93, 3.32e+7]
+  - [3.68, 3.16e+7]
+  - [4.09, 2.70e+7]
+  - [40.8, 2.77e+7]
+  - [347, 2.98e+7]
+  - [703, 2.80e+7]
+  - [1100, 2.98e+7]
+  - [2190, 2.69e+7]
+  - [4290, 2.65e+7]
+  - [8410, 2.64e+7]
+  - [16000, 2.60e+7]
+  - [30500, 2.59e+7]
+  method: digitized
+  digitization: {figure: Fig. 3c, tool: mutool trace vector extraction (marker centers, log axes calibrated on the tick marks), page: 3}
+  data_location: Fig. 3c
+  conditions: {temperature_mK: 1000, freq_GHz: 98.2}
+  notes: Internal Q of the hybrid cavity against intracavity photon number, 16 markers read from the vector paths of the figure.
+    Error bars are drawn but not stored. The dashed red line of the figure sits at about 3e7.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Helium-4 adsorption cryostat
+  base_temperature_mK: 1000
+  data_location: Fig. 1c, main text (measurement paragraph)
+  details: Cavity measured in S11 reflection through a WR10 waveguide. Stages are read from the colors of Fig. 1c, whose legend
+    has only 1 K, 4 K and room temperature. The 1 K plate of this helium-4 cryostat is entered as stage still (about 1 K) and
+    holds the cavity and the directional coupler. The multiplier (x6, VNAX-WR10 in the text) sits at room temperature, the amplifier,
+    the circle-arrow element read as the Faraday isolator, and the mixer (VDI MixAMC 296 with its multiplier for the LO) sit
+    at 4 K. The input reaches the coupler on mm-wave coax and the cavity through mm-wave waveguide. The cavity temperature is
+    raised with a power resistor for Fig. 3d.
+  lines:
+  - role: input
+    label: 6xIF2
+    parts:
+    - {stage: room_temperature, part: other, model: VNAX-WR10, details: Frequency multiplier x6 for up-conversion of IF2}
+    - {stage: still, part: directional_coupler, model: QJR-W40-S, details: Shared by input and output at the cavity port}
+  - role: output
+    label: IF1
+    parts:
+    - {stage: still, part: directional_coupler, model: QJR-W40-S}
+    - {stage: 4K, part: hemt, model: LNF-LNC65-115WB, details: Cryogenic mm-wave amplifier as named in the text}
+    - {stage: 4K, part: isolator, model: Quinstar QIF-W, details: 'Faraday isolator, drawn after the amplifier in Fig. 1c'}
+    - {stage: 4K, part: other, model: VDI MixAMC 296, details: Mixer with multiplied LO for down-conversion to IF1}
+pending_figures:
+- {figure: Fig. 3d, what: Internal Q and fractional frequency change vs temperature from 1 to 3.4 K at about 1 and 1e4 photons}
+- {figure: Fig. 4a, what: Frequency shift vs piezo voltage}
+- {figure: Fig. 5, what: Nonlinear frequency response at high power}

@@ -1,0 +1,270 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: ofek2016demonstrating
+institution: Yale University
+key_variable: Cat-code QEC at break-even in a 3D transmon plus two-cavity system (storage cavity, readout cavity, ancilla)
+curation:
+  source_read: arXiv:1602.04768v1 PDF (sha 7665ba93), main text and the 44-page Methods and supplement, Tables 1 and 2
+    and Fig. S1 rendered and checked, downloaded from arXiv (library had no copy)
+  source_version: arXiv:1602.04768v1
+  tier: B
+  curated_by: Claude (intake pass, intake labs batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  substrate: sapphire
+  n_devices: 1
+  notes: The ancilla transmon of the QEC experiment. One Josephson junction with two antennas of different lengths that
+    reach into the storage and the readout cavity, patterned on a thin sapphire chip (Fig. S1a caption). The metal of
+    the antennas and the junction process are not stated. Single-shot readout fidelity 99.3 percent and parity
+    measurement fidelity 98.5 percent (0 photons), 98.1 percent (n = 2) and 97.7 percent (n = 3) are stated in Methods
+    1.3 but have no vocabulary quantity. The simulation of Fig. S7a uses T1 = 38 us and T_phi = 16 us for this ancilla,
+    slightly different from Table 2.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: readout_cavity_port
+    readout_cavities: 1
+    details: Two rectangular waveguide cavities machined from 4N aluminum, separated by a 2 mm wall, one for storage and
+      one for readout, with the transmon antennas setting all couplings. Each cavity has coaxial pin couplers. The readout
+      cavity has an input coupler (shared ancilla and readout drive line) and an output coupler, so it is measured in
+      transmission. The storage cavity has its own input coupler and a second coupler terminated in 50 Ohm.
+    data_location: Methods 1.1 and Fig. S1a,b and caption (circuit fields)
+  fabrication:
+    data_location: Fig. S1a caption, Methods 1.1, Author contributions
+    substrate:
+      material: sapphire
+      details: A thin piece of sapphire carrying the junction and the two antennas.
+    packaging:
+      enclosure: Two-cavity block machined from high-purity 4N aluminum, 2 mm wall between storage and readout cavity
+      enclosure_material: al
+      details: The setup is said to be identical to the group's earlier photon-jump tracking experiment (ref. 51 of the
+        paper) except for the 2 mm instead of 4 mm wall, the JPC first-stage amplifier and the FPGA controller.
+    notes: The transmon was fabricated by R. Heeres and L. Frunzio (Author contributions). No process details are given.
+- id: D2
+  type: cavity_3d
+  architecture: 3D rectangular waveguide cavity, storage mode
+  base_metal: Al (bulk, 4N)
+  freq_GHz_min: 8.3056
+  freq_GHz_max: 8.3056
+  n_devices: 1
+  notes: The storage cavity that holds the cat-code logical qubit. Its self-Kerr Ks/2pi = 4.5 kHz (Table 1 of the Methods,
+    measured from the phase difference of error trajectories) has no vocabulary quantity and is not stored. The thermal
+    population of the storage is below 2 percent (Table 2, Fig. S4 caption).
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: other
+    details: Machined 4N aluminum waveguide cavity with coaxial pin couplers, one fed from the storage input line and one
+      terminated in 50 Ohm at base temperature (Fig. S1b). The storage mode is only read through the ancilla, never in
+      transmission.
+    data_location: Fig. S1a,b and caption (circuit fields)
+  fabrication:
+    data_location: Fig. S1a caption, Methods 1.1
+    base_film:
+      material: Al
+      details: Cavity machined from high-purity 4N aluminum. No surface treatment is described.
+    packaging:
+      enclosure: The two-cavity aluminum block itself
+      enclosure_material: al
+- id: D3
+  type: cavity_3d
+  architecture: 3D rectangular waveguide cavity, readout mode
+  base_metal: Al (bulk, 4N)
+  freq_GHz_min: 9.3149
+  freq_GHz_max: 9.3149
+  n_devices: 1
+  notes: The readout cavity of the ancilla, deliberately low-Q (about 1 MHz bandwidth, main text) for fast single-shot
+    readout through a JPC. Its frequency is stored as f_readout on D1. The predicted readout self-Kerr (0.5 kHz) and
+    storage to readout cross-Kerr (2 kHz) in Table 1 are predictions in parentheses, not measurements, and are not stored.
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Machined 4N aluminum waveguide cavity with an input and an output coaxial pin coupler (Fig. S1b).
+    data_location: Fig. S1a,b and caption (circuit fields)
+  fabrication:
+    data_location: Fig. S1a caption, Methods 1.1
+    base_film:
+      material: Al
+      details: Cavity machined from high-purity 4N aluminum.
+    packaging:
+      enclosure: The two-cavity aluminum block itself
+      enclosure_material: al
+measurements:
+- device: D1
+  quantity: T1
+  value: 35
+  unit: us
+  statistic: reported
+  data_location: Methods Table 2 (Ancilla column), main text p. 2
+  notes: Ancilla transmon energy relaxation time. The main text gives the same value with an approximately sign.
+- device: D1
+  quantity: T2
+  value: 12
+  unit: us
+  statistic: reported
+  data_location: Methods Table 2 (Ancilla column), Methods 3.1
+  notes: Protocol not stated. The main text rounds this to about 13 us. Methods 3.1 uses 12 us.
+- device: D1
+  quantity: P_excited
+  value: 4
+  unit: percent
+  statistic: reported
+  data_location: Methods Table 2 (ground state 96 percent), Methods 1.3 (n_th = 0.04)
+  notes: Steady-state excited-state occupation of the ancilla, stated as a 96 percent ground-state population.
+- device: D1
+  quantity: f01
+  value: 6.2815
+  unit: GHz
+  statistic: reported
+  data_location: Methods Table 1 (omega_a/2pi)
+- device: D1
+  quantity: anharmonicity
+  value: -297
+  unit: MHz
+  statistic: reported
+  data_location: Methods Table 1 (Ka/2pi)
+  notes: Table 1 prints the magnitude 297 MHz. The sign is fixed by the Methods Hamiltonian, which enters the ancilla
+    Kerr as minus Ka/2 b-dagger-squared b-squared, so f12 minus f01 is negative.
+- device: D1
+  quantity: f_readout
+  value: 9.3149
+  unit: GHz
+  statistic: reported
+  data_location: Methods Table 1 (omega_r/2pi)
+  notes: Readout cavity frequency (device D3).
+- device: D1
+  quantity: two_chi
+  value: 1
+  unit: MHz
+  statistic: reported
+  data_location: Methods Table 1 (chi_ra/2pi)
+  notes: Readout cavity shift per ancilla excitation. The Methods Hamiltonian writes the term as minus chi_ra b-dagger-b
+    a_r-dagger a_r, so this is the full g to e shift, stored as two_chi with the sign as printed.
+- device: D1
+  quantity: kappa
+  value: 1
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 2 (readout bandwidth)
+  notes: The readout resonator was set to about 1 MHz bandwidth. Table 2 gives the readout lifetime as 100 ns (device D3).
+- device: D2
+  quantity: T1
+  value: 250
+  unit: us
+  statistic: reported
+  data_location: Methods Table 2 (Storage column, tau_s), main text p. 2
+  notes: Single-photon Fock state relaxation time of the storage cavity.
+- device: D2
+  quantity: T1
+  value: 248
+  unit: us
+  statistic: fit_parameter
+  data_location: Fig. S4 inset
+  notes: Natural decay time of the storage cavity from a fit of the parity decay time constant versus parity measurement
+    repetition interval (model with an induced decay probability of 0.001 per measurement).
+- device: D2
+  quantity: T2
+  value: 330
+  unit: us
+  statistic: reported
+  data_location: Methods Table 2 (Storage column, T2s), main text p. 2
+  notes: Storage cavity coherence time. Methods 1.3 explains that the authors obtain it from the Fock-state lifetime and
+    a dephasing rate bounded by the ancilla thermal excitation rate, and that it agrees with the observed decay of a
+    qubit stored in the 0 and 1 Fock states (Fig. 4a, 287 us).
+- device: D2
+  quantity: P_excited
+  value: 2
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Methods Table 2 (ground state > 98 percent), Fig. S4 caption
+  notes: Thermal photon population of the storage cavity, stated as a bound.
+- device: D2
+  quantity: f_res
+  value: 8.3056
+  unit: GHz
+  statistic: reported
+  data_location: Methods Table 1 (omega_s/2pi)
+- device: D2
+  quantity: two_chi
+  value: 1.97
+  unit: MHz
+  statistic: reported
+  data_location: Methods Table 1 (chi_sa/2pi), main text p. 2
+  notes: Dispersive shift of the storage cavity per ancilla excitation (equivalently the ancilla shift per storage
+    photon). The Hamiltonian uses the projector or number-operator convention, so this is the full g to e shift. The
+    main text rounds it to about 1.95 MHz.
+- device: D3
+  quantity: T1
+  value: 100
+  unit: ns
+  statistic: reported
+  data_location: Methods Table 2 (Readout column, tau)
+  notes: Lifetime of the readout cavity mode.
+- device: D3
+  quantity: P_excited
+  value: 0.7
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Methods Table 2 (ground state > 99.3 percent)
+  notes: Thermal population of the readout cavity, stated as a bound.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Cryogen-free dilution refrigerator, make not stated
+  base_temperature_mK: 10
+  data_location: Methods 1.1, Fig. S1b and caption
+  details: Methods 1.1 gives an operating range of 10 to 20 mK and Fig. S1b labels the base stage about 10 mK. The figure
+    draws two plates, 4 K and 10 mK, so every cold part sits on one of them and the 10 mK plate is taken as the mixing
+    chamber. The storage input and the shared ancilla and readout input each pass a 20 dB attenuator at 4 K and then, at
+    10 mK, enter through the coupled port of a 20 dB directional coupler whose other arm is a second attenuated coax
+    line, followed by a 10 dB attenuator and the cavity pin coupler. The readout output goes through an isolator to a
+    circulator that routes it to the JPC (gain about 20 dB, bandwidth about 5 MHz, pumped through its own line) and back
+    through two isolators to a HEMT at 4 K with a 5 K noise temperature. The JPC pump line has an attenuator at 4 K
+    (value not printed) and a 10 dB attenuator plus a 20 dB directional coupler at 10 mK. The setup is otherwise the
+    same as the group's earlier photon-jump tracking experiment (ref. 51), with a JPC replacing a JBA.
+  lines:
+  - role: drive
+    label: Storage Input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: input
+    label: Ancilla and Readout input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: output
+    label: Readout Output
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: circulator, details: Routes the signal to the JPC and the amplified reflection onward}
+    - {stage: mxc, part: jpa, gain_dB: 20, details: "Josephson Parametric Converter (JPC), phase preserving, bandwidth about 5 MHz"}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt, details: Noise temperature 5 K}
+  - role: pump
+    label: JPC Pump
+    parts:
+    - {stage: 4K, part: attenuator, details: Attenuation value not printed}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+pending_figures:
+- {figure: Fig. 4a, what: Process fidelity decay versus time of the uncorrected transmon (16 us), the uncorrected Fock 0 and
+    1 encoding (287 us), the uncorrected cat code (121 us), the corrected cat code (318 us) and the post-selected cat code
+    (570 us), with fitted time constants in the legend}
+- {figure: Fig. S4, what: Average parity of the storage cavity versus time for parity measurement intervals of 2, 5 and 20 us,
+    and inset of the extracted decay time versus repetition interval (natural decay 248 us)}
+- {figure: Fig. S7a, what: Simulated cat-code gain versus ancilla T1 and T_phi, with the measured ancilla point (38 us, 16 us)}

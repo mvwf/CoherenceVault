@@ -1,0 +1,192 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: mirhosseini2020superconducting
+institution: California Institute of Technology
+key_variable: Transmon coherence on an AlN-on-silicon-on-insulator piezo-optomechanical transducer chip with released membranes
+curation:
+  source_read: arXiv v1 full text (17 pages, main text and Methods, Figs. 1 to 11, pages 2 and 16 rendered)
+  source_version: arXiv:2004.04838v1
+  tier: B
+  curated_by: Claude (intake labs batch 14)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: released high-resistivity Si device layer (220 nm) of a silicon-on-insulator wafer with AlN transducer
+  junction_stack: Al/AlOx/Al
+  junction_method: Angled evaporation
+  n_devices: 1
+  notes: Flux-tunable transmon whose capacitor leads connect to the interdigital transducer of a piezo-acoustic resonator
+    on the same chip, so the qubit couples to a 5.159 GHz mechanical mode (splitting 2g_pe/2pi 4.5 MHz at the anticrossing
+    in Fig. 2b, 2.24 MHz vacuum Rabi rate in Fig. 3b). Devices come in mirror pairs on one CPW with readout resonators 100
+    MHz apart. Not stored as measurements because Q-Vault has no quantity for them and they are not circuit coherence, the
+    mechanical T1,m 357 +/- 25 ns (energy decay rate 446 kHz, intrinsic linewidth 1 MHz) and the optical cavity rates
+    (intrinsic 0.80 GHz, extrinsic 0.81 GHz). Also not stored because no vocabulary entry exists, the designed qubit to
+    CPW coupling (120 kHz in Methods, 100 kHz in the Fig. 2b caption), the estimated Purcell rate through the readout
+    resonator (15 kHz), and the quasiparticle results in Methods (electrically measured QP lifetime 1.5 ms, reduced to 320
+    us by vortex trapping with a 15 G cooling field, and light-induced recovery of about 8 ms reduced to about 2 ms).
+  qubit:
+    tunability: flux_tunable
+    junction_config: symmetric_squid
+    capacitor_geometry: interdigitated
+    ground_connection: floating
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: reflection
+    drive_line: through_feedline
+    flux_bias: global_coil
+    qubits_per_resonator: 1
+    details: Designed as a transmon with a pair of nominally identical junctions, each electrode 290 nm by 240 nm. The readout
+      is a quarter-wave lumped-element resonator with a meander inductor. The same CPW carries the qubit drive, a detuned
+      AC-Stark pulse for fast frequency shifts and the readout, in reflection. Flux tuning is a hand-wound NbTi coil
+      several millimetres above the chip, so no on-chip flux line. Capacitor geometry is read from the micrograph of
+      Fig. 1e, which shows fingers in the qubit region, and floating from the circuit of Fig. 1d, where the qubit reaches
+      ground through a capacitor.
+    data_location: Methods (Qubit and microwave readout design, Measurement setup), Fig. 1d,e
+  fabrication:
+    data_location: Methods (Fabrication), Fig. 5
+    substrate:
+      material: si
+      grade: Silicon-on-insulator, float-zone device layer and Czochralski handle
+      resistivity_kohm_cm: 5
+      thickness_um: 0.22
+      wafer_diameter_mm: 100
+      details: 4-inch wafer diced into 1 cm by 1 cm chips. Device layer 220 nm of at least 5 kOhm cm, buried oxide 3 um, handle
+        750 um of at least 5 kOhm cm. Stored thickness is that of the device layer. A 300 nm c-axis AlN film is sputtered
+        by OEM Group on the device layer first, then removed from everywhere except local transducer boxes with hot H3PO4
+        through a PECVD SiOx mask, and the mask is removed with buffered oxide etch.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: Fig. 5 step viii evaporates Al for the transducer IDT, qubit capacitor, resonator, CPW and ground layer. The text
+        says the superconducting-circuit steps follow the group's earlier SOI qubit process (Keller et al., cited in the
+        paper as ref. 30) and gives no thickness here.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: All patterning uses e-beam lithography with ZEP-520A. Fig. 5 shows Al evaporation through the resist mask. The
+        lift-off step is not described explicitly and is taken from the figure of evaporated metal over a resist pattern.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: Angled evaporation of the junction leads, Fig. 5 step ix. No oxidation recipe is given.
+    post_treatment:
+      steps: [vapor_hf]
+      details: A trench for end-fire fiber access is dry etched through the buried oxide and more than 100 um into the handle,
+        then the chips are released in a vapor-HF etch that removes the buried oxide under the transducer membrane.
+    packaging:
+      magnetic_shield: true
+      wirebonded: true
+      details: Sample on the mixing chamber plate, wire bonded to a printed circuit board CPW. A mu-metal shield in the outer
+        vacuum can and a cryoperm shield at the mixing chamber plate. Optical access by a lensed fiber on cryogenic piezo
+        steppers.
+  labels: [qubit]
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 15
+  shielding: [mu_metal, cryoperm]
+  data_location: Methods (Measurement setup), Fig. 9
+  details: Fig. 9 draws a -20 dB attenuator just below the 4 K plate and a -30 dB attenuator just above the mixing chamber plate
+    on the CPW input, assigned here to the 4 K and mixing chamber stages because the text says the coaxial input is
+    thermally grounded at those two plates. A single circulator near the device separates input and reflected signals,
+    then a HEMT below the 4 K plate and an LNA at room temperature. The flux coil is driven by a low-noise DC source. The
+    optical line and a superconducting nanowire single-photon detector on the still plate (about 760 mK) are part of the
+    same figure and are not itemized here.
+  lines:
+  - role: input
+    label: CPW input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+  - role: output
+    label: CPW output
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: LNA}
+  - role: flux
+    label: flux bias
+    parts:
+    - {stage: not_stated, part: other, details: Hand-wound NbTi coil above the chip driven by a low-noise DC source}
+measurements:
+- device: D1
+  quantity: T1
+  value: 522
+  unit: ns
+  statistic: single
+  uncertainty: 9
+  data_location: Main text p. 4
+  labels: [qubit]
+  conditions: {temperature_mK: 15, freq_GHz: 5.1}
+  notes: Free decay at a bias point near the mechanical mode. The temperature is the stated fridge base of about 15 mK.
+- device: D1
+  quantity: T2R
+  value: 678
+  unit: ns
+  statistic: single
+  uncertainty: 45
+  data_location: Main text p. 4
+  labels: [qubit]
+  conditions: {temperature_mK: 15, freq_GHz: 5.1}
+  notes: Coherence time from Ramsey fringes, at the same bias point as T1.
+- device: D1
+  quantity: f01
+  value: 5.7
+  unit: GHz
+  statistic: reported
+  data_location: Methods (Qubit and microwave readout design)
+  notes: Design value at the maximum frequency. The operating point is near the 5.159 GHz mechanical mode.
+- device: D1
+  quantity: EC
+  value: 292
+  unit: MHz
+  statistic: reported
+  data_location: Methods (Qubit and microwave readout design)
+  notes: Designed value.
+- device: D1
+  quantity: EJ
+  value: 15.5
+  unit: GHz
+  statistic: reported
+  data_location: Methods (Qubit and microwave readout design)
+  notes: Designed value.
+- device: D1
+  quantity: C_sigma
+  value: 66.2
+  unit: fF
+  statistic: reported
+  data_location: Methods (Qubit and microwave readout design)
+  notes: Designed total capacitance including the transducer IDT and a junction capacitance estimated at 4.6 fF.
+- device: D1
+  quantity: f_readout
+  value: 7.56
+  unit: GHz
+  statistic: reported
+  data_location: Methods (Qubit and microwave readout design)
+  notes: Designed resonance frequency. Its neighbour on the shared CPW is designed at 7.66 GHz.
+- device: D1
+  quantity: g_qr
+  value: 85
+  unit: MHz
+  statistic: reported
+  data_location: Methods (Qubit and microwave readout design)
+  notes: Designed capacitive coupling of the qubit and readout resonator.
+- device: D1
+  quantity: kappa_ext
+  value: 5.5
+  unit: MHz
+  statistic: reported
+  data_location: Methods (Qubit and microwave readout design)
+  notes: Designed external coupling of the readout resonator to the CPW.
+pending_figures:
+- {figure: Fig. 2b, what: Reflected microwave spectrum of the coupled qubit and mechanical modes against coil bias}
+- {figure: Fig. 3a, what: Dispersive Rabi oscillation of the qubit used to calibrate pi pulses}
+- {figure: Fig. 3b, what: Vacuum Rabi oscillation between the qubit and the mechanical mode}
+- {figure: Fig. 11, what: Qubit Rabi contrast against delay after an optical pulse with and without vortex trapping}

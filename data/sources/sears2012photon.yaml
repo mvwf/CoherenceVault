@@ -1,0 +1,286 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: sears2012photon
+institution: Yale University
+key_variable: Cavity photon population and cavity decay rate (movable output coupler) vs transmon dephasing
+curation:
+  source_read: arXiv v1 full text and supplement (11 pages, Figs. 1 to 4 and Supplement Figs. 1 to 4 rendered), downloaded from arxiv.org
+  source_version: arXiv:1206.1265v1
+  tier: B
+  curated_by: Claude (intake labs batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D (transmon in a two-port Al rectangular cavity)
+  freq_GHz_min: 6.65
+  freq_GHz_max: 6.65
+  n_devices: 1
+  labels: [J3]
+  notes: One transmon, the device the supplement calls qubit J3 and says was reported before in Paik et al. 2011 (that
+    earlier paper's T1 of 42 us and T2 of 12 us are given only by reference and are not stored). The paper does not restate
+    the qubit material, substrate or junction process, so base_metal and substrate are left out. The qubit is in the
+    strong-dispersive regime, with a light shift per photon 1000 times larger than the qubit linewidth, which the text
+    gives as 5 to 12 kHz (no vocabulary entry for a qubit linewidth, not stored). Without injected noise the fundamental
+    cavity mode holds a residual photon population of about 0.02. T1 is only shown in Fig. 4 (about 30 us, nearly
+    constant against cavity decay time) and is not stated as a number, so it is not stored; the text says the longest echo
+    time of 45 us is about 1.5 T1.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    readout_cavities: 1
+    details: Transmon with a dipole antenna coupled to the TE101 mode of a two-port 3D rectangular Al cavity, read out in
+      transmission. The output coupling pin is movable (Kevlar string to a linear feedthrough at the top of the fridge),
+      which changes the output coupling Q between 1e5 and about 3e7 while the input coupler is fixed at Qc 1e7. The
+      qubit is driven and read out through the cavity ports. Odd TE10n modes (TE101 and TE103) couple strongly to the
+      antenna, even modes have a node at the qubit.
+    data_location: Main text p. 1 to 3, Fig. 1a, Supplement Sec. I and Fig. 1 (circuit fields)
+- id: D2
+  type: cavity_3d
+  architecture: 3D rectangular cavity, TE101 (8.01 GHz) and TE103 (12.8 GHz) modes
+  base_metal: Al
+  freq_GHz_min: 8.01
+  freq_GHz_max: 12.8
+  n_devices: 1
+  notes: The aluminum two-port 3D resonator that holds the transmon. Its total decay rate is set mostly by the movable
+    output coupler, so every lifetime and Q stored here is a loaded value, not an intrinsic one. The text gives the TE101
+    linewidth range 6 to 120 kHz and the figure captions give the loaded Q at which each dataset was taken.
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Two coupling pins (input fixed, output movable by up to 3 mm) on a rectangular Al cavity, measured in
+      transmission. Noise at the cavity frequency is injected through the input port to set the mean photon number.
+    data_location: Fig. 1a, Supplement Sec. I and Fig. 1 (circuit fields)
+  fabrication:
+    data_location: Supplement Sec. I, main text p. 1
+    base_film:
+      material: Al
+    packaging:
+      enclosure: Aluminum 3D rectangular resonator with two coaxial coupling pins, mounted on a brass translation stage on the
+        copper cold finger at the 10 mK plate
+      enclosure_material: al
+  sub_devices:
+  - {label: TE101, attributes: {mode_freq_GHz: 8.01}, notes: 'Fundamental mode, used for readout and as the main dephasing channel'}
+  - {label: TE103, attributes: {mode_freq_GHz: 12.8}, notes: 'First odd harmonic, also used for readout and photon counting'}
+measurements:
+- device: D1
+  quantity: T2E
+  value: 45
+  unit: us
+  statistic: max_single
+  data_location: Main text p. 4 (Fig. 4 paragraph), Fig. 4
+  labels: [J3]
+  conditions: {temperature_mK: 10}
+  notes: Longest Hahn echo time, reached when the output coupler is withdrawn so that the TE101 decay time is about 23 us.
+    The text puts it at about 1.5 T1. Fig. 4 shows T1 roughly constant near 30 us over the sweep, which is not stated as a
+    number and is not stored.
+- device: D1
+  quantity: T2R
+  value: 26
+  unit: us
+  statistic: single
+  data_location: Fig. 2b caption
+  labels: [J3]
+  notes: Ramsey on the N = 0 photon peak with no injected noise, fundamental mode loaded Q 1e6 (residual photon population
+    about 0.02).
+- device: D1
+  quantity: T2R
+  value: 7.7
+  unit: us
+  statistic: single
+  data_location: Fig. 2c caption
+  labels: [J3]
+  conditions: {photon_number: 0.25}
+  notes: Ramsey with moderate injected noise, fundamental mode loaded Q 2.5e5.
+- device: D1
+  quantity: T2R
+  value: 5.2
+  unit: us
+  statistic: single
+  data_location: Fig. 2d caption
+  labels: [J3]
+  conditions: {photon_number: 3.1}
+  notes: Ramsey with strong injected noise, fundamental mode loaded Q 1e6.
+- device: D1
+  quantity: f01
+  value: 6.65
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 3
+  labels: [J3]
+- device: D1
+  quantity: anharmonicity
+  value: -340
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 3, Eq. 1
+  labels: [J3]
+  notes: The text gives alpha = 340 MHz as a magnitude, and Eq. 1 writes the term as minus alpha/2 b-dagger b-dagger b b,
+    which puts the e-f transition below g-e, so the value is stored negative in the f12 minus f01 convention.
+- device: D1
+  quantity: g_qr
+  value: 127
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 3
+  labels: [J3]
+  notes: Coupling g1/2pi to the TE101 mode.
+- device: D1
+  quantity: two_chi
+  value: 7
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 1 and p. 3, Eq. 1
+  labels: [J3]
+  notes: Light shift per TE101 photon, chi/2pi = 7 MHz in a Hamiltonian written as minus chi a-dagger a b-dagger b, so the
+    paper's chi is the full qubit frequency shift per photon and is stored as two_chi. The paper writes chi positive with
+    the minus sign in the Hamiltonian, the stored value keeps the positive magnitude.
+- device: D1
+  quantity: two_chi
+  value: 1
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 3
+  labels: [J3]
+  notes: Shift per photon of the TE103 mode at 12.8 GHz (chi3/2pi = 1 MHz), same convention as the TE101 value.
+- device: D1
+  quantity: P_excited
+  value: 5
+  unit: percent
+  statistic: reported
+  uncertainty: 1
+  data_location: Supplement Sec. II
+  labels: [J3]
+  notes: Residual excited-state population P(e,0), found constant throughout the experiment from power Rabi contrast on
+    the e-f transition with and without an initial pi pulse.
+- device: D2
+  quantity: kappa
+  value: 6
+  unit: kHz
+  statistic: min
+  data_location: Main text p. 1
+  labels: [TE101]
+  notes: Lower end of the TE101 cavity linewidth range reached by withdrawing the output coupler. Loaded linewidth.
+- device: D2
+  quantity: kappa
+  value: 120
+  unit: kHz
+  statistic: max
+  data_location: Main text p. 1
+  labels: [TE101]
+  notes: Upper end of the TE101 linewidth range with the output coupler inserted. Loaded linewidth.
+- device: D2
+  quantity: Ql
+  value: 1.0e+6
+  unit: '1'
+  statistic: single
+  data_location: Fig. 1c caption, Fig. 2b and 2d captions
+  labels: [TE101]
+  notes: Loaded Q of the fundamental mode in the high-Q coupler setting used for the spectroscopy of Fig. 1c and the
+    Ramsey data of Fig. 2b and 2d.
+- device: D2
+  quantity: Ql
+  value: 2.5e+5
+  unit: '1'
+  statistic: single
+  data_location: Fig. 1d caption, Fig. 2c caption, Supplement Fig. 2 and 3 captions
+  labels: [TE101]
+  notes: Loaded Q of the fundamental mode in the coupler setting used for the Rabi thermometry and the Ramsey data of Fig. 2c.
+- device: D2
+  quantity: Qc
+  value: 1.0e+5
+  unit: '1'
+  statistic: min
+  data_location: Fig. 1 caption, Supplement Sec. I
+  labels: [TE101]
+  notes: Smallest output coupling Q (coupler fully inserted).
+- device: D2
+  quantity: Qc
+  value: 2.5e+7
+  unit: '1'
+  statistic: max
+  data_location: Fig. 1 caption
+  labels: [TE101]
+  notes: Largest output coupling Q (coupler withdrawn). The supplement gives the upper end as 3e7.
+- device: D2
+  quantity: Qc
+  value: 1.0e+7
+  unit: '1'
+  statistic: reported
+  data_location: Supplement Sec. I
+  labels: [TE101]
+  notes: Fixed input coupler Q (Qin).
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [TE101, 8.01]
+  - [TE103, 12.8]
+  method: text
+  data_location: Main text p. 3
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [TE101, 20]
+  - [TE103, 4]
+  method: text
+  data_location: Fig. 3 caption (High Q)
+  notes: Loaded decay times of the two modes in the high-Q (coupler withdrawn) setting used for the temperature sweep of
+    Fig. 3a. These are total mode decay times set largely by the couplers, not intrinsic lifetimes.
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [TE101, 2]
+  - [TE103, 0.4]
+  method: text
+  data_location: Fig. 3 caption (Low Q)
+  notes: Loaded decay times of the two modes in the low-Q (coupler inserted) setting of Fig. 3a (TE103 given as 400 ns).
+    Not intrinsic lifetimes.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Dilution cryostat, make not stated
+  base_temperature_mK: 10
+  data_location: Supplement Sec. I and Supplement Fig. 1
+  details: The cavity sits on the 10 mK base plate (the supplement figure labels the stage 15 mK). Input line has 20 dB at
+    4 K, then at the base plate a 20 dB directional coupler (through which the room-temperature noise source enters via a
+    programmable attenuator) and a 10 dB attenuator before the fixed input pin. The output pin is movable. Two isolators at
+    the base plate sit before a HEMT at 4 K with a stated noise temperature of 5 K, then room-temperature amplification
+    and mixing to 10 MHz. The 'base plate' parts are assigned to the mxc stage.
+  lines:
+  - role: input
+    label: input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Noise from the room-temperature source enters the coupled port}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt, details: Noise temperature 5 K}
+pending_figures:
+- {figure: Fig. 1d, what: Photon number probabilities P(N) for N = 0, 1, 2 vs injected noise power and mean photon number at loaded Q 2.5e5}
+- {figure: Fig. 2a, what: Ramsey coherence time and dephasing rate vs mean photon number for low, medium (TE103) and high cavity Q, N = 0 and N = 1 peaks}
+- {figure: Fig. 3a, what: T2R and T2E vs cryostat temperature from 10 to 200 mK for the high-Q and low-Q coupler settings, with thermal-photon model}
+- {figure: Fig. 4, what: T1, T2R and T2E of the transmon and TE103 decay time vs TE101 mode decay time from 2 to 23 us at 10 mK}
+- {figure: Supplement Fig. 4, what: Ramsey dephasing rate vs n-bar kappa for five TE101 decay times (20.7, 18.8, 10.1, 5.02, 2.59 us)}

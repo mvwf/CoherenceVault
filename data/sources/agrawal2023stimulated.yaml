@@ -1,0 +1,313 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: agrawal2023stimulated
+institution: University of Chicago
+pi_lab: Schuster and Chou
+key_variable: Fock state preparation (n up to 4) in a 3D multimode storage cavity with a transmon, to enhance a dark matter signal by stimulated emission
+curation:
+  source_read: arXiv v1 full text and Supplementary Information (17 pages, Tables S2 to S5, Figs. S7, S11, S13 rendered), downloaded from
+    arxiv.org (agrawal_arxiv_2305.03700v1.pdf, sha256 400ebd0f)
+  source_version: arXiv:2305.03700v1
+  tier: B
+  curated_by: Claude (intake labs batch 12, checked by intake labs resume 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  freq_GHz_min: 4.961
+  freq_GHz_max: 4.961
+  n_devices: 1
+  notes: Transmon that prepares and measures Fock states of the storage cavity (D2). The main text rounds its frequency to 4.95
+    GHz, and Table S3 gives 4.961 GHz. Materials and junction process are not given in this paper (see the fabrication block).
+    Readout fidelities are 97.5 +/- 1 percent for g and 96.8 +/- 1 percent for e (Table S3), with an overall F = 97 percent
+    (Emission matrix elements), not stored because the vocabulary has only readout_error, which would need a conversion.
+  qubit:
+    tunability: fixed_frequency
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: readout_cavity_port
+    flux_bias: none
+    details: Transmon chip between a multimode storage cavity and a readout cavity (Fig. 1a). The readout tone enters through
+      the weakly coupled port (shorter dipole stub antenna), and the qubit control pulses and the output use the strongly
+      coupled readout port (longer stub), through an Eccosorb and an SMA feedthrough (Experimental setup, Fig. S7). Fig. S7
+      draws no qubit flux line. Junction configuration not stated.
+    data_location: Fig. 1a, Fig. S7, Supplement (Experimental setup) (circuit fields)
+  fabrication:
+    data_location: Supplement (Experimental setup, last sentences), Acknowledgements
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    notes: The paper refers to the supplements of Refs. 1 and 42 for cavity and transmon fabrication, without repeating the
+      recipe, so no process is recorded here.
+    packaging:
+      enclosure: Multimode cavity with an OFHC lid, housed in two layers of mu-metal
+      magnetic_shield: true
+      ir_shielding: true
+      details: All RF lines carry homemade Eccosorb filters (Fig. S7 caption). An Eccosorb on the strong readout port gives
+        2 dB at the readout frequency (Fig. S7).
+- id: D2
+  type: cavity_3d
+  architecture: 3D multimode flute cavity (storage mode)
+  freq_GHz_min: 5.965
+  freq_GHz_max: 5.965
+  n_devices: 1
+  notes: Multimode cavity whose chosen storage mode at 5.965 GHz accumulates the signal, with volume 43.13 cm3 and form factor G 0.002
+    (Table S5). Cavity material is not given in this paper. Main text p. 3 gives the Fock state lifetime as 1320 us
+    divided by n, while Tables S2 and S3 give 1360 us for n = 1. The Table S2 Fock state lifetimes of n = 1 to 4 are stored in
+    series S1. Their demolition probabilities pd (0.026, 0.040, 0.10, 0.074) are not stored (no quantity).
+  resonator:
+    kind: other
+    details: One mode of a multimode flute cavity (Fig. 1a), driven through a direct port weakly coupled to the external chain
+      (Experimental setup, Fig. S7). The coupling element of that port is not named.
+    data_location: Fig. 1a, Fig. S7, Supplement (Experimental setup) (circuit fields)
+  fabrication:
+    data_location: Supplement (Experimental setup, last sentences)
+    notes: The paper refers to the supplements of Refs. 1 and 42 for fabrication, without repeating the recipe.
+    packaging:
+      enclosure: The cavity itself, with an OFHC lid, in two layers of mu-metal
+      magnetic_shield: true
+      ir_shielding: true
+- id: D3
+  type: cavity_3d
+  architecture: 3D cavity (readout)
+  freq_GHz_min: 7.790
+  freq_GHz_max: 7.790
+  n_devices: 1
+  notes: Strongly coupled readout cavity. The main text gives 7.789 GHz and Table S3 gives 7.790 GHz. The quality factor is stored
+    as Ql since the cavity is strongly coupled and the paper does not split the loss.
+  resonator:
+    kind: other
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Readout cavity with a weak input port (shorter dipole stub antenna) and a strong output port (longer stub), through
+      which qubit control pulses also enter (Experimental setup, Fig. S7).
+    data_location: Fig. 1a, Fig. S7, Supplement (Experimental setup) (circuit fields)
+  fabrication:
+    data_location: Supplement (Experimental setup, last sentences)
+    notes: The paper refers to the supplements of Refs. 1 and 42 for fabrication, without repeating the recipe.
+    packaging:
+      enclosure: In the multimode cavity device, with an OFHC lid, in two layers of mu-metal
+      magnetic_shield: true
+      ir_shielding: true
+measurements:
+- device: D1
+  quantity: T1
+  value: 115
+  unit: us
+  statistic: single
+  uncertainty: 10
+  data_location: Supplement (Elements of hidden Markov model), Table S3, Fig. S10
+  conditions: {freq_GHz: 4.961, temperature_mK: 10}
+- device: D1
+  quantity: T2R
+  value: 160
+  unit: us
+  statistic: single
+  uncertainty: 10
+  data_location: Supplement (Elements of hidden Markov model), Table S3 (T2q)
+  conditions: {freq_GHz: 4.961, temperature_mK: 10}
+  notes: Ramsey dephasing time. The text describes echo pulses during the delay right before quoting this value but then
+    says the value extends to T2e with a single echo, so this is taken as the Ramsey value.
+- device: D1
+  quantity: T2E
+  value: 236
+  unit: us
+  statistic: single
+  uncertainty: 6
+  data_location: Supplement (Elements of hidden Markov model), Table S3 (T2e), Fig. S10
+  conditions: {freq_GHz: 4.961, temperature_mK: 10}
+  notes: Single echo. This is 2 percent above 2 T1 (115 us), within the stated uncertainties, and the T1 uncertainty of 10 us is large.
+- device: D1
+  quantity: f01
+  value: 4.961
+  unit: GHz
+  statistic: single
+  data_location: Table S3
+  notes: Main text p. 2 rounds this to 4.95 GHz.
+- device: D1
+  quantity: anharmonicity
+  value: -143.2
+  unit: MHz
+  statistic: single
+  data_location: Table S3
+- device: D1
+  quantity: P_excited
+  value: 2
+  unit: percent
+  statistic: single
+  uncertainty: 1
+  data_location: Table S3 (Qubit residual occupation, printed as 2 +/- 1 x 10^-2), Supplement (P(e)/P(g) = 0.02)
+- device: D1
+  quantity: T_eff
+  value: 54
+  unit: mK
+  statistic: single
+  data_location: Supplement (Elements of hidden Markov model)
+  notes: Effective qubit temperature corresponding to a ratio P(e)/P(g) of 0.02, as stated.
+- device: D1
+  quantity: f_readout
+  value: 7.790
+  unit: GHz
+  statistic: single
+  data_location: Table S3
+  notes: Main text p. 2 gives 7.789 GHz.
+- device: D1
+  quantity: two_chi
+  value: -1.53
+  unit: MHz
+  statistic: single
+  data_location: Table S3 (Readout e-state shift, 2 chi_e^r)
+- device: D2
+  quantity: T1
+  value: 1360
+  unit: us
+  statistic: single
+  uncertainty: 23
+  data_location: Table S3, Supplement text and Fig. S11 (1.36 +/- 0.02 ms), Table S2, Fig. S13
+  conditions: {freq_GHz: 5.965, temperature_mK: 10}
+  notes: Storage lifetime for an n = 1 Fock state.
+- device: D2
+  quantity: T2R
+  value: 2390
+  unit: us
+  statistic: single
+  uncertainty: 286
+  data_location: Table S3
+  conditions: {freq_GHz: 5.965, temperature_mK: 10}
+  notes: Cavity Ramsey dephasing time. The Table S3 uncertainty is 286 us, while the text gives +/- 0.02 ms and Fig. S11 gives +/- 0.20 ms
+    for the same 2.39 ms value.
+- device: D2
+  quantity: Q
+  value: 4.06e+7
+  unit: '1'
+  statistic: single
+  data_location: Main text p. 2
+  conditions: {freq_GHz: 5.965}
+  notes: Storage cavity quality factor as stated in the main text. Table S5 gives a different value, stored next.
+- device: D2
+  quantity: Q
+  value: 5.11e+7
+  unit: '1'
+  statistic: single
+  uncertainty: 1.4e+5
+  data_location: Table S5
+  conditions: {freq_GHz: 5.965}
+  notes: Storage cavity quality factor from the Table S5 caption definition Qs = omega_s T1s, which differs from the main-text 4.06e+7.
+    Stored under Q because no internal or loaded split is given.
+- device: D2
+  quantity: f_res
+  value: 5.965
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2, Table S3, Table S5
+- device: D2
+  quantity: two_chi
+  value: -1.285
+  unit: MHz
+  statistic: single
+  data_location: Table S3 (Storage-Qubit Stark shift)
+  notes: Printed as chi. Eq. 3 defines this chi as the full qubit shift per photon (H contains one half (omega_q + chi a^dag a) sigma_z), so it is stored as two_chi.
+- device: D2
+  quantity: P_excited
+  value: 0.63
+  unit: percent
+  statistic: single
+  uncertainty: 0.3
+  data_location: Table S3 (Storage residual occupation, printed as 6.3 +/- 3 x 10^-3), main text Fig. 3 caption (6 x 10^-3)
+  notes: Background photon occupation of the storage cavity, from the photon counting of Ref. 1. Stored under P_excited although it is a cavity mode.
+- device: D3
+  quantity: f_res
+  value: 7.790
+  unit: GHz
+  statistic: single
+  data_location: Table S3
+  notes: Main text p. 2 gives 7.789 GHz.
+- device: D3
+  quantity: Ql
+  value: 9.0e+3
+  unit: '1'
+  statistic: single
+  data_location: Main text p. 2
+  notes: Quality factor of the strongly coupled readout cavity.
+series:
+- id: S1
+  device: D2
+  kind: sweep
+  quantity: T1
+  unit: us
+  columns: [x, value]
+  x: {variable: photon_number, unit: '1'}
+  points:
+  - [1, 1360]
+  - [2, 660]
+  - [3, 527]
+  - [4, 319]
+  method: table
+  data_location: Table S2
+  conditions: {freq_GHz: 5.965}
+  notes: Lifetime of each Fock state n, with x the Fock state number rather than a mean photon number.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Bluefors LD400
+  base_temperature_mK: 10
+  shielding: [mu_metal]
+  data_location: Supplement (Experimental setup), Fig. S7
+  details: The text gives a base temperature of 10 mK while Fig. S7 labels the plate as 8 mK. Two layers of mu-metal around the device.
+    The legend of Fig. S7 names grey zigzag attenuators as XMA stainless steel, red ones as XMA copper. The room-temperature
+    chain (Quantum Machines OPX, IQ upconversion, Keysight MXG and SignalCore sources) is drawn in Fig. S7 and is not itemized here.
+    Parts drawn above the MXC plate line in the MXC shield region are assigned to the mixing chamber. K and L filters are named
+    without a type and stored as other. The two 10 dB copper attenuators on the Storage and Readout lines are drawn at the OFHC lid.
+  lines:
+  - role: drive
+    label: Storage
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA stainless steel cryo attenuator}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: XMA stainless steel cryo attenuator, details: 100 mK plate}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA copper cryo attenuator}
+    - {stage: mxc, part: other, details: K and L filter with type not stated}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA copper cryo attenuator}
+    - {stage: sample, part: ir_filter, model: Eccosorb CR-110}
+  - role: drive
+    label: Qubit
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA stainless steel cryo attenuator}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: XMA stainless steel cryo attenuator, details: 100 mK plate}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA copper cryo attenuator}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA copper cryo attenuator}
+    - {stage: mxc, part: circulator, count: 2, model: LNF 4-8 GHz dual junction circulator, details: Shared with the output line}
+    - {stage: sample, part: ir_filter, model: Eccosorb CR-110, details: 2 dB at the readout frequency into the strong readout port through an SMA feedthrough}
+  - role: readout_input
+    label: Readout
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA stainless steel cryo attenuator}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: XMA stainless steel cryo attenuator, details: 100 mK plate}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA copper cryo attenuator}
+    - {stage: mxc, part: other, details: K and L filter with type not stated}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA copper cryo attenuator, details: At the OFHC lid}
+  - role: pump
+    label: JPA Pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA stainless steel cryo attenuator}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: XMA stainless steel cryo attenuator, details: 100 mK plate}
+    - {stage: mxc, part: directional_coupler, details: 'Into the JPA, with a 30 dB attenuator on the other port'}
+  - role: flux
+    label: JPA Flux
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA stainless steel cryo attenuator}
+  - role: output
+    label: Output
+    parts:
+    - {stage: sample, part: ir_filter, model: Eccosorb CR-110, details: 2 dB at the readout frequency}
+    - {stage: mxc, part: circulator, count: 2, model: LNF 4-8 GHz dual junction circulator}
+    - {stage: mxc, part: jpa, details: Pumped through a directional coupler}
+    - {stage: mxc, part: circulator, details: Single circulator in the NbTi shield}
+    - {stage: still, part: dc_block, details: 700 mK plate as drawn}
+    - {stage: 4K, part: hemt, model: LNF 4-8 GHz}
+    - {stage: room_temperature, part: amplifier, model: Miteq amplifier stages, details: Then IF filtering and OPX digitizers}
+pending_figures:
+- {figure: Fig. S10, what: Qubit T1 decay and Ramsey and echo traces with fits (values in Table S3)}
+- {figure: Fig. S11, what: Storage cavity T1 and Ramsey traces with fits (values in Table S3)}
+- {figure: Fig. S12, what: Fock state decay rate Gamma_c vs n with a linear fit}
+- {figure: Fig. S13, what: Storage total decay time vs measurement repetition interval and pd fit}

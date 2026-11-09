@@ -1,0 +1,717 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: li2025cascaded
+institution: Stanford University
+key_variable: Multimode Al flute cavity memory (buffer, storage and dump modes) with an RF-flux-modulated SQUID coupler and an on-chip flux filter
+curation:
+  source_read: arXiv v2 full text (27 pages, main text and Appendices A to M, Tables 1 to 10, Figs. 5 to 17 rendered), downloaded
+    from arxiv.org (li_arxiv_2503.13953v2.pdf, sha256 bd51cca3)
+  source_version: arXiv:2503.13953v2
+  tier: B
+  curated_by: Claude (intake labs batch 12)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Ta
+  substrate: c-plane HEMEX sapphire, 430 um
+  junction_method: Manhattan
+  freq_GHz_min: 3.568
+  freq_GHz_max: 3.568
+  n_devices: 1
+  notes: The processor transmon (Q) of the random access quantum memory. It sits inside the multimode flute cavity and is
+    dispersively coupled to the readout mode and to the two buffer modes, which are modes of the same aluminum block (device
+    D3). All gates and readouts of the memory go through this transmon. Single-shot readout fidelity 98.02 percent (main
+    text) with assignment fidelities 99.68 percent for g and 98.34 percent for e (Table 4), not stored because Q-Vault has
+    only readout_error, which would need a conversion. The transmon chip was made at the Pritzker Nanofabrication Facility (Acknowledgement).
+  qubit:
+    tunability: fixed_frequency
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    coupler: none
+    details: Transmon chip inserted into a seamless multimode aluminum flute cavity. The readout (R) mode at 8.051 GHz has
+      a 0.05 us lifetime (Table 1). Fig. 17 draws separate Input and Qout lines at the cavity, so the readout is a two-port
+      measurement, with the output through circulators to a JPA. How the readout mode couples to those ports is not stated. A separate line labelled Qubit in Fig. 17 carries the single-qubit drive and the qubit-buffer
+      sideband drive into the package. The transmon couples capacitively to the readout and buffer modes (Fig. 6b circuit
+      diagram). Junction type Manhattan (Appendix M). The paper does not state the pad geometry.
+    data_location: Fig. 1b, Fig. 6a,b, Fig. 17, Appendix M (circuit fields)
+  fabrication:
+    data_location: Appendix M (Device Fabrication and Measurement Setup)
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: HEMEX
+      thickness_um: 430
+      preparation: [anneal]
+      anneal_C: 1200
+      details: Annealed at 1200 C for 2 hours before deposition.
+    base_film:
+      material: Ta
+      deposition: sputter
+      deposition_temp_C: 800
+      thickness_nm: 150
+      details: 150 nm tantalum sputtered at 800 C as the ground plane and large features.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: Heidelberg MLA 150 direct writer for everything except the junctions, fluorine-based dry etch.
+    junction:
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Raith EBPG 5000+ e-beam writer, Plassys electron beam evaporator
+      details: Bilayer resist MMA EL11 and 950 PMMA A7, Manhattan junctions metalized by double-angle evaporation in a
+        Plassys e-beam evaporator. The junction metal and oxidation recipe are not stated for the transmon. Wafer diced and lifted off afterwards.
+    packaging:
+      enclosure: Multimode aluminum flute cavity inside a double-layer mu-metal shielded sample can
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: The chip is packaged inside the multimode flute cavity (Appendix M). All lines leaving the device have
+        Quantum Microwave Eccosorb filters as close as possible to the sample (Appendix M).
+- id: D2
+  type: transmon
+  architecture: 3D
+  base_metal: Nb
+  substrate: c-plane EFG sapphire, 530 um
+  junction_stack: Al/AlOx/Al (Al SQUID junctions stated in Fig. 10 caption, oxide not described)
+  junction_method: Dolan bridge
+  freq_GHz_min: 4.037
+  freq_GHz_max: 4.037
+  n_devices: 1
+  notes: The SQUID coupler (C), a flux-tunable transmon with two pads capacitively coupled to the buffer, storage and
+    dump modes of the cavity (Appendix F). Its DC flux is parked at Phi_DC = 0.269 pi (0.269 Phi0) for all memory
+    experiments, and RF flux modulation drives beam-splitter swaps between modes. It has no dispersive readout of its own,
+    so its T1 is measured by swapping an excitation from a buffer mode into it and back (Appendix A1). The coupler chip
+    (43 x 6 mm, about 70 mm flux line) carries an edge-coupled microstrip stopband filter and a double-Y balun on the flux
+    line, plus shorting lines for ESD protection that are scratched open during packaging (Appendices F and K). Made at the
+    Stanford Nano Shared Facilities (Acknowledgement). Its T1 versus DC flux is in Fig. 5b.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: double_pad
+    readout: other
+    flux_bias: on_chip_line
+    ground_connection: floating
+    details: SQUID coupler with two pads coupled capacitively to the cavity modes (Appendix F, Fig. 10b). The chip has no
+      ground plane (Appendix K). Flux arrives through an on-chip loop fed by a single SMA connector wire-bonded to the
+      chip, carrying both DC and RF flux, behind an on-chip edge-coupled microstrip filter and double-Y balun (Fig. 10).
+      The theory assumes symmetric junctions (Appendix B) but the paper does not state the measured symmetry. Read out
+      only indirectly through a buffer mode and the transmon (Appendix A1).
+    data_location: Appendix F, Fig. 10, Appendix A1, Appendix M (circuit fields)
+  fabrication:
+    data_location: Appendix M (Device Fabrication and Measurement Setup), Appendix K
+    facility: Stanford Nano Shared Facilities
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: EFG
+      thickness_um: 530
+      preparation: [anneal]
+      anneal_C: 1200
+      details: Annealed at 1200 C for 2 hours.
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      deposition_temp_C: room_temperature
+      thickness_nm: 150
+      vendor_or_tool: Kurt J. Lesker e-beam evaporator
+      details: 150 nm Nb evaporated at room temperature as the ground plane (the paper's words, although the chip itself has
+        no ground plane in the flux-line sense, Appendix K).
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: Heidelberg MLA 150 direct writer for large patterns, fluorine-based dry etch.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Raith EBPG 5200+ e-beam writer, Plassys electron beam evaporator
+      details: Bilayer resist MMA EL13 and 950 PMMA A4, Dolan bridge junctions by double-angle evaporation. Oxidation not
+        stated. Each ESD shorting line is scratched six times with an IPA-cleaned tweezer during packaging.
+    packaging:
+      enclosure: Inserted into the multimode flute cavity and wire-bonded to an SMA connector for DC and RF flux
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Double-layer mu-metal shielded sample can (Appendix M). The chip is wire-bonded to the SMA connector of the flux line (Fig. 10 caption, Appendix M).
+- id: D3
+  type: cavity_3d
+  architecture: 3D multimode flute cavity (seamless, drilled holes), readout, buffer, storage and dump modes in one block
+  base_metal: Al (bulk, 5N5, 99.9995 percent)
+  freq_GHz_min: 4.984
+  freq_GHz_max: 8.051
+  n_devices: 1
+  notes: One high-purity aluminum block (7.6 x 6.985 x 12.522 cm) hosting the readout mode (R), two buffer modes (B1,
+    B2), seven storage modes (S1 to S7) and two lossy dump modes (D1, D2) used for reset. Table 1 gives every mode's
+    frequency and coherence at the coupler operating point Phi_DC = 0.269 pi. In that cooldown the storage T1 was limited by
+    the external drive pin (overcoupled, Qc below Qi). Table 2 gives the storage T1 in a later cooldown with a shorter drive
+    pin, where 6 of 7 storage modes exceed 1 ms, comparable to a bare aluminum flute cavity. S7 is lower because it sits
+    near the on-chip flux filter's stopband edge. The sub-devices with suffix cd2 are the Table 2 rows (same physical
+    modes, later cooldown, not numbered by the paper). Table 3 lists self-Kerrs and cross-Kerrs of all modes (buffer-storage
+    cross-Kerr below 3.5 kHz, storage-storage at the hundred-Hz level), not stored because Q-Vault has no Kerr
+    quantities. The paper also reports an average storage Ramsey dephasing rate of 2.105 kHz, a spectator-access
+    dephasing rate of 2.772 kHz and a many-body dephasing increase of 0.223 kHz (Sec. V), not stored (kHz is not a
+    vocabulary rate unit and the quantity is ambiguous). Appendix F (point 4) quotes cavity thermal populations below 0.05 percent, while Table 5 lists 0.05 to 0.20 percent
+    for the storage modes (series S6), so a reviewer may want to confirm which applies. Average buffer-storage swap fidelities of 99.32 percent
+    (raw) and 99.71 percent (post-selected), Sec. III, are not stored because the swap is between cavity modes. The thermal photon populations and temperatures of the modes
+    (Table 5) are stored as P_excited and T_eff series with a note that they describe cavity modes.
+  resonator:
+    kind: other
+    feedline_coupling: pin
+    port: reflection
+    details: Seamless multimode flute cavity with drilled holes (not one of the rectangular or cylindrical vocabulary kinds).
+      Buffer and storage modes are probed through a weakly coupled port machined into the cavity (Appendix M), on their own
+      lines with a directional coupler whose coupled port goes to the Cout output (Fig. 17), so they are measured in
+      reflection. The readout mode uses separate input and output lines. The storage drive pin length set the
+      external coupling in the first cooldown (Appendix A2).
+    data_location: Fig. 1b, Fig. 6a,b, Fig. 17, Appendix A2 (circuit fields)
+  fabrication:
+    data_location: Appendix M (Device Fabrication and Measurement Setup)
+    base_film:
+      material: Al
+      details: Machined from a high-purity (99.9995 percent) aluminum block, 7.6 x 6.985 x 12.522 cm.
+    post_treatment:
+      details: Three rounds of chemical etching in Transene Aluminum Etchant A removed about 200 um of surface in total.
+    packaging:
+      enclosure: The cavity block itself, inside a double-layer mu-metal shielded sample can on the mixing chamber plate
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Quantum Microwave Eccosorb filters on every line leaving the device, as close as possible to the sample.
+  sub_devices:
+  - {label: R, attributes: {mode_freq_GHz: 8.051}, notes: 'Readout mode'}
+  - {label: B1, attributes: {mode_freq_GHz: 4.984}, notes: 'Buffer mode 1, the one used in the memory experiments'}
+  - {label: B2, attributes: {mode_freq_GHz: 5.158}, notes: 'Buffer mode 2, unused in the memory experiments'}
+  - {label: S1, physical: S1, attributes: {mode_freq_GHz: 5.333}, notes: 'Storage mode 1, first cooldown (Table 1)'}
+  - {label: S2, physical: S2, attributes: {mode_freq_GHz: 5.505}, notes: 'Storage mode 2, first cooldown (Table 1)'}
+  - {label: S3, physical: S3, attributes: {mode_freq_GHz: 5.681}, notes: 'Storage mode 3, first cooldown (Table 1)'}
+  - {label: S4, physical: S4, attributes: {mode_freq_GHz: 5.860}, notes: 'Storage mode 4, first cooldown (Table 1)'}
+  - {label: S5, physical: S5, attributes: {mode_freq_GHz: 6.037}, notes: 'Storage mode 5, first cooldown (Table 1)'}
+  - {label: S6, physical: S6, attributes: {mode_freq_GHz: 6.229}, notes: 'Storage mode 6, first cooldown (Table 1)'}
+  - {label: S7, physical: S7, attributes: {mode_freq_GHz: 6.407}, notes: 'Storage mode 7, first cooldown (Table 1)'}
+  - {label: D1, attributes: {mode_freq_GHz: 7.297}, notes: 'Dump mode 1, deliberately lossy'}
+  - {label: D2, attributes: {mode_freq_GHz: 7.252}, notes: 'Dump mode 2, deliberately lossy'}
+  - {label: S1-cd2, physical: S1, notes: 'Storage mode 1 in the later cooldown with a shorter drive pin (Table 2)'}
+  - {label: S2-cd2, physical: S2, notes: 'Storage mode 2 in the later cooldown (Table 2)'}
+  - {label: S3-cd2, physical: S3, notes: 'Storage mode 3 in the later cooldown (Table 2)'}
+  - {label: S4-cd2, physical: S4, notes: 'Storage mode 4 in the later cooldown (Table 2)'}
+  - {label: S5-cd2, physical: S5, notes: 'Storage mode 5 in the later cooldown (Table 2)'}
+  - {label: S6-cd2, physical: S6, notes: 'Storage mode 6 in the later cooldown (Table 2)'}
+  - {label: S7-cd2, physical: S7, notes: 'Storage mode 7 in the later cooldown (Table 2), near the flux filter stopband edge'}
+measurements:
+- device: D1
+  quantity: T1
+  value: 493
+  unit: us
+  statistic: single
+  uncertainty: 13.1
+  data_location: Table 1 (Qubit row)
+  conditions: {freq_GHz: 3.568}
+  notes: Transmon relaxation at the coupler operating point Phi_DC = 0.269 pi.
+- device: D1
+  quantity: T2R
+  value: 259
+  unit: us
+  statistic: single
+  uncertainty: 8.0
+  data_location: Table 1 (Qubit row, T_R column)
+  conditions: {freq_GHz: 3.568}
+- device: D1
+  quantity: T2E
+  value: 370
+  unit: us
+  statistic: single
+  uncertainty: 14
+  data_location: Table 1 (Qubit row, T_echo column)
+  conditions: {freq_GHz: 3.568}
+- device: D1
+  quantity: f01
+  value: 3.568
+  unit: GHz
+  statistic: single
+  data_location: Table 1 (Qubit row)
+- device: D1
+  quantity: anharmonicity
+  value: -143
+  unit: MHz
+  statistic: single
+  data_location: Table 3 (Q self-Kerr, printed as -143000 kHz)
+  notes: Transmon self-Kerr, which is its anharmonicity.
+- device: D1
+  quantity: f_readout
+  value: 8.051
+  unit: GHz
+  statistic: single
+  data_location: Table 1 (Readout row)
+- device: D1
+  quantity: two_chi
+  value: -320
+  unit: kHz
+  statistic: single
+  data_location: Table 3 (Q-R cross-Kerr)
+  notes: Qubit-readout cross-Kerr, the full shift of the readout mode between qubit g and e in the paper's convention
+    (Eq. 1 uses chi a_q^dag a_q a_b^dag a_b for the qubit-buffer term).
+- device: D1
+  quantity: F1Q
+  value: 99.958
+  unit: percent
+  statistic: mean
+  uncertainty: 0.003
+  data_location: Appendix H, Fig. 13
+  notes: Single-qubit Clifford randomized benchmarking of the transmon, rounded to 99.96 percent in Sec. III.
+- device: D1
+  quantity: P_excited
+  value: 1.59
+  unit: percent
+  statistic: single
+  uncertainty: 0.12
+  data_location: Table 5 (Qubit row, n_ss)
+  notes: Steady-state excited population from the e-f Rabi amplitude with and without a g-e pi pulse (Appendix D).
+- device: D1
+  quantity: T_eff
+  value: 41.2
+  unit: mK
+  statistic: single
+  uncertainty: 0.01
+  data_location: Table 5 (Qubit row, T_ss)
+- device: D2
+  quantity: T1
+  value: 45
+  unit: us
+  statistic: single
+  uncertainty: 0.8
+  data_location: Table 1 (Coupler row)
+  conditions: {flux_Phi0: 0.269, freq_GHz: 4.037}
+  notes: Coupler lifetime at the operating flux, measured by swapping a buffer photon into the coupler and back
+    (Appendix A1). Fig. 5b shows its flux dependence.
+- device: D2
+  quantity: T2R
+  value: 0.39
+  unit: us
+  statistic: single
+  uncertainty: 0.04
+  data_location: Table 1 (Coupler row, T_R column)
+  conditions: {flux_Phi0: 0.269, freq_GHz: 4.037}
+  notes: Very short Ramsey time at the operating point, which the paper attributes to large flux noise away from the sweet
+    spot (Appendix J3 says a coupler echo could not be measured there).
+- device: D2
+  quantity: f01
+  value: 4.037
+  unit: GHz
+  statistic: single
+  data_location: Table 1 (Coupler row)
+  conditions: {flux_Phi0: 0.269}
+- device: D2
+  quantity: anharmonicity
+  value: -57.12
+  unit: MHz
+  statistic: single
+  data_location: Table 3 (C self-Kerr, printed as -57120 kHz)
+  conditions: {flux_Phi0: 0.269}
+- device: D2
+  quantity: P_excited
+  value: 1.18
+  unit: percent
+  statistic: single
+  uncertainty: 0.12
+  data_location: Table 5 (Coupler row, n_ss)
+  notes: Steady-state value. The value after the active reset protocol is stored separately below.
+- device: D2
+  quantity: T_eff
+  value: 43.5
+  unit: mK
+  statistic: single
+  uncertainty: 0.3
+  data_location: Table 5 (Coupler row, T_ss)
+- device: D2
+  quantity: P_excited
+  value: 4.96
+  unit: percent
+  statistic: single
+  uncertainty: 0.25
+  data_location: Table 5 (Coupler row, n_ar)
+  conditions: {flux_Phi0: 0.269}
+  notes: Coupler excited population right after the active reset protocol (Appendix C), higher than the steady state. Not
+    an equilibrium value.
+- device: D2
+  quantity: T_eff
+  value: 63.5
+  unit: mK
+  statistic: single
+  uncertainty: 0.3
+  data_location: Table 5 (Coupler row, T_ar)
+  conditions: {flux_Phi0: 0.269}
+  notes: Effective coupler temperature right after the active reset protocol. Not an equilibrium value.
+- device: D3
+  quantity: T1
+  value: 1254.8
+  unit: us
+  statistic: best
+  uncertainty: 30.2
+  data_location: Table 1 (Storage 2 row), Sec. III (up to 1.25 ms), Fig. 1c caption (exceeding 1.2 ms)
+  labels: [S2]
+  conditions: {freq_GHz: 5.505}
+  notes: Longest storage lifetime in the first cooldown, with the on-chip fast-flux line present.
+- device: D3
+  quantity: T2E
+  value: 1493.2
+  unit: us
+  statistic: best
+  uncertainty: 53.5
+  data_location: Table 1 (Storage 2 row, T_echo column)
+  labels: [S2]
+  conditions: {freq_GHz: 5.505}
+- device: D3
+  quantity: T1
+  value: 1.180
+  unit: ms
+  statistic: best
+  uncertainty: 0.009
+  data_location: Table 2 (Storage 4)
+  labels: [S4-cd2]
+  notes: Longest storage lifetime in the later cooldown with the shorter drive pin.
+- device: D3
+  quantity: T1
+  value: 1
+  unit: ms
+  statistic: bound
+  qualifier: '>'
+  n: 6
+  data_location: Appendix A2 (Device Coherences), Appendix F (point 4)
+  notes: Six of the seven storage modes exceed 1 ms in the later cooldown (Table 2).
+- device: D3
+  quantity: two_chi
+  value: -285
+  unit: kHz
+  statistic: single
+  data_location: Table 3 (Q-B1 cross-Kerr)
+  labels: [B1]
+  notes: Transmon to buffer 1 dispersive shift chi_qb in the paper's convention (Eq. 1), the full shift of the buffer mode
+    between qubit g and e. The paper gives 1/chi_qb of about 3.5 us (Appendix H).
+- device: D3
+  quantity: two_chi
+  value: -271
+  unit: kHz
+  statistic: single
+  data_location: Table 3 (Q-B2 cross-Kerr)
+  labels: [B2]
+  notes: Transmon to buffer 2 dispersive shift in the same convention.
+series:
+- id: S1
+  device: D3
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [R, 8.051]
+  - [B1, 4.984]
+  - [B2, 5.158]
+  - [S1, 5.333]
+  - [S2, 5.505]
+  - [S3, 5.681]
+  - [S4, 5.860]
+  - [S5, 6.037]
+  - [S6, 6.229]
+  - [S7, 6.407]
+  - [D1, 7.297]
+  - [D2, 7.252]
+  method: table
+  data_location: Table 1 (Frequency/2pi column)
+  conditions: {flux_Phi0: 0.269}
+  notes: Mode frequencies at the coupler operating point Phi_DC = 0.269 pi.
+- id: S2
+  device: D3
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value, err]
+  points:
+  - [R, 0.05, 0.01]
+  - [B1, 209, 5.1]
+  - [B2, 120, 1.3]
+  - [S1, 358.3, 6.0]
+  - [S2, 1254.8, 30.2]
+  - [S3, 799.0, 12.7]
+  - [S4, 597.4, 11.9]
+  - [S5, 355.7, 5.5]
+  - [S6, 589.5, 12.9]
+  - [S7, 371.2, 6.4]
+  - [D1, 0.73, 0.03]
+  - [D2, 1.81, 0.11]
+  method: table
+  data_location: Table 1 (T1 column)
+  conditions: {flux_Phi0: 0.269}
+  notes: First cooldown, storage modes overcoupled by the drive pin (Appendix A2). The readout and dump modes are
+    deliberately lossy.
+- id: S3
+  device: D3
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value, err]
+  points:
+  - [B1, 75.5, 3.8]
+  - [B2, 70.6, 5.4]
+  - [S1, 235.7, 7.1]
+  - [S2, 378.3, 15.1]
+  - [S3, 677.2, 16.8]
+  - [S4, 806.2, 23.7]
+  - [S5, 591.8, 15.2]
+  - [S6, 1071.1, 63.0]
+  - [S7, 663.5, 29.0]
+  method: table
+  data_location: Table 1 (T_R column)
+  conditions: {flux_Phi0: 0.269}
+- id: S4
+  device: D3
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value, err]
+  points:
+  - [B1, 219, 7.0]
+  - [B2, 193, 6.7]
+  - [S1, 551.6, 16.8]
+  - [S2, 1493.2, 53.5]
+  - [S3, 1309.9, 41.8]
+  - [S4, 972.4, 29.8]
+  - [S5, 663.3, 22.7]
+  - [S6, 1048.4, 54.1]
+  - [S7, 692.7, 22.7]
+  method: table
+  data_location: Table 1 (T_echo column)
+  conditions: {flux_Phi0: 0.269}
+- id: S5
+  device: D3
+  kind: per_device
+  quantity: T1
+  unit: ms
+  columns: [label, value, err]
+  points:
+  - [S1-cd2, 1.153, 0.020]
+  - [S2-cd2, 1.165, 0.019]
+  - [S3-cd2, 1.138, 0.016]
+  - [S4-cd2, 1.180, 0.009]
+  - [S5-cd2, 1.086, 0.016]
+  - [S6-cd2, 1.019, 0.014]
+  - [S7-cd2, 0.629, 0.007]
+  method: table
+  data_location: Table 2
+  notes: Later cooldown with a shorter cavity drive pin so the storage modes are no longer overcoupled.
+- id: S6
+  device: D3
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  columns: [label, value, err]
+  points:
+  - [B1, 0.38, 0.05]
+  - [S1, 0.20, 0.03]
+  - [S2, 0.14, 0.02]
+  - [S3, 0.12, 0.02]
+  - [S4, 0.11, 0.02]
+  - [S5, 0.08, 0.02]
+  - [S6, 0.17, 0.02]
+  - [S7, 0.05, 0.01]
+  - [D1, 0.02, 0.004]
+  - [D2, 0.02, 0.004]
+  method: table
+  data_location: Table 5 (n_ss column)
+  conditions: {flux_Phi0: 0.269}
+  notes: Steady-state thermal photon population of each cavity mode in percent, from repeated Ramsey parity measurements
+    with a hidden Markov analysis (Appendix D). Stored under P_excited although these are cavity modes, not qubits. B2 is
+    assumed equal to B1 and has no entry.
+- id: S7
+  device: D3
+  kind: per_device
+  quantity: T_eff
+  unit: mK
+  columns: [label, value, err]
+  points:
+  - [B1, 42.8, 0.4]
+  - [S1, 41.3, 0.5]
+  - [S2, 40.4, 0.5]
+  - [S3, 40.8, 0.5]
+  - [S4, 41.4, 0.5]
+  - [S5, 40.6, 0.5]
+  - [S6, 46.7, 0.5]
+  - [S7, 40.9, 0.6]
+  - [D1, 40.8, 0.7]
+  - [D2, 41.4, 0.6]
+  method: table
+  data_location: Table 5 (T_ss column)
+  conditions: {flux_Phi0: 0.269}
+  notes: Steady-state effective mode temperatures from the thermal populations of S6. Cavity modes, not qubits.
+- id: S8
+  device: D3
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  columns: [label, value, err]
+  points:
+  - [B1, 0.55, 0.06]
+  - [S1, 0.59, 0.06]
+  - [S2, 0.48, 0.06]
+  - [S3, 0.33, 0.04]
+  - [S4, 0.27, 0.03]
+  - [S5, 0.24, 0.03]
+  - [S6, 0.61, 0.05]
+  - [S7, 0.17, 0.02]
+  - [D1, 0.03, 0.005]
+  - [D2, 0.04, 0.008]
+  method: table
+  data_location: Table 5 (n_ar column)
+  conditions: {flux_Phi0: 0.269}
+  notes: Thermal photon population of each mode right after the active reset protocol (Appendix C), higher than the steady
+    state because the coupler heats during reset. Not an equilibrium value.
+- id: S9
+  device: D3
+  kind: per_device
+  quantity: T_eff
+  unit: mK
+  columns: [label, value, err]
+  points:
+  - [B1, 45.8, 0.4]
+  - [S1, 49.9, 0.4]
+  - [S2, 49.4, 0.4]
+  - [S3, 47.8, 0.4]
+  - [S4, 47.5, 0.5]
+  - [S5, 48.1, 0.2]
+  - [S6, 58.5, 0.2]
+  - [S7, 48.1, 0.2]
+  - [D1, 42.8, 0.3]
+  - [D2, 45.1, 0.3]
+  method: table
+  data_location: Table 5 (T_ar column)
+  conditions: {flux_Phi0: 0.269}
+  notes: Effective mode temperatures right after the active reset protocol. Not an equilibrium value.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 10
+  shielding: [mu_metal]
+  data_location: Appendix M, Fig. 17
+  details: Appendix M gives a base temperature of 10 mK while Fig. 17 labels the lowest plate 15 mK, which is taken as the
+    mixing chamber here. Stages drawn are 300K, 4K, 100mK, 15mK and the sample can. The legend gives the taller red
+    attenuators as 20 dB and the shorter ones as 10 dB without models (blocks read from their drawn height). Filters are
+    drawn as low-pass, band-pass or high-pass symbols without cutoffs and are not named in the text. The legend draws them
+    horizontally, so the vertical symbols were read by rotating it, a filter rising to the right as low-pass (used on the
+    DC lines) and one falling to the right as high-pass (Buffer, Storage and Qout). Eccosorb filters are weak or strong
+    per the legend. Parts drawn between the 15 mK line and the can line are assigned to the mixing chamber, parts on or
+    below the can line to the sample stage. The DC and RF flux lines join in a bias tee at the mixing chamber and reach
+    the coupler chip through one SMA connector. Buffer and Storage carry a directional coupler each, with coupled ports
+    combined in a splitter that feeds the Cout line. All RF inputs come from a ZCU216 RFSoC, two Yokogawa GS200 sources
+    bias the coupler DC flux and the JPA, the RF flux modulation is synthesized on two channels (0.1 to 1 GHz and 1 to 3
+    GHz) combined at room temperature, and the sideband drive is amplified by a ZHL-5W-422+ at room temperature. All RF
+    lines have a DC block at the top of the fridge.
+  lines:
+  - role: readout_input
+    label: Input
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20, details: 100 mK plate}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: sample, part: attenuator, dB: 20, details: Drawn below the can line}
+    - {stage: sample, part: ir_filter, details: Strong Eccosorb}
+  - role: drive
+    label: Qubit
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20, details: 100 mK plate}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: sample, part: ir_filter, details: Strong Eccosorb}
+  - role: flux
+    label: DC Flux
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Strong Eccosorb}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: bias_tee, details: Joins the DC and RF flux}
+    - {stage: mxc, part: ir_filter, details: Strong Eccosorb}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: sample, part: ir_filter, details: 'Weak Eccosorb, then the SMA connector wire-bonded to the coupler chip'}
+  - role: flux
+    label: RF Flux
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Weak Eccosorb}
+    - {stage: mxc, part: bandpass_filter}
+    - {stage: mxc, part: bias_tee, details: Same bias tee as the DC flux line}
+  - role: drive
+    label: Buffer
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20, details: 100 mK plate}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, details: Coupled port toward the Cout line}
+    - {stage: mxc, part: highpass_filter}
+    - {stage: sample, part: ir_filter, details: Weak Eccosorb}
+  - role: drive
+    label: Storage
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20, details: 100 mK plate}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: highpass_filter}
+    - {stage: mxc, part: directional_coupler, details: Coupled port toward the Cout line}
+    - {stage: mxc, part: bandpass_filter}
+    - {stage: sample, part: ir_filter, details: Weak Eccosorb}
+  - role: pump
+    label: JPA pump
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20, details: 100 mK plate}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Weak Eccosorb}
+    - {stage: mxc, part: directional_coupler, details: Pump enters the JPA through a directional coupler}
+  - role: flux
+    label: JPA bias
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Strong Eccosorb}
+    - {stage: mxc, part: lowpass_filter}
+  - role: output
+    label: Qout
+    parts:
+    - {stage: sample, part: ir_filter, details: Weak Eccosorb}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: circulator, details: Routes the signal to the JPA and back}
+    - {stage: mxc, part: jpa, gain_dB: 18, details: Pumped through a directional coupler}
+    - {stage: mxc, part: highpass_filter}
+    - {stage: mxc, part: circulator, count: 3}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, count: 3, model: Mini-Circuits ZX-60-83-LN-S+}
+  - role: output
+    label: Cout
+    parts:
+    - {stage: mxc, part: other, details: Splitter combining the coupled ports of the Buffer and Storage directional couplers}
+    - {stage: mxc, part: circulator, count: 3}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, count: 3, model: Mini-Circuits ZX-60-83-LN-S+}
+pending_figures:
+- {figure: Fig. 5a, what: Coupler and buffer mode frequencies vs coupler DC flux, with black-box simulation}
+- {figure: Fig. 5b, what: T1 of the coupler and buffer 1 modes vs coupler DC flux from 0 to 0.45 pi}
+- {figure: Fig. 6c, what: Measured B1-Sj beam-splitter sideband rates (256 to 503 kHz) vs time traces}
+- {figure: Fig. 11c, what: HFSS-simulated flux delivery of the balun-filter vs frequency with mode frequencies marked}
+- {figure: Fig. 4a, what: Heat map of measured cross-Kerrs between storage and buffer modes (values in Table 3)}

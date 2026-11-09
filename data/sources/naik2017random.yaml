@@ -1,0 +1,149 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: naik2017random
+institution: University of Chicago
+key_variable: Tunable transmon as a random-access processor for the eigenmodes of an 11-resonator CPW array via flux-modulation sidebands
+curation:
+  source_read: arXiv PDF 1705.00579v1 (sha256 83968bc2), main text only. The v1 PDF does not contain the Supplementary Information
+    that holds the per-mode parameters and coherence times.
+  source_version: arXiv:1705.00579v1
+  tier: B
+  curated_by: Claude (intake labs resume 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 1
+  notes: >-
+    Central processor transmon, capacitively coupled to the top end of the resonator array (D2) with coupling g_k of 50 to
+    200 MHz to the array eigenmodes. Parametric flux modulation of its frequency makes sidebands that swap single photons
+    with a chosen mode in 20 to 100 ns. CZ gates between modes take 250 to 400 ns. Transmon coherence times are given only
+    in the Supplementary Information, which the v1 PDF does not contain. The paper attributes about 5 percent of CZ process
+    error to transmon dephasing. The transmon to eigenmode couplings g_k are not stored as g_qr because they are not
+    readout couplings. A Bell state of modes 6 and 9 reaches state fidelity 0.75 (Fig. 5b).
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: on_chip_line
+    details: Tunable SQUID transmon with an on-chip flux bias line next to the SQUID (Fig. 1b inset). It is read through its own
+      resonator, whose input line also serves as the transmon charge drive. The other side couples capacitively to the
+      first resonator of the array.
+    data_location: Fig. 1a,b and caption
+  fabrication:
+    data_location: Acknowledgments
+    facility: Pritzker Nanofabrication Facility (University of Chicago) and Center for Nanoscale Materials (Argonne)
+    notes: The main text gives no materials or process.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  freq_GHz_min: 6
+  freq_GHz_max: 7
+  n_devices: 11
+  notes: >-
+    Linear array of 11 identically designed CPW half-wave resonators strongly coupled through interdigitated capacitors.
+    Its eigenmodes (6 to 7 GHz) form the multimode quantum memory, nine of which are used as memory bits. Values below are
+    per eigenmode, not per physical resonator. Per-mode T1 and T2* are in the Supplementary Information, not in the v1 PDF.
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: other
+    n_per_feedline: 11
+    details: Resonators coupled to each other by interdigitated capacitors, with the end resonator coupled capacitively to the
+      transmon. The array has no feedline of its own and is accessed only through the transmon.
+    data_location: Fig. 1a,b caption
+measurements:
+- device: D2
+  quantity: T1
+  value: 1
+  unit: us
+  statistic: min
+  data_location: Main text (single-mode gates)
+  notes: Low end of the stated range of eigenmode T1 (1 to 5 us) used to estimate coherence-limited gate fidelities.
+- device: D2
+  quantity: T1
+  value: 5
+  unit: us
+  statistic: max
+  data_location: Main text (single-mode gates)
+  notes: High end of the stated eigenmode T1 range.
+- device: D2
+  quantity: T2R
+  value: 1
+  unit: us
+  statistic: min
+  data_location: Main text (single-mode gates)
+  notes: Low end of the stated eigenmode T2* range (1 to 8.5 us).
+- device: D2
+  quantity: T2R
+  value: 8.5
+  unit: us
+  statistic: max
+  data_location: Main text (single-mode gates)
+  notes: High end of the stated eigenmode T2* range. The extremes need not belong to the same mode as the T1 extremes.
+- device: D2
+  quantity: F1Q
+  value: 89.0
+  unit: percent
+  statistic: min
+  uncertainty: 2.9
+  data_location: Fig. 3c caption, main text
+  notes: Lowest single-mode randomized benchmarking fidelity (Clifford built from two transmon-mode iSWAPs and a transmon
+    gate), averaged over 32 random sequences.
+- device: D2
+  quantity: F1Q
+  value: 96.3
+  unit: percent
+  statistic: max
+  uncertainty: 0.7
+  data_location: Fig. 3c caption, main text
+  notes: Highest single-mode randomized benchmarking fidelity.
+- device: D1
+  quantity: F1Q
+  value: 98.9
+  unit: percent
+  statistic: single
+  uncertainty: 1.3
+  data_location: Fig. 3c caption
+  notes: Transmon single-qubit randomized benchmarking fidelity.
+- device: D2
+  quantity: F2Q
+  value: 82
+  unit: percent
+  statistic: single
+  data_location: Fig. 4b caption
+  notes: Process fidelity of the CZ gate between modes 6 and 9 from process tomography, including SPAM errors (a
+    conservative estimate of the gate fidelity).
+- device: D2
+  quantity: F2Q
+  value: 60
+  unit: percent
+  statistic: min
+  qualifier: '~'
+  data_location: Main text (two-mode gates), Fig. 4c
+  notes: Low end of the CZ process fidelity range over 38 mode pairs, including 5 to 10 percent SPAM error.
+- device: D2
+  quantity: F2Q
+  value: 80
+  unit: percent
+  statistic: max
+  qualifier: '~'
+  data_location: Main text (two-mode gates), Fig. 4c
+  notes: High end of the CZ process fidelity range over 38 mode pairs.
+- device: D1
+  quantity: f01
+  value: 4.28
+  unit: GHz
+  statistic: single
+  data_location: Fig. 2b caption
+  notes: Transmon bias point for the stimulated vacuum Rabi oscillation measurements.
+pending_figures:
+- {figure: Fig. 3c, what: Single-mode RB fidelity per memory mode with coherence-limited bars}
+- {figure: Fig. 4c, what: CZ process fidelity for 38 mode pairs}
+- {figure: Fig. 5c, what: Population error per mode in GHZ states of up to seven modes}

@@ -1,0 +1,352 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: shalibo2010lifetime
+institution: The Hebrew University of Jerusalem
+key_variable: Lifetime and coherence of individual two-level defects in the AlOx barrier of a phase-qubit junction versus their coupling to the qubit
+curation:
+  source_read: arXiv v1 PDF downloaded from arXiv (sha256 086ec38c), main text and supplementary material (Table I
+    rendered and checked against the extracted text)
+  source_version: arXiv:1007.2577v1
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  notes: Josephson phase qubit (no phase-qubit device type in the vocabulary, so type other). The junction is small,
+    about 1 um2, with an amorphous AlOx barrier and aluminum electrodes. The qubit loop is biased through a flux
+    transformer from an external source. The device sits on the mixing chamber of a dilution refrigerator at a base
+    temperature of 10 mK. The qubit was measured over 8 cooldowns, warming to above 20 K between them to reset the
+    defect population. The paper does not describe the fabrication. Co-authors from UCSB (Neeley, Martinis) suggest a
+    UCSB-style phase qubit, but the paper does not say where it was made.
+- id: D2
+  type: other
+  n_devices: 82
+  freq_GHz_min: 10.8
+  freq_GHz_max: 13.22
+  notes: Ensemble of 82 two-level defects (TLSs) in the tunnel barrier of the D1 junction, found from avoided crossings
+    in the qubit spectrum and probed with swap sequences through the qubit (T1 by swap in, wait, swap out, and T2 by a
+    Ramsey sequence on the defect). Labels TLS01 to TLS82 follow the row order of Supplementary Table I (left column top
+    to bottom, then right column). The cooldown number is the table's CD No. column, so defects with the same number
+    were measured without warming above 20 mK in between. Each sub-device note gives the qubit-defect splitting S from
+    the table (no vocabulary quantity for it). The table also lists a dephasing time computed by the authors from T1 and
+    T2, not stored (no T_phi quantity, and it is derived). The splitting S ranges from 3.3 to 47 MHz in the table, while
+    the text gives 45 MHz as the largest splitting.
+  sub_devices:
+  - {label: TLS01, cooldown: 6, attributes: {mode_freq_GHz: 12.8}, notes: 'splitting S 3.3 MHz'}
+  - {label: TLS02, cooldown: 3, attributes: {mode_freq_GHz: 11.43}, notes: 'splitting S 4.5 MHz'}
+  - {label: TLS03, cooldown: 7, attributes: {mode_freq_GHz: 11.35}, notes: 'splitting S 4.7 MHz'}
+  - {label: TLS04, cooldown: 7, attributes: {mode_freq_GHz: 12.45}, notes: 'splitting S 4.9 MHz'}
+  - {label: TLS05, cooldown: 4, attributes: {mode_freq_GHz: 11.55}, notes: 'splitting S 5.0 MHz'}
+  - {label: TLS06, cooldown: 7, attributes: {mode_freq_GHz: 11.31}, notes: 'splitting S 5.0 MHz'}
+  - {label: TLS07, cooldown: 4, attributes: {mode_freq_GHz: 11.23}, notes: 'splitting S 5.3 MHz'}
+  - {label: TLS08, cooldown: 3, attributes: {mode_freq_GHz: 11.462}, notes: 'splitting S 5.6 MHz'}
+  - {label: TLS09, cooldown: 4, attributes: {mode_freq_GHz: 13.08}, notes: 'splitting S 5.6 MHz'}
+  - {label: TLS10, cooldown: 4, attributes: {mode_freq_GHz: 11.33}, notes: 'splitting S 5.6 MHz'}
+  - {label: TLS11, cooldown: 6, attributes: {mode_freq_GHz: 12.89}, notes: 'splitting S 5.9 MHz'}
+  - {label: TLS12, cooldown: 6, attributes: {mode_freq_GHz: 11.4}, notes: 'splitting S 5.9 MHz'}
+  - {label: TLS13, cooldown: 4, attributes: {mode_freq_GHz: 12.79}, notes: 'splitting S 6.3 MHz'}
+  - {label: TLS14, cooldown: 4, attributes: {mode_freq_GHz: 13.11}, notes: 'splitting S 7.4 MHz'}
+  - {label: TLS15, cooldown: 3, attributes: {mode_freq_GHz: 12.85}, notes: 'splitting S 8.1 MHz'}
+  - {label: TLS16, cooldown: 5, attributes: {mode_freq_GHz: 12.13}, notes: 'splitting S 8.2 MHz'}
+  - {label: TLS17, cooldown: 4, attributes: {mode_freq_GHz: 11.57}, notes: 'splitting S 8.3 MHz'}
+  - {label: TLS18, cooldown: 5, attributes: {mode_freq_GHz: 11.45}, notes: 'splitting S 9.4 MHz'}
+  - {label: TLS19, cooldown: 2, attributes: {mode_freq_GHz: 11.835}, notes: 'splitting S 9.5 MHz'}
+  - {label: TLS20, cooldown: 2, attributes: {mode_freq_GHz: 11.342}, notes: 'splitting S 9.5 MHz'}
+  - {label: TLS21, cooldown: 2, attributes: {mode_freq_GHz: 12.26}, notes: 'splitting S 9.6 MHz'}
+  - {label: TLS22, cooldown: 5, attributes: {mode_freq_GHz: 12.32}, notes: 'splitting S 10.0 MHz'}
+  - {label: TLS23, cooldown: 4, attributes: {mode_freq_GHz: 11.85}, notes: 'splitting S 10.4 MHz'}
+  - {label: TLS24, cooldown: 6, attributes: {mode_freq_GHz: 11.6}, notes: 'splitting S 10.6 MHz'}
+  - {label: TLS25, cooldown: 7, attributes: {mode_freq_GHz: 12.25}, notes: 'splitting S 11.1 MHz'}
+  - {label: TLS26, cooldown: 4, attributes: {mode_freq_GHz: 12}, notes: 'splitting S 11.6 MHz'}
+  - {label: TLS27, cooldown: 2, attributes: {mode_freq_GHz: 11.86}, notes: 'splitting S 11.8 MHz'}
+  - {label: TLS28, cooldown: 1, attributes: {mode_freq_GHz: 11.22}, notes: 'splitting S 12.0 MHz'}
+  - {label: TLS29, cooldown: 5, attributes: {mode_freq_GHz: 11.88}, notes: 'splitting S 12.2 MHz'}
+  - {label: TLS30, cooldown: 6, attributes: {mode_freq_GHz: 12.57}, notes: 'splitting S 12.5 MHz'}
+  - {label: TLS31, cooldown: 3, attributes: {mode_freq_GHz: 11.96}, notes: 'splitting S 12.8 MHz'}
+  - {label: TLS32, cooldown: 2, attributes: {mode_freq_GHz: 11.515}, notes: 'splitting S 13.7 MHz'}
+  - {label: TLS33, cooldown: 4, attributes: {mode_freq_GHz: 11.96}, notes: 'splitting S 14.0 MHz'}
+  - {label: TLS34, cooldown: 2, attributes: {mode_freq_GHz: 10.96}, notes: 'splitting S 14.1 MHz'}
+  - {label: TLS35, cooldown: 7, attributes: {mode_freq_GHz: 10.8}, notes: 'splitting S 14.3 MHz'}
+  - {label: TLS36, cooldown: 6, attributes: {mode_freq_GHz: 13.22}, notes: 'splitting S 14.7 MHz'}
+  - {label: TLS37, cooldown: 3, attributes: {mode_freq_GHz: 11.57}, notes: 'splitting S 14.9 MHz'}
+  - {label: TLS38, cooldown: 5, attributes: {mode_freq_GHz: 11.27}, notes: 'splitting S 15.0 MHz'}
+  - {label: TLS39, cooldown: 3, attributes: {mode_freq_GHz: 12.24}, notes: 'splitting S 15.2 MHz'}
+  - {label: TLS40, cooldown: 4, attributes: {mode_freq_GHz: 11.7}, notes: 'splitting S 15.6 MHz'}
+  - {label: TLS41, cooldown: 7, attributes: {mode_freq_GHz: 11.38}, notes: 'splitting S 15.9 MHz'}
+  - {label: TLS42, cooldown: 7, attributes: {mode_freq_GHz: 11.59}, notes: 'splitting S 16.0 MHz'}
+  - {label: TLS43, cooldown: 5, attributes: {mode_freq_GHz: 11.78}, notes: 'splitting S 16.1 MHz'}
+  - {label: TLS44, cooldown: 5, attributes: {mode_freq_GHz: 11.62}, notes: 'splitting S 16.1 MHz'}
+  - {label: TLS45, cooldown: 1, attributes: {mode_freq_GHz: 10.95}, notes: 'splitting S 16.1 MHz'}
+  - {label: TLS46, cooldown: 2, attributes: {mode_freq_GHz: 12.642}, notes: 'splitting S 16.4 MHz'}
+  - {label: TLS47, cooldown: 7, attributes: {mode_freq_GHz: 11.85}, notes: 'splitting S 16.4 MHz'}
+  - {label: TLS48, cooldown: 5, attributes: {mode_freq_GHz: 12.41}, notes: 'splitting S 17.5 MHz'}
+  - {label: TLS49, cooldown: 7, attributes: {mode_freq_GHz: 12.37}, notes: 'splitting S 17.5 MHz'}
+  - {label: TLS50, cooldown: 8, attributes: {mode_freq_GHz: 12.542}, notes: 'splitting S 18.0 MHz'}
+  - {label: TLS51, cooldown: 4, attributes: {mode_freq_GHz: 11.42}, notes: 'splitting S 18.5 MHz'}
+  - {label: TLS52, cooldown: 2, attributes: {mode_freq_GHz: 11.915}, notes: 'splitting S 18.9 MHz'}
+  - {label: TLS53, cooldown: 6, attributes: {mode_freq_GHz: 12.47}, notes: 'splitting S 19.2 MHz'}
+  - {label: TLS54, cooldown: 5, attributes: {mode_freq_GHz: 11.21}, notes: 'splitting S 20.0 MHz'}
+  - {label: TLS55, cooldown: 7, attributes: {mode_freq_GHz: 12.73}, notes: 'splitting S 20.8 MHz'}
+  - {label: TLS56, cooldown: 2, attributes: {mode_freq_GHz: 11.86}, notes: 'splitting S 21.7 MHz'}
+  - {label: TLS57, cooldown: 7, attributes: {mode_freq_GHz: 12.15}, notes: 'splitting S 22.2 MHz'}
+  - {label: TLS58, cooldown: 2, attributes: {mode_freq_GHz: 11.72}, notes: 'splitting S 23.8 MHz'}
+  - {label: TLS59, cooldown: 7, attributes: {mode_freq_GHz: 12.66}, notes: 'splitting S 23.8 MHz'}
+  - {label: TLS60, cooldown: 6, attributes: {mode_freq_GHz: 12.44}, notes: 'splitting S 25.0 MHz'}
+  - {label: TLS61, cooldown: 1, attributes: {mode_freq_GHz: 11.86}, notes: 'splitting S 25.0 MHz'}
+  - {label: TLS62, cooldown: 3, attributes: {mode_freq_GHz: 11.61}, notes: 'splitting S 25.6 MHz'}
+  - {label: TLS63, cooldown: 6, attributes: {mode_freq_GHz: 12.34}, notes: 'splitting S 25.6 MHz'}
+  - {label: TLS64, cooldown: 7, attributes: {mode_freq_GHz: 11.73}, notes: 'splitting S 25.6 MHz'}
+  - {label: TLS65, cooldown: 6, attributes: {mode_freq_GHz: 13.04}, notes: 'splitting S 26.3 MHz'}
+  - {label: TLS66, cooldown: 1, attributes: {mode_freq_GHz: 12.675}, notes: 'splitting S 27.0 MHz'}
+  - {label: TLS67, cooldown: 4, attributes: {mode_freq_GHz: 11.77}, notes: 'splitting S 27.8 MHz'}
+  - {label: TLS68, cooldown: 1, attributes: {mode_freq_GHz: 12.2}, notes: 'splitting S 28.0 MHz'}
+  - {label: TLS69, cooldown: 2, attributes: {mode_freq_GHz: 12.613}, notes: 'splitting S 29.4 MHz'}
+  - {label: TLS70, cooldown: 2, attributes: {mode_freq_GHz: 11.22}, notes: 'splitting S 29.4 MHz'}
+  - {label: TLS71, cooldown: 3, attributes: {mode_freq_GHz: 12.67}, notes: 'splitting S 29.4 MHz'}
+  - {label: TLS72, cooldown: 8, attributes: {mode_freq_GHz: 12.147}, notes: 'splitting S 30.0 MHz'}
+  - {label: TLS73, cooldown: 4, attributes: {mode_freq_GHz: 12.34}, notes: 'splitting S 30.3 MHz'}
+  - {label: TLS74, cooldown: 6, attributes: {mode_freq_GHz: 11.89}, notes: 'splitting S 31.3 MHz'}
+  - {label: TLS75, cooldown: 7, attributes: {mode_freq_GHz: 10.91}, notes: 'splitting S 31.3 MHz'}
+  - {label: TLS76, cooldown: 5, attributes: {mode_freq_GHz: 12.78}, notes: 'splitting S 34.5 MHz'}
+  - {label: TLS77, cooldown: 6, attributes: {mode_freq_GHz: 12.12}, notes: 'splitting S 34.5 MHz'}
+  - {label: TLS78, cooldown: 2, attributes: {mode_freq_GHz: 11.59}, notes: 'splitting S 35.7 MHz'}
+  - {label: TLS79, cooldown: 6, attributes: {mode_freq_GHz: 11.17}, notes: 'splitting S 37.0 MHz'}
+  - {label: TLS80, cooldown: 1, attributes: {mode_freq_GHz: 11.772}, notes: 'splitting S 41.0 MHz'}
+  - {label: TLS81, cooldown: 4, attributes: {mode_freq_GHz: 12.05}, notes: 'splitting S 45.5 MHz'}
+  - {label: TLS82, cooldown: 1, attributes: {mode_freq_GHz: 11.99}, notes: 'splitting S 47.0 MHz'}
+measurements:
+- device: D1
+  quantity: T1
+  value: 270
+  unit: ns
+  statistic: reported
+  data_location: Main text p. 3, first paragraph
+  conditions: {temperature_mK: 10}
+  notes: Qubit lifetime when biased away from any visible defect splitting.
+- device: D1
+  quantity: T2
+  value: 90
+  unit: ns
+  statistic: reported
+  data_location: Main text p. 3, first paragraph
+  conditions: {temperature_mK: 10}
+  notes: Qubit coherence time away from any defect splitting. The protocol is not named for the qubit.
+- device: D2
+  quantity: T1
+  value: 187
+  unit: ns
+  statistic: single
+  labels: [TLS32]
+  data_location: Fig. 2a and main text p. 2
+  conditions: {freq_GHz: 11.515}
+  notes: Representative defect T1 curve. The same defect (T1 187 ns, T2 148 ns, 11.515 GHz) is row TLS32 of Supplementary
+    Table I.
+- device: D2
+  quantity: T2R
+  value: 148
+  unit: ns
+  statistic: single
+  labels: [TLS32]
+  data_location: Fig. 2b and main text p. 2
+  conditions: {freq_GHz: 11.515}
+  notes: Representative defect Ramsey decay, same defect as the T1 of Fig. 2a.
+- device: D2
+  quantity: T1
+  value: 12
+  unit: ns
+  statistic: min
+  n: 82
+  data_location: Main text p. 3, first paragraph
+  notes: Lower end of the defect lifetimes over the 82-defect ensemble.
+- device: D2
+  quantity: T1
+  value: 6000
+  unit: ns
+  statistic: max
+  qualifier: '>'
+  n: 82
+  data_location: Main text p. 3, first paragraph
+  notes: The text says the lifetimes reach more than 6000 ns. Table I lists 6000 ns for the longest one.
+- device: D2
+  quantity: T2R
+  value: 30
+  unit: ns
+  statistic: min
+  qualifier: '~'
+  data_location: Main text p. 3, first paragraph
+  notes: Lower end of the defect coherence times as the text rounds it (Table I has 27 ns as its smallest value).
+- device: D2
+  quantity: T2R
+  value: 150
+  unit: ns
+  statistic: max
+  qualifier: '~'
+  data_location: Main text p. 3, first paragraph
+  notes: Upper end of the defect coherence times as the text rounds it, leaving out one anomalous defect. Table I has
+    several values above 150 ns (156, 212 and 950 ns).
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: ns
+  statistic: reported
+  columns: [label, value]
+  method: table
+  data_location: Supplementary Table I
+  conditions: {temperature_mK: 10}
+  notes: One fitted exponential decay time per defect. Stored with statistic reported, like S2, because four defects
+    have a printed T2 slightly above 2 T1, which the authors attribute to measurement error (see S2).
+  points:
+    - [TLS01, 365]
+    - [TLS02, 220]
+    - [TLS03, 6000]
+    - [TLS04, 26]
+    - [TLS05, 4700]
+    - [TLS06, 132]
+    - [TLS07, 590]
+    - [TLS08, 650]
+    - [TLS09, 117]
+    - [TLS10, 160]
+    - [TLS11, 4400]
+    - [TLS12, 623]
+    - [TLS13, 335]
+    - [TLS14, 40]
+    - [TLS15, 291]
+    - [TLS16, 190]
+    - [TLS17, 400]
+    - [TLS18, 373]
+    - [TLS19, 170]
+    - [TLS20, 185]
+    - [TLS21, 453]
+    - [TLS22, 147]
+    - [TLS23, 45]
+    - [TLS24, 12]
+    - [TLS25, 275]
+    - [TLS26, 1000]
+    - [TLS27, 240]
+    - [TLS28, 2400]
+    - [TLS29, 1000]
+    - [TLS30, 243]
+    - [TLS31, 70]
+    - [TLS32, 187]
+    - [TLS33, 300]
+    - [TLS34, 209]
+    - [TLS35, 1600]
+    - [TLS36, 55]
+    - [TLS37, 210]
+    - [TLS38, 158]
+    - [TLS39, 165]
+    - [TLS40, 62]
+    - [TLS41, 123]
+    - [TLS42, 550]
+    - [TLS43, 51]
+    - [TLS44, 70]
+    - [TLS45, 600]
+    - [TLS46, 1080]
+    - [TLS47, 37]
+    - [TLS48, 165]
+    - [TLS49, 150]
+    - [TLS50, 106]
+    - [TLS51, 91]
+    - [TLS52, 208]
+    - [TLS53, 72]
+    - [TLS54, 127]
+    - [TLS55, 41]
+    - [TLS56, 156]
+    - [TLS57, 85]
+    - [TLS58, 60]
+    - [TLS59, 32]
+    - [TLS60, 44]
+    - [TLS61, 355]
+    - [TLS62, 53]
+    - [TLS63, 32]
+    - [TLS64, 224]
+    - [TLS65, 217]
+    - [TLS66, 110]
+    - [TLS67, 62]
+    - [TLS68, 50]
+    - [TLS69, 56]
+    - [TLS70, 89]
+    - [TLS71, 193]
+    - [TLS72, 150]
+    - [TLS73, 82]
+    - [TLS74, 31]
+    - [TLS75, 300]
+    - [TLS76, 125]
+    - [TLS77, 48]
+    - [TLS78, 26]
+    - [TLS79, 243]
+    - [TLS80, 220]
+    - [TLS81, 476]
+    - [TLS82, 60]
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: ns
+  statistic: reported
+  columns: [label, value]
+  method: table
+  data_location: Supplementary Table I
+  conditions: {temperature_mK: 10}
+  notes: Ramsey coherence time per defect, only where the table gives one (44 defects). The supplement says some
+    T1-limited defects show a T2 slightly longer than 2 T1 because of measurement error and leaves their dephasing time
+    blank. These are TLS23 (T1 45, T2 95 ns), TLS58 (60, 120 ns) and TLS81 (476, 950 ns). TLS67 (62, 130 ns) also
+    exceeds 2 T1 but has a dephasing time printed. The text counts 43 (main text) or
+    42 (supplement) defects with T2 while the table has 44 entries. Stored as printed.
+  points:
+    - [TLS14, 50]
+    - [TLS15, 66]
+    - [TLS16, 50]
+    - [TLS18, 68]
+    - [TLS20, 85]
+    - [TLS21, 47]
+    - [TLS22, 76]
+    - [TLS23, 95]
+    - [TLS25, 68]
+    - [TLS29, 90]
+    - [TLS30, 50]
+    - [TLS31, 80]
+    - [TLS32, 148]
+    - [TLS34, 115]
+    - [TLS36, 95]
+    - [TLS37, 63]
+    - [TLS38, 65]
+    - [TLS39, 100]
+    - [TLS41, 40]
+    - [TLS44, 100]
+    - [TLS46, 70]
+    - [TLS48, 110]
+    - [TLS50, 81]
+    - [TLS51, 144]
+    - [TLS53, 36]
+    - [TLS54, 100]
+    - [TLS56, 120]
+    - [TLS58, 120]
+    - [TLS62, 100]
+    - [TLS64, 48]
+    - [TLS65, 50]
+    - [TLS67, 130]
+    - [TLS69, 52]
+    - [TLS70, 41]
+    - [TLS71, 50]
+    - [TLS72, 212]
+    - [TLS73, 58]
+    - [TLS75, 120]
+    - [TLS76, 114]
+    - [TLS77, 52]
+    - [TLS78, 27]
+    - [TLS79, 68]
+    - [TLS80, 156]
+    - [TLS81, 950]
+pending_figures:
+- {figure: Fig. 3a, what: Histogram of the 82 defect frequencies with a log-normal fit}
+- {figure: Fig. 3b, what: Histogram of defect splitting sizes with the standard-model curve}
+- {figure: Fig. 3c, what: Window-averaged defect T1 versus splitting with power-law fit and simulation}
+- {figure: Fig. 3d, what: Window-averaged defect T2 and dephasing time versus splitting}
+- {figure: Supplementary Fig. 1, what: T1, T2 and dephasing time of every defect versus splitting (same data as Table I)}

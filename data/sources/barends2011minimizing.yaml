@@ -1,0 +1,91 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: barends2011minimizing
+institution: University of California, Santa Barbara, with SRON Netherlands Institute for Space Research
+pi_lab: Baselmans and Martinis
+key_variable: Infrared shielding of the sample stage (box-in-a-box with black coating) against stray 4 K light
+curation:
+  source_read: arXiv v1 PDF downloaded from arXiv (sha256 55353a35), full text (4 pages)
+  source_version: arXiv:1105.4642v1
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  freq_GHz_min: 3.8
+  freq_GHz_max: 4.5
+  n_devices: 4
+  notes: Four half-wave Al CPW resonators, 52 nm film, capacitively coupled to a feedline, measured at high power to
+    suppress two-level-system loss. The central line is galvanically isolated, which rules out quasiparticle outdiffusion
+    and hot electrons. Kinetic inductance fraction 0.28. The same resonators were measured in a plain sample box
+    (label plain_box) and in the light-tight stage (label light_tight). In the plain box the low-temperature plateau
+    of Q corresponds to an excess quasiparticle density of 230 per um3. The authors extrapolate a stray-light limit on
+    Q of about 1e8 in the light-tight configuration, which is an estimate and not stored. The substrate is not stated.
+  sub_devices:
+  - {label: plain_box, attributes: {packaging: sample box only with no infrared shielding}}
+  - {label: light_tight, attributes: {packaging: box-in-a-box light-tight stage with black-coated outer can and sample box lid and coax filters}}
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: hanger
+    data_location: Fig. 1 inset and caption, p. 2
+  fabrication:
+    data_location: p. 2 (film thickness), Fig. 2 and p. 2 (sample stage)
+    base_film: {material: Al, thickness_nm: 52}
+    packaging:
+      enclosure: Sample box inside a larger box on the 50 mK stage closed by an outer can, inner surfaces of the outer can
+        and the sample box lid black coated
+      magnetic_shield: true
+      ir_shielding: true
+      details: Black coating of silica powder, fine carbon powder and 1 mm SiC grains in Stycast, about 90 percent absorptive
+        from 0.3 to 2.5 THz. The magnetic shield is attached to the 4 K stage. Fig. 3 compares partial shielding variants
+        (no can, Al tape, uncoated can, can on 0.5 mm spacers, coated or uncoated lid, with or without coax filters).
+- id: D2
+  type: other
+  architecture: 2D
+  n_devices: 1
+  notes: Josephson phase qubit (no phase-qubit device type in the vocabulary, so type other), measured with the filters
+    and black outer can in place (label light_tight) and with only the outer can removed (label can_removed). The 120 ns
+    T1 corresponds to a quasiparticle density of 170 per um3 by the authors' estimate. The qubit design and fabrication
+    are not described.
+  sub_devices:
+  - {label: can_removed, attributes: {packaging: light-tight stage with the outer can removed}}
+  - {label: light_tight, attributes: {packaging: box-in-a-box light-tight stage with black-coated outer can and coax filters}}
+measurements:
+- {device: D1, quantity: Qi_HP, value: 1.0e+5, unit: '1', statistic: typical, qualifier: '~', labels: [plain_box], data_location: Abstract,
+    p. 1-2 and Fig. 1, conditions: {temperature_mK: 50}, notes: Low-temperature plateau of the internal Q in the plain sample box.}
+- {device: D1, quantity: Qi_HP, value: 2.0e+6, unit: '1', statistic: typical, labels: [light_tight], data_location: p. 2, p. 3 and Fig. 1,
+    conditions: {temperature_mK: 50}, notes: Internal Q of the same resonators in the light-tight stage, insensitive to the cryostat temperature.}
+- {device: D2, quantity: T1, value: 450, unit: ns, statistic: single, labels: [light_tight], data_location: p. 3, notes: With filters and
+    black outer can, no rise of the relaxation rate as the 4 K stage is warmed (Fig. 4).}
+- {device: D2, quantity: T1, value: 120, unit: ns, statistic: single, labels: [can_removed], data_location: Abstract and p. 3-4}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Adiabatic demagnetization refrigerator
+  base_temperature_mK: 50
+  shielding: [magnetic_shield, ir_shield, light_tight]
+  data_location: p. 2 and Fig. 2
+  details: Readout through two 0.86 mm CuNi coaxial cables from the 4 K stage to 50 Ohm metal-powder filters (bronze and
+    carbon powder, NbTi centre conductor) on the 50 mK sample stage, measured with a vector network analyzer and a low-noise
+    cryogenic amplifier and a room-temperature amplifier. The filter transmission at 4.2 K falls by 0.18 dB per GHz. The
+    ADR has no mixing chamber, so the 50 mK sample stage parts are given as stage sample. The amplifier stage is not stated.
+  lines:
+  - role: readout_input
+    label: input coax
+    parts:
+    - {stage: 4K, part: other, details: 0.86 mm CuNi coaxial cable from the 4 K stage to the sample stage}
+    - {stage: sample, part: lowpass_filter, details: 50 Ohm metal-powder coax filter on the 50 mK sample stage}
+  - role: output
+    label: output coax
+    parts:
+    - {stage: sample, part: lowpass_filter, details: 50 Ohm metal-powder coax filter on the 50 mK sample stage}
+    - {stage: 4K, part: other, details: 0.86 mm CuNi coaxial cable to the 4 K stage}
+    - {stage: not_stated, part: amplifier, details: Low-noise cryogenic amplifier}
+pending_figures:
+- {figure: Fig. 1, what: Quality factors of four half-wave Al resonators against sample temperature in the plain and light-tight mounts}
+- {figure: Fig. 3, what: Resonator loss 1/Qi against cryostat (4 K stage) temperature for each shielding variant}
+- {figure: Fig. 4, what: Phase qubit relaxation rate against cryostat temperature and against blackbody radiator temperature}

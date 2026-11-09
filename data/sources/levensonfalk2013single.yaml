@@ -1,0 +1,167 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: levensonfalk2013single
+institution: University of California, Berkeley
+key_variable: Trapped quasiparticle population in Al nanobridge junctions versus flux and temperature, read from a resonator frequency shift
+curation:
+  source_read: arXiv v1 PDF (sha 521a2455, 16 pages, full text and supplement, Figs. 1 to 3 rendered)
+  source_version: arXiv:1310.6996v1
+  tier: B
+  curated_by: Claude (intake labs batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D lumped LC oscillator with a nanobridge SQUID in series with a meander inductor, shunted by an interdigitated capacitor
+  base_metal: Al
+  substrate: Si
+  freq_GHz_min: 4.72
+  freq_GHz_max: 4.72
+  n_devices: 1
+  notes: Single device. Two variable-thickness Al nanobridges, 8 nm thick, 100 nm long and 25 nm wide, in a 2 x 2 um SQUID loop with
+    750 nm banks (main text 80 nm banks, supplement 73 nm after tilted evaporation), in series with a linear 1.2 nH inductance (simulated) and shunted by an
+    interdigitated capacitor. Effective channel number about 683 (no vocabulary entry) and retrapping times are stated in the text. The retrapping time falls from 60 to 15 us as flux grows in the main
+    text (60 to 20 us for flux 0.35 to 0.55 in the supplement) and the QP excitation time is typically 1 to 5 us, and neither time has a vocabulary quantity. Junction participation
+    q0 is 0.015.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: capacitive
+    port: reflection
+    lumped_capacitor: interdigitated
+    lumped_inductor: meander
+    details: Small interdigitated coupling capacitors set critical coupling. Measured in reflection through a cryogenic circulator with
+      a directional coupler for the excitation tone. A fast flux line is present but not used.
+    data_location: Fig. 1b,c and main text p. 2
+  fabrication:
+    data_location: Supplement p. 1 (Fabrication details)
+    substrate:
+      material: si
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      base_pressure_torr: 1.0e-8
+      details: Two evaporations in an e-beam evaporator, base pressure about 1e-8 Torr. First 8 nm at normal incidence forms the
+        bridge, then 80 nm at a tilt of 36 degrees forms the banks only, as the bridge is occluded by the resist window.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: Two-layer PMMA/copolymer resist written in an SEM at 30 keV, developed in MIBK:IPA 1:3 at -15 C, lifted off in acetone.
+    junction:
+      stack: Al nanobridge (variable thickness, no barrier)
+      method: nanowire
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: Junctions are variable-thickness constrictions (Dayem-bridge style) in the same two evaporations as the rest of the circuit.
+    packaging:
+      enclosure: Small copper box with a superconducting flux coil underneath
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Multiple layers of thermal and magnetic shielding. Radiation shielding was improved over the experiments and the data
+        are for the lowest quasiparticle density reached.
+measurements:
+- device: D1
+  quantity: f_res
+  value: 4.72
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2
+  conditions: {flux_Phi0: 0}
+- device: D1
+  quantity: Qi_LP
+  value: 5.3e+4
+  unit: '1'
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 2
+  notes: Stated with Qext approximately equal to Qint and twice the total Q. Weak probe tone, photon number not stated.
+- device: D1
+  quantity: Qc
+  value: 5.3e+4
+  unit: '1'
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 2
+- device: D1
+  quantity: kappa
+  value: 180
+  unit: kHz
+  statistic: single
+  data_location: Main text p. 2
+  notes: Linewidth stated for the critically coupled resonator.
+- device: D1
+  quantity: L_J
+  value: 0.035
+  unit: nH
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Main text p. 3
+  notes: About 35 pH per junction, from the flux tuning fit (unit conversion from pH).
+- device: D1
+  quantity: L_J
+  value: 0.036
+  unit: nH
+  statistic: fit_parameter
+  data_location: Supplement p. 1 (Extracting q0 and LJ)
+  notes: 36 pH per junction from q0 = 0.015 and the simulated L = 1.2 nH (unit conversion from pH).
+- device: D1
+  quantity: x_qp
+  value: 1.0e-6
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 4
+  conditions: {temperature_mK: 75, flux_Phi0: 0.464}
+  notes: Extracted from the trapping fits at 75 mK. Fig. 3b shows the values up to 200 mK. Paper notes this is the lowest density observed
+    after adding radiation shielding.
+- device: D1
+  quantity: n_qp
+  value: 0.49
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Fig. 3a (annotation) and Fig. 3b
+  conditions: {flux_Phi0: 0.464}
+  notes: Average trapped quasiparticle number. The main text says the Fig. 3a fits are at 75 mK and the caption says 100 mK. The point at 75 mK
+    in Fig. 3b is near 0.49, so 75 mK is the likely temperature. No temperature condition is stored because the source disagrees with itself.
+- device: D1
+  quantity: n_qp
+  value: 7
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Main text p. 4 and Fig. 4
+  conditions: {temperature_mK: 100, flux_Phi0: 0.432}
+  notes: Radiator near the sample box heated on purpose to raise the quasiparticle density. Value from the fit constrained to one
+    parameter, and also from the Lorentzian centre point when width and centre are fitted separately.
+- device: D1
+  quantity: n_qp
+  value: 19
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Main text p. 4 and Fig. 4
+  conditions: {temperature_mK: 100, flux_Phi0: 0.432}
+  notes: From the width of the convolved Gaussian in the separate-fit case, same data as the value of 7. Supplement says the width-derived
+    value is about three times the shift-derived value.
+pending_figures:
+- {figure: Fig. 3b, what: Trapped quasiparticle number at flux 0.464 and x_qp versus temperature from 75 to 200 mK}
+- {figure: Fig. 2, what: Resonance lineshapes versus flux and temperature}
+- {figure: Fig. 5, what: Spectroscopy of the 0-QP resonance height versus flux and excitation frequency}
+- {figure: Fig. S1b, what: Quasiparticle excitation and retrapping time constants versus flux with the electron-phonon model}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Cryogen-free dilution refrigerator
+  base_temperature_mK: 10
+  shielding: [magnetic_shield, ir_shield]
+  data_location: Fig. 1b and Main text p. 2 (setup paragraph)
+  details: Simplified schematic only. Weak probe through a circulator, strong excitation tone added through a directional coupler, reflected
+    signal to a HEMT at 3 K, then amplifiers at room temperature. Static flux from a superconducting coil below the copper box. The input lines
+    are described as heavily attenuated with no number.
+  lines:
+  - role: input
+    parts:
+    - {stage: not_stated, part: directional_coupler, details: Adds the excitation tone}
+    - {stage: not_stated, part: circulator}
+  - role: output
+    parts:
+    - {stage: not_stated, part: circulator, details: Same circulator as the input path}
+    - {stage: 4K, part: hemt, details: Stated at 3 K in the text}
+    - {stage: room_temperature, part: amplifier, details: Multiple stages at room temperature}

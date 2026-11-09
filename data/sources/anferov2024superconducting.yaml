@@ -1,0 +1,236 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: anferov2024superconducting
+institution: University of Chicago and Stanford University
+key_variable: K-band (11 to 24 GHz) transmons with Nb trilayer junctions, coherence vs temperature up to 1 K
+curation:
+  source_read: arXiv PDF 2402.03031v2 (sha256 f62e4622), full text with Appendices A to H
+  source_version: arXiv:2402.03031v2
+  tier: B
+  curated_by: Claude (intake labs resume 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire (HEMEX), 330 um
+  junction_stack: Nb/Al/AlOx/Al/Nb
+  junction_method: trilayer (self-aligned, SiO2 sidewall spacer)
+  freq_GHz_min: 11
+  freq_GHz_max: 24
+  labels: [B2, B3, B4, C1, C2]
+  notes: >-
+    K-band transmons from three wafers (A, B, C), several per 5 mm chip on a shared feedline, with Nb trilayer junctions
+    of Jc 0.19 to 0.36 kA/cm2 and junction fingers 0.4 to 0.8 um wide, all by optical lithography. Only the qubits the
+    paper names are listed as labels. Some qubits could not be measured in the time domain (outside the mixer bands for
+    wafers A and C, or overlapping the readout resonators near 21 GHz for wafer B), and the highest-frequency qubits sit
+    above their readout resonators and are likely Purcell limited. T1 fluctuates in time by about 6 percent (Appendix G,
+    qubit C1). Coherence values are at 60 mK (Fig. 3 title). The paper finds T1 unaffected by quasiparticles up to about
+    1 K and similar performance up to about 250 mK, with T2* falling above 200 mK from thermal photons in the readout
+    resonator. Rabi rates reach 100 MHz, and pi pulses use sigma of 20 to 40 ns.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: xmon
+    ground_connection: grounded
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_feedline
+    details: Rounded cross-shaped capacitor to ground with the trilayer junction at its top, capacitively coupled to a 20 to
+      22 GHz quarter-wave CPW resonator whose other end couples inductively to the common feedline. Qubits are driven and read
+      through the feedline in transmission. No flux control is described.
+    data_location: Sec. II, Fig. 1b,c
+  fabrication:
+    data_location: Appendix A (Fabrication Methods), Table I, Appendix B, Appendix D
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: HEMEX
+      thickness_um: 330
+      preparation: [solvent_clean, piranha, in_situ_bake]
+      details: Ultrasonic toluene, acetone, methanol, IPA and DI clean, 2 min piranha at 40 C, then above 200 C bake under
+        vacuum for an hour in the Plassys load lock.
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      thickness_nm: 80
+      vendor_or_tool: Plassys MEB550S
+      details: Bottom Nb of the trilayer at more than 0.5 nm/s with rotation, after Ti gettering below 5e-8 mbar. The wiring
+        layer is 160 nm Nb evaporated after a 5 min Ar ion clean, briefly oxidized at 3 mbar for 30 s to form Nb2O5.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: Heidelberg MLA150 at 375 nm on AZ MiR 703. Trilayer etched in a chlorine ICP RIE (Etch 1, Cl2, BCl3, Ar) with
+        a DI quench, then the SiO2 spacer etched with CF4 and CHF3 (Etch 2) and the wiring layer and final structure with
+        CHF3, SF6, Ar and O2 (Etch 3, reduced SF6 to avoid sulfur residues), all in an Apex SLR ICP etcher.
+    junction:
+      stack: Nb/Al/AlOx/Al/Nb
+      method: trilayer
+      lithography: laser_direct_write
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550S
+      ion_clean: true
+      oxidation: 15 percent O2 in Ar at a static pressure (Jc set by oxygen exposure)
+      details: 80 nm Nb, 8 nm Al at 10 degrees with rotation, light Ar ion etch (400 V, 15 mA, 10 s), oxidation, 3 nm Al,
+        150 nm Nb counterelectrode. SiO2 sidewall spacer by low-temperature PECVD (SiH4 and N2O, 100 W, chamber at 190 C,
+        wafer kept below 230 C) to keep Jc high, then Ar ion clean of the counterelectrode (400 V, 15 mA, 5 min) before the
+        wiring layer.
+    post_treatment:
+      steps: [oxygen_plasma, solvent_clean, other]
+      details: Mild 180 W oxygen plasma to strip crosslinked resist, NMP at 80 C, dicing to 7 mm, solvent clean. Remaining
+        spacer removed in 10 to 15 s of AlPAD Etch 639, then fluorocarbon residues and some surface oxide removed in Dupont
+        EKC 265 at 72 C (removes about 10 nm Nb). Chips packaged and cooled within 30 min of this final etch.
+    packaging:
+      enclosure: Three-piece high-purity copper K-band package with a Rogers 3003 board and 2.92 mm connectors, chip held on indium
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Copper polished and deoxidized with glutamic acid just before packaging. Sets of three wirebonds per
+        connection. Simulated insertion loss below 0.2 dB per transition up to 27 GHz, nearest package mode above 27 GHz.
+        Two layers of mu-metal around the package (Appendix E).
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.6
+  unit: us
+  statistic: best
+  data_location: Sec. III.B, Fig. 3c
+  conditions: {temperature_mK: 60}
+  notes: Best device. Which qubit is not stated.
+- device: D1
+  quantity: T1
+  value: 0.991
+  unit: us
+  statistic: single
+  data_location: Fig. 3a
+  conditions: {temperature_mK: 60}
+  notes: Example population decay fit. Which qubit is not stated.
+- device: D1
+  quantity: T2R
+  value: 1.885
+  unit: us
+  statistic: single
+  data_location: Fig. 3b
+  conditions: {temperature_mK: 60}
+  notes: Example Ramsey fit (T2*). Which qubit is not stated.
+- device: D1
+  quantity: T2R
+  value: 1.124
+  unit: us
+  statistic: mean
+  data_location: Fig. 3d caption
+  conditions: {temperature_mK: 60}
+  notes: Average Ramsey T2* over the qubits studied.
+- device: D1
+  quantity: T2E
+  value: 1.357
+  unit: us
+  statistic: mean
+  data_location: Fig. 3d caption
+  conditions: {temperature_mK: 60}
+  notes: Average Hahn echo T2 over the qubits studied. For low-T1 qubits such as B4 the echo could not be measured.
+- device: D1
+  quantity: Q
+  value: 0.792e+5
+  unit: '1'
+  statistic: mean
+  data_location: Fig. 3c caption
+  conditions: {temperature_mK: 60}
+  notes: Overall mean qubit quality factor Q1 = omega_q T1, with some wafer to wafer variation.
+- device: D1
+  quantity: P_excited
+  value: 0.017
+  unit: percent
+  statistic: single
+  uncertainty: 0.004
+  labels: [C1]
+  data_location: Sec. IV, Fig. 4 caption
+  notes: Residual excited-state population from e-f Rabi amplitudes with and without a g-e swap.
+- device: D1
+  quantity: T_eff
+  value: 116
+  unit: mK
+  statistic: single
+  labels: [C1]
+  data_location: Sec. IV
+  notes: Effective qubit temperature from the residual population, above the fridge temperature.
+- device: D1
+  quantity: f01
+  value: 18.474
+  unit: GHz
+  statistic: single
+  data_location: Fig. 2a caption
+  notes: g-e frequency of the qubit in the spectroscopy example. Which qubit is not stated.
+- device: D1
+  quantity: anharmonicity
+  value: 200
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Sec. III
+  notes: The paper defines alpha as f_ef - f_ge and says it is typically near 200 MHz, as a magnitude without a sign.
+- device: D1
+  quantity: kappa
+  value: 2
+  unit: MHz
+  statistic: min
+  data_location: Sec. II
+  notes: Readout resonator to feedline coupling rate range kappa/2pi of 2 to 9 MHz.
+- device: D1
+  quantity: kappa
+  value: 9
+  unit: MHz
+  statistic: max
+  data_location: Sec. II
+- device: D1
+  quantity: f_readout
+  value: 20
+  unit: GHz
+  statistic: min
+  data_location: Sec. II
+  notes: Readout resonators span 20 to 22 GHz.
+- device: D1
+  quantity: f_readout
+  value: 22
+  unit: GHz
+  statistic: max
+  data_location: Sec. II
+pending_figures:
+- {figure: Fig. 3c, what: T1 vs qubit frequency per qubit grouped by wafer A to C}
+- {figure: Fig. 3d, what: T2* and Hahn echo T2 vs qubit frequency per qubit}
+- {figure: Fig. 5a, what: T1 vs temperature (to 1 K) for qubits B2, B3 and C2}
+- {figure: Fig. 5b, what: T2* vs temperature for qubits B2, B3 and C2 with thermal dephasing model}
+- {figure: Fig. 5c, what: Pure dephasing rate vs temperature for qubits B2, B3 and C2}
+- {figure: Fig. S3a-c, what: Junction inductance vs area and Jc vs oxygen exposure and anneal temperature, incl. witness junctions of wafers B and C}
+- {figure: Fig. S8a, what: T1 of qubit C1 vs time over about 4000 s}
+- {figure: Fig. S9, what: T1 and T2 vs temperature for the Nb qubits (frequency labels) and an Al comparison qubit}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Dilution refrigerator (model not stated)
+  shielding: [mu_metal]
+  data_location: Appendix E, Fig. S6
+  details: Mixing chamber at 65 to 95 mK. Two mu-metal layers around the copper package. The text gives 50 dB of cryogenic
+    attenuation on the input, while Fig. S6 draws two 20 dB XMA 1.85 mm attenuators (4 K and MXC) plus a 10 dB Eravant
+    coupler at room temperature, so the parts below follow the figure. Room-temperature heterodyne chain with an RFSoC
+    ZCU111 (QICK), Keysight PXG and Signalcore SC2252A sources, Minicircuits mixers, filters and amplifiers, and an Eravant
+    SBL-1832734025-KFKF-S1 +40 dB amplifier on the output. Fairview SM3224 2.92 mm hermetic connectors.
+  lines:
+  - role: input
+    label: Qubit and readout input
+    stated_attenuation_dB: 50
+    parts:
+    - {stage: room_temperature, part: directional_coupler, dB: 10, model: Eravant SCD-063403 1010-KF-SA, details: Combines qubit and readout tones}
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA 6782-6165-dB-CRYO}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA 6782-6165-dB-CRYO}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator, count: 2, model: QMC-CRYOISO-1826-MF}
+    - {stage: 4K, part: amplifier, gain_dB: 32, model: LNF-LNC15_29B, details: 'Cryogenic low noise amplifier, noise temperature about 8.5 K, reached through NbTi coax'}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40, model: Eravant SBL-1832734025-KFKF-S1}

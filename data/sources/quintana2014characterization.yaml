@@ -1,0 +1,107 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: quintana2014characterization
+institution: University of California, Santa Barbara
+key_variable: Lift-off versus etched CPW centre traces, oxygen descum, ion-mill strength and resist residue against resonator TLS loss
+curation:
+  source_read: arXiv v1 PDF downloaded from arXiv (sha256 e86102b8), full text (6 pages, Table I checked)
+  source_version: arXiv:1407.4769v1
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  notes: Half-wave Al CPW resonators near 6 GHz (W 15 um, G 10 um) on one chip, some fully etched (control) and some with
+    centre traces deposited by transmon-style lift-off into an etched slot, with or without an oxygen descum before the
+    deposition. Low-power Qi of lift-off resonators without descum is about three times below the etched control, and the
+    descum restores it to about the control level (Fig. 1e, no numbers stated). The lift-off substrate was three times
+    rougher (0.3 against 0.1 nm RMS by AFM) with no clear effect. HRTEM shows a 1.6 nm carbon-rich residue and about 2 nm
+    of oxide-like layer at the undescummed interface. Simulations say the added loss would fit a 2 nm layer with
+    permittivity 2 and loss 3e-3, or permittivity 10 and loss 1.5e-2.
+  sub_devices:
+  - {label: etched, notes: 'Purely etched control resonators'}
+  - {label: liftoff_no_descum, notes: 'Lift-off centre trace, 45 or 60 s development, no descum'}
+  - {label: liftoff_descum, notes: 'Lift-off centre trace with downstream oxygen ash descum at 150 C'}
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: hanger
+    center_width_um: 15
+    gap_um: 10
+    data_location: p. 1-2 and Fig. 1a
+  fabrication: &fab
+    data_location: p. 1-2 (etch and lift-off process)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      preparation: [solvent_clean, ar_ion_clean]
+      details: Polished wafer, solvent cleaned, gentle in-situ argon ion beam clean before the base Al.
+    base_film: {material: Al, deposition: ebeam_evaporation, details: High-vacuum e-beam evaporator.}
+    patterning:
+      lithography: contact_optical
+      etch: dry_chlorine
+      details: Photolithography (the paper does not say contact or stepper) and BCl3/Cl2 ICP etch. Lift-off centre traces
+        use a dehydration bake, MMA(8.5)MAA copolymer under 950K PMMA each baked at 160 C for 10 min, e-beam lithography, MIBK
+        1:3 IPA development, an optional downstream oxygen ash descum at 150 C, overnight pumping and evaporation in the same
+        evaporator with no in-situ clean, then liftoff in NMP at 80 C for 3 h and IPA.
+    packaging:
+      enclosure: Aluminum sample box on the 50 mK stage of an ADR
+      enclosure_material: al
+      wirebonded: true
+      magnetic_shield: true
+      ir_shielding: true
+      details: Filtering and shielding as in Refs. 15 and 32, so radiation and vortex losses are negligible.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  n_devices: 10
+  notes: Etched quarter-wave Al CPW resonators, five whose bare sapphire saw a weak in-situ Ar ion clean (200 eV, about 5e15
+    per cm2) and five a strong mill (400 eV, about 5e17 per cm2, as used to remove native AlOx for Xmon junction contacts).
+    Low-power Qi is about two times lower after the strong mill (Fig. 2a). HRTEM shows a 1.2 nm disordered sapphire layer
+    after the strong mill and none resolvable after the weak clean.
+  sub_devices:
+  - {label: weak_mill}
+  - {label: strong_mill}
+  resonator: {kind: cpw_quarter_wave, port: hanger, data_location: p. 3}
+  fabrication: *fab
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  notes: Trap-capacitor test, a quarter-wave CPW loaded by a parallel-plate capacitor whose cleaned Al bottom plate saw
+    copolymer resist spun, exposed and developed before the top plate was deposited, trapping any residue (Fig. 3). The
+    loss tangent of the trapped contamination follows from the frequency shift and Q, allowing for the native AlOx layer.
+  resonator: {kind: cpw_quarter_wave, data_location: p. 3 and Fig. 3}
+- id: D4
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  notes: Hanging quarter-wave CPW resonators of several geometries spin-coated with 500 nm of copolymer resist (160 C bake),
+    measured before and after deep-UV exposure. COMSOL gives the copolymer permittivity 2.6 +- 0.1, unchanged by exposure.
+    Ellipsometry of stripped resist residue (Table I) finds up to 4.2 nm of e-beam resist left on sapphire after acetone
+    and IPA, removed by a 1 min downstream oxygen ash.
+  sub_devices:
+  - {label: unexposed}
+  - {label: duv_exposed}
+  resonator: {kind: cpw_quarter_wave, port: hanger, data_location: p. 4}
+measurements:
+- {device: D2, quantity: tan_delta, value: 1.0e-2, unit: '1', statistic: fit_parameter, qualifier: '~', labels: [strong_mill], data_location: p. 3,
+    notes: Intrinsic TLS loss tangent of the ion-mill-damaged sapphire layer from COMSOL, assuming permittivity 10.}
+- {device: D3, quantity: tan_delta, value: 1.6e-3, unit: '1', statistic: min, data_location: p. 3, notes: Net intrinsic TLS loss tangent of
+    the trapped resist contamination, range from the uncertainty in the native AlOx thickness, permittivity and loss.}
+- {device: D3, quantity: tan_delta, value: 3.6e-3, unit: '1', statistic: max, data_location: p. 3}
+- {device: D4, quantity: tan_delta, value: 5.1e-4, unit: '1', statistic: fit_parameter, uncertainty: 0.3e-4, labels: [unexposed], data_location: p. 4,
+    notes: Intrinsic TLS loss tangent of bulk copolymer resist at low temperature and power.}
+- {device: D4, quantity: tan_delta, value: 7.7e-4, unit: '1', statistic: fit_parameter, uncertainty: 0.5e-4, labels: [duv_exposed], data_location: p. 4,
+    notes: Bulk copolymer after deep-UV exposure.}
+pending_figures:
+- {figure: Fig. 1e, what: Qi against photon number for etched, lift-off without descum and lift-off with descum resonators}
+- {figure: Fig. 2a, what: Qi against photon number for five weak-mill and five strong-mill resonators}
+- {figure: Fig. 4, what: Simulated T1 limit at 6 GHz from each CPW interface against residue permittivity}

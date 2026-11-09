@@ -1,0 +1,210 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: ke2025scaffold
+institution: Academia Sinica (Taiwan), with University of Wisconsin-Madison, Qolab, ITRI and Applied Materials
+pi_lab: C.-D. Chen and Martinis
+key_variable: Lift-off-free window junctions through a removable SiO2 scaffold (PVD against PECVD scaffold) for Al transmons
+curation:
+  source_read: arXiv v1 PDF downloaded from arXiv (sha256 042eb544), main text and supplementary information (Table I and Fig. S4 checked on rendered pages)
+  source_version: arXiv:2503.11010v1
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  junction_stack: Al/AlOx/Al
+  junction_method: window junction through a SiO2 scaffold
+  n_devices: 3
+  freq_GHz_min: 4.34
+  freq_GHz_max: 5.23
+  notes: Three transmons from Table I. Q0 used a PECVD scaffold with dry-etch SiOx removal, a tunable circmon with a 20 um
+    capacitor gap, and kept SiO2 residue under the suspended counter-electrode bridge, which the authors blame for its
+    2 us T1. Q1 (8-inch process, fixed-frequency floating transmon) and Q2 (4-inch top-electrode process, tunable circmon)
+    used a PVD scaffold and 5 um gaps. The suspended bridge to ground sits about 200 nm above the substrate with an
+    estimated 0.7 fF parallel-plate capacitance against a transmon capacitance of 80 fF, and a residue model gives Q of
+    about 1e6. Swap spectroscopy of Q2 over 7 h (Supplement Fig. S6) shows TLS dips with T1 below 1 us. The paper does
+    not say whether its chi is half or the full dispersive shift.
+  sub_devices:
+  - {label: Q0, attributes: {geometry: 'circmon, 20 um capacitor gap'}, notes: 'PECVD scaffold, dry-etch SiOx removal, tunable'}
+  - {label: Q1, attributes: {geometry: 'floating, 5 um capacitor gap'}, notes: 'PVD scaffold, fixed frequency, 8-inch process'}
+  - {label: Q2, attributes: {geometry: 'circmon, 5 um capacitor gap'}, notes: 'PVD scaffold, tunable, 4-inch top-electrode process'}
+  qubit:
+    tunability: mixed
+    readout: planar_resonator
+    details: Q0 and Q2 are tunable circmons, Q1 a fixed-frequency floating transmon (Table I). The junction counter electrode
+      is a suspended Al bridge to ground left after the scaffold is removed.
+    data_location: Table I and Section III.B
+  fabrication: &fab
+    data_location: Section II.A, Fig. 1 and Acknowledgements
+    facility: Institute of Physics (Academia Sinica), UW-Madison Wisconsin Center for Nanoscale Technology, with ITRI and Applied Materials
+    substrate:
+      material: si
+      resistivity_kohm_cm: 20
+      preparation: [piranha, hf_dip]
+      details: 8-inch wafer, piranha (3:1) then 2 percent HF in a spin rinser, moved to deposition within five minutes.
+    base_film:
+      material: Al
+      deposition: sputter
+      thickness_nm: 100
+      details: UHV sputter system. Base pressure stated as below 10e-7 mTorr.
+    patterning:
+      lithography: other
+      etch: wet
+      details: Standard DUV photolithography (immersion not stated) and a 2.38 percent TMAH wet etch in a spin etcher.
+    junction:
+      stack: Al/AlOx/Al
+      method: other
+      lithography: other
+      deposition: sputter
+      ion_clean: true
+      oxidation: Dynamic oxidation in 5N oxygen for a time set by the target resistance (below about 4.3 mTorr in the 8-inch system)
+      details: Window junction. A 200 nm SiO2 scaffold (PECVD at 250 C or PVD sputtered below 150 C) covers the base Al, a DUV
+        step and fluorine dry etch open the junction via (designed 300 to 350 nm) and a 10 um contact window, an Ar ICP clean
+        (450 W main, 300 W bias, 40 s, 5 mTorr) removes the native oxide in both, then oxidation and 100 nm Al counter
+        electrode in situ, patterned by DUV and TMAH. Top electrodes were made in 4-inch and 8-inch systems.
+    post_treatment:
+      steps: [vapor_hf]
+      details: The SiO2 scaffold is removed by vapor HF after dicing, before bonding.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  n_devices: 6
+  notes: Six quarter-wave CPW resonators on one chip with centre widths 100, 50, 20, 10, 5 and 2 um at gap/width 0.6, measured
+    before SiO2 deposition and after PVD SiO2 deposition and vapor-HF removal with little difference (Fig. 3). The 50 and 100
+    um resonators fluctuated from trapped flux and are not shown. Al RMS roughness is 1.2 nm as deposited and 1.5 nm after
+    the SiO2 step.
+  resonator: {kind: cpw_quarter_wave, data_location: Section III.A}
+  fabrication: *fab
+- id: D3
+  type: josephson_junction
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  junction_method: window junction through a SiO2 scaffold
+  notes: Test window junctions. Room-temperature four-probe resistances of 5 chips with 14 junctions each (4-inch process),
+    labels by via diameter. A low-temperature I-V of one test junction at 100 mK shows no excess subgap leakage, IcRn 104
+    uV. Via diameters vary by less than about 2 to 3 percent (Supplement Fig. S1), and unoxidized contact test structures
+    give 5.2 +- 0.39 Ohm for 325 nm vias, near the 5.6 Ohm expected from the Al sheet resistance.
+  sub_devices:
+  - {label: via300, notes: 'designed via diameter 300 nm'}
+  - {label: via325, notes: 'designed via diameter 325 nm'}
+  - {label: via350, notes: 'designed via diameter 350 nm'}
+  fabrication: *fab
+measurements:
+- {device: D1, quantity: T1, value: 2, unit: us, statistic: best, labels: [Q0], data_location: Table I}
+- {device: D1, quantity: T1, value: 57, unit: us, statistic: best, labels: [Q1], data_location: Table I, Abstract and Fig. 5a, conditions: {
+    temperature_mK: 10}}
+- {device: D1, quantity: T1, value: 40, unit: us, statistic: best, labels: [Q2], data_location: Table I}
+- {device: D1, quantity: T2R, value: 21.2, unit: us, statistic: single, labels: [Q1], data_location: Fig. 5b caption}
+- {device: D1, quantity: T2E, value: 63.3, unit: us, statistic: single, labels: [Q1], data_location: Fig. 5b caption}
+- {device: D2, quantity: Qi_SP, value: 1.0e+6, unit: '1', statistic: single, qualifier: '~', data_location: Section III.A and Conclusion,
+    conditions: {photon_number: 1}, notes: 20 um centre width (12 um gap) resonator after PVD SiO2 deposition and vapor-HF removal.}
+- {device: D3, quantity: Ic, value: 17.1, unit: nA, statistic: single, data_location: Section II.B and Fig. 2e, conditions: {temperature_mK: 100}}
+- {device: D3, quantity: Rn, value: 6.1, unit: Ohm, statistic: single, data_location: Section II.B and Fig. 2e, conditions: {temperature_mK: 100},
+    notes: From a linear fit above 0.5 mV of the low-temperature I-V, as stated.}
+- {device: D3, quantity: gap_voltage, value: 0.38, unit: mV, statistic: single, data_location: Section II.B and Fig. 2e, notes: Stated as 2 Delta.}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points: [[Q0, 5.23], [Q1, 4.34], [Q2, 4.57]]
+  method: table
+  data_location: Table I
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points: [[Q0, 1.67], [Q1, 0.25], [Q2, 1.92]]
+  method: table
+  data_location: Table I
+  notes: Dispersive shift as printed (positive, convention not defined in the paper), stored as chi.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points: [[Q0, 220], [Q1, 310], [Q2, 200]]
+  method: table
+  data_location: Table I
+  notes: Printed as positive magnitudes.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: best
+  columns: [label, value]
+  points: [[Q0, 2], [Q1, 57], [Q2, 40]]
+  method: table
+  data_location: Table I
+- id: S5
+  device: D3
+  kind: per_device
+  quantity: Rn
+  unit: kOhm
+  statistic: mean
+  columns: [label, value]
+  points: [[via300, 15.3], [via325, 14.7], [via350, 13.8]]
+  method: text
+  data_location: Fig. 2d caption
+  notes: Average room-temperature resistance of 14 test junctions per chip (4-inch process).
+- id: S6
+  device: D3
+  kind: per_device
+  quantity: Rn_RSD
+  unit: percent
+  statistic: single
+  columns: [label, value]
+  points: [[via300, 15], [via325, 7.7], [via350, 5.9]]
+  method: text
+  data_location: Fig. 2d caption
+  notes: Stated resistance variation per via size.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 10
+  data_location: Supplement Section D and Fig. S4
+  details: Readout input and XY drive share one line in Fig. S4. The 10 dB attenuator drawn between the cold plate and the
+    mixing chamber lines is given stage mxc. The 1K plate is mapped to still. Room-temperature instruments are not drawn.
+  lines:
+  - role: input
+    label: RO In / XY
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: sample, part: ir_filter}
+  - role: flux
+    label: Z
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: sample, part: ir_filter}
+  - role: output
+    label: Out
+    parts:
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt, gain_dB: 44, model: LNF}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40, model: LNF}
+pending_figures:
+- {figure: Fig. 3, what: Qi against photon number for 2 to 20 um resonators before and after the SiO2 scaffold step}
+- {figure: Fig. 5a, what: T1 decays of Q0 and Q1}
+- {figure: Fig. 2d, what: ECDF of room-temperature junction resistance for 300, 325 and 350 nm vias}
+- {figure: Supplement Fig. S6, what: Time-dependent T1 swap spectroscopy of Q2 over 7 hours}

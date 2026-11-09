@@ -1,0 +1,791 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: zhang2022superconducting
+institution: California Institute of Technology
+key_variable: Ten flux-tunable transmons coupled to a lumped-element photonic-bandgap metamaterial waveguide used as quantum simulator bus, readout feedline and Purcell filter
+curation:
+  source_read: arXiv v2 PDF (sha256 638ae034) downloaded from arxiv.org, main text and Supplementary Information (34
+    pages), pages 19 (Table S1), 20 (Figs. S5, S6) and 25 (Table S2) rendered and checked
+  source_version: arXiv:2206.12803v2
+  tier: B
+  curated_by: Claude (intake labs resume 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  freq_GHz_min: 3.396
+  freq_GHz_max: 7.650
+  n_devices: 10
+  notes: Ten nominally identical transmons Q1 to Q10, each capacitively coupled to one of the ten inner unit cells of a
+    42-cell metamaterial waveguide of capacitively coupled lumped LC resonators (lattice constant 292 um) with tapering
+    sections to the two 50 Ohm ports. The waveguide passband runs from about 5.01 to 7.08 GHz, and the qubits are
+    operated in the lower and upper bandgaps. Two auxiliary qubits on the chip are not used. Table S1 characterizes each
+    qubit at its two sweet spots and at about 4.72 and 7.35 GHz. Sub-devices Qi-min, Qi-4.72, Qi-7.35 and Qi-max are
+    these operating points of qubit Qi, and the plain Qi labels hold the readout resonator values. Supplement Sec. III
+    gives the measured T1 range at 4.5 GHz (lower bandgap) and 7.45 GHz (upper bandgap), and calculates that the
+    metamaterial suppresses Purcell decay by more than five orders of magnitude, so T1 is limited by other
+    (material-related) channels. Table S2 gives the best rapid single-qubit readout fidelity per qubit (0.968 to 0.991,
+    mean 0.982), and the ten-qubit multiplexed assignment fidelity is 0.7626. The paper's U is the anharmonicity. The
+    design targets a qubit-readout coupling of 250 MHz giving a dispersive shift of about 6 MHz at 4.5 or 7.5 GHz (whether
+    chi or 2 chi is not stated, not stored). Designed drive capacitance 80 aF, flux-line mutual about 2 pH. The
+    metamaterial fit gives L0 2.04 nH (simulated), C0 242.19 fF and further coupling capacitances and mutuals (Sec. I B 3),
+    not stored.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: bandpass_other
+    readout_resonator: lumped_lc
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: other
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    details: Each qubit has its own charge drive line (XY) and flux bias line (Z) and a compact readout resonator (meander
+      inductor of 1 um pitch with a planar capacitor) that couples capacitively to the qubit and to the metamaterial
+      resonator of the same unit cell. The metamaterial waveguide serves as the readout feedline and as a band-pass
+      Purcell filter. Readout collects both the transmitted and the reflected fields through the two waveguide ports,
+      hence readout_port other. Qubits sit on alternate sides of the waveguide and interact through photon-mediated
+      long-range hopping via bound states in the bandgaps, not through a coupler.
+    data_location: Main text p. 2 (device paragraph), Fig. 1d,e, Supplement Sec. II A 1 and 2, Sec. III, Sec. IV A
+  fabrication:
+    data_location: Main text p. 2 (device paragraph)
+    substrate:
+      material: si
+      details: High-resistivity silicon.
+    base_film:
+      material: Al
+      details: Evaporated thin-film aluminum for the metamaterial, qubits and resonators. The paper says evaporated without
+        naming the evaporation kind, so the deposition field is left out. Procedures are in its
+        Refs. 45 and 53 (earlier Painter-lab metamaterial work).
+    notes: Junction process, patterning and packaging are not described in this paper.
+  sub_devices:
+  - {label: Q1, physical: Q1, notes: 'Qubit Q1 as a whole, carries the sweet-spot-independent readout resonator R1 values'}
+  - {label: Q2, physical: Q2, notes: 'Qubit Q2 as a whole, carries the sweet-spot-independent readout resonator R2 values'}
+  - {label: Q3, physical: Q3, notes: 'Qubit Q3 as a whole, carries the sweet-spot-independent readout resonator R3 values'}
+  - {label: Q4, physical: Q4, notes: 'Qubit Q4 as a whole, carries the sweet-spot-independent readout resonator R4 values'}
+  - {label: Q5, physical: Q5, notes: 'Qubit Q5 as a whole, carries the sweet-spot-independent readout resonator R5 values'}
+  - {label: Q6, physical: Q6, notes: 'Qubit Q6 as a whole, carries the sweet-spot-independent readout resonator R6 values'}
+  - {label: Q7, physical: Q7, notes: 'Qubit Q7 as a whole, carries the sweet-spot-independent readout resonator R7 values'}
+  - {label: Q8, physical: Q8, notes: 'Qubit Q8 as a whole, carries the sweet-spot-independent readout resonator R8 values'}
+  - {label: Q9, physical: Q9, notes: 'Qubit Q9 as a whole, carries the sweet-spot-independent readout resonator R9 values'}
+  - {label: Q10, physical: Q10, notes: 'Qubit Q10 as a whole, carries the sweet-spot-independent readout resonator R10 values'}
+  - {label: Q1-min, physical: Q1, attributes: {mode_freq_GHz: 3.738}, notes: 'Q1 operated at the lower flux sweet spot'}
+  - {label: Q2-min, physical: Q2, attributes: {mode_freq_GHz: 3.52}, notes: 'Q2 operated at the lower flux sweet spot'}
+  - {label: Q3-min, physical: Q3, attributes: {mode_freq_GHz: 3.601}, notes: 'Q3 operated at the lower flux sweet spot'}
+  - {label: Q4-min, physical: Q4, attributes: {mode_freq_GHz: 3.513}, notes: 'Q4 operated at the lower flux sweet spot'}
+  - {label: Q5-min, physical: Q5, attributes: {mode_freq_GHz: 3.743}, notes: 'Q5 operated at the lower flux sweet spot'}
+  - {label: Q6-min, physical: Q6, attributes: {mode_freq_GHz: 3.467}, notes: 'Q6 operated at the lower flux sweet spot'}
+  - {label: Q7-min, physical: Q7, attributes: {mode_freq_GHz: 3.671}, notes: 'Q7 operated at the lower flux sweet spot'}
+  - {label: Q8-min, physical: Q8, attributes: {mode_freq_GHz: 3.532}, notes: 'Q8 operated at the lower flux sweet spot'}
+  - {label: Q9-min, physical: Q9, attributes: {mode_freq_GHz: 3.557}, notes: 'Q9 operated at the lower flux sweet spot'}
+  - {label: Q10-min, physical: Q10, attributes: {mode_freq_GHz: 3.396}, notes: 'Q10 operated at the lower flux sweet spot'}
+  - {label: Q1-4.72, physical: Q1, attributes: {mode_freq_GHz: 4.72}, notes: 'Q1 operated at the about 4.72 GHz in the lower bandgap'}
+  - {label: Q2-4.72, physical: Q2, attributes: {mode_freq_GHz: 4.72}, notes: 'Q2 operated at the about 4.72 GHz in the lower bandgap'}
+  - {label: Q3-4.72, physical: Q3, attributes: {mode_freq_GHz: 4.72}, notes: 'Q3 operated at the about 4.72 GHz in the lower bandgap'}
+  - {label: Q4-4.72, physical: Q4, attributes: {mode_freq_GHz: 4.72}, notes: 'Q4 operated at the about 4.72 GHz in the lower bandgap'}
+  - {label: Q5-4.72, physical: Q5, attributes: {mode_freq_GHz: 4.72}, notes: 'Q5 operated at the about 4.72 GHz in the lower bandgap'}
+  - {label: Q6-4.72, physical: Q6, attributes: {mode_freq_GHz: 4.72}, notes: 'Q6 operated at the about 4.72 GHz in the lower bandgap'}
+  - {label: Q7-4.72, physical: Q7, attributes: {mode_freq_GHz: 4.72}, notes: 'Q7 operated at the about 4.72 GHz in the lower bandgap'}
+  - {label: Q8-4.72, physical: Q8, attributes: {mode_freq_GHz: 4.72}, notes: 'Q8 operated at the about 4.72 GHz in the lower bandgap'}
+  - {label: Q9-4.72, physical: Q9, attributes: {mode_freq_GHz: 4.72}, notes: 'Q9 operated at the about 4.72 GHz in the lower bandgap'}
+  - {label: Q10-4.72, physical: Q10, attributes: {mode_freq_GHz: 4.72}, notes: 'Q10 operated at the about 4.72 GHz in the lower bandgap'}
+  - {label: Q1-7.35, physical: Q1, attributes: {mode_freq_GHz: 7.35}, notes: 'Q1 operated at the about 7.35 GHz in the upper bandgap'}
+  - {label: Q2-7.35, physical: Q2, attributes: {mode_freq_GHz: 7.35}, notes: 'Q2 operated at the about 7.35 GHz in the upper bandgap'}
+  - {label: Q3-7.35, physical: Q3, attributes: {mode_freq_GHz: 7.35}, notes: 'Q3 operated at the about 7.35 GHz in the upper bandgap'}
+  - {label: Q4-7.35, physical: Q4, attributes: {mode_freq_GHz: 7.35}, notes: 'Q4 operated at the about 7.35 GHz in the upper bandgap'}
+  - {label: Q5-7.35, physical: Q5, attributes: {mode_freq_GHz: 7.35}, notes: 'Q5 operated at the about 7.35 GHz in the upper bandgap'}
+  - {label: Q6-7.35, physical: Q6, attributes: {mode_freq_GHz: 7.35}, notes: 'Q6 operated at the about 7.35 GHz in the upper bandgap'}
+  - {label: Q7-7.35, physical: Q7, attributes: {mode_freq_GHz: 7.35}, notes: 'Q7 operated at the about 7.35 GHz in the upper bandgap'}
+  - {label: Q8-7.35, physical: Q8, attributes: {mode_freq_GHz: 7.35}, notes: 'Q8 operated at the about 7.35 GHz in the upper bandgap'}
+  - {label: Q9-7.35, physical: Q9, attributes: {mode_freq_GHz: 7.35}, notes: 'Q9 operated at the about 7.35 GHz in the upper bandgap'}
+  - {label: Q10-7.35, physical: Q10, attributes: {mode_freq_GHz: 7.35}, notes: 'Q10 operated at the about 7.35 GHz in the upper bandgap'}
+  - {label: Q1-max, physical: Q1, attributes: {mode_freq_GHz: 7.636}, notes: 'Q1 operated at the upper flux sweet spot'}
+  - {label: Q2-max, physical: Q2, attributes: {mode_freq_GHz: 7.506}, notes: 'Q2 operated at the upper flux sweet spot'}
+  - {label: Q3-max, physical: Q3, attributes: {mode_freq_GHz: 7.65}, notes: 'Q3 operated at the upper flux sweet spot'}
+  - {label: Q4-max, physical: Q4, attributes: {mode_freq_GHz: 7.577}, notes: 'Q4 operated at the upper flux sweet spot'}
+  - {label: Q5-max, physical: Q5, attributes: {mode_freq_GHz: 7.575}, notes: 'Q5 operated at the upper flux sweet spot'}
+  - {label: Q6-max, physical: Q6, attributes: {mode_freq_GHz: 7.494}, notes: 'Q6 operated at the upper flux sweet spot'}
+  - {label: Q7-max, physical: Q7, attributes: {mode_freq_GHz: 7.584}, notes: 'Q7 operated at the upper flux sweet spot'}
+  - {label: Q8-max, physical: Q8, attributes: {mode_freq_GHz: 7.573}, notes: 'Q8 operated at the upper flux sweet spot'}
+  - {label: Q9-max, physical: Q9, attributes: {mode_freq_GHz: 7.578}, notes: 'Q9 operated at the upper flux sweet spot'}
+  - {label: Q10-max, physical: Q10, attributes: {mode_freq_GHz: 7.483}, notes: 'Q10 operated at the upper flux sweet spot'}
+measurements:
+- device: D1
+  quantity: T1
+  value: 41.8
+  unit: us
+  statistic: mean
+  n: 9
+  labels: [Q1-min, Q2-min, Q4-min, Q5-min, Q6-min, Q7-min, Q8-min, Q9-min, Q10-min]
+  data_location: Supplement Table S1 (Avg. column, T1 at omega01,min)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Mean over the qubits at the lower flux sweet spot, with standard deviation 26.9 us printed in the Stdev. column.
+- device: D1
+  quantity: T2R
+  value: 8.4
+  unit: us
+  statistic: mean
+  n: 9
+  labels: [Q1-min, Q2-min, Q4-min, Q5-min, Q6-min, Q7-min, Q8-min, Q9-min, Q10-min]
+  data_location: Supplement Table S1 (Avg. column, T2R at omega01,min)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Mean over the qubits at the lower flux sweet spot, with standard deviation 5.7 us printed in the Stdev. column.
+- device: D1
+  quantity: T2E
+  value: 39.1
+  unit: us
+  statistic: mean
+  n: 9
+  labels: [Q1-min, Q2-min, Q4-min, Q5-min, Q6-min, Q7-min, Q8-min, Q9-min, Q10-min]
+  data_location: Supplement Table S1 (Avg. column, T2E at omega01,min)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Mean over the qubits at the lower flux sweet spot, with standard deviation 24.9 us printed in the Stdev. column.
+- device: D1
+  quantity: T1
+  value: 21.6
+  unit: us
+  statistic: mean
+  n: 10
+  labels: [Q1-4.72, Q2-4.72, Q3-4.72, Q4-4.72, Q5-4.72, Q6-4.72, Q7-4.72, Q8-4.72, Q9-4.72, Q10-4.72]
+  data_location: Supplement Table S1 (Avg. column, T1 at omega01/2pi about 4.72 GHz)
+  conditions: {freq_GHz: 4.72}
+  notes: Mean over the qubits at the about 4.72 GHz in the lower bandgap, with standard deviation 9.7 us printed in the Stdev. column.
+- device: D1
+  quantity: T2R
+  value: 1.16
+  unit: us
+  statistic: mean
+  n: 10
+  labels: [Q1-4.72, Q2-4.72, Q3-4.72, Q4-4.72, Q5-4.72, Q6-4.72, Q7-4.72, Q8-4.72, Q9-4.72, Q10-4.72]
+  data_location: Supplement Table S1 (Avg. column, T2R at omega01/2pi about 4.72 GHz)
+  conditions: {freq_GHz: 4.72}
+  notes: Mean over the qubits at the about 4.72 GHz in the lower bandgap, with standard deviation 0.1 us printed in the Stdev. column.
+- device: D1
+  quantity: T2E
+  value: 5.64
+  unit: us
+  statistic: mean
+  n: 10
+  labels: [Q1-4.72, Q2-4.72, Q3-4.72, Q4-4.72, Q5-4.72, Q6-4.72, Q7-4.72, Q8-4.72, Q9-4.72, Q10-4.72]
+  data_location: Supplement Table S1 (Avg. column, T2E at omega01/2pi about 4.72 GHz)
+  conditions: {freq_GHz: 4.72}
+  notes: Mean over the qubits at the about 4.72 GHz in the lower bandgap, with standard deviation 0.76 us printed in the Stdev. column.
+- device: D1
+  quantity: T1
+  value: 4.03
+  unit: us
+  statistic: mean
+  n: 10
+  labels: [Q1-7.35, Q2-7.35, Q3-7.35, Q4-7.35, Q5-7.35, Q6-7.35, Q7-7.35, Q8-7.35, Q9-7.35, Q10-7.35]
+  data_location: Supplement Table S1 (Avg. column, T1 at omega01/2pi about 7.35 GHz)
+  conditions: {freq_GHz: 7.35}
+  notes: Mean over the qubits at the about 7.35 GHz in the upper bandgap, with standard deviation 1.34 us printed in the Stdev. column.
+- device: D1
+  quantity: T2R
+  value: 2.02
+  unit: us
+  statistic: mean
+  n: 10
+  labels: [Q1-7.35, Q2-7.35, Q3-7.35, Q4-7.35, Q5-7.35, Q6-7.35, Q7-7.35, Q8-7.35, Q9-7.35, Q10-7.35]
+  data_location: Supplement Table S1 (Avg. column, T2R at omega01/2pi about 7.35 GHz)
+  conditions: {freq_GHz: 7.35}
+  notes: Mean over the qubits at the about 7.35 GHz in the upper bandgap, with standard deviation 0.66 us printed in the Stdev. column.
+- device: D1
+  quantity: T2E
+  value: 3.59
+  unit: us
+  statistic: mean
+  n: 10
+  labels: [Q1-7.35, Q2-7.35, Q3-7.35, Q4-7.35, Q5-7.35, Q6-7.35, Q7-7.35, Q8-7.35, Q9-7.35, Q10-7.35]
+  data_location: Supplement Table S1 (Avg. column, T2E at omega01/2pi about 7.35 GHz)
+  conditions: {freq_GHz: 7.35}
+  notes: Mean over the qubits at the about 7.35 GHz in the upper bandgap, with standard deviation 1.59 us printed in the Stdev. column.
+- device: D1
+  quantity: T1
+  value: 8.1
+  unit: us
+  statistic: mean
+  n: 10
+  labels: [Q1-max, Q2-max, Q3-max, Q4-max, Q5-max, Q6-max, Q7-max, Q8-max, Q9-max, Q10-max]
+  data_location: Supplement Table S1 (Avg. column, T1 at omega01,max)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Mean over the qubits at the upper flux sweet spot, with standard deviation 3.3 us printed in the Stdev. column.
+- device: D1
+  quantity: T2R
+  value: 7.6
+  unit: us
+  statistic: mean
+  n: 10
+  labels: [Q1-max, Q2-max, Q3-max, Q4-max, Q5-max, Q6-max, Q7-max, Q8-max, Q9-max, Q10-max]
+  data_location: Supplement Table S1 (Avg. column, T2R at omega01,max)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Mean over the qubits at the upper flux sweet spot, with standard deviation 2.7 us printed in the Stdev. column.
+- device: D1
+  quantity: T2E
+  value: 9.8
+  unit: us
+  statistic: mean
+  n: 10
+  labels: [Q1-max, Q2-max, Q3-max, Q4-max, Q5-max, Q6-max, Q7-max, Q8-max, Q9-max, Q10-max]
+  data_location: Supplement Table S1 (Avg. column, T2E at omega01,max)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Mean over the qubits at the upper flux sweet spot, with standard deviation 3.9 us printed in the Stdev. column.
+- device: D1
+  quantity: T1
+  value: 10.3
+  unit: us
+  statistic: min
+  data_location: Supplement Sec. III (Discussion)
+  conditions: {freq_GHz: 4.5}
+  notes: Low end of the measured T1 range of the ten qubits at 4.5 GHz in the lower bandgap.
+- device: D1
+  quantity: T1
+  value: 47.2
+  unit: us
+  statistic: max
+  data_location: Supplement Sec. III (Discussion)
+  conditions: {freq_GHz: 4.5}
+  notes: High end of the measured T1 range of the ten qubits at 4.5 GHz in the lower bandgap.
+- device: D1
+  quantity: T1
+  value: 3.6
+  unit: us
+  statistic: min
+  data_location: Supplement Sec. III (Discussion)
+  conditions: {freq_GHz: 7.45}
+  notes: Low end of the measured T1 range of the ten qubits at 7.45 GHz in the upper bandgap.
+- device: D1
+  quantity: T1
+  value: 9.8
+  unit: us
+  statistic: max
+  data_location: Supplement Sec. III (Discussion)
+  conditions: {freq_GHz: 7.45}
+  notes: High end of the measured T1 range of the ten qubits at 7.45 GHz in the upper bandgap.
+- device: D1
+  quantity: kappa
+  value: 11.8
+  unit: MHz
+  statistic: mean
+  n: 10
+  labels: [Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10]
+  data_location: Main text p. 2, Supplement Table S1 (Avg. column, 11.80 with Stdev. 4.46)
+  notes: Average decay rate of the ten readout resonators.
+- device: D1
+  quantity: EC
+  value: 220
+  unit: MHz
+  statistic: mean
+  data_location: Supplement Sec. I B 3
+  notes: Average charging energy EC/h at the lower sweet spot, which the authors take from Table S1 (anharmonicity mean
+    -220 MHz) to set C_qSigma.
+- device: D1
+  quantity: C_sigma
+  value: 92.7
+  unit: fF
+  statistic: reported
+  data_location: Supplement Sec. I B 3
+  notes: Qubit total capacitance C_qSigma calculated by the authors from the average EC of 220 MHz, not simulated or
+    measured directly.
+- device: D1
+  quantity: g_qr
+  value: 250
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Sec. I C (end), Fig. S7 caption
+  notes: Designed qubit-readout resonator coupling, not measured.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1-min, 7.56]
+  - [Q2-min, 75.4]
+  - [Q4-min, 73.0]
+  - [Q5-min, 5.13]
+  - [Q6-min, 74.2]
+  - [Q7-min, 22.4]
+  - [Q8-min, 54.3]
+  - [Q9-min, 24.9]
+  - [Q10-min, 39.1]
+  method: table
+  data_location: Supplement Table S1 (T1 at omega01,min)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Per-qubit values at the lower flux sweet spot. Q3 has no entry at its lower sweet spot.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1-min, 4.69]
+  - [Q2-min, 10.4]
+  - [Q4-min, 0.81]
+  - [Q5-min, 1.48]
+  - [Q6-min, 13.6]
+  - [Q7-min, 6.97]
+  - [Q8-min, 16.7]
+  - [Q9-min, 4.8]
+  - [Q10-min, 16.2]
+  method: table
+  data_location: Supplement Table S1 (T2R at omega01,min)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Per-qubit values at the lower flux sweet spot. Q3 has no entry at its lower sweet spot.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1-min, 10.8]
+  - [Q2-min, 70.1]
+  - [Q4-min, 51.7]
+  - [Q5-min, 7.34]
+  - [Q6-min, 82.5]
+  - [Q7-min, 24.8]
+  - [Q8-min, 52.4]
+  - [Q9-min, 20.4]
+  - [Q10-min, 32.2]
+  method: table
+  data_location: Supplement Table S1 (T2E at omega01,min)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Per-qubit values at the lower flux sweet spot. Q3 has no entry at its lower sweet spot.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1-min, -211]
+  - [Q2-min, -222]
+  - [Q4-min, -223]
+  - [Q5-min, -239]
+  - [Q6-min, -220]
+  - [Q7-min, -207]
+  - [Q8-min, -221]
+  - [Q9-min, -215]
+  - [Q10-min, -224]
+  method: table
+  data_location: Supplement Table S1 (anharmonicity U/2pi at omega01,min)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Per-qubit values at the lower flux sweet spot. Q3 has no entry at its lower sweet spot.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1-4.72, 4.89]
+  - [Q2-4.72, 31.0]
+  - [Q3-4.72, 22.6]
+  - [Q4-4.72, 25.0]
+  - [Q5-4.72, 14.5]
+  - [Q6-4.72, 33.8]
+  - [Q7-4.72, 11.3]
+  - [Q8-4.72, 32.7]
+  - [Q9-4.72, 12.1]
+  - [Q10-4.72, 28.0]
+  method: table
+  data_location: Supplement Table S1 (T1 at omega01/2pi about 4.72 GHz)
+  conditions: {freq_GHz: 4.72}
+  notes: Per-qubit values at the about 4.72 GHz in the lower bandgap. The table gives the frequency only as approximately this value.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1-4.72, 1.08]
+  - [Q2-4.72, 1.05]
+  - [Q3-4.72, 1.07]
+  - [Q4-4.72, 1.03]
+  - [Q5-4.72, 1.18]
+  - [Q6-4.72, 1.37]
+  - [Q7-4.72, 1.25]
+  - [Q8-4.72, 1.2]
+  - [Q9-4.72, 1.26]
+  - [Q10-4.72, 1.14]
+  method: table
+  data_location: Supplement Table S1 (T2R at omega01/2pi about 4.72 GHz)
+  conditions: {freq_GHz: 4.72}
+  notes: Per-qubit values at the about 4.72 GHz in the lower bandgap. The table gives the frequency only as approximately this value.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1-4.72, 4.67]
+  - [Q2-4.72, 5.87]
+  - [Q3-4.72, 6.84]
+  - [Q4-4.72, 6.2]
+  - [Q5-4.72, 5.64]
+  - [Q6-4.72, 6.83]
+  - [Q7-4.72, 4.83]
+  - [Q8-4.72, 5.35]
+  - [Q9-4.72, 5.48]
+  - [Q10-4.72, 4.73]
+  method: table
+  data_location: Supplement Table S1 (T2E at omega01/2pi about 4.72 GHz)
+  conditions: {freq_GHz: 4.72}
+  notes: Per-qubit values at the about 4.72 GHz in the lower bandgap. The table gives the frequency only as approximately this value.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1-4.72, -195]
+  - [Q2-4.72, -203]
+  - [Q3-4.72, -205]
+  - [Q4-4.72, -194]
+  - [Q5-4.72, -202]
+  - [Q6-4.72, -199]
+  - [Q7-4.72, -195]
+  - [Q8-4.72, -203]
+  - [Q9-4.72, -205]
+  - [Q10-4.72, -198]
+  method: table
+  data_location: Supplement Table S1 (anharmonicity U/2pi at omega01/2pi about 4.72 GHz)
+  conditions: {freq_GHz: 4.72}
+  notes: Per-qubit values at the about 4.72 GHz in the lower bandgap. The table gives the frequency only as approximately this value.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1-7.35, 3.37]
+  - [Q2-7.35, 2.47]
+  - [Q3-7.35, 2.22]
+  - [Q4-7.35, 3.18]
+  - [Q5-7.35, 3.39]
+  - [Q6-7.35, 5.95]
+  - [Q7-7.35, 6.45]
+  - [Q8-7.35, 4.83]
+  - [Q9-7.35, 4.74]
+  - [Q10-7.35, 3.74]
+  method: table
+  data_location: Supplement Table S1 (T1 at omega01/2pi about 7.35 GHz)
+  conditions: {freq_GHz: 7.35}
+  notes: Per-qubit values at the about 7.35 GHz in the upper bandgap. The table gives the frequency only as approximately this value.
+- id: S10
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1-7.35, 1.49]
+  - [Q2-7.35, 1.3]
+  - [Q3-7.35, 1.19]
+  - [Q4-7.35, 1.31]
+  - [Q5-7.35, 1.8]
+  - [Q6-7.35, 2.87]
+  - [Q7-7.35, 2.63]
+  - [Q8-7.35, 2.67]
+  - [Q9-7.35, 2.93]
+  - [Q10-7.35, 2.06]
+  method: table
+  data_location: Supplement Table S1 (T2R at omega01/2pi about 7.35 GHz)
+  conditions: {freq_GHz: 7.35}
+  notes: Per-qubit values at the about 7.35 GHz in the upper bandgap. The table gives the frequency only as approximately this value.
+- id: S11
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1-7.35, 3.18]
+  - [Q2-7.35, 1.89]
+  - [Q3-7.35, 1.31]
+  - [Q4-7.35, 1.73]
+  - [Q5-7.35, 3.28]
+  - [Q6-7.35, 4.53]
+  - [Q7-7.35, 6.26]
+  - [Q8-7.35, 4.83]
+  - [Q9-7.35, 5.56]
+  - [Q10-7.35, 3.28]
+  method: table
+  data_location: Supplement Table S1 (T2E at omega01/2pi about 7.35 GHz)
+  conditions: {freq_GHz: 7.35}
+  notes: Per-qubit values at the about 7.35 GHz in the upper bandgap. The table gives the frequency only as approximately this value.
+- id: S12
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1-7.35, -134]
+  - [Q2-7.35, -126]
+  - [Q3-7.35, -112]
+  - [Q4-7.35, -131]
+  - [Q5-7.35, -132]
+  - [Q6-7.35, -125]
+  - [Q7-7.35, -129]
+  - [Q8-7.35, -118]
+  - [Q9-7.35, -123]
+  - [Q10-7.35, -134]
+  method: table
+  data_location: Supplement Table S1 (anharmonicity U/2pi at omega01/2pi about 7.35 GHz)
+  conditions: {freq_GHz: 7.35}
+  notes: Per-qubit values at the about 7.35 GHz in the upper bandgap. The table gives the frequency only as approximately this value.
+- id: S13
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1-max, 4.58]
+  - [Q2-max, 8.52]
+  - [Q3-max, 2.6]
+  - [Q4-max, 14.2]
+  - [Q5-max, 7.65]
+  - [Q6-max, 10.1]
+  - [Q7-max, 9.64]
+  - [Q8-max, 10.4]
+  - [Q9-max, 4.37]
+  - [Q10-max, 8.49]
+  method: table
+  data_location: Supplement Table S1 (T1 at omega01,max)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Per-qubit values at the upper flux sweet spot.
+- id: S14
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1-max, 5.53]
+  - [Q2-max, 5.78]
+  - [Q3-max, 3.02]
+  - [Q4-max, 12.0]
+  - [Q5-max, 7.34]
+  - [Q6-max, 5.67]
+  - [Q7-max, 9.54]
+  - [Q8-max, 10.6]
+  - [Q9-max, 6.09]
+  - [Q10-max, 10.5]
+  method: table
+  data_location: Supplement Table S1 (T2R at omega01,max)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Per-qubit values at the upper flux sweet spot.
+- id: S15
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value]
+  points:
+  - [Q1-max, 7.12]
+  - [Q2-max, 5.67]
+  - [Q3-max, 3.18]
+  - [Q4-max, 16.7]
+  - [Q5-max, 9.29]
+  - [Q6-max, 11.5]
+  - [Q7-max, 13.6]
+  - [Q8-max, 10.9]
+  - [Q9-max, 7.28]
+  - [Q10-max, 12.5]
+  method: table
+  data_location: Supplement Table S1 (T2E at omega01,max)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Per-qubit values at the upper flux sweet spot.
+- id: S16
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1-max, -181]
+  - [Q2-max, -162]
+  - [Q3-max, -177]
+  - [Q4-max, -177]
+  - [Q5-max, -170]
+  - [Q6-max, -161]
+  - [Q7-max, -176]
+  - [Q8-max, -165]
+  - [Q9-max, -168]
+  - [Q10-max, -166]
+  method: table
+  data_location: Supplement Table S1 (anharmonicity U/2pi at omega01,max)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Per-qubit values at the upper flux sweet spot.
+- id: S17
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q1-min, 3.738]
+  - [Q2-min, 3.52]
+  - [Q3-min, 3.601]
+  - [Q4-min, 3.513]
+  - [Q5-min, 3.743]
+  - [Q6-min, 3.467]
+  - [Q7-min, 3.671]
+  - [Q8-min, 3.532]
+  - [Q9-min, 3.557]
+  - [Q10-min, 3.396]
+  method: table
+  data_location: Supplement Table S1 (lower sweet spot frequency)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Qubit frequency at the lower flux sweet spot of the asymmetric SQUID.
+- id: S18
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q1-max, 7.636]
+  - [Q2-max, 7.506]
+  - [Q3-max, 7.65]
+  - [Q4-max, 7.577]
+  - [Q5-max, 7.575]
+  - [Q6-max, 7.494]
+  - [Q7-max, 7.584]
+  - [Q8-max, 7.573]
+  - [Q9-max, 7.578]
+  - [Q10-max, 7.483]
+  method: table
+  data_location: Supplement Table S1 (upper sweet spot frequency)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Qubit frequency at the upper flux sweet spot of the asymmetric SQUID.
+- id: S19
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q1, 5.833]
+  - [Q2, 6.084]
+  - [Q3, 6.328]
+  - [Q4, 5.574]
+  - [Q5, 6.008]
+  - [Q6, 5.907]
+  - [Q7, 5.622]
+  - [Q8, 6.236]
+  - [Q9, 6.169]
+  - [Q10, 5.741]
+  method: table
+  data_location: Supplement Table S1 (readout resonator frequency)
+  notes: Readout resonator Ri of qubit Qi. From waveguide transmission spectroscopy.
+- id: S20
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [Q1, 11.47]
+  - [Q2, 8.38]
+  - [Q3, 16.95]
+  - [Q4, 14.08]
+  - [Q5, 9.85]
+  - [Q6, 8.09]
+  - [Q7, 10.46]
+  - [Q8, 10.57]
+  - [Q9, 21.95]
+  - [Q10, 6.16]
+  method: table
+  data_location: Supplement Table S1 (readout resonator decay rate kappa_r/2pi)
+  notes: Readout resonator Ri of qubit Qi. Extracted from ring-down measurements.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors BF-LD250
+  shielding: [ir_shield]
+  data_location: Supplement Sec. II B 2 (Cryogenic setup), Fig. S6
+  details: Stages 50 K, 4 K (3.6 K), still (0.7 K), cold plate (60 mK) and mixing chamber (below 7 mK). Slow Z, fast Z and
+    XY lines are ten each, the readout input and the two output chains two each (ports 1 and 2 of the waveguide). Four
+    2x2 RF switches (Radiall R577432000) select transmission or reflection from either port and allow bypassing the
+    JTWPA. The XMA attenuators have stainless steel enclosures, the cold-plate and mixing-chamber attenuators on XY and
+    readout lines OFHC copper enclosures (Quantum Microwave QMC-CRYOATT). Inner/outer DC blocks (Inmet 8039 or Centric RF
+    CD9519) on all lines except Z before the room-temperature electronics. JTWPA pump lines are not drawn. Fig. S6 also
+    prints 0 dB attenuators at still and cold plate on the fast Z line and 0 dB at 50 K and 4 K on the output lines,
+    left out here.
+  lines:
+  - role: flux
+    label: Qubit Slow Z
+    count: 10
+    parts:
+    - {stage: 4K, part: lowpass_filter, model: Aivon Therma-uD25-G RCR filter, details: 64 kHz cutoff}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZFBT-4R2GW+ with its capacitor shorted (DC-coupled)}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: flux
+    label: Qubit Fast Z
+    count: 10
+    parts:
+    - {stage: 50K, part: attenuator, dB: 1, model: XMA 2082-6418-CRYO}
+    - {stage: 4K, part: attenuator, dB: 30, model: XMA 2082-6418-CRYO}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.4, model: Mini-Circuits VLFX-400+}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L 6L250-12000/T26000-OP/O}
+    - {stage: mxc, part: bias_tee, model: Mini-Circuits ZFBT-4R2GW+ with its capacitor shorted (DC-coupled)}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: drive
+    label: Qubit XY
+    count: 10
+    parts:
+    - {stage: 50K, part: attenuator, dB: 1, model: XMA}
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: still, part: attenuator, dB: 1, model: XMA}
+    - {stage: cold_plate, part: attenuator, dB: 10, model: Quantum Microwave QMC-CRYOATT}
+    - {stage: mxc, part: attenuator, dB: 30, model: Quantum Microwave QMC-CRYOATT}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: readout_input
+    label: RO Input
+    count: 2
+    parts:
+    - {stage: 50K, part: attenuator, dB: 1, model: XMA}
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: still, part: attenuator, dB: 1, model: XMA}
+    - {stage: cold_plate, part: attenuator, dB: 10, model: Quantum Microwave QMC-CRYOATT}
+    - {stage: mxc, part: attenuator, dB: 30, model: Quantum Microwave QMC-CRYOATT}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: circulator, model: Low Noise Factory LNF-CICIC4 12A (dual-junction)}
+    - {stage: mxc, part: switch, model: Radiall R577432000 (2x2)}
+  - role: output
+    label: RO Output A and B
+    count: 2
+    details: Output A uses an LNF-LNC4 8C HEMT (4 to 8 GHz) and output B an LNF-LNC0.3 14A HEMT (0.3 to 14 GHz).
+    parts:
+    - {stage: mxc, part: switch, model: Radiall R577432000 (2x2)}
+    - {stage: mxc, part: circulator, count: 2, model: Low Noise Factory dual-junction, details: 4 to 12 GHz}
+    - {stage: mxc, part: twpa, model: MIT Lincoln Laboratory JTWPA}
+    - {stage: mxc, part: circulator, count: 2, model: Low Noise Factory dual-junction, details: 4 to 12 GHz}
+    - {stage: mxc, part: switch, model: Radiall R577432000 (2x2)}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNC4 8C or LNF-LNC0.3 14A}
+pending_figures:
+- {figure: Fig. 1f, what: Transmission through the metamaterial waveguide with the passband and readout resonances}
+- {figure: Fig. 2a-c, what: On-site interaction, hopping and localization length vs qubit frequency in both bandgaps}
+- {figure: Supplement Fig. S7b, what: Measured T1 of the ten qubits vs frequency with calculated Purcell limits}
+- {figure: Supplement Fig. S8, what: Multiplexed readout assignment matrix and single- and two-qubit bit-flip error rates}
+- {figure: Supplement Fig. S10b, what: Idle frequencies of the ten qubits}
+- {figure: Figs. 3-4, what: Many-body quench dynamics and bit-string statistics (not coherence data)}

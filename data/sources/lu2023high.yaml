@@ -1,0 +1,409 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: lu2023high
+institution: Yale University
+key_variable: Differentially driven DC-SQUID converter for a parity-protected beamsplitter between two 3D coaxial cavities
+curation:
+  source_read: arXiv v2 full text, Methods and Supplementary Notes 1 to 13 (37 pages), copy 2303.00959v2.pdf (sha256 454f92ec)
+    downloaded from arxiv.org into the worker scratch folder because library.py path lists nothing (the lab share is not
+    mounted). Page 37 (Fig. S16 wiring) rendered and checked.
+  source_version: arXiv:2303.00959v2
+  tier: B
+  curated_by: Claude (intake labs resume 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: Two high-Q lambda/4 coaxial stub storage cavities (Alice and Bob) in one high-purity Al package
+  base_metal: Al (5N, bulk)
+  freq_GHz_min: 6.225
+  freq_GHz_max: 6.46
+  n_devices: 2
+  notes: Alice and Bob are coaxial stub cavities with designed stub lengths of about 11.2 mm and 10.7 mm, machined into the same
+    monolithic package as a third stub cavity (the buffer mode, about 21.4 mm) that carries the RF flux drives to the SQUID
+    coupler (D2). Table S1 gives a thermal population below 0.03 for both cavities (not stored, no vocabulary quantity for a
+    cavity photon number). Table S2 gives self-Kerrs of -4.9 kHz (Alice) and -14.6 kHz (Bob), cavity cross-Kerr -11 kHz, coupler
+    to cavity cross-Kerrs -1.7 MHz (Alice) and -2.6 MHz (Bob) and ancilla to Bob cross-Kerr -1.2 MHz, which are not stored
+    because the vocabulary has no Kerr quantity and the paper does not fix the Hamiltonian convention needed to map a cross-Kerr
+    onto chi or two_chi. The Methods give simulated quality factors of about 1.4e7 (Alice) and 1.2e7 (Bob) set by the coupling
+    to the strongly damped buffer mode, which are design values and are not stored. The paper infers linear couplings to the
+    coupler of about 82 MHz (Alice) and 78 MHz (Bob) from the measured cross-Kerrs.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: other
+    details: Coaxial lambda/4 stub cavities capacitively coupled to the Y-shaped antenna of the SQUID coupler, and addressed by
+      capacitively coupled transmission-line pins (Fig. S15). Bob also couples to a transmon ancilla used for photon-number
+      resolved measurements.
+    data_location: Main text p. 4 (Demonstrating a high-coherence beamsplitter), Fig. 1b, Fig. S15 and caption
+  fabrication:
+    data_location: Supplementary Note 11 (last paragraph), Fig. S15 caption
+    base_film:
+      material: Al
+      details: The package that holds the cavities and chips is machined from a single piece of 5N (99.999 percent) aluminum and
+        is chemically etched to improve its surface.
+    packaging:
+      enclosure: Monolithic high-purity aluminum package holding the three stub cavities and the two chips
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: The package is bolted to the base stage through an OFHC copper post, inside a Cryoperm can lined with a copper
+        shim coated in Berkeley black as an infrared absorber (Supplementary Note 13).
+  sub_devices:
+  - {label: Alice, attributes: {mode_freq_GHz: 6.225}}
+  - {label: Bob, attributes: {mode_freq_GHz: 6.46}}
+- id: D2
+  type: transmon
+  architecture: DC-SQUID coupler (converter) with a Y-shaped antenna, on a sapphire chip in the buffer cavity
+  base_metal: Al
+  substrate: c-plane EFG sapphire, 430 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 7.245
+  freq_GHz_max: 7.245
+  n_devices: 1
+  notes: The common mode of a DC-SQUID in the transmon regime, operated at zero DC flux and driven differentially by two RF flux
+    tones through the buffer cavity. Table S2 gives its self-Kerr as -125 MHz (not stored as anharmonicity because the paper
+    calls it a Kerr without stating the convention). Its T1 drifts between 40 and 80 us within and between cooldowns, Table S1
+    lists about 60 us. The Fig. 2e caption gives the natural heating rate as about 1/(3.3 ms). The Methods give a simulated
+    coupler Q of about 2e6 limited by the buffer mode (design value, not stored). Supplementary Note 7 reports an EJ asymmetry
+    (EJ1 - EJ2)/(EJ1 + EJ2) of 0.3 +/- 1.3 percent from room-temperature resistances of SQUIDs on four contemporaneous wafers
+    (Fig. S12c), with no vocabulary quantity for it. The upper antenna pad is deliberately offset by about 350 um to cancel the
+    residual common-mode drive, bounded below 1 percent by the ge/3 measurement (Fig. 6).
+  qubit:
+    tunability: flux_tunable
+    junction_config: symmetric_squid
+    capacitor_geometry: 3d_antenna
+    readout: planar_resonator
+    purcell_filter: true
+    readout_resonator: stripline
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: global_coil
+    coupler: none
+    details: Two adjacent on-chip meander stripline resonators serve as the readout mode (dispersively coupled to the coupler)
+      and as a Purcell filter mode strongly coupled to the readout port. A NbTi coil wound on a copper spool, built into the
+      package away from the high-Q modes, sets the DC flux to zero. The SQUID loop sits at the base of the buffer cavity, where
+      the E field has a node and the B field an antinode. Junctions are designed identical.
+    data_location: Supplementary Note 11, Supplementary Note 7 (coil), Methods (Fine-tuning a differential drive), Fig. 1b, Fig. 5a,
+      Fig. S15 (circuit fields)
+  fabrication: &chipfab
+    data_location: Supplementary Note 11
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: EFG
+      thickness_um: 430
+      wafer_diameter_mm: 50.8
+      details: 2-inch wafer, converted from the stated 2 inch.
+    patterning:
+      lithography: ebeam
+      details: The coarse patterns are written in the same e-beam step as the junctions (Raith EBPG 5000+).
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys UMS 300
+      oxidation: 12 min in 20 mbar of an 85 percent Ar, 15 percent O2 mixture
+      details: Manhattan-style junctions with a 90 degree crossover written in a Raith EBPG 5000+, two Al layers by dual-angle
+        evaporation.
+    packaging:
+      enclosure: Chip clamps bolted to the 5N aluminum package
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+- id: D3
+  type: transmon
+  architecture: Transmon ancilla of the Bob cavity on a separate sapphire chip
+  base_metal: Al
+  substrate: c-plane EFG sapphire, 430 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 5.663
+  freq_GHz_max: 5.663
+  n_devices: 1
+  notes: Used for photon-number resolved measurement and state preparation of Bob. Table S2 gives its self-Kerr as -180 MHz (not
+    stored, convention not stated). The paper attributes Bob's lower coherence partly to the relatively hot ancilla.
+  qubit:
+    readout: planar_resonator
+    purcell_filter: true
+    readout_resonator: stripline
+    readout_port: reflection
+    drive_line: dedicated
+    details: Two adjacent on-chip meander stripline resonators serve as the readout mode and as a Purcell filter mode coupled
+      to the readout port, as for the coupler chip.
+    data_location: Supplementary Note 11, Fig. S15 and caption
+  fabrication: *chipfab
+- id: D4
+  type: other
+  architecture: Dual-rail qubit in the joint single-photon subspace of Alice and Bob, driven by the SQUID beamsplitter
+  n_devices: 1
+  notes: Beamsplitter performance. At the operating point the beamsplitter rate is 2.16 +/- 0.01 MHz, the dephasing rate in the
+    dual-rail subspace is written as 1/(313 +/- 40 us) and the effective decoherence rate as 1/(150 +/- 25 us), giving a
+    decoherence-limited fidelity bound of 99.96 +/- 0.01 percent (main text p. 6). Randomized benchmarking gives tau_RB = 1271
+    +/- 4 gates and a gate infidelity of 0.078 +/- 0.001 percent raw and 0.020 +/- 0.001 percent after leakage detection (Fig. 3).
+    Drive-induced Bob self-Kerr at the operating point is about 128 kHz. Coupler heating under the drives is below about 4e-5
+    excitations per swap (fit (1.2 +/- 2.4)e-5).
+measurements:
+- device: D1
+  quantity: T1
+  value: 375
+  unit: us
+  statistic: reported
+  labels: [Alice]
+  data_location: Supplementary Note 12, Table S1
+  conditions: {freq_GHz: 6.225}
+  notes: Undriven single-photon lifetime of Alice.
+- device: D1
+  quantity: T1
+  value: 300
+  unit: us
+  statistic: reported
+  labels: [Bob]
+  data_location: Supplementary Note 12, Table S1
+  conditions: {freq_GHz: 6.46}
+  notes: Undriven single-photon lifetime of Bob.
+- device: D2
+  quantity: T1
+  value: 60
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Supplementary Note 12, Table S1
+  conditions: {freq_GHz: 7.245, flux_Phi0: 0}
+  notes: Printed as about 60 us. The text says it drifts between 40 and 80 us within and between cooldowns.
+- device: D2
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: min
+  data_location: Supplementary Note 12 (text below Table S1)
+  conditions: {freq_GHz: 7.245, flux_Phi0: 0}
+  notes: Lower end of the observed drift of the coupler T1.
+- device: D2
+  quantity: T1
+  value: 80
+  unit: us
+  statistic: max
+  data_location: Supplementary Note 12 (text below Table S1)
+  conditions: {freq_GHz: 7.245, flux_Phi0: 0}
+  notes: Upper end of the observed drift of the coupler T1.
+- device: D2
+  quantity: T2R
+  value: 25
+  unit: us
+  statistic: min
+  data_location: Supplementary Note 12, Table S1
+  conditions: {freq_GHz: 7.245, flux_Phi0: 0}
+  notes: Table S1 prints the coupler Ramsey T2* as a range 25-35 us.
+- device: D2
+  quantity: T2R
+  value: 35
+  unit: us
+  statistic: max
+  data_location: Supplementary Note 12, Table S1
+  conditions: {freq_GHz: 7.245, flux_Phi0: 0}
+  notes: Upper end of the printed 25-35 us range.
+- device: D2
+  quantity: T2E
+  value: 40
+  unit: us
+  statistic: reported
+  data_location: Supplementary Note 12, Table S1
+  conditions: {freq_GHz: 7.245, flux_Phi0: 0}
+- device: D2
+  quantity: P_excited
+  value: 2
+  unit: percent
+  statistic: reported
+  data_location: Supplementary Note 12, Table S1
+  notes: Table S1 prints the thermal population as 0.02, stored here in percent.
+- device: D2
+  quantity: f01
+  value: 7.245
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Note 12, Table S1
+  conditions: {flux_Phi0: 0}
+- device: D3
+  quantity: T1
+  value: 120
+  unit: us
+  statistic: reported
+  data_location: Supplementary Note 12, Table S1
+  conditions: {freq_GHz: 5.663}
+- device: D3
+  quantity: T2R
+  value: 5.5
+  unit: us
+  statistic: reported
+  data_location: Supplementary Note 12, Table S1
+  conditions: {freq_GHz: 5.663}
+- device: D3
+  quantity: T2E
+  value: 25
+  unit: us
+  statistic: reported
+  data_location: Supplementary Note 12, Table S1
+  conditions: {freq_GHz: 5.663}
+- device: D3
+  quantity: P_excited
+  value: 6
+  unit: percent
+  statistic: reported
+  data_location: Supplementary Note 12, Table S1
+  notes: Table S1 prints the thermal population as 0.06, stored here in percent.
+- device: D3
+  quantity: f01
+  value: 5.663
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Note 12, Table S1
+- device: D4
+  quantity: T1
+  value: 197
+  unit: us
+  statistic: fit_parameter
+  uncertainty: 8
+  data_location: Main text p. 6, Fig. 2b
+  notes: Written as kappa_1 = 1/(197 +/- 8 us), the mean single-photon decay rate of the two cavities while the beamsplitter
+    drives are on, from a fit of the swap oscillations to Eq. 6 at the operating point. It is a driven leakage time out of the
+    dual-rail subspace, not an undriven cavity T1.
+- device: D4
+  quantity: F1Q
+  value: 99.941
+  unit: percent
+  statistic: reported
+  uncertainty: 0.001
+  data_location: Main text p. 8, Fig. 3b,c
+  notes: Effective beamsplitter fidelity without post-selection, converted by the paper from direct randomized benchmarking of
+    the dual-rail Clifford gates (4/3 beamsplitters per gate on average).
+- device: D4
+  quantity: F1Q
+  value: 99.985
+  unit: percent
+  statistic: reported
+  uncertainty: 0.001
+  data_location: Abstract, main text p. 8, Fig. 3c, Supplementary Note 9
+  notes: Effective beamsplitter fidelity after discarding sequences in which a photon loss (leakage) was detected. The abstract
+    rounds it to exceeding 99.98 percent.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 450]
+  - [Bob, 250]
+  method: table
+  data_location: Supplementary Note 12, Table S1 (T2* row)
+  notes: Ramsey T2* of the storage cavities. Table S1 lists no echo time for the cavities.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 375]
+  - [Bob, 300]
+  method: table
+  data_location: Supplementary Note 12, Table S1 (T1 row)
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [Alice, 6.225]
+  - [Bob, 6.46]
+  method: table
+  data_location: Supplementary Note 12, Table S1 (frequency row)
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Oxford Instruments dilution refrigerator
+  shielding: [cryoperm, ir_shield]
+  data_location: Supplementary Note 13, Fig. S16
+  details: The package is heat sunk to the base stage at about 20 mK, read here as the mixing chamber (Base box of Fig. S16).
+    Seven RF lines reach the package, the drive and readout lines of the coupler and the ancilla, drives for Alice and Bob and
+    the buffer-mode line that carries the two RF flux tones. Parts drawn inside the Cryoperm shield box are given stage sample.
+    Two SNAIL parametric amplifiers (SPA) at base, HEMTs at 4 K and MITEQ amplifiers at room temperature. The DC flux line to
+    the coil is copper from room temperature to 4 K and NbTi below, with the joint thermalized at 4 K, carrying current from a
+    Yokogawa GS200 source. The 12 GHz filters are read from the legend as low-pass filters. Room-temperature parts are not
+    listed.
+  lines:
+  - role: drive
+    label: Ancilla, coupler, Alice and Bob drives
+    count: 4
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: ir_filter}
+    - {stage: sample, part: ir_filter}
+  - role: flux
+    label: Buffer-mode drive
+    details: Carries the two RF flux tones to the buffer cavity, which delivers them to the SQUID loop.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: sample, part: ir_filter}
+  - role: readout_input
+    label: Ancilla and coupler readout inputs
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator}
+  - role: output
+    label: Ancilla and coupler readout outputs
+    count: 2
+    details: Measured in reflection. The ancilla side draws two circulators (one joins the readout input, one reflects off the SPA),
+      the coupler side one circulator joining input, SPA and output.
+    parts:
+    - {stage: sample, part: ir_filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa, model: SNAIL parametric amplifier (SPA)}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: mxc, part: dc_block}
+    - {stage: 4K, part: hemt}
+  - role: pump
+    label: SPA pumps
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 3}
+resources:
+- id: R1
+  kind: raw_data
+  availability: open
+  url: https://doi.org/10.6084/m9.figshare.23589144.v1
+  license: not_stated
+  description: Data presented in the study, deposited on figshare. More detailed source data on request.
+  data_location: Data availability statement
+- id: R2
+  kind: analysis_code
+  availability: on_request
+  description: Computer codes used in the study, available from the corresponding authors on request.
+  data_location: Code availability statement
+pending_figures:
+- {figure: Fig. 2b, what: Bob population under resonant beamsplitting up to 32 us with decay and dephasing fit}
+- {figure: Fig. 2c, what: Beamsplitter rate and decoherence-limited infidelity vs drive amplitude}
+- {figure: Fig. 2d-e, what: Coupler excited population vs drive amplitude and vs number of swaps}
+- {figure: Fig. 3b-c, what: Randomized benchmarking decays (raw, coupler-selected, leakage-detected)}
+- {figure: Fig. 7, what: Driven decoherence rates kappa_1 and kappa_phi vs drive amplitude}
+- {figure: Fig. S12c, what: SQUID junction asymmetry from room-temperature resistance on four wafers}
+- {figure: Fig. S10c-d, what: Simulated cavity T1 under drive from Floquet-Markov simulation compared with measured decay}

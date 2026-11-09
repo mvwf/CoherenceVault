@@ -1,0 +1,226 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: gyenis2019experimental
+institution: Princeton University
+key_variable: Protected 0-pi qubit, relaxation and dephasing of the disjoint ground states at the flux sweet spot
+curation:
+  source_read: arXiv PDF v1 (the only arXiv version, later published as PRX Quantum 2, 010339), main text, Figs. 1 to 4 and
+    the supplementary materials (Materials and Methods, Figs. S1 to S7, Tables S1 to S4), downloaded to the worker
+    scratch folder (sha256 24bcef26)
+  source_version: arXiv:1910.07542v1
+  tier: B
+  curated_by: Claude (intake labs batch 15, checked by intake labs resume 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire, 530 um, polished
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 1
+  notes: A 0-pi qubit, one closed loop with four nodes joined by two small Josephson junctions, two large interdigitated
+    shunt capacitors and two junction-array superinductors. Q-Vault has no device type for a 0-pi circuit, so it is filed
+    as fluxonium (its phi mode is fluxonium-like, its theta mode transmon-like). The logical states are the ground states
+    of the theta = 0 and theta = pi valleys, with a hybridization gap of about 20 MHz between the two lowest pi-valley
+    states at zero flux (Fig. 4B). The logical transition frequency is not stated as a number. The harmonic zeta mode is
+    at about 753.1 MHz (Fig. 2C) with fitted external and internal quality factors of 41600 and 42500, which are not
+    stored because they describe a qubit mode rather than a resonator. The design is EJ/EL about 16, EJ/ECtheta about
+    65 and ECphi/ECtheta about 12.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    capacitor_geometry: interdigitated
+    superinductance: junction_array
+    n_array_junctions: 200
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: global_coil
+    regime: Protected 0-pi regime, EJ/EL about 16, EJ/ECtheta about 65, ECphi/ECtheta about 12, operated at zero flux
+      and offset charge 0.25
+    details: Two tightly interdigitated niobium capacitors with 600 nm finger gaps placed far apart (C about 101 fF),
+      two Dolan junctions and two superinductors of 200 large junctions each (n_array_junctions is per array). All four
+      nodes couple capacitively to both the centre pin and the ground plane of a half-wave transmission-line resonator
+      with input and output coupling capacitors, read in transmission. The qubit drives are combined with the cavity
+      drive at room temperature on the single input line. The offset charge is set by a dc voltage on the resonator centre
+      pin through a bias tee, and the flux by an off-chip copper coil on the PCB.
+    data_location: Main text (device paragraph), Fig. 2A and B, Fig. S1, Fig. S2, Fig. S3, Supplement Sec. 1.1 and 1.3
+      (circuit fields from Fig. 2A and B and Fig. S2)
+  fabrication:
+    data_location: Supplement Sec. 1.1 (Sample fabrication), Acknowledgments
+    facility: Princeton University Quantum Device Nanofabrication Laboratory and PRISM cleanroom
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 530
+      details: Polished c-plane sapphire. No cleaning before deposition is described.
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 200
+      vendor_or_tool: AJA superconducting deposition system
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: AZ1505 resist baked 1 min at 95 C, written with the 2 mm head of a Heidelberg DWL66+, developed 1 min in
+        AZ300MIF, dry etched in a PlasmaTherm APEX SLR with CHF3, O2, SF6 and Ar at 40 to 1 to 15 to 10, resist stripped
+        in Remover 1165 then sonicated in toluene, acetone, methanol and isopropanol.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Elionix 125 keV e-beam writer, Plassys e-beam evaporator
+      ion_clean: true
+      oxidation: 10 min at 200 mbar in 15 percent oxygen in argon
+      details: MMA and PMMA bilayer baked 2 plus 30 min at 175 C under a 40 nm aluminum anticharging layer, written at
+        1 nA with a 60 um aperture, anticharge layer removed in MF319 for 3 min, developed 50 s in 1 to 3 MIBK to
+        isopropanol then 10 s isopropanol. In-situ argon ion beam etch, then 20 nm plus 50 nm of aluminum at 0.4 nm/s
+        at a base pressure below 1e-7 mbar, lift-off in PG Remover at about 70 C.
+    packaging:
+      enclosure: Copper PCB in a sample holder with an aluminum shield covered with Eccosorb CR-124 and wrapped in Mylar,
+        inside a mu-metal shield
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Off-chip copper coil attached to the PCB for the flux bias. Mounted on the mixing chamber plate at 10 mK.
+        Chip size 7 mm by 7 mm (Fig. S1).
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.56
+  unit: ms
+  statistic: single
+  uncertainty: 0.1
+  data_location: Main text (coherence paragraph), Fig. 4E
+  conditions: {temperature_mK: 10}
+  notes: Relaxation of the protected pi-valley ground state prepared with Raman pulses through the ancillary level, at
+    offset charge 0.25 (Fig. 4 caption). The text states zero external flux explicitly only for the Ramsey and echo
+    values, so no flux condition is recorded here. The abstract rounds it to 1.6 ms.
+- device: D1
+  quantity: T2R
+  value: 8.5
+  unit: us
+  statistic: single
+  uncertainty: 0.6
+  data_location: Main text (coherence paragraph), Fig. 4F
+  conditions: {temperature_mK: 10, flux_Phi0: sweet_spot}
+  notes: Ramsey interferometry between the protected ground states at zero flux and offset charge 0.25.
+- device: D1
+  quantity: T2E
+  value: 25.8
+  unit: us
+  statistic: single
+  uncertainty: 1.4
+  data_location: Main text (coherence paragraph), Fig. 4G
+  conditions: {temperature_mK: 10, flux_Phi0: sweet_spot}
+  notes: Hahn echo at zero flux and offset charge 0.25. The abstract rounds it to 25 us.
+- device: D1
+  quantity: f_readout
+  value: 7.328
+  unit: GHz
+  statistic: single
+  data_location: Main text (device paragraph)
+  notes: Half-wave coplanar-waveguide readout resonator. The spectrum fit uses a nominal 7.35 GHz.
+- device: D1
+  quantity: kappa
+  value: 1.6
+  unit: MHz
+  statistic: single
+  data_location: Main text (device paragraph)
+  notes: Photon decay rate kappa/2pi of the readout resonator.
+- device: D1
+  quantity: EJ
+  value: 6.013
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplement Table S2
+  notes: Josephson energy EJ/h of each small junction from the multivariate spectrum fit (the main text rounds it to
+    6.0 GHz). The fitted relative junction asymmetry dEJ is 0.1.
+- device: D1
+  quantity: EL
+  value: 0.377
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplement Table S2
+  notes: Inductive energy EL/h of each 200-junction superinductor from the spectrum fit (main text 0.38 GHz).
+- device: D1
+  quantity: EC
+  value: 0.092
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplement Table S2
+  notes: Charging energy of the heavy theta mode, ECtheta/h = e^2/(2 Ctheta h), from the spectrum fit (main text 92 MHz,
+    finite-element estimate 88 MHz). The light phi mode has ECphi/h = 1.142 GHz (main text 1.14 GHz, simulation
+    1.02 GHz), which is not stored to keep one EC per device.
+- device: D1
+  quantity: EJ_EC
+  value: 65
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (protection paragraph)
+  notes: Ratio EJ/ECtheta as the paper states it, for the heavy theta mode. The paper also states EJ/EL about 16 and
+    ECphi/ECtheta about 12, which have no vocabulary quantity and stay in the device notes.
+series: []
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 10
+  shielding: [mu_metal, superconducting_shield, ir_shield]
+  data_location: Supplement Sec. 1.1 and Fig. S2
+  details: Plates in the figure are 300 K, 4 K, 700 mK and 10 mK. Attenuators are drawn just above each plate line and
+    are assigned to that plate. The two isolators (circulators with 50 Ohm terminations) are drawn between the 700 mK and
+    10 mK lines and are assigned to the mixing chamber, the HEMT between the 4 K and 700 mK lines is assigned to 4 K.
+    Cavity drive and two qubit drives from a Tektronix 5014C AWG are combined at room temperature on one input line.
+    The charge bias (Yokogawa GS200) joins the input line in a bias tee at the mixing chamber. The flux bias (Yokogawa
+    GS200) runs through a room-temperature RC box and two identical filtered lines to the off-chip coil. At room
+    temperature the output passes two Miteq 40 dB amplifiers, a mixer with a local oscillator, 2 MHz low-pass filters,
+    SRS preamplifiers and a 1 GSa/s ADC. Sample in an aluminum shield with Eccosorb CR-124 inside a mu-metal shield.
+  lines:
+  - role: input
+    label: IN (cavity and qubit drives)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: bias_tee, details: Joins the dc charge bias to the resonator centre pin}
+    - {stage: sample, part: ir_filter, model: Eccosorb CR110}
+  - role: other
+    label: Charge bias
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.08}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CR124}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.002}
+    details: dc offset-charge bias of the resonator centre pin, joins the input line at the bias tee.
+  - role: flux
+    label: Flux bias
+    count: 2
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.08}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CR124}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.002}
+    details: Two identical filtered wires from one dc source through a room-temperature RC box to the off-chip copper
+      coil.
+  - role: output
+    label: OUT
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, model: K&L}
+    - {stage: mxc, part: circulator, count: 2, details: 'Each terminated with 50 Ohm and used as an isolator'}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40, count: 2, model: Miteq}
+pending_figures:
+- {figure: Fig. 2C, what: Transmission response of the harmonic zeta mode near 753 MHz with its fit}
+- {figure: Fig. 2D to F, what: Two-tone spectroscopy versus external flux at offset charge 0 and 0.25 and versus offset charge at zero flux, with the fitted transitions}
+- {figure: Fig. 3D, what: Charge dispersion of the symmetric and antisymmetric pi-valley d states}
+- {figure: Fig. 3J, what: Autler-Townes Rabi splitting versus offset charge}
+- {figure: Fig. 4B, what: Raman spectroscopy versus flux showing the 20 MHz hybridization gap at the sweet spot}
+- {figure: Fig. 4E to G, what: Relaxation, Ramsey and echo decay traces of the protected state}
+- {figure: Fig. S6, what: T2R and T2E versus external flux within 0.2 mPhi0 of the sweet spot}

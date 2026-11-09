@@ -1,0 +1,156 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: connolly2025full
+institution: Yale University
+key_variable: Drive-induced transition rates of a low-frequency flux-tunable Ta transmon under a readout-like tone, mapped against
+  qubit frequency and drive power
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 77021ced, 30 pages, stamp arXiv:2506.05306v1), main text and
+    supplementary material
+  source_version: arXiv:2506.05306v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  substrate: EFG sapphire, annealed
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge_free
+  freq_GHz_min: 0.520
+  freq_GHz_max: 1.53
+  n_devices: 1
+  notes: The same device as kurilovich2025high (their Ref. 5), tuned here over its full range. The paper's results are
+    transition rates out of the computational states induced by a drive at 9.280 GHz (inelastic scattering of drive photons,
+    resonances with material defects, a spurious mode near 26.72 GHz and another near 24.15 GHz, and multi-excitation
+    resonances near the top of the tuning range such as 1 to 8 near 1500 MHz). These rates and the qubit relaxation rate
+    against flux (Fig. S12b, compared with a constant-Q line) are only plotted, so no coherence value is stored. The readout
+    resonator frequency moves between 9.223 and 9.240 GHz with flux. Measurement-induced broadening is avoided by detuning
+    the drive 40 to 55 MHz from the resonator. Anharmonicity about 40 MHz (the stripe offsets in Fig. 4) is given only
+    approximately. Effective temperature 16 mK is used in a detailed-balance relation, close to base.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: reflection
+    purcell_filter: false
+    flux_bias: global_coil
+    details: Quarter-wave readout resonator capacitively coupled to the transmon and inductively coupled to the readout line.
+      The SQUID has an extra open arm and the on-chip flux lines are shorted and unused (Fig. S2a), so flux comes from the
+      package coil.
+    data_location: Main text Sec. II, Fig. 2a, Supplement Fig. S1 and S2
+  fabrication:
+    data_location: Supplement I B (Fabrication and packaging details)
+    substrate:
+      material: sapphire
+      grade: EFG
+      preparation: [anneal]
+    base_film:
+      material: Ta
+      details: Large features in tantalum, following the group's earlier process (their Ref. 4).
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      ion_clean: true
+      oxidation: 50 Torr for 30 min
+      details: Following their Ref. 5 except for the oxidation and a different ion milling, similar to their Ref. 4.
+    packaging:
+      enclosure: Copper package inside an infrared-protecting shield
+      enclosure_material: cu
+      ir_shielding: true
+      details: Chip thermalized with silver paste at the corners; HERD-1 filter on the readout channel.
+measurements:
+- device: D1
+  quantity: EC
+  value: 36
+  unit: MHz
+  statistic: single
+  data_location: Main text Sec. II
+- device: D1
+  quantity: f01
+  value: 0.758
+  unit: GHz
+  statistic: single
+  data_location: Main text Sec. II, Fig. 2 caption
+  conditions: {flux_Phi0: 0.42}
+  notes: Working point of kurilovich2025high, flux about 0.42 Phi0. Tunable from 0.520 to 1.53 GHz.
+- device: D1
+  quantity: f_readout
+  value: 9.227
+  unit: GHz
+  statistic: single
+  data_location: Fig. 2 caption
+  conditions: {flux_Phi0: 0.42}
+  notes: At the 0.758 GHz working point; 9.223 to 9.240 GHz over the flux range.
+- device: D1
+  quantity: kappa
+  value: 1.80
+  unit: MHz
+  statistic: single
+  data_location: Main text Sec. II
+- device: D1
+  quantity: g_qr
+  value: 515
+  unit: MHz
+  statistic: single
+  data_location: Main text Sec. II
+  conditions: {flux_Phi0: 0.42}
+- device: D1
+  quantity: two_chi
+  value: 0.90
+  unit: MHz
+  statistic: single
+  data_location: Main text Sec. II
+  conditions: {flux_Phi0: 0.42}
+  notes: Stated as the difference between the resonator pulls with the transmon in g and in e.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 16
+  shielding: [light_tight, mu_metal, ir_shield]
+  data_location: Supplement Fig. S1 (the caption says the setup is the same as in kurilovich2025high), I B
+  details: Plates drawn as 300 K, 50 K, 4 K, 1 K and 16 mK; 1 K is stored as still and 16 mK as mxc. Readout, qubit drive
+    and an extra drive are combined at room temperature into one input line. The two circulators drawn next to each other are
+    labelled LNF-CICIC8_12A and a component between the SPA and the circulators is labelled DPX-1114 (drawn as a low-pass
+    filter). A DC voltage line with an infrared and a low-pass filter runs to the device shield, and twisted pairs feed the
+    flux coils of the device and of the SPA (mu-metal shield around the SPA). The SPA is used in reflection in phase-sensitive
+    mode.
+  lines:
+  - role: input
+    label: readout, qubit drive, extra drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: directional_coupler, dB: 30}
+    - {stage: mxc, part: circulator, count: 2, model: LNF-CICIC8_12A}
+    - {stage: sample, part: ir_filter, model: HERD-1, details: Low-loss infrared low-pass filter inside the light-tight shield}
+  - role: output
+    label: output
+    parts:
+    - {stage: sample, part: ir_filter, model: HERD-1, details: Shared with the input}
+    - {stage: mxc, part: circulator, count: 2, model: LNF-CICIC8_12A, details: Shared with the input; route the signal to the
+        SPA and back}
+    - {stage: mxc, part: lowpass_filter, model: DPX-1114, details: Drawn between the circulators and the SPA}
+    - {stage: mxc, part: jpa, details: SNAIL parametric amplifier in reflection}
+    - {stage: mxc, part: bandpass_filter}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: ir_filter}
+    - {stage: 4K, part: hemt, details: Drawn as a semiconducting amplifier on the 4 K plate}
+  - role: pump
+    label: SPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter}
+pending_figures:
+- {figure: Fig. 2, what: Drive-induced transition rates against drive power at 0.758 GHz}
+- {figure: Fig. 3, what: Inelastic-scattering transition rates against drive and qubit frequency with theory}
+- {figure: Fig. 4, what: "Transition rates 1 to 0, 1 to 2, 1 to 3 and 1 to 4+ against qubit frequency and Stark shift"}
+- {figure: Fig. S12b, what: Qubit relaxation rate against flux with a constant-Q line}
+- {figure: Fig. S5 and Fig. S11, what: Heating rates and AC Stark shift against drive power and frequency}

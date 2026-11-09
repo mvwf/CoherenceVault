@@ -1,0 +1,201 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: hajr2026dynamically
+institution: University of California, Berkeley and Lawrence Berkeley National Laboratory
+key_variable: Sub-GHz charge driving of two coupled double-SNAIL Kerr oscillators for a dynamically protected dual-rail qubit
+curation:
+  source_read: arXiv PDF 2610.10432v1 (sha256 c4dc0fff), full text with Supplementary Notes S1 to S6 and Table S1
+  source_version: arXiv:2610.10432v1
+  tier: B
+  curated_by: Claude (intake labs resume 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 5.703
+  freq_GHz_max: 6.333
+  n_devices: 2
+  labels: [KO0, KO1]
+  notes: >-
+    Two Kerr oscillators (KO0, KO1) on one planar chip, each a floating, capacitively shunted pair of SNAILs operated in the
+    transmon regime, coupled to each other through a multi-path capacitive coupler (simulated coupling about 90 MHz) and
+    used together as a dual-rail qubit. Frequencies in the table are those used for the dual-rail work. The paper says the
+    detuning between the KOs was below 1 GHz from fabrication mismatch and changed between cooldowns. Table S1 also gives
+    readout resonator decay times of 1.0 us (KO0) and 1.1 us (KO1), Purcell filter frequencies 7.64 and 7.12 GHz with
+    linewidths 50 and 40 MHz, and design capacitances (pads mutual 79 fF, to ground 146 fF, coupling 5 fF, coupling
+    asymmetry 10 fF, charge line coupling 0.44 fF, charge line total 0.8 fF). Fig. 2a gives a readout resonator decay time
+    of 1.19(1) us during the reset experiment. The dual-rail spin-locking decay rates (Gamma_x/2pi 6.8(1) kHz raw and
+    2.4(3) kHz post-selected, Fig. 4b) and the low-frequency noise rates Gamma_phi/2pi (36(4) kHz at 78.3 kHz drive,
+    4.6(6) kHz at 504.8 kHz drive, Fig. 4e) are ordinary-frequency rates in kHz with no Q-Vault unit, so they are kept
+    here as text. Error per Clifford of the dual-rail qubit with 25 ns gates is 5.6(2)e-4 raw and 1.5(1)e-4 after
+    erasure post-selection (Abstract, Fig. 5b), with no Q-Vault quantity for error per Clifford.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    drive_line_filter: other
+    ground_connection: floating
+    coupler: direct_capacitive
+    regime: Transmon-regime Kerr oscillator, equivalent single-junction EJ/EC of order 1e5 (Supplementary Note S3)
+    details: Each KO is two SNAILs in series (each SNAIL three large junctions and one small one with ratio about 0.1,
+      biased near a third of a flux quantum), shunted by two floating pads. The flux bias method is not stated. Each KO has
+      its own CPW readout resonator and CPW Purcell filter, read in reflection with a quantum-limited amplifier. Charge
+      control lines are capacitively coupled to each KO through an on-chip band-stop filter made of quarter-wave open stubs
+      and a quarter-wave series impedance inverter. The two KOs couple through three capacitors in a multi-path layout
+      that balances direct and indirect paths to cut drive crosstalk (measured -20 dB).
+    data_location: Fig. 1a and caption, Supplementary Notes S1 to S3 and S5, Fig. S1, Fig. S3, Fig. S6a, Table S1
+  fabrication:
+    data_location: Supplementary Note S1 (last paragraph)
+    notes: The paper says the fabrication is identical to its ref. S1 (Qing et al., PNAS 2026) and follows recipes from
+      refs. S2 and S3. No materials, substrate or process are given in this paper.
+measurements:
+- device: D1
+  quantity: P_excited
+  value: 2.5
+  unit: percent
+  statistic: single
+  data_location: Abstract, main text (KO reset and cooling), Supplementary Note S5, Fig. S6b
+  notes: Steady-state thermal population of the KO after an idle time much longer than its lifetime, from single-shot
+    readout with a 7 us readout. Which KO is not stated.
+- device: D1
+  quantity: P_excited
+  value: 0.7
+  unit: percent
+  statistic: bound
+  qualifier: <
+  data_location: Abstract, main text (KO reset and cooling), Fig. 2b
+  notes: Residual KO population after parametric reset in 82 ns by swapping into the lossy readout resonator through
+    sub-GHz three-wave mixing. The paper gives it as an upper bound limited by measurement-induced state transitions.
+- device: D1
+  quantity: f01
+  value: 5.399
+  unit: GHz
+  statistic: single
+  data_location: Main text (KO low-frequency charge sensitivity)
+  notes: Frequency to which the KO was tuned for the AC Stark shift measurements of Fig. 1d,e. Which KO is not stated.
+- device: D1
+  quantity: anharmonicity
+  value: -5.3
+  unit: MHz
+  statistic: single
+  data_location: Main text (KO low-frequency charge sensitivity)
+  notes: Anharmonicity at the 5.399 GHz operating point used for the Stark shift study, printed as -alpha/2pi = -5.3 MHz.
+- device: D1
+  quantity: g_qr
+  value: 110
+  unit: MHz
+  statistic: reported
+  data_location: Table S1
+  notes: KO to readout resonator coupling, one value for both KOs.
+- device: D1
+  quantity: C_sigma
+  value: 160
+  unit: fF
+  statistic: reported
+  data_location: Table S1, Fig. S2a
+  notes: KO shunt capacitance from an ANSYS driven-modal simulation (simulated, not measured).
+- device: D1
+  quantity: g_qq
+  value: 90
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary Note S1
+  notes: KO0 to KO1 coupling estimated from the simulated 5 fF coupling capacitance (design value).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [KO0, 27.0]
+  - [KO1, 31.0]
+  method: table
+  data_location: Table S1
+  notes: KO single-photon decay time at the dual-rail operating frequencies.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [KO0, 3.4]
+  - [KO1, 7.8]
+  method: table
+  data_location: Table S1
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value]
+  points:
+  - [KO0, 13.5]
+  - [KO1, 18.5]
+  method: table
+  data_location: Table S1
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [KO0, 6.333]
+  - [KO1, 5.703]
+  method: table
+  data_location: Table S1
+  notes: KO frequency in the dual-rail configuration.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [KO0, -4.4]
+  - [KO1, -7.0]
+  method: table
+  data_location: Table S1
+  notes: Printed as -alpha/2pi with a minus sign.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [KO0, 0.121]
+  - [KO1, 0.121]
+  method: table
+  data_location: Table S1
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [KO0, 7.56]
+  - [KO1, 6.92]
+  method: table
+  data_location: Table S1
+pending_figures:
+- {figure: Fig. 1d, what: AC Stark shift vs charge drive amplitude at 0.85 GHz}
+- {figure: Fig. 1e, what: AC Stark shift vs charge drive frequency}
+- {figure: Fig. 2a, what: KO and resonator populations vs time during parametric reset}
+- {figure: Fig. 4c, what: Dual-rail spin-locking decay rate vs beam-splitter drive amplitude, raw and post-selected}
+- {figure: Fig. 4f, what: Low-frequency dephasing rate Gamma_phi vs beam-splitter drive amplitude}
+- {figure: Fig. 5c, what: Dual-rail error per Clifford vs gate time, raw and post-selected}
+- {figure: Fig. S4b, what: Flux tuning curve of an earlier double-SNAIL KO}

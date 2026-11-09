@@ -1,0 +1,72 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wang2009decoherence
+institution: University of California, Santa Barbara
+key_variable: Decay of density-matrix elements of Fock superpositions, cat and coherent states in an Al CPW resonator,
+  separating energy relaxation and pure dephasing
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 84a5f99c, 4 pages, stamp arXiv:0909.4585v1), full text
+  source_version: arXiv:0909.4585v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  n_devices: 1
+  notes: Superconducting phase qubit (device type other for lack of a phase qubit type), weakly capacitively coupled to the
+    resonator D2, single-shot fidelity about 90%. Its phase coherence time is given without the protocol.
+  fabrication:
+    data_location: Acknowledgments, main text p. 1
+    facility: UCSB Nanofabrication Facility
+    notes: Not described here; similar to the group's earlier devices.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  freq_GHz_min: 6.971
+  freq_GHz_max: 6.971
+  n_devices: 1
+  notes: Half-wavelength Al CPW resonator weakly coupled to an external drive and to the qubit. From the decay of 0+n
+    superpositions for n = 1 to 8, the n-photon lifetimes scale as 1/n and the off-diagonal dephasing times as 1/n^2,
+    giving T1 2.4 us and a pure dephasing time of about 70 us (no vocabulary quantity for a pure dephasing time; the paper
+    calls the dephasing rate about 30 times slower than energy decay and links it to off-resonant coupling to the qubit).
+    Cat-state interference fringes vanish after about 1 us.
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    data_location: Main text p. 1
+  fabrication:
+    data_location: Main text p. 1
+    base_film:
+      material: Al
+    notes: Superconducting aluminum; no process details. Substrate not stated.
+measurements:
+- device: D1
+  quantity: T1
+  value: 300
+  unit: ns
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 1
+- device: D1
+  quantity: T2
+  value: 120
+  unit: ns
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 1
+  notes: Called the phase coherence time, protocol not stated.
+- device: D2
+  quantity: T1
+  value: 2.4
+  unit: us
+  statistic: fit_parameter
+  data_location: Main text p. 2, Fig. 1d
+  conditions: {freq_GHz: 6.971}
+  notes: Weighted least-squares fit of Fock-state lifetimes against n (slope -1) for states 0+n, n = 1 to 8.
+pending_figures:
+- {figure: Fig. 1d, what: 'Fock lifetimes Tnn, off-diagonal decay times T0n and dephasing times against n with fits'}
+- {figure: Fig. 3, what: Evolution of off-diagonal elements for m+3 states with simulations}
+- {figure: Fig. 4, what: 'Decay of a three-component superposition, a coherent state and even and odd cat states'}

@@ -1,0 +1,206 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: dieterle2016superconducting
+institution: California Institute of Technology
+key_variable: Removal of the buried oxide by anhydrous vapor HF release, for Al microwave resonators on silicon-on-insulator
+curation:
+  source_read: arXiv v1 full text (8 pages, main text and Figs. 1 to 5, page 2 rendered for the wiring of Fig. 1a)
+  source_version: arXiv:1601.04019v1
+  tier: B
+  curated_by: Claude (intake labs batch 14)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: released Si membrane (300 nm device layer of a silicon-on-insulator wafer, oxide removed underneath)
+  freq_GHz_min: 8.872
+  freq_GHz_max: 8.872
+  n_devices: 1
+  notes: Spiral coil inductor (34 turns, wire width 550 nm, pitch 1 um, estimated L 46.3 nH, simulated coil capacitance
+    3.05 fF and stray capacitance 1.13 fF) in parallel with a 2.76 fF vacuum-gap motional capacitor (gap about 60 nm from
+    SEM) formed on a silicon H-slot nanomechanical resonator. Measured in reflection, overcoupled. Mechanical values are
+    outside Q-Vault and not stored, among them the mechanical frequency 9.685 MHz, the ring-down Qm 1.7e7 (intrinsic
+    damping about 0.56 Hz) and the vacuum coupling g0/2pi 24.6 Hz (29.3 Hz simulated). The paper attributes the extra
+    microwave loss of this device against D2 to unknown causes and calls for further study. The microwave resonance is
+    lost for intracavity drive photon numbers above about 5e6, which the paper reads as the circuit going normal.
+  resonator:
+    kind: lumped_lc
+    lumped_capacitor: other
+    lumped_inductor: spiral
+    feedline_coupling: inductive
+    port: reflection
+    details: Rectangular spiral coil with crossovers, coupled inductively to a 2 um wide wire extending the CPW centre
+      conductor and shorted to ground, passing within 9 um of the coil. The capacitor is the vacuum gap of the mechanical
+      resonator. Undercut region extends about 10 um from the ground-plane edge of the CPW and coupling wire.
+    data_location: Main text p. 2 and p. 3, Fig. 1a and Fig. 2a
+  fabrication:
+    data_location: Main text p. 2 and p. 3 (six-step process), Fig. 2
+    substrate:
+      material: si
+      orientation: (100)
+      grade: Silicon-on-insulator from SOITEC (Smart Cut), Czochralski device layer and handle
+      resistivity_kohm_cm: 0.5
+      thickness_um: 0.3
+      details: The 300 nm p-type (boron) device layer has specified resistivity 500 Ohm cm. Below it are a 3 um buried oxide
+        and a 675 um handle of specified resistivity 750 Ohm cm. 1 cm by 1 cm chips. The stored thickness and resistivity
+        are those of the device layer.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 60
+      details: 60 nm Al for capacitor electrodes and ground plane, 120 nm Al for the coil wiring (PMMA 495 and 950 bilayer)
+        over a LOR 5B scaffold that forms the crossovers, and 140 nm Al contact layer after a 5 min ion mill. Liftoff for
+        1 h in N-methyl-2-pyrrolidone at 150 C after all metal layers.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: The Si device layer holding the mechanical resonator is patterned with ZEP-520A and an ICP-RIE etch, followed
+        by a 4 min piranha bath and a 12 s buffered HF dip, before any metal.
+    post_treatment:
+      steps: [vapor_hf]
+      details: Timed 75 min anhydrous vapor HF release in an SPTS uEtch system removes about 6 um of oxide laterally, taking
+        out the buried oxide under the whole microwave circuit. Release holes of 100 nm diameter on a 2 um pitch are
+        patterned in the device layer in step 1.
+  labels: [coil-H-slot]
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: released Si membrane of a silicon-on-insulator wafer
+  notes: Similar coil resonators without the mechanical resonator and without coil crossovers, coupled more weakly and
+    measured in transmission. The paper gives no count, frequency or power for them.
+  resonator:
+    kind: lumped_lc
+    lumped_inductor: spiral
+    port: inline_transmission
+    details: Described only as similar to D1 but without the H-slot resonator and the crossovers, measured in a transmission
+      geometry.
+    data_location: Main text p. 4
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: silicon-on-insulator with the buried oxide left in place
+  notes: Control devices, CPW and lumped-element resonators on the unreleased stack. The resonances are hard to detect. No
+    count or power is given.
+  resonator:
+    kind: cpw_unspecified
+    details: Both CPW and lumped-element resonators, per the text.
+    data_location: Main text p. 3
+- id: D4
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: buried SiO2 of a silicon-on-insulator wafer, device layer stripped
+  notes: Control devices formed directly on the buried oxide after stripping the Si device layer.
+  resonator:
+    kind: cpw_unspecified
+    details: The text does not say which of the CPW or lumped devices were on this stack.
+    data_location: Main text p. 3
+- id: D5
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: Si handle wafer of a silicon-on-insulator wafer, device layer and oxide stripped
+  notes: Control devices formed on the Si handle after stripping both device layer and buried oxide. Their Q-factor is
+    the benchmark the paper compares the coil resonators D2 with.
+  resonator:
+    kind: cpw_unspecified
+    details: The text does not say which of the CPW or lumped devices were on this stack.
+    data_location: Main text p. 3
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 11
+  data_location: Main text p. 3 and Fig. 1a
+  details: The input is thermalized by attenuators at each fridge stage (not itemized), with a calibrated total of 73.9 dB
+    (written in the paper as A = -73.9 dB). A pair of circulators at the mixing chamber separates the reflected signal,
+    which goes to a HEMT at 4 K and a low-noise amplifier at room temperature, total gain 52 dB and equivalent added noise
+    about 30 photons. The fridge plates are labelled 300 K, 4 K and 20 mK in Fig. 1a, and the text gives a lowest base
+    temperature of about 11 mK.
+  lines:
+  - role: input
+    label: Input
+    stated_attenuation_dB: 73.9
+    parts:
+    - {stage: not_stated, part: attenuator, details: Attenuators at each fridge stage with values not given}
+  - role: output
+    label: Output
+    details: Total amplifier gain 52 dB.
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: Low-noise amplifier}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 4890
+  unit: '1'
+  statistic: single
+  data_location: Main text p. 4, Fig. 3a
+  conditions: {temperature_mK: 11, photon_number: 3.3, freq_GHz: 8.872}
+  notes: Internal Q of the coil resonator from the reflection fit, stated with an on-resonance intracavity photon number of
+    3.3 and the fridge at about 11 mK. Corresponds to the intrinsic loss rate below.
+- device: D1
+  quantity: f_res
+  value: 8.872
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 4, Fig. 3a
+- device: D1
+  quantity: kappa_int
+  value: 1.8
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Main text p. 4, Fig. 3a
+  conditions: {temperature_mK: 11, photon_number: 3.3}
+  notes: Stated as kappa_i/2pi.
+- device: D1
+  quantity: kappa_ext
+  value: 2.7
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Main text p. 4, Fig. 3a
+  conditions: {temperature_mK: 11, photon_number: 3.3}
+  notes: The text writes kappa_e = 2.7 MHz and the figure label gives kappa_e/2pi = 2.7 MHz. Stored as the ordinary frequency.
+- device: D2
+  quantity: Qi
+  value: 20000
+  unit: '1'
+  statistic: best
+  qualifier: '~'
+  data_location: Main text p. 4
+  notes: Paper states internal Q as high as about 2e4 for similar coil resonators, close to the values of resonators on the
+    bare Si handle wafer. Photon number and temperature not given.
+- device: D3
+  quantity: Qi
+  value: 100
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Main text p. 3
+  notes: Paper writes Qr below about 100 with the buried oxide present and does not say whether Qr is internal or total.
+    Stored as Qi because the sentence compares losses of the stacks. Power and temperature not given.
+- device: D4
+  quantity: Qi
+  value: 300
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 3
+  notes: Paper writes Qr about 300 on the buried oxide and does not say whether Qr is internal or total. Power and
+    temperature not given.
+- device: D5
+  quantity: Qi
+  value: 40000
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 3
+  notes: Paper writes Qr about 4e4 on the Si handle wafer and does not say whether Qr is internal or total. Power and
+    temperature not given.
+pending_figures:
+- {figure: Fig. 3d (top), what: 'Fitted kappa_i and kappa_e against drive photon number from about 1e3 to 1e6 (EIT fits, device D1)'}
+- {figure: Fig. 5b, what: Mechanical occupancy and cavity and waveguide noise occupancy against drive power at 211 mK}

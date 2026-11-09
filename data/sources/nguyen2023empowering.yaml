@@ -1,0 +1,129 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: nguyen2023empowering
+institution: University of California, Berkeley and Lawrence Berkeley National Laboratory
+key_variable: Two-photon Raman-assisted exchange between transmon qudits (dual bosonic ladder) for multi-qubit gates and high-dimensional entanglement
+curation:
+  source_read: arXiv PDF 2312.17741v1 (sha256 a809cadf), full text and Supplementary Notes
+  source_version: arXiv:2312.17741v1
+  tier: B
+  curated_by: Claude (intake labs wave2 12)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D, four qudits used of an eight-transmon ring
+  base_metal: Nb
+  substrate: high-resistivity Si (above 10 kOhm-cm)
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  n_devices: 8
+  labels: [Q1, Q2, Q3, Q4]
+  notes: >-
+    Ring of eight transmons used as qudits (four, Q1 to Q4, used here), pairwise coupled through resonator couplers designed
+    near 7.2 GHz with about 75 MHz qubit-coupler coupling, giving an effective 0-1 subspace coupling of about 3 MHz. EC
+    designed near 270 MHz with the 0-1 transition near 5.5 GHz. Readout resonators have linewidths of 1 to 2 MHz and resolve
+    four qudit levels in single shot. Coherence of the 0-1, 1-2 and 2-3 transitions is shown only as cumulative histograms
+    (Fig. S1C, roughly 25 to 175 us axis), with no printed values. Three-qubit CCZ gate fidelity 96.0(3) percent from cycle
+    benchmarking, four-qubit CCCZ 88(2) percent estimated from XEB and CB, and CCCZ truth-table fidelity 92(1) percent.
+  qubit:
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: hanger
+    drive_line: dedicated
+    coupler: bus_resonator
+    details: Each qudit has its own capacitively coupled control line and a meandered readout resonator on a shared feedline.
+      Neighbours couple through meandered resonator couplers. Pads read from the Fig. S1A micrograph. The paper does not say
+      whether the qudits are tunable.
+    data_location: Supplementary Note 1 (Device description), Fig. S1A
+  fabrication:
+    data_location: Supplementary Note 1 (Device fabrication)
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      preparation: [piranha, hf_dip]
+      details: Piranha at 120 C and HF to remove organics and oxide before Nb deposition. The Si was intentionally over-etched
+        during the Nb etch to avoid shorts and reduce dielectric loss.
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 200
+    patterning:
+      etch: reactive_ion
+      details: Photolithography and reactive-ion etching of everything except the junctions.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      bandage: true
+      details: Triple-angle Al evaporation in the Manhattan style after a gentle plasma clean of resist residue. Galvanic
+        contact to the pads through an Ar ion-milled bandage. The wafer was cleaned in BOE before the junction step.
+    post_treatment:
+      steps: [solvent_clean]
+      details: MMA resist coat for dicing, then NMP at 80 C.
+    packaging:
+      enclosure: copper box
+      enclosure_material: cu
+measurements:
+- device: D1
+  quantity: F1Q
+  value: 99.936
+  unit: percent
+  statistic: mean
+  uncertainty: 0.003
+  data_location: Main text p. 2 (Fig. 1B)
+  notes: Average native gate fidelity from single-qudit randomized benchmarking for d = 2, printed as 0.99936(3). Which qudit
+    is not stated.
+- device: D1
+  quantity: F1Q
+  value: 99.909
+  unit: percent
+  statistic: mean
+  uncertainty: 0.004
+  data_location: Main text p. 2 (Fig. 1B)
+  notes: Same, d = 3 (qutrit), printed as 0.99909(4).
+- device: D1
+  quantity: F1Q
+  value: 99.78
+  unit: percent
+  statistic: mean
+  uncertainty: 0.02
+  data_location: Main text p. 2 (Fig. 1B)
+  notes: Same, d = 4, printed as 0.9978(2).
+- device: D1
+  quantity: EC
+  value: 270
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary Note 1
+  notes: Designed value.
+- device: D1
+  quantity: g_qq
+  value: 3
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary Note 1
+  notes: Effective qudit-qudit coupling in the 0-1 subspace through a resonator coupler, from the design formula.
+- device: D1
+  quantity: kappa
+  value: 1
+  unit: MHz
+  statistic: min
+  data_location: Supplementary Note 1 (Qudit dispersive readout)
+- device: D1
+  quantity: kappa
+  value: 2
+  unit: MHz
+  statistic: max
+  data_location: Supplementary Note 1 (Qudit dispersive readout)
+pending_figures:
+- {figure: Fig. S1C, what: 'Cumulative histograms of T1 and T2E for the 0-1, 1-2 and 2-3 transitions of Q1 to Q4'}
+- {figure: Fig. S1B, what: Transition frequencies 0-1 to 3-4 and readout frequencies of Q1 to Q4}
+- {figure: Fig. 2E, what: Two-photon exchange rates vs drive amplitude up to d = 4}

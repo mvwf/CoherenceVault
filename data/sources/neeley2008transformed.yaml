@@ -1,0 +1,49 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: neeley2008transformed
+institution: University of California, Santa Barbara
+key_variable: Qubit T1 against bias of a three-junction readout SQUID whose current transfer function sets the dissipation the
+  phase qubit sees from the SQUID shunt resistor
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org (sha256 df1fe83b, 4 pages, stamp arXiv:0801.2994v2), full text
+  source_version: arXiv:0801.2994v2
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  freq_GHz_min: 6.75
+  freq_GHz_max: 6.75
+  n_devices: 1
+  notes: Flux-biased phase qubit (device type other for lack of a phase qubit type) with qubit capacitance 1 pF, junction
+    critical current 2 uA and loop inductance 720 pH, read out by a gradiometric three-junction SQUID (junction ratio 1.5,
+    Ls 300 pH, mutual inductance 70 pH, shunt 30 Ohm, Cs 1 pF; design target ratio 1.7). T1 measured at fixed qubit frequency
+    6.75 GHz as a function of SQUID bias peaks at the insensitive points of the transfer function; away from them it drops
+    sharply. The model needs a parallel loss channel of 450 ns, which the authors attribute to the a-Si:H dielectric, and
+    fits best with an effective shunt of 11 Ohm (about 9 Ohm expected). The impedance transformation is about 1e5, and
+    the second-order downconversion limit is about 100 us. SQUID self-resonance about 15 GHz.
+  fabrication:
+    data_location: Main text p. 3-4, Acknowledgments
+    facility: UCSB and Cornell Nanofabrication Facilities
+    notes: The device dielectric is hydrogenated amorphous silicon (a-Si:H). Operation and design by reference to the group's
+      earlier work; no process details here.
+measurements:
+- device: D1
+  quantity: T1
+  value: 450
+  unit: ns
+  statistic: max_single
+  data_location: Main text p. 3, Fig. 4b
+  conditions: {freq_GHz: 6.75}
+  notes: Maximum observed T1, at the SQUID insensitive points, used as the non-SQUID loss channel in the model.
+- device: D1
+  quantity: Ic
+  value: 2
+  unit: uA
+  statistic: single
+  data_location: Fig. 2 caption
+  notes: Qubit junction critical current (the SQUID small junction is also 2 uA).
+pending_figures:
+- {figure: Fig. 4, what: Measured SQUID transfer function and qubit T1 against SQUID bias current with model curves}

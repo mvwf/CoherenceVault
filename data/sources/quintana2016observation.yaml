@@ -1,0 +1,58 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: quintana2016observation
+institution: University of California, Santa Barbara, with Google
+key_variable: Two-sided flux noise spectrum near 1 GHz from fluxmon T1 and stray population, and its temperature dependence
+curation:
+  source_read: arXiv v2 PDF downloaded from arXiv (sha256 5833c2ba), main text and supplemental material (17 pages)
+  source_version: arXiv:1608.08752v2
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  notes: Fluxmon, a CPW segment shorted at one end and shunted by a dc SQUID at the other, acting below its quarter-wave
+    resonance as a lumped inductance of about 600 pH and capacitance of about 100 fF, with beta_max about 2.5 and persistent
+    current about 0.5 uA, designed for strong coupling in quantum annealing. Readout projects the state into the wells of a
+    double-well potential and reads the well through a dispersively coupled resonator, with single-shot separation fidelity
+    above 99.9 percent and a 1-state fidelity of about 97 percent limited by decay during projection. T1 and stray
+    excited population against frequency at zero tilt (Fig. 2a,b) give both sides of the flux noise spectrum. Below the
+    crossover the environment fits a single effective temperature of about 30 mK. Above it the dissipation is
+    super-ohmic, or ohmic with an equivalent parallel resistance of about 20 MOhm above about 3.5 GHz. Macroscopic resonant
+    tunneling gives a reorganization offset of 7 +- 3 uPhi0 and width 80 +- 20 uPhi0 (in units of 2Ip). The authors estimate
+    a dielectric-loss T1 limit of about 20 us at 5 GHz from similar Xmons, which is an estimate and not stored. The
+    supplement compares two nominally identical samples with different fabrication post-treatments and SQUID junction
+    asymmetry of about 1 percent.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_coupling: inductive
+    readout_resonator: cpw_unspecified
+    flux_bias: on_chip_line
+    details: CPW-loop rf-SQUID-type qubit whose junction is a dc SQUID, so both the tilt (main loop) and barrier (SQUID) fluxes
+      are set by on-chip bias lines. Grounds are tied by Al airbridges.
+    data_location: p. 2 and Fig. 1a
+  fabrication:
+    data_location: p. 2, Fig. 1a caption and Acknowledgements
+    facility: UCSB Nanofabrication Facility
+    substrate: {material: sapphire}
+    base_film: {material: Al}
+    notes: Al on sapphire with Al airbridges (Ref. 24). No further process given. Materials and chip mount are the same as for
+      the group's Xmon qubits.
+measurements:
+- {device: D1, quantity: T_eff, value: 30, unit: mK, statistic: typical, qualifier: '~', data_location: p. 3 and Fig. 2d, notes: Effective
+    temperature from the stray excited population below the classical-quantum crossover, above the fridge temperature.}
+- {device: D1, quantity: C_sigma, value: 100, unit: fF, statistic: reported, qualifier: '~', data_location: p. 2, notes: Lumped
+    capacitance of the CPW loop (one third of its distributed capacitance), as designed.}
+pending_figures:
+- {figure: Fig. 2a, what: Fluxmon T1 against qubit frequency at zero tilt from swap spectroscopy}
+- {figure: Fig. 2b,d, what: Stray excited population and effective temperature against qubit frequency}
+- {figure: Fig. 2c,e, what: Symmetric and antisymmetric flux noise spectral densities against frequency}
+- {figure: Fig. 3, what: Antisymmetric flux noise at 500 MHz against effective temperature}
+- {figure: Fig. 4b, what: Macroscopic resonant tunneling rate against tilt bias}
+- {figure: Supplement Fig. 5, what: T1 after field cooling with induced vortices}

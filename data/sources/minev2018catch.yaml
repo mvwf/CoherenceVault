@@ -1,0 +1,179 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: minev2018catch
+institution: Yale University
+key_variable: Catching and reversing a quantum jump in a V-shaped two-transmon artificial atom in a 3D cavity
+curation:
+  source_read: arXiv v3 PDF downloaded from arxiv.org to work/w1 (sha256 7ed62040, 29 pages, stamp arXiv:1803.00545v3),
+    main text, Methods, Extended Data Tables I and II and Supplementary Information with Tables S1 to S3
+  source_version: arXiv:1803.00545v3
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: c-plane sapphire, double-side polished
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle evaporation
+  freq_GHz_min: 4.845255
+  freq_GHz_max: 5.570349
+  n_devices: 2
+  notes: Artificial atom of two strongly hybridized transmons on one 2.9 x 7 mm sapphire chip, the bright qubit B aligned
+    with the TE101 field of an Al 6061 rectangular cavity (5.08 x 35.5 x 17.8 mm) and the dark qubit D perpendicular to it
+    170 um away. Design by finite-element analysis and the energy-participation-ratio method. The cavity is strongly
+    dispersively coupled to B and almost uncoupled from D, which protects D from Purcell decay and measurement-induced
+    relaxation (D stays largely unaffected up to about 50 readout photons, Fig. S2). B is Purcell limited by design.
+    Quantum-jump statistics give mean dwell times of 0.99 +/- 0.06 us in G before going to B, 30.8 +/- 0.4 us in D, 220
+    +/- 5 us between G to D jumps, and a mid-flight time of 3.95 us. The catch-and-reverse protocol returns the atom to G
+    with 83.1 +/- 0.3 percent fidelity. The tomography cross-check gives T1D 115.4 us and T2R,D 119.2 us. Measurement
+    efficiency is 0.33 +/- 0.03 and the readout uses 5.0 +/- 0.2 photons. The simulation table S2 uses T1B 15 us and T1D
+    105 us, which are model inputs and not stored.
+  sub_devices:
+  - {label: B, attributes: {mode_freq_GHz: 5.570349}, notes: 'Bright qubit, aligned with the cavity field, designed junction inductance 9 nH'}
+  - {label: D, attributes: {mode_freq_GHz: 4.845255}, notes: 'Dark qubit, perpendicular to B, designed junction inductance 9 nH'}
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_port: reflection
+    drive_line: cavity_port
+    qubits_per_resonator: 2
+    coupler: direct_capacitive
+    details: Two transmons in one Al rectangular cavity coupled to each other by a 61 MHz cross-Kerr term. The cavity is
+      measured in reflection through its output waveguide coupling (kappa/2pi 3.62 MHz), and all drives are applied
+      through the cavity input. The coupler type is inferred from the adjacent placement of the two antennas.
+    data_location: Methods (atom-cavity implementation), Fig. 1b, Supplement Sec. I, Eq. (1)
+  fabrication:
+    data_location: Methods (atom-cavity implementation)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      details: Double-side-polished 2.9 mm by 7 mm chip.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      details: Bridge-free electron-beam lithography technique (references 37 and 38). Deposition and oxidation not stated.
+    packaging:
+      enclosure: Aluminum (alloy 6061) rectangular cavity, 5.08 x 35.5 x 17.8 mm
+      enclosure_material: al
+      magnetic_shield: true
+      details: Cavity and JPC shielded by a cryogenic mu-metal (Amumetal A4K) shield in an Oxford Triton 200 dilution
+        refrigerator at 15 mK.
+measurements:
+- device: D1
+  quantity: f_readout
+  value: 8979.640
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table S1, main text p. 2
+- device: D1
+  quantity: kappa
+  value: 3.62
+  unit: MHz
+  statistic: reported
+  uncertainty: 0.05
+  data_location: Supplementary Table S1, main text p. 2
+- device: D1
+  quantity: zz
+  value: -61
+  unit: MHz
+  statistic: reported
+  uncertainty: 2
+  data_location: Supplementary Table S1, Methods, Supplement Eq. (1)
+  notes: Cross-Kerr between B and D, printed as chi_DB/2pi = 61 MHz in a Hamiltonian term -chi_DB b^dag b d^dag d, so the
+    joint shift is negative. Sign from the Hamiltonian.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value, err]
+  points: [[B, 28, 2], [D, 116, 5]]
+  method: table
+  data_location: Supplementary Table S1, Extended Data Table II, main text p. 2
+  conditions: {temperature_mK: 15}
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value, err]
+  points: [[B, 18, 1], [D, 120, 5]]
+  method: table
+  data_location: Supplementary Table S1, Extended Data Table II
+  conditions: {temperature_mK: 15}
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value, err]
+  points: [[B, 25, 2], [D, 162, 6]]
+  method: table
+  data_location: Supplementary Table S1, Extended Data Table II
+  conditions: {temperature_mK: 15}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  columns: [label, value]
+  points: [[B, 5570.349], [D, 4845.255]]
+  method: table
+  data_location: Supplementary Table S1, Methods
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value, err]
+  points: [[B, -195, 2], [D, -152, 2]]
+  method: table
+  data_location: Supplementary Table S1, Supplement Eq. (1)
+  notes: Printed as positive alpha with the Hamiltonian term -(alpha/2) b^dag2 b^2, which makes f12 - f01 negative. Sign
+    from the Hamiltonian.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  columns: [label, value, err]
+  points: [[B, -5.08, 0.2], [D, -0.33, 0.08]]
+  method: table
+  data_location: Supplementary Table S1, main text p. 2, Supplement Eq. (1)
+  notes: The cavity frequency shifts by chi per qubit excitation, (omega_C + chi_B b^dag b + chi_D d^dag d) c^dag c, so chi
+    is the full g-e shift and is stored as two_chi, with the printed negative sign.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  columns: [label, qualifier, value]
+  points: [[B, '<', 1], [D, '<', 5]]
+  method: table
+  data_location: Supplementary Table S1
+  notes: Thermal populations printed as n_th <= 0.01 +/- 0.005 (B) and <= 0.05 +/- 0.01 (D), converted from fractions to
+    percent. The cavity thermal occupation is <= 0.0017.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: L_J
+  unit: nH
+  statistic: reported
+  columns: [label, value]
+  points: [[B, 9], [D, 9]]
+  method: text
+  data_location: Methods (atom-cavity implementation)
+  notes: Designed junction inductances.
+pending_figures:
+- {figure: Fig. 2b, what: Histogram of no-click durations with bi-exponential fit of the jump rates}
+- {figure: Fig. 3, what: Tomography of the G to D jump flight against catch time}
+- {figure: Fig. 4, what: Reversal success against catch time}
+- {figure: Supplementary Fig. S2, what: Relaxation rates of B and D against readout photon number}

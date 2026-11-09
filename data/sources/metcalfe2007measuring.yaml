@@ -1,0 +1,248 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: metcalfe2007measuring
+institution: Yale University
+pi_lab: Schoelkopf and Devoret
+key_variable: Quantronium qubit read out with a CPW cavity bifurcation amplifier, real-time T2 fluctuations from 1/f charge
+  noise
+curation:
+  source_read: arXiv v1 PDF left in the scratch folder by the earlier worker (sha256 2f68d581, 6 pages, stamp arXiv:0706.0765v1;
+    the lab library mount was not available), full text, Fig. 1 rendered
+  source_version: arXiv:0706.0765v1
+  tier: B
+  curated_by: Claude (intake labs batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  substrate: bare Si wafer
+  junction_method: Dolan
+  freq_GHz_min: 14.346
+  freq_GHz_max: 14.346
+  n_devices: 1
+  notes: One quantronium, a split Cooper pair box whose loop is closed by a large readout junction, placed at the centre
+    of a CPW resonator (device D2) so that the two together form the cavity bifurcation amplifier. Stored as type other
+    because the device vocabulary has no charge qubit or quantronium type. Operated at the double sweet spot, Ng = 0.5 and
+    zero flux. There is no separate gate line, RF and DC gate signals reach the qubit through the readout lines (Fig. 1b).
+    The small junctions of the on-chip twin have areas of 0.05 um2. A 1/f gate-charge model with amplitude 1.9e-3 e matches
+    the T2 and Ramsey-frequency distributions (no vocabulary quantity, so it is left here). The paper reports multiplexed
+    bifurcation of 5 resonators but no coherence for them.
+  fabrication:
+    data_location: Sample fabrication and characterization section
+    substrate:
+      material: si
+      details: Bare Si wafer. Resistivity, orientation and cleaning are not stated.
+    base_film:
+      material: Al
+      deposition: other
+      thickness_nm: 200
+      details: Resonator layer of 200 nm Al evaporated at 0.2 nm/s at a 5 degree angle while the stage rotates at 10 degrees
+        per second, which slopes the film edge. The evaporator type is not stated, so deposition is other. Fig. 1a labels
+        the ground plane Al on Si.
+    patterning:
+      lithography: other
+      details: Photolithography (exposure tool not stated) on a LOR5A/S1813 bilayer developed to give at least 50 nm of
+        undercut below the S1813 and so avoid wavy edges. Follows the group process of ref. 14.
+    junction:
+      method: dolan
+      lithography: ebeam
+      ion_clean: true
+      details: MMA/PMMA bilayer, Dolan bridge double-angle evaporation. The split Cooper pair box is written first inside
+        the resonator and the readout junction afterwards in a second step with fresh e-beam resist. A hollow-cathode Ar
+        ion gun gives ohmic contact between the two e-beam layers and the resonator. Metal and oxidation recipe are not
+        stated.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: bare Si wafer
+  freq_GHz_min: 9.64
+  freq_GHz_max: 9.64
+  n_devices: 1
+  notes: The half-wave CPW resonator of the cavity bifurcation amplifier, with the readout junction at its centre. The 9.64
+    GHz and loaded Q of 160 are its linear-regime values.
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: inline_transmission
+    details: Input and output coupling capacitors act as the two mirrors, the output capacitor sets Q and the length sets
+      the frequency. Measured in transmission.
+    data_location: Introduction, Fig. 1b
+  fabrication:
+    data_location: Sample fabrication and characterization section
+    substrate:
+      material: si
+      details: Bare Si wafer.
+    base_film:
+      material: Al
+      deposition: other
+      thickness_nm: 200
+      details: Evaporated at 0.2 nm/s at 5 degrees with stage rotation of 10 degrees per second. Evaporator type not stated.
+    patterning:
+      lithography: other
+      details: Photolithography on a LOR5A/S1813 undercut bilayer. Exposure tool not stated.
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.4
+  unit: us
+  statistic: min
+  data_location: Qubit manipulation section, p. 4
+  notes: Lower end of the range T1 took during one experimental run, with a persistence of a few seconds. The decay data
+    are not shown in the paper.
+- device: D1
+  quantity: T1
+  value: 1.8
+  unit: us
+  statistic: max
+  data_location: Qubit manipulation section, p. 4
+  notes: Upper end of the same range.
+- device: D1
+  quantity: T2R
+  value: 842.0
+  unit: ns
+  statistic: single
+  data_location: Fig. 5b caption
+  conditions:
+    flux_Phi0: sweet_spot
+  notes: Fit to an average of 5 consecutive Ramsey traces, Ramsey frequency 26.9 MHz.
+- device: D1
+  quantity: T2R
+  value: 150.0
+  unit: ns
+  statistic: min
+  data_location: Qubit manipulation section, p. 5, Fig. 5c
+  conditions:
+    flux_Phi0: sweet_spot
+  notes: Lower end of the variation of T2 over repeated Ramsey traces (one fit per 5 traces, 600 fits from 3000 traces).
+- device: D1
+  quantity: T2R
+  value: 850.0
+  unit: ns
+  statistic: max
+  data_location: Qubit manipulation section, p. 5, Fig. 5c
+  conditions:
+    flux_Phi0: sweet_spot
+  notes: Upper end of the same variation.
+- device: D1
+  quantity: T2R
+  value: 600.0
+  unit: ns
+  statistic: typical
+  qualifier: '~'
+  data_location: Qubit manipulation section, p. 5, Fig. 5c
+  conditions:
+    flux_Phi0: sweet_spot
+  notes: Peak of the asymmetric distribution of fitted T2 values, which has a long tail down to 150 ns.
+- device: D1
+  quantity: T2R
+  value: 500.0
+  unit: ns
+  statistic: time_avg
+  data_location: Qubit manipulation section, p. 5
+  conditions:
+    flux_Phi0: sweet_spot
+  notes: What the authors say an average over 17.5 min (3000 traces) converges to.
+- device: D1
+  quantity: T2
+  value: 120.0
+  unit: ns
+  statistic: reported
+  data_location: Qubit characterization section, p. 3
+  conditions:
+    flux_Phi0: sweet_spot
+  notes: Dephasing time the paper obtains from the 2.6 MHz spectroscopic linewidth as 1/(pi linewidth). The authors say
+    charge jumps widen this line and rely on Ramsey fringes for accurate T2.
+- device: D1
+  quantity: f01
+  value: 14.346
+  unit: GHz
+  statistic: single
+  data_location: Qubit manipulation section, p. 5
+  conditions:
+    flux_Phi0: sweet_spot
+  notes: From the Ramsey detuning dependence. Spectroscopy on p. 3 gives 14.35 GHz.
+- device: D1
+  quantity: EJ
+  value: 15.02
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. 3 caption and p. 3
+  notes: Fit of the spectroscopy peak against gate charge. The Fig. 2 contours gave 15 GHz first.
+- device: D1
+  quantity: EC
+  value: 17.0
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. 3 caption and p. 3
+  notes: Cooper-pair charging energy in the paper's convention, ECP = (2e)^2/(2 CP), not e^2/(2C). CP sums the SCPB junction
+    capacitances and the gate capacitance. The Fig. 2 contours gave 17 GHz first.
+- device: D1
+  quantity: f_readout
+  value: 9.64
+  unit: GHz
+  statistic: reported
+  data_location: Sample fabrication and characterization section, p. 2
+  notes: Linear-regime frequency of the CBA resonator.
+- device: D1
+  quantity: Rn
+  value: 15.0
+  unit: kOhm
+  statistic: single
+  data_location: Sample fabrication and characterization section, p. 2
+  notes: Normal-state resistance of the on-chip twin of the split Cooper pair box (Fig. 1a), not the measured qubit itself.
+- device: D2
+  quantity: f_res
+  value: 9.64
+  unit: GHz
+  statistic: reported
+  data_location: Sample fabrication and characterization section, p. 2
+- device: D2
+  quantity: Ql
+  value: 160.0
+  unit: '1'
+  statistic: reported
+  data_location: Sample fabrication and characterization section, p. 2
+setups:
+- id: W1
+  devices:
+  - D1
+  - D2
+  data_location: Fig. 1b
+  details: Fig. 1b draws only the room-temperature pulse generation and the circuit around the chip. No stage, attenuation
+    or base temperature is given, so every part is stage not_stated. Read RF and gate RF are shaped by mixers driven by
+    an AWG and combined on one input line.
+  lines:
+  - role: input
+    label: Read RF and Gate RF
+    details: Single input line to Cin carrying both the readout tone and the qubit gate tone.
+    parts:
+    - stage: not_stated
+      part: other
+      details: Mixers driven by an AWG that shape the read and gate pulses, the only elements Fig. 1b draws on this line.
+  - role: output
+    label: Output
+    parts:
+    - stage: not_stated
+      part: bias_tee
+      details: Drawn at the output with the DC gate on its low-frequency port.
+    - stage: not_stated
+      part: circulator
+      details: Drawn with a 50 Ohm termination.
+    - stage: not_stated
+      part: amplifier
+  - role: other
+    label: DC Gate
+    parts:
+    - stage: not_stated
+      part: other
+      details: Element labelled CPF in Fig. 1b, not expanded in the text.
+pending_figures:
+- figure: Fig. 5c
+  what: Histogram of fitted T2 from 3000 Ramsey traces, with 1/f simulation
+- figure: Fig. 5d
+  what: Distributions of Ramsey frequency at four flux bias points
+- figure: Fig. 4b
+  what: Fitted Rabi frequency against gate modulation amplitude

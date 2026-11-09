@@ -1,0 +1,202 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: hays2021coherent
+institution: Yale University
+key_variable: Coherent Raman control of a quasiparticle spin trapped in the Andreev levels of an InAs/Al Josephson nanowire
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org to work/w1 (sha256 99b89579, 17 pages, stamp arXiv:2101.06701v1),
+    main text with Table 1 and Supplementary Information
+  source_version: arXiv:2101.06701v1
+  tier: B
+  curated_by: Claude (intake labs resume 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al (epitaxial shell on an InAs nanowire)
+  freq_GHz_min: 0.684
+  freq_GHz_max: 0.684
+  n_devices: 1
+  notes: Andreev spin qubit, the spin of one quasiparticle trapped in the lowest Andreev doublet of a [001] wurtzite InAs
+    nanowire grown by MBE with a 10 nm epitaxial Al shell on two of six facets, a 500 nm weak link with side gates that
+    break the mirror symmetry, embedded in a phase-bias loop at the end of a coplanar strip resonator. Stored as type
+    other because the device vocabulary has no Andreev or spin qubit type. Spin initialized by post-selected single-shot
+    readout (1.9 us pulses) and flipped by Raman transitions through an excited Andreev level detuned by -290 MHz. The
+    spin splitting of 684 MHz is stored as f01. The coherence appears limited by a spinful bath (T2E/T2R = 2.9, stretched
+    exponential with exponent 1.3), not by charge noise (paper's lower bound 4.2 us for charge-noise dephasing) or flux.
+    The parity lifetime is 22 +/- 1 us at -0.14 Phi0. The fitted Raman detuning is 5.5 +/- 0.1 MHz and the drive-induced
+    detrapping rate 10.8 +/- 0.9 MHz. Gate voltages vary by bias point and an uncontrolled shift of the Andreev levels
+    occurred between some data sets.
+  fabrication:
+    data_location: Main text p. 3, Supplementary Fig. S3 caption
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 10
+      details: Epitaxial Al shell covering two of six facets of an MBE-grown [001] wurtzite InAs nanowire (nanowire
+        materials from Copenhagen). Resonator material and substrate not stated, the device follows Hays et al. 2018.
+    junction:
+      method: nanowire
+      details: 500 nm long bare weak link with a cutter gate and plunger gates fabricated on one side of the nanowire
+        (micrographs of a similar device with a 750 nm link).
+- id: D2
+  type: other
+  architecture: 2D
+  base_metal: Al (epitaxial shell on an InAs nanowire)
+  n_devices: 1
+  notes: The other Andreev transitions of the same nanowire at three gate bias points (Table 1), inter-doublet transitions
+    between the lower and upper doublet and pair transitions that break a Cooper pair into one doublet. Pair transitions
+    keep coherence about ten times longer than inter-doublet ones. Ramsey times of the inter-doublet transitions were too
+    short to measure. Away from the gate sweet spot the inter-doublet coherence follows rms gate noise of 0.24 mV plus a
+    constant rate of 0.012 per ns.
+  sub_devices:
+  - {label: upq-upa-1, notes: 'Inter-doublet up_q to up_a transition at Vg,c = -166.3 mV, Vg,p = -127.6 mV'}
+  - {label: pair-1, notes: 'Pair transition at Vg,c = -164.9 mV, Vg,p = -127.6 mV'}
+  - {label: dnq-upa-2, notes: 'Inter-doublet down_q to up_a transition at Vg,c = 144.5 mV, Vg,p = 24.9 mV'}
+  - {label: pair-2, notes: 'Pair transition at Vg,c = 116.2 mV, Vg,p = 23.8 mV'}
+  - {label: upq-upa-3, notes: 'Inter-doublet up_q to up_a transition at Vg,c = 32.7 mV, Vg,p = -4.7 mV'}
+  - {label: pair-3, notes: 'Pair transition at Vg,c = 30.0 mV, Vg,p = -4.7 mV'}
+measurements:
+- device: D1
+  quantity: T1
+  value: 17
+  unit: us
+  statistic: single
+  uncertainty: 1
+  data_location: Abstract, main text p. 2, Supplementary Fig. S9
+  conditions: {flux_Phi0: -0.14}
+  notes: Spin lifetime Ts from a hidden Markov analysis of spin quantum jumps (the abstract calls it the spin-flip time).
+    Ts grows with the bias conditions, and 17 us is the largest given for the presented gate voltages.
+- device: D1
+  quantity: T2R
+  value: 18
+  unit: ns
+  statistic: single
+  uncertainty: 1
+  data_location: Main text p. 5, Fig. 4(a)
+  conditions: {flux_Phi0: -0.115}
+  notes: Ramsey decay of the quasiparticle spin at Vg,c = -59.1 mV, Vg,p = -33.3 mV.
+- device: D1
+  quantity: T2E
+  value: 52
+  unit: ns
+  statistic: single
+  uncertainty: 3
+  data_location: Abstract, main text p. 5, Fig. 4(b)
+  conditions: {flux_Phi0: -0.115}
+  notes: Hahn echo at the same bias point.
+- device: D1
+  quantity: f01
+  value: 684
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 3
+  notes: Spin splitting epsilon_s/h from the difference of the two inter-doublet transition frequencies.
+- device: D1
+  quantity: f_readout
+  value: 9.18843
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Fig. S3 caption, Fig. 1(d)
+  notes: Differential quarter-wave mode of the coplanar strip resonator.
+- device: D1
+  quantity: kappa_ext
+  value: 1.23
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Fig. S3 caption
+- device: D1
+  quantity: kappa_int
+  value: 1.00
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Fig. S3 caption
+series:
+- id: S1
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: ns
+  columns: [label, value, err]
+  points:
+  - [upq-upa-1, 39, 8]
+  - [pair-1, 257, 9]
+  - [dnq-upa-2, 9, 1]
+  - [pair-2, 420, 20]
+  - [upq-upa-3, 11, 3]
+  - [pair-3, 490, 10]
+  method: table
+  data_location: Table 1
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: ns
+  columns: [label, value, err]
+  points:
+  - [pair-1, 38, 9]
+  - [pair-2, 11, 1]
+  - [pair-3, 14, 2]
+  method: table
+  data_location: Table 1
+  notes: Inter-doublet Ramsey times not measured (too short).
+pending_figures:
+- {figure: Fig. 2, what: Two-tone spectroscopy of the Lambda transitions and Raman population transfer against both drive frequencies}
+- {figure: Fig. 3, what: Coherent Lambda-Rabi oscillations against the two drive amplitudes with simulation}
+- {figure: Fig. 4, what: Ramsey and Hahn-echo decay of the quasiparticle spin}
+- {figure: Supplementary Fig. S8, what: Inter-doublet coherence time against gate voltage with noise model}
+- {figure: Supplementary Fig. S9, what: Spin and parity quantum jumps with lifetimes}
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 20
+  data_location: Supplementary Fig. S3(a)
+  details: Stages 4 K, still (1 K) and mixing chamber (20 mK). The drive joins the readout input through a 20 dB directional
+    coupler, and both reach the device through the difference port of a 180 degree hybrid, giving differential voltages on
+    the coplanar strips. Readout reflects back through a circulator to a second circulator and the SNAIL parametric
+    amplifier, then two isolators and the HEMT. The gate lines carry copper powder and RC filters at the mixing chamber.
+    Filter icons were read from the figure, the band-pass labels are 0.25 to 12 GHz on the readout lines and 12 to 18 GHz
+    on the SPA pump. The figure is reproduced from Hays et al. 2018 (reference 34).
+  lines:
+  - role: drive
+    label: drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+  - role: readout_input
+    label: readout input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: bandpass_filter, details: 0.25-12 GHz}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: other, details: 180 degree hybrid feeding the device differentially}
+  - role: pump
+    label: SPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: bandpass_filter, details: 12-18 GHz}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: lowpass_filter}
+  - role: output
+    label: readout output
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: jpa, details: SNAIL parametric amplifier (SPA)}
+    - {stage: mxc, part: ir_filter, model: Eccosorb, details: 'Drawn with a 0.25-12 GHz label'}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+  - role: other
+    label: gates Vg and Vnw
+    count: 2
+    parts:
+    - {stage: mxc, part: lowpass_filter, model: copper powder filter}
+    - {stage: mxc, part: lowpass_filter, model: RC filter}

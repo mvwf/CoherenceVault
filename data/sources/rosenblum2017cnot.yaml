@@ -1,0 +1,323 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: rosenblum2017cnot
+institution: Yale University
+key_variable: CNOT between multiphoton qubits in two coaxial cavities mediated by one ancilla transmon
+curation:
+  source_read: arXiv:1709.05425v3 PDF (sha 18b0df22), main text and supplementary notes, Supplementary Tables 1 and 2 and
+    Supplementary Figure 1 rendered and checked, downloaded from arXiv (lab library not reachable and holds no copy)
+  source_version: arXiv:1709.05425v3
+  tier: B
+  curated_by: Claude (intake pass, intake labs batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  substrate: sapphire
+  n_devices: 1
+  labels: [ge, ef]
+  freq_GHz_min: 4.79
+  freq_GHz_max: 4.79
+  notes: The ancilla transmon mediating the gate. The labels mark the two levels whose decay and dephasing Supplementary
+    Table 2 lists separately, ge for the |e> state row and ef for the |f> state row. The gf transition is 9.46 GHz, the
+    dispersive shifts with |f> are 3.3 MHz (control), 1.9 MHz (target) and a predicted 3.3 MHz (readout), and the
+    predicted self-Kerr and cross-Kerr terms in parentheses are not stored. The cavity cross-Kerr chi_CT/2pi = 2 kHz (Fig.
+    5, Supplementary Table 1) has no vocabulary quantity. The device was cooled to 20 mK (Fig. 1 caption).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: planar_resonator
+    readout_resonator: stripline
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: dedicated
+    details: Fixed-frequency ancilla with three antenna pads that reach the two cavities and the readout resonator. The sapphire
+      chip with transmon and stripline readout sits in a tunnel of the aluminum package. The ancilla has its own undercoupled
+      drive pin, which also carries the sideband pump and the readout drive. The readout resonator is overcoupled to a
+      second pin that leads to the amplifiers.
+    data_location: Supplementary Note 1, Supplementary Figure 1
+  fabrication:
+    data_location: Supplementary Note 1, Author contributions, Supplementary Figure 1
+    facility: Yale SEAS cleanroom and YINQE (named in Acknowledgements)
+    substrate:
+      material: sapphire
+    packaging:
+      enclosure: Sapphire chip clamped by an aluminum holder in a tunnel of the high-purity aluminum package
+      enclosure_material: al
+    notes: Fabricated by C.W. and Y.Y.G. (Author contributions). Process not stated.
+- id: D2
+  type: cavity_3d
+  architecture: 3D coaxial stub cavity, control cavity
+  base_metal: Al (high purity)
+  n_devices: 1
+  freq_GHz_min: 4.22
+  freq_GHz_max: 4.22
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: other
+    details: Coaxial stub cavity with its own undercoupled drive pin in a shared package. The stub length is not stated, the
+      design follows ref. 1 of the supplement, so the kind is taken from the coaxial stub description.
+    data_location: Supplementary Note 1, Supplementary Figure 1a
+  fabrication:
+    data_location: Supplementary Note 1
+    base_film:
+      material: Al
+      details: High-purity aluminum package. Surface treatment is not stated.
+    packaging:
+      enclosure: The aluminum package shared by both cavities
+      enclosure_material: al
+- id: D3
+  type: cavity_3d
+  architecture: 3D coaxial stub cavity, target cavity
+  base_metal: Al (high purity)
+  n_devices: 1
+  freq_GHz_min: 5.45
+  freq_GHz_max: 5.45
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: other
+    details: As the control cavity.
+    data_location: Supplementary Note 1, Supplementary Figure 1a
+  fabrication:
+    data_location: Supplementary Note 1
+    base_film:
+      material: Al
+      details: High-purity aluminum package. Surface treatment is not stated.
+    packaging:
+      enclosure: The aluminum package shared by both cavities
+      enclosure_material: al
+- id: D4
+  type: resonator_stripline
+  architecture: Planar stripline readout resonator on the sapphire chip of the ancilla
+  substrate: sapphire
+  n_devices: 1
+  notes: Its frequency is stored as f_readout on D1. The dispersive shift with the ancilla is stored there as well.
+  resonator:
+    kind: stripline
+    feedline_coupling: pin
+    port: inline_transmission
+    details: On the ancilla chip, overcoupled to the output pin.
+    data_location: Supplementary Note 1, Supplementary Figure 1b
+  fabrication:
+    data_location: Supplementary Note 1
+    substrate:
+      material: sapphire
+measurements:
+- device: D1
+  quantity: T1
+  value: 60
+  unit: us
+  statistic: reported
+  labels: [ge]
+  data_location: Supplementary Table 2 (Ancilla |e>)
+- device: D1
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: reported
+  labels: [ef]
+  data_location: Supplementary Table 2 (Ancilla |f>), main text p. 3
+  notes: Decay of the |f> state of the ancilla, stated in the main text as the |f> to |e> decay.
+- device: D1
+  quantity: T2R
+  value: 37
+  uncertainty: 5
+  unit: us
+  statistic: reported
+  labels: [ge]
+  data_location: Supplementary Table 2 (Ancilla |e>, T2*), Supplementary Note 5
+- device: D1
+  quantity: T2R
+  value: 17
+  uncertainty: 5
+  unit: us
+  statistic: reported
+  labels: [ef]
+  data_location: Supplementary Table 2 (Ancilla |f>, T2*), main text p. 3
+  notes: Dephasing time of the |f> state, called T2f in the main text.
+- device: D1
+  quantity: P_excited
+  value: 7.5
+  unit: percent
+  statistic: reported
+  labels: [ge]
+  data_location: Supplementary Table 2 (Ancilla |e>, Pe)
+- device: D1
+  quantity: P_excited
+  value: 0.5
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  labels: [ef]
+  data_location: Supplementary Table 2 (Ancilla |f>, Pe)
+  notes: Thermal population of the |f> state.
+- device: D1
+  quantity: f01
+  value: 4.79
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table 1 (omega_ge), Fig. 1 caption
+- device: D1
+  quantity: anharmonicity
+  value: 117
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Note 1
+  notes: The text gives the magnitude only. A bare magnitude stays positive.
+- device: D1
+  quantity: EJ
+  value: 21
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Note 3 (below Eq. 6)
+- device: D1
+  quantity: f_readout
+  value: 7.70
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table 1 (omega_r)
+  notes: Stripline readout resonator (device D4).
+- device: D1
+  quantity: two_chi
+  value: 1.74
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table 1 (chi tilde r e)
+  notes: Readout shift with the ancilla in |e>. The Hamiltonian writes this term as minus chi a-dagger a |e><e|, a full g to e
+    shift, and the table prints the positive value.
+- device: D1
+  quantity: F2Q
+  value: 89
+  uncertainty: 2
+  unit: percent
+  statistic: reported
+  data_location: Main text p. 2, Fig. 4a
+  notes: Process fidelity of the logical CNOT between the two cavity qubits in the multiphoton encoding from quantum process
+    tomography, not a conventional two-transmon gate. State preparation and measurement are not removed. The identity
+    process gives 92 +- 2 percent.
+- device: D1
+  quantity: F2Q
+  value: 95
+  uncertainty: 2
+  unit: percent
+  statistic: reported
+  data_location: Supplementary Note 7
+  notes: Process fidelity of the CNOT in the single-photon encoding, gate time 340 ns against 190 ns for the multiphoton
+    encoding. State preparation and measurement are not removed. The identity process gives 98 +- 1 percent.
+- device: D2
+  quantity: T1
+  value: 2.2
+  unit: ms
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary Table 2 (Control cavity)
+- device: D2
+  quantity: T2R
+  value: 0.5
+  unit: ms
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary Table 2 (Control cavity, T2*)
+- device: D2
+  quantity: P_excited
+  value: 2
+  unit: percent
+  statistic: min
+  data_location: Supplementary Table 2 (Control cavity, Pe)
+  notes: Lower end of the stated 2 to 3 percent thermal population.
+- device: D2
+  quantity: P_excited
+  value: 3
+  unit: percent
+  statistic: max
+  data_location: Supplementary Table 2 (Control cavity, Pe)
+  notes: Upper end of the stated 2 to 3 percent thermal population.
+- device: D2
+  quantity: f_res
+  value: 4.22
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table 1, Fig. 1 caption
+- device: D2
+  quantity: two_chi
+  value: 1.02
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table 1 (chi tilde C e)
+  notes: Control cavity shift with the ancilla in |e>, a full shift, printed positive with a minus sign in the Hamiltonian.
+- device: D3
+  quantity: T1
+  value: 2.0
+  unit: ms
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary Table 2 (Target cavity)
+- device: D3
+  quantity: T2R
+  value: 0.6
+  unit: ms
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary Table 2 (Target cavity, T2*)
+- device: D3
+  quantity: P_excited
+  value: 2
+  unit: percent
+  statistic: min
+  data_location: Supplementary Table 2 (Target cavity, Pe)
+  notes: Lower end of the stated 2 to 3 percent thermal population.
+- device: D3
+  quantity: P_excited
+  value: 3
+  unit: percent
+  statistic: max
+  data_location: Supplementary Table 2 (Target cavity, Pe)
+  notes: Upper end of the stated 2 to 3 percent thermal population.
+- device: D3
+  quantity: f_res
+  value: 5.45
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table 1, Fig. 1 caption
+- device: D3
+  quantity: two_chi
+  value: 1.10
+  unit: MHz
+  statistic: reported
+  data_location: Supplementary Table 1 (chi tilde T e)
+  notes: Target cavity shift with the ancilla in |e>, a full shift, printed positive with a minus sign in the Hamiltonian.
+- device: D4
+  quantity: T1
+  value: 300
+  unit: ns
+  statistic: reported
+  data_location: Supplementary Table 2 (Readout resonator)
+- device: D4
+  quantity: P_excited
+  value: 0.2
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  data_location: Supplementary Table 2 (Readout resonator, Pe)
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4]
+  base_temperature_mK: 20
+  data_location: Supplementary Note 1, Fig. 1 caption
+  details: Only the readout chain is described, with no wiring figure. The readout signal passes through a Josephson parametric
+    converter and then a HEMT. The stages of these parts are not stated.
+  lines:
+  - role: output
+    label: Readout
+    parts:
+    - {stage: not_stated, part: jpa, details: Josephson parametric converter}
+    - {stage: not_stated, part: hemt}
+pending_figures:
+- {figure: Fig. 3, what: Density matrix of the multiphoton Bell state with fidelity 90 +- 2 percent}
+- {figure: Fig. 4, what: Process matrix and state fidelity under repeated CNOT gates}
+- {figure: Fig. 5, what: Concurrence versus wait time giving the cavity cross-Kerr}
+- {figure: Supplementary Figure 3, what: Process tomography of the CNOT in the single-photon encoding}

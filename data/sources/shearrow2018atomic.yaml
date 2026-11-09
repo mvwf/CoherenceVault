@@ -1,0 +1,278 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: shearrow2018atomic
+institution: University of Chicago and Argonne National Laboratory
+key_variable: ALD TiN film thickness (8.9 to 109 nm) and inductor wire width of lumped resonators
+curation:
+  source_read: arXiv v2 full text and appendices (10 pages), arxiv_1808.06009v2.pdf downloaded from arxiv.org (sha256 44f3ad97),
+    Table I, Fig. 2, Fig. 3 and Fig. S3 rendered and checked
+  source_version: arXiv:1808.06009v2
+  tier: B
+  curated_by: Claude (intake labs batch 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: TiN
+  substrate: Si (111), high resistivity, FZ, 375 um
+  n_devices: 4
+  notes: Lumped resonators with an explicit capacitor and a meandering inductor to ground, inductor wire width 3 um, on four
+    separate chips, one per film thickness (the labels of Fig. 2c). Each chip holds eight to ten resonators, so n_devices
+    counts chips. The labels are chips and the paper does not list per-resonator values in text, Fig. 2c gives them as bars.
+    All capacitances on one chip are equal and f0 is set by inductor length. Internal Q rises with power and saturates for
+    photon numbers well above 1e5, which the authors assign to two-level systems on the TiN or Si surface, except for the 8.9
+    nm film, which shows no such rise and deviates from the BCS temperature model, so its Q is read as limited by suppressed
+    superconductivity. Wafer uniformity (Appendix E) gives an average fractional frequency difference of 5.3e-3 between two
+    chips of the 49.8 nm wafer, which the authors convert to about 1 percent thickness variation. No resonator frequency
+    list is given.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: capacitive
+    port: hanger
+    lumped_capacitor: other
+    lumped_inductor: meander
+    details: Meander inductor between two large pads, shunted to ground, coupled through Cc to a feedline measured from port 1
+      to port 2 (Fig. 2a circuit model). The capacitor is a pad structure to ground that the vocabulary does not name. Eight to
+      ten per chip on one feedline. Inductor wire width 3 um.
+    data_location: Fig. 2a and the paragraph on the resonator design (circuit fields)
+  fabrication:
+    data_location: Main text (film growth paragraph) and Appendix A (Device fabrication)
+    facility: Pritzker Nanofabrication Facility, University of Chicago (acknowledged)
+    substrate:
+      material: si
+      orientation: (111)
+      grade: FZ, Virginia Semiconductor
+      resistivity_kohm_cm: 10
+      thickness_um: 375
+      wafer_diameter_mm: 50.8
+      preparation: [solvent_clean, other, boe, in_situ_bake]
+      anneal_C: 270
+      details: 2 in. wafers (50.8 mm is the unit conversion), reported thickness 375 +/- 25 um. Ultrasonic solvent clean 3 min each in
+        NMP, IPA, acetone, IPA, then DI rinse, 4 min Nano-Strip and DI, then 3 min buffered HF and DI rinse, N2 dry, loaded into
+        the ALD tool, 1 h in situ vacuum bake at 270 C.
+    base_film:
+      material: TiN
+      phase: (200) oriented on Si (111) by XRD of a 109 nm film
+      deposition: ald
+      deposition_temp_C: 270
+      vendor_or_tool: Ultratech/Cambridge Fiji G2 plasma-enhanced ALD
+      details: TDMAT titanium precursor pulsed first, then N2 gas as nitrogen precursor, N2 purge between. About 0.9 Angstrom per
+        cycle (0.9 from the linear fit of Fig. S1b), roughness 0.4 nm rms by AFM. Thickness differs between chips (sub-device
+        attribute). Ti to N ratio 0.96 +/- 0.04 by XPS, about 2, 3 and 1 percent H, C and O by SIMS through the bulk.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_chlorine
+      details: Solvent clean and DI rinse, dehydration bake 5 min at 180 C in air, AZ MiR 703 exposed on a Heidelberg MLA150 direct
+        writer, developed in AZ MIF 300 with DI rinse. ICP etch in a Plasma-Therm tool with Cl2 30 sccm, BCl3 30 sccm, Ar 10 sccm,
+        400 W ICP, 50 W bias.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Resist stripped in Remover PG at 80 C. All resonators were grown, patterned and mounted in the fridge within three
+        days to limit oxide growth on the film, which XPS shows reaches 1 to 2 nm of TiO2 within a month and 5 to 8 nm after 4 months.
+    packaging:
+      enclosure: Copper PCB with a chip pocket
+      magnetic_shield: true
+      wirebonded: true
+      details: Diced chips (7 x 7 mm in Fig. S3) mounted on copper PCBs, wirebonded, inside a mu-metal can bolted to the mixing
+        chamber plate through a copper post.
+  sub_devices:
+  - {label: t8.9, attributes: {film_thickness_nm: 8.9}, notes: 100 ALD cycles}
+  - {label: t14.2, attributes: {film_thickness_nm: 14.2}, notes: 187 ALD cycles}
+  - {label: t49.8, attributes: {film_thickness_nm: 49.8}, notes: '625 ALD cycles, ten resonators'}
+  - {label: t109, attributes: {film_thickness_nm: 109.0}, notes: 1250 ALD cycles}
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: TiN
+  substrate: Si (111), high resistivity, FZ, 375 um
+  n_devices: 2
+  notes: High-impedance resonators without an explicit capacitor, a meandering wire of width w from 2 um to 75 nm on the 8.9 nm and
+    14.2 nm films (footprint down to 8 x 8 um), so n_devices counts film thicknesses. Characteristic impedance reaches 28 kOhm for
+    the thinnest film and narrowest wire, a coupling enhancement of about 24 relative to 50 Ohm. On the thickest film and widest wire
+    it is 1.76 kOhm. Impedance is the paper's estimate from measured f0 and sheet inductance. No vocabulary quantity for impedance,
+    not stored as a measurement. The authors see no strong dependence of Qi on w down to 75 nm.
+  resonator:
+    kind: lumped_lc
+    lumped_inductor: meander
+    details: Meandering wire only, its stray capacitance to ground serves as the capacitor. Wire width 2 um (top image of Fig. 3a) down
+      to 75 nm. Feedline coupling is not shown for this design.
+    data_location: Fig. 3a, Appendix G and the high-impedance paragraph (circuit fields)
+  fabrication:
+    data_location: Appendix A (Device fabrication)
+    facility: Pritzker Nanofabrication Facility, University of Chicago (acknowledged)
+    substrate:
+      material: si
+      orientation: (111)
+      grade: FZ, Virginia Semiconductor
+      resistivity_kohm_cm: 10
+      thickness_um: 375
+      wafer_diameter_mm: 50.8
+      preparation: [solvent_clean, other, boe, in_situ_bake]
+      anneal_C: 270
+      details: Same substrate preparation and ALD as D1.
+    base_film:
+      material: TiN
+      deposition: ald
+      deposition_temp_C: 270
+      vendor_or_tool: Ultratech/Cambridge Fiji G2 plasma-enhanced ALD
+    patterning:
+      lithography: ebeam
+      etch: dry_chlorine
+      details: AR-P 6200.04 resist, Raith EBPG5000 Plus, developed in amyl acetate at 2.0 C, IPA quench, same ICP etch as D1.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Resist stripped in Remover PG at 80 C.
+    packaging:
+      enclosure: Copper PCB with a chip pocket
+      magnetic_shield: true
+      wirebonded: true
+  sub_devices:
+  - {label: t8.9, attributes: {film_thickness_nm: 8.9}}
+  - {label: t14.2, attributes: {film_thickness_nm: 14.2}}
+- id: D3
+  type: material_probe
+  architecture: unpatterned film witnesses for DC transport
+  base_metal: TiN
+  substrate: Si (111), high resistivity
+  n_devices: 6
+  notes: The six ALD TiN films of Table I, four-wire resistance in a PPMS from 1.8 K to 6.0 K. Listed as cycles, thickness in nm, Tc
+    in K at the 50 percent point of resistivity, resistivity in micro-Ohm cm, sheet inductance in pH per square. 100, 8.9, 3.01, 449,
+    234. 125, 10.7 (interpolated), 3.17, 332, 146. 187, 14.2, 3.63, 206, 56. 300, 25.7 (interpolated), 3.76, 186, 28. 625, 49.8, 4.05,
+    103, 7.1. 1250, 109.0, 4.62, 62, 1.7. There is no vocabulary quantity for Tc, resistivity or sheet inductance, so these stay in
+    this note. Sheet inductance is computed by the authors from the sheet resistance just above Tc and the BCS gap 1.76 kB Tc. tTc
+    against sheet resistance fits A 1554 +/- 1, B 0.67 +/- 0.02 (Fig. 1a inset). Films of 5.6 nm (Appendix B) did not superconduct.
+  sub_devices:
+  - {label: c100, attributes: {film_thickness_nm: 8.9}, notes: '100 cycles, thickness by ellipsometry'}
+  - {label: c125, attributes: {film_thickness_nm: 10.7}, notes: '125 cycles, thickness interpolated'}
+  - {label: c187, attributes: {film_thickness_nm: 14.2}, notes: '187 cycles, thickness by ellipsometry'}
+  - {label: c300, attributes: {film_thickness_nm: 25.7}, notes: '300 cycles, thickness interpolated'}
+  - {label: c625, attributes: {film_thickness_nm: 49.8}, notes: '625 cycles, thickness by ellipsometry'}
+  - {label: c1250, attributes: {film_thickness_nm: 109.0}, notes: '1250 cycles, thickness by ellipsometry'}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 4.0e+5
+  unit: '1'
+  statistic: min
+  labels: [t14.2, t49.8, t109]
+  data_location: Abstract, Conclusion
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Lower end of the stated 0.4 to 1.0 million range in the quantum regime for films thicker than 14 nm (the abstract). The conclusion
+    states it as Qi above 4e5 at single-photon power for t of at least 14.2 nm, so the two readings share one lower bound.
+    Reviewer please check against Fig. 2c, whose 14.2 nm and 109 nm columns show some bar bottoms near 2e5.
+- device: D1
+  quantity: Qi_SP
+  value: 1.0e+6
+  unit: '1'
+  statistic: max
+  labels: [t14.2, t49.8, t109]
+  data_location: Abstract
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Upper end of the abstract's 0.4 to 1.0 million range.
+- device: D1
+  quantity: Qi_SP
+  value: 1.0e+6
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  labels: [t49.8]
+  n: 7
+  data_location: Main text (Fig. 2c paragraph)
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Seven of the ten resonators on the 49.8 nm film have Qi at one photon above one million. The n field counts those seven.
+- device: D1
+  quantity: Qi_SP
+  value: 1.0e+5
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  labels: [t8.9]
+  data_location: Main text (paragraph after Fig. 3)
+  conditions: {photon_number: 1, temperature_mK: 20}
+  notes: Resonators on the 8.9 nm film, no increase with power.
+- device: D1
+  quantity: Qi
+  value: 1.0e+5
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text (Fig. 2c paragraph)
+  conditions: {temperature_mK: 20}
+  notes: Text states all resonators of the study exceed 1e5, without a power. One bar of the 8.9 nm column of Fig. 2c is drawn below 1e5, please check.
+- device: D1
+  quantity: f_res
+  value: 7.2720
+  unit: GHz
+  statistic: single
+  labels: [t109]
+  data_location: Fig. 2b inset
+  conditions: {temperature_mK: 20}
+  notes: Resonator of Fig. 2b on the 109 nm film, the frequency printed under the S21 inset.
+- device: D1
+  quantity: Qc
+  value: 7.4e+4
+  unit: '1'
+  statistic: single
+  labels: [t109]
+  data_location: Fig. 2 caption
+  conditions: {temperature_mK: 20}
+  notes: Effective coupling Q* (complex rotation model, Eq. 1) of the Fig. 2b resonator.
+- device: D2
+  quantity: Qi
+  value: 1.0e+5
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  labels: [t8.9]
+  data_location: Main text (introduction paragraph)
+  conditions: {temperature_mK: 20}
+  notes: Stated for the thinnest film at an impedance up to 28 kOhm. Power not stated.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Oxford Triton 200
+  base_temperature_mK: 20
+  shielding: [mu_metal]
+  data_location: Appendix D, Fig. S3
+  details: Two chips measured at a time. Attenuation from room temperature to the mixing chamber is about 100 dB, of which 80 dB is
+    from the cryogenic attenuators and the rest from cables and room-temperature lines. Agilent E5071C network analyzer. Chip 1 reads out
+    through two 4-12 GHz isolators and chip 2 through two 4-8 GHz circulators with 30 dB loads at their spare ports, both then enter the 4 K
+    switch.
+  lines:
+  - role: input
+    label: Chip 1 in and Chip 2 in
+    count: 2
+    stated_attenuation_dB: 100
+    details: The stated total is approximate and counts room-temperature lines and stainless coax.
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30, count: 2}
+  - role: output
+    label: Chip 1 out
+    parts:
+    - {stage: mxc, part: isolator, count: 2, model: Quinstar OXE89, details: 4-12 GHz}
+    - {stage: 4K, part: switch, model: Hittite HMC641ALC-4, details: DC-20 GHz}
+    - {stage: 4K, part: dc_block}
+    - {stage: 4K, part: hemt, gain_dB: 38, model: LNF LNC48C}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, gain_dB: 28, model: Miteq AFS3-00101200}
+    - {stage: room_temperature, part: amplifier, gain_dB: 12, model: Minicircuits ZX60-14012L}
+  - role: output
+    label: Chip 2 out
+    parts:
+    - {stage: mxc, part: circulator, count: 2, model: Quinstar OXE89, details: '4-8 GHz, 30 dB loads on spare ports'}
+    - {stage: 4K, part: switch, model: Hittite HMC641ALC-4, details: DC-20 GHz}
+    - {stage: 4K, part: dc_block}
+    - {stage: 4K, part: hemt, gain_dB: 38, model: LNF LNC48C}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, gain_dB: 28, model: Miteq AFS3-00101200}
+    - {stage: room_temperature, part: amplifier, gain_dB: 12, model: Minicircuits ZX60-14012L}
+pending_figures:
+- {figure: Fig. 2b, what: Qi vs photon number for the 109 nm resonator at 20 mK with TLS fit (about 25 points)}
+- {figure: Fig. 2c, what: Single-photon and high-power Qi of every resonator grouped by film thickness (bars)}
+- {figure: Fig. 3b, what: Qi at 20 mK and impedance vs inductor wire width for the 8.9 and 14.2 nm films}
+- {figure: Fig. S5a, what: High-power Qi (photon number about 1e4) vs normalized temperature for four film thicknesses}
+- {figure: Fig. S4, what: Resonance frequency difference between a center and an edge chip of the 49.8 nm wafer vs f0}
+- {figure: Fig. S5c, what: Fractional frequency shift vs normalized temperature for the four Fig. S5a resonators with Mattis-Bardeen predictions}

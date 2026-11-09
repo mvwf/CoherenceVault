@@ -1,0 +1,312 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: ferreira2022deterministic
+institution: California Institute of Technology
+key_variable: Flux-tunable transmon emitter and mirror on a coupled-resonator slow-light waveguide for photonic cluster states
+curation:
+  source_read: arXiv v1 PDF (31 pages). Main text, Appendix A, Appendix B and Appendix F read in full, Appendices C to E scanned for coherence and parameter values. Pages 3 and 8 rendered for Fig. 1 and Fig. 5
+  source_version: arXiv:2206.10076v1
+  tier: B
+  curated_by: Claude (intake labs batch 14)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 1
+  freq_GHz_min: 5.55
+  freq_GHz_max: 6.21
+  notes: Emitter transmon Q_E coupled at the terminated end of a 52-resonator slow-light waveguide (device D3). Parametric flux
+    modulation places the e-f sideband in the waveguide passband for photon emission, while the g-e transition sits outside it. The
+    paper attributes the short Ramsey time at the operating point to flux noise, since Q_E must stay at a flux-sensitive frequency
+    to use flux modulation. The materials and fabrication are in the earlier papers cited as refs. 37, 57 and 58 and are
+    not stated here. Also not stored because they have no quantity, the emission rate into the waveguide (about 140 MHz for e-f,
+    single kHz for g-e), qubit to unit-cell coupling (fit 35.16 MHz for Q_E), readout fidelity 97.6 percent, and cluster state and CZ
+    fidelities. Thermal population and Purcell-protected T1 are stored with their sources stated.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: single_pad
+    ground_connection: grounded
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    purcell_filter: true
+    purcell_filter_type: bandpass_other
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    qubits_per_resonator: 1
+    details: Dedicated XY and fast Z lines for each qubit and a static coil on the box. The lambda/4 readout resonators couple capacitively
+      to the qubit and inductively at the current antinode to a 54-unit-cell lumped-element Purcell filter waveguide with a passband of 7.24 to
+      7.9 GHz, which replaces the feedline and carries the readout in transmission, so the hanger field describes the side coupling. The
+      filter is shared by the emitter and mirror readout resonators. Single pad and grounded are read from the circuit symbol and
+      layout in Fig. 1a,c.
+    data_location: Main text p. 3, Appendix B 3, Fig. 1a,c,d
+  fabrication:
+    data_location: Appendix A 1
+    packaging:
+      enclosure: Copper box on the mixing chamber plate with a printed circuit board
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Sample is wire bonded to a CPW printed circuit board with coaxial connectors, and two layers of magnetic shielding enclose it. The coil is placed on top of the copper box.
+  labels: [Q_E]
+- id: D2
+  type: transmon
+  architecture: 2D
+  n_devices: 1
+  freq_GHz_min: 6.44
+  freq_GHz_max: 6.44
+  notes: Mirror transmon Q_M side-coupled near the output end of the slow-light waveguide, tuned into the passband to reflect emitted photons.
+    Its effective coupling to its unit cell is fit as 57 MHz (design 85.6 MHz), not stored because it has no quantity. No coherence value is given for it.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    purcell_filter: true
+    purcell_filter_type: bandpass_other
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    qubits_per_resonator: 1
+    details: Same layout family as Q_E, with its own XY, Z line and readout resonator on the shared Purcell filter waveguide.
+    data_location: Main text p. 3, Appendix B 3, Fig. 1d
+  labels: [Q_M]
+- id: D3
+  type: resonator_lumped
+  architecture: 2D
+  n_devices: 52
+  notes: Lumped-element coupled-resonator slow-light waveguide, about 50 unit cells plus two tapered matching resonators, target unit-cell inductance 3.1 nH
+    and capacitance 353 fF. Passband center near 4.82 GHz (fit 4.823 GHz) and hopping J/2pi about 34 MHz (fit 33.96 MHz, target 33.5 MHz), which have no
+    device-level quantity and are recorded here. Round-trip delay about 240 ns. Round-trip loss is stated as 0.6 dB in the main text, 0.7 dB in Appendix F, and 13 percent energy loss per round trip.
+  resonator:
+    kind: lumped_lc
+    lumped_inductor: meander
+    feedline_coupling: other
+    details: Periodic array of capacitively coupled lumped-element resonators with meandered inductors and rectangular capacitors, terminated at the emitter end and tapered to a 50 Ohm CPW at the other.
+    data_location: Main text p. 2, Appendix B 1, Fig. 1c, Fig. 6a
+  labels: [unit-cell]
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: 3He/4He dry dilution refrigerator
+  base_temperature_mK: 7
+  shielding: [magnetic_shield]
+  data_location: Appendix A 1, Fig. 5a
+  details: Stages follow the plate lines of Fig. 5a. Parts drawn below the mixing chamber line (filters and Eccosorb) are assigned to the mixing chamber stage. The fast
+    flux low-pass filter sits below the mixing chamber plate per the text. The readout and waveguide input lines reach the device through the circulators on the output line, which the
+    figure draws. Output circulators and isolators are listed in the drawn order from the sample up to the 4 K plate. All 50 Ohm terminations are thermalized at the mixing chamber.
+    The text says two isolators between the 16 dB directional coupler and the sample, whereas the figure shows one terminated circulator there and one more on the amplifier side of the coupler,
+    so the drawn parts are listed. A tunable notch filter at room temperature protects the receiver from the TWPA pump and is not itemized. Fig. 5a draws a DC block at the 300 K flange on every line except the fast flux and coil lines, stored as room_temperature.
+  lines:
+  - role: drive
+    label: XY_E, XY_M
+    count: 2
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: flux
+    label: Z_E, Z_M
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.85}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: readout_input
+    label: Readout IN
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: input
+    label: SLWG IN
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: pump
+    label: TWPA Pump
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 6}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: output
+    label: OUT
+    parts:
+    - {stage: mxc, part: circulator, details: Routes signals out of the Purcell filter toward the SLWG line and on to the output}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator, details: Circulator with a 50 Ohm terminator in the drawing}
+    - {stage: mxc, part: directional_coupler, dB: 16, details: Coupled port receives the TWPA pump}
+    - {stage: mxc, part: isolator, details: Circulator with a 50 Ohm terminator in the drawing}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: ir_filter, details: Eccosorb at the mixing chamber plate}
+    - {stage: cold_plate, part: isolator, details: Circulator with a 50 Ohm terminator in the drawing}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNC4_8C}
+    - {stage: room_temperature, part: dc_block}
+  - role: flux
+    label: Coil
+    parts:
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 0.00008, details: Two differential DC lines with 80 kHz low-pass filters}
+measurements:
+- device: D1
+  quantity: T1
+  value: 34
+  unit: us
+  statistic: reported
+  data_location: Appendix F 1
+  labels: [Q_E]
+  notes: Stated as the robust T1 of Q_E while discussing dephasing. Operating point not stated at this sentence, and Appendix B 3 gives a separate Purcell-protected T1 of 20 us at the upper sweet spot.
+- device: D1
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: single
+  data_location: Appendix B 3
+  labels: [Q_E]
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 6.21}
+  notes: Purcell-protected T1 of Q_E at its upper sweet spot, which the paper believes is limited by sample loss.
+- device: D1
+  quantity: T2R
+  value: 561
+  unit: ns
+  statistic: single
+  data_location: Main text (closing discussion), Appendix F 1
+  labels: [Q_E]
+  notes: Ramsey dephasing time at the operating point used for cluster state generation, with a Gaussian decay that the paper attributes to 1/f flux noise. The operating point is stated elsewhere as near 5.55 GHz.
+- device: D1
+  quantity: T2R
+  value: 15
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Appendix F 1
+  labels: [Q_E]
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Ramsey time at the maximum frequency, stated as more than 15 us.
+- device: D1
+  quantity: f01
+  value: 6.21
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 3
+  conditions: {flux_Phi0: sweet_spot}
+  notes: g-e transition of Q_E at zero flux bias.
+- device: D1
+  quantity: f01
+  value: 5.55
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 4
+  notes: Qubit frequency chosen for flux-modulated emission, with modulation at 450 MHz.
+- device: D1
+  quantity: anharmonicity
+  value: -273
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 3
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Stated in the main text together with the g-e (6.21 GHz) and e-f (5.93 GHz) frequencies of Q_E. Appendix D gives -277 MHz in a modeling paragraph and the main text elsewhere about 280 MHz.
+- device: D1
+  quantity: f_readout
+  value: 7.67
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 3
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Center frequency of the Q_E readout resonator at zero flux bias.
+- device: D1
+  quantity: chi
+  value: 2.1
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 3
+  notes: The text calls the induced dispersive shift 2 chi and gives chi/2pi 2.1 MHz, so this is the half-shift convention. The sign convention is not given, and Appendix B 3 writes the full shift as 2 chi = 4.2 MHz.
+- device: D1
+  quantity: g_qr
+  value: 140
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Appendix B 3
+  notes: Qubit to readout-resonator coupling inferred by the paper from the dispersive shift at a detuning of 1.45 GHz.
+- device: D1
+  quantity: kappa
+  value: 11
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Appendix B 3
+  notes: Fabricated readout resonator decay rate for a target of 10 MHz. The paper does not say which resonator this applies to, and it is stored on the emitter.
+- device: D1
+  quantity: P_excited
+  value: 1
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Appendix C, Appendix F 1
+  notes: Residual e population after the flux-modulation reset, read as thermalization to the waveguide and stated as about 1 percent in Appendix C and 1 percent in Appendix F.
+- device: D1
+  quantity: T_eff
+  value: 50
+  unit: mK
+  statistic: reported
+  qualifier: '~'
+  data_location: Appendix C
+  notes: Effective temperature corresponding to the about 1 percent thermal population.
+- device: D2
+  quantity: f01
+  value: 6.44
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 3
+  conditions: {flux_Phi0: sweet_spot}
+  notes: g-e transition of Q_M at zero flux bias.
+- device: D2
+  quantity: anharmonicity
+  value: -280
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 3
+- device: D2
+  quantity: f_readout
+  value: 7.47
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 3
+  conditions: {flux_Phi0: sweet_spot}
+- device: D2
+  quantity: chi
+  value: 3.4
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 3
+  notes: Same convention as for Q_E, with no sign stated.
+- device: D3
+  quantity: Qi
+  value: 90000
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text (closing discussion), Appendix F (future improvements)
+  labels: [unit-cell]
+  notes: Estimated quality factor of the unit-cell resonators, inferred by the paper from the waveguide round-trip loss. The text does not state a photon number and does not separate internal and total Q.
+pending_figures:
+- {figure: Fig. 7a, what: Emission dynamics of Q_E against sideband frequency with tight-binding fit}
+- {figure: Fig. 8c, what: Transmission of the Purcell filter waveguide with the two readout resonances}
+- {figure: Fig. 3c, what: Photon flux with and without the mirror showing round-trip loss}

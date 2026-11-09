@@ -1,0 +1,183 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: weber2011single
+institution: University of California, Berkeley
+key_variable: Native oxide of the Si device layer stripped or left before Al deposition (single-crystal Si parallel-plate capacitors)
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org (sha c2fd4207, 3 pages, Table I and Figs. 1 to 3 rendered and checked), no supplement. Record re-checked against the same PDF by a second worker
+  source_version: arXiv:1102.2917v2
+  tier: B
+  curated_by: Claude (intake labs batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D lumped element, parallel-plate capacitors with a single-crystal Si dielectric
+  base_metal: Al
+  substrate: high-resistivity single-crystal Si device layer of an SOI wafer, 2 um thick
+  freq_GHz_min: 4.05
+  freq_GHz_max: 6.49
+  n_devices: 8
+  notes: Eight aluminum lumped-element resonators listed in Table I. Two top pads couple capacitively to a bottom metal layer
+    through the 2 um Si device layer, forming two parallel-plate capacitors in series, shunted by a meander inductor of about
+    600 pH. Capacitors are larger than 2 pF. Table I also gives the capacitance C of one parallel capacitor (3.25, 2.08 or
+    4.68 pF per row, kept in the sub-device notes) which has no vocabulary entry. Three rows (marked with an asterisk in the
+    table) kept the native oxide on the Si device layer before the top Al was patterned, the other five had it stripped by
+    HF vapor. That difference is stored as the sub-device attribute substrate_etch (true when the oxide was stripped).
+    Device layer thickness was found to vary by up to 20 percent across the wafer.
+  resonator:
+    kind: lumped_lc
+    lumped_capacitor: parallel_plate
+    lumped_inductor: meander
+    feedline_coupling: capacitive
+    port: reflection
+    details: Fig. 1f circuit model with balanced excitation through coupling capacitors Cc on both top pads, which set Qext
+      near 1e5. One-port devices measured in reflection with a vector network analyzer.
+    data_location: Fig. 1 (a to f) and main text p. 1 (circuit fields)
+  fabrication:
+    data_location: Main text p. 1 to 2 (fabrication paragraph), Fig. 1 caption, Table I caption
+    substrate:
+      material: si
+      grade: Ultrasil high-resistivity silicon-on-insulator wafer
+      resistivity_kohm_cm: 1
+      thickness_um: 2
+      preparation: [vapor_hf]
+      details: Resistivity stated as above 1 kOhm cm. The Si dielectric is the 2 um SOI device layer. The handle wafer was
+        patterned with 8 um of SPR 220-7 resist and etched by a deep silicon etch (alternating SF6 etch and C4F8 passivation)
+        with the buried oxide as etch stop. The buried oxide and, for five of the eight devices, the native oxide on top of the
+        device layer were removed by HF vapor (sub-device attribute substrate_etch).
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: 300 nm of e-beam evaporated Al as ground plane on the bottom of the device layer, 100 nm of Al on the top device
+        layer. Deposition method of the top layer is not stated separately, so no single thickness is given.
+    patterning:
+      details: Top device layer optically patterned (lithography kind and etch or liftoff not stated).
+    packaging:
+      enclosure: Copper sample box
+      enclosure_material: cu
+      magnetic_shield: true
+      details: Copper sample boxes inside superconducting and Cryoperm magnetic shields on the mixing chamber at 20 mK.
+  sub_devices:
+  - {label: R1, attributes: {mode_freq_GHz: 4.99223, substrate_etch: true}, notes: 'C 3.25 pF, native oxide stripped'}
+  - {label: R2, attributes: {mode_freq_GHz: 6.26773, substrate_etch: true}, notes: 'C 2.08 pF, native oxide stripped'}
+  - {label: R3, attributes: {mode_freq_GHz: 4.05102, substrate_etch: true}, notes: 'C 4.68 pF, native oxide stripped'}
+  - {label: R4, attributes: {mode_freq_GHz: 4.91246, substrate_etch: true}, notes: 'C 3.25 pF, native oxide stripped'}
+  - {label: R5, attributes: {mode_freq_GHz: 6.49231, substrate_etch: true}, notes: 'C 2.08 pF, native oxide stripped'}
+  - {label: R6, attributes: {mode_freq_GHz: 5.02214, substrate_etch: false}, notes: 'C 3.25 pF, native surface oxide kept (asterisk row)'}
+  - {label: R7, attributes: {mode_freq_GHz: 4.47342, substrate_etch: false}, notes: 'C 4.68 pF, native surface oxide kept (asterisk row)'}
+  - {label: R8, attributes: {mode_freq_GHz: 4.96406, substrate_etch: false}, notes: 'C 3.25 pF, native surface oxide kept (asterisk row)'}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 2.0e+5
+  unit: '1'
+  statistic: mean
+  n: 5
+  labels: [R1, R2, R3, R4, R5]
+  data_location: Abstract
+  conditions: {temperature_mK: 20, photon_number: 1}
+  notes: Stated as the average internal Q of the Al devices between 4.0 and 6.5 GHz at single-photon excitation. The abstract
+    rounds, so the exact mean of the five stripped rows of Table I (series S2) is about 10 percent lower. Which devices the abstract averages is not stated. Assigning it to the five stripped rows is the reading of Q-Vault, because the three native-oxide rows are an order of magnitude lower and the main text quotes the stripped devices for the loss tangent.
+- device: D1
+  quantity: tan_delta
+  value: 5.0e-6
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Abstract
+  conditions: {temperature_mK: 20, photon_number: 1}
+  notes: Upper bound on the loss tangent of the Si dielectric layer, obtained by attributing all measured loss to the
+    capacitor.
+- device: D1
+  quantity: tan_delta
+  value: 5.4e-6
+  unit: '1'
+  statistic: mean
+  n: 5
+  labels: [R1, R2, R3, R4, R5]
+  data_location: Main text p. 3, first paragraph
+  conditions: {temperature_mK: 20, photon_number: 1}
+  notes: Average intrinsic loss tangent 1/Qi of the devices with the native oxide stripped, at low temperature and about one
+    photon on average.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [R1, 4.99223]
+  - [R2, 6.26773]
+  - [R3, 4.05102]
+  - [R4, 4.91246]
+  - [R5, 6.49231]
+  - [R6, 5.02214]
+  - [R7, 4.47342]
+  - [R8, 4.96406]
+  method: table
+  data_location: Table I, column omega0/2pi
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Qi_SP
+  unit: '1'
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [R1, 2.4e+5, 0.2e+5]
+  - [R2, 1.5e+5, 0.2e+5]
+  - [R3, 2.2e+5, 0.1e+5]
+  - [R4, 1.8e+5, 0.1e+5]
+  - [R5, 1.11e+5, 0.03e+5]
+  - [R6, 2.8e+4, 0.6e+4]
+  - [R7, 2.3e+4, 0.1e+4]
+  - [R8, 3.27e+4, 0.05e+4]
+  method: table
+  data_location: Table I, column Qi (n = 1)
+  conditions: {temperature_mK: 20, photon_number: 1}
+  notes: Internal Q at one photon on average from fits of the reflected resonance. The err column is the parenthesised
+    uncertainty of the last digit as printed.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [R1, 7.1e+4]
+  - [R2, 8.9e+3]
+  - [R3, 2.1e+5]
+  - [R4, 2.6e+5]
+  - [R5, 9.1e+4]
+  - [R6, 3.5e+5]
+  - [R7, 4.5e+5]
+  - [R8, 1.0e+5]
+  method: table
+  data_location: Table I, column Qext
+  notes: External (coupling) quality factor from the same fits.
+pending_figures:
+- {figure: Fig. 3, what: Qi versus average photon number (1 to about 5e5) for six resonators between 4 and 5 GHz, three with the native oxide stripped and three with it kept}
+- {figure: Fig. 2b, what: Squared resonance frequency versus 1/(L A) for all samples with the expected parallel-plate scaling}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  shielding: [superconducting_shield, cryoperm]
+  data_location: Main text p. 2 (measurement paragraph)
+  details: Wiring described in words only. Samples in copper boxes inside superconducting and Cryoperm shields on the mixing
+    chamber of a dilution refrigerator at 20 mK. Input line attenuated by 72 dB in total, three cryogenic isolators before a
+    cryogenic semiconductor amplifier on the output, resonances read with a vector network analyzer, input power between
+    -94 and -157 dBm at the device. Stages of the parts are not given.
+  lines:
+  - role: input
+    stated_attenuation_dB: 72
+    parts:
+    - {stage: not_stated, part: attenuator, details: '72 dB total, distribution over stages not given'}
+  - role: output
+    parts:
+    - {stage: not_stated, part: isolator, count: 3}
+    - {stage: not_stated, part: amplifier, details: 'Called a cryogenic semiconductor amplifier in the text, type not stated beyond that'}

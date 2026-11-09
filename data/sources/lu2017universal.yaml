@@ -1,0 +1,218 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: lu2017universal
+institution: University of Chicago
+key_variable: Transmon and lumped resonator grounded through a shared dc SQUID, parametric coupling for state stabilization
+curation:
+  source_read: arXiv v1 full text and Appendices A to F (17 pages), downloaded from arxiv.org (lu_1707.01491v1.pdf, sha256
+    08cdb6ae). Figs. 1, 2 and S1 rendered and checked.
+  source_version: arXiv:1707.01491v1
+  tier: B
+  curated_by: Claude (intake labs batch 11, checked by intake labs resume 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire, 430 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 4.343
+  freq_GHz_max: 4.343
+  n_devices: 1
+  notes: One single-junction transmon and one lumped-element resonator share a common node through a dc SQUID that acts as a
+    tunable inductor. The qubit frequency moves by under 15 MHz over 80 percent of the flux range (Fig. 2a) because the
+    qubit has no SQUID loop of its own. The red sideband exchange rate 2g/2pi is about 80 MHz (Fig. 3b), giving single
+    photon exchange in about 6 ns. The stabilization used a fixed blue-sideband coupling of 0.5 MHz and a 9 MHz Rabi
+    drive. Purity of stabilized states exceeds 80 percent over the Bloch sphere, reaching 93 percent for the excited state
+    and over 99 percent for the ground state (Fig. 5c), which have no vocabulary quantity. The coupler junctions are
+    designed 100 times larger than the qubit junction.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: other
+    readout: planar_resonator
+    purcell_filter: false
+    readout_resonator: lumped_lc
+    readout_coupling: other
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    ground_connection: grounded
+    qubits_per_resonator: 1
+    details: The qubit couples to its resonator through the shared SQUID inductor (inductive) and a capacitance Cg, so
+      readout_coupling is other. The resonator is a C-shaped capacitor pad with an isolated meander inductor measured in
+      transmission between two ports on the capacitor pad, Cin and Cout. The qubit shunt capacitor is a cross-shaped pad in
+      the Fig. 1a micrograph. The on-chip flux line modulates the coupler SQUID, not a qubit loop.
+    data_location: Fig. 1 and caption, Appendix A
+  fabrication:
+    data_location: Appendix A (Sample fabrication and Experimental setup)
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 150
+    patterning:
+      etch: reactive_ion
+      details: Optical lithography and reactive ion etching define the circuit apart from the qubit and coupler.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      deposition: ebeam_evaporation
+      oxidation: 20 mbar high-purity O2 for 12 min
+      details: Bottom Al 80 nm and top Al 150 nm, dual-angle e-beam evaporation. The junction lithography tool is not stated.
+    packaging:
+      enclosure: Multilayer copper PCB (IBM-type) microwave launcher board on an OFHC copper post
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Sample in a can with two layers of mu-metal, anchored with a copper shim sheet attached to the copper can lid.
+measurements:
+- device: D1
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract, main text p. 2, Fig. 2b
+  notes: Stated to stay above 20 us over most of the flux period, for flux magnitudes below 0.4 flux quanta. Per-flux values
+    are in Fig. 2b only, see pending_figures.
+- device: D1
+  quantity: T2R
+  value: 20
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract, main text p. 2, Fig. 2b
+  notes: T2* above 20 us for flux magnitudes below 0.4 flux quanta.
+- device: D1
+  quantity: f01
+  value: 4.343
+  unit: GHz
+  statistic: single
+  data_location: Fig. 5 caption
+  conditions: {flux_Phi0: 0}
+  notes: Value at zero flux, where the stabilization experiment ran.
+- device: D1
+  quantity: f_readout
+  value: 5.439
+  unit: GHz
+  statistic: single
+  data_location: Fig. 5 caption
+  conditions: {flux_Phi0: 0}
+- device: D1
+  quantity: anharmonicity
+  value: -188
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2
+- device: D1
+  quantity: kappa
+  value: 1.6
+  unit: MHz
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 5 caption
+  conditions: {flux_Phi0: 0}
+  notes: Printed as kappa/2pi, about 1.6 MHz.
+- device: D1
+  quantity: Gamma1
+  value: 7.6
+  unit: 1/ms
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 5 caption
+  conditions: {flux_Phi0: 0}
+  notes: Printed as gamma/2pi, about 7.6 kHz, so this is the decay rate divided by 2pi (an ordinary frequency), written in 1/ms
+    as an equal unit. The plain decay rate 1/T1 would be 2pi times larger, so do not read 1/value as T1.
+- device: D1
+  quantity: Gamma_phi
+  value: 3
+  unit: 1/ms
+  statistic: single
+  qualifier: '~'
+  data_location: Fig. 5 caption
+  conditions: {flux_Phi0: 0}
+  notes: Printed as gamma_phi/2pi, about 3 kHz, so this is the dephasing rate divided by 2pi (ordinary frequency, not angular).
+- device: D1
+  quantity: chi
+  value: 1
+  unit: MHz
+  statistic: bound
+  qualifier: '<'
+  data_location: Appendix E
+  conditions: {flux_Phi0: 0}
+  notes: The dispersive shift chi (H term chi a^dag a sigma_z) is stated to be below 2pi x 1 MHz at zero dc flux. Sign not given.
+- device: D1
+  quantity: g_qr
+  value: 12
+  unit: MHz
+  statistic: min
+  data_location: Abstract
+  notes: Static qubit-resonator coupling at the low end of the flux tuning range.
+- device: D1
+  quantity: g_qr
+  value: 300
+  unit: MHz
+  statistic: max
+  qualifier: '>'
+  data_location: Abstract, Fig. 2b
+  notes: High end of the static coupling tuning range, printed as more than 300 MHz.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors dilution refrigerator
+  shielding: [mu_metal]
+  data_location: Appendix A, Fig. S1
+  details: Base stage is given as 10 to 30 mK. Two mu-metal layers around the sample. Parts inside the figure's MC box are stored
+    at the mixing chamber plate. A filter set on the RF flux line gives a pass band of 4.8 to 6 GHz for blue-sideband
+    drives, replaced by a 2 GHz low-pass (Minicircuits VLF-1800+) for red-sideband drives. The text says the DC flux line
+    is low-pass filtered to a 2 MHz bandwidth while Fig. S1 labels an LP-2 GHz element on it, listed in the figure key as
+    Minicircuits SLP-1950+. An extra 30 dB attenuator is drawn at 4 K beside the charge attenuator with no input wire above
+    it, wired down to the second port of the directional coupler, and is not otherwise explained.
+  lines:
+  - role: readout_input
+    label: Readout drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: drive
+    label: Charge drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, details: Terminated in 50 Ohm on one port}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: flux
+    label: RF flux drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: bandpass_filter, cutoff_GHz: 6, details: 'Labelled BP-6 GHz, Minicircuits VFBZ 6260+ in the figure key, for blue-sideband modulation'}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 6, model: K&L, details: Labelled LP-6 GHz}
+    - {stage: mxc, part: bias_tee, model: Minicircuits ZFBT-4R2GW+, details: RF port}
+    - {stage: mxc, part: ir_filter, details: 'Eccosorb after the bias tee, shared with the DC flux path'}
+  - role: flux
+    label: DC flux drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 2, details: Labelled LP-2 GHz in the figure}
+    - {stage: mxc, part: bias_tee, model: Minicircuits ZFBT-4R2GW+, details: DC port}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: dc_block}
+    - {stage: mxc, part: bandpass_filter, cutoff_GHz: 6, details: Labelled BP-6 GHz}
+    - {stage: mxc, part: circulator, count: 2, details: Each terminated in 50 Ohm on one port}
+    - {stage: 4K, part: hemt, gain_dB: 30}
+    - {stage: room_temperature, part: amplifier, gain_dB: 25, model: Miteq, details: 'Drawn just outside the fridge, followed by a YIG filter (Micro-Lambda, 80 MHz bandwidth) and two Minicircuits ZX60-83LN-S+ amplifiers of 16 dB each'}
+pending_figures:
+- {figure: Fig. 2a, what: Qubit frequency against coupler flux with number splitting inset}
+- {figure: Fig. 2b, what: 'T1, T2* and qubit-cavity coupling g against coupler flux, with the Purcell limit curve'}
+- {figure: Fig. 5c, what: Stabilization purity against polar angle}

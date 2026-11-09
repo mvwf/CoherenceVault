@@ -1,0 +1,170 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: oconnell2008microwave
+institution: University of California, Santa Barbara
+key_variable: Intrinsic low-power, low-temperature loss tangents of amorphous and crystalline dielectrics from LC and CPW
+  resonators
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 7cf73da1, 4 pages, stamp arXiv:0802.2404v1), full text and
+    Table I (read from the layout text)
+  source_version: arXiv:0802.2404v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  notes: Half-wavelength CPW resonators with single-layer Al (Re for one sapphire row) electrodes patterned on the dielectric
+    under test, near 6 GHz, coupled through on-chip capacitors and measured in transmission with a network analyzer. The
+    intrinsic loss of a deposited layer is extracted from the CPW limiting loss tangent using finite-element energy
+    fractions and the known loss of the other layers. Sub-devices are the CPW rows of Table I plus one composite test
+    sample. Deposited films are typically a few hundred nm thick. The authors note that the single-crystal Si and sapphire
+    values may be limited by other losses such as radiation, so they are upper bounds.
+  sub_devices:
+  - label: 'Si-SC/Al'
+    notes: 100 Ohm-cm single-crystal Si, Al electrodes
+  - label: 'sapphire-SC/Re'
+    notes: single-crystal sapphire, Re electrodes
+  - label: 'sapphire-SC/Al'
+    notes: single-crystal sapphire, Al electrodes
+  - label: 'a-Si:H/Al CPW'
+    notes: a-Si:H, Al electrodes
+  - label: 'thermal SiO2/Al'
+    notes: thermal SiO2 (commercial furnace, 300 nm on 100 Ohm-cm Si), Al
+  - label: 'sputtered Si/Al'
+    notes: sputtered Si, Al electrodes
+  - label: 'AlN/Al'
+    notes: AlN, Al electrodes
+  - label: 'PECVD SiO2/Al'
+    notes: PECVD SiO2, Al electrodes
+  - label: 'MgO/Al'
+    notes: MgO, Al electrodes
+  - label: 'Al on SiNx on Si'
+    notes: Al CPW on 100 nm SiNx on 100 Ohm-cm Si, composite test of the participation analysis
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: inline_transmission
+    data_location: Main text p. 1-2, Fig. 2
+  fabrication:
+    data_location: Table I, main text p. 1-3
+    base_film:
+      material: Al
+      details: Al electrodes for all CPW rows except one sapphire row with Re.
+    notes: Dielectric under test per sub-device, deposited films a few hundred nm. Made at the UCSB and Cornell
+      Nanofabrication Facilities.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  notes: Parallel LC resonators with a superconducting coil and a parallel-plate capacitor holding the dielectric (or an
+    interdigitated capacitor on sapphire), near 6 GHz, C of order 1 pF. Here the limiting loss tangent is the intrinsic
+    loss of the dielectric directly. Sub-devices are the LC rows of Table I; the SiNx row covers Re or Al, LC or CPW.
+  sub_devices:
+  - label: 'a-Si:H/Al LC'
+    notes: a-Si:H parallel-plate capacitor, Al
+  - label: 'IDC on sapphire/Al'
+    notes: interdigitated capacitor on single-crystal sapphire, Al
+  - label: 'SiNx'
+    notes: SiNx, Re or Al electrodes, LC or CPW (one table row)
+  resonator:
+    kind: lumped_lc
+    lumped_capacitor: parallel_plate
+    feedline_coupling: capacitive
+    port: inline_transmission
+    details: One sub-device uses an interdigitated capacitor instead.
+    data_location: Main text p. 1-2
+  fabrication:
+    data_location: Table I, main text p. 1
+    base_film:
+      material: Al
+    notes: Dielectric per sub-device in a parallel-plate capacitor; made at the UCSB and Cornell Nanofabrication Facilities.
+measurements:
+- device: D2
+  quantity: tan_delta
+  value: 1.8e-4
+  unit: '1'
+  statistic: single
+  labels: ['SiNx']
+  data_location: Main text p. 3
+  notes: Independent LC-resonator measurement of SiNx used in the participation analysis.
+- device: D1
+  quantity: tan_delta
+  value: 4.8e-6
+  unit: '1'
+  statistic: single
+  labels: ['Si-SC/Al']
+  data_location: Main text p. 3
+  notes: Intrinsic loss of 100 Ohm-cm single-crystal Si extracted from an Al CPW on it.
+- device: D1
+  quantity: tan_delta
+  value: 2.2e-5
+  unit: '1'
+  statistic: single
+  labels: ['Al on SiNx on Si']
+  data_location: Main text p. 3
+  notes: Measured limiting loss tangent of the composite CPW (11% of electric energy in SiNx, 81% in Si); the paper's
+    calculated value is 2.3e-5.
+- device: D1
+  quantity: tan_delta
+  value: 8.9e-5
+  unit: '1'
+  statistic: single
+  labels: ['thermal SiO2/Al']
+  data_location: Main text p. 3
+  notes: Limiting (composite) loss tangent of the CPW on 300 nm thermal SiO2 on Si (27% of energy in SiO2, 61% in Si, 12%
+    in vacuum), from which the intrinsic SiO2 value in Table I is extracted.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: min
+  columns: [label, value, qualifier]
+  points: [['Si-SC/Al', 5.0e-6, '<'], ['sapphire-SC/Re', 6.0e-6, '<'], ['sapphire-SC/Al', 9.0e-6, '<'], ['a-Si:H/Al CPW', 10.0e-6, ''], ['thermal SiO2/Al', 300.0e-6, ''], ['sputtered Si/Al', 500.0e-6, ''], ['AlN/Al', 1100.0e-6, ''], ['PECVD SiO2/Al', 2700.0e-6, ''], ['MgO/Al', 5000.0e-6, '']]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 100}
+  notes: Intrinsic loss tangent range (lower end) after correcting for external loss and, for CPW, the field distribution; the table prints values times 1e6. Temperatures at or below 100 mK, near single-photon excitation.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: max
+  columns: [label, value, qualifier]
+  points: [['Si-SC/Al', 12.0e-6, '<'], ['sapphire-SC/Re', 10.0e-6, '<'], ['sapphire-SC/Al', 21.0e-6, '<'], ['a-Si:H/Al CPW', 130.0e-6, ''], ['thermal SiO2/Al', 330.0e-6, ''], ['sputtered Si/Al', 600.0e-6, ''], ['AlN/Al', 1800.0e-6, ''], ['PECVD SiO2/Al', 2900.0e-6, ''], ['MgO/Al', 8000.0e-6, '']]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 100}
+  notes: Intrinsic loss tangent range (upper end) after correcting for external loss and, for CPW, the field distribution; the table prints values times 1e6. Temperatures at or below 100 mK, near single-photon excitation.
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: min
+  columns: [label, value]
+  points: [['a-Si:H/Al LC', 22.0e-6], ['IDC on sapphire/Al', 41.0e-6], ['SiNx', 100.0e-6]]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 100}
+  notes: Intrinsic loss tangent range (lower end) after correcting for external loss and, for CPW, the field distribution; the table prints values times 1e6. Temperatures at or below 100 mK, near single-photon excitation.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: max
+  columns: [label, value]
+  points: [['a-Si:H/Al LC', 25.0e-6], ['IDC on sapphire/Al', 47.0e-6], ['SiNx', 200.0e-6]]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 100}
+  notes: Intrinsic loss tangent range (upper end) after correcting for external loss and, for CPW, the field distribution; the table prints values times 1e6. Temperatures at or below 100 mK, near single-photon excitation.
+pending_figures:
+- {figure: Fig. 1, what: Loss tangent against rms voltage for PECVD SiO2 and single-crystal Si resonators}
+- {figure: Fig. 3, what: Temperature dependence of loss and frequency of an Al CPW on 100 Ohm-cm Si}

@@ -1,0 +1,184 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: spiecker2022two
+institution: Karlsruhe Institute of Technology
+key_variable: Granular aluminum fluxonium coupled to a long-lived TLS bath, probed by quantum-jump relaxation after active polarization
+curation:
+  source_read: arXiv PDF 2204.00499v2 (sha256 f6a22e58), full text and Supplementary Information A to M, Fig. S3 rendered
+  source_version: arXiv:2204.00499v2
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  base_metal: granular Al
+  freq_GHz_min: 1.2
+  freq_GHz_max: 1.2
+  n_devices: 1
+  notes: >-
+    Device A, a granular aluminum fluxonium whose junction is a SQUID, read through an inductively coupled granular
+    aluminum resonator in reflection. The device is the same as in the group's earlier papers (refs. 30 and 42), where the
+    design and fabrication are given. Operated at an external flux of 21.48 Phi0, where the effective phase bias is half a
+    flux quantum and the effective EJ is 5.6 GHz, with f01 = 1.2 GHz and the next level 6.6 GHz higher. Capacitance 6.9 fF,
+    mostly from the SQUID junctions, and kinetic superinductance 231 nH (no vocabulary quantity for an inductance, so
+    stored only here). Sub-device A is the main-text measurement. A-aged is the same qubit measured about 2.5 years later in
+    a new setup without a base-plate shield, with an idle effective temperature above 60 mK and the frequency about 90 MHz
+    lower from junction aging. A second device B from the same wafer, 6 mm away, shows the same TLS effect (Fig. S8d) with
+    no number stated. The TLS-model fit splits the 1/21.5 us relaxation into 35.9 kHz from the TLS bath and an intrinsic
+    10.7 kHz (fit range 9.8 to 12.5 kHz), and bounds the TLS intrinsic relaxation time at 50 ms or more. These rates are
+    model fit parameters and are not stored.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    superinductance: granular_al
+    readout: planar_resonator
+    readout_coupling: inductive
+    readout_port: reflection
+    details: Readout by the dispersive shift of an inductively coupled granular aluminum resonator (antenna in Fig. 1a),
+      measured as S11. The SQUID makes EJ flux tunable and makes the qubit sensitive to local flux noise, which the authors
+      name as the main decoherence mechanism. Readout is more than 96 percent quantum non-demolition, 128 ns pulse.
+    data_location: Fig. 1a, Fig. 2, Supplement Sec. B, C and D
+  fabrication:
+    data_location: Supplement Sec. C and Sec. I
+    base_film:
+      material: granular Al
+      details: Fluxonium superinductance and readout resonator both use the kinetic inductance of granular aluminum. Process
+        given in the group's earlier work, not here. Devices A and B come from the same wafer.
+    junction:
+      details: SQUID of two Josephson junctions in place of a single junction. No process given in this paper.
+  sub_devices:
+  - {label: A, physical: A, notes: Main-text measurements}
+  - {label: A-aged, physical: A, notes: About 2.5 years later in a new setup without a base-plate shield (Supp. I)}
+setups:
+- id: W1
+  devices: [D1]
+  data_location: Supplement Sec. D, Fig. S3
+  details: Quantum Machines OPX with real-time feedback (about 200 ns latency). Stages read from the dashed bands of Fig. S3
+    (1.6 K as still, 150 mK as cold_plate, 25 mK as mxc). The home-made Stycast IR filters attenuate more than 10 dB above
+    60 GHz. The output isolation after the DJJAA is given as 40 dB in total. The DJJAA pump is suppressed at room
+    temperature by a home-made tunable filter. Fridge temperature about 25 mK (main text).
+  lines:
+  - role: readout_input
+    label: f_res
+    parts:
+    - {stage: still, part: attenuator, dB: 30}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: home-made Stycast filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator}
+  - role: drive
+    label: f_drive
+    parts:
+    - {stage: still, part: attenuator, dB: 30}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: home-made Stycast filter}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: pump
+    label: f_pump
+    parts:
+    - {stage: still, part: attenuator, dB: 30}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Pump joins the readout output ahead of the DJJAA}
+  - role: output
+    label: readout out
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: jpa, gain_dB: 20, model: home-made dimer Josephson junction array amplifier (DJJAA)}
+    - {stage: mxc, part: isolator, details: 40 dB isolation in total}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: still, part: hemt, gain_dB: 43, details: Drawn in the 1.6 K band}
+    - {stage: room_temperature, part: bandpass_filter, details: Home-made tunable filter suppressing the DJJAA pump}
+    - {stage: room_temperature, part: amplifier, gain_dB: 63}
+resources:
+- id: R1
+  kind: raw_data
+  availability: open
+  url: https://doi.org/10.5281/zenodo.7817552
+  license: not_stated
+  description: Raw and processed data and the code behind the figures, on Zenodo
+  data_location: Data availability statement
+measurements:
+- device: D1
+  quantity: T1
+  value: 21.4
+  unit: us
+  statistic: single
+  uncertainty: 2.2
+  labels: [A]
+  data_location: Supplement Sec. B (main text uses 1/Gamma1 = 21.5 us, Fig. 4b)
+  conditions: {freq_GHz: 1.2, flux_Phi0: sweet_spot, temperature_mK: 25}
+  notes: From quantum-jump traces with a 2 us repetition time. About half of this relaxation is the readout's demolition
+    (about 20 kHz extra decay), and free-decay fits give longer, environment-biased values (Fig. S2c). The main-text fit
+    uses 21.5 us and the paper shows the rate stays constant while the TLS bath is polarized. Fridge temperature is the
+    approximate main-text value.
+- device: D1
+  quantity: T2CPMG
+  value: 21.5
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  labels: [A]
+  data_location: Supplement Sec. K, Fig. S10d
+  conditions: {freq_GHz: 1.2, flux_Phi0: sweet_spot}
+  notes: The longest CPMG coherence exceeds T1 = 21.5 us. Pulse number not stated here, see Fig. S10d for the dependence
+    on pulse spacing.
+- device: D1
+  quantity: T_eff
+  value: 28.3
+  unit: mK
+  statistic: reported
+  labels: [A]
+  data_location: Main text p. 2 (Fig. 2d)
+  notes: Idle qubit effective temperature, with the fridge near 25 mK.
+- device: D1
+  quantity: P_excited
+  value: 12.0
+  unit: percent
+  statistic: reported
+  labels: [A]
+  data_location: Main text p. 2 (Fig. 2d)
+  notes: Idle thermal population of the qubit.
+- device: D1
+  quantity: T1
+  value: 15.1
+  unit: us
+  statistic: single
+  labels: [A-aged]
+  data_location: Supplement Sec. I
+  notes: Same qubit about 2.5 years later in a new setup, idle effective temperature above 60 mK.
+- device: D1
+  quantity: f01
+  value: 1.2
+  unit: GHz
+  statistic: reported
+  labels: [A]
+  data_location: Fig. 2a caption
+  conditions: {flux_Phi0: sweet_spot}
+- device: D1
+  quantity: EJ
+  value: 5.6
+  unit: GHz
+  statistic: reported
+  labels: [A]
+  data_location: Supplement Sec. C
+  notes: Effective EJ of the SQUID at the operating flux of 21.48 Phi0.
+- device: D1
+  quantity: C_sigma
+  value: 6.9
+  unit: fF
+  statistic: reported
+  labels: [A]
+  data_location: Supplement Sec. C
+  notes: Total capacitance of the fluxonium, mostly from the SQUID junctions. The paper does not say whether it is designed or fitted.
+pending_figures:
+- {figure: Fig. 3a-b, what: Qubit population relaxation up to 50 ms after polarization to e or g for several N}
+- {figure: Fig. 4a-c, what: Qubit transition rates, constant Gamma1 and equilibrium population against time}
+- {figure: Fig. S2c-d, what: T1 from exponential fits and quantum jumps and transition rates against readout repetition time}
+- {figure: Fig. S10a-d, what: Ramsey, echo and CPMG decays and CPMG coherence time against pulse spacing}
+- {figure: Fig. S8, what: TLS-bath relaxation at other flux sweet spots and on device B}

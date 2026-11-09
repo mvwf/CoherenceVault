@@ -1,0 +1,183 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: eickbusch2021fast
+institution: Yale University
+pi_lab: Schoelkopf and Devoret
+key_variable: Echoed conditional displacement control of a 3D storage cavity with a weak dispersive shift to a transmon
+curation:
+  source_read: arXiv v2 full text and Supplementary Information S1 to S9 (31 pages), copy 2111.06414v2.pdf (sha256 5bd17cc2) left
+    by an earlier worker in the scratchpad and copied to the worker scratch folder, because library.py path lists nothing (the lab
+    share is not mounted). Table I and Table S1 read from the text layer.
+  source_version: arXiv:2111.06414v2
+  tier: B
+  curated_by: Claude (intake labs resume 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: 3D coaxial storage cavity machined from 6061 Al alloy, dispersively coupled to a transmon
+  base_metal: Al (6061 alloy, bulk)
+  freq_GHz_min: 5.26
+  freq_GHz_max: 5.26
+  n_devices: 1
+  notes: Same package and transmon as Campagne-Ibarcq et al. 2020 (Ref. 1 of the Supplement), with parameters that have aged since.
+    Table S1 also gives a second-order dispersive shift of 1.5 Hz and a cavity Kerr 2Kc of 1 Hz (no vocabulary quantity), and an
+    upper bound on the cavity Ramsey time of 872 us that the paper infers as twice T1, so it is not a measurement and is not
+    stored. The cavity is assumed to sit at the transmon temperature, a thermal population of about 0.025 used only for error
+    estimates. Simulations including an extra cavity dephasing rate of 1/(150 ms) match the data better (Table I), which is a
+    model input and not stored.
+  resonator:
+    details: The lower-frequency of two coaxial cavities is the high-Q storage oscillator. The paper says coaxial but not
+      quarter-wave, so kind is left out (see Ref. 1).
+    data_location: Supplementary Section S1
+  fabrication:
+    data_location: Supplementary Section S1
+    base_film:
+      material: Al
+      details: Both coaxial cavities are machined from 6061 aluminum alloy. No surface treatment is stated.
+    packaging:
+      enclosure: The two-cavity aluminum package of Ref. 1, anchored at the base stage of a dilution refrigerator at 20 mK
+      enclosure_material: al
+- id: D2
+  type: transmon
+  architecture: Fixed-frequency transmon on sapphire bridging the storage and readout coaxial cavities
+  base_metal: Al
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 6.65
+  freq_GHz_max: 6.65
+  n_devices: 1
+  notes: The main text gives a transmon anharmonicity of 181 MHz while Table S1 gives K = 2Kq = 193 MHz (the stored value). Readout
+    uses a SNAIL parametric amplifier with 20 dB gain, a 100 ns readout pulse and 1.176 us total readout time, with a readout
+    fidelity above 98 percent from Rabi fringe contrast. Table S1 gives the readout dispersive shift chi_qr as 2 pi x 0.96 MHz
+    without a Hamiltonian term that fixes whether it is the full g-e shift, so it is not stored. The equilibrium excited
+    population corresponds to about 68 mK.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_coaxial
+    details: The transmon bridges two coaxial cavities, the higher-frequency one overcoupled to a transmission line for readout.
+      Device details and wiring are in Ref. 1 (Campagne-Ibarcq et al. 2020).
+    data_location: Supplementary Section S1
+  fabrication:
+    data_location: Supplementary Section S1
+    substrate:
+      material: sapphire
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      details: Double-angle evaporated junction. The paper gives no further recipe and points to Ref. 1.
+- id: D3
+  type: other
+  architecture: Bosonic states prepared in the storage cavity of D1 with ECD sequences
+  n_devices: 1
+  notes: State preparation fidelities from density matrix reconstruction (Table I, measured / simulated / simulated with cavity
+    dephasing, percent), accurate to about 1 percent. Fock 1 98/99/98, Fock 2 92/97/94, Fock 3 88/97/93, Fock 4 87/97/92, Fock 5
+    82/94/83, binomial +Z 92/98/95, +X 89/97/94, +Y 91/97/93, GKP +Z 85/93/85, +Y 83/92/87, -Z 80/93/85. Squeezed vacuum up to
+    11.1 dB. Fock 1 is prepared about 30 times faster than 2 pi/chi. No vocabulary quantity holds a state preparation fidelity,
+    so none is stored.
+measurements:
+- device: D1
+  quantity: T1
+  value: 436
+  unit: us
+  statistic: reported
+  data_location: Main text p. 4, Table S1
+  conditions: {freq_GHz: 5.26, temperature_mK: 20}
+  notes: Storage cavity relaxation time, measured by preparing a coherent state of amplitude 3.6 and following the mean photon
+    number with time-resolved transmon spectroscopy.
+- device: D1
+  quantity: f_res
+  value: 5.26
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 4, Table S1
+- device: D1
+  quantity: two_chi
+  value: -32.8
+  unit: kHz
+  statistic: reported
+  data_location: Table S1, Supplementary Eq. (S1)
+  notes: Table S1 prints chi = 2 pi x 32.8 kHz (main text 33 kHz). In Eq. (S1) the term is -chi a^dag a q^dag q, so chi is the full
+    cavity shift between transmon g and e and is stored as two_chi with the sign the Hamiltonian gives it.
+- device: D2
+  quantity: T1
+  value: 50
+  unit: us
+  statistic: reported
+  data_location: Table S1, main text p. 4
+  conditions: {freq_GHz: 6.65}
+  notes: Bare transmon relaxation time with the cavity empty (main text about 50 us).
+- device: D2
+  quantity: T1
+  value: 30
+  unit: us
+  statistic: mean
+  qualifier: '~'
+  data_location: Table S1, Supplementary Section S3 B, Fig. S1d
+  conditions: {freq_GHz: 6.65}
+  notes: Transmon relaxation time with the storage cavity displaced to about 900 photons, averaged over three days of
+    out-and-back measurements during which it fluctuated (attributed to TLS brought into resonance by the Stark shift).
+- device: D2
+  quantity: T2R
+  value: 30
+  unit: us
+  statistic: reported
+  data_location: Table S1, main text p. 4
+  conditions: {freq_GHz: 6.65}
+- device: D2
+  quantity: T2E
+  value: 65
+  unit: us
+  statistic: reported
+  data_location: Table S1
+  conditions: {freq_GHz: 6.65}
+- device: D2
+  quantity: f01
+  value: 6.65
+  unit: GHz
+  statistic: reported
+  data_location: Table S1, main text p. 4
+- device: D2
+  quantity: anharmonicity
+  value: 193
+  unit: MHz
+  statistic: reported
+  data_location: Table S1
+  notes: Printed as K = 2Kq = 2 pi x 193 MHz, a magnitude with the sign carried by the Hamiltonian term -Kq q^dag^2 q^2. The main
+    text quotes 181 MHz.
+- device: D2
+  quantity: P_excited
+  value: 0.92
+  unit: percent
+  statistic: reported
+  data_location: Table S1, Supplementary Section S1
+  notes: Equilibrium excited-state population printed as 0.0092, stored in percent.
+- device: D2
+  quantity: T_eff
+  value: 68
+  unit: mK
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplementary Section S1
+  notes: Temperature the paper assigns to the equilibrium population.
+- device: D2
+  quantity: f_readout
+  value: 8.22
+  unit: GHz
+  statistic: reported
+  data_location: Table S1
+- device: D2
+  quantity: kappa
+  value: 1.7
+  unit: MHz
+  statistic: reported
+  data_location: Table S1
+  notes: Printed as readout relaxation rate kappa_r = 1.7 MHz without a 2 pi, so whether it is an ordinary or angular rate is not
+    stated.
+pending_figures:
+- {figure: Fig. S1d, what: Transmon excited-state survival vs wait time with the cavity displaced to 900 photons on three days}
+- {figure: Fig. S1c, what: Measured cavity dispersion vs photon number for transmon g and e}
+- {figure: Fig. 2b, what: ECD sequence duration vs displacement amplitude for Fock 1 to 5, compared with GRAPE and SNAP}
+- {figure: Fig. S9, what: Measured fidelities, purities and simulated error budget per prepared state}

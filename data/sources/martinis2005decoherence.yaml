@@ -1,0 +1,144 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: martinis2005decoherence
+institution: University of California, Santa Barbara and NIST Boulder
+pi_lab: Martinis
+key_variable: Two-level-system dielectric loss of CVD SiO2, SiNx and the AlOx tunnel barrier in lumped resonators and phase
+  qubits of different junction area
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 0bd7c9ab, 15 pages, stamp arXiv:cond-mat/0507622v1), full text
+    and figure captions (figures are on separate pages)
+  source_version: arXiv:cond-mat/0507622v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  freq_GHz_min: 4.7
+  freq_GHz_max: 7.2
+  notes: Weakly coupled superconducting Al LC resonators whose parallel-plate capacitor (C about 5 pF) uses an about 300 nm
+    amorphous CVD SiO2 dielectric; inductance about 120 pH. Two SiO2 variants were measured, deposited from silane and oxygen
+    at 13 C (a-SiO2-1) and at 250 C (a-SiO2-2). The loss tangent falls inversely with the rms resonator voltage at high
+    drive and saturates at the intrinsic value at low voltage, measured at 25 mK. The authors link the loss to OH content
+    measured by infrared spectroscopy.
+  labels: [a-SiO2-1, a-SiO2-2]
+  resonator:
+    kind: lumped_lc
+    lumped_capacitor: parallel_plate
+    port: inline_transmission
+    details: Two small coupling capacitors to input and output ports, measured in transmission.
+    data_location: Main text p. 3, Fig. 1 caption
+  fabrication:
+    data_location: Main text p. 3 and p. 7, Fig. 1 caption
+    base_film:
+      material: Al
+    notes: Capacitor dielectric about 300 nm of amorphous SiO2 by plasma-enhanced CVD from SiH4 and O2, deposited at 13 C or
+      250 C. Substrate not stated.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  freq_GHz_min: 4.7
+  freq_GHz_max: 7.2
+  notes: Same LC resonator design with an about 300 nm CVD silicon nitride dielectric deposited at 100 C from silane and
+    nitrogen, about 30 times lower intrinsic loss than SiO2.
+  resonator:
+    kind: lumped_lc
+    lumped_capacitor: parallel_plate
+    port: inline_transmission
+    data_location: Fig. 1 caption
+  fabrication:
+    data_location: Main text p. 7, Fig. 1 caption
+    base_film:
+      material: Al
+    notes: Capacitor dielectric about 300 nm a-SiNx by CVD at 100 C from silane and nitrogen (no oxygen in the precursors).
+- id: D3
+  type: other
+  architecture: 2D
+  junction_stack: AlOx barrier
+  notes: Phase qubits of the earlier design with CVD SiO2 crossover wiring, junction areas 13, 70 and 186 um2 (the device
+    type is other because the vocabulary has no phase qubit). Qubits with 186 um2 junctions have measured T1 of 10 to 20
+    ns. Spectroscopy of seven 70 um2 and four 13 um2 qubits counts splittings from junction TLS; for 13 um2 a fit gives a
+    defect density sigma h of 0.5 per um2 per GHz and a maximum splitting of 0.074 GHz, implying a dipole moment ratio d/x of
+    about 0.06 and a critical area of about 90 um2 for AlOx (no vocabulary quantity for an areal TLS density). From these
+    the model gives a decay time of 8 ns for the 186 um2 junction.
+  labels: ['186 um2']
+  fabrication:
+    data_location: Main text p. 5-6
+    notes: Junction barrier AlOx; crossover wiring insulated with CVD SiO2. Some devices made at the UCSB Nanofabrication
+      Facility. No further process details in this paper.
+- id: D4
+  type: other
+  architecture: 2D
+  junction_stack: AlOx barrier
+  n_devices: 1
+  notes: Redesigned phase qubit with a 13 um2 junction in which the SiO2 crossover dielectric is replaced by SiNx and the
+    total dielectric reduced. T1 is about 20 times longer than the earlier SiO2 design (Fig. 4, which compares the two by Rabi
+    oscillations still visible after 1 us). Device type other for lack of a phase qubit type.
+  fabrication:
+    data_location: Main text p. 7, Fig. 4 caption
+    notes: SiNx crossover dielectric. No further details.
+measurements:
+- device: D1
+  quantity: tan_delta
+  value: 5.0e-3
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 3
+  conditions: {temperature_mK: 25, freq_GHz: 6}
+  notes: Intrinsic (low-voltage) loss tangent of the 300 nm CVD SiO2 capacitor dielectric; the text does not say which of
+    the two SiO2 variants. Frequency about 6 GHz.
+- device: D2
+  quantity: tan_delta
+  value: 1.5e-4
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Fig. 1 caption
+  conditions: {temperature_mK: 25}
+  notes: Intrinsic loss tangent of CVD SiNx.
+- device: D3
+  quantity: T1
+  value: 10
+  unit: ns
+  statistic: min
+  labels: ['186 um2']
+  data_location: Main text p. 6
+  notes: Range of measured T1 for qubits with 186 um2 junctions.
+- device: D3
+  quantity: T1
+  value: 20
+  unit: ns
+  statistic: max
+  labels: ['186 um2']
+  data_location: Main text p. 6
+- device: D3
+  quantity: tan_delta
+  value: 1.6e-3
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 6
+  notes: Tunnel barrier (AlOx) loss tangent inferred from the TLS splitting statistics and the model, consistent with the
+    measured T1 of the 186 um2 qubits.
+- device: D4
+  quantity: T1
+  value: 0.5
+  unit: us
+  statistic: single
+  data_location: Fig. 4 caption
+- device: D4
+  quantity: T2R
+  value: 150
+  unit: ns
+  statistic: single
+  data_location: Fig. 4 caption
+  notes: Dephasing time from Ramsey fringes (data not shown).
+pending_figures:
+- {figure: Fig. 1, what: Loss tangent against rms resonator voltage for two CVD SiO2 and one SiNx dielectric at 25 mK}
+- {figure: Fig. 2, what: Qubit spectroscopy splittings and integrated splitting-size distributions for 13 and 70 um2 junctions}
+- {figure: Fig. 4, what: Rabi oscillations of SiO2 and SiNx phase qubits}

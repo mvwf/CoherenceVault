@@ -1,0 +1,223 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: rosenblum2018fault
+institution: Yale University
+key_variable: Fault-tolerant parity measurement of a cavity cat-code qubit using a three-level ancilla transmon and a detuned sideband drive
+curation:
+  source_read: arXiv:1803.00102v4 PDF (sha 8170ca03), main text and supplementary materials 1-10 (35 pages), Fig. S1 and
+    Table S4 rendered and checked, downloaded from arXiv (lab library not reachable)
+  source_version: arXiv:1803.00102v4
+  tier: B
+  curated_by: Claude (intake pass, intake labs resume 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D (ancilla transmon on a chip in a tunnel coupled to a coaxial cavity)
+  n_devices: 1
+  labels: [ge, ef]
+  freq_GHz_min: 6.5
+  freq_GHz_max: 6.5
+  notes: Ancilla transmon used for parity measurements of the storage cavity with its g, e and f levels. The labels mark
+    the e to g and f to e transitions whose decay times Table S4 lists separately. Table S4 also gives pure dephasing times
+    of the g, e and f levels (about 81, 17 and 12 us), which have no vocabulary quantity and are not stored. Thermal g to e
+    excitations occur on average once every 1 ms. The parity assignment fidelities (83, 86.5 and 82 percent for the three
+    protocols) and the cavity state fidelities after repeated parity checks are outside the coherence scope.
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    drive_line: dedicated_shared
+    details: The ancilla is read out through a 9.3 GHz readout resonator on its chip (Fig. S1 draws the chip in a tunnel
+      with a readout port to the JPC chain), and its g-e, e-f, readout and sideband tones are combined at room temperature
+      onto one input line. The readout resonator geometry is not stated.
+    data_location: Supplementary material 1 (Fig. S1), Table S4
+  fabrication:
+    data_location: Fig. S1
+    packaging:
+      enclosure: Cylindrical cavity with a centre post and a side tunnel holding the ancilla chip, as drawn in Fig. S1
+    notes: Materials and fabrication are not described in this paper.
+- id: D2
+  type: cavity_3d
+  architecture: 3D coaxial (post) cavity, storage of the cat-code qubit
+  n_devices: 1
+  freq_GHz_min: 4.5
+  freq_GHz_max: 4.5
+  notes: The cavity coherence without sideband drive is limited to about 0.7 ms by thermal ancilla excitations, and rises to
+    1.9 ms when the detuned sideband drive cancels the g-e dispersive shift (Fig. 3B). The residual pure dephasing time with
+    the drive is 14 +- 1 ms, close to a 23.5 ms limit from second-order e to f thermal excitation, not stored because no
+    vocabulary quantity holds a pure dephasing time. The cavity-readout cross-Kerr (about -0.4 kHz) and the f-level
+    cavity shift chi_f/2pi = -236 kHz have no vocabulary quantity and are not stored.
+  resonator:
+    kind: coaxial_quarter_wave
+    details: Drawn in Fig. S1 as a cylindrical cavity with a centre post and a coupling pin for the cavity drive. Kind read
+      from the drawing, the text does not name it.
+    data_location: Fig. S1
+  fabrication:
+    data_location: Fig. S1
+    notes: Material and surface treatment not stated.
+measurements:
+- device: D1
+  quantity: T1
+  value: 26
+  unit: us
+  statistic: reported
+  labels: [ge]
+  data_location: Main text p. 2
+  conditions: {temperature_mK: 15}
+- device: D1
+  quantity: T1
+  value: 25
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  labels: [ge]
+  data_location: Table S4 (Transmon e to g decay)
+  notes: The table value used for modelling, against 26 us in the main text.
+- device: D1
+  quantity: T1
+  value: 23
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  labels: [ef]
+  data_location: Table S4 (Transmon f to e decay)
+- device: D1
+  quantity: T2
+  value: 12
+  unit: us
+  statistic: reported
+  labels: [ge]
+  data_location: Main text p. 2
+  conditions: {temperature_mK: 15}
+  notes: Coherence of the g-e transition, protocol not stated.
+- device: D1
+  quantity: P_excited
+  value: 2
+  unit: percent
+  statistic: min
+  data_location: Table S4 (Transmon thermal population)
+  notes: Lower end of the stated thermal population of e, about 0.02 to 0.03.
+- device: D1
+  quantity: P_excited
+  value: 3
+  unit: percent
+  statistic: max
+  data_location: Table S4 (Transmon thermal population)
+  notes: Upper end of the stated range.
+- device: D1
+  quantity: f01
+  value: 6.5
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 2, Table S4
+- device: D1
+  quantity: anharmonicity
+  value: -210
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Table S4 (Transmon anharmonicity)
+- device: D1
+  quantity: f_readout
+  value: 9.3
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Table S4 (Readout resonator frequency)
+- device: D1
+  quantity: two_chi
+  value: -1.3
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Table S4 (Transmon-Readout Cross-Kerr)
+  notes: The term chi_RO r-dagger r |e><e| is the full g to e shift, so stored as two_chi with the printed sign.
+- device: D2
+  quantity: T1
+  value: 1.1
+  unit: ms
+  statistic: reported
+  data_location: Main text p. 2
+  conditions: {temperature_mK: 15}
+- device: D2
+  quantity: T1
+  value: 1.07
+  unit: ms
+  statistic: reported
+  qualifier: '~'
+  data_location: Table S4 (Cavity Photon Loss)
+- device: D2
+  quantity: T2R
+  value: 0.7
+  unit: ms
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 4, Fig. 3B
+  notes: Cavity Ramsey coherence without the sideband drive, limited by thermal ancilla excitations.
+- device: D2
+  quantity: T2R
+  value: 1.9
+  unit: ms
+  statistic: reported
+  data_location: Main text p. 4, Fig. 3B
+  notes: Cavity Ramsey coherence with the detuned sideband drive set so that the g-e dispersive shift vanishes, close to
+    the 2 T1 limit of about 2.2 ms.
+- device: D2
+  quantity: f_res
+  value: 4.5
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 2, Table S4
+- device: D2
+  quantity: two_chi
+  value: -93
+  unit: kHz
+  statistic: reported
+  data_location: Main text Eq. 1, Table S4 (Transmon-Cavity Cross-Kerr chi_e)
+  notes: Cavity shift with the ancilla in e, written chi_e a-dagger a |e><e|, a full shift, printed sign kept. Without
+    driving.
+- device: D2
+  quantity: anharmonicity
+  value: -1.0e-5
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Table S4 (Cavity Self-Kerr)
+  notes: Self-Kerr K/2pi of about -10 Hz in the K/2 a-dagger a-dagger a a convention, converted to MHz as a unit change only.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 15
+  data_location: Fig. S1, Supplementary material 1
+  details: The figure draws stages RT, 4 K and 15 mK. The two isolators are drawn just above a stepped boundary between the
+    4 K and 15 mK regions, so their stage is given as not_stated. The JPC reflects the signal with about 20 dB of gain
+    over about 3 MHz. The text adds home-built Eccosorb filters to the K&L low-pass filters without saying where, so they
+    are not listed. One circulator has a 50 Ohm termination.
+  lines:
+  - role: drive
+    label: cavity
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: K&L 250-10000}
+  - role: input
+    label: readout, ge, ef and sideband drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: K&L 250-10000}
+  - role: output
+    label: readout output
+    parts:
+    - {stage: mxc, part: circulator, count: 2, model: Pamtech XTE0812KC}
+    - {stage: mxc, part: jpa, gain_dB: 20, details: Josephson parametric converter in reflection}
+    - {stage: not_stated, part: isolator, count: 2, model: Pamtech CWJ0312KI}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNF-LNR1 12A}
+    - {stage: room_temperature, part: amplifier}
+pending_figures:
+- {figure: Fig. 2, what: "Ancilla transition frequencies versus sideband drive detuning for photon numbers, showing the crossings that cancel chi_eg or chi_fe"}
+- {figure: Fig. 3, what: "Measured chi_eg and cavity Ramsey coherence time versus sideband drive detuning"}
+- {figure: Fig. 4, what: "Wigner tomograms and cat-state fidelity versus number of parity measurements for the three protocols"}

@@ -1,0 +1,154 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: chu2018creation
+institution: Yale University
+key_variable: Flip-chip transmon coupled to a plano-convex HBAR, preparation and tomography of multi-phonon Fock states
+curation:
+  source_read: arXiv:1804.07426v2 PDF (sha e33cffaa), main text and Supplementary Information (fabrication, simulations,
+    displacement calibration, reconstruction), Fig. 1 read, downloaded from arXiv (lab library not reachable and holds no copy)
+  source_version: arXiv:1804.07426v2
+  tier: B
+  curated_by: Claude (intake pass, intake labs batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: Flip-chip assembly, qubit chip and acoustic resonator chip on separate sapphire pieces
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 1
+  notes: The qubit carries a 50 um transduction electrode shaped to match the fundamental transverse phonon mode.
+    Qubit to phonon coupling is g0 = 350 +- 3 kHz (Fig. 2b, Fourier transform of the vacuum Rabi map) and has no vocabulary
+    quantity. Fidelities of the prepared phonon states, 0.87 +- 0.01 (n = 1), 0.94 +- 0.01 (superposition of 0 and 1) and
+    0.78 +- 0.02 (n = 2), are stated in the main text and have no quantity either. The authors report the qubit T1 is higher
+    when the resonator chip is absent or rotated by 180 degrees, with no number, and suspect AlN loss.
+  qubit:
+    tunability: flux_tunable
+    flux_bias: global_coil
+    details: Standard circuit QED setup with flux tuning through an external coil. The readout element is not described.
+      Its junction layout is not stated, only that the frequency is tuned by flux. The chips are aligned so that the
+      transducer electrode faces the acoustic resonator, and the qubit couples across the gap through the AlN film.
+    data_location: Main text p. 4 and 5, Fig. 1a,b caption
+  fabrication:
+    data_location: Supplementary Information Sec. 1, main text p. 4, Fig. 1a, Acknowledgements
+    facility: Yale SEAS cleanroom, Yale West Campus Cleanroom and YINQE (named in Acknowledgements)
+    substrate:
+      material: sapphire
+    base_film:
+      material: Al
+      details: Metal of the qubit chip shown in the Fig. 1a schematic.
+    junction:
+      method: dolan
+      lithography: ebeam
+      details: Standard e-beam lithography and Dolan bridge process following ref. 1 of the supplement (Wang et al. 2015). No
+        parameters are given.
+    packaging:
+      enclosure: Flip-chip stack held by small drops of GE varnish. The measurement enclosure is not stated.
+      details: The chips are aligned with a home-built stage with a PDMS drop on a tungsten tip, using Al spacers on six nominally
+        identical edge resonators of the resonator chip and optionally interference rings. Measured spacer height is about 650
+        nm between the chips (the true gap may be larger).
+- id: D2
+  type: other
+  architecture: Plano-convex high-overtone bulk acoustic resonator, flip-chip on the qubit, phonon mode l1 with m = n = 0
+  substrate: sapphire
+  n_devices: 1
+  notes: Longitudinal mode number l1 is about 466, free spectral range 13.5 MHz. The closest observable higher order transverse mode is about 1 MHz away and about ten times less coupled (Fig. 2).
+    The mode frequency is read only from a figure axis, so it is not stored. Fig. 1a gives curved surface diameter 255 um, about 40 um mode waist, AlN
+    thickness 960 nm and sapphire about 500 um. Fitted sound velocities for the simulations are 11100 m/s longitudinal
+    and 8540 m/s transverse (Supplement Sec. 2).
+  fabrication:
+    data_location: Supplementary Information Sec. 1 and Fig. S1
+    substrate:
+      material: sapphire
+      thickness_um: 500
+      grade: double side polished 2 inch sapphire carrying 1 um of c-axis AlN, Kyma Technologies part H.AT.U.050.1000
+      details: Thickness is approximate, from Fig. 1a.
+    patterning:
+      etch: reactive_ion
+      details: Convex surfaces formed by reflowing AZP 4620 resist disks into hemispheres in AZ-EBR vapor (chuck at 55 C, beaker at
+        60 C, 2 to 3 hours), hard baked from 90 to 145 C over 15 minutes, then transferred into the wafer in an Oxford 100 RIE
+        and ICP etcher with Cl2/BCl3/Ar at 4/26/15 sccm, 8 mTorr, 70 W RF and 350 W ICP. Etch rates are about 200 nm/min for
+        resist, 60 nm/min for AlN and 20 nm/min for sapphire. The etch is stopped when the maximum AlN thickness is about half
+        of the acoustic wavelength.
+    post_treatment:
+      steps: [other]
+      details: Al spacers are added by photolithography, e-beam evaporation and liftoff, the wafer is diced, and each chip is
+        assembled with a qubit chip. The spacers are on the resonators at the chip edges.
+- id: D3
+  type: other
+  architecture: Other plano-convex HBAR devices of the same design
+  substrate: sapphire
+  notes: The paper states only that on other devices the phonon T1 reaches 113 +- 4 us, with no count and no device description.
+measurements:
+- device: D1
+  quantity: T1
+  value: 7
+  uncertainty: 1
+  unit: us
+  statistic: reported
+  data_location: Main text p. 6
+  notes: The T1 of the transmon in this device.
+- device: D1
+  quantity: P_excited
+  value: 4
+  unit: percent
+  statistic: min
+  data_location: Main text p. 6
+  notes: Lower end of the stated thermal excited-state range of the qubit, 4 to 8 percent.
+- device: D1
+  quantity: P_excited
+  value: 8
+  unit: percent
+  statistic: max
+  data_location: Main text p. 6
+  notes: Upper end of the stated thermal excited-state range of the qubit.
+- device: D1
+  quantity: P_excited
+  value: 2
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 6
+  notes: After a cooling swap with the l2 phonon mode.
+- device: D2
+  quantity: T1
+  value: 64
+  uncertainty: 2
+  unit: us
+  statistic: reported
+  data_location: Main text p. 6
+  notes: Phonon energy relaxation of the mode, using the swap protocol of the group's earlier work (ref. 3).
+- device: D2
+  quantity: T2R
+  value: 38
+  uncertainty: 2
+  unit: us
+  statistic: reported
+  data_location: Main text p. 6
+- device: D2
+  quantity: T2E
+  value: 45
+  uncertainty: 2
+  unit: us
+  statistic: reported
+  data_location: Main text p. 6
+- device: D3
+  quantity: T1
+  value: 113
+  uncertainty: 4
+  unit: us
+  statistic: best
+  data_location: Main text p. 6
+  notes: The longest phonon T1 the authors state, on other devices than the one studied.
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: The data behind the study, from the corresponding authors on reasonable request.
+  data_location: Data availability statement
+pending_figures:
+- {figure: Fig. 2a, what: Vacuum Rabi map versus qubit frequency over several free spectral ranges}
+- {figure: Fig. 2b, what: Fourier transform of the Rabi map giving the coupling strengths of the phonon modes}
+- {figure: Fig. 3d, what: Fock state populations for the prepared phonon states}
+- {figure: Fig. 4, what: Measured and reconstructed Wigner functions of the prepared phonon states}
+- {figure: Fig. S2c, what: Simulated coupling strengths of the transverse modes for a 1 um chip spacing}

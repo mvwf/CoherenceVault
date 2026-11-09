@@ -1,0 +1,233 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: vool2014non
+institution: Yale University
+key_variable: Quantum jumps of a fluxonium as a probe of quasiparticle number, with injected and vortex-trapped quasiparticles
+curation:
+  source_read: arXiv v2 PDF left in the scratch folder by the earlier worker (sha256 8b62b78f, 12 pages with supplement,
+    stamp arXiv:1406.1769v2; the lab library mount was not available), full text and Supplementary Material, Figs. 1 to
+    3 and supplementary page 1 rendered. Rechecked against the same PDF in intake labs resume 2 with pages 2, 3 and 7
+    rendered
+  source_version: arXiv:1406.1769v2
+  tier: B
+  curated_by: Claude (intake labs batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire
+  junction_method: bridge_free
+  freq_GHz_min: 0.665
+  freq_GHz_max: 0.665
+  n_devices: 1
+  notes: One fluxonium at the half-flux point, where it is insensitive to quasiparticle tunneling across the small junction
+    and maximally sensitive to quasiparticles in the 95-junction array, so that T1 is dominated by array quasiparticles.
+    Continuous readout at mean photon number 2.5 with 5 us resolution through a JPC. The paper gives no T1, T2 or Q as a
+    number, only the mean times between jumps in Figs. 3 and 4 and in text, intervals on the order of 1 ms in quiet periods
+    and under 100 us in noisy ones. At the chosen photon number the qubit lifetime is 25 percent shorter than unperturbed,
+    and quasiparticle density changes alter the lifetime by a factor of 5 (Supplement). Fitted time to quasiparticle steady
+    state after a generation pulse is 125 +/- 25 us, effective generation coefficient about 3e-4 per s, 1-F noise exponent
+    1.4 +/- 0.1 from 40 hours of data, measurement efficiency 0.21, roughly 0.2 quasiparticles per um3 in the array (no
+    vocabulary quantities, so left here).
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    readout: 3d_cavity
+    n_array_junctions: 95
+    readout_resonator: cavity_3d_unspecified
+    readout_coupling: other
+    readout_port: reflection
+    regime: Fluxonium biased at half flux
+    details: Small junction shunted by an array of 95 large junctions (Fig. 1a,b). The loop is inductively coupled to an
+      antenna (it shares junctions with it, Supplementary Fig. 1b), and the antenna pads couple to the cavity field, so the
+      qubit to cavity coupling is set to other. The antenna has 50 um pads about 1 mm apart and sits in a copper cavity (Figs. 1b, 2a). Readout is in reflection
+      through circulators, and the supplement mentions a second cavity port.
+    data_location: Fig. 1 and caption, Fig. 2a and caption, Supplement (Length scales, Choice of nbar)
+  fabrication:
+    data_location: Supplement (Length scales of the fluxonium qubit)
+    substrate:
+      material: sapphire
+      details: Stated only in the thermal estimate, with mass taken as 0.1 g and a 2.5 mm2 cross-section to the copper wall.
+    junction:
+      method: bridge_free
+      details: Bridge-free junction fabrication after the cited Lecocq et al. reference, with two aluminum layers 20 nm
+        and 30 nm thick. SEM images in Supplementary Fig. 1 carry scale markers of 1.1 um, 4 um, 750 nm, 500 nm and 150
+        nm for the array and small junction.
+    packaging:
+      enclosure: Copper cavity
+      enclosure_material: cu
+      details: Sapphire substrate in thermal contact with the copper cavity wall.
+measurements:
+- device: D1
+  quantity: f01
+  value: 665.0
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2, Fig. 2b caption
+  conditions:
+    flux_Phi0: 0.5
+- device: D1
+  quantity: EJ
+  value: 10.0
+  unit: GHz
+  statistic: reported
+  data_location: Fig. 1c
+  notes: Energy convention as in the cited fluxonium reference.
+- device: D1
+  quantity: EC
+  value: 3.6
+  unit: GHz
+  statistic: reported
+  data_location: Fig. 1c
+  notes: Energy convention as in the cited fluxonium reference.
+- device: D1
+  quantity: EL
+  value: 0.46
+  unit: GHz
+  statistic: reported
+  data_location: Fig. 1c
+  notes: Energy convention as in the cited fluxonium reference.
+- device: D1
+  quantity: P_excited
+  value: 33.0
+  unit: percent
+  statistic: single
+  data_location: Main text p. 2
+  conditions:
+    flux_Phi0: 0.5
+  notes: Relative excited-state population in the Fig. 2b quadrature histogram.
+- device: D1
+  quantity: T_eff
+  value: 45.0
+  unit: mK
+  statistic: single
+  data_location: Main text p. 2, Fig. 2b caption
+  conditions:
+    flux_Phi0: 0.5
+  notes: From the relative peak amplitudes of the Fig. 2b histogram.
+- device: D1
+  quantity: T_eff
+  value: 46.0
+  unit: mK
+  statistic: time_avg
+  data_location: Fig. 3e caption
+  conditions:
+    flux_Phi0: 0.5
+  notes: Average polarization over the several-minute record of Fig. 3c to e.
+- device: D1
+  quantity: T_eff
+  value: 49.0
+  unit: mK
+  statistic: single
+  data_location: Main text p. 3
+  conditions:
+    flux_Phi0: 0.5
+  notes: The two 1 s records of Fig. 3a,b, which share the same polarization.
+- device: D1
+  quantity: x_qp
+  value: 4.0e-08
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Main text p. 4, Supplement (General model for xqp)
+  uncertainty: 1.0e-08
+  conditions:
+    flux_Phi0: 0.5
+  notes: Steady-state relative quasiparticle density in the junction array, from fits to lifetime recovery after a generation
+    pulse. The authors say to read this as an upper bound because other decay channels may contribute.
+- device: D1
+  quantity: n_qp
+  value: 1.0
+  unit: '1'
+  statistic: min
+  data_location: Main text p. 4, Supplement (General model for xqp)
+  conditions:
+    flux_Phi0: 0.5
+  notes: Lower end of the stated 1 to 2 quasiparticles in the whole array, corresponding to the fitted steady-state density.
+- device: D1
+  quantity: n_qp
+  value: 2.0
+  unit: '1'
+  statistic: max
+  data_location: Main text p. 4, Supplement (General model for xqp)
+  conditions:
+    flux_Phi0: 0.5
+  notes: Upper end of the stated 1 to 2 quasiparticles in the whole array.
+- device: D1
+  quantity: chi
+  value: 1.0
+  unit: MHz
+  statistic: reported
+  data_location: Supplement (Choice of nbar and measurement time)
+  notes: Dispersive shift chi/2pi. The paper gives no Hamiltonian, the signal formula in the same section puts chi against
+    kappa/2 in the half-shift convention, so stored as chi.
+- device: D1
+  quantity: kappa
+  value: 4.7
+  unit: MHz
+  statistic: reported
+  data_location: Supplement (Choice of nbar and measurement time)
+- device: D1
+  quantity: Ic
+  value: 280.0
+  unit: nA
+  statistic: reported
+  data_location: Supplement (Evaluation of temperature rise)
+  notes: Critical current of the antenna junctions used in the dissipated-power estimate.
+setups:
+- id: W1
+  devices:
+  - D1
+  data_location: Fig. 2a and caption
+  details: Only the HEMT stage (4 K) is stated. The JPC is drawn with signal, idler and pump ports and the readout tone
+    reaches the cavity through a circulator. The output runs through a circulator to the JPC, back through it, and on to
+    the HEMT, then to a room-temperature heterodyne interferometer.
+  lines:
+  - role: readout_input
+    label: readout drive
+    parts:
+    - stage: not_stated
+      part: circulator
+  - role: output
+    label: Output
+    details: The reflected signal passes the input circulator, then a second circulator that sends it into the JPC signal
+      port and takes the amplified signal back out toward the HEMT (Fig. 2a), so the second circulator is listed once.
+    parts:
+    - stage: not_stated
+      part: circulator
+    - stage: not_stated
+      part: circulator
+    - stage: not_stated
+      part: jpa
+      details: Josephson Parametric Converter, adds about a factor of 10 in signal-to-noise over the earlier setup.
+    - stage: 4K
+      part: hemt
+pending_figures:
+- figure: Fig. 2c
+  what: Example jump traces
+- figure: Fig. 3a,b
+  what: Histograms of tau p(tau), noisy and quiet records
+- figure: Fig. 3c
+  what: Mean time in ground and excited state vs time
+- figure: Fig. 3d
+  what: Deviation from Poisson statistics vs time
+- figure: Fig. 3e
+  what: Mean polarization vs time
+- figure: Fig. 4a,b,c
+  what: Mean time in the ground state vs time without pulses, with generation pulses, and after field cooling
+- figure: Fig. 4d
+  what: Mean time to e-to-g jump after a generation pulse, with inset of xqp vs steady-state time
+- figure: Fig. 4e
+  what: Effective temperature after generation pulse, with inset
+- figure: Supplementary Fig. 2
+  what: Two-tone spectroscopy vs flux
+- figure: Supplementary Fig. 3
+  what: 1-F vs mean ground-state time
+- figure: Supplementary Fig. 4
+  what: Mean time in the ground state over 40 hours and its power spectral density
+- figure: Supplementary Fig. 5
+  what: Histograms and 1-F with generation pulses and after field cooling
+- figure: Supplementary Fig. 6
+  what: Lifetime recovery and temperature after pulses of different lengths

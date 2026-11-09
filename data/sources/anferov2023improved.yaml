@@ -1,0 +1,404 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: anferov2023improved
+institution: University of Chicago, with Fermilab, Stanford and SLAC affiliations
+key_variable: Optically defined Nb/Al/AlOx/Al/Nb trilayer junctions with a sacrificial SiO2 spacer, spacer deposition process
+curation:
+  source_read: arXiv v2 full text and appendices (20 pages), arxiv_2306.05883v2.pdf downloaded from arxiv.org (sha256 12d44597),
+    Fig. 3, 4, 12 and 13 and Table I rendered and checked
+  source_version: arXiv:2306.05883v2
+  tier: B
+  curated_by: Claude (intake labs batch 10, checked and extended by intake labs resume 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire
+  junction_stack: Nb/Al/AlOx/Al/Nb
+  junction_method: trilayer
+  freq_GHz_min: 1
+  freq_GHz_max: 8
+  notes: All-niobium transmons with sidewall-spacer trilayer junctions (areas 0.16 to 1.1 um2), defined only by optical lithography, on chips with up to 6 qubits, five wafers
+    A to E in Fig. 3. Junctions use the PECVD-annealed low-Jc process. The frequency range is the stated 1 to 8 GHz regime. Qubit frequencies are drawn in Fig. 3 from about 1.4 to 7 GHz,
+    not tabulated, and the per-qubit data are figures only. Charge sensitivity limits dephasing below about 2 GHz. Effective junction quality factor about 1e5, roughly 100 times earlier
+    Nb/Al/AlOx qubits, with loss extrapolating as not limited by the junction at low participation (Fig. 3c, Appendix H). T1 falls mildly above 160 mK from environmental bath heating rather
+    than quasiparticles, and the authors say quasiparticle loss in the Nb junction would set in only near 1.1 K, unlike the Al qubit of Fig. 4 (that Al qubit is shown for comparison, its
+    device details are not given). The qubit measurement frequency of the T1 of 62.4 us is not stated. The Fig. 3 caption letters panels (a) to (e)
+    while the figure prints a, b and c with the decay traces as insets, so this record cites the printed panel letters (a T1, b T2* and T2, c Q vs
+    junction participation). Fig. 9c compares measured qubit frequencies with design junction area for two capacitor designs, chips labelled by wafer
+    and cooldown (A-2, B-1, B-2, C-1, D-1).
+  qubit:
+    junction_config: single_junction
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_feedline
+    purcell_filter: false
+    qubits_per_resonator: 1
+    details: Cross-shaped coplanar capacitor with rounded corners, both layers in the capacitor. Readout through a meandered quarter-wave CPW resonator, inductively coupled to a transmission
+      line, no Purcell filter, one line carries qubit and readout drives combined at room temperature (Fig. 12). Ground connection of the cross is not stated.
+    data_location: Appendix F and Fig. 12 (circuit fields)
+  fabrication:
+    data_location: Main text (Trilayer fabrication), Appendix A, Table I, Appendix B
+    facility: Pritzker Nanofabrication Facility, University of Chicago (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      preparation: [solvent_clean, piranha, in_situ_bake]
+      details: Ultrasonic toluene, acetone, methanol, isopropanol, DI water, piranha at 40 C for 2 min, DI rinse, stage bake above 200 C under vacuum for an hour in the Plassys system. Wafer described in the main text as annealed and chemically etched to remove surface damage. Ti gettering to lower load-lock pressure.
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      thickness_nm: 80
+      vendor_or_tool: Plassys MEB550S
+      details: Bottom Nb 80 nm at above 0.5 nm/s, substrate rotated. Rates above 0.6 nm/s are needed for high-purity film. Counter electrode 150 nm and wiring layer 160 nm of Nb are in the junction section. Pressure below 5e-8 mbar before deposition, 1e-8 mbar range during.
+    patterning:
+      lithography: laser_direct_write
+      etch: other
+      details: AZ MiR 703 on a Si handle wafer, Heidelberg MLA150 375 nm laser, AZ MIF 300 developer. Apex SLR ICP-RIE, trilayer patterned with chlorine (Etch 1, Cl2 30, BCl3 30, Ar 10 sccm, 5 mT, 400 W ICP and 50 W bias), spacer with fluorine (Etch 2), wiring and counter electrode with fluorine selective to Al (Etch 3, Ar 7, CHF3 20, SF6 40, O2 4 sccm, 5 mT, 400 W ICP and 60 W bias). Table I gives the etches.
+    junction:
+      stack: Nb/Al/AlOx/Al/Nb
+      method: trilayer
+      lithography: laser_direct_write
+      deposition: ebeam_evaporation
+      tool: Plassys MEB550S
+      ion_clean: true
+      oxidation: 15 percent O2 in Ar at a static 2 to 50 mbar for 1.5 to 40 min
+      details: 8 nm Al at 10 degrees, rotating, ion milled with a 400 V, 15 mA Ar beam for 10 s, oxidized, Ti gettering, 3 nm Al capping layer deposited vertically while rotating, 150 nm Nb counter electrode at above 0.5 nm/s, top Nb briefly oxidized at 3 mbar for 30 s. SiO2 spacer grown by PECVD (SiH4 and N2O, 100 W, 300 C chamber, about 15 min including chamber steps) or HDPCVD (SiH4, O2, Ar, 90 C on a handle wafer), etched to form the spacer, contact surface ion milled with a 400 V, 15 mA beam for 5 min, 160 nm Nb wiring at above 0.5 nm/s with oxidation at 3 mbar for 30 s. The qubits use PECVD junctions.
+    post_treatment:
+      steps: [oxygen_plasma, solvent_clean, other]
+      details: Mild 180 W room temperature oxygen plasma on the resist, resist dissolved in 80 C NMP with surfactants, protective resist and dicing into 7 mm chips, stripped in 80 C NMP, ultrasonic clean, then a 10 to 15 s spacer etch in ammonium fluoride with acetic acid (AlPAD Etch 639), DI quench and dry from isopropanol. Chips are packaged and cooled within a couple of hours of this etch.
+    packaging:
+      enclosure: Copper circuit board bolted to a copper post
+      magnetic_shield: true
+      details: Two layers of mu-metal around the mounted assembly. Oxford Triton 200.
+  sub_devices:
+  - {label: A, notes: Wafer A with majority wiring-layer ground plane}
+  - {label: B}
+  - {label: C}
+  - {label: D, notes: Wafer D with majority base-electrode ground plane}
+  - {label: E}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire
+  notes: Readout resonators without qubits made in the same process, wiring-layer versus base-electrode metal (Fig. 13b shows three wiring and three base resonators). Fig. 13c compares per-qubit Q1 with the single-photon Qi of its readout resonator, roughly one to one within a factor near 3, as figures only. Per-layer averages and TLS limits are stored. Simulated material loss numbers in Appendix H (dirty metal-substrate Q near 1.4e3, sapphire Q near 1.8e6, barrier oxide Q near 4.7e5, and an average DMS participation of 0.366 percent) depend on assumed oxide loss tangents and are not stored.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: inductive
+    port: hanger
+    details: Meandered quarter-wave CPW resonators on the same chip design as the readout resonators of the qubits, no Purcell filter. Made from the wiring layer or from the base electrode.
+    data_location: Appendix F and Fig. 13 (circuit fields)
+  fabrication:
+    data_location: Appendix A and G, same process as D1
+    facility: Pritzker Nanofabrication Facility, University of Chicago (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      details: Wiring-layer resonators in the 160 nm Nb wiring, base-layer resonators in the 80 nm Nb bottom electrode. Deposited with the Plassys system as for D1.
+    patterning:
+      lithography: laser_direct_write
+      etch: other
+      details: As D1, Etch 1 for the base layer and Etch 3 for the wiring layer.
+  sub_devices:
+  - {label: wiring}
+  - {label: base}
+- id: D3
+  type: josephson_junction
+  architecture: Trilayer test junctions
+  base_metal: Nb
+  substrate: c-plane sapphire
+  junction_stack: Nb/Al/AlOx/Al/Nb
+  junction_method: trilayer
+  notes: Unshunted test junctions and witness junctions from wafers made with the two spacer processes. PECVD spacer growth reduces Jc by about a factor of 50 (97.7 percent reduction, Appendix E) compared with HDPCVD, with annealing activating above 200 C. Grains in the wiring layer average 16.386 nm wide, RRR 4.45 at 0.9 nm/s. Film Tc 9.28 K and 2Delta/kB Tc of 3.61, Ic Rn product 1.5 mV, sub-gap resistance above 8 kOhm, no vocabulary quantity for these. After 5 months in air Jc rises about 4.5 percent for PECVD junctions and 33 percent for HDPCVD junctions (aging as a Jc change, not stored because Rn_change is defined on Rn). Fig. 10c plots the same aging as LJ/LJ(0) with means above 1 (1.0447 PECVD, 1.3312 HDPCVD), which would be a Jc decrease, so the sign of the stated Jc increase is unclear. Junction areas differ from design with a standard deviation of 13.53 percent, relative, so not stored as JJ_area_sd in nm2. A dimension reduction of about 160 nm is fitted after the spacer etch. Jc vs position on a 2 inch wafer is in Fig. 10a.
+  fabrication:
+    data_location: Main text and Appendices A, D, E
+    junction:
+      stack: Nb/Al/AlOx/Al/Nb
+      method: trilayer
+      lithography: laser_direct_write
+      deposition: ebeam_evaporation
+      details: Same trilayer process as D1, with PECVD or HDPCVD spacers, varying oxygen exposure to set Jc.
+  sub_devices:
+  - {label: r1c1, notes: 'Fig. 10a chip grid, row 1 (top) column 1 (left) of the 2 inch wafer'}
+  - {label: r1c2}
+  - {label: r1c3}
+  - {label: r1c4}
+  - {label: r2c1}
+  - {label: r2c2}
+  - {label: r2c3}
+  - {label: r2c4}
+  - {label: r3c1}
+  - {label: r3c2}
+  - {label: r3c3}
+  - {label: r3c4}
+  - {label: r4c1}
+  - {label: r4c2}
+  - {label: r4c3}
+  - {label: r4c4, notes: 'row 4 (bottom) column 4 (right), next to the wafer flat side as drawn'}
+measurements:
+- device: D1
+  quantity: T1
+  value: 62.4
+  unit: us
+  statistic: best
+  data_location: Main text (Microwave qubits), Fig. 3a
+  notes: Best device average T1. The inset trace in Fig. 3a reads 62.46 us, stored separately as a single fit. Temperature is the 45 to 95 mK base range.
+- device: D1
+  quantity: T1
+  value: 62.46
+  unit: us
+  statistic: single
+  data_location: Fig. 3a inset
+  notes: One excited-state decay trace printed in the inset of Fig. 3a, presumably of the best device (not stated).
+- device: D1
+  quantity: Q
+  value: 2.57e+5
+  unit: '1'
+  statistic: mean
+  data_location: Main text (Introduction), Fig. 3 caption
+  notes: Overall mean Q1 of all measured qubits, with some wafer-to-wafer variation.
+- device: D1
+  quantity: T2R
+  value: 6.643
+  unit: us
+  statistic: mean
+  data_location: Fig. 3 caption
+  notes: Average Ramsey T2* over qubits.
+- device: D1
+  quantity: T2E
+  value: 12.916
+  unit: us
+  statistic: mean
+  data_location: Fig. 3 caption
+  conditions: {n_pulses: 1}
+  notes: Average Hahn echo T2 over qubits.
+- device: D1
+  quantity: T2E
+  value: 35.41
+  unit: us
+  statistic: single
+  data_location: Fig. 3b inset
+  conditions: {n_pulses: 1}
+  notes: One trace printed in the inset of Fig. 3b, labelled T2 (Hahn echo) in the panel. Whether it is the largest of the series is not stated.
+- device: D1
+  quantity: anharmonicity
+  value: 140
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text (Microwave qubits)
+  notes: Magnitude stated as around 140 MHz, sign not given.
+- device: D1
+  quantity: g_qr
+  value: 30
+  unit: MHz
+  statistic: min
+  data_location: Main text (Microwave qubits)
+  notes: Lower end of the stated bare coupling range 30 to 60 MHz.
+- device: D1
+  quantity: g_qr
+  value: 60
+  unit: MHz
+  statistic: max
+  data_location: Main text (Microwave qubits)
+- device: D2
+  quantity: Qi_SP
+  value: 2.6e+5
+  unit: '1'
+  statistic: mean
+  labels: [base]
+  data_location: Appendix H
+  conditions: {photon_number: 1}
+  notes: Average single-photon Qi of base-layer bare resonators.
+- device: D2
+  quantity: Qi_SP
+  value: 1.04e+6
+  unit: '1'
+  statistic: mean
+  labels: [wiring]
+  data_location: Appendix H
+  conditions: {photon_number: 1}
+  notes: Average single-photon Qi of wiring-layer bare resonators.
+- device: D2
+  quantity: Q_TLS0
+  value: 9.0e+5
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  labels: [wiring]
+  data_location: Appendix G
+  notes: Stated TLS-limited Q of the wiring layer after reducing fluorocarbon formation.
+- device: D2
+  quantity: Q_TLS0
+  value: 2.0e+5
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  labels: [base]
+  data_location: Appendix G
+  notes: Stated TLS loss limit of the base layer, written as a device limit of approximately 2e5.
+- device: D2
+  quantity: Qc
+  value: 2.6e+5
+  unit: '1'
+  statistic: single
+  data_location: Fig. 13 caption
+  notes: Coupling Q (Qe) of the readout resonator of Fig. 13a with no qubit present. Its layer is not stated.
+- device: D2
+  quantity: kappa
+  value: 46
+  unit: kHz
+  statistic: single
+  data_location: Fig. 13a inset
+  conditions: {photon_number: 0.96}
+  notes: Linewidth marked on the transmission dip of the Fig. 13a resonator, at an average photon number of about 0.96. Read as the total linewidth.
+- device: D2
+  quantity: f_res
+  value: 6.373
+  unit: GHz
+  statistic: single
+  data_location: Fig. 13a inset
+  notes: Frequency printed under the inset trace of the Fig. 13a resonator.
+- device: D3
+  quantity: Ic
+  value: 38
+  unit: uA
+  statistic: single
+  data_location: Fig. 2 caption
+  conditions: {temperature_mK: 860}
+  notes: Unshunted junction.
+- device: D3
+  quantity: gap_voltage
+  value: 2.89
+  unit: mV
+  statistic: single
+  data_location: Fig. 2 caption
+  conditions: {temperature_mK: 860}
+  notes: Stated as an energy gap 2 Delta of 2.89 meV, read here as the equivalent sum gap voltage.
+- device: D3
+  quantity: Rn
+  value: 39
+  unit: Ohm
+  statistic: single
+  data_location: Fig. 2 caption
+  conditions: {temperature_mK: 860}
+  notes: Asymptotic normal-state resistance from a linear fit above 4 mV.
+- device: D3
+  quantity: Jc
+  value: 2088
+  unit: A/cm2
+  statistic: reported
+  data_location: Fig. 10 caption
+  notes: Nominal critical current density of the 2 inch wafer of Fig. 10a, printed as 2.088 kA/cm2 (converted for the vocabulary unit).
+- device: D1
+  quantity: C_sigma
+  value: 120
+  unit: fF
+  statistic: min
+  data_location: Fig. 9 caption
+  notes: Designed qubit capacitance of the smaller of the two capacitor designs used for the expected frequency curves.
+- device: D1
+  quantity: C_sigma
+  value: 160
+  unit: fF
+  statistic: max
+  data_location: Fig. 9 caption
+  notes: Designed qubit capacitance of the larger of the two capacitor designs.
+- device: D3
+  quantity: Jc
+  value: 3000
+  unit: A/cm2
+  statistic: typical
+  qualifier: '~'
+  data_location: Appendix E
+  notes: Initial Jc of the finished low-temperature HDPCVD junctions used for the anneal study, printed as about 3 kA/cm2 (converted to the vocabulary unit).
+- device: D3
+  quantity: Rn_RSD
+  value: 5
+  unit: percent
+  statistic: min
+  data_location: Appendix D
+  notes: Lower end of the stated 5 to 10 percent junction resistance spread for a given area.
+- device: D3
+  quantity: Rn_RSD
+  value: 10
+  unit: percent
+  statistic: max
+  data_location: Appendix D
+  notes: Upper end of the stated range.
+series:
+- id: S1
+  device: D3
+  kind: per_device
+  quantity: Jc
+  unit: A/cm2
+  statistic: mean
+  columns: [label, value]
+  points:
+  - [r1c1, 1500]
+  - [r1c2, 2140]
+  - [r1c3, 2010]
+  - [r1c4, 1400]
+  - [r2c1, 2090]
+  - [r2c2, 2110]
+  - [r2c3, 2260]
+  - [r2c4, 2180]
+  - [r3c1, 2160]
+  - [r3c2, 1890]
+  - [r3c3, 1930]
+  - [r3c4, 2060]
+  - [r4c1, 1800]
+  - [r4c2, 1760]
+  - [r4c3, 2060]
+  - [r4c4, 1740]
+  method: table
+  data_location: Fig. 10a
+  notes: Average junction Jc on each chip, printed in kA/cm2 in the colored cells of the wafer map of Fig. 10a and converted to A/cm2
+    (factor 1000). Labels give the cell position in the printed grid (row from top, column from left). Spacer process of this wafer not
+    stated. Nominal value 2.088 kA/cm2 (stored as a measurement).
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Oxford Triton 200
+  shielding: [mu_metal, ir_shield]
+  data_location: Appendix F, Fig. 12
+  details: Mixing chamber minimum temperature ranged from 45 to 95 mK. Two layers of Mu-metal, Eccosorb CR-110 filter, and 60 dB of cryogenic attenuation. Qubit and readout drives combined at room temperature into one line with a DC block. Output through a NbTi coax. RFSoC ZCU111 based pulse generation (Quantum Instrument Control Kit), Minicircuits room-temperature amplifiers and heterodyne filters drawn in the figure.
+  lines:
+  - role: input
+    label: Input
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20, details: Bulkhead attenuator at the shield}
+    - {stage: sample, part: ir_filter, model: Eccosorb CR-110}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator, count: 2, model: LNF-C4_8A, details: 'Dual junction isolator, drawn as two circulators with LNF-TERM 4-12A loads'}
+    - {stage: 4K, part: hemt, gain_dB: 40, model: LNF-LNC48C}
+pending_figures:
+- {figure: Fig. 3a, what: Per-qubit T1 vs frequency by wafer (about 30 qubits)}
+- {figure: Fig. 3b, what: Per-qubit T2* and T2 vs frequency by wafer}
+- {figure: Fig. 3c, what: Qubit quality factor vs junction participation for this work and literature}
+- {figure: Fig. 4, what: Q1 vs temperature for qubits B2, B3, B4 and D2 and an Al qubit from 40 mK to 3 K}
+- {figure: Fig. 2b, what: Jc vs oxygen exposure for two spacer processes}
+- {figure: Fig. 13a, what: Qi vs photon number of a resonator with no qubit}
+- {figure: Fig. 13b, what: Qi at about 1e4 photons vs temperature for wiring and base resonators}
+- {figure: Fig. 13c, what: Q1 vs readout resonator Qi per qubit}
+- {figure: Fig. 5, what: Nb film Tc, RRR, kinetic inductance and London depth vs deposition rate, and junction-chain resistance vs temperature}
+- {figure: Fig. 9, what: Junction Rn and LJ vs junction area before and after the spacer etch, and qubit frequency vs design junction area}
+- {figure: Fig. 10b, what: Histogram of measured over expected junction area (printed mean 1.0340, sd 0.1353)}
+- {figure: Fig. 10c, what: Histograms of the 5-month change LJ/LJ(0) for PECVD (mean 1.0447, sd 0.0521) and HDPCVD (mean 1.3312, sd 0.1217) junctions}
+- {figure: Fig. 11, what: Jc/Jc0 of HDPCVD junctions vs 5 min anneal temperature and vs anneal time at 300 C}

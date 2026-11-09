@@ -1,0 +1,243 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: hazra2024benchmarking
+institution: Yale University
+key_variable: Readout-induced leakage of an intrinsically Purcell-protected two-mode transmon (dimon) against readout speed
+  and photon number
+curation:
+  source_read: arXiv v2 PDF downloaded from arxiv.org (sha256 d499bbca, 21 pages, stamp arXiv:2407.10934v2), main text and
+    supplemental material, Fig. S6 rendered
+  source_version: arXiv:2407.10934v2
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: HEM sapphire
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge_free
+  freq_GHz_min: 4.633
+  freq_GHz_max: 6.271
+  n_devices: 1
+  sub_devices:
+  - label: qubit
+    attributes: {mode_freq_GHz: 6.271}
+    notes: Quadrupolar mode with no linear coupling to the readout cavity, used as the qubit
+  - label: mediator
+    attributes: {mode_freq_GHz: 4.633}
+    notes: Dipolar mode that couples linearly to the readout cavity and mediates the qubit dispersive shift
+  notes: One dimon, a symmetric circuit of two Josephson junctions and three capacitors whose two normal modes are a qubit
+    and a mediator; the two modes are the sub-devices. The qubit-mediator cross-Kerr is -272 MHz (no vocabulary quantity
+    for an intra-device cross-Kerr). The headline result is the readout-induced leakage per readout, measured by a
+    randomized repeated-readout sequence (Table I) for four readout pulses of 240, 160, 120 and 100 ns at steady-state
+    photon numbers 1.2, 2.8, 4.9 and 7.6. Leakage per readout rises from 0.12% to 0.48%, 2.14% and 7.76%, while the binary
+    readout fidelity stays at 99.63, 99.63, 99.61 and 99.54% and the repeatability at 99.12, 99.11, 99.04 and 99.01%.
+    These have no vocabulary quantity (readout_error is the assignment error, not this fidelity) and are kept here. The
+    mediator dispersive shift was measured in a different cooldown with the same setup. Measurement efficiency of the
+    output chain 0.79 +- 0.18.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: other
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_coupling: capacitive
+    readout_port: reflection
+    purcell_filter: true
+    purcell_filter_type: bandpass_other
+    drive_line: dedicated
+    regime: Two-mode dimon, qubit mode intrinsically Purcell protected by symmetry
+    details: Two junctions and three capacitor pads placed symmetrically at the centre of a rectangular 3D readout cavity,
+      which is aperture-coupled to a waveguide filter mode that emits into the strongly coupled port. The qubit mode couples
+      to the cavity only through its cross-Kerr with the mediator. Readout in reflection from the strongly coupled port, qubit
+      drive through a weakly coupled port. Originally proposed as a tunable coupling qubit with two SQUIDs, here with single
+      junctions.
+    data_location: Supplement Sec. I and Fig. S1, Sec. III, Fig. S6
+  fabrication:
+    data_location: Supplement Sec. II A (Device details), Sec. III
+    substrate:
+      material: sapphire
+      grade: Heat Exchanger Method (HEM)
+    base_film:
+      material: Al
+      details: Thin-film aluminum capacitor pads.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+    packaging:
+      enclosure: Rectangular readout cavity and waveguide filter of 6061 aluminum alloy, in a carbon-black-lined copper cylinder
+        inside a light-tight Cryoperm shield
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+measurements:
+- device: D1
+  quantity: f_readout
+  value: 7.515
+  unit: GHz
+  statistic: single
+  data_location: Supplement Sec. II A
+  notes: Dressed readout cavity frequency with the dimon in its ground state.
+- device: D1
+  quantity: kappa_ext
+  value: 11.6
+  unit: MHz
+  statistic: fit_parameter
+  uncertainty: 1.4
+  data_location: Main text p. 3, Supplement Sec. III
+  notes: From a circle fit of a low-power reflection measurement.
+- device: D1
+  quantity: P_excited
+  value: 0.26
+  unit: percent
+  statistic: single
+  labels: [qubit]
+  data_location: Supplement Sec. II B
+  notes: Thermal population of the first excited qubit-mode state from VNA phase-space histograms.
+- device: D1
+  quantity: P_excited
+  value: 1.30
+  unit: percent
+  statistic: single
+  labels: [mediator]
+  data_location: Supplement Sec. II B
+- device: D1
+  quantity: T_eff
+  value: 51
+  unit: mK
+  statistic: reported
+  data_location: Supplement Sec. II B
+  notes: Device temperature consistent with the higher-state populations.
+- device: D1
+  quantity: T1_purcell
+  value: 2.6
+  unit: s
+  statistic: reported
+  labels: [qubit]
+  data_location: Supplement Sec. II D
+  notes: Purcell limit of the qubit mode through the strongly coupled port, estimated from the mediator's measured Purcell
+    time and a Rabi-rate comparison. Through the weakly coupled port the estimate is 0.4 s.
+- device: D1
+  quantity: T1_purcell
+  value: 0.34
+  unit: ms
+  statistic: fit_parameter
+  labels: [mediator]
+  data_location: Supplement Sec. II D, Fig. S5a
+  notes: Purcell decay time of the mediator mode from direct emission spectroscopy.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[qubit, 6.271], [mediator, 4.633]]
+  method: table
+  data_location: Supplement Table S1
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: GHz
+  columns: [label, value]
+  points: [[qubit, -0.183], [mediator, -0.101]]
+  method: table
+  data_location: Supplement Table S1
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  columns: [label, value]
+  points: [[qubit, -6.4], [mediator, -8.5]]
+  method: table
+  data_location: Supplement Table S1
+  notes: The main text calls 6.4 MHz the total qubit-state-dependent dispersive shift of the readout cavity, so it is stored
+    as two_chi. The mediator value was measured in a different cooldown.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [[qubit, 50], [mediator, 71]]
+  method: table
+  data_location: Supplement Table S1
+  conditions: {temperature_mK: 28}
+  notes: Base temperature of the fridge is stated as 28 mK.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points: [[qubit, 36], [mediator, 18]]
+  method: table
+  data_location: Supplement Table S1
+  conditions: {temperature_mK: 28}
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value]
+  points: [[qubit, 42], [mediator, 61]]
+  method: table
+  data_location: Supplement Table S1
+  conditions: {temperature_mK: 28}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Oxford Triton
+  base_temperature_mK: 28
+  shielding: [cryoperm, light_tight, ir_shield]
+  data_location: Supplement Sec. III, Fig. S6
+  details: Plates drawn as 300 K, 4 K, 1 K and 25 mK; 1 K is stored as still and 25 mK as mxc. The readout input passes the
+    first circulator of the chain and reaches the strongly coupled port through a HERD filter; the reflected signal returns
+    through the same filter and circulators to the SNAIL parametric amplifier (26 dB, phase-sensitive) in reflection. The
+    circulators are a low-loss triple-junction array with about 0.5 dB total insertion loss. The SPA is flux-biased by a
+    coil and pumped through its own line.
+  lines:
+  - role: drive
+    label: drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter at the weakly coupled port inside the shield}
+  - role: readout_input
+    label: readout
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator, model: 4-12 GHz}
+    - {stage: sample, part: ir_filter, details: HERD high-energy radiation drain filter at the strongly coupled port}
+  - role: output
+    label: output
+    parts:
+    - {stage: sample, part: ir_filter, details: HERD filter shared with the readout input}
+    - {stage: mxc, part: circulator, count: 3, model: 4-12 GHz, details: Triple-junction array leading to the SPA}
+    - {stage: mxc, part: jpa, gain_dB: 26, details: SNAIL parametric amplifier}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: circulator, count: 3, model: 4-12 GHz, details: Each terminated in 50 Ohm and used as isolators}
+    - {stage: 4K, part: hemt, gain_dB: 40, details: Superconducting cable from the mixing chamber to the HEMT}
+  - role: pump
+    label: SPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: mxc, part: attenuator, dB: 13}
+pending_figures:
+- {figure: Fig. 3a, what: Readout assignment error against integration time and steady-state photon number}
+- {figure: Fig. 4g, what: Mean success probability against readout cycle index for four readout pulses (leakage fits)}
+- {figure: Fig. S2 and Fig. S3, what: 'Simulated Purcell T1 against junction asymmetry, dispersive shift and qubit frequency'}
+- {figure: Fig. S7b, what: Readout SNR against integration time (efficiency fit)}

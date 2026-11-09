@@ -1,0 +1,209 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: dicarlo2009demonstration
+institution: Yale University
+key_variable: Two-transmon cavity-bus processor with on-chip flux-bias lines, flux-pulsed conditional phase gate and algorithms
+curation:
+  source_read: arXiv v2 full text with Methods and the supplement in the same file (9 pages), downloaded from arxiv.org, Fig. 1 and Supplementary Fig. S2 rendered
+  source_version: arXiv:0903.2030v2
+  tier: B
+  curated_by: Claude (intake labs batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: R-plane corundum (alpha-Al2O3)
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation
+  n_devices: 2
+  notes: Two flux-tunable transmons QL and QR in a coplanar waveguide cavity bus, on a 2 mm by 7 mm chip with four ports.
+    Point I is the sweet spot of both qubits and is used for preparation, single-qubit rotations and measurement.
+    The paper gives no number for the point I frequencies, which appear only in Fig. 1b. A cavity-mediated interaction of
+    160 MHz between the 11 and 02 levels drives the conditional phase gate (no vocabulary quantity). Bell-state
+    fidelities, Grover and Deutsch-Jozsa fidelities are state or algorithm metrics and have no vocabulary quantity, so
+    they are not stored.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: on_chip_line
+    qubits_per_resonator: 2
+    coupler: bus_resonator
+    details: Coplanar waveguide cavity bus with two transmons (interdigitated capacitors and split junctions, insets of
+      Fig. 1a) and two coplanar flux-bias lines shorted next to each qubit, bandwidth dc to 2 GHz. Qubit drives enter
+      through the cavity input port and the homodyne voltage is measured at the output port. The kind of qubit-cavity
+      and cavity-feedline coupling is not stated.
+    data_location: Main text p. 1, Fig. 1a and caption, Methods (Device fabrication)
+  fabrication:
+    data_location: Methods (Device fabrication), Supplementary Fig. S2
+    substrate:
+      material: sapphire
+      orientation: R-plane
+      thickness_um: 430
+      details: Epi-polished surface of an R-plane corundum wafer, 2 inch diameter.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 180
+    patterning:
+      etch: dry_fluorine
+      details: Cavity and flux-bias lines patterned by optical lithography (tool not named, so the lithography field is
+        left out) and fluorine-based reactive ion etching of the Nb.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      oxidation: 15 percent O2 in Ar at 15 Torr for 12 min between the two Al layers
+      details: Transmons patterned on individual chips by electron-beam lithography, double-angle evaporation of Al
+        (20 and 90 nm) with intermediate oxidation, and lift-off. The evaporation source is not stated.
+    packaging:
+      magnetic_shield: true
+      wirebonded: true
+      details: Two layers of Cryoperm around the sample. On-chip wirebonds across the ground planes and microwave
+        engineering of the sample holder were needed to suppress spurious modes, with Sonnet simulations as a guide.
+  sub_devices:
+  - label: QL
+    notes: Left qubit, EC/h 317 MHz, EJmax/h 28.48 GHz, g/2pi 199 MHz.
+  - label: QR
+    notes: Right qubit, EC/h 297 MHz, EJmax/h 42.34 GHz, g/2pi 183 MHz.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: 3He-4He dilution refrigerator
+  base_temperature_mK: 13
+  shielding: [cryoperm]
+  data_location: Supplementary Fig. S2b, Methods (Device fabrication)
+  details: Stages are read from the dashed plate lines of Fig. S2b (room temperature, 4 K, 13 mK). The room-temperature
+    electronics of panel a are not listed here. The output chain has about 100 dB gain in the 4 to 8 GHz range.
+  lines:
+  - role: input
+    label: cavity in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 30}
+    - {stage: mxc, part: attenuator, dB: 30}
+  - role: flux
+    label: left and right flux bias
+    count: 2
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 20}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLFX-1050}
+    - {stage: mxc, part: other, details: Lossy microstrip filter}
+  - role: output
+    label: cavity out
+    parts:
+    - {stage: mxc, part: isolator, count: 2, model: Pamtech CWJ1019, details: Drawn as circulators with one port terminated}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, count: 2, model: Miteq AFS3}
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.3
+  unit: us
+  statistic: single
+  data_location: Main text p. 2 (point I paragraph)
+  labels: [QL]
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 13}
+  notes: Relaxation time at point I, the flux sweet spot of both qubits.
+- device: D1
+  quantity: T1
+  value: 0.8
+  unit: us
+  statistic: single
+  data_location: Main text p. 2 (point I paragraph)
+  labels: [QR]
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 13}
+  notes: Relaxation time at point I.
+- device: D1
+  quantity: T2R
+  value: 1.8
+  unit: us
+  statistic: single
+  data_location: Main text p. 2 (point I paragraph)
+  labels: [QL]
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 13}
+  notes: Dephasing time written T2*, protocol not described further.
+- device: D1
+  quantity: T2R
+  value: 1.2
+  unit: us
+  statistic: single
+  data_location: Main text p. 2 (point I paragraph)
+  labels: [QR]
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 13}
+  notes: Dephasing time written T2*.
+- device: D1
+  quantity: f_readout
+  value: 6.902
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Methods (cQED Theory)
+  notes: Bare cavity frequency from the simultaneous fit of the spectra.
+- device: D1
+  quantity: kappa
+  value: 1
+  unit: MHz
+  statistic: reported
+  data_location: Methods (cQED Theory)
+- device: D1
+  quantity: zz
+  value: 1.2
+  unit: MHz
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 3 and Fig. 2c caption
+  labels: [QL, QR]
+  notes: Residual zeta/2pi at point I from the time-domain method, with zeta defined as f01 + f10 - f11, in the sign
+    convention of the paper.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: MHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [QL, 317]
+  - [QR, 297]
+  method: text
+  data_location: Methods (cQED Theory)
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [QL, 28.48]
+  - [QR, 42.34]
+  method: text
+  data_location: Methods (cQED Theory)
+  notes: Maximum Josephson energy EJmax/h from the fit.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [QL, 199]
+  - [QR, 183]
+  method: text
+  data_location: Methods (cQED Theory)
+  notes: Bare qubit-cavity coupling of the generalized Tavis-Cummings Hamiltonian.
+pending_figures:
+- figure: 'Fig. 1b'
+  what: 'Cavity transmission and qubit spectroscopy versus flux-bias voltage VR, including the operating points I to IV'
+- figure: 'Fig. 2a,b'
+  what: 'Two-excitation spectroscopy versus VR through the 11 to 02 avoided crossing'
+- figure: 'Fig. 2c'
+  what: 'zeta/2pi versus VR from spectroscopy and time-domain data with theory'

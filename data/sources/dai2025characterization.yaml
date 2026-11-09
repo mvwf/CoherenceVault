@@ -1,0 +1,131 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: dai2025characterization
+institution: Yale University
+key_variable: Pump-probe spectroscopy of drive-induced unwanted state transitions of a 3D fixed-frequency transmon over a 2.8
+  to 11.8 GHz drive range
+curation:
+  source_read: arXiv v3 PDF downloaded from arxiv.org (sha256 9f840751, 27 pages, stamp arXiv:2506.24070v3), main text and
+    appendices A to F
+  source_version: arXiv:2506.24070v3
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  freq_GHz_min: 4.5285
+  freq_GHz_max: 4.5285
+  n_devices: 1
+  notes: Fixed-frequency transmon in a 3D rectangular waveguide cavity, the second qubit-cavity system of the group's
+    multiplexed readout setup (their Ref. 94), sharing its broadband SNAIL amplifier. The paper maps transitions caused by a
+    1 us stimulation drive against drive frequency and AC Stark shift and sorts them into inelastic scattering with TLS,
+    intrinsic multi-photon resonances, and resonances with spurious modes (cavity TE103 near 15.07 GHz, a package mode near
+    28 GHz) or with TLS, including one TLS switching between 8.17 and 8.185 GHz. A TLS near the qubit has a fitted decay
+    rate of 100 per us and coupling 1.6 per us (not stored, TLS). Measured transmon levels up to the fifth are in Table A1
+    (4528.52, 8872.74, 13016.8, 16939.9 and 20613 MHz above ground), with no vocabulary quantity for higher levels. The
+    fit with the readout mode included gives EJ 16.40 GHz, EC 0.1695 GHz, g 0.153 GHz and a bare resonator frequency
+    9.029 GHz. Readout uses a 500 ns pulse integrated for 600 ns, resolving states up to the fourth excited one.
+  qubit:
+    tunability: fixed_frequency
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    details: The TE101 mode of the rectangular cavity is the readout mode. A strongly coupled port is used for reflection
+      readout and sets the 7.20 MHz linewidth; a weakly coupled second port couples capacitively straight to the transmon
+      and carries the strong spectroscopy drive. The dispersive shift is about a sixth of the linewidth so that several
+      transmon states can be resolved in one shot.
+    data_location: Main text Sec. II, Appendix A
+  fabrication:
+    data_location: Appendix A
+    notes: The paper gives no materials or fabrication details for the transmon or cavity.
+measurements:
+- device: D1
+  quantity: f01
+  value: 4.5285
+  unit: GHz
+  statistic: single
+  data_location: Main text Sec. II, Table A1
+- device: D1
+  quantity: anharmonicity
+  value: -184.2
+  unit: MHz
+  statistic: single
+  data_location: Main text Sec. II
+- device: D1
+  quantity: f_readout
+  value: 9.0342
+  unit: GHz
+  statistic: single
+  data_location: Main text Sec. II
+- device: D1
+  quantity: kappa
+  value: 7.20
+  unit: MHz
+  statistic: single
+  data_location: Main text Sec. II, Appendix A
+- device: D1
+  quantity: two_chi
+  value: -1.23
+  unit: MHz
+  statistic: single
+  data_location: Main text Sec. II, Fig. A1 caption
+  notes: Called the qubit-state dispersive shift of the resonator, and in Fig. A1 the total dispersive shift with a ratio to
+    kappa of about 1/6, so it is the full g-e shift.
+- device: D1
+  quantity: T1
+  value: 85
+  unit: us
+  statistic: time_avg
+  qualifier: '~'
+  data_location: Appendix A
+  notes: Average relaxation time measured during the experiment.
+- device: D1
+  quantity: T2E
+  value: 135
+  unit: us
+  statistic: time_avg
+  qualifier: '~'
+  data_location: Appendix A
+- device: D1
+  quantity: P_excited
+  value: 1.6
+  unit: percent
+  statistic: single
+  data_location: Appendix A
+  notes: Total thermal population of all transmon excited states.
+- device: D1
+  quantity: EJ
+  value: 16.2856
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table A1 caption
+  notes: Fit of the measured levels to a bare cosine transmon model; with the readout mode included the fit gives 16.40 GHz.
+- device: D1
+  quantity: EC
+  value: 0.17013
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table A1 caption
+  notes: Transmon-only fit; 0.1695 GHz with the readout mode included.
+setups:
+- id: W1
+  devices: [D1]
+  data_location: Appendix A
+  details: Only the drive line is described here. The readout line, its non-reciprocal components and the broadband SNAIL
+    amplifier are described in Appendix D of the group's multiplexed-readout paper (their Ref. 94), not in this paper. The
+    room-temperature drive chain changes amplifiers and band-pass filters by frequency window.
+  lines:
+  - role: drive
+    label: weak port drive
+    details: Attenuation reduced compared with a usual drive line so the transmon can be driven strongly from 2.8 to 11.8 GHz.
+    parts:
+    - {stage: mxc, part: attenuator, dB: 20}
+pending_figures:
+- {figure: Fig. 2, what: Transition maps from states 0 and 1 against drive frequency and normalized AC Stark shift}
+- {figure: Fig. 3, what: TLS-assisted transition probability against Stark shift with drift and switching over time}
+- {figure: Figs. 4 to 8, what: 'Multi-photon, spurious-mode and switching-TLS resonances against drive power and frequency with Floquet simulation'}
+- {figure: Fig. A7 to Fig. A9, what: 'Time dynamics of TLS exchange, a multi-photon excitation and switching-mode transitions'}

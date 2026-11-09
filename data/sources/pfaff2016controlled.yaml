@@ -1,0 +1,255 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: pfaff2016controlled
+institution: Yale University
+key_variable: Pumped four-wave-mixing release of multiphoton states from a long-lived coaxial cavity memory into a traveling mode
+curation:
+  source_read: arXiv:1612.05238v1 PDF (sha d6919e6d), main text and Appendices A-C (18 pages), Table S1 and Fig. S1
+    rendered and checked, downloaded from arXiv (lab library not reachable). arXiv v1 is titled "Schroedinger's catapult",
+    the same work as the published title.
+  source_version: arXiv:1612.05238v1
+  tier: B
+  curated_by: Claude (intake pass, intake labs resume 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D (transmon on a sapphire chip in a tunnel next to a coaxial stub cavity)
+  substrate: sapphire
+  n_devices: 1
+  freq_GHz_min: 6.674
+  freq_GHz_max: 6.674
+  notes: Single-junction transmon on the same sapphire chip as the output stripline resonator, coupled capacitively to the
+    storage cavity and the output resonator. Its junction supplies the four-wave mixing that converts storage photons to
+    the output mode. The decay-time uncertainties in Table S1 are the typical fluctuations during a day. Thermal population
+    in equilibrium is about 8 percent in |e>, reduced to about 2 percent by measurement-based feedback cooling. A 2.5 us
+    readout pulse with about 5 photons separates g and e with fidelity above 0.99, but transmon decay lowers the assignment
+    of g to 0.96, not stored as a readout error because the paper gives fidelities per state rather than an error. The
+    headline conversion results (release in about 500 ns, on/off ratio near 1000, conversion inefficiency about 0.01,
+    detection efficiency 0.43 +- 0.04) are outside the coherence scope.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: stripline
+    readout_coupling: capacitive
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: readout_cavity_port
+    details: The transmon is read out dispersively through the half-wave stripline output resonator on its chip, which is
+      strongly coupled to an output pin (to the JPC) and weakly coupled to an input pin that also carries the qubit drive
+      and one of the pumps. The other pump and the cavity drive go in through a weak pin on the storage cavity.
+    data_location: Fig. 1b caption, Appendix A (Device description, Measurement of the transmon), Fig. S1
+  fabrication:
+    data_location: Appendix A (Device description)
+    substrate:
+      material: sapphire
+    packaging:
+      enclosure: Single package machined from 4N aluminum holding the coaxial stub cavity, with the chip inserted into a
+        tunnel and held by a clamp
+      enclosure_material: al
+    notes: Fabrication of the chip is not described. Facilities named in the acknowledgements are YINQE and the Yale SEAS
+      cleanroom.
+- id: D2
+  type: cavity_3d
+  architecture: 3D coaxial stub cavity, storage memory
+  base_metal: Al (4N)
+  n_devices: 1
+  freq_GHz_min: 4.073
+  freq_GHz_max: 4.073
+  notes: Storage mode, the fundamental of a coaxial stub cavity. Equilibrium thermal photon number about 0.1, below 0.01
+    after feedback cooling. With pumps the decay can be raised from 1/0.45 ms to about 1/0.5 us.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: other
+    details: Coaxial stub cavity in the aluminum package, driven through a strongly undercoupled input pin and no output
+      port of its own. Kind taken from the coaxial stub design of ref. 16.
+    data_location: Fig. 1b caption, Appendix A (Device description), Fig. S1b
+  fabrication:
+    data_location: Appendix A (Device description)
+    base_film:
+      material: Al
+      details: Package machined from high-purity (4N) aluminum. Surface treatment not stated.
+    packaging:
+      enclosure: The aluminum package itself
+      enclosure_material: al
+- id: D3
+  type: resonator_stripline
+  architecture: Half-wave stripline output resonator on the transmon's sapphire chip
+  substrate: sapphire
+  n_devices: 1
+  freq_GHz_min: 9.999
+  freq_GHz_max: 9.999
+  notes: Low-Q output mode. Its decay is set by the coupling to the transmission line. The text gives 1/kappa_out as 250
+    ns (main text) and 0.24 +- 0.02 us (Table S1), and kappa_out/2pi as 640 kHz (Fig. 1b caption).
+  resonator:
+    kind: stripline
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Lambda/2 stripline resonator fabricated on the same chip as the transmon, with a weakly coupled input pin and a
+      strongly coupled output pin.
+    data_location: Fig. 1b caption, Fig. S1a
+  fabrication:
+    data_location: Appendix A (Device description)
+    substrate:
+      material: sapphire
+measurements:
+- device: D1
+  quantity: T1
+  value: 50
+  uncertainty: 10
+  unit: us
+  statistic: typical
+  data_location: Table S1 (Transmon qubit relaxation)
+  conditions: {temperature_mK: 15}
+  notes: Uncertainty is the typical fluctuation over a day.
+- device: D1
+  quantity: T2R
+  value: 25
+  uncertainty: 5
+  unit: us
+  statistic: typical
+  data_location: Table S1 (Transmon Ramsey decay)
+  conditions: {temperature_mK: 15}
+- device: D1
+  quantity: T2E
+  value: 35
+  uncertainty: 5
+  unit: us
+  statistic: typical
+  data_location: Table S1 (Transmon Hahn echo decay)
+  conditions: {temperature_mK: 15}
+- device: D1
+  quantity: P_excited
+  value: 8
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Appendix A (Feedback cooling)
+  notes: Equilibrium population of |e>, before feedback cooling (about 2 percent after).
+- device: D1
+  quantity: f01
+  value: 6674
+  unit: MHz
+  statistic: reported
+  data_location: Table S1 (omega_c)
+  notes: Printed as 6.674 x 10^3 MHz.
+- device: D1
+  quantity: anharmonicity
+  value: -144.0
+  uncertainty: 0.5
+  unit: MHz
+  statistic: reported
+  data_location: Table S1 (chi_cc)
+  notes: Self-Kerr chi_cc with the term chi_kk/2 c-dagger c-dagger c c, so it equals f12 minus f01 and keeps the printed sign.
+- device: D1
+  quantity: f_readout
+  value: 9999
+  unit: MHz
+  statistic: reported
+  data_location: Table S1 (omega_b), Fig. 1b caption
+  notes: The output resonator (D3) doubles as the readout.
+- device: D1
+  quantity: two_chi
+  value: -1.3
+  uncertainty: 0.1
+  unit: MHz
+  statistic: reported
+  data_location: Table S1 (chi_bc)
+  notes: Transmon to output resonator cross-Kerr. Eq. S3 writes chi_kl k-dagger k l-dagger l with chi_kl = -EJ phi_k^2 phi_l^2,
+    the full shift per excitation, so it is stored as two_chi with the printed sign.
+- device: D2
+  quantity: T1
+  value: 450
+  uncertainty: 50
+  unit: us
+  statistic: typical
+  data_location: Table S1 (Cavity energy decay 1/kappa_0), main text p. 3
+  conditions: {temperature_mK: 15}
+  notes: Intrinsic single-photon energy decay time of the storage cavity with the pumps off, from the Fock state 1 decay
+    (Fig. 2b, g = 0). Uncertainty is the typical fluctuation over a day.
+- device: D2
+  quantity: f_res
+  value: 4073
+  unit: MHz
+  statistic: reported
+  data_location: Table S1 (omega_a), Fig. 1b caption
+- device: D2
+  quantity: two_chi
+  value: -3.825
+  uncertainty: 0.001
+  unit: MHz
+  statistic: reported
+  data_location: Table S1 (chi_ac)
+  notes: Storage to transmon cross-Kerr, full shift per excitation (same convention as chi_bc).
+- device: D2
+  quantity: anharmonicity
+  value: -0.022
+  uncertainty: 0.002
+  unit: MHz
+  statistic: reported
+  data_location: Table S1 (chi_aa), Appendix C (State dependence)
+  notes: Storage self-Kerr, printed sign kept.
+- device: D3
+  quantity: T1
+  value: 0.24
+  uncertainty: 0.02
+  unit: us
+  statistic: reported
+  data_location: Table S1 (Output energy decay 1/kappa_out)
+  notes: Energy decay of the output resonator, dominated by its output coupling. The main text rounds it to 250 ns.
+- device: D3
+  quantity: kappa
+  value: 640
+  unit: kHz
+  statistic: reported
+  data_location: Fig. 1b caption
+- device: D3
+  quantity: f_res
+  value: 9999
+  unit: MHz
+  statistic: reported
+  data_location: Table S1 (omega_b)
+- device: D3
+  quantity: anharmonicity
+  value: -0.001
+  uncertainty: 0.001
+  unit: MHz
+  statistic: reported
+  data_location: Table S1 (chi_bb)
+  notes: Output resonator self-Kerr, printed sign kept. The value equals its uncertainty.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Oxford Triton 200
+  base_temperature_mK: 15
+  data_location: Fig. S1a and caption, Appendix A (Setup and signals, Quantum-limited amplification)
+  details: The schematic draws no attenuators or filters on the input lines, only the room-temperature amplifiers
+    (MiniCircuits ZVA-183-S+) feeding a cavity-drive line and a combined output-drive and qubit-drive line. The output
+    signal passes two circulators (one with a terminated port) at the 15 mK stage to a JPC with about 25 dB gain over
+    about 15 MHz and a noise visibility ratio around 6 dB, then a HEMT at 4 K and a room-temperature amplifier. The
+    circulators and JPC are drawn inside the 15 mK box, taken as mxc.
+  lines:
+  - role: drive
+    label: cavity drive
+    parts:
+    - {stage: room_temperature, part: amplifier, model: MiniCircuits ZVA-183-S+}
+  - role: input
+    label: output drive and qubit drive
+    parts:
+    - {stage: room_temperature, part: amplifier, model: MiniCircuits ZVA-183-S+}
+  - role: output
+    label: b_out
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: jpa, gain_dB: 25, details: Josephson parametric converter in amplification mode with a continuous pump}
+    - {stage: 4K, part: hemt, model: Caltech CIT1-4254-065}
+    - {stage: room_temperature, part: amplifier, model: Miteq AFS3-00101200-35-ULN}
+pending_figures:
+- {figure: Fig. 2, what: "Storage Fock state decay for several conversion rates g and decay rates kappa_n versus n"}
+- {figure: Fig. 3, what: "Averaged emitted field and Q-functions of released coherent, Fock superposition and cat states"}
+- {figure: Fig. 4, what: "Correlations between cavity and traveling field after partial release"}
+- {figure: Fig. S2, what: "Transmon Stark shift versus pump DAC amplitude on the output and storage modes used to calibrate g"}
+- {figure: Fig. S3, what: "Cavity damping rate versus relative pump detuning for g/2pi 54 and 207 kHz and Kerr-limited kappa_n"}
+- {figure: Fig. S4, what: "Number-state populations during the decay of Fock states"}

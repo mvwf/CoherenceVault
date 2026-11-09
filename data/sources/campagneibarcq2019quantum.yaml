@@ -1,0 +1,159 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.md.
+citekey: campagneibarcq2019quantum
+institution: Yale University
+key_variable: GKP grid-state error correction of a coaxial Al storage cavity with a transmon ancilla
+curation:
+  source_read: arXiv PDF v3 (sha 358422aa), full text, Methods and Supplementary Information, Fig. S1 and Table S1 rendered
+  source_version: arXiv:1907.12487v3
+  tier: B
+  curated_by: Claude (intake labs resume 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: c-plane sapphire, double-side polished, 0.43 mm
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle evaporation
+  freq_GHz_min: 6.71
+  freq_GHz_max: 6.71
+  n_devices: 1
+  notes: Ancilla transmon bridging the storage and readout coaxial cavities. During error correction it jumps to higher
+    levels at a rate of about one per 3 ms (Table S1), and its pure dephasing time from T1 and T2 is about 140 us in the
+    authors' estimate; neither is stored. The readout resonator is overcoupled to the output line with a photon lifetime of
+    65 ns.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_coaxial
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: readout_cavity_port
+    flux_bias: none
+    readout_cavities: 1
+    pad_length_um: 700
+    pad_width_um: 400
+    details: Two rectangular Al pads of 0.7 by 0.4 mm joined by a single junction, on a 5 by 37.5 mm sapphire chip that
+      bridges the storage and readout coaxial cavities. The transmon drive is combined with the readout tone on the readout
+      input line (Fig. S1). Readout in reflection through circulators and a SNAIL parametric amplifier.
+    data_location: Supplementary Information (Experimental design, Transmon readout), Fig. S1
+  fabrication:
+    data_location: Supplementary Information (Experimental design)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      details: Double-side-polished chip of 5 by 37.5 mm.
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      details: Double-angle-evaporated junction made with the bridge-free technique, inductance 7.3 nH.
+    packaging:
+      enclosure: Two coaxial cavities machined from one 6061 aluminum block, chip clamped between copper blocks with indium foil
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: The chip is clamped from two sides between thermally anchored copper blocks covered with 200 um indium foil.
+        Each cavity is extended by a waveguide section closed by a lid coated with copper powder in Apiezon Wax W, anchored to
+        the base plate with a copper braid. Amumetal A4K magnetic shield.
+- id: D2
+  type: cavity_3d
+  architecture: 3D reentrant coaxial cavity (storage)
+  base_metal: Al (6061 alloy)
+  freq_GHz_min: 5.26
+  freq_GHz_max: 5.26
+  n_devices: 1
+  notes: Storage oscillator that holds the GKP grid states. Its Kerr is about 1 Hz (no vocabulary quantity). The
+    error-corrected logical qubit, a logical-level figure of merit kept here in notes only, reaches Pauli lifetimes of 275
+    us for X and Z and 160 us for Y in the square code and 205 us for all three in the hexagonal code, against the 245 us
+    single-photon lifetime of the storage mode. The authors infer the photon lifetime from the decay of a coherent-state
+    amplitude (time constant 490 us), neglecting pure dephasing.
+  resonator:
+    kind: coaxial_quarter_wave
+    feedline_coupling: pin
+    port: reflection
+    details: Fundamental mode of a rectangular coaxial (reentrant) cavity machined in 6061 Al, driven through a weakly
+      coupled port. The paper calls it a rectangular coaxial cavity; kind set to coaxial_quarter_wave as the closest value.
+    data_location: Main text Sec. I, Supplementary Information (Experimental design), Fig. S1
+  fabrication:
+    data_location: Supplementary Information (Experimental design)
+    base_film:
+      material: Al
+      details: Machined from a single block of 6061 aluminum alloy together with the readout cavity.
+    packaging:
+      enclosure: The cavity block itself, inside an Amumetal A4K shield
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+measurements:
+- {device: D1, quantity: T1, value: 50, unit: us, statistic: reported, data_location: Main text Sec. I and Table S1}
+- {device: D1, quantity: T2E, value: 60, unit: us, statistic: reported, data_location: Main text Sec. I and Table S1}
+- {device: D1, quantity: T2R, value: 8, unit: us, statistic: reported, data_location: Table S1}
+- {device: D1, quantity: f01, value: 6.71, unit: GHz, statistic: reported, data_location: Table S1}
+- {device: D1, quantity: anharmonicity, value: 193, unit: MHz, statistic: reported, data_location: Table S1, notes: Printed as a magnitude without sign.}
+- {device: D1, quantity: L_J, value: 7.3, unit: nH, statistic: reported, data_location: Supplementary Information (Experimental design)}
+- {device: D1, quantity: f_readout, value: 8.2, unit: GHz, statistic: reported, data_location: Table S1}
+- {device: D1, quantity: kappa, value: 2.5, unit: MHz, statistic: reported, data_location: Supplementary Information (Transmon readout),
+   notes: Photon exit rate of the overcoupled readout resonator; Table S1 gives its single-photon lifetime as 65 ns.}
+- {device: D1, quantity: two_chi, value: 1, unit: MHz, statistic: reported, data_location: Supplementary Information (Transmon readout) and Table S1,
+   notes: Readout-transmon dispersive shift chi_r. Stored as the full shift on the assumption that it follows the paper's storage Hamiltonian convention (chi/2 times a^dag a sigma_z); the paper does not restate the convention for chi_r.}
+- {device: D2, quantity: T1, value: 245, unit: us, statistic: reported, data_location: Main text Sec. I and Table S1, notes: Single-photon lifetime of the storage mode.}
+- {device: D2, quantity: f_res, value: 5.26, unit: GHz, statistic: reported, data_location: Table S1}
+- {device: D2, quantity: two_chi, value: 28, unit: kHz, statistic: reported, data_location: Table S1 and Supplementary Information (dispersive shift),
+   notes: Storage-transmon dispersive shift chi, which the paper defines with H = -(chi/2) a^dag a sigma_z, so it is the full g-e shift.}
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 20
+  shielding: [cryoperm, ir_shield]
+  data_location: Supplementary Fig. S1 and Experimental design
+  details: The figure marks a 4 K stage and a 20 mK stage. Filters drawn with the low-pass symbol are the homemade Eccosorb
+    and commercial K&L filters of the text, not told apart in the figure, so all are stored as lowpass_filter. A small
+    element drawn between the readout cavity port and the first circulator is not identified and is not stored. The
+    transmon drive is combined with the readout tone by a directional coupler at room temperature. The figure labels the
+    magnetic shield cryoperm while the text names an Amumetal A4K shield.
+  lines:
+  - role: other
+    label: storage drive
+    parts:
+    - {stage: room_temperature, part: amplifier, gain_dB: 30}
+    - {stage: 4K, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 50}
+    - {stage: mxc, part: lowpass_filter}
+  - role: input
+    label: transmon and readout
+    parts:
+    - {stage: room_temperature, part: directional_coupler}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 50}
+    - {stage: mxc, part: circulator}
+  - role: pump
+    label: SPA pump
+    parts:
+    - {stage: room_temperature, part: amplifier, gain_dB: 30}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    label: readout out
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa, model: SNAIL parametric amplifier (SPA), details: Phase-sensitive in reflection with a pulsed pump at twice the readout frequency}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40}
+pending_figures:
+- {figure: Fig. 3b-d, what: Decay of the logical Pauli operators with and without error correction in the square code}
+- {figure: Fig. 4, what: Decay of the logical Bloch vector in the hexagonal code}
+- {figure: Fig. S5, what: Storage coherent-state decay and dispersive shift calibration}
+- {figure: Table S2, what: Simulated logical lifetimes for each error channel (simulation, not measured)}

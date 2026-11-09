@@ -1,0 +1,481 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: ding2024quantum
+institution: Yale University
+pi_lab: Schoelkopf and Devoret
+key_variable: Parametric coupling of a Kerr-cat qubit in a Ta-based SNAIL to a high-Q Al post cavity, and cavity coherence with frequency-selective dissipation
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 c58567a9), main text and Supplementary Information, Fig. S3 and Supplementary Table I rendered and checked
+  source_version: arXiv:2407.10940v1
+  tier: B
+  curated_by: Claude (intake labs batch 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: Hybrid planar-3D, on-chip SNAIL circuit hosting a Kerr-cat qubit, sapphire chip between two 3D post cavities
+  base_metal: Ta
+  substrate: c-plane sapphire (HEM grown)
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free
+  freq_GHz_min: 3.998
+  freq_GHz_max: 3.998
+  n_devices: 1
+  notes: SNAIL mode (2 SNAILs, Ta structures with Al junction loops) in which the Kerr-cat qubit is stabilized by a squeezing
+    drive. The SNAIL is flux tunable from 4.46 GHz at zero flux to 3.46 GHz at half flux quantum, operated at 0.32 flux
+    quanta. The Kerr-cat lifetimes at the standard cat size of alpha squared 4 are T_Z = 147 +/- 4 us (147.4 +/- 3.8 us in
+    the Supplement, coherent-state, bit-flip lifetime) and T_X,Y = 2.32 +/- 0.04 us (cat-state, phase-flip lifetime),
+    which are not stored because the vocabulary has no logical bit-flip or phase-flip lifetime. Table I also gives an
+    asymmetry of 0.11, a SNAIL linear stray inductance of 1.5 nH, a cubic nonlinearity g3/2pi of 6 MHz and a self-Kerr
+    K/2pi of 0.93 +/- 0.03 MHz (no vocabulary entries). The conditional displacement rate is gCD/2pi = 6.18 +/- 0.06 MHz
+    for alpha squared 4 and a 348 ns gate. Cat-qubit readout QNDness is 91 percent. The SNAIL thermal population of 2.8 percent
+    gives a predicted storage dephasing rate of (7.96 +/- 1.59 ms)^-1, and the flux-transformer common mode (9.26 GHz,
+    differential mode 9.76 GHz) has a cross-Kerr of 2.31 +/- 0.1 kHz to the SNAIL and a linewidth of 131.4 +/- 0.4 kHz.
+    The Purcell limit from the SNAIL drive pin is (150 us)^-1.
+  fabrication:
+    data_location: Supplement (Device fabrication), Acknowledgments
+    facility: Yale Institute for Nanoscience and Quantum Engineering and Yale SEAS Cleanroom (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      grade: heat exchanger method (HEM)
+      preparation: [piranha, anneal]
+      anneal_C: 1200
+      details: Piranha 2 to 1 H2SO4 to H2O2 for 20 to 25 min, running DI water, then a 1 h anneal at 1200 C in a FirstNano
+        EasyTube 6000 furnace (preheated to 200 C under oxygen flow, ramp 400 C per hour, cooled over 6 h under 4 to 1 N2 to
+        O2), then an HMDS vapor prime in a YES oven.
+    base_film:
+      material: Ta
+      deposition: dc_sputter
+      deposition_temp_C: 800
+      thickness_nm: 150
+      vendor_or_tool: Kurt J. Lesker CMS 18 DC magnetron sputtering system
+      details: Substrate on a niobium thermalization disc, 400 C dehydration bake for 15 min, then 800 C held 10 min. Sputtered
+        at 300 W with 6 mTorr Ar at 2.5 A/s for 10 min, idled 10 min at 800 C after deposition, cooled at 10 C per minute to
+        500 C and then to room temperature over 3 to 5 h. The Supplement says the etch goes through 150 nm of Ta.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: SC1805 photoresist, exposed on a Heidelberg MLA150 direct laser writer at a dose of 92 mJ per mm2, developed in
+        MF319, oxygen descum, then a dry etch in an Oxford 80 RIE with SF6 at 20 sccm and 10 mTorr for 3 min, after a chamber
+        conditioning clean. Photoresist removed by sonication in NMP, acetone and IPA.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys UMS300 e-beam evaporator, Raith EBPG 5200+ writer
+      ion_clean: true
+      oxidation: 85 to 15 Ar to O2 mixture at 15 Torr for 15 min, between Al evaporations at plus and minus 20 degrees
+      details: Bridge-free junctions and SNAIL loops written by e-beam in an MMA MAA EL13 and 950K PMMA A4 bilayer with a 15 nm
+        Al anticharging layer at a base dose of 290 uC per cm2, developed in 3 to 1 IPA to water at 6 C. Ar ion beam at 400 V
+        and 22 mA, 34 s at each of plus and minus 45 degrees, to clean the Ta sidewalls. Capped with an oxide grown at 50 Torr
+        for 5 min in the same gas mixture. Liftoff in NMP at 75 C for 4 h.
+    post_treatment:
+      steps: [solvent_clean, piranha, boe, solvent_clean]
+      details: Before the e-beam step, piranha for 20 to 25 min, a 5 to 10 min DI rinse, then Transene 10 to 1 BOE for 20 min and
+        a 20 to 25 min DI rinse. After liftoff, sonication in NMP, acetone and IPA for 1 min each. Coated with SC1827 before
+        dicing on an ADT ProVectus 7100 and sonicated again in NMP, acetone and IPA for 2 min each, then probed at room
+        temperature.
+    packaging:
+      enclosure: Sapphire chip of 50 mm by 5.6 mm between two 3D aluminum post cavities, with a copper coil and on-chip flux transformer for the SNAIL flux
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Two layers of shielding, a Cryoperm outer shield and a copper inner shield with Berkeley black coating. Chip
+        clamps, copper brackets and screws sonicated in NMP, acetone and IPA.
+- id: D2
+  type: cavity_3d
+  architecture: 3D post cavity (storage), the post cavity on the right in Fig. S4a
+  base_metal: Al (5N5, bulk)
+  freq_GHz_min: 7.025
+  freq_GHz_max: 7.025
+  n_devices: 1
+  notes: High-Q storage cavity mode, measured through its Fock qubit using characteristic function tomography with the
+    Kerr-cat. A coupling pin delivers the storage drive. The cavity tunes by 1.2 MHz with external flux and has a simulated
+    self-Kerr below 1 Hz (no vocabulary entry). Main text rounds the frequency to 7.02 GHz. The pure dephasing rate of the
+    storage cavity at alpha squared 0 is printed only as an inverse time, (5.69 +/- 2.84 ms)^-1 (5.7 +/- 2.8 ms in the main
+    text), and is not stored. The storage T1 and T2 fluctuated within 12 and 16 percent of their mean over about 110 h.
+  resonator:
+    feedline_coupling: pin
+    details: The paper calls these 3D post cavities and does not state the mode order, so the kind is left out. Fig. S4a draws
+      the coupling pins. The storage cavity is read through the SNAIL only.
+    data_location: Main text (setup paragraph), Supplement (Design and simulation), Fig. S4a (circuit fields)
+  fabrication:
+    data_location: Supplement (Package processing)
+    base_film:
+      material: Al
+      details: Machined from high-purity 5N5 aluminum.
+    post_treatment:
+      steps: [solvent_clean, other]
+      details: Sonicated in NMP, acetone and IPA for 5 min each, then etched in Transene Aluminum Etchant Type A in a PTFE cage in
+        1 L at 50 C for about 2 h in total, with the bath changed periodically and stirred at 600 RPM. Rinsed in DI water for
+        10 min and blown dry with nitrogen.
+    packaging:
+      enclosure: The 3D post cavity package itself, machined as one aluminum body
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+- id: D3
+  type: cavity_3d
+  architecture: 3D post cavity (the left post cavity in Fig. S4a), readout and CD buffer
+  base_metal: Al (5N5, bulk)
+  freq_GHz_min: 3.133
+  freq_GHz_max: 9.362
+  n_devices: 1
+  notes: One post cavity used through two of its modes. The first harmonic at 9.362 GHz is the readout cavity (its frequency
+    is stored as f_readout on D1), and the fundamental at 3.133 GHz is the buffer for the conditional displacement drive.
+    Measurements through the readout cavity use the readout + CD pin in reflection.
+  sub_devices:
+  - {label: readout_mode, physical: left post cavity, attributes: {mode_freq_GHz: 9.362}, notes: 'First harmonic, used as the readout cavity'}
+  - {label: CD_buffer, physical: left post cavity, attributes: {mode_freq_GHz: 3.133}, notes: 'Fundamental, used as the CD drive buffer'}
+  resonator:
+    feedline_coupling: pin
+    port: reflection
+    details: Post cavity with a coupling pin, read out through the reflection coefficient S11 of the readout + CD pin.
+    data_location: Main text (setup paragraph), Supplement (Design and simulation), Fig. S4 (circuit fields)
+  fabrication:
+    data_location: Supplement (Package processing)
+    base_film:
+      material: Al
+      details: Machined from high-purity 5N5 aluminum, same package and processing as D2.
+    packaging:
+      enclosure: The 3D post cavity package itself, machined as one aluminum body
+      enclosure_material: al
+- id: D4
+  type: resonator_stripline
+  architecture: On-chip stripline meandering resonators used as buffer modes for parametric drives
+  base_metal: Ta
+  substrate: c-plane sapphire (HEM grown)
+  freq_GHz_min: 5.308
+  freq_GHz_max: 7.760
+  n_devices: 2
+  notes: On-chip stripline buffer resonators that deliver the CQR and squeezing drives to the SNAIL, essentially Purcell
+    filters for it. The drives sit 56 MHz (CQR, at 5.362 GHz) and 240 MHz (squeezing, at 7.996 GHz) away from the modes.
+  sub_devices:
+  - {label: CQR_buffer, attributes: {mode_freq_GHz: 5.308}}
+  - {label: squeezing_buffer, attributes: {mode_freq_GHz: 7.760}}
+  resonator:
+    kind: stripline
+    details: The main text calls them on-chip stripline resonators and the Supplement meandering resonators. They couple to
+      the SNAIL chip pads, and the coupling and port of each are not stated.
+    data_location: Main text (setup paragraph), Supplement (Design and simulation), Supplementary Table I
+  fabrication:
+    data_location: Supplement (Device fabrication)
+    base_film:
+      material: Ta
+      details: Same tantalum film and patterning as D1.
+measurements:
+- device: D1
+  quantity: T1
+  value: 16.0
+  unit: us
+  statistic: reported
+  uncertainty: 0.4
+  data_location: Main text p. 3, Supplement (SNAIL coherence characterization), Supplementary Table I, Fig. S8a
+  conditions: {flux_Phi0: 0.32, freq_GHz: 3.998}
+  notes: Bare SNAIL single-photon decay time, measured by mapping SNAIL states to the Kerr-cat qubit and cat-qubit readout.
+- device: D1
+  quantity: T2R
+  value: 7.2
+  unit: us
+  statistic: reported
+  uncertainty: 0.1
+  data_location: Main text p. 3, Supplement (SNAIL coherence characterization), Supplementary Table I, Fig. S8b
+  conditions: {flux_Phi0: 0.32, freq_GHz: 3.998}
+  notes: Bare SNAIL Ramsey decay time, the main text calls it the Ramsey coherence lifetime.
+- device: D1
+  quantity: T2E
+  value: 9.5
+  unit: us
+  statistic: reported
+  uncertainty: 0.1
+  data_location: Supplement (SNAIL coherence characterization), Supplementary Table I, Fig. S8c
+  conditions: {flux_Phi0: 0.32, freq_GHz: 3.998}
+- device: D1
+  quantity: P_excited
+  value: 2.8
+  unit: percent
+  statistic: reported
+  uncertainty: 0.5
+  data_location: Main text p. 5, Supplement (SNAIL thermal population measurement), Fig. S14
+  notes: Thermal population of the SNAIL at equilibrium, from a swap test into the storage cavity, assuming a negligible
+    storage thermal population. Printed as 0.028 +/- 0.005 in the Supplement.
+- device: D1
+  quantity: T_eff
+  value: 54
+  unit: mK
+  statistic: reported
+  data_location: Supplement (SNAIL thermal population measurement)
+  notes: Effective temperature the paper gives for the SNAIL thermal population.
+- device: D1
+  quantity: f01
+  value: 3.998
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table I
+  conditions: {flux_Phi0: 0.32}
+  notes: SNAIL operating frequency, rounded to 4.00 GHz in the main text.
+- device: D1
+  quantity: f01
+  value: 4.46
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table I
+  conditions: {flux_Phi0: 0}
+- device: D1
+  quantity: f01
+  value: 3.46
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table I
+  conditions: {flux_Phi0: 0.5}
+- device: D1
+  quantity: EC
+  value: 62
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Supplementary Table I
+  notes: SNAIL charging energy from two-tone spectroscopy and a SNAIL fit.
+- device: D1
+  quantity: L_J
+  value: 0.6
+  unit: nH
+  statistic: fit_parameter
+  data_location: Supplementary Table I
+  notes: SNAIL large junction inductance, from two-tone spectroscopy and a SNAIL fit.
+- device: D1
+  quantity: L_J
+  value: 5.5
+  unit: nH
+  statistic: fit_parameter
+  data_location: Supplementary Table I
+  notes: SNAIL small junction inductance, from two-tone spectroscopy and a SNAIL fit.
+- device: D1
+  quantity: f_readout
+  value: 9.362
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table I
+  notes: First harmonic of the readout post cavity (device D3), rounded to 9.36 GHz in the main text.
+- device: D1
+  quantity: T1_purcell
+  value: 150
+  unit: us
+  statistic: reported
+  data_location: Supplement (Design and simulation)
+  notes: The SNAIL pin couples to the SNAIL at a rate printed as (150 us)^-1, which the paper calls the Purcell limit of the mode.
+- device: D2
+  quantity: T1
+  value: 204
+  unit: us
+  statistic: reported
+  uncertainty: 9
+  data_location: Main text Fig. 3c and p. 4, Supplementary Table I
+  conditions: {freq_GHz: 7.025}
+  notes: Storage single-photon decay time from the decay of <Z> of the storage Fock qubit, measured with characteristic function tomography.
+- device: D2
+  quantity: T2R
+  value: 381
+  unit: us
+  statistic: reported
+  uncertainty: 8
+  data_location: Main text Fig. 3c and p. 4, Supplementary Table I
+  conditions: {freq_GHz: 7.025}
+  notes: Storage Ramsey decay time, from the ring-downs of <X> and <Y> of the Fock qubit.
+- device: D2
+  quantity: T2R
+  value: 226
+  unit: us
+  statistic: single
+  uncertainty: 8
+  data_location: Supplement Fig. S17a
+  conditions: {freq_GHz: 7.025}
+  notes: Storage T2 with an alpha squared 7 Kerr-cat qubit stabilized and no frequency-selective dissipation.
+- device: D2
+  quantity: T2R
+  value: 433
+  unit: us
+  statistic: single
+  uncertainty: 12
+  data_location: Supplement Fig. S17b
+  conditions: {freq_GHz: 7.025}
+  notes: Storage T2 with an alpha squared 7 Kerr-cat qubit and dissipation applied to the first excited pair inside the wells,
+    compared in the paper with 2 T1 of 432 +/- 17 us from the same period (T1 is not printed).
+- device: D2
+  quantity: T2R
+  value: 334
+  unit: us
+  statistic: single
+  uncertainty: 9
+  data_location: Supplement Fig. S17c
+  conditions: {freq_GHz: 7.025}
+  notes: Storage T2 with an alpha squared 7 Kerr-cat qubit and dissipation applied to the second excited pair just outside the wells.
+- device: D2
+  quantity: f_res
+  value: 7.025
+  unit: GHz
+  statistic: reported
+  data_location: Supplementary Table I
+- device: D2
+  quantity: two_chi
+  value: 2.91
+  unit: kHz
+  statistic: reported
+  uncertainty: 0.03
+  data_location: Main text p. 5, Supplementary Table I, Fig. S13a
+  notes: Cross-Kerr between the storage cavity and the SNAIL, H = -chi a^dag a b^dag b (Eq. 2), so the printed value is the
+    full shift per photon. Stored with the printed positive sign, the Hamiltonian carries the minus sign. The coherence
+    characterization paragraph of the Supplement names the readout cavity for this 2.91 kHz, which disagrees with
+    Table I and Fig. S13, and appears to be a slip.
+- device: D3
+  quantity: kappa
+  value: 0.396
+  unit: MHz
+  statistic: reported
+  labels: [readout_mode]
+  data_location: Supplementary Table I
+  notes: Readout cavity total linewidth from direct RF reflection.
+- device: D3
+  quantity: kappa_int
+  value: 0.04
+  unit: MHz
+  statistic: reported
+  labels: [readout_mode]
+  data_location: Supplementary Table I
+  notes: Readout cavity internal linewidth from direct RF reflection.
+- device: D3
+  quantity: two_chi
+  value: 1.51
+  unit: kHz
+  statistic: reported
+  uncertainty: 0.01
+  labels: [readout_mode]
+  data_location: Supplementary Table I, Fig. S13b
+  notes: Cross-Kerr between the readout cavity and the SNAIL, stored with the printed positive sign (Eq. 2 convention).
+- device: D3
+  quantity: f_res
+  value: 3.133
+  unit: GHz
+  statistic: reported
+  labels: [CD_buffer]
+  data_location: Supplementary Table I
+  notes: Fundamental mode of the readout post cavity, used as the CD drive buffer.
+- device: D3
+  quantity: kappa
+  value: 0.28
+  unit: MHz
+  statistic: reported
+  uncertainty: 0.01
+  labels: [CD_buffer]
+  data_location: Supplementary Table I
+  notes: CD buffer mode linewidth from two-tone spectroscopy.
+series:
+- id: S1
+  device: D4
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points: [[CQR_buffer, 5.308], [squeezing_buffer, 7.760]]
+  method: table
+  data_location: Supplementary Table I
+- id: S2
+  device: D4
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  statistic: reported
+  columns: [label, value, err]
+  points: [[CQR_buffer, 1.24, 0.01], [squeezing_buffer, 1.35, 0.02]]
+  method: table
+  data_location: Supplementary Table I
+  notes: Buffer mode linewidths from two-tone spectroscopy.
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4]
+  base_temperature_mK: 20
+  shielding: [cryoperm, ir_shield]
+  data_location: Supplement (Wiring diagram), Fig. S3
+  details: Fig. S3 labels the plates 300K, 4K, 1K (still), 0.1K (cold plate) and 20mK (mixing chamber). The filled squares on
+    each line at the package are the Eccosorb filters of the legend, assigned to the sample stage. Room-temperature chains of
+    the ten numbered lines (IQ mixers, doubler, ZVA amplifiers, bandpass filters, switches) are drawn but not stored. Lines 3,
+    4 and 5 are combined into the SNAIL input and lines 2 and 6 into the readout input. Because the parametric drives need
+    high power, the SNAIL input uses a 20 dB directional coupler at the mixing chamber, the through arm returning to a 50 Ohm
+    load at the 4K plate, in place of an attenuator. Filter part numbers in the text are a K&L 6L250-12000/T26000-O/O tubular
+    low-pass filter on the storage line. The circulator is a Quinstar OXE89. The HEMT follows the SPA, a room-temperature
+    MITEQ AMF-5F-04001200 amplifier follows the HEMT, and an IQ mixer brings the signal to 50 MHz for the ADC.
+  lines:
+  - role: drive
+    label: Storage (line 1)
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 40}
+    - {stage: mxc, part: lowpass_filter, model: K&L 6L250-12000/T26000-O/O}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter at the storage pin}
+  - role: drive
+    label: SNAIL (lines 3, 4, 5)
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: 'Marked -20 dB. The coupled 1 percent goes to the SNAIL pin, the through arm returns to a 50 Ohm load at the 4K plate'}
+    - {stage: mxc, part: lowpass_filter, details: Labelled K&L Filter}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter at the SNAIL pin}
+    details: SNAIL resonant drive, squeezing drive and cat-qubit readout drive, combined.
+  - role: input
+    label: CD and Readout (lines 2 and 6)
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: circulator, model: Quinstar OXE89, details: Reflected readout signal to the amplifier chain}
+    - {stage: mxc, part: lowpass_filter, details: Labelled K&L Filter}
+    - {stage: sample, part: ir_filter, details: Eccosorb filter at the readout + CD pin}
+    details: Conditional displacement drive and readout tone, combined and delivered to the readout + CD pin.
+  - role: output
+    label: Output (line 7)
+    parts:
+    - {stage: mxc, part: circulator, details: 'Second circulator, routes the signal to the SPA and the amplified reflection up the line'}
+    - {stage: mxc, part: jpa, model: SPA, details: SNAIL parametric amplifier}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: cold_plate, part: lowpass_filter}
+    - {stage: still, part: isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: dc_block}
+  - role: pump
+    label: SPA Pump (line 8)
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 3}
+  - role: other
+    label: SPA flux (line 9)
+    parts:
+    - {stage: mxc, part: other, details: Twisted pair of NbTi wires from the 4K plate carrying the SPA flux current}
+    details: Flux bias of the amplifier, not of the qubit. Modular with normal-metal connectors at the 4K plate and the mixing chamber.
+  - role: flux
+    label: SNAIL flux (line 10)
+    parts:
+    - {stage: sample, part: other, details: 'Copper coil wound with NbTi wire nested inside the package, driving an on-chip flux transformer'}
+    details: Continuous NbTi twisted pair from 4K to the mixing chamber carrying about 100 mA.
+pending_figures:
+- {figure: Fig. 4b, what: Storage cavity dephasing against Kerr-cat size alpha with and without frequency-selective dissipation}
+- {figure: Fig. S8f, what: Kerr-cat lifetimes T_X,Y and T_Z against cat size}
+- {figure: Fig. S15, what: Coherence of the SNAIL, Kerr-cat and storage cavity over about 110 h}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  license: not_stated
+  description: Data behind the study, available from the corresponding authors on reasonable request.
+  data_location: Data availability statement
+- id: R2
+  kind: analysis_code
+  availability: on_request
+  license: not_stated
+  description: Computer code used in the study, available from the corresponding authors on reasonable request.
+  data_location: Code availability statement

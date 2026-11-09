@@ -1,0 +1,304 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: saxberg2022disorder
+institution: University of Chicago
+key_variable: Seven-site tantalum transmon Bose-Hubbard chain, adiabatic disorder removal to prepare strongly correlated photon fluids
+curation:
+  source_read: arXiv PDF 2207.00577v1 (sha256 b9c0cd06), full text with Methods and Supplementary Information A to I
+  source_version: arXiv:2207.00577v1
+  tier: B
+  curated_by: Claude (intake labs resume 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  substrate: c-plane sapphire, 450 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 4.0
+  freq_GHz_max: 6.0
+  n_devices: 8
+  labels: ['1', '2', '3', '4', '5', '6', '7']
+  notes: >-
+    Chain of eight capacitively coupled flux-tunable transmons (J/2pi about 9 MHz, next-nearest tunneling about 0.06 J from
+    simulation) of which seven (labels 1 to 7) are used and the eighth is parked at 5.75 GHz. The chain edge also couples
+    to a lossy half-wave resonator and drive line that are not used here, which lowers the lifetime of the edge qubit. The
+    main text quotes operation at J/2pi 9 MHz and U/2pi -230 MHz with site frequencies tunable over 4.1 to 6.1 GHz, and the
+    Methods quote U about 250 MHz, while Table I gives U of -239 to -241 MHz per site. Table I also lists two disordered
+    stagger configurations as omega/2pi minus 4000 MHz (large stagger 410, 992, 466, 956, 513, 1020, 489 MHz, small stagger
+    742, 860, 767, 875, 782, 890, 797 MHz for qubits 1 to 7), kept here as printed. Readout g-e assignment fidelities per
+    qubit are 0.91, 0.92, 0.93, 0.95, 0.87, 0.92, 0.83 (Table I, 85 to 95 percent in SI E). Each readout resonator is
+    followed by its own Purcell filter resonator (omega_purcell/2pi 6.256, 6.486, 6.706, 6.936, 7.055, 6.843, 6.604 GHz,
+    kappa_purcell/2pi 77.5, 52.7, 92.5, 72.4, 103.1, 56.9, 60.8 MHz, readout to filter coupling 3, 3.5, 6, 6.5, 5, 6,
+    4.5 MHz). SI A quotes readout linewidths of about 100 kHz, while Table I gives 203 to 894 kHz. The temperature at
+    which T1 and T2* were taken and the frequency are not stated.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: hanger
+    drive_line: through_feedline
+    flux_bias: line_and_coil
+    coupler: direct_capacitive
+    details: Asymmetric SQUID with square junctions of about 130 nm and 230 nm in a 20 um by 8 um loop, inductively coupled
+      (about 0.15 pH) to its own flux line used for dc and rf tuning, plus a global NbTi solenoid on the package. Each qubit
+      couples capacitively in series to a narrow half-wave CPW readout resonator and then a broad half-wave CPW Purcell
+      filter that couples capacitively to the common feedline. Qubits are driven through the feedline.
+    data_location: SI A, SI B, SI D, Methods
+  fabrication:
+    data_location: SI A (Device Fabrication and Parameters)
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 450
+      preparation: [anneal, solvent_clean, other, sulfuric_acid_etch]
+      anneal_C: 1500
+      details: Annealed at 1500 C for 2 h, solvent cleaned, 10 min in 80 C Nano-Strip, then a 140 C sulfuric acid etch. Chip
+        10 x 20 mm.
+    base_film:
+      material: Ta
+      deposition_temp_C: 800
+      thickness_nm: 200
+      details: Deposition method not stated.
+    patterning:
+      lithography: laser_direct_write
+      etch: wet
+      details: Heidelberg MLA 150, wet etched in HF.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Raith EBPG5000 Plus, Plassys MEB550
+      ion_clean: true
+      oxidation: Static O2, 24 min at 50 mbar
+      details: MMA-PMMA bilayer. Ar ion mill of the exposed Ta for contact, 60 nm Al at 30 degrees, oxidation, 150 nm Al at
+        30 degrees orthogonal in plane.
+    packaging:
+      enclosure: OFHC copper mount with a multilayer copper PCB
+      enclosure_material: cu
+      magnetic_shield: true
+      wirebonded: true
+      details: Ground plane heavily wirebonded against slotline modes. Copper shim, lead and two mu-metal shields (SI B).
+measurements:
+- device: D1
+  quantity: T1
+  value: 10
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text (lattice description)
+  notes: The paper says the photon lifetime in the lattice exceeds 10 us.
+- device: D1
+  quantity: EC
+  value: 250
+  unit: MHz
+  statistic: typical
+  qualifier: '~'
+  data_location: SI A
+- device: D1
+  quantity: chi
+  value: 0.5
+  unit: MHz
+  statistic: min
+  qualifier: '~'
+  data_location: SI A
+  notes: Stated range of qubit-resonator dispersive shifts chi/2pi, 0.5 to 1.7 MHz. The paper does not define chi.
+- device: D1
+  quantity: chi
+  value: 1.7
+  unit: MHz
+  statistic: max
+  qualifier: '~'
+  data_location: SI A
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - ['1', 14.6]
+  - ['2', 35.5]
+  - ['3', 57.7]
+  - ['4', 28.4]
+  - ['5', 60.3]
+  - ['6', 54.7]
+  - ['7', 40.0]
+  method: table
+  data_location: Table I
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - ['1', 0.85]
+  - ['2', 0.64]
+  - ['3', 1.31]
+  - ['4', 0.77]
+  - ['5', 3.57]
+  - ['6', 0.84]
+  - ['7', 1.4]
+  method: table
+  data_location: Table I
+  notes: Printed as T2*.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points:
+  - ['1', -241]
+  - ['2', -240]
+  - ['3', -240]
+  - ['4', -239]
+  - ['5', -239]
+  - ['6', -239]
+  - ['7', -240]
+  method: table
+  data_location: Table I
+  notes: On-site interaction U_lattice/2pi at the lattice frequency.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: g_qq
+  unit: MHz
+  columns: [label, value]
+  points:
+  - ['1', 9.0625]
+  - ['2', 9.032]
+  - ['3', 8.842]
+  - ['4', 8.936]
+  - ['5', 9.023]
+  - ['6', 9.040]
+  method: table
+  data_location: Table I
+  notes: Tunneling J_{i,i+1}/2pi, the coupling between qubit i and qubit i+1.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - ['1', 6.197]
+  - ['2', 6.323]
+  - ['3', 6.427]
+  - ['4', 6.556]
+  - ['5', 6.655]
+  - ['6', 6.78]
+  - ['7', 6.871]
+  method: table
+  data_location: Table I
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: kHz
+  columns: [label, value]
+  points:
+  - ['1', 359]
+  - ['2', 553]
+  - ['3', 203]
+  - ['4', 235]
+  - ['5', 292]
+  - ['6', 220]
+  - ['7', 894]
+  method: table
+  data_location: Table I
+  notes: Readout resonator linewidth kappa_read/2pi.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  columns: [label, value]
+  points:
+  - ['1', 60]
+  - ['2', 63]
+  - ['3', 72]
+  - ['4', 64]
+  - ['5', 78]
+  - ['6', 70]
+  - ['7', 70]
+  method: table
+  data_location: Table I
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  columns: [label, value]
+  points:
+  - ['1', 0.48]
+  - ['2', 1.23]
+  - ['3', 0.78]
+  - ['4', 1.24]
+  - ['5', 0.90]
+  - ['6', 1.71]
+  - ['7', 0.73]
+  method: table
+  data_location: Table I
+  notes: Printed as chi_rd-qb/2pi without a definition of half or full shift.
+pending_figures:
+- {figure: Fig. 2, what: Reversibility and adiabaticity of the disorder ramp vs ramp time}
+- {figure: Fig. 4, what: Two-body correlators and g2 vs filling}
+- {figure: Fig. S8, what: Global entanglement vs disorder for all fillings}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors dilution refrigerator
+  base_temperature_mK: 8
+  shielding: [superconducting_shield, mu_metal, ir_shield]
+  data_location: SI B, Fig. S1
+  details: Nominal base 8 mK (the Methods say the sample is cooled to 9 mK, Fig. S1 labels the plate 9 mK). Copper shim,
+    lead and two mu-metal shields. A NbTi solenoid on the package gives a global flux bias through an RC filter at 4 K.
+    The 100 mK plate of Fig. S1 is taken as the cold plate. The text gives 64 dB total isolation for the three output
+    circulators (drawn as one Quinstar and two LNF 4-8 GHz circulators). Each qubit has its own combined rf and dc flux
+    line through a ZFBT-4R2GW+ bias tee with its capacitor removed. Room temperature parts (Fig. S1) include a 4.2-10 GHz
+    high-pass, two 4.4 GHz low-passes and 3 dB on the input, a dc block, Miteq and Minicircuits amplifiers and a
+    6.3-10.5 GHz high-pass on the output, and a 9 Hz RC low-pass on the dc flux.
+  lines:
+  - role: input
+    label: Drive and readout input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9.6, model: FLP 0960}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CRS-117}
+  - role: flux
+    label: RF flux (per qubit)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 1}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: bias_tee, model: Minicircuits ZFBT-4R2GW+, details: Capacitor removed}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1.8, model: Minicircuits VLF-1800+}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CRS-117}
+  - role: flux
+    label: DC flux (per qubit)
+    parts:
+    - {stage: 4K, part: lowpass_filter, details: RC low-pass}
+    - {stage: mxc, part: lowpass_filter, model: Minicircuits SLP-1.9, details: 1.9 MHz}
+    - {stage: mxc, part: bias_tee, model: Minicircuits ZFBT-4R2GW+, details: 'DC port, joins the rf flux line'}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: ir_filter, model: Eccosorb CRS-117}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9.6, model: FLP 0960}
+    - {stage: mxc, part: circulator, count: 2, model: LNF 4-8 GHz}
+    - {stage: mxc, part: circulator, model: Quinstar 4-8 GHz}
+    - {stage: 4K, part: hemt, model: Low Noise Factory 4-8 GHz, details: Reached through a NbTi superconducting line}

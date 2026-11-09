@@ -1,0 +1,334 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: dixit2020searching
+institution: University of Chicago
+pi_lab: Schuster and Chou
+key_variable: Repeated qubit parity measurements of a 3D storage cavity as a microwave photon counter, with a hidden Markov analysis, for a hidden photon dark matter search
+curation:
+  source_read: arXiv v3 full text and Supplemental Material (15 pages, Table S1, Table S2, Figs. S1, S2 rendered), downloaded from
+    arxiv.org (dixit_arxiv_2008.12231v3.pdf, sha256 b2e6030e)
+  source_version: arXiv:2008.12231v3
+  tier: B
+  curated_by: Claude (intake labs batch 12, checked by intake labs resume 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Nb
+  substrate: c-plane (0001) sapphire, 430 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 4.749
+  freq_GHz_max: 4.749
+  n_devices: 1
+  notes: The transmon bridges the storage cavity (D2) and the readout cavity (D3). It is used to make repeated
+    quantum non-demolition parity measurements of the storage cavity. Readout fidelities are 95.8 +/- 0.4 percent for g and
+    95.3 +/- 0.5 percent for e (Table S1), not stored because the vocabulary has only readout_error, which would need a
+    conversion. The readout f-state shift of -0.73 MHz (Table S1) is not stored either (no quantity).
+  qubit:
+    tunability: fixed_frequency
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: readout_cavity_port
+    flux_bias: none
+    details: Transmon bridging a storage and a readout cavity in one aluminum block (Fig. 1a, Fig. S1b). The readout tone
+      enters through the weakly coupled port (shorter dipole stub antenna) and leaves through the strongly coupled port
+      (longer stub) toward the amplification chain, while qubit, storage and sideband control pulses enter through the strongly
+      coupled port (Experimental setup, Fig. S2). Fig. S2 draws no qubit flux line. Junction type Manhattan, with capacitor
+      geometry not stated.
+    data_location: Fig. 1a, Fig. S1b, Fig. S2 and Supplement (Transmon qubit fabrication, Experimental setup) (circuit fields)
+  fabrication:
+    data_location: Supplement (Transmon qubit fabrication), Acknowledgements
+    facility: Pritzker Nanofabrication Facility, University of Chicago
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      preparation: [solvent_clean, anneal]
+      anneal_C: 1200
+      details: 50.8 mm wafers cleaned with toluene, acetone, methanol, isopropanol and DI water in an ultrasonic bath, annealed
+        at 1200 C for 1.5 hours, and cleaned again the same way before deposition.
+    base_film:
+      material: Nb
+      deposition: ebeam_evaporation
+      thickness_nm: 75
+      details: 75 nm Nb evaporated at 1 Angstrom per second as the base layer holding the capacitor pads.
+    patterning:
+      lithography: laser_direct_write
+      etch: dry_fluorine
+      details: AZ MiR 703 resist on a Heidelberg MLA150 direct writer, developed 1 minute in AZ MIF 300 1:1, then a Plasma-Therm
+        ICP etch with 15 sccm SF6, 40 sccm CHF3 and 10 sccm Ar.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      oxidation: 12 min at 20 mbar in 80 to 20 Ar to O2
+      tool: Raith EBPG5000 Plus e-beam writer
+      details: MMA-PMMA bilayer, developed 1.5 minutes in 3 parts IPA to 1 part DI water, with overlap pads for direct galvanic
+        contact to the capacitors. Argon ion mill of the overlap regions in situ, then 35 nm Al at 1 nm/s and 29 degrees, oxidation,
+        and 120 nm Al at 1 nm/s at the same angle and orthogonal azimuth. Liftoff in NMP at 80 C for 3 hours, then an
+        ion-producing fan for 15 minutes against electrostatic discharge.
+    packaging:
+      enclosure: Inside the monolithic aluminum flute cavity block (D2 and D3)
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: The device is potted in Eccosorb CR-110 and housed in two layers of mu-metal, on the 8 mK base plate of the fridge.
+- id: D2
+  type: cavity_3d
+  architecture: 3D monolithic flute cavity (storage mode)
+  base_metal: Al (bulk, 99.9999 percent)
+  freq_GHz_min: 6.011
+  freq_GHz_max: 6.011
+  n_devices: 1
+  notes: High quality factor storage cavity that accumulates the hidden photon signal. Its volume is 11.8 cm3 and its form factor
+    G is 0.22 (Table S2). The evanescent hole depth is designed so that the field in the holes alone would allow a Q above 1e9
+    (Fig. S1 caption), which is a design statement and not stored. A photon background of 7.3e-4 is the limit to the
+    detector (the qubit-converted contribution is 1.8e-4, a calculated value not stored). The paper's Q is computed by the
+    authors from T1 and frequency, as the Table S2 caption says.
+  resonator:
+    kind: rectangular_3d
+    details: Storage mode of a rectangular flute cavity of offset holes drilled from both sides of a single aluminum block
+      (Fig. S1a). It has no coupling line of its own. The transmon dispersively probes it, and control pulses reach it
+      through the readout cavity port (Experimental setup, Fig. S2).
+    data_location: Fig. S1a, Fig. S2, Supplement (Flute cavity fabrication, Experimental setup) (circuit fields)
+  fabrication:
+    data_location: Supplement (Flute cavity fabrication)
+    base_film:
+      material: Al
+      details: Flute cavities machined from 99.9999 percent aluminum by drilling offset holes from the top and bottom of the
+        stock, with the overlap region defining the cavity volume. A single monolithic piece, so no seam by design.
+    packaging:
+      enclosure: The cavity block itself, potted in Eccosorb CR-110 and housed in two layers of mu-metal
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+- id: D3
+  type: cavity_3d
+  architecture: 3D monolithic flute cavity (readout mode)
+  base_metal: Al (bulk, 99.9999 percent)
+  freq_GHz_min: 8.052
+  freq_GHz_max: 8.052
+  n_devices: 1
+  notes: Strongly coupled readout cavity in the same aluminum block as D2. The paper gives only its overall quality factor, which
+    is stored as Ql since the cavity is strongly coupled to the line (the paper does not separate internal from coupling Q).
+  resonator:
+    kind: other
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Readout cavity in the same flute block as the storage cavity, with a weak input port (shorter dipole stub antenna)
+      and a strong output port (longer stub), through which the control pulses also enter (Experimental setup, Fig. S2).
+    data_location: Fig. S1b, Fig. S2, Supplement (Experimental setup) (circuit fields)
+  fabrication:
+    data_location: Supplement (Flute cavity fabrication)
+    base_film:
+      material: Al
+      details: Same monolithic 99.9999 percent aluminum block as the storage cavity.
+    packaging:
+      enclosure: The cavity block itself, potted in Eccosorb CR-110 and housed in two layers of mu-metal
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+measurements:
+- device: D1
+  quantity: T1
+  value: 108
+  unit: us
+  statistic: single
+  uncertainty: 18
+  data_location: Main text p. 2, Table S1
+  conditions: {freq_GHz: 4.749, temperature_mK: 8}
+- device: D1
+  quantity: T2DD
+  value: 61
+  unit: us
+  statistic: single
+  uncertainty: 4
+  data_location: Main text p. 2, Table S1, Supplement (Transmission matrix elements)
+  conditions: {freq_GHz: 4.749, temperature_mK: 8}
+  notes: The Supplement says the Ramsey delay includes a series of pi pulses to echo out low-frequency noise, without giving
+    the pulse number, so this is stored as T2DD. Eq. S12 calls it T2 echo.
+- device: D1
+  quantity: f01
+  value: 4.749
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2, Table S1
+- device: D1
+  quantity: anharmonicity
+  value: -139.5
+  unit: MHz
+  statistic: single
+  data_location: Table S1
+- device: D1
+  quantity: P_excited
+  value: 5.1
+  unit: percent
+  statistic: single
+  uncertainty: 0.3
+  data_location: Main text p. 2, Table S1 (printed as 5.1 +/- 0.3 x 10^-2), Supplement (Transmission matrix elements, P(e) = 0.051)
+  notes: Qubit spurious excited population from the amplitudes of two e-f Rabi experiments, with and without a g-e pi pulse.
+- device: D1
+  quantity: T_eff
+  value: 71
+  unit: mK
+  statistic: single
+  data_location: Supplement (Transmission matrix elements)
+  notes: Effective qubit temperature corresponding to the spurious population.
+- device: D1
+  quantity: f_readout
+  value: 8.052
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2, Table S1
+- device: D1
+  quantity: two_chi
+  value: -0.38
+  unit: MHz
+  statistic: single
+  data_location: Table S1 (Readout e-state shift)
+  notes: Full shift of the readout frequency between qubit g and e, printed as 2 chi.
+- device: D2
+  quantity: T1
+  value: 546
+  unit: us
+  statistic: single
+  uncertainty: 23
+  data_location: Main text p. 2 and p. 3, Table S1, Fig. S5
+  conditions: {freq_GHz: 6.011, temperature_mK: 8}
+  notes: Storage cavity lifetime from a cavity T1 experiment using the f0-g1 sideband to swap a photon in and back out.
+- device: D2
+  quantity: T2R
+  value: 774
+  unit: us
+  statistic: single
+  uncertainty: 286
+  data_location: Table S1, Supplement (Transmission matrix elements), Fig. S5
+  conditions: {freq_GHz: 6.011, temperature_mK: 8}
+  notes: Cavity dephasing time from a Ramsey measurement of a 0, 1 superposition prepared with sidebands.
+- device: D2
+  quantity: Q
+  value: 2.06e+7
+  unit: '1'
+  statistic: single
+  uncertainty: 8.69e+5
+  data_location: Main text p. 2, Table S2
+  conditions: {freq_GHz: 6.011}
+  notes: Storage cavity quality factor, which the Table S2 caption defines from T1 and frequency. This is a cavity value stored
+    under Q because no internal or loaded split is given.
+- device: D2
+  quantity: f_res
+  value: 6.011
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2, Table S1, Table S2
+  notes: Table S2 gives a frequency uncertainty of 205 Hz from Ramsey interferometry, far below the three decimals stored here.
+- device: D2
+  quantity: two_chi
+  value: -1.13
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 2, Table S1 (Storage-Qubit Stark shift)
+  notes: Full shift of the qubit frequency per storage photon (2 chi, Eq. 1), from the parity time calibration.
+- device: D2
+  quantity: P_excited
+  value: 0.073
+  unit: percent
+  statistic: single
+  uncertainty: 0.029
+  data_location: Main text p. 3, Table S1 (printed as 7.3 +/- 2.9 x 10^-4)
+  notes: Background photon occupation of the storage cavity, measured by the photon counter with no injected photons. Stored
+    under P_excited although it is a cavity mode. Table S1 labels this row with the qubit symbol, an evident typo for the cavity.
+- device: D2
+  quantity: P_excited
+  value: 0.056
+  unit: percent
+  statistic: single
+  uncertainty: 0.018
+  data_location: Supplement (Analysis with cavity backgrounds) (printed as 5.6 +/- 1.8 x 10^-4)
+  notes: Background occupation when the data are reanalyzed with cavity heating included in the Markov model and threshold 2.0e4.
+    Consistent with the 7.3e-4 value, which the paper takes as its result.
+- device: D2
+  quantity: T_eff
+  value: 39.9
+  unit: mK
+  statistic: single
+  uncertainty: 2.2
+  data_location: Main text p. 3
+  notes: Temperature corresponding to the background occupation, compared in the paper with the 8 mK fridge temperature.
+- device: D3
+  quantity: f_res
+  value: 8.052
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 2, Table S1
+- device: D3
+  quantity: Ql
+  value: 1.5e+4
+  unit: '1'
+  statistic: single
+  data_location: Main text p. 2
+  notes: Quality factor of the readout cavity, strongly coupled to the line. The paper does not split it into internal and
+    coupling parts.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Bluefors LD400
+  base_temperature_mK: 8
+  shielding: [mu_metal, ir_shield]
+  data_location: Supplement (Experimental setup), Fig. S2
+  details: Two layers of mu-metal around the device, potted in Eccosorb CR-110 (Experimental setup). The legend of Fig. S2 names
+    the grey zigzag attenuators as XMA stainless steel cryogenic attenuators, the red ones as XMA copper threaded
+    attenuators, and the grey plain box as the cryogenic microwave attenuator made by B. Palmer. The 20 dB labels in the 4K and
+    100 mK rows sit between the columns, so the values of the JPA pump and JPA flux attenuators, drawn without labels of their
+    own, are not given here. The two K and L filters are named without a type and are stored as other. The room-temperature
+    chain (AWG M8195A, PXI DAC and ADC, IQ mixer, Miteq and SRS amplifiers, YIG band-pass filter) is drawn but only its
+    main cold amplifier chain is stored here. The JPA is drawn but not used in this work (Fig. S2 caption). A 30 dB attenuator
+    terminates the pump directional coupler.
+  lines:
+  - role: readout_input
+    label: Readout
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA stainless steel cryo attenuator}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: XMA stainless steel cryo attenuator, details: 100 mK plate}
+    - {stage: mxc, part: attenuator, dB: 30, model: XMA stainless steel cryo attenuator, details: Inside the MXC shield}
+    - {stage: mxc, part: bandpass_filter, details: Labelled BP Filter}
+    - {stage: mxc, part: other, details: K and L filter with type not stated}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CR-110}
+    - {stage: mxc, part: attenuator, dB: 10, model: XMA copper threaded cryo attenuator}
+  - role: drive
+    label: Qubit and Cavity Drive
+    parts:
+    - {stage: room_temperature, part: other, details: K and L filter with type not stated}
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA stainless steel cryo attenuator}
+    - {stage: mxc, part: other, details: K and L filter with type not stated}
+    - {stage: mxc, part: attenuator, dB: 20, model: XMA copper threaded cryo attenuator}
+    - {stage: mxc, part: attenuator, model: Cryogenic microwave attenuator (courtesy of B. Palmer)}
+    - {stage: mxc, part: circulator, count: 2, model: LNF 4-8 GHz dual junction circulator, details: Shared with the output line}
+    - {stage: sample, part: ir_filter, model: Eccosorb CR-110, details: '1 dB at the readout frequency per Fig. S2, enters the strong readout port'}
+  - role: pump
+    label: JPA Pump
+    parts:
+    - {stage: 4K, part: attenuator}
+    - {stage: cold_plate, part: attenuator, details: 100 mK plate}
+    - {stage: mxc, part: directional_coupler, details: 'Pump enters the JPA through this coupler, whose other port is terminated by a 30 dB attenuator'}
+  - role: flux
+    label: JPA Flux
+    parts:
+    - {stage: 4K, part: attenuator}
+  - role: output
+    label: Output
+    parts:
+    - {stage: sample, part: ir_filter, model: Eccosorb CR-110, details: 1 dB at the readout frequency per Fig. S2}
+    - {stage: mxc, part: circulator, count: 2, model: LNF 4-8 GHz dual junction circulator}
+    - {stage: mxc, part: jpa, details: Not in operation for this work (Fig. S2 caption)}
+    - {stage: mxc, part: circulator, count: 2, model: LNF 4-8 GHz dual junction circulator}
+    - {stage: 4K, part: hemt, model: LNF 0.3-14 GHz}
+    - {stage: room_temperature, part: amplifier, model: Miteq and SRS 5X preamp stages, details: Then a YIG band-pass filter and downconversion to DC}
+pending_figures:
+- {figure: Fig. S5, what: Storage cavity T1 and Ramsey decay traces (fit values are in Table S1)}

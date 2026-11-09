@@ -1,0 +1,300 @@
+# Q-Vault source record. Edit by hand or via /curate. See schema/schema.yaml.
+citekey: leghtas2014confining
+institution: Yale University
+key_variable: Engineered two-photon loss of a 3D storage cavity through a pumped bridge transmon, confining it to a cat-state manifold
+curation:
+  source_read: arXiv:1412.4633v1 PDF (sha 3b709336), main text and supplementary material (29 pages), Tables S1 and S2 and
+    Fig. S1 rendered and checked, downloaded from arXiv (lab library not reachable)
+  source_version: arXiv:1412.4633v1
+  tier: B
+  curated_by: Claude (intake pass, intake labs resume 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D (bridge transmon on a sapphire chip spanning two Al cavities)
+  base_metal: Al
+  substrate: c-plane sapphire, double-side polished, 2 mm x 19 mm, 0.43 mm thick
+  junction_stack: Al/AlOx/Al
+  junction_method: bridge-free double-angle evaporation
+  n_devices: 1
+  freq_GHz_min: 4.9007
+  freq_GHz_max: 4.9007
+  notes: One bridge transmon whose two antenna pads couple to the TE101 modes of a storage cavity and a readout cavity. It
+    calibrates the system and measures the storage Wigner function. Its T1 of 23 us is attributed to the waveguide Purcell
+    filter despite the strong readout coupling. The text reports that the qubit thermal population rises and its lifetime
+    drops when the pump is on and photons fill the storage, not quantified. The readout separation fidelity of 99 percent
+    with about 4 readout photons is a histogram overlap, not an assignment error, and is not stored. The engineered rates
+    (g2/2pi = 111 kHz, kappa2/kappa_s = 1.0 at |xi_p|^2 = 1.2 with a 100 mW pump) are outside the coherence scope.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_coupling: capacitive
+    feedline_coupling: other
+    readout_port: inline_transmission
+    purcell_filter: true
+    purcell_filter_type: feedline_filter
+    drive_line: readout_cavity_port
+    readout_cavities: 1
+    details: Antenna pads on each side of the junction, 0.5 mm by 7.5 mm into the readout cavity and 0.5 mm by 4.2 mm with a
+      0.01 mm gap capacitor into the storage cavity, sized with finite-element simulation and black-box quantization. The
+      readout cavity is weakly coupled to an input pin and strongly coupled through an aperture (7.4 mm x 3.96 mm x 5.64 mm)
+      to a 7.62 cm WR-102 waveguide whose 5.8 GHz cutoff acts as a high-pass Purcell filter, about -70 dB at the qubit
+      frequency and -0.16 dB at the readout frequency at 300 K. Qubit pulses and the readout probe enter through the
+      readout cavity input port, the pump and the mixed drive tone enter from the output side through a circulator and the
+      waveguide. Rectangular cavity kind taken from the TE101 mode.
+    data_location: Supplement Materials and Methods (Qubit fabrication, Waveguide Purcell filter), Figs. S1 and S2
+  fabrication:
+    data_location: Supplement Materials and Methods (Qubit fabrication)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      details: Double-side-polished chip, 2 mm by 19 mm.
+    base_film:
+      material: Al
+      details: Antenna and junction formed in the same two angled depositions of 20 nm and 30 nm Al.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      oxidation: 6 min thermal oxidation in 100 Torr static pressure of 85 percent argon and 15 percent oxygen
+      details: Double-angle evaporation with the bridge-free technique of Lecocq et al. 2011, Al thicknesses 20 nm and 30
+        nm. Junction area 0.09 +- 0.02 um2, room-temperature resistance 6.67 kOhm.
+    packaging:
+      enclosure: Two halves of a high-purity aluminum block forming the storage and readout cavities, separated by a 2 mm
+        wall that the sapphire chip crosses
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: The sample sits inside a Cryoperm shield and the lines carry Eccosorb filters (Fig. S1).
+- id: D2
+  type: cavity_3d
+  architecture: Two 3D rectangular cavities (storage and readout), TE101 modes, in one high-purity Al block
+  base_metal: Al (99.99 percent, etched)
+  n_devices: 2
+  freq_GHz_min: 7.152
+  freq_GHz_max: 7.57861
+  notes: The storage cavity has minimal single-photon loss and sits above the waveguide cutoff, so it is not protected by
+    the Purcell filter. The readout cavity is overcoupled to the waveguide. Lifetimes in Table S1 come from a parity decay
+    after a displacement (storage) and from the low-power transmission linewidth (readout, 1/kappa_r). The text gives the
+    readout lifetime both as 25 ns (main text, Table S1) and as kappa_r = (26 ns)^-1 (supplement, Waveguide Purcell
+    filter). The storage-readout cross-Kerr chi_rs/2pi = 206 kHz has no vocabulary quantity and is not stored. With pump
+    powers above 100 mW the storage linewidth grows (Fig. S5).
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Each cavity has an input coupling pin. The readout cavity output couples through an aperture to the WR-102
+      waveguide and then to a transmission line through a waveguide-to-SMA adapter. The storage cavity output port was not
+      used.
+    data_location: Supplement Materials and Methods (Waveguide Purcell filter), Fig. S2a
+  fabrication:
+    data_location: Supplement Materials and Methods (Qubit fabrication)
+    base_film:
+      material: Al
+      details: Machined from 99.99 percent aluminum and acid etched to remove about 200 um of material, following Reagor et
+        al. 2013.
+    packaging:
+      enclosure: The cavity block itself, inside a Cryoperm shield
+      enclosure_material: al
+      magnetic_shield: true
+  sub_devices:
+  - {label: storage, attributes: {mode_freq_GHz: 7.57861}, notes: 'Storage cavity holding the cat-state manifold'}
+  - {label: readout, attributes: {mode_freq_GHz: 7.152}, notes: 'Readout cavity, overcoupled to the waveguide, evacuates entropy'}
+measurements:
+- device: D1
+  quantity: T1
+  value: 23
+  unit: us
+  statistic: reported
+  data_location: Table S1, Supplement (Waveguide Purcell filter)
+  conditions: {temperature_mK: 20}
+- device: D1
+  quantity: T2R
+  value: 1
+  unit: us
+  statistic: reported
+  data_location: Table S1, Supplement (Lifetimes)
+  conditions: {temperature_mK: 20}
+  notes: Measured with a Ramsey sequence (Lifetimes section). Short compared with T1, which the text uses to bound the
+    readout cavity thermal population.
+- device: D1
+  quantity: P_excited
+  value: 20
+  unit: percent
+  statistic: reported
+  data_location: Table S1, Supplement (Amplification chain, Fig. S3)
+  notes: Qubit thermal excited-state occupancy from single-shot histograms. The Fig. S3 caption gives the split the other
+    way round (20 percent ground), which reads as a typo against the text and Table S1.
+- device: D1
+  quantity: f01
+  value: 4.9007
+  unit: GHz
+  statistic: reported
+  data_location: Table S1, Fig. S4 caption
+- device: D1
+  quantity: anharmonicity
+  value: -130
+  unit: MHz
+  statistic: reported
+  data_location: Table S2 (chi_qq)
+  notes: Self-Kerr chi_qq/2pi = 130 MHz entering as minus chi_qq/2 a-dagger a-dagger a a, stored negative in the f12 minus
+    f01 convention. Measured from the two-photon g to f transition.
+- device: D1
+  quantity: Rn
+  value: 6.67
+  unit: kOhm
+  statistic: single
+  data_location: Supplement Materials and Methods (Qubit fabrication)
+  notes: Room-temperature resistance of the qubit junction, area 0.09 +- 0.02 um2.
+- device: D2
+  quantity: f_res
+  value: 7.57861
+  unit: GHz
+  statistic: reported
+  labels: [storage]
+  data_location: Table S1
+- device: D2
+  quantity: f_res
+  value: 7.152
+  unit: GHz
+  statistic: reported
+  labels: [readout]
+  data_location: Table S1
+- device: D2
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: reported
+  labels: [storage]
+  data_location: Table S1, main text p. 2 (1/kappa_s)
+  conditions: {temperature_mK: 20}
+  notes: Single-photon lifetime of the storage cavity from a parity measurement after a displacement.
+- device: D2
+  quantity: T1
+  value: 0.025
+  unit: us
+  statistic: reported
+  labels: [readout]
+  data_location: Table S1, main text p. 2 (1/kappa_r)
+  notes: Readout lifetime 1/kappa_r from the low-power linewidth, loaded by the overcoupled waveguide port. The supplement
+    elsewhere writes kappa_r = (26 ns)^-1.
+- device: D2
+  quantity: P_excited
+  value: 5
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  labels: [storage]
+  data_location: Table S1, Supplement (Thermal population)
+  notes: Bound from the unresolved one-photon peak in qubit spectroscopy, stated as at most 5 percent.
+- device: D2
+  quantity: P_excited
+  value: 2
+  unit: percent
+  statistic: bound
+  qualifier: '<'
+  labels: [readout]
+  data_location: Table S1, Supplement (Thermal population)
+  notes: Bound from the qubit dephasing rate, stated as at most 2 percent.
+- device: D2
+  quantity: two_chi
+  value: 1.585
+  unit: MHz
+  statistic: reported
+  labels: [storage]
+  data_location: Table S2 (chi_qs), Fig. S4
+  notes: Qubit to storage cross-Kerr, entering as minus chi_qs a_q-dagger a_q a_s-dagger a_s, a full shift per excitation,
+    so stored as two_chi.
+- device: D2
+  quantity: two_chi
+  value: 35
+  unit: MHz
+  statistic: reported
+  labels: [readout]
+  data_location: Table S2 (chi_qr), Supplement (Waveguide Purcell filter)
+  notes: Qubit to readout cross-Kerr, same full-shift convention. Measured as the splitting of the readout spectrum.
+- device: D2
+  quantity: anharmonicity
+  value: -2.14
+  unit: MHz
+  statistic: reported
+  labels: [readout]
+  data_location: Table S2 (chi_rr), main text p. 2
+  notes: Readout self-Kerr from the pump Stark shifts, stored negative from the Hamiltonian sign.
+- device: D2
+  quantity: anharmonicity
+  value: -0.004
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  labels: [storage]
+  data_location: Table S2 (chi_ss, in brackets), main text p. 2
+  notes: Storage self-Kerr not measured but estimated by the authors from chi_qs^2/(4 chi_qq). Stored as the paper states it,
+    negative from the Hamiltonian sign.
+- device: D2
+  quantity: Qc
+  value: 7500
+  unit: '1'
+  statistic: reported
+  labels: [readout]
+  data_location: Supplement (Waveguide Purcell filter)
+  notes: Output coupling Q of the readout cavity through the aperture to the waveguide, assuming the internal Q is much
+    larger. The input couplings, measured at room temperature, are 4,000,000 (readout) and 15,000,000 (storage) and are
+    not stored because they were not measured cold.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Dilution refrigerator, make not stated
+  base_temperature_mK: 20
+  shielding: [cryoperm, ir_shield]
+  data_location: Fig. S1, Supplement (Amplification chain)
+  details: The figure draws plates at 4 K, 1 K and 20 mK, taken as 4K, still and mxc. The pump line also carries the drive
+    tone made by mixing the pump with the doubled storage tone at room temperature, and enters the readout cavity from the
+    output side through the first circulator and the waveguide. The qubit and readout-probe line has a 20 dB directional
+    coupler at 20 mK whose coupled port is fed by a separate line with 20 dB at 4 K terminated in 50 Ohm at room
+    temperature. The JPC has 20 dB of gain over 4.6 MHz and sits in its own Cryoperm shield. The two circulators and the
+    JPC are drawn at the sample level below the mixing-chamber filters, taken as mxc. Room-temperature amplification of
+    40 dB follows the HEMT.
+  lines:
+  - role: pump
+    label: Pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, details: Low-pass and Eccosorb filter in one block}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: circulator}
+  - role: drive
+    label: Storage
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, details: Low-pass and Eccosorb filter in one block}
+    - {stage: mxc, part: attenuator, dB: 30}
+  - role: input
+    label: Qubit and readout
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, details: Low-pass and Eccosorb filter in one block}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: jpa, gain_dB: 20, details: Josephson parametric converter used in reflection as a phase-preserving amplifier}
+    - {stage: mxc, part: ir_filter, details: Eccosorb filter}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt, gain_dB: 40}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40}
+pending_figures:
+- {figure: Fig. 2, what: "Readout transmission versus probe and pump frequency showing the conversion dip, and storage occupation versus drive frequency"}
+- {figure: Fig. 3, what: "Wigner functions after 10 us of pumping for coherent initial states of different phases"}
+- {figure: Fig. 4, what: "Wigner functions and photon number distributions of the storage versus pumping time from vacuum"}
+- {figure: Fig. S4, what: "Qubit frequency versus storage photon number giving chi_qs and its second-order correction"}
+- {figure: Fig. S5, what: "Frequencies and linewidths of qubit, readout and storage versus pump power"}
+- {figure: Figs. S7-S11, what: "Wigner functions, observables and photon number distributions versus pumping time from vacuum and from Fock state 1"}

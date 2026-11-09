@@ -10,6 +10,10 @@ any extracted numbers, and the numbers can be corrected without touching the cit
 ```yaml
 citekey: place2020new            # must equal the file name and a key in bib/qvault.bib
 institution: Princeton University
+pi_lab: Houck                    # optional: whose lab the paper is from, shown as "Place et al. (Houck lab)".
+                                 # Defaults to the last author's family name; set it when the last author is not
+                                 # the PI (consortium lists, alphabetical order) or two groups share the work
+                                 # ("Houck and de Leon").
 key_variable: Base metal Ta vs Nb # what the paper varied, in a few words
 curation:
   source_read: Published full text (PMC)   # what was actually read

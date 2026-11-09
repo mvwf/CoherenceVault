@@ -1,0 +1,243 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: barends2010minimal
+institution: Delft University of Technology and SRON Netherlands Institute for Space Research
+key_variable: NbTiN vs Ta quarter-wave CPW resonators on Si, and KOH-etched substrate grooves in the gaps, for single-photon
+  internal Q
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 bc4b6a7d, 4 pages, stamp arXiv:1005.0408v1), full text and
+    Table I (layout text)
+  source_version: arXiv:1005.0408v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: high-resistivity (100) Si, hydrogen passivated
+  freq_GHz_min: 3.7
+  freq_GHz_max: 6.2
+  n_devices: 3
+  notes: Standard-geometry NbTiN quarter-wave CPW resonators (centre width 3 um, gap 2 um) at 3.7, 4.2 and 6.2 GHz,
+    capacitively coupled to a feedline; Q is the unloaded (internal) Q from feedline transmission, measured at 60 mK
+    (ADR) and 310 mK (He-3 sorption cooler). The paper does not say whether these used the 300 nm or the 50 nm NbTiN film.
+    Single-photon loss scales with tanh(hf/2kT). A fit with TLS in the metal surfaces and in the exposed Si surface plus a
+    constant term gives (Table I, per unit thickness for permittivity 1) a metal-layer QTLS0/(eps t) of 330 to 450 per nm
+    with saturation field 0.05 kV/m and an Si-surface value of 13 to 16 per nm with 5 kV/m; these normalized values are not
+    the vocabulary Q_TLS0 and are kept here. Q shows an inflection near 1e2 to 1e3 photons.
+  labels: ['3.7 GHz', '4.2 GHz', '6.2 GHz']
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    center_width_um: 3
+    gap_um: 2
+    data_location: Main text p. 1, Fig. 1 caption
+  fabrication:
+    data_location: Main text p. 1
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 1
+      preparation: [other]
+      details: Hydrogen-passivated high-resistivity (above 1 kOhm cm) wafer.
+    base_film:
+      material: NbTiN
+      deposition: dc_sputter
+      details: DC sputtered from a NbTi target with 70 at.% Nb and 30 at.% Ti. Films of 300 nm (Tc 14.7 K, 161 uOhm cm, RRR
+        0.94) and 50 nm (Tc 13.6 K, 142 uOhm cm, RRR 0.96).
+    patterning:
+      etch: dry_fluorine
+      details: Reactive ion etch in SF6/O2.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  substrate: high-resistivity (100) Si, hydrogen passivated
+  freq_GHz_min: 3.2
+  freq_GHz_max: 5.0
+  n_devices: 3
+  notes: Ta quarter-wave CPW resonators of the same geometry at 3.2, 4.5 and 5.0 GHz. Q falls quickly with power to a
+    low-power plateau. Table I fit gives a metal-layer QTLS0/(eps t) of 70 to 90 per nm with saturation fields 0.1 to 2
+    kV/m and an Si-surface value of 1.1 to 1.9 per nm with 2 kV/m; the authors assign the loss to the Ta native oxide.
+  labels: ['3.2 GHz', '4.5 GHz', '5.0 GHz']
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    center_width_um: 3
+    gap_um: 2
+    data_location: Main text p. 1, Fig. 1 caption
+  fabrication:
+    data_location: Main text p. 1
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 1
+    base_film:
+      material: Ta
+      deposition: sputter
+      thickness_nm: 150
+      details: Tc 4.43 K, 8.4 uOhm cm, RRR 3.0, on a similar wafer.
+    patterning:
+      etch: dry_fluorine
+      details: CF4/O2 plasma.
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: high-resistivity (100) Si, HF cleaned, KOH grooves in the gaps
+  freq_GHz_min: 4.2
+  freq_GHz_max: 5.2
+  n_devices: 4
+  notes: Redesigned straight 50 nm NbTiN quarter-wave resonators along the Si (110) axis with 0.9 um deep KOH-etched grooves
+    in the gaps along their full length. With centre width 3 um and gap 2 um (4.7 GHz) the single-photon Q reaches an
+    intensity-independent plateau of 350e3; widening the centre to 6 um (4.2, 4.4 and 5.2 GHz) raises it to about 450e3, and
+    the best is 470e3, for which the authors estimate an 18 us single-photon lifetime at 4.2 GHz. The abstract rounds this
+    to 500e3. Measured at 60 mK.
+  sub_devices:
+  - label: S3W2-4.7GHz
+    attributes: {geometry: 'centre 3 um, gap 2 um, grooves', mode_freq_GHz: 4.7}
+  - label: S6W2-4.2GHz
+    attributes: {geometry: 'centre 6 um, gap 2 um, grooves', mode_freq_GHz: 4.2}
+  - label: S6W2-4.4GHz
+    attributes: {geometry: 'centre 6 um, gap 2 um, grooves', mode_freq_GHz: 4.4}
+  - label: S6W2-5.2GHz
+    attributes: {geometry: 'centre 6 um, gap 2 um, grooves', mode_freq_GHz: 5.2}
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    gap_um: 2
+    details: Centre width 3 or 6 um by sub-device; straight resonators with substrate removed from the gaps.
+    data_location: Main text p. 3-4, Fig. 3 caption
+  fabrication:
+    data_location: Main text p. 1 and p. 3
+    substrate:
+      material: si
+      orientation: (100)
+      resistivity_kohm_cm: 1
+      preparation: [hf_dip]
+    base_film:
+      material: NbTiN
+      deposition: dc_sputter
+      thickness_nm: 50
+      details: Same NbTiN sputter process as D1 (Tc 13.6 K for 50 nm).
+    patterning:
+      etch: dry_fluorine
+      details: SF6/O2 reactive ion etch, then 0.9 um deep KOH wet-etched grooves in the Si gaps.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  shielding: [superconducting_shield, cryoperm]
+  data_location: Main text p. 1
+  details: Two cryostats, a He-3 sorption cooler at 310 mK with a superconducting magnetic shield, and an adiabatic
+    demagnetization refrigerator at 60 mK with an outer cryoperm and inner superconducting shield. Network analyzer locked to
+    a frequency standard; an isolator sits before the low-noise amplifier. Stages and attenuations are not given.
+  lines:
+  - role: output
+    label: feedline output
+    parts:
+    - {stage: not_stated, part: isolator}
+    - {stage: not_stated, part: amplifier, details: Low-noise amplifier}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 250000
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 1-2, Fig. 1
+  conditions: {temperature_mK: 60, photon_number: 1}
+- device: D2
+  quantity: Qi_SP
+  value: 40000
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 2, Fig. 1
+  conditions: {temperature_mK: 60, photon_number: 1}
+- device: D1
+  quantity: Qi_HP
+  value: 800000
+  unit: '1'
+  statistic: min
+  data_location: Main text p. 2
+  notes: Many-photon Q of 0.8e6 to 1.5e6 is stated jointly for both materials.
+- device: D1
+  quantity: Qi_HP
+  value: 1500000
+  unit: '1'
+  statistic: max
+  data_location: Main text p. 2
+- device: D2
+  quantity: Qi_HP
+  value: 800000
+  unit: '1'
+  statistic: min
+  data_location: Main text p. 2
+  notes: Joint range for both materials.
+- device: D2
+  quantity: Qi_HP
+  value: 1500000
+  unit: '1'
+  statistic: max
+  data_location: Main text p. 2
+- device: D1
+  quantity: Q_other
+  value: 900000
+  unit: '1'
+  statistic: min
+  data_location: Table I
+  notes: Fitted intensity-independent Q0 range 0.9e6 to 1.3e6.
+- device: D1
+  quantity: Q_other
+  value: 1300000
+  unit: '1'
+  statistic: max
+  data_location: Table I
+- device: D2
+  quantity: Q_other
+  value: 1700000
+  unit: '1'
+  statistic: min
+  data_location: Table I
+  notes: Fitted Q0 range 1.7e6 to 3e6.
+- device: D2
+  quantity: Q_other
+  value: 3000000
+  unit: '1'
+  statistic: max
+  data_location: Table I
+- device: D3
+  quantity: Qi_SP
+  value: 350000
+  unit: '1'
+  statistic: single
+  labels: [S3W2-4.7GHz]
+  data_location: Main text p. 4, Fig. 3
+  conditions: {temperature_mK: 60, photon_number: 1, freq_GHz: 4.7}
+  notes: Intensity-independent plateau.
+- device: D3
+  quantity: Qi_SP
+  value: 450000
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  labels: [S6W2-4.2GHz, S6W2-4.4GHz, S6W2-5.2GHz]
+  data_location: Main text p. 4, Fig. 3
+  conditions: {temperature_mK: 60, photon_number: 1}
+- device: D3
+  quantity: Qi_SP
+  value: 470000
+  unit: '1'
+  statistic: best
+  data_location: Main text p. 4
+  conditions: {temperature_mK: 60, photon_number: 1}
+  notes: Highest single-photon Q quoted (the authors estimate an 18 us lifetime at 4.2 GHz from it); the text does not name
+    the resonator.
+pending_figures:
+- {figure: Fig. 1, what: Internal Q against photon number for NbTiN and Ta resonators at 60 and 310 mK with TLS fits}
+- {figure: Fig. 3, what: Internal Q against photon number for standard and grooved NbTiN resonators at 60 mK}

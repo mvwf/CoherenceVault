@@ -1,0 +1,103 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wang2008measurement
+institution: University of California, Santa Barbara
+key_variable: Re half-wave CPW resonator with reduced amorphous dielectric, measured through a phase qubit by Fock-state
+  decay up to 15 photons
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 7f828ac0, 4 pages, stamp arXiv:0808.3279v1), full text and
+    Table I (layout text)
+  source_version: arXiv:0808.3279v1
+  tier: B
+  curated_by: Claude (intake labs resume 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  n_devices: 1
+  notes: Superconducting phase qubit (device type other for lack of a phase qubit type) capacitively coupled to the
+    resonator D2 through a 2.6 fF design capacitor; spectroscopy gives a qubit-resonator splitting of 19.0 +- 0.5 MHz and the
+    n = 1 Fock-state Rabi frequency is 19.33 MHz (splitting not halved into g_qr). Measurement visibility close to 90%. The
+    qubit's phase coherence time is stated without its protocol.
+  fabrication:
+    data_location: Main text p. 2, Acknowledgments
+    facility: UCSB Nanofabrication Facility
+    notes: Layout similar to the group's earlier qubit-resonator devices; a new design and process reduce amorphous
+      dielectric near the resonator. No further details.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Re
+  freq_GHz_min: 6.570
+  freq_GHz_max: 6.570
+  n_devices: 1
+  notes: Half-wavelength CPW resonator of total length 8.8 mm with a Re centre conductor (Tc about 1.8 K, less native oxide
+    than Al); frequency matches design including kinetic inductance. The same wafer carries a twin resonator wired to a
+    classical amplifier for a transmission Q measurement. Fock-state lifetimes from Table I scale as T1/n, with averages of
+    3.20, 1.61, 1.06, 0.79, 0.66 and 0.64 us for n = 1 to 6 (no vocabulary quantity for an n-photon lifetime); a coherent
+    state with mean photon number about 7.14 decays with 3.43 us. The paper predicts T1 = 3.15 us from the classical Q.
+    Three times longer resonator T1 than the group's previous experiment.
+  resonator:
+    kind: cpw_half_wave
+    length_mm: 8.8
+    details: Coupled capacitively to the phase qubit; the classical-measurement twin is connected to a preamplifier line.
+    data_location: Fig. 1 caption, main text p. 2
+  fabrication:
+    data_location: Main text p. 2
+    base_film:
+      material: Re
+    notes: Rhenium centre conductor; reduced amorphous dielectric near the resonator. Substrate not stated.
+measurements:
+- device: D1
+  quantity: T1
+  value: 600
+  unit: ns
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 2
+- device: D1
+  quantity: T2
+  value: 100
+  unit: ns
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 2
+  notes: Called the phase coherence time, protocol not stated.
+- device: D2
+  quantity: T1
+  value: 3.47
+  unit: us
+  statistic: single
+  data_location: Main text p. 2, Fig. 2a
+  conditions: {freq_GHz: 6.570, photon_number: 1}
+  notes: Decay of a single photon swapped in and out by the qubit.
+- device: D2
+  quantity: T2R
+  value: 6.53
+  unit: us
+  statistic: single
+  data_location: Main text p. 2, Fig. 2a
+  conditions: {freq_GHz: 6.570}
+  notes: Resonator Ramsey decay time through the qubit.
+- device: D2
+  quantity: T1
+  value: 3.20
+  unit: us
+  statistic: mean
+  data_location: Table I
+  conditions: {freq_GHz: 6.570}
+  notes: Average of the n = 1 Fock-state lifetime fits to Fig. 4(a)-(c), which the table uses as T1.
+- device: D2
+  quantity: Qi_LP
+  value: 130000
+  unit: '1'
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 2
+  notes: Low-power quality factor of the twin resonator from a classical transmission measurement; the text calls it the
+    resonator quality factor without saying internal or loaded. Reviewer check.
+pending_figures:
+- {figure: Fig. 2a, what: Resonator energy decay and Ramsey fringes measured through the qubit}
+- {figure: Fig. 3 and Fig. 4, what: Fock-state decay maps and occupation probabilities against delay for n = 1 to 6}
+- {figure: Fig. 5, what: Coherent-state Poisson fits and mean photon number against delay}

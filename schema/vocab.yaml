@@ -36,6 +36,7 @@ quantities:
   Qi_HP:         {units: ['1'], meaning: Resonator internal Q at high power (TLS saturated)}
   Qi:            {units: ['1'], meaning: Resonator internal Q at the condition set by the series x or conditions (use Qi_SP/LP/HP for headline values)}
   Qc:            {units: ['1'], meaning: Resonator coupling Q}
+  Ql:            {units: ['1'], meaning: Resonator loaded (total) Q, 1/Ql = 1/Qi + 1/Qc}
   Q_TLS0:        {units: ['1'], meaning: TLS-limited Q at zero power and temperature (inverse linear TLS absorption) from a TLS model fit}
   Q_other:       {units: ['1'], meaning: Power- and temperature-independent Q from a loss-model fit (the high-power asymptote of Qi)}
   Gamma1:        {units: [1/ns, 1/us, 1/ms, 1/s], meaning: Energy relaxation rate 1/T1 as reported (say angular or ordinary in notes if stated)}

@@ -546,9 +546,10 @@ function deviceSketch(d, { interactive = true, key = null } = {}) {
   // An on-chip flux line only when the record says there is one (many tunable qubits are biased by an external coil).
   const tunable = ["on_chip_line", "line_and_coil"].includes(q.flux_bias);
   if (tunable && !threeD && jx != null) {
-    const fg = group(`<b>Flux line</b><br>On-chip bias line that threads magnetic flux through the SQUID loop to tune the qubit frequency. Drawn schematically.`, "Flux line");
+    const fg = group(`<b>Flux line</b><br>On-chip bias line that threads magnetic flux through the SQUID loop to tune the qubit frequency. It ends in a short to the ground plane next to the loop: the bias current returns through the ground, and the field of that current loop threads the SQUID. Drawn schematically.`, "Flux line");
     const fx = jx + 34;
     cpw(fg, `M${fx} ${H} V${jy + 30} H${jx + 10}`, 6, 4);
+    add(fg, "rect", { x: jx + 10 - 3, y: jy + 30 - 7, width: 6, height: 14, fill: metal });   // the short to ground
   }
 
   // The junction with its leads.

@@ -373,8 +373,8 @@ def check_series(stem: str, s: dict, devs: dict, vocab: dict, E, W) -> None:
         t1 = qs.get("T1", {})
         for q in T2_QUANTITIES:
             for lb, t2 in qs.get(q, {}).items():
-                if lb in t1 and t2 > 2 * t1[lb] * 1.0001:
-                    E(stem, f"device {dev} label {lb} ({st}): {q} {t2:.3g} s exceeds 2*T1 {2*t1[lb]:.3g} s")
+                if lb in t1 and t2 > 2 * t1[lb] * 1.03:
+                    E(stem, f"device {dev} label {lb} ({st}): {q} {t2:.3g} s exceeds 2*T1 {2*t1[lb]:.3g} s by more than 3 % (rounding allowance)")
 
 
 POPULATION_STATS = ("median", "mean", "min", "max", "p10", "p90")
@@ -546,8 +546,8 @@ def main() -> int:
         for dev, vals in peak.items():
             t1 = vals.get("T1", 0.0)
             t2 = max((vals.get(k, 0.0) for k in T2_QUANTITIES), default=0.0)
-            if t1 and t2 and t2 > 2 * t1 * 1.0001:
-                E(stem, f"device {dev}: peak T2 {t2:.3g} s exceeds 2*T1 {2*t1:.3g} s")
+            if t1 and t2 and t2 > 2 * t1 * 1.03:
+                E(stem, f"device {dev}: peak T2 {t2:.3g} s exceeds 2*T1 {2*t1:.3g} s by more than 3 % (rounding allowance)")
 
         for (dev, st), vals in by_stat.items():
             d = devs.get(dev) or {}

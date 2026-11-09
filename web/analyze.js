@@ -51,11 +51,22 @@ const filmOf = (variable, pts) => {
   return m.length ? `${m.join(" and ")} film` : "base film";
 };
 const EVIDENCE = {
-  clear: ["clear", "The 95 % bootstrap interval of the ratio lies on one side of 1"],
-  unresolved: ["unresolved", "The 95 % bootstrap interval of the ratio includes 1, so these devices do not settle the direction"],
+  clear: ["clear", "The 95 % bootstrap interval of the ratio lies on one side of 1 and, when a rank test is possible, its p is below 0.05"],
+  unresolved: ["unresolved", "The 95 % bootstrap interval of the ratio includes 1 (or the rank test's p is 0.05 or more), so these devices do not settle the direction"],
   few: ["too few", "A level has fewer than 3 values, too few for an interval"],
   confounded: ["confounded", "Every changed device also differs in another recorded way"],
 };
+// One-line explanations of the statistics, shown on hover or focus wherever the term appears.
+const TERMS = {
+  p: "If the change did nothing, the chance the ranks would split at least this unevenly. It is not the chance that the effect is real, and it says nothing about how big the effect is (the ratio does).",
+  ci: "Resample these devices many times and recompute the ratio: 95 % of the recomputed ratios land in this range. It says how far the ratio could move with devices like these, not the chance that the true ratio is inside it, and it trusts the measured devices to be typical.",
+  confounded: "Every device with this change also differs in another recorded way, so the ratio mixes the two changes and cannot be credited to either.",
+  minp: "An exact rank test has only C(n1 + n2, n1) equally likely ways to split the ranks, so its two-sided p can never be smaller than 2 divided by that count. With 3 against 3 that floor is 0.10, whatever the values are.",
+  multiplicity: "Each test alone is wrong 1 time in 20 when nothing is going on. Look at 40 comparisons and about 2 come out clear by chance. Holm and Benjamini-Hochberg raise the bar so the list as a whole keeps that error rate.",
+  holm: "Holm: the smallest p must beat 0.05/m, the next 0.05/(m-1), and so on, which keeps the chance of even one false clear call at 5 %.",
+  bh: "Benjamini-Hochberg: the i-th smallest p must beat 0.05·i/m, which keeps the expected share of false calls among the clear calls at 5 %. Less strict than Holm.",
+};
+const term = (text, key) => h("span", { title: TERMS[key], tabindex: 0, "aria-label": `${text}. ${TERMS[key]}`, style: "text-decoration:underline dotted;text-decoration-color:var(--muted);text-underline-offset:2px;cursor:help" }, text);
 const qUnit = q => QVCompare.displayUnit(q);
 const qVal = (q, si) => QVCompare.toDisplay(q, Number(si));
 const withUnit = (q, v) => `${fmt(v, 3)}${qUnit(q) ? " " + qUnit(q) : ""}`;
@@ -65,8 +76,10 @@ const STRATA_COLORS = [1, 2, 3, 4, 5, 6].map(i => `var(--series-${i})`);
 
 
 // ------------------------------------------------------------------ a horizontal strip chart
-// rows: [{label, sub, points: [{v, color, tip, label, hollow}], stats: {median, q1, q3}, faded}]. One row per group, a
-// box from the first to the third quartile, a tick at the median, every value a dot. Long group names fit on the left.
+// rows: [{label, sub, points: [{v, color, tip, label, hollow}], bounds: [{v, qualifier, color, tip, label, sel}], stats: {median, q1, q3},
+// faded}]. One row per group, a box from the first to the third quartile, a tick at the median, every value a dot. A stated
+// bound ("> 1 ms", "< 1e-6") is an arrow at the bound, or at the edge of the strip when it is off the scale, and is in no
+// statistic. Long group names fit on the left.
 function hStrip(rows, { xlabel = "", log = null, labelW = 240 } = {}) {
   const host = h("div.hstrip");
   const vals = rows.flatMap(r => r.points.map(p => p.v)).filter(v => Number.isFinite(v) && (log === false || v > 0));
@@ -131,23 +144,39 @@ function hStrip(rows, { xlabel = "", log = null, labelW = 240 } = {}) {
     });
     // The median goes on top of the dots, so it stays visible in a dense group.
     if (s && s.n >= 2 && Number.isFinite(s.median)) g.append(svgEl("line", { x1: X(s.median), x2: X(s.median), y1: y - 12, y2: y + 12, class: "hstrip-median" }));
+    // Bounds: an arrow in the lower part of the band pointing the way the true value lies, clamped to the strip.
+    (r.bounds || []).filter(b => Number.isFinite(b.v) && (!log || b.v > 0)).forEach((b, j) => {
+      const x = Math.max(labelW + 8, Math.min(W - 18, X(b.v))), yy = y + 11 + (j % 2) * 3, right = b.qualifier === ">";
+      const d = right ? `M${x - 8},${yy - 3.5} h5 l5,3.5 l-5,3.5 h-5 z` : `M${x + 8},${yy - 3.5} h-5 l-5,3.5 l5,3.5 h5 z`;
+      const a = svgEl("path", { d, class: "hstrip-dot", style: `fill:${b.color};opacity:.85` });
+      if (b.tip) bind(a, b.tip, b.label || "");
+      if (b.sel) { linkPoint(a, b.sel); items.push({ x, y: yy, key: b.sel }); a.addEventListener("click", e => { e.stopImmediatePropagation(); e.preventDefault(); if (e.shiftKey || e.metaKey || e.ctrlKey) QVSel.toggle([b.sel]); else pointMenu(e.clientX || e.clientY ? e : null, b.sel, a); }, true); }
+      g.append(a);
+    });
     svg.append(g);
   });
   host.prepend(svg);
-  if (items.length) {
-    enableBrush(svg, items, { x0: labelW - 8, x1: W, y0: top, y1: H - bottom });
-    QVSel.paint(host);
-    host.append(h("p.small.muted.select-hint", {}, "Click a dot for its paper, Compare and Select. Drag a box or click a group's name to select many (shift adds)."));
+  const nBounds = rows.reduce((n, r) => n + (r.bounds || []).length, 0);
+  if (items.length || nBounds) {
+    if (items.length) { enableBrush(svg, items, { x0: labelW - 8, x1: W, y0: top, y1: H - bottom }); QVSel.paint(host); }
+    host.append(h("p.small.muted.select-hint", {}, items.length ? "Click a dot for its paper, Compare and Select. Drag a box or click a group's name to select many (shift adds). " : "",
+      nBounds ? `Arrows are stated bounds (${nBounds} here, "> x" pointing right, "< x" left): they sit at the bound, or at the edge of the strip when it is off the scale, and are left out of the median and the box.` : ""));
   }
   return host;
 }
 
 // ------------------------------------------------------------------ data
 
+// A bound ("> 1 ms", "< 1e-6") is not a measured value: it is shown where it is stored but kept out of every statistic.
+const isBound = r => r.qualifier === ">" || r.qualifier === "<";
+// The stated bounds of one stored table, drawn as arrows next to its measured values.
+const tableBounds = (key, sid) => QV.points.filter(p => p.kind === "per_device" && p.status === "current" && p.citekey === key && p.series_id === sid && p.value_si !== "" && isBound(p));
+const boundText = (q, b) => `${b.qualifier} ${withUnit(q, qVal(q, b.value_si))}`;
+
 // Per-device points of the outcome quantities, grouped by stored table (series).
 function seriesTables() {
   const by = {};
-  QV.points.filter(p => p.kind === "per_device" && p.status === "current" && OUTCOMES.includes(p.quantity) && p.value_si !== "")
+  QV.points.filter(p => p.kind === "per_device" && p.status === "current" && OUTCOMES.includes(p.quantity) && p.value_si !== "" && !isBound(p))
     .forEach(p => (by[`${p.citekey}|${p.series_id}`] ||= []).push(p));
   return Object.values(by);
 }
@@ -164,7 +193,7 @@ function allEffects() {
       const e = QVAnalyze.effect(rows, variable, varying.filter(o => o !== variable));
       if (!e || e.levels.length > 6) continue;
       e.comparisons.forEach(c => out.push({ id: `${pts[0].citekey}|${pts[0].series_id}|${variable}|${c.level}`, key: pts[0].citekey, sid: pts[0].series_id,
-        quantity: q, variable, effect: e, c, pts, where: pts[0].data_location, verdict: QVAnalyze.verdict(q, c.ratio),
+        quantity: q, variable, effect: e, c, pts, rows, where: pts[0].data_location, verdict: QVAnalyze.verdict(q, c.ratio),
         s: QVAnalyze.strength(rows, e, c, { variable }), film: filmOf(variable, pts) }));
     }
   }
@@ -187,9 +216,13 @@ function ratioBar(ratio, verdict, ci) {
 
 // n significant figures (fmt keeps two more, for stored values).
 const sig = (v, n = 3) => (Number.isFinite(v) ? String(+v.toPrecision(n)) : "");
-const evidenceBadge = e => h(`span.badge.ev-${e.s.evidence}`, { title: EVIDENCE[e.s.evidence][1] }, EVIDENCE[e.s.evidence][0]);
+const evidenceBadge = e => h(`span.badge.ev-${e.s.evidence}`, { title: e.s.evidence === "confounded" ? TERMS.confounded : EVIDENCE[e.s.evidence][1], tabindex: 0 }, EVIDENCE[e.s.evidence][0]);
 const ciText = s => (s.ci ? `×${sig(s.ci.lo)} – ×${sig(s.ci.hi)}` : "");
 const pText = p => (p == null || !Number.isFinite(p) ? "" : p < 0.001 ? "p < 0.001" : `p = ${sig(p, 2)}`);
+// " (the smallest 3 vs 3 can give)" when the test's p sits at its floor, so a reader sees that n, not the data, set it.
+const minPNote = s => (s.test && s.test.method === "exact" && s.minP != null && s.test.p <= s.minP * (1 + 1e-9) ? ` (the smallest ${s.nChanged} vs ${s.nBase} can give)` : "");
+const ADJ = { holm: "Holm", bh: "Benjamini-Hochberg" };
+const adjName = k => ADJ[k] || "";
 // What one comparison changes, in words: "Al film: 150 nm → 300 nm".
 const changeText = e => `${e.film ? e.film + ": " : ""}${levelText(e.variable, e.effect.baseline)} → ${levelText(e.variable, e.c.level)}`;
 
@@ -214,15 +247,16 @@ function forest(list, onPick) {
   svg.append(svgEl("text", { x: (W + labelW) / 2, y: H - 6, class: "label", "text-anchor": "middle" }, "changed median ÷ baseline median, with its 95 % bootstrap interval"));
   const bind = attachTip(host);
   rows.forEach((e, i) => {
-    const y = top + i * rowH + rowH / 2, faded = e.s.evidence === "confounded" || e.s.evidence === "few";
-    const g = svgEl("g", { class: `forest-row ev-${e.s.evidence}${faded ? " faded" : ""}`, tabindex: 0, role: "button" });
+    const y = top + i * rowH + rowH / 2, faded = e.s.evidence === "confounded" || e.s.evidence === "few" || e.dropped;
+    const g = svgEl("g", { class: `forest-row ev-${e.s.evidence}${faded ? " faded" : ""}${e.dropped ? " dropped" : ""}`, tabindex: 0, role: "button" });
     if (i % 2 === 0) g.append(svgEl("rect", { x: 0, y: y - rowH / 2, width: W, height: rowH, class: "hstrip-band" }));
     const name = `${sourceLabel(e.key)} · ${e.quantity} · ${levelText(e.variable, e.effect.baseline)} → ${levelText(e.variable, e.c.level)}`;
     g.append(svgEl("text", { x: 4, y: y + 4, class: "hstrip-label" }, name.length > 52 ? name.slice(0, 51) + "…" : name));
     if (e.s.ci) g.append(svgEl("line", { x1: X(e.s.ci.lo), x2: X(e.s.ci.hi), y1: y, y2: y, class: "forest-ci" }));
     g.append(svgEl("circle", { cx: X(e.c.ratio), cy: y, r: 4.5, class: `forest-dot ${e.verdict}` }));
     bind(g, `<b>${esc(sourceLabel(e.key))}</b> · ${esc(e.quantity)} (${esc(e.sid)})<br>${esc(EFFECT_VARS[e.variable][0])}: ${esc(changeText(e))}` +
-      `<br>ratio ×${esc(sig(e.c.ratio))}${e.s.ci ? `, 95 % interval ${esc(ciText(e.s))}` : ""}${e.s.test ? `<br>Mann-Whitney ${esc(pText(e.s.test.p))}` : ""}` +
+      `<br>ratio ×${esc(sig(e.c.ratio))}${e.s.ci ? `, 95 % interval ${esc(ciText(e.s))}` : ""}${e.s.test ? `<br>Mann-Whitney ${esc(pText(e.s.test.p))}${esc(minPNote(e.s))}` : ""}` +
+      `${e.padj != null ? `<br>adjusted for ${esc(adjName(e.adj))}: ${esc(pText(e.padj))}${e.dropped ? ", no longer clear" : ""}` : ""}` +
       `<br>${esc(EVIDENCE[e.s.evidence][0])}: ${esc(EVIDENCE[e.s.evidence][1].toLowerCase())}<br><span class="tip-muted">Click to open</span>`, name);
     g.addEventListener("click", () => onPick(e));
     g.addEventListener("keydown", ev => { if (ev.key === "Enter") onPick(e); });
@@ -236,11 +270,89 @@ function controlBadge(e) {
   const c = e.c;
   if (c.control === "only_change") return h("span.badge.ctl-only", { title: "No other recorded variable changes across these devices" }, "only this changes");
   if (c.control === "matched") return h("span.badge.ctl-matched", { title: `Devices that agree on ${e.effect.alsoVaries.map(v => EFFECT_VARS[v]?.[0] || v).join(", ")} compared with each other, ratios ${c.groupRatios.map(r => "×" + fmt(r, 2)).join(", ")}` }, `matched in ${c.matchedGroups} group${c.matchedGroups === 1 ? "" : "s"}`);
-  return h("span.badge.ctl-confounded", { title: "Every device that has this change also differs in these recorded ways, so the ratio mixes them" },
+  return h("span.badge.ctl-confounded", { title: TERMS.confounded },
     `confounded with ${e.effect.alsoVaries.map(v => (EFFECT_VARS[v]?.[0] || v).toLowerCase()).join(", ")}`);
 }
 
 // ------------------------------------------------------------------ Effects tab
+
+// The whole bootstrap behind one interval, not only its two ends: every resampled ratio as a histogram on a log axis
+// with its running share (the staircase), the 95 % interval, and controls for the number of resamples and the seed so
+// a reader sees how much the interval itself moves. With 3 devices a side the median of a resample is always one of
+// those 3 values, so the ratio takes at most 9 values and the staircase has a few tall steps.
+function bootstrapPanel(e, { open = false } = {}) {
+  let reps = 2000, seed = 1, drawn = false;
+  const body = h("div");
+  const box = h("details", { open: open ? "" : null, style: "margin:4px 0 10px" },
+    h("summary.small", {}, `Show the bootstrap behind this interval (${levelText(e.variable, e.c.level)} against ${levelText(e.variable, e.effect.baseline)})`), body);
+  const draw = () => {
+    drawn = true;
+    const s = reps === 2000 && seed === 1 ? e.s : QVAnalyze.strength(e.rows, e.effect, e.c, { variable: e.variable, seed, reps });
+    const ci = s.ci, xs = ci ? ci.samples.filter(v => v > 0) : [];
+    body.replaceChildren();
+    const chip = (label, pressed, onclick, title) => h("button.chip", { type: "button", "aria-pressed": pressed ? "true" : "false", title, onclick }, label);
+    const seedBox = h("input", { type: "number", value: seed, min: 0, step: 1, style: "width:5.5em", "aria-label": "seed of the random generator",
+      onchange: ev => { seed = Math.max(0, Math.floor(Number(ev.target.value) || 0)); draw(); } });
+    body.append(h("div.compare-controls", {},
+      h("span.small", {}, "resamples "), h("div.chips", {}, [200, 2000, 10000].map(n => chip(String(n), reps === n, () => { reps = n; draw(); },
+        n === 2000 ? "What the page uses" : n === 200 ? "Few resamples: the interval wobbles from seed to seed" : "Many resamples: the interval settles, but no more than the devices allow"))),
+      h("label.small", {}, "seed ", seedBox), chip("another seed", false, () => { seed += 1; draw(); }, "Draw the same number of resamples from a different starting point")));
+    if (!xs.length) { body.append(h("p.small.muted", {}, "No interval: a level has no values to resample.")); return; }
+    // The drawing. Each distinct ratio gets its own bar when there are few (the staircase), equal bins in log space otherwise.
+    const W = 640, H = 170, left = 8, right = 8, top = 10, bottom = 34, PH = H - top - bottom;
+    const distinct = [...new Set(xs)];
+    const lxs = xs.map(Math.log10);
+    let lo = Math.min(...lxs, Math.log10(e.c.ratio), 0), hi = Math.max(...lxs, Math.log10(e.c.ratio), 0);
+    if (hi - lo < 0.1) { lo -= 0.05; hi += 0.05; }
+    const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+    const X = v => left + (Math.log10(v) - lo) / (hi - lo) * (W - left - right);
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "hstrip-svg", role: "img", style: "max-width:640px",
+      "aria-label": `Histogram of ${xs.length} bootstrap ratios, 95 % interval ×${sig(ci.lo)} to ×${sig(ci.hi)}` });
+    for (const v of axisTicks(lo, hi, true)) {
+      svg.append(svgEl("line", { x1: X(v), x2: X(v), y1: top, y2: top + PH, class: "grid" }));
+      svg.append(svgEl("text", { x: X(v), y: top + PH + 14, class: "tick", "text-anchor": "middle" }, `×${tickText(v)}`));
+    }
+    let bars;
+    if (distinct.length <= 30) {
+      const counts = {}; xs.forEach(v => { counts[v] = (counts[v] || 0) + 1; });
+      bars = distinct.sort((a, b) => a - b).map(v => ({ x0: X(v) - 3, x1: X(v) + 3, n: counts[v] }));
+    } else {
+      const nb = 40, step = (hi - lo) / nb, counts = new Array(nb).fill(0);
+      lxs.forEach(l => { counts[Math.min(nb - 1, Math.floor((l - lo) / step))]++; });
+      bars = counts.map((n, i) => ({ x0: left + i / nb * (W - left - right), x1: left + (i + 1) / nb * (W - left - right), n }));
+    }
+    const maxN = Math.max(...bars.map(b => b.n));
+    bars.filter(b => b.n).forEach(b => svg.append(svgEl("rect", { x: b.x0, width: Math.max(1, b.x1 - b.x0 - 0.5), y: top + PH - b.n / maxN * PH, height: b.n / maxN * PH, class: "hstrip-box" })));
+    // The running share of resamples at or below each ratio: a staircase, with one step per distinct value.
+    let d = `M${X(xs[0])},${top + PH}`, k = 0;
+    for (let i = 0; i < xs.length; i++) { if (i + 1 < xs.length && xs[i + 1] === xs[i]) continue; k = i + 1; d += ` H${X(xs[i])} V${top + PH - k / xs.length * PH}`; }
+    d += ` H${W - right}`;
+    svg.append(svgEl("path", { d, fill: "none", style: "stroke:var(--text);stroke-width:1.6", "aria-hidden": "true" }));
+    [0.025, 0.975].forEach(q => svg.append(svgEl("line", { x1: left, x2: W - right, y1: top + PH - q * PH, y2: top + PH - q * PH, class: "grid", style: "stroke-dasharray:3 4" })));
+    svg.append(svgEl("line", { x1: X(1), x2: X(1), y1: top, y2: top + PH, class: "forest-one" }));
+    [ci.lo, ci.hi].forEach(v => svg.append(svgEl("line", { x1: X(v), x2: X(v), y1: top, y2: top + PH, class: "forest-ci", style: "stroke-dasharray:5 3" })));
+    svg.append(svgEl("circle", { cx: X(e.c.ratio), cy: top + PH + 4, r: 4, class: `forest-dot ${e.verdict}` }));
+    svg.append(svgEl("text", { x: left + (W - left - right) / 2, y: H - 4, class: "label", "text-anchor": "middle" }, "ratio of each resample, changed median ÷ baseline median"));
+    const page = e.s.ci;
+    const same = reps === 2000 && seed === 1;
+    const n1 = s.nChanged, n2 = s.nBase;
+    body.append(h("div.hstrip", {}, svg),
+      h("p.small.muted", {}, `Bars: how many resamples gave each ratio. Line: the share of resamples at or below it, which climbs from 0 to 1. The dot is the ratio shown, ×${sig(e.c.ratio)}, ` +
+        `the dashed uprights are the 2.5 % and 97.5 % points (the interval), and the dashed rules the 2.5 % and 97.5 % levels of the line.`),
+      h("p.small", {}, h("b", {}, `${xs.length} resamples, seed ${seed}: `), `95 % interval ×${sig(ci.lo)} – ×${sig(ci.hi)}`,
+        same ? " (what the page shows)." : ` (the page shows ×${sig(page.lo)} – ×${sig(page.hi)} from 2000 resamples with seed 1).`,
+        ` ${distinct.length} distinct value${distinct.length === 1 ? "" : "s"} among them. `,
+        distinct.length <= 30 ? h("span", {}, h("b", {}, "A staircase: "), `with ${n1} and ${n2} devices a side${e.c.control === "matched" ? " inside each matched group" : ""}, the median of a resample ` +
+          `can only be one of a handful of values, so the ratio jumps between steps instead of spreading out. The interval's ends then sit on steps too, and adding resamples cannot make it finer. Only more devices can.`) : ""),
+      s.test ? h("p.small", {}, h("b", {}, "Rank test: "), `Mann-Whitney ${pText(s.test.p)}`, s.test.method === "exact" ? ". " : " (normal approximation, because some values tie). ",
+        term("Smallest p this n can give", "minp"), ` with an exact test: 2/C(${n1 + n2}, ${n1}) = 2/${QVAnalyze.choose(n1 + n2, n1).toLocaleString("en-US")} = ${fmt(s.minP, 3)}. `,
+        s.minP >= 0.05 && s.test.method === "exact" ? h("span", {}, h("b", {}, `So ${n1} against ${n2} can never reach p < 0.05`), ", however far apart the values are, and this comparison cannot count as clear. More devices would change that, a bigger effect would not.")
+          : s.minP >= 0.05 ? h("span", {}, h("b", {}, `So ${n1} against ${n2} values can hardly separate anything`), ": the approximation used here has no hard floor, but it rests on the same few devices. More devices would change that, a bigger effect would not.") : "") : null);
+  };
+  box.addEventListener("toggle", () => { if (box.open && !drawn) draw(); });
+  if (open) draw();
+  return box;
+}
 
 function effectDetail(e) {
   const { effect: ef, variable, quantity: q } = e;
@@ -248,10 +360,13 @@ function effectDetail(e) {
   const keyOf = p => strataKeys.map(o => `${EFFECT_VARS[o]?.[0] || o} ${levelText(o, p[o]) || "not stated"}`).join(", ");
   const strata = [...new Set(e.pts.filter(p => p[variable] !== "").map(keyOf))];
   const colorOf = p => (strata.length <= STRATA_COLORS.length ? STRATA_COLORS[strata.indexOf(keyOf(p))] : "var(--series-1)");
+  const bounds = tableBounds(e.key, e.sid);
   const rows = ef.levels.map(l => {
-    const pts = e.pts.filter(p => String(p[variable]) === l);
-    return { label: `${levelText(variable, l)}${l === ef.baseline ? " (baseline)" : ""}`, sub: `${pts.length} device${pts.length === 1 ? "" : "s"}`,
-      stats: ef.byLevel[l], points: pts.map(p => ({ v: qVal(q, p.value_si), color: colorOf(p), label: p.label, sel: selKey(p.citekey, p.device_id),
+    const pts = e.pts.filter(p => String(p[variable]) === l), bs = bounds.filter(b => String(b[variable]) === l);
+    return { label: `${levelText(variable, l)}${l === ef.baseline ? " (baseline)" : ""}`, sub: `${pts.length} device${pts.length === 1 ? "" : "s"}${bs.length ? ` · ${bs.length} bound${bs.length === 1 ? "" : "s"} not used` : ""}`,
+      stats: ef.byLevel[l], bounds: bs.map(b => ({ v: qVal(q, b.value_si), qualifier: b.qualifier, color: colorOf(b), label: b.label, sel: selKey(b.citekey, b.device_id),
+        tip: `<b>${esc(sourceLabel(b.citekey))} · ${esc(b.device_id)}${b.label ? " · " + esc(b.label) : ""}</b><br>${esc(q)} ${esc(boundText(q, b))}: a stated bound, not a measured value, so it is left out of the median and the ratio<br><span class="tip-muted">${esc(b.data_location)}</span>` })),
+      points: pts.map(p => ({ v: qVal(q, p.value_si), color: colorOf(p), label: p.label, sel: selKey(p.citekey, p.device_id),
         tip: `<b>${esc(sourceLabel(p.citekey))} · ${esc(p.device_id)}${p.label ? " · " + esc(p.label) : ""}</b><br>${esc(q)} = ${esc(withUnit(q, qVal(q, p.value_si)))}${p.statistic ? ` (${esc(words(p.statistic))})` : ""}` +
           `<table class="tip-table">${Object.keys(EFFECT_VARS).filter(k => p[k] !== "").map(k => `<tr${k === variable ? ' class="tip-hl"' : ""}><th>${esc(EFFECT_VARS[k][0])}</th><td>${esc(levelText(k, p[k]))}</td></tr>`).join("")}` +
           `${p.p_MS ? `<tr><th>p_MS</th><td>${esc(fmt(p.p_MS, 3))}</td></tr>` : ""}</table><span class="tip-muted">${esc(p.data_location)}</span><br><span class="tip-muted">Click for options</span>` })) };
@@ -270,12 +385,14 @@ function effectDetail(e) {
     strata.length > 1 ? h("div.legend", {}, strata.slice(0, STRATA_COLORS.length).map((s, i) => h("span", {}, h("i", { style: `background:${STRATA_COLORS[i]}` }), s))) : null,
     h("div.effect-stats", {}, same.map(x => h("div.effect-line", {},
       h("span", {}, `${levelText(variable, x.c.level)} against ${levelText(variable, ef.baseline)}: `), ratioBar(x.c.ratio, x.verdict, x.s.ci),
-      h("span.small", {}, x.s.ci ? ` 95 % interval ${ciText(x.s)}` : "",
-        x.s.test ? ` · Mann-Whitney ${pText(x.s.test.p)}` : "",
+      h("span.small", {}, x.s.ci ? [" ", term("95 % interval", "ci"), ` ${ciText(x.s)}`] : "",
+        x.s.test ? [" · ", term("Mann-Whitney p", "p"), ` ${pText(x.s.test.p).replace(/^p /, "")}${minPNote(x.s)}`] : "",
         x.c.control === "matched" ? ` · median of ${x.c.matchedGroups} matched groups, ${x.s.agree} of ${x.c.matchedGroups} point the same way (pooled ×${sig(x.c.pooled)})` : "",
         ` · n = ${x.s.nBase} and ${x.s.nChanged} `), evidenceBadge(x)))),
+    same.map(x => bootstrapPanel(x, { open: x.id === e.id })),
     h("p.small.muted", {}, strata.length > 1 ? "Colours are groups of devices that agree on every other recorded variable. Comparing within one colour holds those variables fixed. " : "",
       "Boxes span the middle half of each level, the tick is its median (computed here, not stored). Hover over or tap a dot for the device. ",
+      bounds.length ? `${bounds.length} stated bound${bounds.length === 1 ? "" : "s"} (arrows) ${bounds.length === 1 ? "is" : "are"} drawn but used in no statistic. ` : "",
       "The interval comes from resampling the devices of each level 2000 times (for matched groups, the groups and then the devices inside them)."),
     QVPy.panel(`qvault_${e.key}_${e.sid}_${variable}`, QVPy.effectCells(e, label), { note: "A notebook that loads these devices from the site's CSV files and redoes this comparison, interval and test included." }));
 }
@@ -284,8 +401,22 @@ function effectsTab(box, state, redraw) {
   const all = allEffects();
   const classes = [...new Set(Object.values(EFFECT_VARS).map(v => v[1]))];
   const qs = [...new Set(all.map(e => e.quantity))];
-  const shown = all.filter(e => (!state.cls || EFFECT_VARS[e.variable][1] === state.cls) && (!state.q || e.quantity === state.q) && (!state.v || e.variable === state.v)
+  const shownAll = all.filter(e => (!state.cls || EFFECT_VARS[e.variable][1] === state.cls) && (!state.q || e.quantity === state.q) && (!state.v || e.variable === state.v)
     && (state.conf || e.c.control !== "confounded"));
+  // Many comparisons at once. The rank-test p values of every shown comparison are adjusted together (Holm or
+  // Benjamini-Hochberg); a clear comparison whose adjusted p is 0.05 or more is greyed. Matched comparisons have no
+  // rank test and are left as they are.
+  const adj = ADJ[state.adj] ? state.adj : "";
+  const padj = adj ? QVAnalyze.adjustP(shownAll.map(e => (e.s.test ? e.s.test.p : null)), adj) : null;
+  const shown = shownAll.map((e, i) => ({ ...e, adj, padj: padj ? padj[i] : null, dropped: !!(padj && e.s.evidence === "clear" && !(padj[i] < 0.05)) }));
+  const tested = shown.filter(e => e.s.test), clearN = shown.filter(e => e.s.evidence === "clear").length, survivors = shown.filter(e => e.s.evidence === "clear" && !e.dropped).length;
+  const multiplicity = h("div.compare-controls", { style: "align-items:baseline" },
+    h("p.small", { style: "margin:4px 0" }, h("b", {}, `${shown.length} comparison${shown.length === 1 ? "" : "s"} shown`), `, ${tested.length} with a rank test. `,
+      tested.length ? h("span", {}, term("If none of these changes did anything", "multiplicity"), `, about ${tested.length}/20 ≈ ${(tested.length / 20).toFixed(1)} would still come out clear by chance. `) : "",
+      adj ? h("span", {}, h("b", {}, `${survivors} of the ${clearN} clear comparison${clearN === 1 ? "" : "s"} survive ${ADJ[adj]} at 0.05`), `${clearN - survivors ? ", the rest are greyed" : ""}. `,
+        shown.some(e => e.s.evidence === "clear" && !e.s.test) ? "Matched comparisons have no rank test and are left as they are." : "") : ""),
+    tested.length ? h("div.chips", {}, [["", "No adjustment"], ["holm", "Holm"], ["bh", "Benjamini-Hochberg"]].map(([k, label]) =>
+      h("button.chip", { type: "button", "aria-pressed": adj === k ? "true" : "false", title: k ? TERMS[k] : "Each comparison judged on its own at 0.05", onclick: () => { state.adj = k; redraw(); } }, label))) : null);
   // Per variable: how many papers, and in which direction the cleaner comparisons point.
   const byVar = {};
   all.filter(e => (!state.q || e.quantity === state.q)).forEach(e => (byVar[e.variable] ||= []).push(e));
@@ -309,7 +440,8 @@ function effectsTab(box, state, redraw) {
     h("p", {}, "Many papers measure devices that differ in one recorded way: an etch, a clean, the thickness of the base film, an enclosure. Each row compares the median of a stored table at one level of that variable with its baseline, ",
       h("b", {}, "inside one paper"), ", so the lab, the design and the setup are the same. A comparison is ", h("i", {}, "confounded"), " when every changed device also differs in another recorded way. ",
       h("i", {}, "Matched"), " groups compare only devices that agree on everything else that is recorded. ",
-      "Every ratio comes with a 95 % bootstrap interval, and it counts as ", h("i", {}, "clear"), " only when that interval lies on one side of 1."),
+      "Every ratio comes with a ", term("95 % bootstrap interval", "ci"), ", and it counts as ", h("i", {}, "clear"), " only when that interval lies on one side of 1 and the ",
+      term("Mann-Whitney p", "p"), " (when the comparison has one) is below 0.05."),
     glossary,
     h("div.compare-controls", {},
       h("label", {}, "Quantity ", h("select", { onchange: e => { state.q = e.target.value; state.focus = ""; redraw(); } },
@@ -321,6 +453,7 @@ function effectsTab(box, state, redraw) {
     h("p.small.muted", {}, "▲ clearly better, ▼ clearly worse (the 95 % interval lies on one side of 1), ~ unresolved (the interval includes 1), ? confounded or too few values. For a loss tangent lower is better. Click a variable to list only its comparisons."),
     state.v ? h("p.small.var-def", {}, h("b", {}, `${EFFECT_VARS[state.v][0]}: `), VAR_INFO[state.v] || "") : null,
     shown.length ? h("div", {}, h("h3.forest-title", {}, state.v ? `Every comparison of ${EFFECT_VARS[state.v][0].toLowerCase()}` : "Every comparison in this list"),
+      multiplicity,
       forest(shown.slice(0, 40), pickEffect),
       shown.length > 40 ? h("p.small.muted", {}, `The first 40 of ${shown.length}. Choose a variable or quantity to narrow the list.`) : null) : null,
     detail || h("p.muted", {}, "No comparisons for this choice."),
@@ -332,11 +465,14 @@ function effectsTab(box, state, redraw) {
       ["base", "Baseline median", e => `${withUnit(e.quantity, e.effect.byLevel[e.effect.baseline].median)} (n = ${e.effect.byLevel[e.effect.baseline].n})`],
       ["changed", "Changed median", e => `${withUnit(e.quantity, e.effect.byLevel[e.c.level].median)} (n = ${e.effect.byLevel[e.c.level].n})`],
       ["ratio", "Effect", e => ratioBar(e.c.ratio, e.verdict, e.s.ci)],
-      ["ci", "95 % interval", e => h("small", {}, ciText(e.s), e.s.test ? h("br") : null, e.s.test ? h("span.muted", {}, `Mann-Whitney ${pText(e.s.test.p)}`) : null)],
-      ["evidence", "Evidence", e => evidenceBadge(e)],
+      ["ci", term("95 % interval", "ci"), e => h("small", {}, ciText(e.s), e.s.test ? h("br") : null, e.s.test ? h("span.muted.nowrap", {}, term("Mann-Whitney", "p"), ` ${pText(e.s.test.p)}`) : null,
+        e.s.test && minPNote(e.s) ? [h("br"), h("span.muted", {}, minPNote(e.s).trim())] : null,
+        e.padj != null ? [h("br"), h("span.muted.nowrap", { title: TERMS[e.adj] }, `adjusted ${pText(e.padj)}`)] : null)],
+      ["evidence", "Evidence", e => h("span", {}, evidenceBadge(e), e.dropped ? [h("br"), h("small.muted", {}, `not after ${ADJ[e.adj]}`)] : null)],
       ["control", "Control", e => controlBadge(e)]],
     { limit: 40, onRow: pickEffect }),
-    h("p.small.muted", {}, `${shown.length} of ${all.length} comparisons from ${new Set(all.map(e => e.key)).size} papers. Click a row to see its devices. Medians, ratios, intervals and tests are computed here from the stored per-device values.`),
+    h("p.small.muted", {}, `${shown.length} of ${all.length} comparisons from ${new Set(all.map(e => e.key)).size} papers. Click a row to see its devices. Medians, ratios, intervals and tests are computed here from the stored per-device values.`,
+      " Stated bounds (\"> x\", \"< x\") are drawn as arrows in a comparison's strip but take part in no statistic."),
     state.v ? QVPy.panel(`qvault_every_${state.v}`, QVPy.everyEffectCells(state.v, EFFECT_VARS[state.v][0], VAR_INFO[state.v] || ""),
       { note: `A notebook that redoes every comparison of ${EFFECT_VARS[state.v][0].toLowerCase()} from the site's CSV files.` }) : null);
 
@@ -438,15 +574,19 @@ function groupsTab(box, state, redraw) {
   const quantities = src === "qubits" ? [...new Set(QV.points.filter(p => p.kind === "per_device" && OUTCOMES.includes(p.quantity)).map(p => p.quantity))]
     : [...new Set(QV.meas.filter(m => [...OUTCOMES, "T_eff", "P_excited", "x_qp"].includes(m.quantity)).map(m => m.quantity))];
   const q = quantities.includes(state.q) ? state.q : "T1";
-  const rows = (src === "qubits"
-    ? QV.points.filter(p => p.kind === "per_device" && p.status === "current" && p.quantity === q && p.value_si !== "").map(p => ({ r: p, label: p.label }))
-    : QV.meas.filter(m => m.quantity === q && m.value_si !== "" && (src === "best" ? BEST : TYPICAL).includes(m.statistic)).map(m => ({ r: m, label: words(m.statistic) })))
+  // Measured values go into the statistics. Stated bounds (bound = true) are drawn as arrows and used in none. A headline
+  // bound ("Qi > 1e9", statistic "bound") belongs with the headline values, whichever headline statistic is chosen.
+  const pick = bound => (src === "qubits"
+    ? QV.points.filter(p => p.kind === "per_device" && p.status === "current" && p.quantity === q && p.value_si !== "" && isBound(p) === bound).map(p => ({ r: p, label: p.label }))
+    : QV.meas.filter(m => m.quantity === q && m.value_si !== "" && isBound(m) === bound && ((src === "best" ? BEST : TYPICAL).includes(m.statistic) || (bound && m.statistic === "bound"))).map(m => ({ r: m, label: words(m.statistic) })))
     .map(({ r, label }) => {
       const d = devMap[`${r.citekey}|${r.device_id}`] || {};
       return { v: qVal(q, r.value_si), paper: r.citekey, dev: r.device_id, label, r, groups: GROUP_BY[by][1]({ ...d, citekey: r.citekey }).filter(Boolean) };
     }).filter(x => x.v > 0)
     // Qubit coherence compared with qubits: resonators and cavities report T1-like lifetimes on another scale.
     .filter(x => state.allTypes === "1" || !/^(T1|T2R|T2E|T2|T2CPMG|T2DD)$/.test(q) || QUBIT_TYPES().includes((devMap[`${x.paper}|${x.dev}`] || {}).type));
+  const rows = pick(false), boundRows = pick(true);
+  const boundsBy = Object.fromEntries(QVAnalyze.grouped(boundRows).map(g => [g.group, g.rows]));
   // Each paper counts once by default, so one paper with many qubits cannot set the order of the groups.
   if (state.weight !== "all") state.weight = "paper";
   let groups = QVAnalyze.grouped(rows, { perPaper: state.weight === "paper" });
@@ -454,8 +594,10 @@ function groupsTab(box, state, redraw) {
   const lower = QVAnalyze.LOWER_IS_BETTER.includes(q);
   groups.sort((a, b) => (lower ? a.stats.median - b.stats.median : b.stats.median - a.stats.median));
   const stripRows = groups.map(g => ({
-    label: g.group, sub: `${g.papers.length} paper${g.papers.length === 1 ? "" : "s"} · ${g.values.length} value${g.values.length === 1 ? "" : "s"}`,
+    label: g.group, sub: `${g.papers.length} paper${g.papers.length === 1 ? "" : "s"} · ${g.values.length} value${g.values.length === 1 ? "" : "s"}${(boundsBy[g.group] || []).length ? ` · ${boundsBy[g.group].length} bound${boundsBy[g.group].length === 1 ? "" : "s"} not used` : ""}`,
     faded: g.papers.length < 2, stats: g.stats,
+    bounds: (boundsBy[g.group] || []).map(x => ({ v: x.v, qualifier: x.r.qualifier, color: "var(--series-1)", label: `${x.paper} ${x.label || ""}`, sel: selKey(x.paper, x.dev),
+      tip: `<b>${esc(sourceLabel(x.paper))} · ${esc(x.dev)}${x.label ? " · " + esc(x.label) : ""}</b><br>${esc(q)} ${esc(boundText(q, x.r))}: a stated bound, not a measured value, so it is left out of the median and the box<br>${esc(GROUP_BY[by][0])}: ${esc(x.groups.join(", ") || "not stated")}<br><span class="tip-muted">${esc(x.r.data_location)}</span>` })),
     points: state.weight === "paper"
       ? g.values.map(x => ({ v: x.v, color: "var(--series-1)", label: x.paper, selMany: g.rows.filter(r => r.paper === x.paper).map(r => selKey(r.paper, r.dev)),
           tip: `<b>${esc(sourceLabel(x.paper))}</b><br>median of ${x.n} value${x.n === 1 ? "" : "s"} in this group: ${esc(withUnit(q, x.v))}<br><span class="tip-muted">computed here</span>` }))
@@ -476,7 +618,7 @@ function groupsTab(box, state, redraw) {
       /^(T1|T2R|T2E|T2|T2CPMG|T2DD)$/.test(q) ? h("label.chip.check", { title: "Resonators and 3D cavities report lifetimes on another scale" }, h("input", { type: "checkbox", checked: state.allTypes === "1", onchange: e => { state.allTypes = e.target.checked ? "1" : ""; redraw(); } }), " Include resonators and cavities") : null,
       h("label.chip.check", {}, h("input", { type: "checkbox", checked: state.showNS, onchange: e => { state.showNS = e.target.checked; redraw(); } }), " Show “not stated”")),
     hStrip(stripRows, { xlabel: `${q}${qUnit(q) ? ` (${qUnit(q)})` : ""}` }),
-    h("p.small.muted", {}, `${rows.length} values from ${new Set(rows.map(r => r.paper)).size} papers. `,
+    h("p.small.muted", {}, `${rows.length} values from ${new Set(rows.map(r => r.paper)).size} papers${boundRows.length ? `, and ${boundRows.length} stated bound${boundRows.length === 1 ? "" : "s"} drawn as arrows but used in no statistic` : ""}. `,
       GROUP_BY[by][0].includes("each step") ? "A device whose record lists several steps appears in each of their groups. " : "",
       "Boxes span the middle half of a group and the tick is its median (computed here). Pinned devices are in the second colour. Hover over or tap a dot for its source."),
     table(groups.map(g => ({ group: g.group, papers: g.papers.length, n: g.values.length, median: g.stats.median, q1: g.stats.q1, q3: g.stats.q3, min: g.stats.min, max: g.stats.max,

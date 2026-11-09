@@ -92,7 +92,30 @@
     return { stated: items.filter(i => i[1]).length, total: items.length, missing: items.filter(i => !i[1]).map(i => i[0]) };
   }
 
-  const api = { topology, completeness, qubitCore, QUBIT_TYPES, RESONATOR_TYPES };
+  // Standing-wave envelopes along a transmission-line resonator, as a fraction x of its length from the end drawn on the
+  // left (x = 0) to the end drawn on the right (x = 1). A quarter-wave is drawn with its open end on the left and its
+  // short on the right, so |V| = |cos(pi x / 2)| (antinode at the open end, node at the short) and |I| = |sin(pi x / 2)|.
+  // A half-wave is open at both ends, so |V| = |cos(pi x)| (antinodes at both ends, node in the middle) and
+  // |I| = |sin(pi x)| (antinode in the middle). Other resonator kinds have no envelope here (null). A capacitor couples best where |V| is
+  // largest and a coil where |I| is largest, which is where the drawings put the taps (tapAt in schematic.js).
+  const ENVELOPES = {
+    cpw_quarter_wave: { V: x => Math.abs(Math.cos(Math.PI * x / 2)), I: x => Math.abs(Math.sin(Math.PI * x / 2)), ends: ["open", "short"] },
+    cpw_half_wave: { V: x => Math.abs(Math.cos(Math.PI * x)), I: x => Math.abs(Math.sin(Math.PI * x)), ends: ["open", "open"] },
+  };
+  function envelopeAt(kind, which, x) {
+    const e = ENVELOPES[kind];
+    return e && e[which] ? e[which](Math.min(1, Math.max(0, x))) : null;
+  }
+  // n + 1 samples [{x, v}] of the envelope, x from 0 to 1, or null when the kind has none.
+  function envelope(kind, which, n = 48) {
+    if (!ENVELOPES[kind] || !ENVELOPES[kind][which]) return null;
+    return Array.from({ length: n + 1 }, (_, i) => ({ x: i / n, v: envelopeAt(kind, which, i / n) }));
+  }
+  const envelopeEnds = kind => (ENVELOPES[kind] ? ENVELOPES[kind].ends.slice() : null);
+  // Which envelope a coupling element rides on: a capacitor the voltage, a coil (mutual inductance) the current.
+  const couplesTo = couplingKind => (couplingKind === "inductive" || couplingKind === "mixed" ? "I" : "V");
+
+  const api = { topology, completeness, qubitCore, envelope, envelopeAt, envelopeEnds, couplesTo, QUBIT_TYPES, RESONATOR_TYPES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QVSchematic = api;
 })(typeof window !== "undefined" ? window : globalThis);

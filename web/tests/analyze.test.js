@@ -65,4 +65,26 @@ const cl = A.bootstrapRatio([{ a: [1], b: [2] }, { a: [1], b: [3] }, { a: [1], b
 check("cluster bootstrap: groups of one device each still give an interval", cl.hi > cl.lo && cl.lo >= 2 && cl.hi <= 4, cl);
 const one = A.bootstrapRatio([{ a: [1], b: [2] }]);
 check("one pair: an interval of no width", one.lo === 2 && one.hi === 2, one);
+// The whole bootstrap, not only its ends: with 3 values a side the median of a resample can only be one of the 3
+// values, so the ratio takes at most 9 distinct values (the staircase a reader sees for n = 3).
+const bs3 = A.bootstrapRatio([{ a: [100, 110, 90], b: [300, 310, 290] }]);
+check("bootstrap returns its sorted resamples", bs3.samples.length === bs3.reps && bs3.samples.every((v, i) => !i || v >= bs3.samples[i - 1]) && bs3.samples[0] <= bs3.lo && bs3.samples[bs3.samples.length - 1] >= bs3.hi, bs3.reps);
+check("n = 3 a side: at most 9 distinct ratios", new Set(bs3.samples).size === 9, new Set(bs3.samples).size);
+check("reps can be set", A.bootstrapRatio([{ a: [1, 2, 3], b: [4, 5, 6] }], { reps: 200 }).reps === 200, null);
+check("strength passes reps and seed through", A.strength(rowsOf([1, 2, 3], [4, 5, 6]), A.effect(rowsOf([1, 2, 3], [4, 5, 6]), "x", []), A.effect(rowsOf([1, 2, 3], [4, 5, 6]), "x", []).comparisons[0], { variable: "x", reps: 500, seed: 7 }).ci.reps === 500, null);
+// Smallest p an exact Mann-Whitney test can give: 2 / C(n1 + n2, n1), the p of the most lopsided split itself.
+check("choose", A.choose(6, 3) === 20 && A.choose(10, 4) === 210 && A.choose(5, 0) === 1 && A.choose(3, 5) === 0, null);
+check("smallest Mann-Whitney p at 3 vs 3 is 0.10", near(A.minMannWhitneyP(3, 3), 0.1) && near(A.mannWhitney([1, 2, 3], [4, 5, 6]).p, 0.1), A.minMannWhitneyP(3, 3));
+check("smallest Mann-Whitney p at 4 vs 3 is 2/35", near(A.minMannWhitneyP(4, 3), 2 / 35) && near(A.mannWhitney([1, 2, 3, 4], [5, 6, 7]).p, 2 / 35), A.minMannWhitneyP(4, 3));
+check("smallest Mann-Whitney p at 5 vs 4 equals the engine's extreme case", near(A.minMannWhitneyP(5, 4), A.mannWhitney([1, 2, 3, 4, 5], [6, 7, 8, 9]).p), A.minMannWhitneyP(5, 4));
+check("no test, no smallest p", A.minMannWhitneyP(0, 3) === null, null);
+check("strength reports minP for a tested comparison, null for matched groups", near(st([1, 2, 3], [4, 5, 6]).minP, 0.1) && st3.minP === null, st([1, 2, 3], [4, 5, 6]).minP);
+// Multiplicity. Reference values from R: p.adjust(c(0.01, 0.04, 0.03, 0.005), "holm") and "BH".
+const same = (xs, ys) => xs.length === ys.length && xs.every((x, i) => (x == null && ys[i] == null) || (Number.isNaN(x) && Number.isNaN(ys[i])) || near(x, ys[i]));
+check("Holm (R: 0.03 0.06 0.06 0.02)", same(A.holm([0.01, 0.04, 0.03, 0.005]), [0.03, 0.06, 0.06, 0.02]), A.holm([0.01, 0.04, 0.03, 0.005]));
+check("Benjamini-Hochberg (R: 0.02 0.04 0.04 0.02)", same(A.benjaminiHochberg([0.01, 0.04, 0.03, 0.005]), [0.02, 0.04, 0.04, 0.02]), A.benjaminiHochberg([0.01, 0.04, 0.03, 0.005]));
+check("Holm caps at 1 and never falls (R: 0.3 1 1)", same(A.holm([0.1, 0.5, 0.9]), [0.3, 1, 1]), A.holm([0.1, 0.5, 0.9]));
+check("BH on one p is that p, on equal ps is those ps", same(A.benjaminiHochberg([0.03]), [0.03]) && same(A.benjaminiHochberg([0.02, 0.02, 0.02]), [0.02, 0.02, 0.02]), A.benjaminiHochberg([0.02, 0.02, 0.02]));
+check("adjustments skip null and NaN and do not count them", same(A.holm([0.01, null, 0.04, NaN, 0.03, 0.005]), [0.03, null, 0.06, NaN, 0.06, 0.02]), A.holm([0.01, null, 0.04, NaN, 0.03, 0.005]));
+check("unknown adjustment throws", (() => { try { A.adjustP([0.1], "bonf"); return false; } catch { return true; } })(), null);
 process.exit(fails ? 1 : 0);

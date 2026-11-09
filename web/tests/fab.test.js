@@ -37,4 +37,31 @@ near("steep beam: wall film thickness t sin(theta)", wall.thick, Math.sin(Math.P
 const s20 = F.lineOfSight(trench, 20, { t: 1, xa: -5, xb: 6 });
 const fl = s20.strips.find(s => s.on === "floor");
 near("20 deg: floor strip width = w - h tan(theta)", fl.x1 - fl.x0, 1 - 2 * Math.tan(20 * Math.PI / 180), 5e-2);   // sampled with rays about 0.01 apart
+// Oxidation dose model and the recipe parser.
+const pw = { RA0: 800, dose0: 100, gamma: 0.4 };
+near("RA at the reference dose is RA0", F.raFromDose(100, pw), 800, 1e-12);
+near("ten times the dose: RA0 x 10^gamma", F.raFromDose(1000, pw), 800 * 10 ** 0.4, 1e-12);
+near("dose round trip through RA", F.doseFromRA(F.raFromDose(37, pw), pw), 37, 1e-9);
+near("RA from Jc = 1 A/cm2 at Tc 1.2 K (Ohm um2) = IcRn / Jc", F.raFromJc(1, 1.2), 286.532e-6 / 1e-8, 1e-5);
+near("1 Torr in mbar", F.MBAR_PER_TORR, 1.33322, 1e-5);
+const ox = (txt, want) => {
+  const got = F.parseOxidation(txt);
+  const ok = want === null ? got === null : got && Math.abs(got.pressure_mbar - want[0]) <= 1e-6 * want[0] && Math.abs(got.time_min - want[1]) <= 1e-9;
+  console.log(`${ok ? "ok  " : "FAIL"} oxidation "${txt.slice(0, 60)}" -> ${got ? `${got.pressure_mbar.toPrecision(4)} mbar x ${got.time_min} min` : "null"}`);
+  if (!ok) fails++;
+};
+ox("15 min at 200 mbar", [200, 15]);
+ox("3 mbar for 7 min", [3, 7]);
+ox("85:15 Ar:O2 at 15 Torr for 12 minutes", [15 * 101325 / 760 / 100, 12]);
+ox("4 hours at 600 Torr O2", [600 * 101325 / 760 / 100, 240]);
+ox("15 min at 2e4 Pa, with a final 20 min capping oxidation at 4e3 Pa after the top layer", [200, 15]);   // the capping oxidation after ", with a final" is cut off
+ox("10 min at 100 mbar, then 20 min at 10 mbar after the second Al layer", [100, 10]);                // only the barrier oxidation, before "then"
+ox("720 s in 2000 Pa static 85% Ar and 15% O2 between the two Al layers, and again (600 s, 400 Pa) before removing the sample", [20, 12]);
+ox("O2 at 160 Pa for 6 min, after 10 min of cooling", [1.6, 6]);
+ox("Dynamic oxidation for 30 min with a continuous 12 sccm O2 flow into the load lock at about 0.195 mbar", [0.195, 30]);
+ox("Bottom electrode oxidized at 130 mbar for 20 min, then a second Al layer of 0 to 1 nm (varied by sample) oxidized the same way.", [130, 20]);
+ox("10 min at 0.07 Torr", [0.07 * 101325 / 760 / 100, 10]);
+ox("Regulated dynamic oxidation", null);
+ox("Static oxidation between the two aluminium evaporations, set for a target critical current density", null);
+ox("", null);
 process.exit(fails ? 1 : 0);

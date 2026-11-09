@@ -209,8 +209,48 @@
       if (Number.isFinite(r)) out.push(r);
     }
     out.sort((x, y) => x - y);
-    return { lo: quantile(out, (1 - level) / 2), hi: quantile(out, 1 - (1 - level) / 2), reps: out.length, level };
+    // samples: every resampled ratio, sorted, so a page can draw the whole bootstrap and not only its two ends.
+    return { lo: quantile(out, (1 - level) / 2), hi: quantile(out, 1 - (1 - level) / 2), reps: out.length, level, samples: out };
   }
+
+  // Number of ways to choose k of n, as a float (exact for the sizes a table can have).
+  function choose(n, k) {
+    if (k < 0 || k > n) return 0;
+    k = Math.min(k, n - k);
+    let r = 1;
+    for (let i = 1; i <= k; i++) r = r * (n - k + i) / i;
+    return Math.round(r);
+  }
+  // The smallest two-sided p an exact Mann-Whitney test of n1 against n2 values can give: the two most lopsided of
+  // the C(n1 + n2, n1) equally likely splits of the ranks, so 2 / C(n1 + n2, n1). With 3 against 3 that is 0.10, so
+  // such a comparison can never reach p < 0.05 whatever the values are.
+  function minMannWhitneyP(n1, n2) {
+    if (!n1 || !n2) return null;
+    return Math.min(1, 2 / choose(n1 + n2, n1));
+  }
+
+  // ---------------------------------------------------------------- many comparisons at once
+  // With m tests at the 0.05 level, about m / 20 come out "significant" when nothing is going on. The two
+  // adjustments below return adjusted p values the size of ps (null or NaN entries stay as they are and do not
+  // count towards m), and a comparison survives when its adjusted p is below the level. Both match R's p.adjust
+  // (methods "holm" and "BH") and statsmodels' multipletests.
+  //   Holm: step-down Bonferroni. Sorted ascending, p_(i) * (m - i + 1), then running maximum, capped at 1.
+  //   Benjamini-Hochberg: controls the expected share of false "clear" calls among the calls made. Sorted
+  //   ascending, p_(i) * m / i, then running minimum from the largest down, capped at 1.
+  function adjustP(ps, method) {
+    const idx = ps.map((p, i) => [p, i]).filter(([p]) => p != null && Number.isFinite(p)).sort((a, b) => a[0] - b[0]);
+    const m = idx.length, out = ps.slice();
+    if (method === "holm") {
+      let run = 0;
+      idx.forEach(([p, i], k) => { run = Math.max(run, Math.min(1, p * (m - k))); out[i] = run; });
+    } else if (method === "bh") {
+      let run = 1;
+      for (let k = m - 1; k >= 0; k--) { const [p, i] = idx[k]; run = Math.min(run, Math.min(1, p * m / (k + 1))); out[i] = run; }
+    } else throw new Error(`unknown adjustment ${method}`);
+    return out;
+  }
+  const holm = ps => adjustP(ps, "holm");
+  const benjaminiHochberg = ps => adjustP(ps, "bh");
 
   // Everything that says how firm one comparison of effect() is. Adds to comparison c of effect e:
   //   ci        bootstrap 95 % interval of the ratio (matched groups resampled within each group)
@@ -219,7 +259,7 @@
   //   evidence  "few" (a level has fewer than 3 values, or the interval has no width), "confounded", "clear" (the
   //             interval lies on one side of 1),
   //             or "unresolved" (the interval includes 1)
-  function strength(rows, e, c, { variable, seed = 1 } = {}) {
+  function strength(rows, e, c, { variable, seed = 1, reps = 2000 } = {}) {
     const lv = r => String(r.attrs[variable]);
     const use = rows.filter(r => r.attrs[variable] !== "" && r.attrs[variable] != null && Number.isFinite(r.v));
     const key = r => e.alsoVaries.map(o => String(r.attrs[o] ?? "")).join("|");
@@ -228,14 +268,18 @@
     const groups = new Map();
     use.forEach(r => { const k = c.control === "matched" ? key(r) : "all"; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
     const strata = [...groups.values()].map(rs => ({ a: rs.filter(r => lv(r) === e.baseline).map(r => r.v), b: rs.filter(r => lv(r) === c.level).map(r => r.v) }));
-    const ci = bootstrapRatio(strata, { seed });
+    const ci = bootstrapRatio(strata, { seed, reps });
     const a = use.filter(r => lv(r) === e.baseline).map(r => r.v), b = use.filter(r => lv(r) === c.level).map(r => r.v);
     const test = c.control === "matched" ? null : mannWhitney(b, a);
     const agree = c.control === "matched" ? c.groupRatios.filter(r => (r > 1) === (c.ratio > 1) && r !== 1).length : null;
     // Too few: a level with fewer than 3 values, or an interval of zero width (nothing left to resample).
     const evidence = Math.min(a.length, b.length) < 3 || !ci || !(ci.hi > ci.lo) ? "few" : c.control === "confounded" ? "confounded"
-      : ci.lo > 1 || ci.hi < 1 ? "clear" : "unresolved";
-    return { ci, test, agree, evidence, nBase: a.length, nChanged: b.length };
+      // "clear" needs the interval to exclude 1 and, when a rank test is possible, p < 0.05 too: with 3 or 4 values a
+      // side a percentile bootstrap of a ratio of medians excludes 1 whenever the groups do not overlap, which happens
+      // about 10 % of the time under the null, while the exact Mann-Whitney p cannot go below 0.10 at 3 vs 3.
+      : (ci.lo > 1 || ci.hi < 1) && (!test || test.p < 0.05) ? "clear" : "unresolved";
+    // minP: the smallest p the rank test could give for these two sizes (null when there is no test).
+    return { ci, test, agree, evidence, nBase: a.length, nChanged: b.length, minP: test ? minMannWhitneyP(b.length, a.length) : null };
   }
 
   // Spearman rank correlation with scipy's two-sided p (Student's t with n - 2 degrees of freedom).
@@ -263,7 +307,8 @@
   }
 
   const api = { quantile, summary, tags, orderLevels, effect, verdict, grouped, attenuationByStage, LOWER_IS_BETTER,
-    rng, ranks, erfc, betai, tTwoSided, mannWhitney, bootstrapRatio, strength, spearman, theilSen };
+    rng, ranks, erfc, betai, tTwoSided, mannWhitney, bootstrapRatio, strength, spearman, theilSen,
+    choose, minMannWhitneyP, adjustP, holm, benjaminiHochberg };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QVAnalyze = api;
 })(typeof window !== "undefined" ? window : globalThis);

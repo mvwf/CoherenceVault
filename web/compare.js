@@ -83,7 +83,8 @@ const CONVERTIBLE = ["T1", "Q"];
 // Q becomes T1 (or the reverse) when the paper gives that qubit's frequency and does not state the target quantity
 // for the same qubit itself.
 function overlayValues(q, convert, keep) {
-  const pts = QV.points.filter(p => p.kind === "per_device" && p.status === "current" && keep(p));
+  // Bounds ("> 1 ms") are not values: they are left out of the overlays and their statistics.
+  const pts = QV.points.filter(p => p.kind === "per_device" && p.status === "current" && keep(p) && p.qualifier !== ">" && p.qualifier !== "<");
   const out = pts.filter(p => p.quantity === q).map(p => ({ p, v: QVCompare.toDisplay(q, Number(p.value_si)), group: `${p.citekey}|${p.device_id}|${p.series_id}` }));
   let skipped = 0;
   if (convert && CONVERTIBLE.includes(q)) {
@@ -314,7 +315,7 @@ function headlineCompare(pins) {
       const unit = QVCompare.displayUnit(q);
       const text = own.map(m => `${fmt(QVCompare.toDisplay(q, Number(m.value_si)), 4)}${unit ? " " + unit : ""}`).join("; ");
       return { text, node: h("div", {}, own.map(m => h("div.side-val", { title: `${m.data_location} · ${m.source_version}` },
-        h("b", {}, `${m.qualifier === "lower_bound" ? "> " : m.qualifier === "upper_bound" ? "< " : ""}${fmt(QVCompare.toDisplay(q, Number(m.value_si)), 4)}${unit ? " " + unit : ""}`),
+        h("b", {}, `${m.qualifier === ">" ? "> " : m.qualifier === "<" ? "< " : m.qualifier === "~" ? "~ " : ""}${fmt(QVCompare.toDisplay(q, Number(m.value_si)), 4)}${unit ? " " + unit : ""}`),
         h("small.muted", {}, ` ${words(m.statistic || "")}${m.n ? `, n = ${m.n}` : ""}${m.temperature_mK ? `, ${fmt(m.temperature_mK)} mK` : ""}${m.photon_number ? `, n̄ = ${fmt(m.photon_number)}` : ""}`)))) };
     }) }));
   return h("div", {}, sideTable(pins, rows), h("p.small.muted", {}, "Hover over a value for where it is in the paper. Times in µs, frequencies in GHz, rates in MHz."));

@@ -1,0 +1,177 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: lin2024verifying
+institution: University of Maryland
+key_variable: Inductively coupled fluxonium pair with suppressed static ZZ (circuit model with a stray LC mode)
+curation:
+  source_read: arXiv v2 full text and appendices A, B (arxiv_2407.15450v2.pdf, sha256 b33c3c84)
+  source_version: arXiv:2407.15450v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire, 430 um, 9 mm x 4 mm chip
+  junction_stack: Al/AlOx/Al (stack not stated, Al double-angle evaporation)
+  junction_method: double-angle evaporation
+  freq_GHz_min: 0.15
+  freq_GHz_max: 0.23
+  n_devices: 2
+  notes: Two fluxoniums A and B coupled through a shared junction that acts as a linear mutual inductance, driven
+    through antenna-like capacitors that also couple them to a 3D copper cavity for joint readout. The capacitive links
+    between terminals create a stray LC mode at 3.22 GHz. The 1-2 transitions are near 4.66 and 4.78 GHz. The same
+    device is used for the CNOT of lin2024days (arXiv 2407.15783), which gives the same coherence table. A decoherence
+    analysis following earlier work gives an effective capacitor loss tangent of about 5e-6 and a cavity temperature of
+    about 55 mK (Appendix B).
+  labels: [A, B]
+  qubit:
+    tunability: flux_tunable
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    capacitor_geometry: 3d_antenna
+    qubits_per_resonator: 2
+    details: Each fluxonium has a small junction; the shared junction L_M between the two loops sets the inductive coupling
+      J_L (Fig. 1a,b). Drives enter through the antennas from two cavity input ports, and a third, more strongly coupled
+      port carries the transmitted readout signal. A global magnetic field biases both loops (assumed equal area). The
+      superinductance type is not stated.
+    data_location: Sec. I, Sec. II, Sec. III (Setup), Fig. 1
+  fabrication:
+    data_location: Sec. III (Fabrication)
+    substrate:
+      material: sapphire
+      thickness_um: 430
+      details: Diced 9 mm x 4 mm chip.
+    junction:
+      method: double_angle
+      lithography: ebeam
+      tool: Elionix e-beam writer, Plassys deposition system
+      details: MMA and PMMA resist bilayer spun on the diced chip, e-beam writing, development, Al deposited at two angles
+        in a Plassys system, then liftoff. All qubit structures come from this one step. A more detailed process is in the
+        group's millisecond-coherence fluxonium paper.
+    packaging:
+      enclosure: 3D copper cavity, 7.475 GHz, three ports
+      enclosure_material: cu
+measurements:
+- device: D1
+  quantity: zz
+  value: 2
+  unit: kHz
+  statistic: single
+  data_location: Sec. III, Fig. 3
+  conditions: {temperature_mK: 14}
+  notes: Static ZZ shift from the difference of Ramsey frequencies of qubit B with qubit A in |0> or |1>, defined as
+    f(00-01) - f(10-11).
+- device: D1
+  quantity: tan_delta
+  value: 5.0e-6
+  unit: '1'
+  statistic: fit_parameter
+  qualifier: '~'
+  data_location: Appendix B
+  notes: Effective capacitive loss tangent from a decoherence analysis following earlier work, together with a cavity
+    temperature of about 55 mK for thermal-photon dephasing.
+- device: D1
+  quantity: f_readout
+  value: 7.475
+  unit: GHz
+  statistic: single
+  data_location: Sec. III (Setup)
+- device: D1
+  quantity: kappa
+  value: 9
+  unit: MHz
+  statistic: single
+  data_location: Sec. III (Setup)
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 260], [B, 160]]
+  method: table
+  data_location: Appendix B, Table III
+  conditions: {temperature_mK: 14}
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 100], [B, 110]]
+  method: table
+  data_location: Appendix B, Table III
+  conditions: {temperature_mK: 14}
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 200], [B, 150]]
+  method: table
+  data_location: Appendix B, Table III
+  conditions: {temperature_mK: 14}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 0.15], [B, 0.23]]
+  method: text
+  data_location: Sec. III (Spectroscopy)
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 4.51], [B, 4.54]]
+  method: text
+  data_location: Sec. III (Spectroscopy)
+  notes: f12 - f01, positive for a fluxonium.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 5.59], [B, 6.27]]
+  method: table
+  data_location: Table I
+  notes: From fitting the spectrum versus flux with the full Hamiltonian including the LC mode (fLC 3.22 GHz, couplings
+    0.18 and -0.21 GHz, JC -0.038 GHz, JL 0.004 GHz).
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 0.76], [B, 1.16]]
+  method: table
+  data_location: Table I
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 0.98], [B, 0.99]]
+  method: table
+  data_location: Table I
+pending_figures:
+- {figure: Fig. 2, what: Two-tone spectrum of the coupled fluxoniums versus flux with fitted lines and the LC mode}
+- {figure: Fig. 3, what: Conditional Ramsey fringes of qubit B used for the static ZZ}

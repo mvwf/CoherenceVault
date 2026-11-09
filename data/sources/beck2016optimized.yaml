@@ -1,0 +1,116 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: beck2016optimized
+institution: University of Wisconsin-Madison
+key_variable: CPW centre width and gap (kinetic to geometric inductance ratio) for quasiparticle-limited Q at 4.2 K, and
+  electroplated Cu trap electrodes at the voltage antinode
+curation:
+  source_read: arXiv v3 PDF downloaded from arxiv.org (sha256 4d439361, 5 pages, stamp arXiv:1605.01996v3), full text, figures
+    1 to 4 rendered
+  source_version: arXiv:1605.01996v3
+  tier: B
+  curated_by: Claude (intake labs2 batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: single-crystal Al2O3 (0001)
+  freq_GHz_min: 4.8
+  freq_GHz_max: 5.2
+  n_devices: 150
+  notes: Geometry study. Hanger quarter-wave CPW resonators, six per 6.25 x 6.25 mm chip multiplexed over 400 MHz around 5 GHz
+    (typical spacing 50 MHz), centre widths 5, 10, 20, 30 and 50 um, gaps 1 to 30 um, five chips per centre width, 150 resonators
+    in all. Measured in transmission at 4.2 K in a liquid-helium dip probe, where thermal quasiparticles dominate loss. Fitted Qi
+    rise with both width and gap (Fig. 1c, up to about 1.4e4 for the widest), following a Mattis-Bardeen model with a
+    zero-temperature penetration depth of 87 nm. Tunneling measurements on the films give a gap Delta/e of 1.0 mV. No Qi is
+    printed as a number, so the data stay as a pending figure.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 6
+    details: Coupled to the feedline by a 500 um elbow coupler, coupling capacitance about 5 fF. Centre width and gap vary
+      between resonators (5 to 50 um and 1 to 30 um).
+    data_location: Main text p. 2, Fig. 1(b)
+  fabrication:
+    data_location: Main text p. 2, Acknowledgments
+    facility: Wisconsin Center for Applied Microelectronics
+    substrate:
+      material: sapphire
+      orientation: c-plane (0001)
+      grade: single crystal
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 95
+      details: Tc 8.8 K, residual resistance ratio 3.6.
+    patterning:
+      lithography: other
+      etch: dry_chlorine
+      details: Optical lithography (kind not stated) and a chlorine-based reactive ion etch.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  freq_GHz_min: 5.4
+  freq_GHz_max: 5.4
+  n_devices: 2
+  labels: [R100mK, R4K]
+  notes: Atom-interface resonators with electroplated Cu trap electrodes (about 50 um tall, 30 um apart in the field simulation)
+    at the voltage antinode of an inductively coupled quarter-wave CPW resonator on a tapered chip. Designed W 50 um, S 25 um,
+    film 190 nm, impedance about 50 Ohm, CPW capacitance 0.44 pF, design frequency 2 pi x 5.4 GHz. Two electroplated resonators
+    were measured, one at 100 mK (labelled R100mK by Q-Vault, Fig. 3a, resonance near 5.4232 GHz) and one at 4.2 K (R4K,
+    Fig. 3b, near 5.405 GHz). The authors find the Cu adds no measurable loss and attribute the factor 2 gain over D1 at 4.2 K
+    to the thicker film. Simulated zero-point field 6.0e-2 V/m and an expected atom coupling g/2pi of about 3 MHz are design
+    values, not stored. The substrate of these chips is not stated.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: inductive
+    port: hanger
+    center_width_um: 50
+    gap_um: 25
+    details: Quarter-wave resonator inductively coupled to a feedline, Cu trapping posts at the open (voltage antinode) end.
+    data_location: Main text p. 3, Fig. 2(b)
+  fabrication:
+    data_location: Main text p. 3
+    facility: Wisconsin Center for Applied Microelectronics
+    base_film:
+      material: Nb
+      thickness_nm: 190
+    post_treatment:
+      steps: [other]
+      details: Ti/Pd adhesion layer by e-beam evaporation and lift-off, then Cu trap electrodes pulse-plated in a sulfuric-acid
+        based bath (Enthone Microfab SC) at 10 A/cm2 across the wafer, about 50 um tall after 1500 A s of charge.
+measurements:
+- device: D2
+  quantity: Qi_SP
+  value: 1.5e+5
+  unit: '1'
+  statistic: single
+  labels: [R100mK]
+  data_location: Main text p. 3, Fig. 3(a) caption
+  conditions: {temperature_mK: 100, photon_number: 1}
+  notes: Low-power internal Q at single-photon level of the electroplated resonator measured at 100 mK.
+- device: D2
+  quantity: Qi_HP
+  value: 1.9e+5
+  unit: '1'
+  statistic: single
+  labels: [R100mK]
+  data_location: Main text p. 4
+  conditions: {temperature_mK: 100}
+  notes: High-power internal Q of the same resonator at 100 mK.
+- device: D2
+  quantity: Qi
+  value: 3.0e+4
+  unit: '1'
+  statistic: single
+  labels: [R4K]
+  data_location: Abstract, main text p. 4, Fig. 3(b) caption
+  conditions: {temperature_mK: 4200}
+  notes: Internal Q of a second electroplated resonator at 4.2 K, independent of power there (quasiparticle limited).
+pending_figures:
+- {figure: Fig. 1(c), what: Internal Q at 4.2 K of the multiplexed Nb CPW resonators against gap for five centre widths}
+- {figure: Fig. 3, what: Transmission traces and fits of the electroplated resonators at 100 mK and 4.2 K}

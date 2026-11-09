@@ -1,0 +1,289 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: mencia2025raising
+institution: Institute of Physics, Ecole Polytechnique Federale de Lausanne (EPFL)
+key_variable: 21 GHz 3D readout cavity with conventional 5 to 7 GHz transmons
+curation:
+  source_read: arXiv v1 full text and appendices A to D (arxiv_2511.22764v1.pdf, sha256 2d33eb45), Table I, Fig. 1 and
+    Fig. 6 rendered
+  source_version: arXiv:2511.22764v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Nb
+  substrate: Si
+  junction_stack: AlOx junction (electrode metal not stated)
+  freq_GHz_min: 4.77
+  freq_GHz_max: 6.85
+  n_devices: 4
+  notes: Four fixed-frequency transmons (devices A to D), each on a Si chip in a 21 GHz rectangular Al cavity, measured in
+    two nominally identical measurement lines without a parametric amplifier. Quantum efficiency is about 8 percent for
+    A and C and 4 percent for B and D (Table I), equal to a system noise temperature of about 12 K for the better line.
+    The T2* values of A, B and D show a double beating in the Ramsey fringe. T1 fluctuates in time but stays above
+    100 us, possibly linked to an excited-state population of about 6 to 7 percent. The largest pure dephasing time,
+    on device D, is about 1 ms, and spin-locking noise spectroscopy bounds the residual cavity photon number of device C
+    near 5e-4. Readout of device C shows leakage from the excited state, explained by a 1-to-6 single-photon resonance
+    at certain offset charges. Quantum efficiency, pure dephasing time and residual photon number have no vocabulary
+    entry.
+  sub_devices:
+  - label: A
+    attributes: {mode_freq_GHz: 6.85}
+    notes: Measurement line with quantum efficiency 0.08.
+  - label: B
+    attributes: {mode_freq_GHz: 6.50}
+    notes: Measurement line with quantum efficiency 0.04.
+  - label: C
+    attributes: {mode_freq_GHz: 5.36}
+    notes: Measurement line with quantum efficiency 0.08. The device of Figs. 3 to 5.
+  - label: D
+    attributes: {mode_freq_GHz: 4.77}
+    notes: Measurement line with quantum efficiency 0.04.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    regime: EC/h about 0.24 to 0.26 GHz, EJ/h 12 to 26 GHz
+    details: Two Nb capacitor pads joined by a small AlOx junction (Fig. 1a), dipole aligned with the short cavity axis.
+      The chip sits off centre in the cavity to leave room for two asymmetric pins. The pin nearer the chip drives both
+      qubit and cavity, the other is the dominant readout port (designed kappa_in/kappa_out below 1/4). Simulation finds
+      a second box mode at 37 GHz coupled to the transmon.
+    data_location: Sec. II, Sec. III, Fig. 1(a-c), Appendix B, Fig. 7
+  fabrication:
+    data_location: Fig. 1(a) caption, Appendix B, Acknowledgments
+    substrate:
+      material: si
+    base_film:
+      material: Nb
+      details: Capacitor electrodes are Nb (Fig. 1a). Deposition and patterning are not described; samples were provided
+        by a co-author.
+    junction:
+      details: The SEM image shows an AlOx junction. Junction process is not described.
+    packaging:
+      enclosure: Rectangular cavity of Al 7075-T6 in two pieces, cavity space 7.0 x 7.5 x 4.5 mm, fundamental TE110 mode
+        at 21 GHz, two K-type pin ports
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Copper cylinder, cryoperm cylinder and a light-tight stage shield around the cavity, a high-permeability
+        shield up to the 4 K stage and a room-temperature g-iron magnetic shield (Appendix A).
+measurements:
+- device: D1
+  quantity: T1
+  value: 250
+  unit: us
+  statistic: single
+  uncertainty: 3
+  labels: [C]
+  data_location: Fig. 5(a) caption
+  conditions: {freq_GHz: 5.36}
+  notes: Fit of one trace of an interleaved T1/T2E measurement.
+- device: D1
+  quantity: T2E
+  value: 307
+  unit: us
+  statistic: single
+  uncertainty: 11
+  labels: [C]
+  data_location: Fig. 5(a) caption
+  conditions: {freq_GHz: 5.36}
+  notes: Hahn echo, interleaved with the T1 trace above.
+- device: D1
+  quantity: T2R
+  value: 112
+  unit: us
+  statistic: single
+  uncertainty: 4
+  labels: [C]
+  data_location: Fig. 5(a) caption
+  conditions: {freq_GHz: 5.36}
+- device: D1
+  quantity: T1
+  value: 350
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  labels: [D]
+  data_location: Sec. III D
+  conditions: {freq_GHz: 4.77}
+  notes: Highest reproducible T1, given as the example of a Q above 1e7.
+- device: D1
+  quantity: Q
+  value: 1.0e+7
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  labels: [D]
+  data_location: Abstract, Sec. III D
+  notes: Energy relaxation quality factor of the best reproducible T1 values.
+- device: D1
+  quantity: readout_error
+  value: 0.4
+  unit: percent
+  statistic: single
+  qualifier: '~'
+  labels: [C]
+  data_location: Abstract, Sec. III C
+  notes: Assignment error for the question whether the qubit is in the ground state, the mean of P(not g|g) about 2e-3
+    and P(g|not g) about 6e-3 with |f> as the non-ground state, at 14 photons and 2.5 us integration. Initialization by
+    postselection reaches 2e-3 error.
+- device: D1
+  quantity: P_excited
+  value: 6
+  unit: percent
+  statistic: min
+  qualifier: '~'
+  data_location: Sec. III D
+  notes: Low end of the stated excited-state population.
+- device: D1
+  quantity: P_excited
+  value: 7
+  unit: percent
+  statistic: max
+  qualifier: '~'
+  data_location: Sec. III D
+  notes: High end of the stated excited-state population.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 150], [B, 170], [C, 270], [D, 330]]
+  method: table
+  data_location: Table I
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 160], [B, 240], [C, 275], [D, 280]]
+  method: table
+  data_location: Table I
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 70], [B, 80], [C, 100], [D, 70]]
+  method: table
+  data_location: Table I
+  notes: A, B and D are marked for a double beating in the Ramsey fringe.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 6.85], [B, 6.50], [C, 5.36], [D, 4.77]]
+  method: table
+  data_location: Table I
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 20.93], [B, 20.91], [C, 20.92], [D, 20.88]]
+  method: table
+  data_location: Table I (fcav)
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 26.2], [B, 21.1], [C, 15.4], [D, 12.2]]
+  method: table
+  data_location: Table I
+  notes: From a fit of f01, f12 and f23 with the bare transmon model at offset charge 0.25.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 0.24], [B, 0.25], [C, 0.26], [D, 0.26]]
+  method: table
+  data_location: Table I
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  columns: [label, value]
+  points: [[A, 1.43], [B, 0.90], [C, 0.94], [D, 0.83]]
+  method: table
+  data_location: Table I
+  notes: Printed as the magnitude |chi|/2pi, so stored positive. The paper's Hamiltonian uses chi sigma_z a^dag a
+    (half the g-e shift); its Fig. 1(g) estimate of (chi1 - chi0) is negative.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points: [[A, 11.46], [B, 13.90], [C, 11.28], [D, 14.01]]
+  method: table
+  data_location: Table I
+- id: S10
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  columns: [label, value]
+  points: [[A, 556], [B, 461], [C, 507], [D, 510]]
+  method: table
+  data_location: Table I
+  notes: Solved from the measured chi with the perturbative formula of Eq. (4).
+pending_figures:
+- {figure: Fig. 5(b), what: Interleaved T1 and T2E over five hours (200 points per device) for devices A to D}
+- {figure: Fig. 5(c), what: Spin-locking noise spectra bounding the residual cavity photon number of device C}
+- {figure: Fig. 2(b), what: Measurement-induced dephasing rate versus cavity photon number}
+- {figure: Fig. 3(c), what: SNR per photon versus integration time}
+setups:
+- id: W1
+  devices: [D1]
+  data_location: Appendix A, Fig. 6
+  shielding: [cryoperm, magnetic_shield, light_tight, other]
+  details: Fridge and base temperature not named, the coldest plate is labelled 10 mK. Two nominally identical lines were
+    used (A and C on one, B and D on the other). Drive and up-converted readout tones share one input line and reach the
+    cavity through the drive pin. All parts use K-type connectors. Drive-line filters cut off from about 26 GHz, the last
+    one a HERD filter. The output has four K-band (18-26.5 GHz) circulators or isolators with 50 Ohm terminations at the
+    10 mK plate and one superconducting NbTi cable to the 4 K HEMT; no parametric amplifier. Stages labelled 1 K and
+    100 mK are stored as still and cold_plate. Shields include a copper cylinder (other), cryoperm, a light-tight shield,
+    a high-permeability shield up to 4 K and a room-temperature g-iron shield.
+  lines:
+  - role: input
+    label: drive and readout input
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 13, details: Bulkhead attenuator}
+    - {stage: 4K, part: ir_filter, model: Eccosorb}
+    - {stage: still, part: attenuator, details: Bulkhead attenuator labelled 0 dB}
+    - {stage: still, part: lowpass_filter, model: Marki}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: cold_plate, part: attenuator, dB: 20, details: Bulkhead attenuator}
+    - {stage: mxc, part: lowpass_filter, details: HERD filter}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    label: readout output
+    count: 2
+    parts:
+    - {stage: mxc, part: circulator, count: 4, details: K-band 18-26.5 GHz with 50 Ohm terminations}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}

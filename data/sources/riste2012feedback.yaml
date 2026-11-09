@@ -1,0 +1,171 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: riste2012feedback
+institution: Kavli Institute of Nanoscience, Delft University of Technology
+key_variable: Measurement-based feedback reset of a 3D transmon (residual excitation and equilibration rates)
+curation:
+  source_read: arXiv v1 full text and supplement (arxiv_1207.2944v1.pdf, sha256 207dd06c), Fig. S1 rendered
+  source_version: arXiv:1207.2944v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  freq_GHz_min: 4.889
+  freq_GHz_max: 4.889
+  n_devices: 1
+  notes: One transmon in an aluminum 3D cavity, read out with a 400 ns pulse amplified by a JPA, with an ADwin Gold
+    controller closing the feedback loop (2.64 us from measurement start to the end of the conditional pi pulse). Reset
+    by feedback reaches 2.4 percent error averaged over input states and lowers the residual excitation from 16 to
+    3 percent. The fit of the three-level equilibration also gives an inverse 2-to-1 decay rate of 20 +/- 2 us and
+    inverse upward rates of 324 +/- 32 us (0 to 1) and 111 +/- 25 us (1 to 2), which have no vocabulary entry. The
+    cavity photon number reaches about 45 during the pulse, with an estimated critical photon number of about 150. The
+    paper notes that a qubit at the same frequency in a copper cavity of the same geometry showed about 2 percent
+    residual excitation. Materials and fabrication of the qubit are not described.
+  qubit:
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    regime: EJ/EC about 27
+    details: Transmon in an Al 3D cavity, read by homodyne detection of the cavity transmission. Qubit drive and
+      readout tones share the input line (Fig. S1).
+    data_location: Main text p. 1, footnote 23, Supplement Fig. S1
+  fabrication:
+    data_location: Main text p. 1
+    packaging:
+      enclosure: Aluminum 3D cavity
+      enclosure_material: al
+      details: Cavity geometry and qubit fabrication are not described in this paper.
+measurements:
+- device: D1
+  quantity: T1
+  value: 50
+  unit: us
+  statistic: fit_parameter
+  uncertainty: 2
+  data_location: Main text p. 2, Fig. 1 caption
+  conditions: {freq_GHz: 4.889, temperature_mK: 15}
+  notes: Inverse 1-to-0 decay rate from a three-level master-equation fit to the equilibration from |0>, |1> and |2>
+    (Figs. 1 and S4).
+- device: D1
+  quantity: T2R
+  value: 2
+  unit: us
+  statistic: single
+  data_location: Footnote 23
+  conditions: {freq_GHz: 4.889}
+  notes: Attributed to photon shot noise and charge noise from the low EJ/EC.
+- device: D1
+  quantity: P_excited
+  value: 13.1
+  unit: percent
+  statistic: fit_parameter
+  uncertainty: 0.8
+  data_location: Fig. 1 caption
+  conditions: {temperature_mK: 15}
+  notes: Steady-state population of |1> from the equilibration fit. |2> holds 2.4 +/- 0.4 percent, the total residual
+    excitation is 15.5 percent in the fit (16 percent in the abstract), and feedback cooling lowers it to 3 percent.
+- device: D1
+  quantity: T_eff
+  value: 127
+  unit: mK
+  statistic: fit_parameter
+  data_location: Fig. 1 caption
+  conditions: {temperature_mK: 15}
+  notes: Boltzmann fit to the steady-state populations of the lowest three levels, well above the 15 mK base temperature.
+- device: D1
+  quantity: f01
+  value: 4.889
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 1
+- device: D1
+  quantity: f_readout
+  value: 6.546
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 1
+  notes: Cavity fundamental mode.
+- device: D1
+  quantity: kappa
+  value: 550
+  unit: kHz
+  statistic: single
+  data_location: Main text p. 1
+  notes: Coupling-limited cavity linewidth.
+- device: D1
+  quantity: g_qr
+  value: 68
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 1
+- device: D1
+  quantity: two_chi
+  value: -1.9
+  unit: MHz
+  statistic: single
+  data_location: Main text p. 1
+  notes: Stated as dispersive shift 2chi/2pi.
+- device: D1
+  quantity: EJ_EC
+  value: 27
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Footnote 23
+- device: D1
+  quantity: readout_error
+  value: 0.3
+  unit: percent
+  statistic: single
+  data_location: Supplement p. 3 (Model for measurement and feedback)
+  notes: Probability of outcome L (|1>) for a qubit prepared in |0>, from the histograms of Figs. 2 and S3 corrected for
+    equilibration. The threshold gives about 99 percent single-shot readout fidelity.
+- device: D1
+  quantity: readout_error
+  value: 0.7
+  unit: percent
+  statistic: single
+  data_location: Supplement p. 3 (Model for measurement and feedback)
+  notes: Probability of outcome H (|0>) for a qubit prepared in |1>.
+pending_figures:
+- {figure: Fig. 1, what: Ground-state population versus time after preparing |0> or |1> (equilibration)}
+- {figure: Fig. S4, what: 'Populations of |0>, |1>, |2> versus time from each initial state'}
+- {figure: Fig. 3, what: Ground-state population versus input state angle with and without feedback}
+- {figure: Fig. 4, what: Initialization error versus initialization time with and without feedback}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 15
+  data_location: Supplement Fig. S1, Fig. 1 caption
+  details: Fridge not named. Drive and readout tones are combined at room temperature into one input line. The output
+    passes three circulators (one labelled PAMTECH CTH0408KCS) to a Krytar 104020020 directional coupler that injects
+    the JPA pump; the JPA works in reflection and the amplified signal returns through the circulator chain toward the
+    HEMT. The JPA is flux biased by a coil fed through a twisted pair from a bias DAC. Each coupler's unused port ends in
+    50 Ohm.
+  lines:
+  - role: input
+    label: qubit drives and RF
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA 2082-6418, details: Stage labelled 3 K}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: output
+    label: readout output
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: circulator, model: PAMTECH CTH0408KCS}
+    - {stage: mxc, part: directional_coupler, dB: 20, model: Krytar 104020020}
+    - {stage: mxc, part: jpa, details: 'Reflection JPA, signal routed back through the circulator'}
+    - {stage: mxc, part: circulator}
+    - {stage: 4K, part: hemt, gain_dB: 30, model: Caltech CITCRYO 1-12, details: Stage labelled 3 K}
+    - {stage: room_temperature, part: amplifier, count: 2, gain_dB: 30, model: Miteq AFS3}
+  - role: pump
+    label: JPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, dB: 20, model: Krytar 104020020}

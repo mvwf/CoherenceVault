@@ -1,0 +1,156 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: lin2017demonstration
+institution: University of Maryland
+key_variable: Split-junction (double-loop) fluxonium in a 3D cavity whose fluxon (0-1) transition dipole is tuned by flux to
+  suppress energy decay
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 db09e960, 8 pages, stamp arXiv:1705.07873v1, titled Protecting
+    a superconducting qubit from energy decay by selection rule engineering), full text and Appendices A and B, pages 4 to 5
+    rendered
+  source_version: arXiv:1705.07873v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D
+  substrate: untreated Si
+  junction_method: double-angle evaporation
+  freq_GHz_min: 3.3
+  freq_GHz_max: 4.7
+  n_devices: 1
+  notes: One fluxonium whose single weak junction is replaced by a flux-tunable split junction (SQUID loop much smaller than
+    the main loop), connected to a mm-size antenna in a 3D copper cavity, flux biased by an external coil through both loops.
+    With EL much smaller than EJ and EJ/EC of 10 or more, low states localize in separate wells, so the inter-well fluxon
+    transition (the qubit) has a vanishing dipole while intra-well plasmons stay allowed and give the fluxon a dispersive
+    shift. Tuning the coil current through a fluxon-plasmon anticrossing raises the 0-1 T1 from below 10 us on the plasmon side
+    to above 1 ms on the fluxon side at about 3.5 GHz, scaling with the inverse dipole squared over two orders of magnitude
+    (Fig. 3a, Fig. 5). Dielectric-loss model curves bracket the data with an effective loss tangent of the split junction
+    between 2e-6 and 2e-5 (1.5e-6 to 1.5e-5 for 2.5 to 3.5 GHz), and quasiparticle-model curves with x_qp between 5e-7 and
+    5e-6 (2e-7 to 2e-6); these are model bounds, not stored. A control on the plasmon side (decay of level 2 through the 2-1
+    transition near 2.8 GHz, 0-2 near 6.5 GHz) gives relaxation times above 600 us (Fig. 4). Repeated T1 over about one hour
+    varied by less than a factor of two. The plasmon anharmonicity from two-photon spectroscopy is about 700 MHz. The cavity
+    port has an external Q of about 2000 and is probed in transmission in a hanger geometry. Junction and film metals are not
+    stated.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    superinductance: junction_array
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_coupling: capacitive
+    readout_port: hanger
+    flux_bias: global_coil
+    regime: EL/EJ much less than 1 and EJ/EC of about 10 or more, fluxon (inter-well) qubit transition
+    details: Split junction with asymmetry d = 0.13 between its two junctions, shunted by a Josephson-junction array and the
+      antenna capacitance, capacitively coupled to a 3D copper cavity near 10.3 GHz with a single port.
+    data_location: Main text p. 1 to 2, Fig. 1(a,b), Appendix B Table I
+  fabrication:
+    data_location: Appendix B
+    substrate:
+      material: si
+      details: Untreated Si chip.
+    junction:
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: Bilayer MMA/PMMA resist, double-angle e-beam deposition, oxidation, deposition. Metal not stated.
+    packaging:
+      enclosure: 3D copper cavity with a single coupling port
+      enclosure_material: cu
+measurements:
+- device: D1
+  quantity: T1
+  value: 2
+  unit: ms
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract, main text p. 1
+  conditions: {freq_GHz: 3.5}
+  notes: Largest 0-1 (fluxon) T1, stated as exceeding 2 ms with the transition kept near 3.5 GHz.
+- device: D1
+  quantity: Q
+  value: 4.0e+7
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 1 and conclusion
+  conditions: {freq_GHz: 3.5}
+  notes: Qubit quality factor Q1 of the fluxon transition, stated together with T1 above 2 ms.
+- device: D1
+  quantity: T1
+  value: 1.5
+  unit: ms
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 4, Fig. 3(b)
+  notes: T1 at the point where Rabi and echo were measured with an interleaved sequence.
+- device: D1
+  quantity: T1
+  value: 10
+  unit: us
+  statistic: bound
+  qualifier: '<'
+  data_location: Main text p. 4, Fig. 3(a)
+  notes: 0-1 T1 on the plasmon side of the fluxon-plasmon anticrossing, where the transition dipole is large.
+- device: D1
+  quantity: T1
+  value: 1
+  unit: ms
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 4, Fig. 3(a)
+  notes: 0-1 T1 on the fluxon side of the anticrossing.
+- device: D1
+  quantity: T2E
+  value: 2
+  unit: us
+  statistic: single
+  qualifier: '~'
+  data_location: Main text p. 4, Fig. 3(b)
+  notes: Pi-pulse echo decay of the fluxon, likely limited by first-order flux noise in both loops (no sweet spot used).
+- device: D1
+  quantity: EJ
+  value: 17.61
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Appendix B Table I
+  notes: EJ_Sigma = EJ1 + EJ2 of the split junction, from the spectroscopy fit. The asymmetry d is 0.13.
+- device: D1
+  quantity: EC
+  value: 0.55
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Appendix B Table I
+  notes: Charging energy of the total capacitance (antenna dominated), spectroscopy fit.
+- device: D1
+  quantity: EL
+  value: 0.72
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Appendix B Table I
+  notes: Inductive energy of the junction array, spectroscopy fit.
+- device: D1
+  quantity: f_readout
+  value: 10.304
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Appendix B Table I, Fig. 6
+  notes: Bare cavity frequency from a fit to the ground-state cavity shift against coil current.
+- device: D1
+  quantity: g_qr
+  value: 0.082
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Appendix B Table I, Fig. 6
+  notes: Empirical coupling constant g in the charge coupling term g n (a + a^dag) of Eq. (A5), not the usual
+    transmon-style g. From the fit of the ground-state cavity shift.
+pending_figures:
+- {figure: Fig. 3(a), what: 0-1 T1 and measured dispersive shift against coil current through the fluxon-plasmon anticrossing}
+- {figure: Fig. 3(b), what: 'Rabi, echo and T1 traces, inset T1 repeated over about one hour'}
+- {figure: Fig. 4, what: Decay time of the second excited state against coil current}
+- {figure: Fig. 5, what: T1 of the 0-1 and 1-2 transitions against transition dipole squared in two frequency bands}
+- {figure: Fig. 2, what: Two-tone spectroscopy against coil current with fluxon-plasmon splittings}

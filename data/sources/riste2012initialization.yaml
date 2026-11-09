@@ -1,0 +1,212 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: riste2012initialization
+institution: Kavli Institute of Nanoscience, Delft University of Technology
+key_variable: Initialization by JPA-backed joint measurement of two transmons in a 3D Al cavity
+curation:
+  source_read: arXiv v1 full text and supplement (arxiv_1204.2479v1.pdf, sha256 79108436), Fig. S1 rendered
+  source_version: arXiv:1204.2479v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: c-plane sapphire, 430 um, single-side polished
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation
+  freq_GHz_min: 5.327
+  freq_GHz_max: 5.606
+  n_devices: 2
+  notes: Two transmons QA and QB sharing one Al 3D cavity, read out jointly by homodyne detection of the cavity
+    transmission with a JPA at the front of the amplification chain. QA is a double-junction transmon held by a random
+    fixed flux offset about 1 GHz below its sweet spot, which limits its T2*. Joint readout distinguishes |00> from
+    single excitations with 98.1 +/- 0.3 percent fidelity, and postselection on a first measurement prepares |00> with
+    98.8 percent fidelity against a residual excitation of about 4.7 percent per qubit. Readout fidelity and
+    preparation fidelity have no vocabulary entry and stay here.
+  sub_devices:
+  - label: QA
+    attributes: {junction_config: squid, mode_freq_GHz: 5.606}
+    notes: Double-junction transmon at a fixed flux offset about 1 GHz below its sweet spot.
+  - label: QB
+    attributes: {junction_config: single_junction, mode_freq_GHz: 5.327}
+  qubit:
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    qubits_per_resonator: 2
+    details: Design very close to the original 3D transmon, with junctions of about 300 x 300 nm2 and 250 x 500 um2
+      antennas. Both qubits couple to the TE101 cavity mode, and drive and readout tones enter through the same cavity
+      port (Fig. S1). QA tunability comes from its SQUID, but it sits at a fixed random flux offset.
+    data_location: Main text p. 1, ref. 29, Supplement (Device fabrication), Fig. S1
+  fabrication:
+    data_location: Supplement (Device fabrication)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 430
+      details: Single-side polished.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      oxidation: O2, 10 min at 0.4 mbar
+      details: Qubits patterned by electron-beam lithography and Al double-angle evaporation with intermediate oxidation,
+        junctions about 300 x 300 nm2. Layer thicknesses and evaporator not stated.
+    packaging:
+      enclosure: Al alloy 6082 (AlSi1MgMn) cavity machined in two halves, internal cross section 35.4 x 10.4 mm2, total
+        height 24.3 mm
+      enclosure_material: al
+measurements:
+- device: D1
+  quantity: T1
+  value: 23
+  unit: us
+  statistic: single
+  labels: [QA]
+  data_location: Main text p. 1
+  conditions: {freq_GHz: 5.606}
+- device: D1
+  quantity: T1
+  value: 27
+  unit: us
+  statistic: single
+  labels: [QB]
+  data_location: Main text p. 1
+  conditions: {freq_GHz: 5.327}
+- device: D1
+  quantity: T2R
+  value: 0.45
+  unit: us
+  statistic: single
+  labels: [QA]
+  data_location: Main text p. 1, ref. 29
+  conditions: {freq_GHz: 5.606}
+  notes: Limited by flux noise because QA sits about 1 GHz below its sweet spot.
+- device: D1
+  quantity: T2R
+  value: 4.2
+  unit: us
+  statistic: single
+  labels: [QB]
+  data_location: Main text p. 1
+  conditions: {freq_GHz: 5.327}
+- device: D1
+  quantity: f01
+  value: 5.606
+  unit: GHz
+  statistic: single
+  labels: [QA]
+  data_location: Main text p. 1
+- device: D1
+  quantity: f01
+  value: 5.327
+  unit: GHz
+  statistic: single
+  labels: [QB]
+  data_location: Main text p. 1
+- device: D1
+  quantity: f_readout
+  value: 6.548
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 1
+  notes: TE101 cavity mode with both qubits in the ground state. The readout tone is at 6.5446 GHz (Supplement).
+- device: D1
+  quantity: kappa
+  value: 430
+  unit: kHz
+  statistic: single
+  data_location: Main text p. 1
+- device: D1
+  quantity: g_qr
+  value: 75
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 1
+  notes: Coupling of the cavity to each of the two qubits.
+- device: D1
+  quantity: two_chi
+  value: -3.7
+  unit: MHz
+  statistic: single
+  labels: [QA]
+  data_location: Main text p. 1
+- device: D1
+  quantity: two_chi
+  value: -2.6
+  unit: MHz
+  statistic: single
+  labels: [QB]
+  data_location: Main text p. 1
+- device: D1
+  quantity: P_excited
+  value: 4.7
+  unit: percent
+  statistic: fit_parameter
+  uncertainty: 0.3
+  data_location: Main text p. 3, Supplement Table S1
+  notes: Steady-state population of |01> and of |10> (assumed equal for the two qubits) from the readout error model,
+    printed as 0.047 +/- 0.003. The |11> population is 0.002 +/- 0.001.
+- device: D1
+  quantity: readout_error
+  value: 0.4
+  unit: percent
+  statistic: fit_parameter
+  uncertainty: 0.1
+  data_location: Supplement Table S1
+  notes: Model probability of outcome L for the pre-measurement state |00>, printed as 0.004 +/- 0.001.
+- device: D1
+  quantity: readout_error
+  value: 1.5
+  unit: percent
+  statistic: fit_parameter
+  uncertainty: 0.2
+  data_location: Supplement Table S1
+  notes: Model probability of outcome H for |01> or |10>, printed as 0.015 +/- 0.002.
+pending_figures:
+- {figure: Fig. 3(a), what: Cumulative readout histograms with and without initialization by postselection}
+- {figure: Fig. 4, what: Conditional probabilities of consecutive measurements versus Rabi angle and delay}
+- {figure: Fig. S7, what: Readout response under a 70 us measurement at three powers (qubit decay about 17 to 39 us)}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 15
+  data_location: Supplement Fig. S1
+  details: Fridge not named, the coldest stage is labelled 15 mK. RF and both qubit drives are combined at room
+    temperature into the cavity input. The pump is split; one arm (null) reaches the cavity through the output-side
+    circulator to cancel pump leakage. The two circulators between JPA and cavity give about 40 dB isolation in total.
+    The JPA (20 SQUIDs) works in reflection with about 25 dB gain and 2 MHz bandwidth, flux biased by a home-built
+    superconducting coil with an ADwin feedback loop stabilizing the bias point.
+  lines:
+  - role: input
+    label: RF and qubit drives
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, details: Stage labelled 3 K}
+    - {stage: mxc, part: attenuator, dB: 30}
+  - role: other
+    label: null tone
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: circulator, details: Injects the null tone into the cavity output port}
+  - role: pump
+    label: JPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+  - role: output
+    label: readout output
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Pump injection with 50 Ohm on the unused port}
+    - {stage: mxc, part: jpa, gain_dB: 25, details: 'Reflection amplifier, signal routed back through the circulators'}
+    - {stage: mxc, part: circulator}
+    - {stage: 4K, part: hemt, gain_dB: 30, model: Caltech Cryo1-12}
+    - {stage: room_temperature, part: amplifier, count: 2, gain_dB: 30, model: Miteq AFS3}

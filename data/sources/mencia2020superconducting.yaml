@@ -1,0 +1,155 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: mencia2020superconducting
+institution: University of Maryland
+key_variable: Strongly disordered TiN (TiNxOy) grown by reactive e-beam evaporation through a lift-off resist mask, tuned by
+  N2 deposition pressure and thickness
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 6da7f27d, 6 pages, stamp arXiv:2011.09446v1, titled
+    Superconducting TiN films grown by directional reactive evaporation), full text, Table I, figures 1 to 4
+  source_version: arXiv:2011.09446v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 3D
+  base_metal: TiN
+  substrate: Si (100)
+  freq_GHz_min: 8.6
+  freq_GHz_max: 12.5
+  n_devices: 6
+  labels: [f1, f2, f3, f4, f5, f6]
+  notes: Six lumped resonators on one chip, at least 2 mm apart, each two 175 x 175 um pads (simulated antenna capacitance
+    39 fF) joined by a 100 um long TiN wire whose kinetic inductance sets the frequency. Wire widths 1.575, 2, 2.25, 2.5, 3 and
+    3.55 um; the paper does not say which width gives which frequency, so the labels f1 to f6 are Q-Vault names in order of
+    rising frequency. 100 nm TiN at a deposition pressure of 6.3e-6 mbar. Sheet inductances inferred from the frequencies are
+    139 to 146 pH per square (within about 4 percent), close to the 148 pH per square of DC film D. Qint from fits of S11 lie
+    between 1500 and 2200 (per resonator values not given). The authors attribute the loss to amorphous titanium oxynitride.
+    The text gives the highest resonance as 12.5 GHz, Fig. 3b labels it 12.6 GHz.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: waveguide_mode
+    port: reflection
+    lumped_capacitor: dipole_pads
+    lumped_inductor: other
+    n_per_feedline: 6
+    details: Pads couple capacitively to a single-port 3D copper waveguide, measured in reflection with a VNA. The inductor is
+      a straight 100 um TiN wire.
+    data_location: Sec. IV, Fig. 3(a)
+  fabrication:
+    data_location: Sec. II, Sec. IV
+    substrate:
+      material: si
+      orientation: (100)
+      preparation: [solvent_clean]
+      details: Sonicated in acetone and isopropanol, blown dry with nitrogen.
+    base_film:
+      material: TiN
+      deposition: ebeam_evaporation
+      deposition_temp_C: room_temperature
+      thickness_nm: 100
+      vendor_or_tool: Plassys MEB550S
+      details: Reactive e-beam evaporation of Ti (99.995 percent) with a controlled flow of 99.999 percent N2 (0 to 20 sccm,
+        0.1 sccm steps), Ti rate held at 0.15 nm/s by feedback on the e-beam current, chamber below 5.0e-7 mbar before
+        deposition, deposition pressure 6.3e-6 mbar for this device. TEM, XRD and EDX show mostly amorphous TiNxOy with
+        sparse fcc TiN nanocrystals under 5 nm and an O/Ti ratio of 0.5 to 0.8.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: MMA-EL13 resist mask, lift-off in heated acetone for about an hour, no other post-deposition step.
+- id: D2
+  type: resonator_cpw
+  architecture: 3D
+  base_metal: TiN
+  substrate: Si (100)
+  n_devices: 1
+  notes: High-impedance transmission line of two parallel 10 mm long, 3 um wide TiN wires (a coplanar strip line, device type
+    resonator_cpw as the closest), shorted at one end and connected to an antenna at the other that couples to the 3D
+    waveguide. 30 nm TiN at 7.0e-6 mbar. Standing-wave modes 200 MHz apart give a slow wave
+    velocity of 4.0e6 m/s and a sheet inductance of 465 pH per square (using a calculated 42 aF/um). Qint of each mode lies
+    between 300 and 700 with an average of 470.
+  resonator:
+    kind: other
+    feedline_coupling: waveguide_mode
+    port: reflection
+    length_mm: 10
+    details: Two parallel 3 um TiN strips, shorted at the far end, antenna at the near end.
+    data_location: Sec. IV, Fig. 3(c)
+  fabrication:
+    data_location: Sec. II, Sec. IV
+    substrate:
+      material: si
+      orientation: (100)
+      preparation: [solvent_clean]
+    base_film:
+      material: TiN
+      deposition: ebeam_evaporation
+      deposition_temp_C: room_temperature
+      thickness_nm: 30
+      vendor_or_tool: Plassys MEB550S
+      details: Same reactive evaporation as D1, deposition pressure 7.0e-6 mbar.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+measurements:
+- device: D1
+  quantity: Qi_LP
+  value: 1500
+  unit: '1'
+  statistic: min
+  n: 6
+  data_location: Sec. IV
+  notes: Low end of the Qint range of the six resonators. Photon number and temperature not stated.
+- device: D1
+  quantity: Qi_LP
+  value: 2200
+  unit: '1'
+  statistic: max
+  n: 6
+  data_location: Abstract, Sec. IV
+  notes: High end of the Qint range of the six resonators.
+- device: D2
+  quantity: Qi_LP
+  value: 300
+  unit: '1'
+  statistic: min
+  data_location: Abstract, Sec. IV
+  notes: Low end of Qint over the standing-wave modes of the transmission line.
+- device: D2
+  quantity: Qi_LP
+  value: 700
+  unit: '1'
+  statistic: max
+  data_location: Sec. IV
+  notes: High end of Qint over the modes.
+- device: D2
+  quantity: Qi_LP
+  value: 470
+  unit: '1'
+  statistic: mean
+  data_location: Sec. IV
+  notes: Average Qint over the measured modes (a mean over modes of one line, not over devices).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [f1, 8.6]
+  - [f2, 9.5]
+  - [f3, 10.1]
+  - [f4, 10.7]
+  - [f5, 11.7]
+  - [f6, 12.5]
+  method: text
+  data_location: Sec. IV, Fig. 3(b)
+  notes: Resonance dips of the six lumped resonators as printed in the text (Fig. 3b labels the last one 12.6 GHz).
+pending_figures:
+- {figure: Fig. 2, what: Sheet resistance against temperature and field for the DC films}
+- {figure: Fig. 3(b), what: S11 of the six lumped resonators}
+- {figure: Fig. 3(d), what: S11 of the transmission-line modes}
+- {figure: Fig. 4(d), what: N/Ti and O/Ti atomic ratios against deposition pressure}

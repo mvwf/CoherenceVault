@@ -1,0 +1,408 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: dicarlo2026qubit
+institution: QuTech and Kavli Institute of Nanoscience, Delft University of Technology
+key_variable: Dolan vs Manhattan Al/AlOx/Al junctions in two NbTiN transmon processors (error bursts, recovery time)
+curation:
+  source_read: arXiv v2 full text and supplementary material (arxiv_2602.18388v2.pdf, sha256 964cddd8), Fig. S2 and
+    Tables S1, S2 rendered
+  source_version: arXiv:2602.18388v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: high-resistivity Si (100), 525 um, single-side polished
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 4.876
+  freq_GHz_max: 6.517
+  n_devices: 5
+  labels: [Q0, Q1, Q2, Q3, Q4]
+  notes: Starmon-5 (S-5) processor of Quantum Inspire, fabricated in 2019. An 8 mm x 8 mm die with 7 transmons of which
+    2 are inoperable (one capacitor pad shorted to ground by a base-layer defect, one readout resonator not found), so
+    5 are measured. Error-burst study with a repeated pi-pulse and mid-circuit readout detection circuit. Kept burst rate
+    1/(38.9 +/- 2.1 s) at threshold k = 3 and recovery time about 2 ms (shortened to about 500 us at a 10 us cycle, which
+    the paper explains by quasiparticle pumping into the built-in trap of the Dolan junction). A surge of the burst rate
+    days or weeks after cooldown, followed by a near-vanishing rate until thermal cycling, is seen only in this processor
+    and coincides with a drop of the average T1 by about three times (Fig. 4). A 1 cm lead shield around the vacuum can
+    cut the kept rate by 24 +/- 9 percent. These burst numbers have no vocabulary entry and are kept here only.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    ground_connection: floating
+    coupler: bus_resonator
+    details: Seven transmons with nearest-neighbour coupling through fixed-frequency bus resonators, laid out for a
+      distance-2 surface code. Each transmon has its own microwave drive line, a flux line for dc biasing to the sweet
+      spot, and a readout resonator paired with its own Purcell-filter resonator, multiplexed on two feedlines. Floating
+      NbTiN capacitor pads, NbTiN SQUID arms. Al airbridges and crossovers. Unlike S-7, in-line capacitors at the
+      feedline inputs.
+    data_location: Supplement (Characteristics of the two quantum processors), Fig. S1, Fig. S5 discussion
+  fabrication:
+    data_location: Supplement (Characteristics of the two quantum processors), Fig. S1 caption, main text p. 4
+    substrate:
+      material: si
+      orientation: (100)
+      grade: high resistivity, single-side polished
+      thickness_um: 525
+    base_film:
+      material: NbTiN
+      deposition: sputter
+      thickness_nm: 200
+      vendor_or_tool: SuperAJA
+    patterning:
+      lithography: ebeam
+      etch: reactive_ion
+      details: All base-layer elements, including the capacitor pads, defined by electron-beam lithography, reactive-ion
+        etching and a wet etch in an ammonia-peroxide mixture.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      bandage: false
+      details: Double-angle evaporation with intermediate oxidation, bottom layer 30 nm and top layer 60 nm, following
+        the group's earlier process paper. The shadowing makes, besides the small active junction, a large active
+        junction and a large inactive one, which acts as a quasiparticle trap. No bandage layer between the Al electrodes
+        and the NbTiN SQUID arms. Deposition tool and method of evaporation not named.
+    packaging:
+      enclosure: 20-port Cu PCB enclosed by an Au-plated Cu lid and base with a vacuum pocket
+      enclosure_material: other
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: AlSi wirebonds to the PCB, initially about twice the density of S-7. Later all wirebonds were replaced at
+        similar density (some had come loose), and GE varnish droplets were added at the backside corners, after which
+        the surge was not seen in four cooldowns. Fridge shields as in the setups.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: high-resistivity Si (100), 525 um, double-side polished
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 4.484
+  freq_GHz_max: 6.251
+  n_devices: 7
+  labels: [Q0, Q1, Q2, Q3, Q4, Q5, Q6]
+  notes: Starmon-7 (S-7) processor of Quantum Inspire, fabricated in 2024, same topology as S-5. Kept burst rate
+    1/(58.9 +/- 3.8 s) at k = 3, recovery time about 250 us, no dependence on the pulsing rate and no surge. A lead shield
+    cut the kept rate by 21 +/- 9 percent. Table S2 notes a three-transmon interaction among Q1, Q3 and Q4 when all are
+    in the excited state and read together.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    ground_connection: floating
+    coupler: bus_resonator
+    details: Same topology as S-5. Shoelacing airbridges allow post-fabrication trimming of the readout and Purcell
+      resonators, giving better matched pairs and faster readout. No in-line capacitors at the feedline inputs.
+    data_location: Supplement (Characteristics of the two quantum processors), Fig. S1
+  fabrication:
+    data_location: Supplement (Characteristics of the two quantum processors), Fig. S1 caption
+    substrate:
+      material: si
+      orientation: (100)
+      grade: high resistivity, double-side polished
+      thickness_um: 525
+    base_film:
+      material: NbTiN
+      deposition: sputter
+      thickness_nm: 200
+      vendor_or_tool: Nordiko
+    patterning:
+      lithography: ebeam
+      etch: reactive_ion
+      details: Electron-beam lithography, reactive-ion etching and an ammonia-peroxide wet etch, as for S-5.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      bandage: false
+      details: Manhattan junctions with no extra inactive junctions in the electrodes, bottom layer 30 nm and top layer
+        140 nm. No bandage layer.
+    packaging:
+      enclosure: 20-port Cu PCB enclosed by an Au-plated Cu lid and base with a vacuum pocket
+      enclosure_material: other
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: AlSi wirebonds, GE varnish droplets on the backside corners from the start. Ground-plane wirebonds were later
+        doubled to match S-5 without changing the recovery time.
+measurements:
+- device: D1
+  quantity: T1
+  value: 18.6
+  unit: us
+  statistic: mean
+  n: 5
+  data_location: Supplement Table S1 (Average column)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Refrigerator A, measured before any surge, comparable in refrigerator B.
+- device: D1
+  quantity: T2R
+  value: 11.6
+  unit: us
+  statistic: mean
+  n: 5
+  data_location: Supplement Table S1 (Average column)
+  conditions: {flux_Phi0: sweet_spot}
+- device: D1
+  quantity: T2E
+  value: 31.2
+  unit: us
+  statistic: mean
+  n: 5
+  data_location: Supplement Table S1 (Average column)
+  conditions: {flux_Phi0: sweet_spot}
+- device: D2
+  quantity: T1
+  value: 27.7
+  unit: us
+  statistic: mean
+  n: 7
+  data_location: Supplement Table S2 (Average column)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Refrigerator A.
+- device: D2
+  quantity: T2R
+  value: 8.1
+  unit: us
+  statistic: mean
+  n: 7
+  data_location: Supplement Table S2 (Average column)
+  conditions: {flux_Phi0: sweet_spot}
+- device: D2
+  quantity: T2E
+  value: 12.3
+  unit: us
+  statistic: mean
+  n: 7
+  data_location: Supplement Table S2 (Average column)
+  conditions: {flux_Phi0: sweet_spot}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: typical
+  columns: [label, value]
+  points: [[Q0, 15], [Q1, 21], [Q2, 19], [Q3, 23], [Q4, 15]]
+  method: table
+  data_location: Supplement Table S1
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Typical values in refrigerator A before any surge.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: typical
+  columns: [label, value]
+  points: [[Q0, 9], [Q1, 12], [Q2, 15], [Q3, 14], [Q4, 8]]
+  method: table
+  data_location: Supplement Table S1
+  conditions: {flux_Phi0: sweet_spot}
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: typical
+  columns: [label, value]
+  points: [[Q0, 27], [Q1, 37], [Q2, 33], [Q3, 43], [Q4, 16]]
+  method: table
+  data_location: Supplement Table S1
+  conditions: {flux_Phi0: sweet_spot}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[Q0, 6.425], [Q1, 6.517], [Q2, 5.695], [Q3, 5.047], [Q4, 4.876]]
+  method: table
+  data_location: Supplement Table S1
+  conditions: {flux_Phi0: sweet_spot}
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points: [[Q0, -265], [Q1, -260], [Q2, -285], [Q3, -300], [Q4, -295]]
+  method: table
+  data_location: Supplement Table S1
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[Q0, 7.905], [Q1, 7.838], [Q2, 7.439], [Q3, 7.298], [Q4, 7.126]]
+  method: table
+  data_location: Supplement Table S1
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: typical
+  columns: [label, value]
+  points: [[Q0, 31], [Q1, 15], [Q2, 23], [Q3, 18], [Q4, 22], [Q5, 36], [Q6, 49]]
+  method: table
+  data_location: Supplement Table S2
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Typical values in refrigerator A.
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: typical
+  columns: [label, value]
+  points: [[Q0, 11], [Q1, 7], [Q2, 5], [Q3, 11], [Q4, 13], [Q5, 2], [Q6, 8]]
+  method: table
+  data_location: Supplement Table S2
+  conditions: {flux_Phi0: sweet_spot}
+- id: S9
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: typical
+  columns: [label, value]
+  points: [[Q0, 12], [Q1, 7], [Q2, 5], [Q3, 12], [Q4, 14], [Q5, 8], [Q6, 28]]
+  method: table
+  data_location: Supplement Table S2
+  conditions: {flux_Phi0: sweet_spot}
+- id: S10
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[Q0, 6.251], [Q1, 6.227], [Q2, 5.590], [Q3, 5.757], [Q4, 5.753], [Q5, 4.484], [Q6, 4.659]]
+  method: table
+  data_location: Supplement Table S2
+  conditions: {flux_Phi0: sweet_spot}
+- id: S11
+  device: D2
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points: [[Q0, -310], [Q1, -315], [Q2, -310], [Q3, -315], [Q4, -310], [Q5, -330], [Q6, -315]]
+  method: table
+  data_location: Supplement Table S2
+- id: S12
+  device: D2
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[Q0, 7.571], [Q1, 7.481], [Q2, 7.145], [Q3, 7.116], [Q4, 7.265], [Q5, 6.958], [Q6, 6.616]]
+  method: table
+  data_location: Supplement Table S2
+pending_figures:
+- {figure: Fig. 4(a), what: Average T1 of S-5 (and cumulative kept burst count) versus days at base temperature through a surge}
+- {figure: Fig. 1(b-e), what: Averaged burst response of S-5 and S-7 and kept burst rate versus event threshold}
+- {figure: Fig. 2(b-e), what: Averaged burst recovery versus cycle time and number of extra pi pulses for S-5 and S-7}
+- {figure: Fig. S10, what: Two further surge observations in S-5 in refrigerator A with average T1 versus time}
+- {figure: Fig. S11, what: Surge observation in S-5 in refrigerator B with average T1 versus time}
+resources:
+- id: R1
+  kind: raw_data
+  availability: open
+  url: https://github.com/DiCarloLab-Delft/QubitErrorBursts
+  license: not_stated
+  description: Data behind all figures of the paper
+  data_location: Data availability statement
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Leiden Cryogenics MNK 650 CF (refrigerator A)
+  base_temperature_mK: 20
+  shielding: [cryoperm, superconducting_shield, ir_shield]
+  data_location: Supplement Fig. S2 and section Characteristics of the two dilution refrigerators
+  details: Fig. S2 draws refrigerator A for S-5 with one line of each kind (five flux and five drive lines, two readout
+    inputs, two outputs, two pump lines). S-7 used the same refrigerator with more channels. Base temperature about
+    20 mK. Al shields at room temperature, 50 K and 4 K plates, Au-plated Cu shields at still, cold plate and mixing
+    chamber with only the mixing-chamber one coated with Aeroglaze. One outer Cryophy can and a double-walled Al/Cu inner
+    can coated with SiC in Stycast 2850. UT-85 semirigid coax. The Eccosorb filters are labelled 1.8, 2.1 and 20 in the
+    figure legend's dB/Hz units, kept here only. The pump enters the output line through a directional coupler between
+    the two isolators, and its other port ends in 10 dB and a 50 Ohm termination.
+  lines:
+  - role: flux
+    label: Flux-control lines
+    count: 5
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1}
+    - {stage: mxc, part: ir_filter, details: Lossy Eccosorb labelled 20}
+  - role: pump
+    label: TWPA pump lines
+    count: 2
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Lossy Eccosorb labelled 1.8}
+    - {stage: mxc, part: directional_coupler, details: Joins the readout output line before the TWPA}
+  - role: readout_input
+    label: Readout feedline inputs
+    count: 2
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Lossy Eccosorb labelled 2.1}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: drive
+    label: Microwave-control lines
+    count: 5
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Lossy Eccosorb labelled 1.8}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: output
+    label: Readout feedline outputs
+    count: 2
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: twpa, details: Provided by G. Calusine and W. Oliver (Acknowledgements)}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: MITEQ AFS-3}
+- id: W2
+  devices: [D1, D2]
+  fridge: Leiden Cryogenics CF-1000 (refrigerator B)
+  base_temperature_mK: 20
+  shielding: [cryoperm, superconducting_shield, ir_shield]
+  data_location: Supplement section Characteristics of the two dilution refrigerators
+  details: Not drawn. Wired like refrigerator A with standard attenuation and filtering. Base temperature about 20 mK.
+    Still, cold plate and mixing-chamber shields all coated with Aeroglaze. Two outer Cryophy cans and a double-walled
+    Al/Au-plated Cu inner can coated with SiC in Stycast 2850. Only the readout amplification chain is described.
+  lines:
+  - role: output
+    label: Readout feedline outputs
+    count: 2
+    parts:
+    - {stage: mxc, part: twpa}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: MITEQ AFS-3}

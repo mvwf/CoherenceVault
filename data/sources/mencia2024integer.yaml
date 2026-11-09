@@ -1,0 +1,209 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: mencia2024integer
+institution: University of Maryland (Joint Quantum Institute) and EPFL
+key_variable: Fluxonium operated at the integer flux sweet spot (integer fluxonium, about 2.5 to 4 GHz)
+curation:
+  source_read: arXiv v2 full text and appendices A, B (arxiv_2403.16780v2.pdf, sha256 11e23ae6), Table I read from the
+    text layer
+  source_version: arXiv:2403.16780v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  freq_GHz_min: 2.51
+  freq_GHz_max: 4.14
+  n_devices: 4
+  notes: Four fluxoniums (A to D) designed for operation at zero external flux, where the qubit is the transition from the
+    ground state to the lower member of an excited-state doublet (splitting 103, 106, 24 and 11 MHz for A to D). Table I
+    values are at zero flux. T1 is nearly independent of frequency over the flux period, consistent with a frequency
+    independent dielectric quality factor in the low 1e5 range (3.5e5, 3.6e5, 2.6e5 and 1.0e5 for A to D, inferred and
+    an upper bound), well below the qubit Q of 6.5e6 to 7.0e6. Device D, the most protected, has a 1/f flux noise
+    amplitude of 8.8e-6 from T2* near the sweet spot, and the authors estimate its T2E could be limited by thermal
+    cavity photons at an effective 50 mK. Fig. 7 notes that the T1 data of devices A to C were compiled from an earlier
+    reference (a thesis). Dielectric quality factor, flux noise amplitude and the tunneling fit parameters have no
+    vocabulary entry here.
+  sub_devices:
+  - label: A
+    attributes: {mode_freq_GHz: 3.20}
+    notes: Read out through capacitive coupling to a 3D cavity.
+  - label: B
+    attributes: {mode_freq_GHz: 2.51}
+    notes: Read out through capacitive coupling to a 3D cavity.
+  - label: C
+    attributes: {mode_freq_GHz: 3.45}
+    notes: Inductively coupled to an on-chip resonator read wirelessly through a 3D waveguide.
+  - label: D
+    attributes: {mode_freq_GHz: 4.14}
+    notes: Capacitive coupling to a 3D cavity (7.46 GHz, kappa/2pi 15 MHz). Used for gate benchmarking.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    readout: 3d_cavity
+    regime: Integer fluxonium, plasmon frequency well above the fluxon transition, qubit near 2 pi^2 EL
+    details: Standard fluxonium loop of a junction and a superinductance, operated at zero external flux. Relative to the
+      group's earlier fluxoniums, EC and EJ were raised and EL lowered. Devices A, B and D couple capacitively to a 3D
+      cavity, device C inductively to an on-chip resonator read out wirelessly in a 3D waveguide (Sec. III A). The
+      superinductance type is not stated in this paper.
+    data_location: Sec. II, Sec. III A, Table I, Fig. 2(a)
+  fabrication:
+    data_location: Sec. III A
+    notes: Fabrication and measurement are said to follow the group's earlier fluxonium paper (Ref. 1) with no special
+      steps against surface loss. No recipe is given here.
+measurements:
+- device: D1
+  quantity: Q
+  value: 6.5e+6
+  unit: '1'
+  statistic: min
+  labels: [C, D]
+  data_location: Sec. III A, Fig. 3(b)
+  conditions: {flux_Phi0: 0}
+  notes: Low end of the stated range of Q1 = omega01 T1 for the more protected devices C and D. The abstract gives about
+    0.7e7.
+- device: D1
+  quantity: Q
+  value: 7.0e+6
+  unit: '1'
+  statistic: max
+  labels: [C, D]
+  data_location: Sec. III A
+  conditions: {flux_Phi0: 0}
+  notes: High end of the stated Q1 range for devices C and D.
+- device: D1
+  quantity: T2R
+  value: 118
+  unit: us
+  statistic: time_avg
+  qualifier: '~'
+  labels: [D]
+  data_location: Sec. III A, Table I, Fig. 4
+  conditions: {flux_Phi0: 0, freq_GHz: 4.14}
+- device: D1
+  quantity: T2E
+  value: 185
+  unit: us
+  statistic: time_avg
+  qualifier: '~'
+  labels: [D]
+  data_location: Sec. III A, Table I
+  conditions: {flux_Phi0: 0, freq_GHz: 4.14}
+- device: D1
+  quantity: F1Q
+  value: 99.93
+  unit: percent
+  statistic: best
+  uncertainty: 0.01
+  labels: [D]
+  data_location: Sec. III B, Fig. 5(a)
+  conditions: {flux_Phi0: 0}
+  notes: Highest average physical gate fidelity from Clifford randomized benchmarking (Clifford error divided by 1.833
+    gates per Clifford), pi-pulse time 88 ns, printed as 0.9993(1).
+- device: D1
+  quantity: f_readout
+  value: 7.46
+  unit: GHz
+  statistic: single
+  labels: [D]
+  data_location: Sec. III A
+  notes: Cavity frequency used in the thermal-photon estimate for device D.
+- device: D1
+  quantity: kappa
+  value: 15
+  unit: MHz
+  statistic: single
+  labels: [D]
+  data_location: Sec. III A
+- device: D1
+  quantity: chi
+  value: 14.3
+  unit: MHz
+  statistic: single
+  labels: [D]
+  data_location: Sec. III A
+  notes: The paper's chi01 for the qubit transition. It does not say whether this is half or the full g-e cavity shift,
+    reviewer check.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points: [[A, 109], [B, 101], [C, 328], [D, 255]]
+  method: table
+  data_location: Table I (T1 bar)
+  conditions: {flux_Phi0: 0}
+  notes: Average of individual fits of interleaved measurements over many hours.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points: [[A, 175], [B, 201], [C, 81], [D, 185]]
+  method: table
+  data_location: Table I (T2E bar)
+  conditions: {flux_Phi0: 0}
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value]
+  points: [[A, 38], [B, 61], [C, 57], [D, 118]]
+  method: table
+  data_location: Table I (T2* bar)
+  conditions: {flux_Phi0: 0}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 3.20], [B, 2.51], [C, 3.45], [D, 4.14]]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: 0}
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 4.12], [B, 3.84], [C, 7.20], [D, 6.78]]
+  method: table
+  data_location: Table I (fluxonium model fit)
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 1.64], [B, 1.75], [C, 2.04], [D, 1.47]]
+  method: table
+  data_location: Table I (fluxonium model fit)
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[A, 0.18], [B, 0.14], [C, 0.18], [D, 0.22]]
+  method: table
+  data_location: Table I (fluxonium model fit)
+  notes: The flux-tunneling model fit gives a total linearized inductive energy of 0.163, 0.128, 0.175 and 0.206 GHz.
+pending_figures:
+- {figure: Fig. 3(a), what: Transition frequencies and T1 of device C versus external flux}
+- {figure: Fig. 3(b), what: Q1 of device C at both flux sweet spots with the extracted dielectric Q}
+- {figure: Fig. 4(a), what: T2* of device D versus external flux near zero flux}
+- {figure: Fig. 5(c), what: Randomized benchmarking gate error versus gate time for device D}
+- {figure: Fig. 7, what: Effective dielectric Q versus qubit frequency for devices A to D}

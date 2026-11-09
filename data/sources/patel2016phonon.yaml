@@ -1,0 +1,75 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: patel2016phonon
+institution: University of Wisconsin-Madison
+key_variable: Quasiparticle poisoning of Al CPW resonators by local NIS injection, with groundplane cuts or normal-metal Cu
+  traps
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 eb78a1a7, 5 pages, stamp arXiv:1610.09351v1), full text, figures
+    1 to 4
+  source_version: arXiv:1610.09351v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: oxidized Si, 0.375 mm
+  n_devices: 3
+  sub_devices:
+  - label: geometry a
+    notes: Quasiparticles injected straight into the resonator groundplane, no mitigation. Injector resistance 140 Ohm.
+  - label: geometry b
+    notes: Injector film separated from the resonator groundplane by 50 um wide cuts. Injector resistance 140 Ohm.
+  - label: geometry c
+    notes: Groundplane covered by a grid of 200 x 200 um Cu quasiparticle traps (fill factor 0.44, set back about 50 um from
+      resonator features). Injector resistance 156 Ohm.
+  notes: Three chips, one per geometry, each with seven quarter-wave CPW resonators on a common feedline and six Cu/AlOx/Al
+    NIS injector junctions around the chip edge. For each chip a resonator about 100 um from the injector and one about 3 mm
+    away were measured. Quasiparticle loss 1/Qqp is the internal loss under injection minus the baseline internal loss, which
+    the paper gives only as of order 1e-6 (no Qi printed). Drive power lowered until 1/Qqp no longer changes, which corresponds
+    to about 5e4 photons. All loss, quasiparticle density, poisoning and recovery time data are in figures only. Poisoning
+    times are of order 100 us at the lowest injection energies and fall roughly as 1/V; recovery times do not depend on bias.
+    A Rothwarf-Taylor fit gives a scattering rate of about 7.7e4 per s and a recombination rate of about 1.2e7 per s (model
+    values, not stored). Cu traps cut the quasiparticle loss for a given injected power by more than ten times, cuts do not.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 7
+    data_location: Main text p. 1, Fig. 2(a-c)
+  fabrication:
+    data_location: Main text p. 1 to 2, Fig. 1
+    substrate:
+      material: si
+      thickness_um: 375
+      details: Oxidized Si wafers.
+    base_film:
+      material: Al
+      deposition: sputter
+      thickness_nm: 100
+    patterning:
+      lithography: other
+      etch: wet
+      details: Photolithography (kind not stated) and a Transene wet etch.
+    junction:
+      stack: Cu/AlOx/Al
+      ion_clean: true
+      deposition: ebeam_evaporation
+      oxidation: Controlled thermal oxidation after ion milling the native Al oxide
+      details: NIS quasiparticle injectors, not qubit junctions. Liftoff process, Cu counterelectrode by e-beam evaporation,
+        junction area 10 um2, specific resistance of order 1 kOhm um2.
+    post_treatment:
+      steps: [other]
+      details: Geometry c only. In situ ion mill of the Al, then 100 nm Cu trap layer deposited as the last fabrication step.
+    packaging:
+      magnetic_shield: true
+      details: Nonmagnetic connectors and screws, one layer of cryogenic mu-metal.
+measurements: []
+pending_figures:
+- {figure: Fig. 2(d), what: Quasiparticle loss 1/Qqp and quasiparticle fraction x against injected power for near and far resonators of the three geometries}
+- {figure: Fig. 3(b), what: Quasiparticle loss against delay after the injection pulse turns on with and without traps}
+- {figure: Fig. 3(c), what: Poisoning and recovery times against normalized injection bias eV/Delta}
+- {figure: Fig. 4, what: Steady-state quasiparticle density against injection bias with Rothwarf-Taylor simulation}

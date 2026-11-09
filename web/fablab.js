@@ -361,8 +361,17 @@ route("fablab", (main, _args, params) => {
     if (block.details && (!s.field || s.id === "oxid" || s.id === "dep2")) out.push(h("p.small.fab-details", {}, block.details));
     return out;
   };
+  // When the record patterns the base film by lift-off, the first steps run the other way round (resist first, then
+  // the film, then lift-off), so their texts change; the cross-section drawing keeps the etch route.
+  const FL_LIFTOFF = {
+    film: { title: "Base film by lift-off", text: "In this paper the base film is patterned by lift-off, so the order is reversed: resist is patterned first, the superconducting film (Al, Nb, Ta, TiN) is deposited over it, and dissolving the resist carries away the metal where it is not wanted. The drawing below follows the etch route; read these first steps with the order swapped." },
+    litho: { title: "Lithography (lift-off mask)", text: "Resist is spun on and exposed with light or an electron beam, then developed, so it is open where the film will stay, the opposite of an etch mask. An undercut profile helps the solvent reach under the metal later." },
+    etch: { title: "Deposit and lift off", text: "The film is deposited over the patterned resist. Dissolving the resist removes the metal on top of it and leaves the circuit where the resist was open. Lift-off edges carry resist residue and thin upturned rims, a known loss channel, which is why etched films are preferred for the lowest loss." },
+    strip: { title: "After lift-off", text: "Lift-off has already removed the resist; a solvent or oxygen-plasma clean takes off what is left. The gap between two pads is where the junction will go." },
+  };
+  const stepFor = i => (cur?.d.fabrication?.patterning?.etch === "liftoff" && FL_LIFTOFF[FL_STEPS[i].id] ? { ...FL_STEPS[i], ...FL_LIFTOFF[FL_STEPS[i].id] } : FL_STEPS[i]);
   function drawProc() {
-    const s = FL_STEPS[step];
+    const s = stepFor(step);
     if (cur && viewerDev !== cur) { viewerDev = cur; viewer.setDevice(cur.d, `${sourceLabel(cur.key)} · ${cur.d.id}`); }
     viewer.setStep(step);
     setParams({ key: cur?.key, dev: cur?.d.id, step: step || "", jj: parseHash().params.get("jj") || "" });

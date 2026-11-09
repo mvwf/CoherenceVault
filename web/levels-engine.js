@@ -110,6 +110,12 @@
     const f01 = E[1] - E[0], f12 = E[2] - E[1];
     return { f01, f12, anharmonicity: f12 - f01, levels: E.map(x => x - E[0]) };
   }
+  // Asymptotic charge dispersion of the 0-1 transition (Koch et al. 2007, eq. 2.5): |eps_1| + |eps_0|, since the two
+  // levels swing in opposite directions.
+  function chargeDispersionKoch(EJ, EC) {
+    const eps = m => EC * Math.pow(2, 4 * m + 5) / (m === 0 ? 1 : 1) * Math.sqrt(2 / Math.PI) * Math.pow(EJ / (2 * EC), m / 2 + 0.75) * Math.exp(-Math.sqrt(8 * EJ / EC));
+    return eps(0) + eps(1);
+  }
   // Transmon at the charge sweet spot ng = 0.5 and at ng = 0, and the charge dispersion of the 0-1 transition.
   function transmonSummary(EJ, EC, ncut = 30) {
     const A = transmonLevels(EJ, EC, 0, 4, ncut), B = transmonLevels(EJ, EC, 0.5, 4, ncut);
@@ -117,6 +123,12 @@
     s.chargeDispersion01 = Math.abs((A[1] - A[0]) - (B[1] - B[0]));
     s.chargeDispersion0 = Math.abs(A[0] - B[0]);
     s.chargeDispersion1 = Math.abs(A[1] - B[1]);
+    // The eigenvalues are bisected to about 1e-10 EC, so a dispersion below ~1e-8 EC is round-off, not physics. There
+    // the asymptotic formula of Koch et al. 2007 (eq. 2.5) takes over: eps_m = (-1)^m EC 2^(4m+5)/m! sqrt(2/pi)
+    // (EJ/2EC)^(m/2+3/4) exp(-sqrt(8EJ/EC)) is the full swing of level m between ng = 0 and 1/2.
+    s.chargeDispersion01Asymptotic = chargeDispersionKoch(EJ, EC);
+    s.chargeDispersion01Resolved = s.chargeDispersion01 > 1e-8 * EC;
+    if (!s.chargeDispersion01Resolved) s.chargeDispersion01 = s.chargeDispersion01Asymptotic;
     // The asymptotic transmon formulas (Koch et al. 2007), shown next to the exact numbers for teaching.
     s.f01_approx = Math.sqrt(8 * EJ * EC) - EC;
     s.ejec = EJ / EC;

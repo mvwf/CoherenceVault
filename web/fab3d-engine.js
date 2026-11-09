@@ -177,8 +177,12 @@
       { id: "ground", name: "Ground plane", material: filmName, kind: "film", step: STEP.etch, until: NEVER, rects: ground, t: tFilm, stated: !!film.thickness_nm },
       { id: "lines", name: "Feedline and readout resonator", material: filmName, kind: "film", step: STEP.etch, until: NEVER, rects: lines, t: tFilm, stated: !!film.thickness_nm },
       { id: "pads", name: geo === "xmon" ? "Qubit cross (capacitor)" : "Qubit pads (capacitor)", material: filmName, kind: "film", step: STEP.etch, until: NEVER, rects: pads, t: tFilm, stated: !!film.thickness_nm },
-      { id: "surfox", name: film.capping ? "Capping layer" : `Surface oxide (${nativeOxide(filmName)})`, material: film.capping || nativeOxide(filmName), kind: "oxide",
-        step: STEP.strip, until: NEVER, rects: oxideRects, t: 0.005, stated: false },
+      // The native oxide covers every film surface from the strip; where the junction leads must make contact, the ion
+      // clean just before the first evaporation removes it, so from that step on the contacts are open.
+      { id: "surfox0", name: film.capping ? "Capping layer" : `Surface oxide (${nativeOxide(filmName)})`, material: film.capping || nativeOxide(filmName), kind: "oxide",
+        step: STEP.strip, until: ionClean ? STEP.dep1 : NEVER, rects: metal, t: 0.005, stated: false },
+      ...(ionClean ? [{ id: "surfox", name: film.capping ? "Capping layer (ion-cleaned at the contacts)" : `Surface oxide (${nativeOxide(filmName)}), ion-cleaned at the contacts`, material: film.capping || nativeOxide(filmName), kind: "oxide",
+        step: STEP.dep1, until: NEVER, rects: oxideRects, t: 0.005, stated: false }] : []),
       { id: "bilayer", name: "Junction resist (bilayer)", material: "resist", kind: "resist", step: STEP.jjlitho, until: STEP.liftoff, rects: bilayer, t: 1.0, stated: false },
       { id: "al1", name: "Bottom electrode (first Al)", material: "Al", kind: "al", step: STEP.dep1, until: NEVER, rects: jj.al1, t: 0.03, stated: false },
       { id: "al1x", name: "Al on the resist (lifted off later)", material: "Al", kind: "al", step: STEP.dep1, until: STEP.liftoff, rects: bilayer, t: 0.03, stated: false },

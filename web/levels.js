@@ -91,8 +91,10 @@ route("levels", (main, _args, params) => {
         // Four significant figures for the spectrum, three for the dispersion: more digits than that mean nothing here.
         tile(`${fmt(E[1] - E[0], 2)} GHz`, `f01 at ng = ${fmt(st.ng)}`, "Lowest transition at the chosen offset charge"),
         tile(`${fmt((E[2] - E[1] - (E[1] - E[0])) * 1e3, 2)} MHz`, "anharmonicity α = f12 − f01"),
-        tile(fmt(st.EJ / st.EC, 1), "EJ / EC", "Above about 20 the qubit is a transmon, below it a Cooper-pair box"),
-        tile(`${fmt(s.chargeDispersion01 * 1e3, 1)} MHz`, "charge dispersion of f01", "How far f01 moves as ng goes from 0 to 0.5. It falls exponentially with √(8EJ/EC)"),
+        tile(fmt(st.EJ / st.EC, 1), "EJ / EC", "Above about 50 the transmon approximation holds and the charge dispersion is below ~10 kHz; 20 to 50 is the crossover; below 20 the qubit is charge sensitive (Cooper-pair box)"),
+        tile(`${fmt(s.chargeDispersion01 * 1e3, 1)} MHz${s.chargeDispersion01Resolved ? "" : " (asymptotic)"}`, "charge dispersion of f01",
+          s.chargeDispersion01Resolved ? "How far f01 moves as ng goes from 0 to 0.5. It falls exponentially with √(8EJ/EC)"
+            : "How far f01 moves as ng goes from 0 to 0.5. Too small for the solver to resolve, so this is the asymptotic formula of Koch et al. 2007, which falls as exp(−√(8EJ/EC))"),
         st.EJ / st.EC >= 20 ? tile(`${fmt(s.f01_approx, 2)} GHz`, "√(8EJEC) − EC", "The transmon approximation of f01 (Koch et al. 2007), for comparison")
           : tile("not valid here", "√(8EJEC) − EC", "The transmon approximation holds only for EJ/EC above about 20; below that, use the full model above")));
       // Levels against offset charge.
@@ -111,7 +113,7 @@ route("levels", (main, _args, params) => {
         tile(`${fmt((E[1] - E[0]) * 1e3, 4)} MHz`, `f01 at Φext = ${fmt(st.flux)} Φ0`),
         tile(`${fmt(E[2] - E[1], 4)} GHz`, "f12"),
         tile(`${fmt((E[2] - E[1]) / (E[1] - E[0]), 3)}`, "f12 / f01", "A fluxonium at half flux is far more anharmonic than a transmon"),
-        tile(fmt(st.EJ / st.EC, 3), "EJ / EC"), tile(fmt(st.EJ / st.EL, 3), "EJ / EL", "Roughly how many wells of the cosine fit under the parabola")));
+        tile(fmt(st.EJ / st.EC, 3), "EJ / EC"), tile(fmt(st.EJ / st.EL, 3), "EJ / EL", "About (2/π)·EJ/EL wells of the cosine sit under the parabola, where |EL φ| < EJ")));
       const fl = Array.from({ length: 61 }, (_, i) => i / 60);
       const sweep = fl.map(f => QVLevels.fluxoniumLevels(st.EJ, st.EC, st.EL, f, 5));
       const phis = Array.from({ length: 241 }, (_, i) => -3 * Math.PI + i * 6 * Math.PI / 240);
@@ -145,7 +147,10 @@ route("levels", (main, _args, params) => {
   function regimeChart() {
     const xs = Array.from({ length: 80 }, (_, i) => Math.pow(10, Math.log10(5) + i * (Math.log10(1000) - Math.log10(5)) / 79));
     const curve = xs.map(x => { const E = QVLevels.transmonLevels(x * st.EC, st.EC, 0.5, 3); return { x, y: ((E[2] - E[1]) - (E[1] - E[0])) / st.EC }; });
-    const disp = xs.map(x => ({ x, y: QVLevels.transmonSummary(x * st.EC, st.EC).chargeDispersion01 / st.EC }));
+    // Exact dispersion where the solver resolves it, and the Koch et al. 2007 asymptote across the whole range.
+    const dispS = xs.map(x => ({ x, s: QVLevels.transmonSummary(x * st.EC, st.EC) }));
+    const disp = dispS.filter(d => d.s.chargeDispersion01Resolved).map(d => ({ x: d.x, y: d.s.chargeDispersion01 / st.EC }));
+    const dispK = dispS.map(d => ({ x: d.x, y: d.s.chargeDispersion01Asymptotic / st.EC }));
     const data = (QV.params || []).filter(r => LV_TRANSMON_TYPES.includes(r.type) && r.anharmonicity_MHz !== "" && r.EC_MHz !== "" && (r.EJ_EC_x !== "" || r.EJ_GHz !== ""))
       .map(r => {
         const ec = +r.EC_MHz / 1e3, x = r.EJ_EC_x !== "" ? +r.EJ_EC_x : +r.EJ_GHz / ec;
@@ -159,9 +164,10 @@ route("levels", (main, _args, params) => {
 
           { type: "dots", color: "var(--series-3)", label: "Q-Vault transmons", r: 5, points: data },
           { type: "dots", color: "var(--rx-gold, #f5b73c)", label: "your EJ/EC", r: 6, points: [{ x: st.EJ / st.EC, y: (() => { const E = QVLevels.transmonLevels(st.EJ, st.EC, 0.5, 3); return ((E[2] - E[1]) - (E[1] - E[0])) / st.EC; })(), tip: `EJ/EC ${fmt(st.EJ / st.EC)}` }] }] }));
-    // The charge dispersion on its own log axis, where its exponential fall with √(8EJ/EC) is a straight line.
+    // The charge dispersion on its own log axis: it falls as exp(−√(8EJ/EC)), so it bends downward on log-log axes.
     fig.append(plot({ xlabel: "EJ / EC", ylabel: "charge dispersion / EC", logx: true, logy: true, height: 220, aspect: 600, legend: false,
-      layers: [{ type: "line", color: "var(--series-2)", label: "charge dispersion / EC", points: disp.filter(p => p.y > 1e-12) },
+      layers: [{ type: "line", color: "var(--series-2)", label: "charge dispersion / EC (exact)", points: disp },
+        { type: "line", color: "var(--muted)", dash: "4 3", width: 1.2, label: "Koch asymptote", points: dispK },
         { type: "dots", color: "var(--rx-gold, #f5b73c)", label: "your EJ/EC", r: 6, points: [{ x: st.EJ / st.EC, y: QVLevels.transmonSummary(st.EJ, st.EC).chargeDispersion01 / st.EC }] }] }));
     return fig;
   }
@@ -170,7 +176,7 @@ route("levels", (main, _args, params) => {
     h("h1", {}, "Qubit energy levels"),
     h("p.lede", {}, "How the levels of a transmon or a fluxonium follow from EJ, EC and EL, and why a large EJ/EC protects a transmon from charge noise at the cost of anharmonicity. Load a device to compare the model with what the paper states."),
     h("p.small.muted", {}, "Computed in your browser with the Hamiltonians of ", h("a", { href: "https://scqubits.readthedocs.io", target: "_blank", rel: "noopener" }, "scqubits"),
-      ": the transmon in the charge basis (H = 4EC(n − ng)² − EJ cos φ) and the fluxonium on a phase grid (H = 4EC n² + EL φ²/2 − EJ cos(φ − 2πΦext/Φ0)). A test checks every release against scqubits itself (agreement better than 10⁻⁷). Model values are never stored. For scqubits in Python, see the student lab ",
+      ": the transmon in the charge basis (H = 4EC(n − ng)² − EJ cos φ) and the fluxonium on a phase grid (H = 4EC n² + EL φ²/2 − EJ cos(φ − 2πΦext/Φ0)). A test checks every release against scqubits itself (agreement better than 10⁻⁶). Model values are never stored. For scqubits in Python, see the student lab ",
       h("a", { href: ghURL("tree/main/labs"), target: "_blank", rel: "noopener" }, "04_qubit_levels"), "."),
     controls, out);
   drawControls();

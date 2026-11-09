@@ -37,7 +37,8 @@ COND_COLS = list(load_vocab()["conditions"])
 # The SI unit that to_si converts each stored unit to. Units not listed are already SI or dimensionless.
 SI_UNIT = {**{u: "s" for u in ("ns", "us", "ms", "s")}, **{u: "1/s" for u in ("1/ns", "1/us", "1/ms", "1/s")},
            **{u: "Ohm" for u in ("Ohm", "kOhm", "MOhm")}, **{u: "A" for u in ("nA", "uA", "mA")}, **{u: "V" for u in ("uV", "mV")},
-           "nm2": "m2", "um2": "m2", "Ohm um2": "Ohm m2", "uA/um2": "A/m2", "A/cm2": "A/m2", "1/GHz": "1/Hz"}
+           "nm2": "m2", "um2": "m2", "Ohm um2": "Ohm m2", "uA/um2": "A/m2", "A/cm2": "A/m2", "1/GHz": "1/Hz",
+           "min": "s", "h": "s", "d": "s", "mK": "K", "K": "K", **{u: "Hz" for u in ("Hz", "kHz", "MHz", "GHz")}, "fF": "F", "nH": "H"}
 # Booleans are written as 1 and 0. Empty means the source does not state the attribute.
 SUB_COLS = ["physical", "cooldown"] + list(load_vocab()["sub_device_attributes"])
 SUBDEV_COLS = ["citekey", "device_id", "label"] + SUB_COLS + ["notes"]

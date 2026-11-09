@@ -144,10 +144,13 @@ function hStrip(rows, { xlabel = "", log = null, labelW = 240 } = {}) {
 
 // ------------------------------------------------------------------ data
 
+// A bound ("> 1 ms", "< 1e-6") is not a measured value: it is shown where it is stored but kept out of every statistic.
+const isBound = r => r.qualifier === ">" || r.qualifier === "<";
+
 // Per-device points of the outcome quantities, grouped by stored table (series).
 function seriesTables() {
   const by = {};
-  QV.points.filter(p => p.kind === "per_device" && p.status === "current" && OUTCOMES.includes(p.quantity) && p.value_si !== "")
+  QV.points.filter(p => p.kind === "per_device" && p.status === "current" && OUTCOMES.includes(p.quantity) && p.value_si !== "" && !isBound(p))
     .forEach(p => (by[`${p.citekey}|${p.series_id}`] ||= []).push(p));
   return Object.values(by);
 }
@@ -439,8 +442,8 @@ function groupsTab(box, state, redraw) {
     : [...new Set(QV.meas.filter(m => [...OUTCOMES, "T_eff", "P_excited", "x_qp"].includes(m.quantity)).map(m => m.quantity))];
   const q = quantities.includes(state.q) ? state.q : "T1";
   const rows = (src === "qubits"
-    ? QV.points.filter(p => p.kind === "per_device" && p.status === "current" && p.quantity === q && p.value_si !== "").map(p => ({ r: p, label: p.label }))
-    : QV.meas.filter(m => m.quantity === q && m.value_si !== "" && (src === "best" ? BEST : TYPICAL).includes(m.statistic)).map(m => ({ r: m, label: words(m.statistic) })))
+    ? QV.points.filter(p => p.kind === "per_device" && p.status === "current" && p.quantity === q && p.value_si !== "" && !isBound(p)).map(p => ({ r: p, label: p.label }))
+    : QV.meas.filter(m => m.quantity === q && m.value_si !== "" && !isBound(m) && (src === "best" ? BEST : TYPICAL).includes(m.statistic)).map(m => ({ r: m, label: words(m.statistic) })))
     .map(({ r, label }) => {
       const d = devMap[`${r.citekey}|${r.device_id}`] || {};
       return { v: qVal(q, r.value_si), paper: r.citekey, dev: r.device_id, label, r, groups: GROUP_BY[by][1]({ ...d, citekey: r.citekey }).filter(Boolean) };

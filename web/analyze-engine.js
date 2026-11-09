@@ -234,7 +234,10 @@
     const agree = c.control === "matched" ? c.groupRatios.filter(r => (r > 1) === (c.ratio > 1) && r !== 1).length : null;
     // Too few: a level with fewer than 3 values, or an interval of zero width (nothing left to resample).
     const evidence = Math.min(a.length, b.length) < 3 || !ci || !(ci.hi > ci.lo) ? "few" : c.control === "confounded" ? "confounded"
-      : ci.lo > 1 || ci.hi < 1 ? "clear" : "unresolved";
+      // "clear" needs the interval to exclude 1 and, when a rank test is possible, p < 0.05 too: with 3 or 4 values a
+      // side a percentile bootstrap of a ratio of medians excludes 1 whenever the groups do not overlap, which happens
+      // about 10 % of the time under the null, while the exact Mann-Whitney p cannot go below 0.10 at 3 vs 3.
+      : (ci.lo > 1 || ci.hi < 1) && (!test || test.p < 0.05) ? "clear" : "unresolved";
     return { ci, test, agree, evidence, nBase: a.length, nChanged: b.length };
   }
 

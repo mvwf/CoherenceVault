@@ -191,7 +191,7 @@ function simLink(r, extra = {}) {
 
 const SIM_KINDS = {
   t1: { title: "T1 decay", param: "T1 (us)", what: "Pi pulse, wait, measure. The excited population decays as exp(-t/T1)." },
-  ramsey: { title: "Ramsey (T2*)", param: "T2 (us)", what: "Two pi/2 pulses with a detuned drive. The fringes decay as exp(-t/T2)." },
+  ramsey: { title: "Ramsey (T2*)", param: "T2 (us)", what: "Two pi/2 pulses with a detuned drive, the second with its phase reversed so the signal starts at zero. The fringes decay as exp(-t/T2)." },
   echo: { title: "Echo (T2E)", param: "T2 (us)", what: "pi/2, wait, pi, wait, pi/2. The signal decays as exp(-t/T2) toward one half." },
   s21: { title: "Resonator S21", param: "Qi", what: "Transmission past a notch-coupled resonator, fitted with the Probst circle model." },
 };

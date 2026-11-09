@@ -60,7 +60,7 @@ LOWER_IS_BETTER = ${lit(QVAnalyze.LOWER_IS_BETTER)}
 def per_device(pts, citekey, series_id):
     """The per-device values of one stored table, with a numeric column "value" in the unit shown (column "shown_unit")."""
     t = pts[(pts.citekey == citekey) & (pts.series_id == series_id) & (pts.kind == "per_device")
-            & (pts.status == "current") & (pts.value_si != "")].copy()
+            & (pts.status == "current") & (pts.value_si != "") & ~pts.qualifier.isin([">", "<"])].copy()  # bounds are not values
     unit, factor = DISPLAY.get(t.quantity.iloc[0], ("", 1)) if len(t) else ("", 1)
     t["value"] = num(t.value_si) * factor
     t["shown_unit"] = unit
@@ -336,7 +336,7 @@ if len(res):
         "base metals, so its groups can be coarser). Each paper also gets one value per group, the median of its devices, so that a paper with many devices does not outweigh the others."],
       ["code", setupCell()],
       ["code", `QUANTITY, COLUMN = ${lit(quantity)}, ${lit(column)}\nunit, factor = ${lit(QVCompare.displayUnit(quantity))}, ${lit(QVCompare.toDisplay(quantity, 1))}\n\n` + String.raw`pts = qvault_table("qvault_series_points")
-t = pts[(pts.kind == "per_device") & (pts.status == "current") & (pts.quantity == QUANTITY) & (pts.value_si != "")].copy()
+t = pts[(pts.kind == "per_device") & (pts.status == "current") & (pts.quantity == QUANTITY) & (pts.value_si != "") & ~pts.qualifier.isin([">", "<"])].copy()  # bounds are not values
 t["value"] = num(t.value_si) * factor
 t = t[t.value > 0]
 t[COLUMN] = t[COLUMN].replace("", "not stated")

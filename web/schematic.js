@@ -31,6 +31,25 @@ function circuitSchematic(d, { key = null } = {}) {
   const arrayV = (x, y1, y2, n) => { line(x, y1, x, y2); [0.25, 0.4, 0.6, 0.75].forEach(f => { const m = y1 + (y2 - y1) * f; line(x - 5, m - 5, x + 5, m + 5); line(x - 5, m + 5, x + 5, m - 5); }); text(x + 12, (y1 + y2) / 2 + 4, `array${n ? `, N = ${n}` : ""}`, "sl small", "start"); };
   const port = (x, y, label) => { S("rect", { x: x - 16, y: y - 12, width: 32, height: 24, rx: 3, class: "sw port" }); text(x, y + 4, label, "sl small"); ground(x, y + 12); };
   const notStated = (x, y, s) => text(x, y, s, "sl ns");
+  // A hanger tap: the resonator meets the through feedline at x = tapX. Capacitive coupling is a capacitor from the
+  // resonator down to the line; inductive coupling is a mutual inductance, one coil from the resonator's end to ground
+  // and one in the feedline, with no galvanic path between them. The feedline runs from fx1 to fx2 at y = fy.
+  const hangerTap = (tapX, yTop, fy, kind, stated, fx1, fx2) => {
+    const inductive = kind === "inductive" || kind === "mixed";
+    if (inductive) {
+      coilV(tapX, yTop, yTop + 40); ground(tapX, yTop + 40);
+      line(fx1, fy, tapX - 24, fy); coilH(tapX - 24, tapX + 24, fy); line(tapX + 24, fy, fx2, fy);
+      text(tapX + 16, (yTop + 40 + fy) / 2 + 4, "M", "sl sym");
+    } else {
+      if (kind === "pin") line(tapX, yTop, tapX, fy); else capV(tapX, yTop, fy, !stated);
+      line(fx1, fy, fx2, fy);
+    }
+  };
+  // Where a hanger tap sits along a resonator from x1 to x2 (a quarter-wave's short at x2): a capacitor wants a voltage
+  // antinode (the open end of a lambda/4, either end of a lambda/2), a coil a current antinode (the short of a
+  // lambda/4, the middle of a lambda/2).
+  const tapAt = (kind, inductive, x1, x2) => (kind === "cpw_quarter_wave" ? (inductive ? x2 - 26 : x1 + 26)
+    : kind === "cpw_half_wave" && inductive ? (x1 + x2) / 2 : x1 + 30);
   const mark = (x, y, s, anchor = "middle") => text(x, y, s, "sl val", anchor);
 
   // Stored parameters of this device (median and range when it has several qubits).
@@ -129,10 +148,13 @@ function circuitSchematic(d, { key = null } = {}) {
   const rk = ro.resonator.kind;
   const room = (ro.filter && ro.filter.kind !== "feedline_filter" ? 102 : 0) + (ro.port.kind === "reflection" ? 40 : 0);
   const rx2 = rx1 + Math.max(110, 170 - room);
+  // A quarter-wave with a capacitive (or unstated) coupling to a non-hanger port gets that coupling routed over its
+  // open end, so its label moves right to leave room.
+  const q4cap = rk === "cpw_quarter_wave" && ro.port.kind !== "hanger" && !["inductive", "mixed", "pin"].includes(ro.feedCoupling.kind);
   if (!ro.resonator.known) { S("rect", { x: rx1, y: nodeY - 22, width: rx2 - rx1, height: 44, rx: 4, class: "sw dash" }); notStated((rx1 + rx2) / 2, nodeY + 4, "readout not stated"); }
   else if (/^cpw|stripline|microstrip/.test(rk)) {
     S("rect", { x: rx1, y: nodeY - 7, width: rx2 - rx1, height: 14, rx: 2, class: "sw tl" });
-    text((rx1 + rx2) / 2, nodeY - 16, { cpw_quarter_wave: "λ/4 CPW resonator", cpw_half_wave: "λ/2 CPW resonator", stripline: "stripline resonator", microstrip: "microstrip resonator" }[rk] || "CPW resonator (λ/4 or λ/2 not stated)", "sl small");
+    text((rx1 + rx2) / 2 + (q4cap ? 26 : 0), nodeY - 16, { cpw_quarter_wave: "λ/4 CPW resonator", cpw_half_wave: "λ/2 CPW resonator", stripline: "stripline resonator", microstrip: "microstrip resonator" }[rk] || "CPW resonator (λ/4 or λ/2 not stated)", "sl small");
     if (rk === "cpw_quarter_wave") { line(rx2, nodeY, rx2 + 8, nodeY); ground(rx2 + 8, nodeY); }   // shorted end
   } else if (rk === "lumped_lc") {
     S("rect", { x: rx1 + 30, y: nodeY - 26, width: 110, height: 150, rx: 6, class: "sw dash" });
@@ -145,6 +167,10 @@ function circuitSchematic(d, { key = null } = {}) {
     line(rx1 + 50, nodeY, rx1 + 110, nodeY); line(rx1 + 60, nodeY + 100, rx1 + 110, nodeY + 100); line(rx1 + 85, nodeY + 100, rx1 + 85, SCH.rail);
     text(rx1 + 14, nodeY - 24, rk === "cavity_3d_coaxial" ? "coaxial 3D cavity" : rk === "cavity_3d_rectangular" ? "rectangular 3D cavity" : "3D cavity", "sl small", "start");
     if (ro.cavities) notes.push(`The qubit also has ${ro.cavities} separate readout cavit${ro.cavities > 1 ? "ies" : "y"}; the cavity drawn is the one in the record.`);
+  } else {
+    // "none" (read out some other way) or "other": a labelled box, so the coupler does not dangle.
+    S("rect", { x: rx1, y: nodeY - 22, width: rx2 - rx1, height: 44, rx: 4, class: "sw dash" });
+    text((rx1 + rx2) / 2, nodeY + 4, rk === "none" ? "no readout resonator" : `readout: ${words(rk)}`, "sl small");
   }
   const rtxt = [pv("f_readout_GHz", "GHz") && `f_r ${pv("f_readout_GHz", "GHz")}`, pv("kappa_MHz", "MHz") && `κ ${pv("kappa_MHz", "MHz")}`,
     pv("chi_MHz", "MHz") && `χ ${pv("chi_MHz", "MHz")}`, pv("two_chi_MHz", "MHz") && `2χ ${pv("two_chi_MHz", "MHz")}`].filter(Boolean);
@@ -155,18 +181,29 @@ function circuitSchematic(d, { key = null } = {}) {
   let ox = rx2 + (rk === "cpw_quarter_wave" ? 30 : 14);   // clear of a quarter-wave's grounded end
   const fc = ro.feedCoupling;
   if (ro.port.kind === "hanger") {
-    const fy2 = 212, tapX = rx2 - 26;
-    if (fc.kind === "inductive" || fc.kind === "mixed") { coilV(tapX, nodeY + 8, fy2 - 40); }
-    else capV(tapX, nodeY + 7, fy2, !fc.stated);
-    if (fc.kind === "inductive" || fc.kind === "mixed") line(tapX, fy2 - 40, tapX, fy2, true);
-    line(rx1 + 20, fy2, SCH.W - 50, fy2); port(rx1 + 4, fy2, "P1"); port(SCH.W - 34, fy2, "P2");
-    text((rx1 + SCH.W - 50) / 2 + 30, fy2 + 18, ro.filter ? `feedline${ro.filter.kind === "feedline_filter" ? " (acts as Purcell filter)" : ""}` : "feedline, measured in transmission", "sl small");
+    const fy2 = 212, indC = fc.kind === "inductive" || fc.kind === "mixed";
+    const tapX = tapAt(rk, indC, rx1, rx2);
+    hangerTap(tapX, nodeY + 7, fy2, fc.kind, fc.stated, rx1 + 20, SCH.W - 50);
+    port(rx1 + 4, fy2, "P1"); port(SCH.W - 34, fy2, "P2");
+    text((rx1 + SCH.W - 50) / 2 + 30, fy2 + 18, ro.filter ? `feedline${ro.filter.kind === "feedline_filter" ? " (acts as Purcell filter)" : ` (with a ${words(ro.filter.kind)} Purcell filter on the line, not drawn)`}` : "feedline, measured in transmission", "sl small");
     text(tapX + 14, (nodeY + fy2) / 2, fc.stated ? words(fc.kind) : "coupling not stated", fc.stated ? "sl small" : "sl ns", "start");
   } else {
-    const c2 = ox + 40;
-    if (fc.kind === "inductive" || fc.kind === "mixed") { coilV(ox + 6, nodeY, nodeY + 40); coilV(c2 - 6, nodeY, nodeY + 40); }
+    const c2 = ox + 40, q4 = rk === "cpw_quarter_wave";
+    if (fc.kind === "inductive" || fc.kind === "mixed") {
+      // Mutual inductance at the current antinode: for a quarter-wave that is the shorted end, so the first coil hangs
+      // from that end's wire to ground, and the second coil, in the port line, also returns to ground.
+      if (q4) line(rx2 + 10, nodeY, ox + 6, nodeY); else line(rx2, nodeY, ox + 6, nodeY);
+      coilV(ox + 6, nodeY, nodeY + 40); ground(ox + 6, nodeY + 40); coilV(c2 - 6, nodeY, nodeY + 40); ground(c2 - 6, nodeY + 40);
+      text((ox + c2) / 2, nodeY + 26, "M", "sl sym");
+    }
     else if (fc.kind === "pin") { line(ox, nodeY, c2, nodeY); S("rect", { x: ox + 8, y: nodeY - 5, width: 22, height: 10, class: "sw" }); text((ox + c2) / 2, nodeY - 12, "pin", "sl small"); }
-    else capH(ox, c2, nodeY, !fc.stated);
+    else if (q4) {
+      // A capacitor couples at a voltage antinode, the open end of a quarter-wave (the qubit's side), so the port line
+      // is routed from there over the resonator to the chain on the right.
+      const tx = rx1 + 10, ty = nodeY - 46;
+      capV(tx, ty, nodeY - 7, !fc.stated); line(tx, ty, c2, ty); line(c2, ty, c2, nodeY);
+    }
+    else { line(rx2, nodeY, ox, nodeY); capH(ox, c2, nodeY, !fc.stated); }
     if (!fc.stated && fc.kind !== "pin") text((ox + c2) / 2, nodeY + 26, "not stated", "sl ns");
     ox = c2;
     if (ro.filter && ro.filter.kind !== "feedline_filter") {
@@ -220,12 +257,10 @@ function circuitSchematic(d, { key = null } = {}) {
       text((x1 + x2) / 2, y - 16, k === "cpw_quarter_wave" ? "λ/4 CPW resonator" : k === "cpw_half_wave" ? "λ/2 CPW resonator" : k === "stripline" ? "stripline resonator" : "CPW resonator (λ/4 or λ/2 not stated)", "sl small");
       if (k === "cpw_quarter_wave") { line(x2, y, x2 + 10, y); line(x2 + 10, y, x2 + 10, SCH.rail); }
     }
-    const tap = x1 + 30, fy = 212;
+    const fy = 212, indC = t.coupling.kind === "inductive";
     if (t.port.kind === "hanger") {
-      if (t.coupling.kind === "inductive") { coilV(tap, y + 8, fy - 40); line(tap, fy - 40, tap, fy, true); }
-      else if (t.coupling.kind === "pin") line(tap, y, tap, fy);
-      else capV(tap, y + 7, fy, !t.coupling.stated);
-      line(70, fy, SCH.W - 70, fy); port(54, fy, "P1"); port(SCH.W - 54, fy, "P2");
+      hangerTap(tapAt(k, indC, x1, x2), y + 7, fy, t.coupling.kind, t.coupling.stated, 70, SCH.W - 70);
+      port(54, fy, "P1"); port(SCH.W - 54, fy, "P2");
       text(SCH.W / 2, fy + 20, `feedline, measured in transmission${t.perFeedline ? `, ${t.perFeedline} resonators per line` : ""}`, "sl small");
     } else if (t.port.kind === "reflection") {
       line(x2, y, x2 + 60, y); S("rect", { x: x2 + 8, y: y - 5, width: 22, height: 10, class: "sw" }); port(x2 + 90, y, "P"); text(x2 + 50, y - 14, "reflection", "sl small");

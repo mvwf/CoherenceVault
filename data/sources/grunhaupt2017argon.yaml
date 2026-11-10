@@ -1,0 +1,606 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: grunhaupt2017argon
+institution: Karlsruhe Institute of Technology
+key_variable: Argon ion beam milled overlap contacts in Al lumped resonators (with and without bridge, milled footprint)
+curation:
+  source_read: arXiv PDF v1 (sha256 83c7df2d), main text and supplementary material
+  source_version: arXiv:1706.06424v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 3D waveguide
+  base_metal: Al
+  substrate: c-plane sapphire, 330 um
+  freq_GHz_min: 4.4774
+  freq_GHz_max: 4.7035
+  n_devices: 4
+  notes: Sample A. Single-layer resonators deposited in the first lithography step (35 nm Al), with no bridge and no milling of the resonator film (the second step adds nothing). Sub-device labels are Q-Vault's (sample letter, r, order in Table I), and film_thickness_nm is
+    the nominal thickness of the resonator film. Resonators with an asymmetric or peak-shaped response have Qc and f_res
+    but no Qi.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: waveguide_mode
+    port: reflection
+    lumped_capacitor: dipole_pads
+    lumped_inductor: meander
+    n_per_feedline: 4
+    details: Four resonators per 10 x 15 mm chip, each a 16 mm long, 10 um wide meander between two capacitor pads whose
+      length d (1000, 950, 900, 850 um) sets the frequency. The dipole couples to the TE10 mode of a copper waveguide
+      whose cutoff (5.8 GHz) lies above the resonances, giving Qc near 1e6. Measured in reflection. Single layer, no ion milling of the resonator (Fig. 3a).
+    data_location: Main text p. 2-3, Fig. 2(a), Fig. 3(a)
+  fabrication: &fab
+    data_location: Main text p. 2-3, Fig. 3(a) caption, Supplement (Sample shielding)
+    facility: KIT Nanostructure Service Laboratory (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 330
+      wafer_diameter_mm: 50.8
+      details: Double-side polished, two inch wafer (50.8 mm is the unit conversion).
+    base_film:
+      material: Al
+      deposition: other
+      vendor_or_tool: Plassys MEB 550 S shadow evaporator
+      details: First Al layer 35 nm, second 50 nm, deposited at 0.2 nm/s. Which samples have which layer sequence is in
+        the device notes. Evaporation source type not stated beyond the Plassys machine.
+    patterning:
+      lithography: other
+      etch: liftoff
+      details: Optical lithography and liftoff for all layers.
+    junction:
+      ion_clean: true
+      details: No junctions. The argon ion beam milling before the second layer uses a Kaufman source in the Plassys
+        load lock at a base pressure near 1e-7 mbar, 4 sccm Ar, 400 V beam voltage, 90 V accelerating voltage, 15 mA ion
+        current, 2 to 3 min, about 300 s between the end of milling and opening the shutter.
+    packaging:
+      enclosure: Copper 3D waveguide closed by a copper cap 8 mm from the chip, chip fixed with silver paste, indium seal
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Barrel of a copper/aluminum sandwich with Stycast inside for IR absorption, inside a mu-metal enclosure.
+  sub_devices:
+  - {label: Ar1, attributes: {mode_freq_GHz: 4.4774, film_thickness_nm: 35}}
+  - {label: Ar2, attributes: {mode_freq_GHz: 4.5503, film_thickness_nm: 35}}
+  - {label: Ar3, attributes: {mode_freq_GHz: 4.6257, film_thickness_nm: 35}}
+  - {label: Ar4, attributes: {mode_freq_GHz: 4.7035, film_thickness_nm: 35}}
+- id: D2
+  type: resonator_lumped
+  architecture: 3D waveguide
+  base_metal: Al
+  substrate: c-plane sapphire, 330 um
+  freq_GHz_min: 4.5128
+  freq_GHz_max: 4.7474
+  n_devices: 4
+  notes: Sample B. Single-layer resonators deposited in the second lithography step (50 nm Al) after argon ion milling, so the whole substrate footprint of the resonator was milled. One resonator fit did not converge at the two highest powers. Fits of frequency versus temperature (Fig. 4) give a kinetic inductance fraction of (14 +/- 3) percent and a gap of 228 +/- 10 ueV (Tc about 1.5 K), no quantity exists for either. Sub-device labels are Q-Vault's (sample letter, r, order in Table I), and film_thickness_nm is
+    the nominal thickness of the resonator film. Resonators with an asymmetric or peak-shaped response have Qc and f_res
+    but no Qi.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: waveguide_mode
+    port: reflection
+    lumped_capacitor: dipole_pads
+    lumped_inductor: meander
+    n_per_feedline: 4
+    details: Four resonators per 10 x 15 mm chip, each a 16 mm long, 10 um wide meander between two capacitor pads whose
+      length d (1000, 950, 900, 850 um) sets the frequency. The dipole couples to the TE10 mode of a copper waveguide
+      whose cutoff (5.8 GHz) lies above the resonances, giving Qc near 1e6. Measured in reflection. Whole resonator footprint ion milled before deposition (Fig. 3a).
+    data_location: Main text p. 2-3, Fig. 2(a), Fig. 3(a)
+  fabrication: *fab
+  sub_devices:
+  - {label: Br1, attributes: {mode_freq_GHz: 4.5128, film_thickness_nm: 50}}
+  - {label: Br2, attributes: {mode_freq_GHz: 4.5872, film_thickness_nm: 50}}
+  - {label: Br3, attributes: {mode_freq_GHz: 4.6649, film_thickness_nm: 50}}
+  - {label: Br4, attributes: {mode_freq_GHz: 4.7474, film_thickness_nm: 50}}
+- id: D3
+  type: resonator_lumped
+  architecture: 3D waveguide
+  base_metal: Al
+  substrate: c-plane sapphire, 330 um
+  freq_GHz_min: 4.4811
+  freq_GHz_max: 4.6370
+  n_devices: 3
+  notes: Sample C. Resonators deposited in step 1 (35 nm Al) with the meander interrupted in the middle and closed by an ion-milled overlap bridge (50 nm Al) in step 2, so only about 6 percent of the footprint saw the milling. The fourth meander broke in fabrication, leaving three resonators. Sub-device labels are Q-Vault's (sample letter, r, order in Table I), and film_thickness_nm is
+    the nominal thickness of the resonator film. Resonators with an asymmetric or peak-shaped response have Qc and f_res
+    but no Qi.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: waveguide_mode
+    port: reflection
+    lumped_capacitor: dipole_pads
+    lumped_inductor: meander
+    n_per_feedline: 4
+    details: Four resonators per 10 x 15 mm chip, each a 16 mm long, 10 um wide meander between two capacitor pads whose
+      length d (1000, 950, 900, 850 um) sets the frequency. The dipole couples to the TE10 mode of a copper waveguide
+      whose cutoff (5.8 GHz) lies above the resonances, giving Qc near 1e6. Measured in reflection. Bridge with two ion-milled overlap contacts, about 6 percent of the footprint milled.
+    data_location: Main text p. 2-3, Fig. 2(a), Fig. 3(a)
+  fabrication: *fab
+  sub_devices:
+  - {label: Cr1, attributes: {mode_freq_GHz: 4.4811, film_thickness_nm: 35}}
+  - {label: Cr2, attributes: {mode_freq_GHz: 4.5586, film_thickness_nm: 35}}
+  - {label: Cr3, attributes: {mode_freq_GHz: 4.6370, film_thickness_nm: 35}}
+- id: D4
+  type: resonator_lumped
+  architecture: 3D waveguide
+  base_metal: Al
+  substrate: c-plane sapphire, 330 um
+  freq_GHz_min: 4.5310
+  freq_GHz_max: 4.7646
+  n_devices: 4
+  notes: Sample D. Bridge deposited first (35 nm), then the resonator (50 nm Al) after ion milling in step 2, so the whole resonator footprint and the contacts were milled. The authors suspect stronger milling and substrate damage explain its lower Qi. Sub-device labels are Q-Vault's (sample letter, r, order in Table I), and film_thickness_nm is
+    the nominal thickness of the resonator film. Resonators with an asymmetric or peak-shaped response have Qc and f_res
+    but no Qi.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: waveguide_mode
+    port: reflection
+    lumped_capacitor: dipole_pads
+    lumped_inductor: meander
+    n_per_feedline: 4
+    details: Four resonators per 10 x 15 mm chip, each a 16 mm long, 10 um wide meander between two capacitor pads whose
+      length d (1000, 950, 900, 850 um) sets the frequency. The dipole couples to the TE10 mode of a copper waveguide
+      whose cutoff (5.8 GHz) lies above the resonances, giving Qc near 1e6. Measured in reflection. Bridge first, resonator in step 2 after milling of the whole footprint.
+    data_location: Main text p. 2-3, Fig. 2(a), Fig. 3(a)
+  fabrication: *fab
+  sub_devices:
+  - {label: Dr1, attributes: {mode_freq_GHz: 4.5310, film_thickness_nm: 50}}
+  - {label: Dr2, attributes: {mode_freq_GHz: 4.6050, film_thickness_nm: 50}}
+  - {label: Dr3, attributes: {mode_freq_GHz: 4.6839, film_thickness_nm: 50}}
+  - {label: Dr4, attributes: {mode_freq_GHz: 4.7646, film_thickness_nm: 50}}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 1.0e+6
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract, main text p. 3, Fig. 3(b)
+  conditions: {photon_number: 1}
+  notes: Samples A, B and C all exceed 1e6 near one photon, stated jointly.
+- device: D2
+  quantity: Qi_SP
+  value: 1.0e+6
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract, main text p. 3, Fig. 3(b)
+  conditions: {photon_number: 1}
+  notes: Stated jointly for samples A, B and C.
+- device: D3
+  quantity: Qi_SP
+  value: 1.0e+6
+  unit: '1'
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract, main text p. 3, Fig. 3(b)
+  conditions: {photon_number: 1}
+  notes: Stated jointly for samples A, B and C. Sample C, with ion-milled contacts, has the highest average Qi.
+- device: D3
+  quantity: Qi
+  value: 1.5e+6
+  unit: '1'
+  statistic: mean
+  data_location: Supplement (Calculation of the residual resistance), Fig. 3(b)
+  notes: Average Qi of the samples with ion-milled contact bridges (C and D together), used for the contact resistance
+    bound (below 50 mOhm um2, from 31 mOhm um2 rounded up). Photon number not stated with the value.
+- device: D3
+  quantity: tan_delta
+  value: 4.0e-3
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 3
+  notes: Surface dielectric loss tangent from the simulated metal-substrate plus metal-air participation p = 1.8e-4 and
+    the mean Qi. The text does not say which samples enter the mean.
+- device: D3
+  quantity: Qi
+  value: 2.5e+6
+  unit: '1'
+  statistic: single
+  labels: [Cr1]
+  data_location: Fig. 2(c)
+  conditions: {photon_number: 1, power_dBm: -165, freq_GHz: 4.4811}
+  notes: Example reflection fit of the 4.4811 GHz resonator (sample C's first resonator in Table I), with Qc 7.9e6 in
+    this fit against 7.3e6 in Table I. Power at the waveguide input, about one photon.
+series:
+- id: SA-Qc
+  device: D1
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [Ar1, 9.7e+6]
+  - [Ar2, 4.8e+6]
+  - [Ar3, 0.6e+6]
+  - [Ar4, 0.9e+6]
+  method: table
+  data_location: Supplement Table I, Fig. 3(a)
+  notes: Coupling quality factor of each resonator of sample A, printed in units of 1e6.
+- id: SA-fres
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Ar1, 4.4774]
+  - [Ar2, 4.5503]
+  - [Ar3, 4.6257]
+  - [Ar4, 4.7035]
+  method: table
+  data_location: Supplement Table I
+- id: SAr1-Qi
+  device: D1
+  kind: sweep
+  label: Ar1
+  quantity: Qi
+  unit: '1'
+  x: {variable: power, unit: dBm}
+  columns: [x, value]
+  points:
+  - [-120, 8.3e+6]
+  - [-130, 6.0e+6]
+  - [-140, 4.2e+6]
+  - [-150, 3.4e+6]
+  - [-160, 2.7e+6]
+  - [-170, 2.3e+6]
+  method: table
+  data_location: Supplement Table I
+  conditions: {freq_GHz: 4.4774}
+  notes: Internal Q versus readout power at the waveguide sample-holder input (setup attenuation included), printed in
+    units of 1e6. About -165 dBm corresponds to one photon on average (Fig. 2c).
+- id: SAr2-Qi
+  device: D1
+  kind: sweep
+  label: Ar2
+  quantity: Qi
+  unit: '1'
+  x: {variable: power, unit: dBm}
+  columns: [x, value]
+  points:
+  - [-120, 7.4e+6]
+  - [-130, 5.8e+6]
+  - [-140, 4.3e+6]
+  - [-150, 3.0e+6]
+  - [-160, 1.3e+6]
+  - [-170, 0.5e+6]
+  method: table
+  data_location: Supplement Table I
+  conditions: {freq_GHz: 4.5503}
+  notes: Internal Q versus readout power at the waveguide sample-holder input (setup attenuation included), printed in
+    units of 1e6. About -165 dBm corresponds to one photon on average (Fig. 2c).
+- id: SAr4-Qi
+  device: D1
+  kind: sweep
+  label: Ar4
+  quantity: Qi
+  unit: '1'
+  x: {variable: power, unit: dBm}
+  columns: [x, value]
+  points:
+  - [-120, 3.2e+6]
+  - [-130, 2.7e+6]
+  - [-140, 2.3e+6]
+  - [-150, 1.9e+6]
+  - [-160, 1.6e+6]
+  - [-170, 0.8e+6]
+  method: table
+  data_location: Supplement Table I
+  conditions: {freq_GHz: 4.7035}
+  notes: Internal Q versus readout power at the waveguide sample-holder input (setup attenuation included), printed in
+    units of 1e6. About -165 dBm corresponds to one photon on average (Fig. 2c).
+- id: SB-Qc
+  device: D2
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [Br1, 11.9e+6]
+  - [Br2, 2.6e+6]
+  - [Br3, 0.7e+6]
+  - [Br4, 1.2e+6]
+  method: table
+  data_location: Supplement Table I, Fig. 3(a)
+  notes: Coupling quality factor of each resonator of sample B, printed in units of 1e6.
+- id: SB-fres
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Br1, 4.5128]
+  - [Br2, 4.5872]
+  - [Br3, 4.6649]
+  - [Br4, 4.7474]
+  method: table
+  data_location: Supplement Table I
+- id: SBr1-Qi
+  device: D2
+  kind: sweep
+  label: Br1
+  quantity: Qi
+  unit: '1'
+  x: {variable: power, unit: dBm}
+  columns: [x, value]
+  points:
+  - [-120, 13.7e+6]
+  - [-130, 10.4e+6]
+  - [-140, 6.4e+6]
+  - [-150, 2.8e+6]
+  - [-160, 1.3e+6]
+  - [-170, 0.9e+6]
+  method: table
+  data_location: Supplement Table I
+  conditions: {freq_GHz: 4.5128}
+  notes: Internal Q versus readout power at the waveguide sample-holder input (setup attenuation included), printed in
+    units of 1e6. About -165 dBm corresponds to one photon on average (Fig. 2c).
+- id: SBr2-Qi
+  device: D2
+  kind: sweep
+  label: Br2
+  quantity: Qi
+  unit: '1'
+  x: {variable: power, unit: dBm}
+  columns: [x, value]
+  points:
+  - [-120, 8.7e+6]
+  - [-130, 7.7e+6]
+  - [-140, 5.5e+6]
+  - [-150, 3.6e+6]
+  - [-160, 2.0e+6]
+  - [-170, 1.5e+6]
+  method: table
+  data_location: Supplement Table I
+  conditions: {freq_GHz: 4.5872}
+  notes: Internal Q versus readout power at the waveguide sample-holder input (setup attenuation included), printed in
+    units of 1e6. About -165 dBm corresponds to one photon on average (Fig. 2c).
+- id: SBr3-Qi
+  device: D2
+  kind: sweep
+  label: Br3
+  quantity: Qi
+  unit: '1'
+  x: {variable: power, unit: dBm}
+  columns: [x, value]
+  points:
+  - [-140, 4.1e+6]
+  - [-150, 2.5e+6]
+  - [-160, 1.6e+6]
+  - [-170, 1.2e+6]
+  method: table
+  data_location: Supplement Table I
+  conditions: {freq_GHz: 4.6649}
+  notes: Internal Q versus readout power at the waveguide sample-holder input (setup attenuation included), printed in
+    units of 1e6. About -165 dBm corresponds to one photon on average (Fig. 2c).
+- id: SBr4-Qi
+  device: D2
+  kind: sweep
+  label: Br4
+  quantity: Qi
+  unit: '1'
+  x: {variable: power, unit: dBm}
+  columns: [x, value]
+  points:
+  - [-120, 4.9e+6]
+  - [-130, 4.0e+6]
+  - [-140, 3.2e+6]
+  - [-150, 2.3e+6]
+  - [-160, 1.9e+6]
+  - [-170, 1.0e+6]
+  method: table
+  data_location: Supplement Table I
+  conditions: {freq_GHz: 4.7474}
+  notes: Internal Q versus readout power at the waveguide sample-holder input (setup attenuation included), printed in
+    units of 1e6. About -165 dBm corresponds to one photon on average (Fig. 2c).
+- id: SC-Qc
+  device: D3
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [Cr1, 7.3e+6]
+  - [Cr2, 1.4e+6]
+  - [Cr3, 0.5e+6]
+  method: table
+  data_location: Supplement Table I, Fig. 3(a)
+  notes: Coupling quality factor of each resonator of sample C, printed in units of 1e6.
+- id: SC-fres
+  device: D3
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Cr1, 4.4811]
+  - [Cr2, 4.5586]
+  - [Cr3, 4.6370]
+  method: table
+  data_location: Supplement Table I
+- id: SCr1-Qi
+  device: D3
+  kind: sweep
+  label: Cr1
+  quantity: Qi
+  unit: '1'
+  x: {variable: power, unit: dBm}
+  columns: [x, value]
+  points:
+  - [-120, 11.3e+6]
+  - [-130, 8.8e+6]
+  - [-140, 6.6e+6]
+  - [-150, 4.2e+6]
+  - [-160, 3.4e+6]
+  - [-170, 1.6e+6]
+  method: table
+  data_location: Supplement Table I
+  conditions: {freq_GHz: 4.4811}
+  notes: Internal Q versus readout power at the waveguide sample-holder input (setup attenuation included), printed in
+    units of 1e6. About -165 dBm corresponds to one photon on average (Fig. 2c).
+- id: SCr2-Qi
+  device: D3
+  kind: sweep
+  label: Cr2
+  quantity: Qi
+  unit: '1'
+  x: {variable: power, unit: dBm}
+  columns: [x, value]
+  points:
+  - [-120, 11.7e+6]
+  - [-130, 9.5e+6]
+  - [-140, 7.0e+6]
+  - [-150, 4.0e+6]
+  - [-160, 3.4e+6]
+  - [-170, 1.4e+6]
+  method: table
+  data_location: Supplement Table I
+  conditions: {freq_GHz: 4.5586}
+  notes: Internal Q versus readout power at the waveguide sample-holder input (setup attenuation included), printed in
+    units of 1e6. About -165 dBm corresponds to one photon on average (Fig. 2c).
+- id: SCr3-Qi
+  device: D3
+  kind: sweep
+  label: Cr3
+  quantity: Qi
+  unit: '1'
+  x: {variable: power, unit: dBm}
+  columns: [x, value]
+  points:
+  - [-120, 21.9e+6]
+  - [-130, 14.6e+6]
+  - [-140, 9.0e+6]
+  - [-150, 5.4e+6]
+  - [-160, 2.9e+6]
+  - [-170, 2.4e+6]
+  method: table
+  data_location: Supplement Table I
+  conditions: {freq_GHz: 4.6370}
+  notes: Internal Q versus readout power at the waveguide sample-holder input (setup attenuation included), printed in
+    units of 1e6. About -165 dBm corresponds to one photon on average (Fig. 2c).
+- id: SD-Qc
+  device: D4
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [Dr1, 30.5e+6]
+  - [Dr2, 4.4e+6]
+  - [Dr3, 0.2e+6]
+  - [Dr4, 0.9e+6]
+  method: table
+  data_location: Supplement Table I, Fig. 3(a)
+  notes: Coupling quality factor of each resonator of sample D, printed in units of 1e6.
+- id: SD-fres
+  device: D4
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Dr1, 4.5310]
+  - [Dr2, 4.6050]
+  - [Dr3, 4.6839]
+  - [Dr4, 4.7646]
+  method: table
+  data_location: Supplement Table I
+- id: SDr1-Qi
+  device: D4
+  kind: sweep
+  label: Dr1
+  quantity: Qi
+  unit: '1'
+  x: {variable: power, unit: dBm}
+  columns: [x, value]
+  points:
+  - [-120, 8.6e+6]
+  - [-130, 6.4e+6]
+  - [-140, 3.0e+6]
+  - [-150, 1.1e+6]
+  method: table
+  data_location: Supplement Table I
+  conditions: {freq_GHz: 4.5310}
+  notes: Internal Q versus readout power at the waveguide sample-holder input (setup attenuation included), printed in
+    units of 1e6. About -165 dBm corresponds to one photon on average (Fig. 2c).
+- id: SDr2-Qi
+  device: D4
+  kind: sweep
+  label: Dr2
+  quantity: Qi
+  unit: '1'
+  x: {variable: power, unit: dBm}
+  columns: [x, value]
+  points:
+  - [-120, 3.9e+6]
+  - [-130, 3.3e+6]
+  - [-140, 2.4e+6]
+  - [-150, 1.2e+6]
+  - [-160, 0.8e+6]
+  - [-170, 0.5e+6]
+  method: table
+  data_location: Supplement Table I
+  conditions: {freq_GHz: 4.6050}
+  notes: Internal Q versus readout power at the waveguide sample-holder input (setup attenuation included), printed in
+    units of 1e6. About -165 dBm corresponds to one photon on average (Fig. 2c).
+- id: SDr4-Qi
+  device: D4
+  kind: sweep
+  label: Dr4
+  quantity: Qi
+  unit: '1'
+  x: {variable: power, unit: dBm}
+  columns: [x, value]
+  points:
+  - [-120, 1.5e+6]
+  - [-130, 1.3e+6]
+  - [-140, 1.2e+6]
+  - [-150, 1.0e+6]
+  - [-160, 0.8e+6]
+  - [-170, 0.5e+6]
+  method: table
+  data_location: Supplement Table I
+  conditions: {freq_GHz: 4.7646}
+  notes: Internal Q versus readout power at the waveguide sample-holder input (setup attenuation included), printed in
+    units of 1e6. About -165 dBm corresponds to one photon on average (Fig. 2c).
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4]
+  fridge: Commercial dilution refrigerator (model not stated)
+  base_temperature_mK: 20
+  shielding: [mu_metal, ir_shield]
+  data_location: Fig. 2(b), main text p. 2-3, Supplement (Sample shielding, Fig. 6)
+  details: Reflection measurement with a VNA. The input is attenuated by 100 dB in total, 30 dB at room temperature and
+    70 dB inside the cryostat including the resistive coaxial cables (only 20 dB plus 20 dB of attenuators are drawn inside, and the drawn 30 dB attenuator sits just inside the line labelled 1.6 K, while the text puts the 30 dB at room temperature. The text is followed here).
+    All lines carry low-pass filters with at least 30 dB rejection above 9 GHz. Two circulators route and isolate the
+    output, a HEMT on the 1.6 K stage adds 43 dB and a room-temperature amplifier 60 dB. Fig. 2(b) has dashed lines
+    labelled 1.6 K and 25 mK (the text gives 20 mK base). Parts drawn between the two lines are at stage not_stated, parts
+    right of the 25 mK line at mxc. The waveguide sits in a copper/aluminum sandwich barrel with Stycast inside, in a
+    mu-metal enclosure.
+  lines:
+  - role: input
+    label: input
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 30}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8.2, details: shared with the output path}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8.2, details: shared with the input path}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: circulator}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: hemt, gain_dB: 43, details: on the 1.6 K stage}
+pending_figures:
+- {figure: Fig. 3(b), what: Mean and spread of Qi versus mean photon number for samples A to D}
+- {figure: Fig. 4, what: Relative frequency shift versus temperature of the four sample B resonators}
+- {figure: Fig. 1(a), what: DC contact resistance versus milling time for two overlap sizes}

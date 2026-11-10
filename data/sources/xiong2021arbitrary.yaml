@@ -1,0 +1,542 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: xiong2021arbitrary
+institution: University of Maryland
+key_variable: Off-resonant microwave drive on non-computational transitions to cancel or boost the ZZ term between two
+  capacitively coupled fluxoniums (arbitrary controlled-phase gate)
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 f41ff2e4, 21 pages, stamp arXiv:2103.04491v1), main text,
+    Methods and Supplementary Notes 1 to 8, Supplementary Fig. 1 (wiring) rendered
+  source_version: arXiv:2103.04491v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D
+  freq_GHz_min: 0.2172
+  freq_GHz_max: 0.4889
+  n_devices: 2
+  sub_devices:
+  - label: A
+    attributes: {mode_freq_GHz: 0.2172}
+  - label: B
+    attributes: {mode_freq_GHz: 0.4889}
+  notes: Main device. Two capacitively coupled fluxoniums (J_C = 0.248 GHz in the n_A n_B term) in a rectangular copper cavity
+    at 7.538 GHz with kappa/2pi 5 MHz, both driven through one input port and read out jointly through a more strongly
+    coupled output port, at the 14 mK base plate. Both qubits operated at their flux sweet spots. Static ZZ is -357 kHz. A
+    drive near 4.5 GHz (between |10>-|20> at 4.488 GHz and |11>-|21> at 4.496 GHz, split by 8.47 MHz) adds a differential
+    ac-Stark shift that cancels ZZ (at 4.65 GHz, Omega 30 MHz) or raises it to about 5 to 6 MHz for controlled-phase gates;
+    driving near 6.5 GHz gives more than 10 MHz. The |11>-|21> transition has T1 4.9 to 6.2 us, T2R 2.6 to 2.8 us and T2E
+    3.3 us (Table I, not stored since it is not a qubit transition). Ramsey times are attributed to poorly thermalized
+    measurement lines. Cavity-photon initialization gives excited populations of 69 and 82 percent. QPT fidelities 0.959
+    (phi = pi) and 0.977 (phi = pi/2) are thought to be SPAM limited. The XEB CP gate error grows by about 3e-3 per radian of
+    phase.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    flux_bias: global_coil
+    coupler: direct_capacitive
+    qubits_per_resonator: 2
+    details: Device geometry similar to the authors' earlier two-fluxonium CZ device. All drives share the cavity input port,
+      the transmitted signal leaves through the readout port. The two cavity halves are sealed with indium.
+    data_location: Fig. 1(a,b), Methods (Experimental setup), Supplementary Note 1 and Supplementary Fig. 1
+  fabrication:
+    data_location: Supplementary Note 1, Fig. 1(b), Supplementary Fig. 1
+    packaging:
+      enclosure: Rectangular copper cavity sealed with indium, inside Cryoperm and aluminum foil
+      enclosure_material: cu
+      magnetic_shield: true
+    notes: The paper says geometry and fabrication follow the authors' earlier two-fluxonium CZ paper and gives no recipe.
+- id: D2
+  type: fluxonium
+  architecture: 3D
+  freq_GHz_min: 0.707
+  freq_GHz_max: 1.31
+  n_devices: 2
+  sub_devices:
+  - label: A
+    attributes: {mode_freq_GHz: 0.707}
+  - label: B
+    attributes: {mode_freq_GHz: 1.31}
+  notes: Second two-fluxonium device of similar design with higher qubit frequencies, measured in a different laboratory (the
+    paper does not name it; co-authors are from UMass Amherst). J_C = 0.33 GHz, static ZZ -2.1 MHz cancelled by an always-on
+    tone, induced ZZ up to 23 MHz for a 40 ns CZ gate. The |1>-|2> transitions average T1 0.7 us, T2R 1.0 us and T2E 1.3 us.
+    The authors suspect the low coherence comes from dielectric loss that degraded during mailing or packaging. No single-shot
+    readout on this device.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    readout: 3d_cavity
+    coupler: direct_capacitive
+    qubits_per_resonator: 2
+    details: Similar design to D1 with different parameters (Supplementary Table 3).
+    data_location: Supplementary Note 7
+measurements:
+- device: D1
+  quantity: T1
+  value: 158
+  unit: us
+  statistic: min
+  labels: [A]
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+  notes: Low end of the T1 fluctuation range during the experiment for qubit A (|00>-|10>).
+- device: D1
+  quantity: T1
+  value: 207
+  unit: us
+  statistic: max
+  labels: [A]
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+- device: D1
+  quantity: T1
+  value: 116
+  unit: us
+  statistic: min
+  labels: [B]
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+  notes: Qubit B (|00>-|01>).
+- device: D1
+  quantity: T1
+  value: 141
+  unit: us
+  statistic: max
+  labels: [B]
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+- device: D1
+  quantity: T2R
+  value: 10
+  unit: us
+  statistic: min
+  labels: [A]
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+  notes: The single Supplementary Note 2 fit (9.69 us) lies just below this range.
+- device: D1
+  quantity: T2R
+  value: 12
+  unit: us
+  statistic: max
+  labels: [A]
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+- device: D1
+  quantity: T2R
+  value: 13
+  unit: us
+  statistic: typical
+  labels: [B]
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+  notes: Table I gives a single value for qubit B.
+- device: D1
+  quantity: T2E
+  value: 14
+  unit: us
+  statistic: min
+  labels: [A]
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+- device: D1
+  quantity: T2E
+  value: 15
+  unit: us
+  statistic: max
+  labels: [A]
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+- device: D1
+  quantity: T2E
+  value: 20
+  unit: us
+  statistic: min
+  labels: [B]
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+- device: D1
+  quantity: T2E
+  value: 25
+  unit: us
+  statistic: max
+  labels: [B]
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+- device: D1
+  quantity: zz
+  value: -357
+  unit: kHz
+  statistic: single
+  labels: [A, B]
+  data_location: Main text (Eq. 1 and ZZ tomography)
+  notes: Static ZZ rate xi_ZZ, negative because the non-computational levels push hardest on |11>. The two-qubit Ramsey
+    fringe slows from 357 kHz under the cancelling drive.
+- device: D1
+  quantity: zz
+  value: 20
+  unit: kHz
+  statistic: bound
+  qualifier: <
+  labels: [A, B]
+  data_location: Main text, Fig. 2(c)
+  notes: Residual ZZ magnitude with the cancelling drive at 4.65 GHz (Omega_11-21 = 30.4 MHz), limited by the resolution set
+    by qubit coherence.
+- device: D1
+  quantity: F1Q
+  value: 99.69
+  unit: percent
+  statistic: mean
+  uncertainty: 0.01
+  labels: [A]
+  data_location: Main text, Supplementary Note 4, Supplementary Fig. 4
+  notes: Individual randomized benchmarking with the ZZ-cancelling drive on, 45 ns pulses.
+- device: D1
+  quantity: F1Q
+  value: 99.91
+  unit: percent
+  statistic: mean
+  uncertainty: 0.003
+  labels: [B]
+  data_location: Main text, Supplementary Note 4, Supplementary Fig. 4
+  notes: Individual randomized benchmarking, 26 ns pulses.
+- device: D1
+  quantity: F1Q
+  value: 99.63
+  unit: percent
+  statistic: mean
+  uncertainty: 0.01
+  labels: [A]
+  data_location: Supplementary Note 4
+  notes: Simultaneous randomized benchmarking (longer sequences with idle times).
+- device: D1
+  quantity: F1Q
+  value: 99.57
+  unit: percent
+  statistic: mean
+  uncertainty: 0.01
+  labels: [B]
+  data_location: Supplementary Note 4
+  notes: Simultaneous randomized benchmarking.
+- device: D1
+  quantity: F2Q
+  value: 98.9
+  unit: percent
+  statistic: single
+  uncertainty: 0.1
+  data_location: Main text (CP gate), Supplementary Note 6
+  notes: CZ gate by interleaved RB with the drive at 4.545 GHz (49 MHz from |11>-|21>).
+- device: D1
+  quantity: F2Q
+  value: 99.1
+  unit: percent
+  statistic: single
+  uncertainty: 0.1
+  data_location: Main text (CP gate), Supplementary Note 6
+  notes: CZ gate by interleaved RB with the drive at 6.665 GHz (55 MHz from |00>-|30>, Omega_00-30 = 91 MHz).
+- device: D1
+  quantity: F2Q
+  value: 98.8
+  unit: percent
+  statistic: single
+  uncertainty: 0.1
+  data_location: Main text (CP gate), Fig. 3(c)
+  notes: CZ (phi = pi) gate fidelity by cross-entropy benchmarking at 4.545 GHz.
+- device: D1
+  quantity: F2Q
+  value: 99.2
+  unit: percent
+  statistic: single
+  uncertainty: 0.1
+  data_location: Fig. 3(c) caption
+  notes: Controlled-phase gate with phi = pi/2 by cross-entropy benchmarking.
+- device: D1
+  quantity: F2Q
+  value: 99.2
+  unit: percent
+  statistic: bound
+  qualifier: '>'
+  data_location: Fig. 3 caption, main text
+  notes: Fidelity averaged over the family of 16 CP gates (phi in steps of pi/16) by XEB. The text gives the phase-averaged
+    error as 8e-3.
+- device: D1
+  quantity: g_qq
+  value: 248
+  unit: MHz
+  statistic: fit_parameter
+  labels: [A, B]
+  data_location: Supplementary Note 8, Supplementary Table 4
+  notes: J_C (printed 0.248 GHz), the coefficient of the charge-charge term J_C n_A n_B in Eq. (S8), fitted to two-tone
+    spectroscopy. Not a coupling between qubit transitions.
+- device: D1
+  quantity: f_readout
+  value: 7.538
+  unit: GHz
+  statistic: single
+  data_location: Methods (Experimental setup)
+  notes: Rectangular copper cavity shared by both qubits.
+- device: D1
+  quantity: kappa
+  value: 5
+  unit: MHz
+  statistic: single
+  data_location: Methods (Experimental setup)
+  notes: Cavity linewidth kappa/2pi.
+- device: D2
+  quantity: F2Q
+  value: 97.6
+  unit: percent
+  statistic: single
+  uncertainty: 0.3
+  data_location: Supplementary Note 7, Supplementary Fig. 6
+  notes: 40 ns CZ gate by interleaved RB with the induced ZZ at 23 MHz. A simulation predicts 98.7 percent.
+- device: D2
+  quantity: F1Q
+  value: 99.35
+  unit: percent
+  statistic: mean
+  uncertainty: 0.03
+  labels: [A]
+  data_location: Supplementary Note 7
+  notes: Simultaneous randomized benchmarking, 24 ns gates, with an always-on ZZ-cancelling tone.
+- device: D2
+  quantity: F1Q
+  value: 99.16
+  unit: percent
+  statistic: mean
+  uncertainty: 0.03
+  labels: [B]
+  data_location: Supplementary Note 7
+  notes: Simultaneous randomized benchmarking, 24 ns gates.
+- device: D2
+  quantity: zz
+  value: -2.1
+  unit: MHz
+  statistic: single
+  labels: [A, B]
+  data_location: Supplementary Note 7
+  notes: Static ZZ of the second device, cancelled by a tone 80 MHz from |11>-|21> with Omega 43 MHz.
+- device: D2
+  quantity: g_qq
+  value: 330
+  unit: MHz
+  statistic: fit_parameter
+  labels: [A, B]
+  data_location: Supplementary Table 3
+  notes: J_C (printed 0.33 GHz), the coefficient of the charge-charge term J_C n_A n_B, not a transition coupling.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [A, 217.2]
+  - [B, 488.9]
+  method: text
+  data_location: Main text (Results), Supplementary Fig. 2 caption
+  conditions: {flux_Phi0: sweet_spot}
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value, err]
+  points:
+  - [A, 207, 3.7]
+  - [B, 141, 5.2]
+  method: text
+  data_location: Supplementary Note 2, Supplementary Fig. 2(c)
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+  notes: Single fits after the initialization pulse. Table I gives the fluctuation ranges.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value, err]
+  points:
+  - [A, 9.69, 0.33]
+  - [B, 13, 0.4]
+  method: text
+  data_location: Supplementary Note 2, Supplementary Fig. 2(c)
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value, err]
+  points:
+  - [A, 14.3, 0.27]
+  - [B, 24.6, 0.47]
+  method: text
+  data_location: Supplementary Note 2, Supplementary Fig. 2(c)
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 14}
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 1.051]
+  - [B, 1.069]
+  method: table
+  data_location: Supplementary Table 4
+  notes: Fitted to two-tone spectroscopy against flux.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 0.753]
+  - [B, 0.771]
+  method: table
+  data_location: Supplementary Table 4
+  notes: Eq. (S8) writes the inductive term as EL phi^2 / 2.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 5.263]
+  - [B, 3.870]
+  method: table
+  data_location: Supplementary Table 4
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [A, 707]
+  - [B, 1310]
+  method: text
+  data_location: Supplementary Note 7
+- id: S9
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [A, 11]
+  - [B, 8.1]
+  method: text
+  data_location: Supplementary Note 7
+- id: S10
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [A, 4.2]
+  - [B, 1.6]
+  method: text
+  data_location: Supplementary Note 7
+- id: S11
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value]
+  points:
+  - [A, 5.3]
+  - [B, 2.4]
+  method: text
+  data_location: Supplementary Note 7
+- id: S12
+  device: D2
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 1.1]
+  - [B, 1.0]
+  method: table
+  data_location: Supplementary Table 3
+- id: S13
+  device: D2
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 0.84]
+  - [B, 1.7]
+  method: table
+  data_location: Supplementary Table 3
+- id: S14
+  device: D2
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 3.5]
+  - [B, 4.0]
+  method: table
+  data_location: Supplementary Table 3
+pending_figures:
+- {figure: Fig. 2(b), what: Induced ZZ rate against drive frequency and amplitude near 4.5 GHz}
+- {figure: Fig. 2(c), what: ZZ oscillations against drive amplitude through the cancellation point}
+- {figure: Fig. 3(d), what: CP gate fidelity against controlled phase from XEB and simulation}
+- {figure: Supplementary Fig. 2(c), what: 'T1, Ramsey and echo decays of both qubits'}
+- {figure: Supplementary Fig. 5, what: Induced ZZ rate near 6.5 GHz}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 14
+  shielding: [cryoperm, other]
+  data_location: Supplementary Note 1, Supplementary Fig. 1, Methods
+  details: Plate labels RT, 53 K, 3 K, 780 mK, 80 mK and 14 mK, stored as room_temperature, 50K, 4K, still, cold_plate and
+    mxc. Cavity in Cryoperm wrapped in aluminum foil (stored as other). Flux coil driven by a Yokogawa GS200 with no drawn
+    filtering. Qubit, ZZ-pump and gate tones are combined at room temperature and enter one cavity port. Isolators are drawn
+    as circulators with 50 Ohm loads, 4 to 8 GHz. The JTWPA is from MIT Lincoln Laboratory, its pump (R&S SMW200A) enters the
+    output line through a directional coupler between the cavity-side isolators and the JTWPA. Keysight M3202A AWGs and
+    M3102A digitizer in an M9010A chassis. The second device (D2) was measured elsewhere and has no wiring here.
+  lines:
+  - role: input
+    label: in
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb low-pass filter}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler}
+  - role: output
+    label: out
+    parts:
+    - {stage: mxc, part: isolator, count: 3, details: 4 to 8 GHz}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: twpa, model: JTWPA (MIT Lincoln Laboratory)}
+    - {stage: mxc, part: isolator, count: 2, details: 4 to 8 GHz}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 10, details: Pass band 0.25 to 10 GHz}
+    - {stage: 4K, part: hemt, gain_dB: 40, model: LNF LNC4_16B}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40, count: 2, model: MITEQ}

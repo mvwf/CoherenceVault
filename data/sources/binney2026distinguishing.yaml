@@ -1,0 +1,331 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: binney2026distinguishing
+institution: Massachusetts Institute of Technology and MIT Lincoln Laboratory
+key_variable: Radiation-induced versus pulse-tube-vibration-induced correlated errors in transmon arrays, two dilution refrigerators, with and without junction gap engineering
+curation:
+  source_read: arXiv v2 full text and appendices A to F (2603.16494v2.pdf downloaded from arXiv, sha256 c057871e), Table II
+    rendered
+  source_version: arXiv:2603.16494v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  n_devices: 10
+  notes: Device d1, ten fixed-frequency transmons (two offset rows of five) without junction gap engineering (designed
+    junction gap difference 2.8 GHz, below the mean qubit frequency of 4.202 GHz; 0.2 GHz step to the ground plane).
+    It is the no-blocking array of their Ref. 1 (Q-Vault pinckney2026characterization, device D3 there); mean frequencies
+    differ from Ref. 1 because of junction aging. Junction orientation is S (high-gap lead on the ground plane, slow,
+    about 5 ms recovery) for Q1, Q2, Q4, Q5, Q8 and F (fast, about 0.7 ms) for Q3, Q6, Q7, Q9, Q10. Measured in DR1
+    (Leiden, rigidly bolted pulse tube) where about 99% of detected correlated error bursts recur at the 1.4 Hz pulse-tube
+    frequency and vanish with the pulse tube off, and in DR2 (Bluefors, pulse tube on a copper braid) where these bursts
+    were absent and coherence about doubled. Sub-device labels give the qubit and the measurement set (DR1 before and
+    after the pulse-tube-off test, which were a day apart in one cooldown, and DR2). The authors estimate from the
+    relaxation counts that T1 rose by about 9 us on average with the pulse tube off, a computed estimate not stored.
+  sub_devices:
+  - {label: Q1-DR1-before, physical: d1-Q1, notes: orientation S}
+  - {label: Q2-DR1-before, physical: d1-Q2, notes: orientation S}
+  - {label: Q3-DR1-before, physical: d1-Q3, notes: orientation F}
+  - {label: Q4-DR1-before, physical: d1-Q4, notes: orientation S}
+  - {label: Q5-DR1-before, physical: d1-Q5, notes: orientation S}
+  - {label: Q6-DR1-before, physical: d1-Q6, notes: orientation F}
+  - {label: Q7-DR1-before, physical: d1-Q7, notes: orientation F}
+  - {label: Q8-DR1-before, physical: d1-Q8, notes: orientation S}
+  - {label: Q9-DR1-before, physical: d1-Q9, notes: orientation F}
+  - {label: Q10-DR1-before, physical: d1-Q10, notes: orientation F}
+  - {label: Q1-DR1-after, physical: d1-Q1, notes: orientation S}
+  - {label: Q2-DR1-after, physical: d1-Q2, notes: orientation S}
+  - {label: Q3-DR1-after, physical: d1-Q3, notes: orientation F}
+  - {label: Q4-DR1-after, physical: d1-Q4, notes: orientation S}
+  - {label: Q5-DR1-after, physical: d1-Q5, notes: orientation S}
+  - {label: Q6-DR1-after, physical: d1-Q6, notes: orientation F}
+  - {label: Q7-DR1-after, physical: d1-Q7, notes: orientation F}
+  - {label: Q8-DR1-after, physical: d1-Q8, notes: orientation S}
+  - {label: Q9-DR1-after, physical: d1-Q9, notes: orientation F}
+  - {label: Q10-DR1-after, physical: d1-Q10, notes: orientation F}
+  - {label: Q1-DR2, physical: d1-Q1, notes: orientation S}
+  - {label: Q2-DR2, physical: d1-Q2, notes: orientation S}
+  - {label: Q3-DR2, physical: d1-Q3, notes: orientation F}
+  - {label: Q4-DR2, physical: d1-Q4, notes: orientation S}
+  - {label: Q5-DR2, physical: d1-Q5, notes: orientation S}
+  - {label: Q6-DR2, physical: d1-Q6, notes: orientation F}
+  - {label: Q7-DR2, physical: d1-Q7, notes: orientation F}
+  - {label: Q8-DR2, physical: d1-Q8, notes: orientation S}
+  - {label: Q9-DR2, physical: d1-Q9, notes: orientation F}
+  - {label: Q10-DR2, physical: d1-Q10, notes: orientation F}
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    ground_connection: grounded
+    details: Fixed-frequency transmons whose junction joins the isolated qubit capacitor to the ground plane (Fig. 2B);
+      layout as in their Ref. 1.
+    data_location: Sec. II, Fig. 1, Fig. 2A-B
+  fabrication:
+    data_location: Sec. II, Fig. 1 caption and footnote 1
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+      details: Junction layer thicknesses set the gap difference across the junction; designed values from Tc of Al films
+        of the same process. Process details are in their Ref. 1.
+    packaging:
+      wirebonded: true
+      details: Package mounted vertically on a cold finger perpendicular to the mixing-chamber plate. The chip is held only
+        by aluminum wedge wire bonds, not glued, to avoid glue-stress phonon bursts and lossy material near the qubits,
+        which the authors note may raise its vibration sensitivity.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  n_devices: 10
+  notes: Device d2 (the JJ-only array of Ref. 1, pinckney2026characterization D1), junction gap difference 10.0 GHz and
+    0.1 GHz step to the ground plane, mean qubit frequency 5.276 GHz; measured only in DR1. Both radiation and pulse-tube
+    error bursts were strongly reduced. No coherence values are given for it here.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    ground_connection: grounded
+    data_location: Sec. II, Fig. 1
+  fabrication:
+    data_location: Sec. II, Fig. 1 caption
+    base_film:
+      material: Al
+    packaging:
+      wirebonded: true
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  n_devices: 10
+  notes: Device d3 (the JJ and M1 array of Ref. 1, pinckney2026characterization D2), junction gap difference 7.0 GHz and
+    3.0 GHz step to the ground plane, mean qubit frequency 5.257 GHz; measured only in DR1, error bursts strongly reduced.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    ground_connection: grounded
+    data_location: Sec. II, Fig. 1
+  fabrication:
+    data_location: Sec. II, Fig. 1 caption
+    base_film:
+      material: Al
+    packaging:
+      wirebonded: true
+measurements:
+- device: D1
+  quantity: f01
+  value: 4.202
+  unit: GHz
+  statistic: mean
+  n: 10
+  data_location: Fig. 1
+- device: D2
+  quantity: f01
+  value: 5.276
+  unit: GHz
+  statistic: mean
+  n: 10
+  data_location: Fig. 1
+- device: D3
+  quantity: f01
+  value: 5.257
+  unit: GHz
+  statistic: mean
+  n: 10
+  data_location: Fig. 1
+- device: D1
+  quantity: T1
+  value: 38
+  unit: us
+  statistic: mean
+  n: 10
+  per_device_statistic: single
+  labels: [Q1-DR1-before, Q2-DR1-before, Q3-DR1-before, Q4-DR1-before, Q5-DR1-before, Q6-DR1-before, Q7-DR1-before, Q8-DR1-before, Q9-DR1-before, Q10-DR1-before]
+  data_location: Sec. IV, Sec. V A, Table II
+  notes: DR1, before the pulse-tube-off test.
+- device: D1
+  quantity: T2
+  value: 36
+  unit: us
+  statistic: mean
+  n: 10
+  per_device_statistic: single
+  labels: [Q1-DR1-before, Q2-DR1-before, Q3-DR1-before, Q4-DR1-before, Q5-DR1-before, Q6-DR1-before, Q7-DR1-before, Q8-DR1-before, Q9-DR1-before, Q10-DR1-before]
+  data_location: Sec. IV, Sec. V A, Table II
+  notes: DR1 before the pulse-tube-off test. The T2 protocol is not stated.
+- device: D1
+  quantity: T1
+  value: 44
+  unit: us
+  statistic: mean
+  n: 10
+  per_device_statistic: single
+  labels: [Q1-DR1-after, Q2-DR1-after, Q3-DR1-after, Q4-DR1-after, Q5-DR1-after, Q6-DR1-after, Q7-DR1-after, Q8-DR1-after, Q9-DR1-after, Q10-DR1-after]
+  data_location: Sec. IV, Table II
+  notes: DR1, the day after the pulse-tube-off test.
+- device: D1
+  quantity: T2
+  value: 47
+  unit: us
+  statistic: mean
+  n: 10
+  per_device_statistic: single
+  labels: [Q1-DR1-after, Q2-DR1-after, Q3-DR1-after, Q4-DR1-after, Q5-DR1-after, Q6-DR1-after, Q7-DR1-after, Q8-DR1-after, Q9-DR1-after, Q10-DR1-after]
+  data_location: Sec. IV, Table II
+  notes: The mean includes Q10 (76 us), which is stored as a separate measurement rather than in series S3, so the series
+    alone averages lower.
+- device: D1
+  quantity: T1
+  value: 76
+  unit: us
+  statistic: mean
+  n: 10
+  per_device_statistic: single
+  labels: [Q1-DR2, Q2-DR2, Q3-DR2, Q4-DR2, Q5-DR2, Q6-DR2, Q7-DR2, Q8-DR2, Q9-DR2, Q10-DR2]
+  data_location: Sec. V A, Table II
+  notes: DR2.
+- device: D1
+  quantity: T2
+  value: 79
+  unit: us
+  statistic: mean
+  n: 10
+  per_device_statistic: single
+  labels: [Q1-DR2, Q2-DR2, Q3-DR2, Q4-DR2, Q5-DR2, Q6-DR2, Q7-DR2, Q8-DR2, Q9-DR2, Q10-DR2]
+  data_location: Sec. V A, Table II
+  notes: The mean includes Q5 (160 us), stored as a separate measurement rather than in series S4.
+- device: D1
+  quantity: T2
+  value: 76
+  unit: us
+  statistic: single
+  labels: [Q10-DR1-after]
+  data_location: Table II
+  notes: Kept out of series S3 because it exceeds twice the T1 of 32 us printed for the same qubit and set. Both are single
+    exponential fits, presumably not taken simultaneously; the source gives no explanation.
+- device: D1
+  quantity: T2
+  value: 160
+  unit: us
+  statistic: single
+  labels: [Q5-DR2]
+  data_location: Table II
+  notes: Kept out of series S4 because it exceeds twice the T1 of 74 us printed for the same qubit in DR2. Both are single
+    exponential fits; the source gives no explanation.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1-DR1-before, 12]
+  - [Q2-DR1-before, 31]
+  - [Q3-DR1-before, 62]
+  - [Q4-DR1-before, 27]
+  - [Q5-DR1-before, 50]
+  - [Q6-DR1-before, 43]
+  - [Q7-DR1-before, 60]
+  - [Q8-DR1-before, 13]
+  - [Q9-DR1-before, 37]
+  - [Q10-DR1-before, 49]
+  - [Q1-DR1-after, 9]
+  - [Q2-DR1-after, 56]
+  - [Q3-DR1-after, 55]
+  - [Q4-DR1-after, 62]
+  - [Q5-DR1-after, 68]
+  - [Q6-DR1-after, 36]
+  - [Q7-DR1-after, 48]
+  - [Q8-DR1-after, 30]
+  - [Q9-DR1-after, 44]
+  - [Q10-DR1-after, 32]
+  - [Q1-DR2, 24]
+  - [Q2-DR2, 18]
+  - [Q3-DR2, 109]
+  - [Q4-DR2, 110]
+  - [Q5-DR2, 74]
+  - [Q6-DR2, 92]
+  - [Q7-DR2, 107]
+  - [Q8-DR2, 101]
+  - [Q9-DR2, 34]
+  - [Q10-DR2, 88]
+  method: table
+  data_location: Table II
+  notes: Each value is one single-exponential fit, in DR1 before and after the pulse-tube-off test and in DR2.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1-DR1-before, 14]
+  - [Q2-DR1-before, 14]
+  - [Q3-DR1-before, 66]
+  - [Q4-DR1-before, 18]
+  - [Q5-DR1-before, 41]
+  - [Q6-DR1-before, 51]
+  - [Q7-DR1-before, 63]
+  - [Q8-DR1-before, 9]
+  - [Q9-DR1-before, 52]
+  - [Q10-DR1-before, 34]
+  method: table
+  data_location: Table II
+  notes: DR1 before the pulse-tube-off test, single exponential fits, protocol not stated.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1-DR1-after, 11]
+  - [Q2-DR1-after, 62]
+  - [Q3-DR1-after, 56]
+  - [Q4-DR1-after, 45]
+  - [Q5-DR1-after, 48]
+  - [Q6-DR1-after, 14]
+  - [Q7-DR1-after, 61]
+  - [Q8-DR1-after, 30]
+  - [Q9-DR1-after, 70]
+  method: table
+  data_location: Table II
+  notes: DR1 the day after the pulse-tube-off test. Q10 (76 us) is a separate measurement because it exceeds 2 T1.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [Q1-DR2, 40]
+  - [Q2-DR2, 7]
+  - [Q3-DR2, 131]
+  - [Q4-DR2, 27]
+  - [Q6-DR2, 84]
+  - [Q7-DR2, 157]
+  - [Q8-DR2, 75]
+  - [Q9-DR2, 42]
+  - [Q10-DR2, 66]
+  method: table
+  data_location: Table II
+  notes: DR2. Q5 (160 us) is a separate measurement because it exceeds 2 T1.
+pending_figures:
+- {figure: 'Fig. 3', what: 'Filter score versus decay lifetime of correlated error events for d1 in DR1 and DR2 and for d2 and d3, with example events'}
+- {figure: 'Fig. 4', what: 'Qubit-averaged relaxation count versus time with pulse tube on and off and in DR2'}
+- {figure: 'Fig. 6', what: 'Amplitude spectral density of relaxation counts with pulse tube on and off'}
+- {figure: 'Fig. 8', what: 'Accelerometer spectra on the cold finger in DR1 and DR2'}

@@ -126,8 +126,12 @@ const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/pap
   await page.evaluate(() => { QV.tray = []; saveTray(); QVSel.clear(); });
   for (const r of ["#/parameters", "#/analyze?tab=groups&weight=all", "#/compare?pins=place2020new~D1&q=T1"]) {
     await page.goto(base + r);
-    await page.waitForTimeout(500);
-    await page.click(r.includes("analyze") ? ".hstrip-dot >> nth=3" : ".chart circle.dot.link >> nth=2", { force: true });
+    // Wait for the chart to draw (it takes longer as Q-Vault grows), then for the menu, instead of a fixed pause.
+    const dot = r.includes("analyze") ? ".hstrip-dot >> nth=3" : ".chart circle.dot.link >> nth=2";
+    await page.waitForSelector(dot, { state: "attached", timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(300);
+    await page.click(dot, { force: true });
+    await page.waitForSelector(".pt-menu .pt-item", { timeout: 5000 }).catch(() => {});
     const items = await page.evaluate(() => [...document.querySelectorAll(".pt-menu .pt-item")].map(b => b.innerText));
     if (items.length < 3 || items[0] !== "Open the paper") errors.push(`point menu on ${r}: ${items}`);
     else console.log(`ok point menu on ${r}: ${items.join(" | ")}`);

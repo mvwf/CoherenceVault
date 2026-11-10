@@ -1,0 +1,327 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: leonard2018digital
+institution: University of Wisconsin-Madison
+key_variable: SFQ pulse driver cofabricated on the qubit chip (digital qubit control and the quasiparticle poisoning it causes)
+curation:
+  source_read: arXiv v1 full text and appendices A, B (1806.07930v1.pdf, sha256 9c4f38f6), Fig. 2, Fig. 5 and Fig. 9 rendered
+  source_version: arXiv:1806.07930v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si(100), above 20 kOhm-cm
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 4.958
+  freq_GHz_max: 4.958
+  n_devices: 1
+  notes: One flux-tunable transmon cofabricated with a dc/SFQ converter about 3.5 mm away on the same die (Syracuse
+    University co-authors). The SFQ driver delivers pulses to the qubit through a coupling capacitance of about 400 aF,
+    found from the SFQ Rabi frequency. Operated at the upper sweet spot. With conventional microwave control the qubit was
+    characterized by inversion recovery and Ramsey (Fig. 2d,e). Microwave control pulses reach the qubit by off-resonant
+    drive through the readout resonator. Running the SFQ driver poisons the qubit with quasiparticles. Above about 250
+    phase slips the mean quasiparticle number coupled to the qubit grows by 1.6(2)e-3 per phase slip, and it decays after
+    a poisoning pulse with an effective trapping time of 17.6(3) us (Fig. 6). The QP-induced frequency shift is linear in
+    the QP-induced decay rate with a slope 1.5 times the simple low-energy QP model (Fig. 7). Readout resonator decay rate is
+    given as kappa = (500 ns)^-1 without saying whether it is angular, so it is not stored.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    capacitor_geometry: single_pad
+    ground_connection: grounded
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: through_readout_resonator
+    flux_bias: on_chip_line
+    details: Compound junction with an asymmetry of about 2 to 1. The qubit sits at the voltage antinode of a quarter-wave
+      CPW readout resonator, and the resonator is coupled to the feedline at its current end through a mutual inductance in
+      the circuit diagram. A dc flux line biases the SQUID. A second, digital drive path is the SFQ driver, coupled through a
+      small capacitance at the end of a low-impedance (about 1 Ohm) microstrip.
+    data_location: Sec. II, Fig. 2a,b caption, Fig. 9 (circuit fields)
+  fabrication:
+    data_location: Sec. II A, Appendix A, Table I, Fig. 8
+    facility: Wisconsin Center for Applied Microelectronics and Cornell NanoScale Facility (portions of the work)
+    substrate:
+      material: si
+      orientation: (100)
+      grade: high resistivity, intrinsic
+      resistivity_kohm_cm: 20
+      preparation: [hf_dip]
+      details: Native oxide stripped with HF before the first Nb layer.
+    base_film:
+      material: Nb
+      deposition: dc_sputter
+      thickness_nm: 180
+      details: Layer M1 holds the ground plane, the readout resonator and the qubit capacitor. Sputter conditions tuned for
+        slight compressive stress, 45 nm/min. The qubit area is protected by a blanket SiOx layer while the multilayer SFQ
+        driver is built, and is patterned only after that layer is removed.
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: i-line stepper, Cl2/BCl3 inductively coupled plasma etch. The SFQ driver layers (PECVD SiOx 130 and 180 nm,
+        Nb 90 and 100 nm, Ti/Pd shunt resistors) are etched with CHF3 and SF6 plasmas and TMAH.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      details: MMA/PMMA bilayer written with a 100 keV e-beam writer, shadow evaporation of Al at two angles with in situ
+        oxidation, after an in situ ion mill for contact to the Nb base layer. The qubit junctions are the last process
+        step. The main text calls it a double-angle evaporation and Appendix A a Dolan bridge process.
+    packaging:
+      enclosure: SMA-connectorized Al package inside a mu-metal shield
+      enclosure_material: al
+      magnetic_shield: true
+      wirebonded: true
+- id: D2
+  type: josephson_junction
+  base_metal: Nb
+  substrate: high-resistivity Si(100)
+  junction_stack: Nb/Al-AlOx-Al/Nb
+  junction_method: trilayer in dielectric vias
+  n_devices: 4
+  notes: The four junctions of the on-chip dc/SFQ converter, with areas 3, 4, 4 and 5.5 um2, each shunted by a thin-film Pd
+    resistor. Witness junctions on the die are probed at four wires and the Ambegaokar-Baratoff relation gives their
+    expected critical currents (values not given). The driver as a whole has a critical current of about 130 uA without
+    trigger drive (Sec. II B).
+  fabrication:
+    data_location: Sec. II A, Appendix A step 5, Table I
+    junction:
+      stack: Nb/Al-AlOx-Al/Nb
+      method: trilayer
+      deposition: sputter
+      ion_clean: true
+      oxidation: O2 at about 1 mTorr for 2 min, then about 100 mTorr for about 10 min
+      details: Junctions formed in vias of the second PECVD SiOx layer. Load-lock pumped about 1 h while the main chamber is
+        seeded with O2, base pressure about 5e-8 Torr, in situ ion mill of the Nb base electrode, about 8 nm Al seed,
+        oxidation, about 6 nm Al cap and 90 nm Nb counterelectrode. Nb removed with SF6 RIE and Al-AlOx-Al with TMAH
+        developer.
+measurements:
+- device: D1
+  quantity: T1
+  value: 23.6
+  unit: us
+  uncertainty: 0.6
+  statistic: single
+  data_location: Fig. 2d
+  conditions: {freq_GHz: 4.958, flux_Phi0: sweet_spot}
+  notes: Inversion recovery with conventional microwave control, no SFQ drive.
+- device: D1
+  quantity: T2R
+  value: 24.4
+  unit: us
+  uncertainty: 0.8
+  statistic: single
+  data_location: Fig. 2e
+  conditions: {freq_GHz: 4.958, flux_Phi0: sweet_spot}
+  notes: Ramsey T2* with conventional microwave control.
+- device: D1
+  quantity: f01
+  value: 4.958
+  unit: GHz
+  statistic: single
+  data_location: Sec. II
+  conditions: {flux_Phi0: sweet_spot}
+- device: D1
+  quantity: anharmonicity
+  value: -220
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. II
+- device: D1
+  quantity: f_readout
+  value: 6.15
+  unit: GHz
+  statistic: single
+  data_location: Sec. II
+- device: D1
+  quantity: g_qr
+  value: 100
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. II
+- device: D1
+  quantity: n_qp
+  value: 0.10
+  unit: '1'
+  uncertainty: 0.01
+  statistic: fit_parameter
+  data_location: Sec. IV, Fig. 6a
+  notes: Background mean number of quasiparticles coupled to the qubit, from a fit of the T1 decay with no poisoning pulse.
+- device: D1
+  quantity: n_qp
+  value: 1.03
+  unit: '1'
+  uncertainty: 0.09
+  statistic: fit_parameter
+  data_location: Sec. IV, Fig. 6a
+  notes: After a poisoning pulse of 640 phase slips from the SFQ driver triggered at 1.6 GHz.
+- device: D1
+  quantity: F1Q
+  value: 94
+  unit: percent
+  uncertainty: 1
+  statistic: single
+  data_location: Fig. 5 inset table
+  notes: SFQ X gate, interleaved RB, drive at one third of the qubit frequency (X gate 28 ns). Table gives 0.94(1).
+- device: D1
+  quantity: F1Q
+  value: 95.5
+  unit: percent
+  uncertainty: 0.8
+  statistic: single
+  data_location: Fig. 5 inset table
+  notes: SFQ X/2 gate, interleaved RB, drive at one third of the qubit frequency. Table gives 0.955(8).
+- device: D1
+  quantity: F1Q
+  value: 95.7
+  unit: percent
+  uncertainty: 0.5
+  statistic: single
+  data_location: Fig. 5 inset table
+  notes: SFQ -X/2 gate, interleaved RB, drive at one third of the qubit frequency. Table gives 0.957(5).
+- device: D1
+  quantity: F1Q
+  value: 93.9
+  unit: percent
+  uncertainty: 0.5
+  statistic: single
+  data_location: Fig. 5 inset table
+  notes: SFQ Y gate, interleaved RB, drive at one third of the qubit frequency. Table gives 0.939(5).
+- device: D1
+  quantity: F1Q
+  value: 96.9
+  unit: percent
+  uncertainty: 0.6
+  statistic: single
+  data_location: Fig. 5 inset table
+  notes: SFQ Y/2 gate, interleaved RB, drive at one third of the qubit frequency. Table gives 0.969(6).
+- device: D1
+  quantity: F1Q
+  value: 94.6
+  unit: percent
+  uncertainty: 0.6
+  statistic: single
+  data_location: Fig. 5 inset table
+  notes: SFQ -Y/2 gate, interleaved RB, drive at one third of the qubit frequency. Table gives 0.946(6).
+- device: D1
+  quantity: F1Q
+  value: 91
+  unit: percent
+  uncertainty: 2
+  statistic: single
+  data_location: Fig. 5 inset table
+  notes: SFQ X gate, interleaved RB, drive at 1/41 of the qubit frequency (X gate 380 ns). Table gives 0.91(2).
+- device: D1
+  quantity: F1Q
+  value: 93
+  unit: percent
+  uncertainty: 3
+  statistic: single
+  data_location: Fig. 5 inset table
+  notes: SFQ X/2 gate, interleaved RB, drive at 1/41 of the qubit frequency. Table gives 0.93(3).
+- device: D1
+  quantity: F1Q
+  value: 95
+  unit: percent
+  uncertainty: 3
+  statistic: single
+  data_location: Fig. 5 inset table
+  notes: SFQ -X/2 gate, interleaved RB, drive at 1/41 of the qubit frequency. Table gives 0.95(3).
+- device: D1
+  quantity: F1Q
+  value: 94
+  unit: percent
+  uncertainty: 3
+  statistic: single
+  data_location: Fig. 5 inset table
+  notes: SFQ Y gate, interleaved RB, drive at 1/41 of the qubit frequency. Table gives 0.94(3).
+- device: D1
+  quantity: F1Q
+  value: 92
+  unit: percent
+  uncertainty: 3
+  statistic: single
+  data_location: Fig. 5 inset table
+  notes: SFQ Y/2 gate, interleaved RB, drive at 1/41 of the qubit frequency. Table gives 0.92(3).
+- device: D1
+  quantity: F1Q
+  value: 95
+  unit: percent
+  uncertainty: 2
+  statistic: single
+  data_location: Fig. 5 inset table
+  notes: SFQ -Y/2 gate, interleaved RB, drive at 1/41 of the qubit frequency. Table gives 0.95(2).
+- device: D2
+  quantity: Jc
+  value: 1000
+  unit: A/cm2
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. II A
+  notes: Critical current density of the SFQ driver junctions, given as about 1 kA/cm2 (stored in A/cm2, a prefix change only).
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [mu_metal]
+  data_location: Sec. II B, Appendix B, Fig. 9
+  details: The figure draws two nested boxes, 4 K (red) and mK (blue). Parts inside the mK box are stored at stage mxc,
+    parts between the two boxes at 4K. Drive and readout tones are merged on a room-temperature 3 dB combiner and share one
+    input line. Every component inside the mu-metal shield is non-magnetic. The chip sits in an Al box inside the shield.
+  lines:
+  - role: input
+    label: Cavity readout and qubit control
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: HF Eccosorb 20 GHz low pass}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: isolator, count: 3}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: 4K, part: hemt}
+  - role: flux
+    label: Qubit flux bias
+    parts:
+    - {stage: 4K, part: other, details: 10 kOhm series resistor}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.25}
+    - {stage: mxc, part: ir_filter, details: LF Eccosorb 300 MHz low pass}
+    - {stage: mxc, part: other, details: Nb coaxial stub}
+  - role: other
+    label: dc/SFQ bias
+    parts:
+    - {stage: 4K, part: other, details: 1 kOhm series resistor}
+    - {stage: mxc, part: ir_filter, details: LF Eccosorb 300 MHz low pass}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 2}
+    - {stage: mxc, part: other, details: Nb coaxial stub}
+  - role: drive
+    label: dc/SFQ trigger
+    details: Room-temperature low-pass filter chosen for the trigger tone, to reject the qubit frequency.
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+  - role: other
+    label: dc/SFQ voltage tap
+    parts:
+    - {stage: 4K, part: other, details: 10 kOhm series resistor to a room-temperature amplifier}
+pending_figures:
+- {figure: Fig. 3, what: "SFQ Rabi oscillations versus driver bias, SFQ Rabi chevron and Ramsey fringes, single SFQ Rabi flop at 1/41 subharmonic"}
+- {figure: Fig. 4b, what: "Generalized Rabi scans versus trigger phase at 1/3 and 1/41 subharmonic drive"}
+- {figure: Fig. 5, what: "Standard and interleaved RB decay curves for SFQ gates"}
+- {figure: Fig. 6, what: "T1 decay with and without poisoning, mean QP number versus phase slips and versus recovery time"}
+- {figure: Fig. 7, what: "QP-induced qubit frequency shift versus QP-induced decay rate"}

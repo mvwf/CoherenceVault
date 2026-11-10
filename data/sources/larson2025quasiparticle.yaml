@@ -1,0 +1,314 @@
+# Q-Vault source record. Written in the lab round 2 intake pass (batch 8).
+citekey: larson2025quasiparticle
+institution: Syracuse University
+key_variable: Back-side 1 um Cu phonon-downconversion islands vs none, under controlled Co-60 gamma irradiation
+curation:
+  source_read: arXiv v1 PDF (full text and appendices, 18 pages), downloaded from arXiv
+  source_version: arXiv:2503.07354v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si (> 10 kOhm cm), 525 um, single-side polished
+  junction_stack: Al/AlOx/Al
+  junction_method: shadow evaporation
+  freq_GHz_min: 4.10
+  freq_GHz_max: 4.60
+  n_devices: 6
+  notes: Non-Cu chip, six charge-sensitive transmons Q1 to Q6 on an 8 mm square chip with no back-side metal. Charge
+    dispersion 1.80 to 8.00 MHz (Table I, no vocabulary quantity). A Co-60 source outside the fridge raises the
+    offset-charge jump rate and the parity switching rate as 1/r2. Correlation probability of offset-charge jumps for
+    the closest pair (Q2 Q4, 2.04 mm apart) is 0.23(1). With the source at about 59 cm, a charge jump on Q2 coincides with
+    a quasiparticle poisoning probability of 0.72 to 1.00 on all six qubits (Fig. 4c, Table II), so the poisoning
+    footprint exceeds the chip. Background offset-charge jump rate about 0.002 s^-1. Parity switching rates, jump
+    rates and poisoning probabilities have no vocabulary quantity. T1 shows no dependence on source distance (Fig. 15).
+  labels: [Q1, Q2, Q3, Q4, Q5, Q6]
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: xmon
+    ground_connection: grounded
+    readout: planar_resonator
+    drive_line: through_feedline
+    regime: offset-charge sensitive, EJ/EC about 20 to 25 by design
+    details: X-mon-style Nb islands with a 5 um gap to the ground plane, ground plane patterned as in iaia2022phonon
+      (Ref. 17). One readout resonator per qubit (5.96 to 6.26 GHz) on a common feedline that also carries the qubit
+      drives, so qubits are driven one at a time in a staggered sequence. Offset-charge bias line on the chip.
+    data_location: Sec. II, Appendix A.1 to A.3, Fig. 1d, Table I
+  fabrication:
+    data_location: Appendix A.1, acknowledgments
+    facility: Cornell NanoScale Facility (in part)
+    substrate:
+      material: si
+      grade: high resistivity, single-side polished
+      resistivity_kohm_cm: 10
+      thickness_um: 525
+      wafer_diameter_mm: 100
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 70
+    patterning:
+      details: Patterned as in Ref. 17 (iaia2022phonon), no further detail here.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      deposition: other
+      details: Shadow evaporation of Al with 40 and 80 nm electrodes, as in Ref. 17. Designed EJ/EC about 20 to 25.
+    packaging:
+      enclosure: Al sample package on a Cu cold finger
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: Both chips on the same cold finger in one cooldown, inside a Cryoperm shield, with IR-absorbent coating on
+        the mixing chamber and Cryoperm shields, room-temperature mu-metal shield. The non-Cu chip faces the source side of
+        the cold finger.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si (> 10 kOhm cm), 525 um, double-side polished, 1 um Cu islands on the back
+  junction_stack: Al/AlOx/Al
+  junction_method: shadow evaporation
+  freq_GHz_min: 4.30
+  freq_GHz_max: 4.62
+  n_devices: 6
+  notes: 1-um Cu chip, nominally identical to D1 but with a 1 um electroplated Cu film on the back cut into (200 um)2
+    islands at 50 um spacing. Charge dispersion 2.78 to 14.8 MHz. Parity switching rates are about ten times lower than on
+    the non-Cu chip at the same source distance, and the poisoning probability after a charge jump on Q5 falls from 0.99
+    there to 0.47 on its nearest neighbour Q3 and about 0.2 on the others (Table II), a footprint of a few mm. T1 is
+    slightly lower than on the non-Cu chip, attributed to weak metallic loss in the islands.
+  labels: [Q1, Q2, Q3, Q4, Q5, Q6]
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: xmon
+    ground_connection: grounded
+    readout: planar_resonator
+    drive_line: through_feedline
+    regime: offset-charge sensitive, EJ/EC about 20 to 25 by design
+    details: Same design as D1.
+    data_location: Sec. II, Appendix A.1 to A.3, Table I
+  fabrication:
+    data_location: Appendix A.1
+    facility: Cornell NanoScale Facility (in part)
+    substrate:
+      material: si
+      grade: high resistivity, double-side polished
+      resistivity_kohm_cm: 10
+      thickness_um: 525
+      wafer_diameter_mm: 100
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 70
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      details: Shadow evaporation of Al with 40 and 80 nm electrodes, as in Ref. 17.
+    post_treatment:
+      details: Back side electroplated with 1 um of Cu following Ref. 17, then cut into (200 um)2 islands with partial
+        dicing saw cuts.
+    packaging:
+      enclosure: Al sample package on the same Cu cold finger
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      details: On the side of the cold finger away from the source, so slightly more material shields it.
+setups:
+- id: W1
+  devices: [D1, D2]
+  shielding: [cryoperm, mu_metal, ir_shield]
+  data_location: Appendix A.3, Fig. 7
+  details: Both chips in one cooldown on one cold finger. MW in and charge-bias lines are identical for the two chips (one
+    drawn). The HE plate is stored as cold_plate. TWPA from IARPA and MIT Lincoln Laboratory, pumped through a
+    directional coupler. Co-60 source (100 uCi) outside the cryostat on a movable cart, lead bricks behind it.
+  lines:
+  - role: input
+    label: MW in
+    parts:
+    - {stage: 50K, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: sample, part: ir_filter, details: HF Eccosorb filter inside the Cryoperm}
+  - role: output
+    label: MW out
+    parts:
+    - {stage: sample, part: ir_filter, details: HF Eccosorb filter inside the Cryoperm}
+    - {stage: mxc, part: switch, model: Radiall}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: mxc, part: directional_coupler, details: Brings in the TWPA pump}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: other
+    label: Charge bias
+    parts:
+    - {stage: room_temperature, part: other, details: "AWG, 1.9 MHz low-pass filter and 2 kOhm resistor"}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, details: 80 MHz}
+    - {stage: mxc, part: ir_filter, details: LF Eccosorb filter}
+measurements:
+- device: D1
+  quantity: T1
+  value: 58
+  unit: us
+  statistic: best
+  uncertainty: 7
+  labels: [Q6]
+  data_location: Table I
+  notes: Highest T1 on the non-Cu chip (Q6), 58(7) us.
+- device: D2
+  quantity: T1
+  value: 24
+  unit: us
+  statistic: best
+  uncertainty: 2
+  labels: [Q2]
+  data_location: Table I
+  notes: Highest T1 on the 1-um Cu chip, 24(2) us for Q2 (Q3 has 24(4) us).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q1, 4.60]
+  - [Q2, 4.58]
+  - [Q3, 4.11]
+  - [Q4, 4.32]
+  - [Q5, 4.10]
+  - [Q6, 4.18]
+  method: table
+  data_location: Table I
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q1, 6.26]
+  - [Q2, 6.20]
+  - [Q3, 6.12]
+  - [Q4, 6.06]
+  - [Q5, 6.01]
+  - [Q6, 5.96]
+  method: table
+  data_location: Table I
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value, err]
+  points:
+  - [Q1, 54, 7]
+  - [Q2, 32, 4]
+  - [Q3, 51, 5]
+  - [Q4, 29, 2]
+  - [Q5, 10, 1]
+  - [Q6, 58, 7]
+  method: table
+  data_location: Table I
+  notes: Uncertainty in parentheses in the table, its meaning (spread or fit error) is not stated.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: EJ_EC
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [Q1, 23]
+  - [Q2, 25]
+  - [Q3, 21]
+  - [Q4, 20]
+  - [Q5, 19]
+  - [Q6, 21]
+  method: table
+  data_location: Table I
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q1, 4.62]
+  - [Q2, 4.30]
+  - [Q3, 4.30]
+  - [Q4, 4.36]
+  - [Q5, 4.34]
+  - [Q6, 4.32]
+  method: table
+  data_location: Table I
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q1, 6.26]
+  - [Q2, 6.20]
+  - [Q3, 6.13]
+  - [Q4, 6.06]
+  - [Q5, 6.03]
+  - [Q6, 5.98]
+  method: table
+  data_location: Table I
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value, err]
+  points:
+  - [Q1, 18, 3]
+  - [Q2, 24, 2]
+  - [Q3, 24, 4]
+  - [Q4, 17, 3]
+  - [Q5, 19, 2]
+  - [Q6, 22, 3]
+  method: table
+  data_location: Table I
+  notes: Uncertainty in parentheses in the table, its meaning is not stated.
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: EJ_EC
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [Q1, 24]
+  - [Q2, 17]
+  - [Q3, 22]
+  - [Q4, 21]
+  - [Q5, 21]
+  - [Q6, 22]
+  method: table
+  data_location: Table I
+pending_figures:
+- {figure: Fig. 2b-d, what: "Offset-charge jump rate against 1/r2 for both chips, correlated jump rates and correlation probabilities for three qubit pairs"}
+- {figure: Fig. 3a-e, what: "Parity switching PSDs of Q6, parity switching rates of all qubits against 1/r2, two-fold correlated parity switching rates for near and far pairs"}
+- {figure: Fig. 4c,d, what: "Poisoning probability map given a charge jump on the charge-sensing qubit (values also in Table II)"}
+- {figure: Fig. 15, what: "T1 of the qubits against source distance 1/r2 for both chips"}

@@ -1,0 +1,131 @@
+# Q-Vault source record. Written in the lab round 2 intake pass (batch 8).
+citekey: nsanzineza2014trapping
+institution: Syracuse University
+key_variable: Number and position of vortices trapped in a CPW resonator by field cooling
+curation:
+  source_read: arXiv v2 PDF (full text and supplementary information, 10 pages), downloaded from arXiv
+  source_version: arXiv:1405.0256v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  freq_GHz_min: 3.0713
+  freq_GHz_max: 6.1351
+  n_devices: 1
+  notes: One half-wave CPW resonator, 17.1 mm long, whose fundamental (3.0713 GHz) has a current antinode and whose
+    first harmonic (6.1351 GHz) has a current node at a central 8 um wide, 50 um long bulge where vortices trap first.
+    The sub-devices are its two modes. Field cooling at 100 mK traps single vortices in the bulge from 42 uT, in steps
+    of about 5 uT (effective area about 400 um2). Each vortex adds loss to the fundamental (estimated 1 to 5e-6 per
+    vortex) but lowers the loss of the harmonic, which the authors attribute to quasiparticle trapping at the vortex
+    cores, with a nonequilibrium density of about 50 per um3 at zero field from the loss and a kinetic inductance
+    fraction of 0.27 (no vocabulary for a volume density). Measured at about 1e5 photons to saturate TLS loss. A second,
+    identical chip from the same wafer was used for the loss against cryostat temperature test (Fig. S2).
+  labels: [fundamental, harmonic]
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 1
+    center_width_um: 3
+    length_mm: 17.1
+    details: Centre conductor 3 um wide over most of its length, widening to 8 um over the central 50 um (the bulge) and
+      6 um in the coupling elbow. Elbow-style capacitive coupler to the feedline at one end, open circuit at the other.
+      Ground plane has an array of 5.6 um holes separated by a 2.8 um wide web so that vortices do not trap outside the
+      bulge below its threshold field.
+    data_location: Main text p. 1-2, Fig. 1, Supplement (threshold cooling fields)
+  fabrication:
+    data_location: Main text p. 2, acknowledgments, Supplement (configuration of cryostat)
+    facility: Cornell NanoScale Facility
+    substrate:
+      material: si
+      grade: high resistivity
+    base_film:
+      material: Al
+      thickness_nm: 60
+      details: Resistivity 0.5 uOhm cm at 4 K (Supplement). Deposition method not stated.
+    patterning:
+      lithography: other
+      etch: wet
+      details: Photolithography (tool not stated) and a wet etch.
+    packaging:
+      enclosure: Brass sample box on a microwave board, on the ADR cold finger
+      enclosure_material: other
+      magnetic_shield: true
+      wirebonded: true
+      details: Brass box. Superconducting Helmholtz coil and a cryogenic mu-metal can both at 3 K around the sample. The
+        perpendicular background field is estimated below 2 uT. No dedicated infrared shielding is described, and the
+        authors find the loss rises with the 3 K shield temperature.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Adiabatic demagnetization refrigerator with a 3 K pulse-tube stage
+  base_temperature_mK: 100
+  shielding: [mu_metal]
+  data_location: Main text p. 2, Supplement (configuration of cryostat), Fig. S1
+  details: Sample on the ADR cold finger at about 100 mK, heated to about 1.5 K between field-cooling points. Vector
+    network analyzer measures S21 through the feedline. Cold attenuators on the drive line (values and stages not
+    given), HEMT on the 3 K stage followed by a room-temperature amplifier. The 3 K stage is stored as 4K.
+  lines:
+  - role: input
+    label: driveline
+    parts:
+    - {stage: not_stated, part: attenuator, details: "Conventional cold attenuators, values not given"}
+  - role: output
+    label: output
+    parts:
+    - {stage: 4K, part: hemt, details: On the 3 K pulse-tube stage}
+measurements:
+- device: D1
+  quantity: f_res
+  value: 3.0713
+  unit: GHz
+  statistic: single
+  labels: [fundamental]
+  data_location: Main text p. 2
+  conditions: {temperature_mK: 100}
+- device: D1
+  quantity: Qc
+  value: 765000
+  unit: '1'
+  statistic: single
+  labels: [fundamental]
+  data_location: Main text p. 2
+  conditions: {temperature_mK: 100, freq_GHz: 3.0713}
+- device: D1
+  quantity: Ql
+  value: 185000
+  unit: '1'
+  statistic: single
+  labels: [fundamental]
+  data_location: Main text p. 2
+  conditions: {temperature_mK: 100, freq_GHz: 3.0713, photon_number: 100000}
+  notes: Total Q after zero-field cooling, so undercoupled (internal loss dominates). Photon number is the approximate
+    1e5 the text gives for the measurements. The paper does not state Qi as a number.
+- device: D1
+  quantity: f_res
+  value: 6.1351
+  unit: GHz
+  statistic: single
+  labels: [harmonic]
+  data_location: Main text p. 2
+  conditions: {temperature_mK: 100}
+- device: D1
+  quantity: Qc
+  value: 341000
+  unit: '1'
+  statistic: single
+  labels: [harmonic]
+  data_location: Main text p. 2
+  conditions: {temperature_mK: 100, freq_GHz: 6.1351}
+pending_figures:
+- {figure: Fig. 2, what: "Excess vortex loss 1/Qv of the fundamental against cooling field near the bulge threshold, single-vortex steps"}
+- {figure: Fig. 3, what: "1/Qv against cooling field for the fundamental and the harmonic, insets |S21| at 41.7 and 46.2 uT"}
+- {figure: Fig. 4b, what: "Normalized internal loss 1/Qi of the harmonic against cooling field with the quasiparticle diffusion model"}
+- {figure: Fig. S2a,b, what: "1/Q of the fundamental and harmonic against cryostat (3 K shield) temperature, sample below 140 mK, zero-field cooled second chip"}
+- {figure: Fig. S5, what: "Threshold cooling field against strip width for this resonator and an earlier quarter-wave resonator chip"}

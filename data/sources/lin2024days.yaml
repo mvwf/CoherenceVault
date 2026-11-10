@@ -1,0 +1,243 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: lin2024days
+institution: University of Maryland
+key_variable: Selective-darkening cross-resonance CNOT on two inductively coupled fluxoniums, stability over 24 days
+curation:
+  source_read: arXiv v2 full text and appendices A to G (arxiv_2407.15783v2.pdf, sha256 70fdff1b), Fig. 5 rendered
+  source_version: arXiv:2407.15783v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D
+  freq_GHz_min: 0.15
+  freq_GHz_max: 0.23
+  n_devices: 2
+  notes: Two fluxoniums A and B sharing a junction that acts as a mutual inductance, each with its own charge drive port,
+    in a 3D copper cavity for joint single-shot readout through a JTWPA. Both are biased at the flux sweet spot. The same
+    device is characterized in lin2024verifying (arXiv 2407.15450), which also gives its fabrication. A 60 ns CX gate
+    (CNOT up to a virtual Z) by selective darkening reaches 99.94 percent and stays above 99.9 percent for 24 days
+    without recalibration; the fridge warmed up after a power outage on day 25. Initialization drives g0 to h0 and h0
+    to e1 for 25 us and gives excited populations of 88 and 87 percent (not stored).
+  labels: [A, B]
+  qubit:
+    tunability: flux_tunable
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    flux_bias: global_coil
+    qubits_per_resonator: 2
+    details: The fluxoniums share a common junction acting as a linear mutual inductance (inductive coupling). Two input
+      ports of the copper cavity carry the local charge drives of A and B, a third, more strongly coupled port the
+      transmitted readout signal. Flux comes from external coils (Fig. 5). Circuit details and device image are in the
+      companion paper.
+    data_location: Sec. II B, Appendix A, Fig. 5
+measurements:
+- device: D1
+  quantity: F2Q
+  value: 99.94
+  unit: percent
+  statistic: best
+  data_location: Abstract, Fig. 3(d), Sec. V
+  conditions: {flux_Phi0: sweet_spot}
+  notes: 60 ns CX(pi) gate fidelity by interleaved randomized benchmarking, infidelity 6e-4.
+- device: D1
+  quantity: F2Q
+  value: 99.9
+  unit: percent
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract, Fig. 3(a)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: All interleaved RB fidelities of the 60 ns CX(pi) gate measured over 24 days without recalibration.
+- device: D1
+  quantity: F2Q
+  value: 99.96
+  unit: percent
+  statistic: single
+  data_location: Abstract, Fig. 3(d)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: 60 ns two-qubit idling identity gate by interleaved RB. The 2e-4 difference to the CX gate bounds its coherent
+    error.
+- device: D1
+  quantity: zz
+  value: 0.002
+  unit: MHz
+  statistic: single
+  data_location: Table II
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Static ZZ phase accumulation rate xi_ZZ in H = (xi_ZZ/4) sigma_z sigma_z, measured in the companion paper by
+    conditional Ramsey.
+- device: D1
+  quantity: f_readout
+  value: 7.475
+  unit: GHz
+  statistic: single
+  data_location: Appendix A
+  notes: 3D copper cavity, quality factor about 800.
+- device: D1
+  quantity: kappa
+  value: 9
+  unit: MHz
+  statistic: single
+  data_location: Appendix A
+- device: D1
+  quantity: chi
+  value: 3
+  unit: MHz
+  statistic: single
+  labels: [A]
+  data_location: Appendix A
+  notes: Stated as the dispersive shift of qubit A; the convention (half or full g-e shift) is not given.
+- device: D1
+  quantity: chi
+  value: 6.5
+  unit: MHz
+  statistic: single
+  labels: [B]
+  data_location: Appendix A
+  notes: Stated as the dispersive shift of qubit B; convention not given.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 260], [B, 160]]
+  method: table
+  data_location: Table II
+  conditions: {flux_Phi0: sweet_spot}
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 100], [B, 110]]
+  method: table
+  data_location: Table II
+  conditions: {flux_Phi0: sweet_spot}
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 200], [B, 150]]
+  method: table
+  data_location: Table II
+  conditions: {flux_Phi0: sweet_spot}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 0.15], [B, 0.23]]
+  method: table
+  data_location: Table II
+  conditions: {flux_Phi0: sweet_spot}
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: GHz
+  columns: [label, value]
+  points: [[A, 4.51], [B, 4.54]]
+  method: table
+  data_location: Table II
+  notes: f12 - f01, positive for a fluxonium.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: F1Q
+  unit: percent
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 99.976], [B, 99.96]]
+  method: table
+  data_location: Table II (F_I)
+  notes: Single-qubit Clifford-gate fidelity from individual randomized benchmarking.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: F1Q
+  unit: percent
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 99.93], [B, 99.913]]
+  method: table
+  data_location: Table II (F_S)
+  notes: Single-qubit Clifford-gate fidelity from simultaneous randomized benchmarking.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 0.980], [B, 0.993]]
+  method: table
+  data_location: Appendix B, Table III
+  notes: Qubit parameters used in the numerical simulations. The coupling terms JC -0.038 GHz and J_phi 0.0041 GHz
+    are in the same table.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 0.763], [B, 1.155]]
+  method: table
+  data_location: Appendix B, Table III
+- id: S10
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points: [[A, 5.591], [B, 6.271]]
+  method: table
+  data_location: Appendix B, Table III
+pending_figures:
+- {figure: Fig. 3(a), what: Interleaved RB fidelity of the CX gate over 24 days}
+- {figure: Fig. 3(b), what: CX gate fidelity for several gate times}
+- {figure: Fig. 11, what: Fidelity of the 89 ns ZX(-pi/2) gate and its stability over 3 days}
+- {figure: Fig. 10, what: Individual and simultaneous single-qubit RB traces}
+setups:
+- id: W1
+  devices: [D1]
+  data_location: Appendix A, Fig. 5
+  details: Only the room-temperature electronics are drawn; the cryogenic wiring is said to be similar to an earlier
+    paper of the group. The readout uses a JTWPA (stage not stated) provided by Lincoln Labs. Qubit drives reach the
+    cavity through two input ports and the readout leaves through the third. Two flux-bias coils are fed by current
+    sources through 2 kOhm resistors.
+  lines:
+  - role: drive
+    label: Qubit A and Qubit B driving lines
+    count: 2
+    parts:
+    - {stage: room_temperature, part: dc_block}
+  - role: output
+    label: Read-out line
+    parts:
+    - {stage: not_stated, part: twpa, details: JTWPA provided by Lincoln Labs and IARPA}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40}
+    - {stage: room_temperature, part: dc_block}
+  - role: flux
+    label: Coil
+    count: 2
+    parts:
+    - {stage: room_temperature, part: other, details: 2 kOhm series resistor from the current source}

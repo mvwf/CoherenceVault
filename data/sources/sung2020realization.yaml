@@ -1,0 +1,334 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sung2020realization
+institution: Massachusetts Institute of Technology and MIT Lincoln Laboratory
+key_variable: Transmon tunable coupler with optimized pulse shaping for CZ and ZZ-free iSWAP gates
+curation:
+  source_read: arXiv v3 full text and appendices A to S (paper.pdf, sha256 f2d30466), Fig. 1, Table I and Fig. 6 rendered
+  source_version: arXiv:2011.01261v3
+  tier: B
+  curated_by: Claude (intake labs2 batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 4.0
+  freq_GHz_max: 5.45
+  n_devices: 3
+  labels: [QB1, CPLR, QB2]
+  notes: Two Xmon-style transmon qubits and a transmon coupler between them, all capacitively coupled (g1c and g2c
+    about 72 MHz, direct g12 5 MHz at 4.16 GHz). QB1 is fixed at 4.16 GHz; QB2 (3.7 to 4.7 GHz) and the coupler (3.7 to
+    6.7 GHz) are tuned through asymmetric SQUIDs. Idling point QB1 4.16, QB2 4.00 (off its sweet spot to avoid TLSs),
+    coupler 5.45 GHz, where the static ZZ is cancelled. Fits of Fig. 7 give QB1 EJ/h 12.2 GHz, EC/h 0.195 GHz; coupler
+    EJ1/h 46, EJ2/h 25, EC/h 0.085 GHz; QB2 EJ1/h 13, EJ2/h 2.8, EC/h 0.19 GHz. EJ/EC above 60 for all three. Maximum
+    frequencies drop 1 to 2 MHz per cooldown from aging. Junctions are large (1 to 3 um by 200 nm) and made in a single
+    e-beam layer; materials and the rest of the process are not given (fabricated at MIT Lincoln Laboratory). The echo
+    flux noise PSD at 1 Hz is (1.4 micro Phi0)^2/Hz for QB2 and (1.0 micro Phi0)^2/Hz for the coupler (Table II), no
+    vocabulary quantity. The T1 limits computed for the gates are 99.85% (60 ns CZ) and 99.91% (30 ns iSWAP).
+  qubit:
+    tunability: mixed
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    coupler: tunable_coupler
+    qubits_per_resonator: 1
+    details: QB1 single junction (fixed frequency), QB2 and coupler asymmetric SQUIDs with on-chip Z lines. Both qubits
+      have XY drive lines; the coupler has no XY line. Qubits and coupler each have a CPW readout resonator on a common
+      feedline (resonator to feedline coupling drawn inductive in Fig. 1d). A coil in the package gives a global DC flux.
+    data_location: Fig. 1b-d, main text p. 2, Appendix A and B, Fig. 7 caption
+  fabrication:
+    data_location: Appendix A and B
+    junction:
+      lithography: ebeam
+      details: Relatively large junctions, 1 to 3 um x 200 nm, from a single e-beam layer, so that one critical current
+        density serves both the high-frequency coupler and the asymmetric SQUIDs.
+    packaging:
+      magnetic_shield: true
+      details: Superconducting can inside a Cryoperm-10 cylinder, coil in the device package.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors XLD600
+  base_temperature_mK: 10
+  shielding: [superconducting_shield, cryoperm]
+  data_location: Appendix A, Fig. 6
+  details: Plates drawn at 300 K, 50 K, 4 K, 0.8 K and 10 mK. Attenuators drawn just below a plate line are assigned to
+    that plate. Attenuator values are read from the two symbol sizes of the legend (20 dB tall, 10 dB short). All
+    cryogenic attenuators are XMA. Which XY or Z line drives which element is not labelled in the figure. The pump comes
+    from a Berkeley Nucleonics 845 source. Room-temperature parts above the 300 K line are listed with stage
+    room_temperature.
+  lines:
+  - role: drive
+    label: XY (first from left)
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 20}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 7.2}
+  - role: readout_input
+    label: Readout input
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 20}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+  - role: flux
+    label: Z line
+    count: 2
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 10}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.3}
+    details: Two AWG flux lines drawn the same way, for QB2 and the coupler.
+  - role: flux
+    label: DC coil
+    parts:
+    - {stage: room_temperature, part: other, details: 1 kOhm series resistor}
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 0.0012}
+    - {stage: still, part: lowpass_filter, cutoff_GHz: 1.6e-5}
+    details: Filters labelled 1.2 MHz and 16 kHz; twisted pair from the still to the coil. Yokogawa GS200 source.
+  - role: drive
+    label: XY (fifth from left)
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 20}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 7.2}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 3}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: MITEQ AMF-5D-00101200-23-10P, details: Quoted noise figure 2.3 dB}
+    - {stage: room_temperature, part: amplifier, model: Stanford Research SR445A}
+measurements:
+- device: D1
+  quantity: F2Q
+  value: 99.76
+  unit: percent
+  uncertainty: 0.07
+  statistic: best
+  data_location: Abstract, main text p. 5, Fig. 4h
+  notes: Two-qubit interaction fidelity of the 60 ns CZ with optimized pulse shape, interleaved RB. Leakage 0.06 +- 0.07%.
+- device: D1
+  quantity: F2Q
+  value: 99.25
+  unit: percent
+  uncertainty: 0.18
+  statistic: single
+  data_location: Fig. 4d
+  notes: CZ with a square coupler pulse, interleaved RB interaction fidelity.
+- device: D1
+  quantity: F2Q
+  value: 99.87
+  unit: percent
+  uncertainty: 0.23
+  statistic: best
+  data_location: Abstract, main text p. 7
+  notes: ZZ-free iSWAP, 30 ns, interaction fidelity from interleaved RB after subtracting the added single-qubit gates.
+- device: D1
+  quantity: F1Q
+  value: 99.94
+  unit: percent
+  statistic: single
+  labels: [QB1]
+  data_location: Main text p. 6-7, Appendix L
+  notes: 30 ns pulses used in the CZ benchmarking. With 70 ns pulses and crosstalk cancellation 99.92%.
+- device: D1
+  quantity: F1Q
+  value: 99.90
+  unit: percent
+  statistic: single
+  labels: [QB2]
+  data_location: Main text p. 6-7, Appendix L
+  notes: 30 ns pulses. With 70 ns pulses and crosstalk cancellation 99.81%.
+- device: D1
+  quantity: g_qq
+  value: 72.5
+  unit: MHz
+  statistic: reported
+  labels: [QB1, CPLR]
+  data_location: Table I
+  notes: g1c at 4.16 GHz for all three elements.
+- device: D1
+  quantity: g_qq
+  value: 71.5
+  unit: MHz
+  statistic: reported
+  labels: [QB2, CPLR]
+  data_location: Table I
+  notes: g2c at 4.16 GHz.
+- device: D1
+  quantity: g_qq
+  value: 5.0
+  unit: MHz
+  statistic: reported
+  labels: [QB1, QB2]
+  data_location: Table I
+  notes: Direct qubit-qubit coupling g12.
+- device: D1
+  quantity: Gamma_phi
+  value: 55
+  unit: 1/ms
+  uncertainty: 9
+  statistic: reported
+  labels: [QB2]
+  data_location: Table II
+  notes: Gaussian echo pure dephasing rate, printed as 55 x 10^3 1/s, flux sensitivity 2.92 GHz/Phi0.
+- device: D1
+  quantity: Gamma_phi
+  value: 118
+  unit: 1/ms
+  uncertainty: 4
+  statistic: reported
+  labels: [CPLR]
+  data_location: Table II
+  notes: Gaussian echo pure dephasing rate, printed as 118 x 10^3 1/s, flux sensitivity 8.73 GHz/Phi0.
+- device: D1
+  quantity: EJ
+  value: 12.2
+  unit: GHz
+  statistic: fit_parameter
+  labels: [QB1]
+  data_location: Fig. 7 caption
+- device: D1
+  quantity: f01
+  value: 4.7
+  unit: GHz
+  statistic: max
+  labels: [QB2]
+  data_location: Main text p. 2
+  notes: Upper end of the QB2 tuning range 3.7 to 4.7 GHz.
+- device: D1
+  quantity: f01
+  value: 6.7
+  unit: GHz
+  statistic: max
+  labels: [CPLR]
+  data_location: Main text p. 2
+  notes: Upper end of the coupler tuning range 3.7 to 6.7 GHz.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[QB1, 60], [CPLR, 10], [QB2, 30]]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 10}
+  notes: At the idling configuration (4.16, 5.45, 4.00 GHz). Fig. 8 shows these over 16.5 hours.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[QB1, 66], [CPLR, 1], [QB2, 5]]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 10}
+  notes: Ramsey, at the idling configuration.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: reported
+  columns: [label, value]
+  points: [[QB1, 103], [CPLR, 6], [QB2, 16]]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 10}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[QB1, 4.16], [CPLR, 5.45], [QB2, 4.00]]
+  method: table
+  data_location: Table I
+  notes: Idling configuration.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points: [[QB1, -220], [CPLR, -90], [QB2, -210]]
+  method: table
+  data_location: Table I
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[QB1, 7.12], [CPLR, 7.17], [QB2, 7.07]]
+  method: table
+  data_location: Table I
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points: [[QB1, 0.5], [CPLR, 0.5], [QB2, 0.5]]
+  method: table
+  data_location: Table I
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: kHz
+  columns: [label, value]
+  points: [[QB1, 170], [CPLR, 392], [QB2, 140]]
+  method: table
+  data_location: Table I
+  notes: Effective dispersive shift for the 0-1 transition, convention not stated. The 1-2 values are 182, 313 and 141 kHz.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[QB1, 0.195], [CPLR, 0.085], [QB2, 0.19]]
+  method: text
+  data_location: Fig. 7 caption
+pending_figures:
+- {figure: Fig. 7, what: f01 of QB1, QB2 and coupler vs flux with fits}
+- {figure: Fig. 8, what: T1, T2* and T2echo of QB1, QB2 and coupler over 16.5 hours}
+- {figure: Fig. 9, what: T1 of QB2 and coupler vs frequency with TLS dips}
+- {figure: Fig. 4, what: CZ leakage vs pulse amplitude and interleaved RB for square and optimized pulses}
+- {figure: Fig. 5, what: iSWAP characterization and interleaved RB}
+- {figure: Fig. 12, what: Flux noise PSD of QB2 from repeated Ramsey and echo}

@@ -1,0 +1,58 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: gustavsson2011noise
+pi_lab: Oliver and Nakamura
+institution: Massachusetts Institute of Technology and RIKEN
+key_variable: Two-loop flux qubit with tunable tunnel coupling, used to measure correlations of flux noise between the loops
+curation:
+  source_read: arXiv v2 full text and supplementary material (1104.5212v2.pdf, sha256 4c7977b5)
+  source_version: arXiv:1104.5212v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  junction_method: two-angle shadow evaporation
+  n_devices: 1
+  notes: Flux qubit whose smallest junction is replaced by a second loop, so loop 2 tunes the tunnel coupling Delta and the
+    combined flux of both loops sets the detuning epsilon. Delta tunes from 1.5 to 15 GHz. Coherence was measured at two
+    operating points, Delta 2.5 and 3.5 GHz (Fig. 2c, the Fig. 2a legend reads 3.6 GHz), with T1 by delayed readout after a pi
+    pulse and pure dephasing from free-induction and Hahn-echo decays. T1 depends weakly on detuning and differs between the
+    two points because of their detuning from the readout-SQUID plasma mode at 3.2 GHz. Echo dephasing times are 4 to 5 times
+    the FID times and stay well below 2T1 even at zero detuning, because noise in loop 2 reaches the qubit through Delta.
+    Fits of the FID rate give 1/f flux-noise amplitudes Az = (3.9 uPhi0)^2 and Ax = (3.1 uPhi0)^2 for the effective fluxes
+    with a correlation coefficient of -0.25 +- 0.05, which converts to A1 = (4.5 uPhi0)^2, A2 = (3.1 uPhi0)^2 and an
+    anti-correlation of -0.55 between the geometric loop fluxes (a surface-spin estimate gives -0.37). The T1 and dephasing
+    values are only in Fig. 3. The device was made with help from RIKEN (acknowledgement) and measured at MIT. Junction
+    asymmetry in loop 2 is below 10% (from Fig. 2b).
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    readout: other
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    details: Loop 1 and loop 2 share a segment (loop lengths 10.8 and 6.0 um plus a 4.8 um shared line in the spin model). The
+      qubit sits inside a dc SQUID that is read out by a switching-current pulse. Two local current-bias lines and a global
+      field set the two loop fluxes and the SQUID flux independently, with compensation currents for the cross-coupling
+      (residual below 1%). A separate, thicker line carries the microwave drive.
+    data_location: Fig. 1b,c, main text, supplementary Fig. 5 and 6 (circuit fields)
+  fabrication:
+    data_location: Main text (device design) and supplementary material (device drawing)
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: other
+      details: Aluminum structure from e-beam lithography and two-angle shadow evaporation. The overlap of the two layers,
+        separated by a thin aluminum oxide, forms the junctions. The deposition method is not stated.
+measurements: []
+pending_figures:
+- {figure: Fig. 2, what: "Qubit spectra versus detuning at two values of fx, and tunnel coupling Delta and its derivative versus fx"}
+- {figure: Fig. 3a, what: "T1 versus flux detuning fz at Delta 2.5 and 3.5 GHz"}
+- {figure: Fig. 3b, what: "Echo and free-induction pure dephasing times versus fz at Delta 2.5 and 3.5 GHz"}
+- {figure: Fig. 3c, what: "Free-induction dephasing times versus fz at fx = +0.39 and -0.39"}
+- {figure: Fig. 4c, what: "Measured FID dephasing rate (Mrad/s) versus fz with the correlated-noise fit"}

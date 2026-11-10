@@ -1,0 +1,235 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kurpiers2016characterizing
+institution: ETH Zurich
+key_variable: Conductor and dielectric of commercial coaxial cables and WR90 waveguides, loss from resonant sections at RT, 4 K and millikelvin
+curation:
+  source_read: arXiv PDF v1, full text, Tables I and II, Figs. 1 to 10 and Appendices A to F. Copy in the worker scratch
+    folder (sha256 18061364)
+  source_version: arXiv:1612.07977v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 12)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 3D
+  base_metal: NbTi
+  substrate: low-density PTFE dielectric (Keycom)
+  freq_GHz_min: 4.2
+  freq_GHz_max: 12.7
+  n_devices: 1
+  notes: CC085NbTi, a 110 mm section of 2.2 mm (0.085 in) coaxial cable with Nb-47 wt% Ti outer and centre conductors and
+    low-density PTFE dielectric, made into a half-wave transmission-line resonator by capacitive coupling to SMA panel
+    connectors at both ends. Higher modes give Qi against frequency. Waveguide temperature at base 120 mK and 4.0 K at the 4K
+    stage (Table I). The paper extracts an attenuation constant in dB/m from each Qi, which has no vocabulary quantity.
+  fabrication:
+    data_location: Sec. I and Sec. II, Table I
+    base_film:
+      material: NbTi
+      vendor_or_tool: Keycom Corporation (commercial cable)
+      details: Commercial coaxial cable, outer and centre conductor Nb-47 wt% Ti, low-density PTFE dielectric. Outer conductor
+        and dielectric removed at both cable ends to form the coupling capacitors.
+    packaging:
+      details: Anchored to the base plate with OFHC copper braids and clamps at several points. Temperature read by a RuO
+        sensor at the cable centre.
+- id: D2
+  type: other
+  architecture: 3D
+  base_metal: Nb
+  substrate: low-density PTFE dielectric (Keycom)
+  freq_GHz_min: 4.1
+  freq_GHz_max: 12.5
+  n_devices: 1
+  notes: CC085Nb, a 110 mm section of 2.2 mm coaxial cable with Nb outer and centre conductors and low-density PTFE, used as
+    a resonator as D1. Waveguide temperature 50 mK at base and 4.0 K at the 4K stage (Table I).
+  fabrication:
+    data_location: Sec. I, Table I
+    base_film:
+      material: Nb
+      vendor_or_tool: Keycom Corporation (commercial cable)
+      details: Commercial coaxial cable with Nb outer and centre conductors and low-density PTFE dielectric.
+- id: D3
+  type: other
+  architecture: 3D
+  base_metal: Al
+  substrate: low-density PTFE dielectric (Micro-Coax)
+  freq_GHz_min: 3.5
+  freq_GHz_max: 12.7
+  n_devices: 1
+  notes: CC141Al, a 900 mm section of 3.6 mm (0.141 in) coaxial cable with an Al outer conductor and a silver-plated copper
+    centre conductor, low-density PTFE. Waveguide temperature 60 mK at base and 4.0 K at the 4K stage (Table I). The
+    authors say its conductor loss is set mainly by the normal centre conductor and give a dielectric limit of Qi of about
+    15e3 at base, which equals the inverse loss tangent and is not stored separately.
+  fabrication:
+    data_location: Sec. I, Table I
+    base_film:
+      material: Al outer conductor, silver-plated Cu centre conductor
+      vendor_or_tool: Micro-Coax, Inc. (commercial cable)
+- id: D4
+  type: other
+  architecture: 3D
+  base_metal: Cu
+  substrate: solid PTFE dielectric (Micro-Coax)
+  freq_GHz_min: 3.6
+  freq_GHz_max: 12.7
+  n_devices: 1
+  notes: CC085Cu reference cable, 120 mm of 2.2 mm coaxial cable with a Cu outer conductor and a silver-plated copper-clad
+    steel centre conductor, solid PTFE. Waveguide temperature 15 mK at base and 4.1 K at the 4K stage (Table I). Its
+    attenuation spans 0.30 to 0.75 dB/m (Sec. III B). A stainless steel cable (CC085SS) was also measured at RT, 77 K and
+    4.2 K only (Appendix D, attenuation only) and is not a device here.
+  fabrication:
+    data_location: Sec. I, Table I
+    base_film:
+      material: Cu outer conductor, silver-plated copper-clad steel centre conductor
+      vendor_or_tool: Micro-Coax, Inc. (commercial cable)
+- id: D5
+  type: cavity_3d
+  architecture: 3D
+  base_metal: Al
+  substrate: vacuum
+  freq_GHz_min: 7.7
+  freq_GHz_max: 12.8
+  n_devices: 3
+  notes: Three 304.8 mm (12 in) WR90 rectangular waveguides (inner 22.86 mm x 10.16 mm) closed by Al 1100 aperture plates,
+    3 mm thick, forming inductively coupled rectangular cavities whose TE10k modes are measured. WR90Alc is Al 6061 with
+    chromate conversion coating (aperture radius 5.3 mm), WR90Al bare Al 6061 and WR90CuSn tin-plated OFHC copper (both
+    4.1 mm apertures). Temperatures at base 60, 25 and 50 mK, at the 4K stage 4.3, 4.0 and 4.0 K (Table I). The attenuation
+    constants, 0.06 to 0.17 dB/m at 4 K and 0.007 to 0.02 dB/m at base, have no vocabulary quantity. Base metal is Al
+    for two of three, the CuSn guide is told apart in the sub-device notes.
+  sub_devices:
+  - {label: WR90Alc, notes: 'Al 6061 with chromate conversion coating. Frequency range 7.9 to 12.3 GHz, aperture radius 5.3 mm'}
+  - {label: WR90Al, notes: 'Bare Al 6061. Frequency range 7.7 to 12.8 GHz, aperture radius 4.1 mm'}
+  - {label: WR90CuSn, notes: 'OFHC Cu with 5 to 10 um Sn plating inside. Frequency range 7.7 to 12.8 GHz, aperture radius 4.1 mm'}
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: other
+    port: inline_transmission
+    details: Waveguide section closed at both ends by plates with a centred circular aperture, giving inductive coupling, with
+      input and output ports roughly equal.
+    data_location: Sec. III C, Fig. 1a,b, Appendix A
+  fabrication:
+    data_location: Sec. I, Sec. III C, Table I
+    base_film:
+      material: Al 6061 or Sn-plated OFHC Cu (commercial waveguide)
+      vendor_or_tool: Penn Engineering Components, Inc.
+      details: Commercial WR90 waveguides, the conductor differs between sub-devices.
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4, D5]
+  fridge: Cryogen-free dilution refrigerator, 4K measurements on its pulse-tube stage
+  data_location: Sec. II, Fig. 1d, Appendix F
+  details: Base temperature about 10 mK, but the waveguides themselves read 15 to 120 mK (Table I). The input line has a 20 dB
+    attenuator at each of the 4K, cold plate and base stages. The output passes an isolator (4 to 12 GHz, more than 20 dB
+    isolation) at the base stage, then a HEMT (1 to 12 GHz, 5 K noise temperature), then room temperature amplification,
+    demodulation and FPGA averaging. Room temperature characterization used a calibrated VNA instead. Appendix F compares
+    runs with and without a cryoperm shield around a cable.
+  lines:
+  - role: input
+    label: MW
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator, details: 4 to 12 GHz}
+    - {stage: 4K, part: hemt, gain_dB: 40, details: 1 to 12 GHz bandwidth and 5 K noise temperature as specified by the maker}
+measurements:
+- device: D1
+  quantity: Qi
+  value: 12.0e+3
+  unit: '1'
+  statistic: min
+  data_location: Sec. III B (text on Fig. 5)
+  notes: Lowest internal Q of the CC085NbTi modes over 4.2 to 12.7 GHz, taken over the 4K and base measurements together.
+    Average photon number 0.1 to 2 at base and 0.4 to 5 at 4K (Table I). Qi falls roughly as the square of frequency.
+- device: D1
+  quantity: Qi
+  value: 92.0e+3
+  unit: '1'
+  statistic: max
+  data_location: Sec. III B (text on Fig. 5)
+  notes: Highest internal Q of the CC085NbTi modes, same range as the min.
+- device: D3
+  quantity: tan_delta
+  value: 9.0e-5
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 1.0e-5
+  data_location: Table II (Micro-Coax ldPTFE, RT)
+  notes: Bulk loss tangent of Micro-Coax low-density PTFE at room temperature, from a fit of the conductor plus dielectric
+    loss model to Qi against frequency of CC141Al.
+- device: D3
+  quantity: tan_delta
+  value: 8.5e-5
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.2e-5
+  data_location: Table II (Micro-Coax ldPTFE, 4K)
+  conditions: {temperature_mK: 4000}
+  notes: Same fit at the 4K stage (cable at 4.0 K).
+- device: D3
+  quantity: tan_delta
+  value: 6.6e-5
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.2e-5
+  data_location: Table II (Micro-Coax ldPTFE, BT)
+  conditions: {temperature_mK: 60}
+  notes: Same fit at base temperature (cable at 60 mK, Table I).
+- device: D1
+  quantity: tan_delta
+  value: 0.8e-5
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.2e-5
+  data_location: Table II (Keycom ldPTFE, 4K)
+  conditions: {temperature_mK: 4000}
+  notes: Keycom low-density PTFE, from the fits to the CC085NbTi and CC085Nb cables (D1 and D2) with a free power-law
+    surface resistance. Not extracted at RT because the NbTi and Nb Qi there is below 100.
+- device: D1
+  quantity: tan_delta
+  value: 0.7e-5
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.1e-5
+  data_location: Table II (Keycom ldPTFE, BT)
+  notes: Keycom low-density PTFE at base temperature, from CC085NbTi and CC085Nb together, whose cables sat at 120 and 50 mK,
+    so no single temperature is given.
+- device: D4
+  quantity: tan_delta
+  value: 25.0e-5
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 4.0e-5
+  data_location: Table II (Micro-Coax sPTFE, RT)
+  notes: Micro-Coax solid PTFE at room temperature, from CC085Cu.
+- device: D4
+  quantity: tan_delta
+  value: 22.0e-5
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 2.0e-5
+  data_location: Table II (Micro-Coax sPTFE, 4K)
+  conditions: {temperature_mK: 4100}
+  notes: Solid PTFE at the 4K stage (cable at 4.1 K).
+- device: D4
+  quantity: tan_delta
+  value: 19.0e-5
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 4.0e-5
+  data_location: Table II (Micro-Coax sPTFE, BT)
+  conditions: {temperature_mK: 15}
+  notes: Solid PTFE at base temperature (cable at 15 mK).
+pending_figures:
+- {figure: Fig. 2, what: Room temperature transmission of CC141Al over modes 5 to 109}
+- {figure: Fig. 4, what: Qi and Qe against frequency of CC141Al at RT, 4K and base}
+- {figure: Fig. 5, what: Qi and Qe against frequency of CC085NbTi at RT, 4K and base with loss-model fits}
+- {figure: Fig. 6, what: Attenuation constant against frequency for all seven waveguides at 4 K and base}
+- {figure: Fig. 7, what: Coupling capacitance against centre-conductor separation, and Qe of an aperture-coupled cavity against aperture radius}
+- {figure: Fig. 8, what: Attenuation of the stainless steel cable at RT, 77 K and 4.2 K}
+- {figure: Fig. 9, what: Attenuation of CC085NbTi against input power and photon number at five frequencies}
+- {figure: Fig. 10, what: CC085NbTi attenuation with and without cryoperm shield at 4K and base}

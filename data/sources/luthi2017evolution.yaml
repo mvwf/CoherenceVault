@@ -1,0 +1,446 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: luthi2017evolution
+institution: QuTech and Kavli Institute of Nanoscience, Delft University of Technology
+key_variable: InAs/Al nanowire transmons (gatemons, ungated and split-junction) in an in-plane magnetic field
+curation:
+  source_read: arXiv v1 full text and supplementary material (arxiv_1711.07961v1.pdf, sha256 fee891c4), Table I and
+    Figs. S1, S2 rendered
+  source_version: arXiv:1711.07961v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: gatemon
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: high-resistivity Si
+  junction_stack: InAs nanowire with epitaxial Al shell, 200 nm shell segment etched, contacted by NbTiN
+  junction_method: nanowire
+  freq_GHz_min: 4
+  freq_GHz_max: 7.62
+  n_devices: 13
+  notes: Two 12-qubit chips of nanowire transmons. The lettered qubits (C, H, J, K) are on one chip and the numbered ones
+    on the other. Table I lists only working qubits over three cooldowns, two in magnetic shields and one in the
+    solenoid with a copper shield only; a numbered qubit measured in two cooldowns appears twice (labels with "shields"
+    and "solenoid"). Qubits F, G, I, 2, 3, 10 and 11 did not work for fabrication reasons such as a displaced nanowire,
+    and the reason other qubits failed is unknown. The table values are typical, at the sweet spot where marked. Qubit J
+    is the flux-tunable split-junction device of Figs. 1 and 2, and qubit 9 in the solenoid cooldown is the gatemon of
+    Figs. 3, 4 and S4. Cooldown-to-cooldown reproducibility is limited by surface adsorbates on the nanowire junction.
+  sub_devices:
+  - label: C
+    physical: chipA-C
+    attributes: {junction_config: nanowire_junction, packaging: magnetic shields, mode_freq_GHz: 7.08}
+    notes: Single junction. Two qubit frequencies (TLS switching), T2* 10 to 15 us in the comment column.
+  - label: H
+    physical: chipA-H
+    attributes: {junction_config: nanowire_junction, packaging: magnetic shields, mode_freq_GHz: 6.815}
+    notes: Single junction, no gate.
+  - label: J
+    physical: chipA-J
+    attributes: {junction_config: squid, packaging: magnetic shields, mode_freq_GHz: 4.9}
+    notes: Flux-tunable split junction (two nanowire junctions in a SQUID loop), f01 at the flux sweet spot. Figs. 1, 2.
+  - label: K
+    physical: chipA-K
+    attributes: {junction_config: nanowire_junction, packaging: magnetic shields, mode_freq_GHz: 5.68}
+    notes: Single junction, no gate.
+  - label: 1 shields
+    physical: chipB-1
+    attributes: {junction_config: nanowire_junction, packaging: magnetic shields, mode_freq_GHz: 7.62}
+    notes: Gatemon.
+  - label: 4 shields
+    physical: chipB-4
+    attributes: {junction_config: nanowire_junction, packaging: magnetic shields, mode_freq_GHz: 4.48}
+    notes: Single junction, no gate.
+  - label: 5 shields
+    physical: chipB-5
+    attributes: {junction_config: nanowire_junction, packaging: magnetic shields}
+    notes: Gatemon of Fig. S3, f01 given as 5.4 to 5.8 GHz.
+  - label: 6 shields
+    physical: chipB-6
+    attributes: {junction_config: squid, packaging: magnetic shields, mode_freq_GHz: 7.62}
+    notes: Flux tunable, f01 at the sweet spot.
+  - label: 1 solenoid
+    physical: chipB-1
+    attributes: {junction_config: nanowire_junction, packaging: solenoid with copper shield, mode_freq_GHz: 7.06}
+    notes: Gatemon. Angle between field and nanowire 15 degrees.
+  - label: 4 solenoid
+    physical: chipB-4
+    attributes: {junction_config: nanowire_junction, packaging: solenoid with copper shield, mode_freq_GHz: 5.49}
+    notes: Single junction, no gate. Bc 60/59/60 mT, field-to-wire angle 50 degrees.
+  - label: 5 solenoid
+    physical: chipB-5
+    attributes: {junction_config: nanowire_junction, packaging: solenoid with copper shield, mode_freq_GHz: 5.08}
+    notes: Gatemon. Bc 53 mT, field-to-wire angle 60 degrees.
+  - label: 6 solenoid
+    physical: chipB-6
+    attributes: {junction_config: squid, packaging: solenoid with copper shield, mode_freq_GHz: 7.22}
+    notes: Flux tunable. Bc 95/95 mT, field-to-wire angle 5 degrees.
+  - label: 9 solenoid
+    physical: chipB-9
+    attributes: {junction_config: nanowire_junction, packaging: solenoid with copper shield}
+    notes: Gatemon of Figs. 3, 4 and S4, f01 4 to 6.5 GHz over gate voltage. Bc 86/82 mT, field-to-wire angle 10 degrees.
+  qubit:
+    tunability: mixed
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_port: hanger
+    drive_line: through_feedline
+    qubits_per_resonator: 1
+    details: Each qubit has its own readout resonator, and all resonators couple to one common feedline for multiplexed
+      readout; control and readout tones both enter through the feedline (Supplement, Experimental setup). Gatemons have a
+      side gate next to the nanowire, the split-junction devices an on-chip flux-bias line (Fig. 1a), and the ungated
+      single-junction devices neither (sub-device junction_config and notes). The qubit capacitor plates are
+      interdigitated (Fig. S2b). The charge dispersion of the split-junction device is about 200 kHz.
+    data_location: Main text p. 2, Fig. 1(a), Fig. 3(a), Supplement Fig. S2(b) and Experimental setup; circuit fields
+      from Fig. S1 and Fig. S2(b)
+  fabrication:
+    data_location: Main text p. 1-2, Supplement (Fabrication procedure, Image recognition software), Acknowledgments
+    substrate:
+      material: si
+      grade: high resistivity
+    base_film:
+      material: NbTiN
+      vendor_or_tool: Deposited by D. Thoen (Acknowledgments)
+      details: Deposition method, thickness and temperature not stated in this paper (it cites earlier NbTiN reports).
+    patterning:
+      etch: reactive_ion
+      details: Ground plane, waveguides and transmon capacitors defined by reactive-ion etching of the NbTiN film using
+        standard cQED techniques.
+    junction:
+      stack: InAs nanowire core (65 nm) with 30 nm epitaxial Al shell, contacted by NbTiN
+      method: nanowire
+      deposition: sputter
+      ion_clean: true
+      details: Nanowires placed deterministically in each junction area with a nanomanipulator. Software working on optical
+        dark-field images draws the per-qubit etch and contact masks. A 200 nm window of the Al shell is wet etched
+        through a PMMA mask (Transene D, 12 s at 50 C) to form the SNS junction. A gentle in-situ argon plasma removes
+        the Al oxide, then NbTiN contacts to the capacitor plates and side gates are sputtered. Some junctions show Al
+        residue, with no correlation to T1 or T2 echo found.
+    packaging:
+      enclosure: PCB with non-magnetic SMP connectors, in a shielded sample box or a copper box
+      wirebonded: true
+      details: On-chip Al wirebonds suppress slot-line modes. For Figs. 1, 2 and S3 the sample box has two Cryophy layers, a
+        superconducting Al shield and a copper cup coated inside with SiC and Stycast. For the field measurements only a
+        coated copper shield surrounds the copper box, because shields would block the applied field. Non-magnetic brass
+        screws near the sample and solenoid.
+measurements:
+- device: D1
+  quantity: T2E
+  value: 30
+  unit: us
+  statistic: typical
+  labels: [J]
+  data_location: Supplement Table I; main text p. 2 and Fig. 1(c)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 4.9}
+  notes: Split-junction qubit J at the flux sweet spot, where the echo time is limited by T1 (Fig. 1c). Zero field.
+- device: D1
+  quantity: T2R
+  value: 2.2
+  unit: us
+  statistic: single
+  labels: [J]
+  data_location: Fig. 2(a) caption
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Decay time tau_A of one of the two beating Ramsey components, caused by a strongly coupled TLS that switches
+    the qubit frequency by 1.6 MHz. Zero field.
+- device: D1
+  quantity: T2R
+  value: 2.0
+  unit: us
+  statistic: single
+  labels: [J]
+  data_location: Fig. 2(a) caption
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Decay time tau_B of the second beating Ramsey component of the same trace.
+- device: D1
+  quantity: T2R
+  value: 4
+  unit: us
+  statistic: bound
+  qualifier: <
+  labels: [J]
+  data_location: Fig. 1 caption
+  notes: The caption says T2* of the split-junction qubit is typically below 4 us. Because of the TLS switching the paper
+    does not report Ramsey times in Fig. 1.
+- device: D1
+  quantity: T2R
+  value: 10
+  unit: us
+  statistic: min
+  labels: [C]
+  data_location: Supplement Table I, comment column
+  notes: Low end of the stated T2* range of qubit C.
+- device: D1
+  quantity: T2R
+  value: 15
+  unit: us
+  statistic: max
+  labels: [C]
+  data_location: Supplement Table I, comment column
+  notes: High end of the stated T2* range of qubit C.
+- device: D1
+  quantity: Gamma_phi
+  value: 2
+  unit: 1/ms
+  statistic: fit_parameter
+  labels: [J]
+  data_location: Main text p. 2, Fig. 1(c)
+  notes: Flux-independent offset of the echo pure dephasing rate from a quadratic fit against flux sensitivity. The same
+    fit gives a 1/f flux noise amplitude of 13.0 uPhi0 (about ten times that of SIS transmons) and a white flux noise of
+    (60 nPhi0/sqrt(Hz))^2. Zero field.
+- device: D1
+  quantity: Gamma_phi
+  value: 66
+  unit: 1/ms
+  statistic: fit_parameter
+  labels: [9 solenoid]
+  data_location: Main text p. 3, Fig. 3(f)
+  notes: Gate-voltage-noise-independent offset of the echo pure dephasing rate from a linear fit against gate-voltage
+    sensitivity, which also gives a 1/f voltage noise amplitude of 26 uV, above the measured bias-circuit noise floor.
+    The echo to Ramsey time ratio is roughly 8. Zero field.
+- device: D1
+  quantity: Q
+  value: 4.6e+5
+  unit: '1'
+  statistic: fit_parameter
+  labels: [9 solenoid]
+  data_location: Main text p. 4, Fig. 4(c) inset
+  notes: Dielectric quality factor Qd, the only free parameter of a fit of T1 versus frequency with the Purcell limit
+    removed, on the plateau for in-plane fields below 6 mT.
+- device: D1
+  quantity: Q
+  value: 2.7e+5
+  unit: '1'
+  statistic: fit_parameter
+  labels: [9 solenoid]
+  data_location: Main text p. 4, Fig. 4(c) inset
+  notes: Dielectric quality factor Qd on the plateau for in-plane fields above 10 mT. Some resonators show a similar Qi
+    drop between 6 and 10 mT (Fig. S5c).
+- device: D1
+  quantity: g_qr
+  value: 60.8
+  unit: MHz
+  statistic: fit_parameter
+  labels: [9 solenoid]
+  data_location: Fig. 3(d) caption
+  notes: Gatemon-resonator coupling from a dressed-state fit of f01 against the resonator shift. Zero field.
+- device: D1
+  quantity: f_readout
+  value: 6.732
+  unit: GHz
+  statistic: single
+  labels: [9 solenoid]
+  data_location: Fig. 3(b) caption
+  notes: Bare readout resonator frequency of the Fig. 3 gatemon (Table I gives the dressed 6.74 GHz).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: min
+  columns: [label, value]
+  points:
+  - [C, 15]
+  - [H, 7]
+  - [J, 10]
+  - [K, 2.5]
+  - [1 shields, 5]
+  - [4 shields, 7]
+  - [5 shields, 4]
+  - [6 shields, 4]
+  - [5 solenoid, 3]
+  - [6 solenoid, 6]
+  - [9 solenoid, 10]
+  method: table
+  data_location: Supplement Table I (T1 column)
+  notes: Low end of each qubit's typical T1 range. Qubit 1 in the shields cooldown is printed as 5-5. Zero field.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: max
+  columns: [label, value]
+  points:
+  - [C, 20]
+  - [H, 10]
+  - [J, 20]
+  - [K, 3]
+  - [1 shields, 5]
+  - [4 shields, 10]
+  - [5 shields, 7]
+  - [6 shields, 5]
+  - [5 solenoid, 4]
+  - [6 solenoid, 10]
+  - [9 solenoid, 30]
+  method: table
+  data_location: Supplement Table I (T1 column)
+  notes: High end of each qubit's typical T1 range.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: typical
+  columns: [label, value, qualifier]
+  points:
+  - [1 solenoid, 7, '~']
+  - [4 solenoid, 4.5, '~']
+  method: table
+  data_location: Supplement Table I (T1 column)
+  notes: Rows printed as a single approximate value instead of a range.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: min
+  columns: [label, value]
+  points:
+  - [C, 15]
+  - [H, 6]
+  - [K, 1.7]
+  - [5 shields, 1]
+  - [5 solenoid, 2]
+  method: table
+  data_location: Supplement Table I (T2Echo column)
+  notes: Low end of each qubit's typical echo time range.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: max
+  columns: [label, value]
+  points:
+  - [C, 20]
+  - [H, 8]
+  - [K, 2.1]
+  - [5 shields, 2]
+  - [5 solenoid, 3]
+  method: table
+  data_location: Supplement Table I (T2Echo column)
+  notes: High end of each qubit's typical echo time range.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: typical
+  columns: [label, value, qualifier]
+  points:
+  - [J, 30, '']
+  - [1 shields, 1, '~']
+  - [4 shields, 4, '~']
+  - [6 shields, 1, '~']
+  - [1 solenoid, 2, '~']
+  - [4 solenoid, 4, '~']
+  - [6 solenoid, 8, '~']
+  - [9 solenoid, 20, '~']
+  method: table
+  data_location: Supplement Table I (T2Echo column)
+  notes: Rows printed as one value. J, 6 shields, 6 solenoid and 9 solenoid are marked as sweet-spot values.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [C, 6.08]
+  - [H, 6.618]
+  - [J, 6.832]
+  - [K, 6.93]
+  - [1 shields, 6.41]
+  - [4 shields, 6.20]
+  - [5 shields, 6.30]
+  - [6 shields, 6.42]
+  - [1 solenoid, 5.88]
+  - [4 solenoid, 6.21]
+  - [5 solenoid, 6.31]
+  - [6 solenoid, 6.42]
+  - [9 solenoid, 6.74]
+  method: table
+  data_location: Supplement Table I (fR column)
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [C, 7.08]
+  - [H, 6.815]
+  - [J, 4.9]
+  - [K, 5.68]
+  - [1 shields, 7.62]
+  - [4 shields, 4.48]
+  - [6 shields, 7.62]
+  - [1 solenoid, 7.06]
+  - [4 solenoid, 5.49]
+  - [5 solenoid, 5.08]
+  - [6 solenoid, 7.22]
+  method: table
+  data_location: Supplement Table I (f01 column)
+  notes: J and 6 shields are sweet-spot values. Qubit 5 shields (5.4 to 5.8 GHz) and 9 solenoid (4 to 6.5 GHz) are printed
+    as ranges and left out.
+pending_figures:
+- {figure: Fig. 1(c), what: T1 and T2 echo of the split-junction qubit J versus flux offset with the dephasing fit}
+- {figure: Fig. 3(e), what: 'Gatemon T1, T2 echo and T2* versus gate voltage at zero field'}
+- {figure: Fig. 3(f), what: Gatemon echo pure dephasing rate versus gate-voltage sensitivity}
+- {figure: Fig. 4(b), what: Gatemon T1 and T2 echo at the gate sweet spot versus in-plane field up to 70 mT with Purcell, dielectric and quasiparticle limits}
+- {figure: Fig. 4(c), what: Gatemon T1 versus frequency at several in-plane fields, inset Qd versus field}
+- {figure: Fig. 4(e), what: Echo pure dephasing rate at the gate sweet spot and its minimum versus in-plane field}
+- {figure: Fig. 2(b), what: Repeated Ramsey detunings of qubit J over 14 hours (TLS switching)}
+- {figure: Fig. S4(b), what: Gatemon echo dephasing rate versus gate-voltage sensitivity with injected noise}
+- {figure: Fig. S5(c), what: Internal Q of five readout resonators versus in-plane field up to 250 mT at about 3000 photons}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  shielding: [cryoperm, superconducting_shield, ir_shield]
+  data_location: Supplement Fig. S1 and Experimental setup
+  details: Fridge not named. The figure labels the coldest stage 20 mK. The shields listed are those of the zero-field
+    cooldowns (two Cryophy layers, Al shield, SiC/Stycast coated copper cup); the field cooldown used a coated copper
+    shield only and a single-axis compensated solenoid (American Magnetics, 51.6 mA/T, no persistent switch). Drive and
+    readout tones are combined at room temperature into one input line. Three flux lines and three gate-voltage lines are
+    drawn. The text names the gate-line filter Mini-Circuits VLFX 1050 and mentions Calmont coax with a 100 MHz cutoff,
+    while the figure labels the filters VLFX-1350. The input line's room-temperature K&L 8 GHz low-pass and the coupler to
+    a Signal Hound analyzer are drawn above the 300 K line.
+  lines:
+  - role: input
+    label: feedline input
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 8, model: K&L}
+    - {stage: room_temperature, part: directional_coupler, details: Tap to a Signal Hound SA-124B}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Homemade Eccosorb filter}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    label: feedline output
+    parts:
+    - {stage: mxc, part: circulator, count: 2, model: Quinstar}
+    - {stage: 4K, part: hemt, gain_dB: 40, model: LNF LNC4_8A, details: Superconducting coax from the mixing chamber}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier, gain_dB: 30, model: MITEQ AFS3 10-ULN}
+    - {stage: room_temperature, part: amplifier, gain_dB: 30, model: MITEQ AFS3 35-ULN}
+  - role: flux
+    label: flux bias
+    count: 3
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLFX-1350}
+    - {stage: mxc, part: ir_filter, details: Homemade Eccosorb filter}
+  - role: other
+    label: voltage bias (gates)
+    count: 3
+    details: Bias DAC with a x5 amplifier, Calmont coax down to the mixing chamber.
+    parts:
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLFX-1350}
+    - {stage: mxc, part: ir_filter, details: Homemade Eccosorb filter}

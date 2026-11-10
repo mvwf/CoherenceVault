@@ -1,0 +1,148 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: cottet2020electron
+institution: University of Maryland
+key_variable: Cavityless readout of a fluxonium in a waveguide by conditional fluorescence on the 0-3 cycling transition
+  (electron shelving)
+curation:
+  source_read: Openly licensed (CC BY 4.0) published version, Nat. Commun. 12, 6383 (2021), PDF from nature.com (sha256
+    7ee74431, 6 pages) and its Supplementary Information PDF (sha256 7d845885, 10 pages), downloaded to work/w2/cottet_vor; arXiv
+    v1 (sha256 9ed44cd9, no supplement) read first and agrees on every stored number
+  source_version: VoR
+  tier: B
+  curated_by: Claude (intake labs2 batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D
+  freq_GHz_min: 1.152
+  freq_GHz_max: 1.152
+  n_devices: 1
+  notes: One fluxonium (weak junction, junction-array inductance, bow-tie antenna capacitor) in a rectangular waveguide
+    enclosure with a single broadband coaxial-to-waveguide port, no cavity mode in 0 to 8 GHz. Operated at half flux
+    quantum, where the qubit (0-1) is at 1.152 GHz and the bright 0-3 transition at 6.544 GHz radiates into the port with
+    1/Gamma = 91 ns (Gamma/2pi = 1.74 MHz), while the port coupling is strongly suppressed at the qubit frequency. Readout
+    by homodyne detection of fluorescence on 0-3, which happens only if the qubit is in 0. Fluorescence lasts tau_cyc = 9.6 us
+    (about 105 cycles) before population leaks to 1 and 2. A model with a dielectric quality factor of 5e5, x_qp = 1e-6 and an
+    extra factor 2.5 on the 3-2 decay fits the transients; it predicts a qubit T1 of 38 us against the measured 52 us
+    (Supplementary Table 1, model values, not stored). The authors attribute T1 to dielectric loss in the antenna capacitance
+    and the extra dephasing to thermal photons at the readout frequency. The 0-2 transition (3.88 GHz, driven at
+    phi_ext/2pi = 0.507) has a Ramsey time of 1.6 us (Supplementary Note 5). Fabrication is not described beyond the device
+    images.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    capacitor_geometry: 3d_antenna
+    readout: other
+    readout_resonator: none
+    readout_port: reflection
+    drive_line: cavity_port
+    flux_bias: global_coil
+    regime: Fluxonium at half flux quantum, qubit 1.152 GHz, readout on the dipole-allowed 0-3 transition
+    details: Weak junction connected to a capacitive bow-tie antenna, shunted by an array of larger junctions. The chip sits in
+      a rectangular enclosure whose single port is a coaxial-to-waveguide adapter. Qubit, 0-2 and readout tones are combined at
+      room temperature and enter through the same port, and the reflected fluorescence goes out through it. A superconducting
+      coil sets the flux.
+    data_location: Main text (Fig. 1a,c,d), Supplementary Note 1 and Supplementary Fig. 1
+measurements:
+- device: D1
+  quantity: T1
+  value: 52
+  unit: us
+  statistic: single
+  data_location: Main text, Fig. 2c caption
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 1.152}
+  notes: Exponential decay after a 0-1 swap, read out by conditional fluorescence. The abstract says coherence exceeds 50 us.
+- device: D1
+  quantity: T2E
+  value: 52
+  unit: us
+  statistic: single
+  data_location: Main text, Fig. 2c caption
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 1.152}
+  notes: Spin-echo decay, exponential. Equal to T1 by coincidence, as the paper notes.
+- device: D1
+  quantity: F1Q
+  value: 99.42
+  unit: percent
+  statistic: mean
+  uncertainty: 0.02
+  data_location: Supplementary Note 3, Supplementary Fig. 3
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Average pulse fidelity from randomized benchmarking (Clifford error divided by 1.875 pulses per Clifford), printed as
+    0.9942 +/- 0.0002. Pulses are 374 ns long, slow because the port is strongly undercoupled at the qubit frequency.
+- device: D1
+  quantity: T_eff
+  value: 45
+  unit: mK
+  statistic: single
+  uncertainty: 5
+  data_location: Main text (thermal calibration over 5 days)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Effective temperature from an average equilibrium ground-state population of 0.76 +/- 0.03, repeated over 5 days.
+- device: D1
+  quantity: f01
+  value: 1.152
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 1 to 2
+  conditions: {flux_Phi0: 0.5}
+- device: D1
+  quantity: EC
+  value: 1.2
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplementary Note 2
+  notes: From a fit of the spectrum against flux (Supplementary Fig. 2), printed as 2 pi x 1.2 GHz.
+- device: D1
+  quantity: EL
+  value: 0.62
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplementary Note 2
+  notes: Printed as 2 pi x 0.62 GHz. The Hamiltonian in the supplement writes the inductive term as EL phi^2 (no factor 1/2),
+    check the convention before comparing.
+- device: D1
+  quantity: EJ
+  value: 2.0
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplementary Note 2
+  notes: Printed as 2 pi x 2.0 GHz.
+pending_figures:
+- {figure: Fig. 1d, what: Measured port coupling against frequency with calculated transition dipoles}
+- {figure: Fig. 2c, what: 'Rabi, T1 and spin-echo traces with the 52 us fits'}
+- {figure: Fig. 3, what: Population transients during fluorescence readout and after a 0-2 swap with the optical pumping model}
+- {figure: Supplementary Fig. 2, what: Fluxonium transition frequencies against flux}
+- {figure: Supplementary Fig. 3, what: Randomized benchmarking decay}
+- {figure: Supplementary Fig. 5, what: '0-1 and 0-2 Rabi oscillations, 0-2 Ramsey decay'}
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [cryoperm, ir_shield]
+  data_location: Supplementary Note 1, Supplementary Fig. 1b
+  details: Stages are taken from the plate labels of Supplementary Fig. 1b (50K, 3K, 800mK, 100mK, 20mK), while the text puts
+    the three 20 dB attenuators at 4 K, 100 mK and 10 mK; the 3K plate is stored as 4K and 20mK as mxc. The 10 mK space has a
+    radiation shield and the device sits in one layer of cylindrical Cryoperm. A superconducting coil biases the flux. The
+    input reaches the sample port through a directional coupler that also routes the reflected signal to the output chain.
+    The last input attenuator is home-made (cold attenuator). Room-temperature heterodyne setup with three Rohde and Schwarz
+    sources, a Tektronix AWG and an Alazar digitizer (Supplementary Fig. 1a).
+  lines:
+  - role: input
+    label: Input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: K&L}
+    - {stage: mxc, part: attenuator, dB: 20, details: Home-made cold attenuator}
+    - {stage: mxc, part: directional_coupler}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: directional_coupler}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: K&L}
+    - {stage: mxc, part: isolator, count: 2, details: 4 to 12 GHz}
+    - {stage: 4K, part: hemt}

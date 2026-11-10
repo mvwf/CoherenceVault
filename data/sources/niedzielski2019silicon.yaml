@@ -1,0 +1,144 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: niedzielski2019silicon
+institution: MIT Lincoln Laboratory
+key_variable: Si hard-stop spacer posts etched into the qubit wafer for bump-bonded 3D integration
+curation:
+  source_read: arXiv v1 full text (arxiv_1907.12882v1.pdf, sha256 3a36172f)
+  source_version: arXiv:1907.12882v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: Si, ICP-etched surface
+  n_devices: 15
+  notes: Al resonators made on top of the Si surface left by the spacer-post etch (RMS roughness 0.3 nm against 0.15 nm
+    for the factory polish). The paper gives only the average Qi and cites Calusine et al. 2018 for the measurement.
+  resonator:
+    kind: cpw_unspecified
+    data_location: Section II
+  fabrication:
+    data_location: Section II
+    substrate:
+      material: si
+      wafer_diameter_mm: 50
+      preparation: [other]
+      details: Factory-polished 50 mm Si wafer. Posts masked with 10 um NR9-8000 negative resist on HMDS, then the bulk
+        etched several microns by Cl2/BCl3 ICP (20 and 3 sccm, 1.5 Pa, 50 W bias, 300 W ICP, 50 C, 170 nm/min, 2 to 4 um
+        demonstrated).
+    base_film:
+      material: Al
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: Si, factory polished
+  notes: Reference sample on an unetched, factory-polished Si surface.
+  resonator:
+    kind: cpw_unspecified
+    data_location: Section II
+  fabrication:
+    data_location: Section II
+    substrate:
+      material: si
+      details: Factory-polished surface, not etched.
+    base_film:
+      material: Al
+- id: D3
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  substrate: Si, ICP-etched surface with spacer posts
+  junction_stack: Al/AlOx/Al
+  notes: Al C-shunt flux qubits on 5 x 5 mm chips with four corner spacer posts (100 x 100 um, 700 um from each corner)
+    and on some chips a fifth post 350 to 1500 um from the qubit loop. Coherence showed no discernible difference
+    between no posts, four posts and a fifth post at 350 um. Only one representative measurement is given (Fig. 7, four
+    corner posts).
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    details: Capacitively shunted flux qubit of the group's design (ref. 6, Yan et al. 2016). Circuit details are not
+      given here.
+    data_location: Sections III and IV
+  fabrication:
+    data_location: Sections II and III
+    substrate:
+      material: si
+      wafer_diameter_mm: 50
+      preparation: [other]
+      details: Spacer posts etched into the factory-polished wafer by Cl2/BCl3 ICP before the qubit process (see D1).
+        Average post height 3.13 um for a 3 um target, uniformity 2.4 percent, chip tilt 11 +/- 7 urad over hundreds of
+        chips.
+    base_film:
+      material: Al
+      details: High-Qi Al patterned into control and readout circuitry and the capacitive shunts. Post tops were protected
+        with thicker resist or cleaned of residual metal with Transene Al etchant Type A at each step.
+    junction:
+      stack: Al/AlOx/Al
+      details: Junctions made by the process of ref. 6 (Yan et al. 2016), followed by air-bridge crossovers,
+        under-bump metallization and In bumps.
+    packaging:
+      details: Qubit chips with posts were also bump bonded to an interposer to check the spacing, and a 2704-bump daisy
+        chain carried more than 10 mA. Whether the measured qubit was bonded is not stated.
+- id: D4
+  type: josephson_junction
+  base_metal: Al
+  substrate: Si, ICP-etched surface with spacer posts
+  junction_stack: Al/AlOx/Al
+  n_devices: 85
+  notes: Test block of 85 nominally identical 200 x 200 nm2 junctions around a spacer post, on two samples with a post and
+    a control without. Room-temperature four-point resistance shows no dependence on distance from the post and 2 to 3
+    percent cross-wafer variation (Fig. 6, normalized). Not stored as Rn_RSD because the text gives a cross-wafer
+    variation, not a relative standard deviation.
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 800000
+  unit: '1'
+  statistic: mean
+  n: 15
+  data_location: Section II
+  notes: Average internal Q at single-photon power of 15 Al resonators on the etched Si surface.
+- device: D2
+  quantity: Qi_SP
+  value: 825000
+  unit: '1'
+  statistic: reported
+  data_location: Section II
+  notes: Reference sample on the factory-polished surface, single-photon power.
+- device: D3
+  quantity: T1
+  value: 45
+  unit: us
+  statistic: single
+  data_location: Section IV, Fig. 7
+  notes: Representative qubit with four corner posts.
+- device: D3
+  quantity: T2E
+  value: 55
+  unit: us
+  statistic: single
+  data_location: Section IV, Fig. 7
+  notes: Hahn echo of the same representative qubit.
+- device: D3
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract
+  notes: The abstract states T1 and T2 echo above 40 us with posts as near as 350 um to the qubit.
+- device: D3
+  quantity: T2E
+  value: 40
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Abstract
+pending_figures:
+- {figure: Fig. 6, what: Normalized room-temperature resistance of 85 junctions versus distance from a spacer post}
+- {figure: Fig. 7, what: T1 and Hahn-echo decay traces of a representative qubit with four corner posts}

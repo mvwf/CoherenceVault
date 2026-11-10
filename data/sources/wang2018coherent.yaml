@@ -1,0 +1,151 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wang2018coherent
+institution: MIT Research Laboratory of Electronics, MIT Department of Physics and MIT Lincoln Laboratory
+key_variable: Gate-tunable transmon with an hBN-encapsulated graphene Josephson junction
+curation:
+  source_read: arXiv v2 full text, Methods and Supplementary Information (arxiv_1809.05215v2.pdf, sha256 c86fbab8), Fig. 3
+    and Supplementary Fig. 3 rendered
+  source_version: arXiv:1809.05215v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: gatemon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  junction_stack: Ti/Al - hBN-encapsulated monolayer graphene - Ti/Al (S-G-S)
+  freq_GHz_min: 6
+  freq_GHz_max: 12
+  n_devices: 1
+  notes: Qubit 1 of the chip, on which all main-text data were taken. The second qubit on the same resonator had its
+    backgate held at 5 V. Supplementary Figs. 1 to 3 show spectroscopy of six more devices and Rabi and Ramsey data of
+    one of them, with T1 and T2* said to be of the same order as the main device but no numbers given. The charge
+    neutrality point is near -2.52 V. A Fabry-Perot cavity length of about 110 nm is extracted from the P-doped
+    oscillations. The authors attribute much of the relaxation to capacitive coupling of the shunt capacitor to the
+    backgate.
+  qubit:
+    tunability: gate_tunable
+    junction_config: other
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    ground_connection: grounded
+    qubits_per_resonator: 2
+    details: The nonlinear element is a superconductor-graphene-superconductor junction (hBN/graphene/hBN on an aluminium
+      backgate) with one-dimensional edge contacts. The junction electrodes connect to the ground plane and to the
+      shunting capacitor, whose corner is cut out to hold the van der Waals stack. Two qubits couple capacitively at
+      opposite ends of one half-wave CPW resonator used for readout and control, read out in transmission. The backgate
+      voltage comes through low-pass filtered DC lines. EC/h is 100 MHz from an electromagnetic simulation.
+    data_location: Main text (pp. 3-4), Methods, Fig. 1a,c,d
+  fabrication:
+    data_location: Main text (p. 4) and Methods
+    substrate:
+      material: si
+      grade: high resistivity
+    base_film:
+      material: Al
+      details: High-quality aluminium patterned into the CPW, shunting capacitors, DC bias lines and ground plane, made at
+        MIT Lincoln Laboratory per the acknowledgements and contributions. Deposition not described.
+    junction:
+      stack: Ti/Al contacts to hBN-encapsulated monolayer graphene
+      method: other
+      lithography: ebeam
+      deposition: thermal_evaporation
+      ion_clean: true
+      bandage: true
+      details: hBN/graphene/hBN stack assembled by dry polymer pick-up and transfer, annealed at about 350 C in vacuum or
+        forming gas, then transferred onto an aluminium backgate on the qubit chip. Leads defined by e-beam lithography
+        and reactive ion etching of the stack for edge contact, then thermally evaporated Ti (7 nm) and Al (120 nm). A
+        second lithography step with in-situ ion milling and 250 nm e-beam evaporated Al bridges the electrodes to the
+        ground plane and shunting capacitors.
+measurements:
+- device: D1
+  quantity: T1
+  value: 36
+  unit: ns
+  statistic: single
+  qualifier: '~'
+  data_location: Main text (p. 7), Fig. 3b
+  notes: Single exponential fit at Vg = -2.52 V, the charge neutrality point.
+- device: D1
+  quantity: T1
+  value: 12
+  unit: ns
+  statistic: min
+  data_location: Main text (p. 7), Fig. 3c
+  notes: Low end of T1 measured at different gate voltages.
+- device: D1
+  quantity: T1
+  value: 36
+  unit: ns
+  statistic: max
+  data_location: Main text (p. 7), Fig. 3c
+  notes: High end of T1 measured at different gate voltages.
+- device: D1
+  quantity: T2R
+  value: 55
+  unit: ns
+  statistic: single
+  qualifier: '~'
+  data_location: Main text (p. 7), Fig. 4a
+  notes: Ramsey decay envelope at finite detuning, Vg = -2.5 V. The authors note it is close to twice T1 at the same
+    gate voltage.
+- device: D1
+  quantity: EC
+  value: 100
+  unit: MHz
+  statistic: reported
+  data_location: Main text (p. 4)
+  notes: From an electromagnetic simulation of the shunting capacitor.
+- device: D1
+  quantity: f_readout
+  value: 7.34
+  unit: GHz
+  statistic: reported
+  data_location: Main text (p. 4), Fig. 2a
+  notes: Bare resonator frequency.
+- device: D1
+  quantity: f01
+  value: 8.811
+  unit: GHz
+  statistic: single
+  data_location: Main text (p. 6), Fig. 3a
+  notes: Qubit frequency at Vg = -4.38 V where the Rabi data were taken.
+- device: D1
+  quantity: f01
+  value: 6
+  unit: GHz
+  statistic: min
+  data_location: Main text (p. 5), Fig. 2b
+  notes: Low end of the gate tuning range.
+- device: D1
+  quantity: f01
+  value: 12
+  unit: GHz
+  statistic: max
+  data_location: Main text (p. 5), Fig. 2b
+  notes: High end of the gate tuning range.
+- device: D1
+  quantity: Ic
+  value: 90
+  unit: nA
+  statistic: min
+  data_location: Main text (p. 5)
+  notes: The authors estimate the junction critical current from the qubit frequency with EC/h = 100 MHz, giving 90 to
+    360 nA over the gate range. An estimate, not a direct measurement.
+- device: D1
+  quantity: Ic
+  value: 360
+  unit: nA
+  statistic: max
+  data_location: Main text (p. 5)
+  notes: Upper end of the authors' estimate.
+pending_figures:
+- {figure: Fig. 3c, what: T1 of the graphene qubit and its frequency versus gate voltage}
+- {figure: Fig. 2b, what: Qubit frequency versus gate voltage across the charge neutrality point}
+- {figure: Supplementary Fig. 1-2, what: Resonator and qubit spectra versus gate voltage of six additional devices}

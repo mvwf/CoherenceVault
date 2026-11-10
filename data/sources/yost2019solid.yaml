@@ -1,0 +1,340 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: yost2019solid
+institution: MIT Lincoln Laboratory and MIT Research Laboratory of Electronics
+key_variable: TiN-lined through-silicon vias in the interposer; qubits on a bump-bonded qubit chip vs qubits made on the TSV interposer
+curation:
+  source_read: arXiv v3 full text and Methods (arxiv_1912.10942v3.pdf, sha256 e5fe5798), Table I read from the text layer
+  source_version: arXiv:1912.10942v3
+  tier: B
+  curated_by: Claude (intake labs2 batch 5)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D flip-chip
+  base_metal: Al
+  substrate: high-resistivity Si (>10 kOhm cm), 50 mm
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 3.671
+  freq_GHz_max: 4.189
+  n_devices: 5
+  notes: CSFQs for annealing applications on a separate qubit chip bump bonded to the TSV interposer (2-stack). Flux bias
+    lines and readout resonators on the interposer pass through TSV transitions, and devices testing the flux line and
+    the resonator were made and measured separately. Qubit e is the TSV-resonator device of Figs. 2d-e and 3. Separation
+    infidelity 2.1e-5 of its single-shot readout (2.5 us integration) is not an assignment error, so it stays here. The
+    flux line couples with mutual inductance 0.4 pH and tunes the qubit over a flux quantum with about 5 mA.
+  sub_devices:
+  - {label: a, attributes: {mode_freq_GHz: 4.189}}
+  - {label: b, attributes: {mode_freq_GHz: 4.091}}
+  - {label: c, attributes: {mode_freq_GHz: 3.671}}
+  - {label: d, attributes: {mode_freq_GHz: 3.698}}
+  - {label: e, attributes: {mode_freq_GHz: 3.718}}
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    flux_bias: on_chip_line
+    details: Capacitively shunted flux qubits on the qubit chip. The quarter-wave readout resonator and the flux bias line
+      are on the interposer and couple across the 3 um gap, capacitively and inductively. In the TSV-resonator device the
+      first half of the resonator is on the bottom of the interposer and passes to the top through a microwave TSV
+      transition. Qubits biased at the flux-insensitive point between 2 and 5 GHz, resonators between 7 and 8 GHz.
+    data_location: Results (Qubit control and readout through interposer chip), Fig. 2, Methods (Measurement)
+  fabrication:
+    data_location: Methods (Qubit chip fabrication, Flip-chip integration)
+    substrate:
+      material: si
+      grade: high resistivity
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 50
+      details: Silicon hard-stop spacers are etched into the qubit chip (ref. 13).
+    base_film:
+      material: Al
+    patterning:
+      etch: other
+      details: Subtractive etching of aluminum for shunt capacitors, ground planes and on-chip circuitry.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      ion_clean: true
+      details: In-situ ion mill of the patterned Al surface to remove native oxide, then qubit loops and junctions by
+        double-angle shadow evaporation through Dolan bridges. Further details in refs. 12 and 29.
+    packaging:
+      enclosure: Copper package
+      enclosure_material: cu
+      wirebonded: true
+      details: Ti/Pt/Au under-bump metal and indium bumps 15 um in diameter and 5 to 15 um tall, bonded by
+        thermocompression at 105 C with lateral accuracy below 1 um and 3 um vertical spacing. Bumps only join the ground
+        planes. The interposer sits on a silicon support ring in the copper package, with aluminum wirebonds.
+- id: D2
+  type: flux_qubit
+  architecture: 2D, qubits made on the TSV interposer
+  base_metal: TiN
+  substrate: high-resistivity Si interposer with TiN-lined TSVs
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 2.483
+  freq_GHz_max: 3.788
+  n_devices: 4
+  notes: CSFQs fabricated directly on the top surface of the TSV-integrated interposer after TSV processing, with
+    TSV-integrated flux lines. The paper says these T1 are consistent with similar qubits on unprocessed silicon.
+  sub_devices:
+  - {label: f, attributes: {mode_freq_GHz: 3.359}}
+  - {label: g, attributes: {mode_freq_GHz: 2.483}}
+  - {label: h, attributes: {mode_freq_GHz: 3.788}}
+  - {label: i, attributes: {mode_freq_GHz: 2.576}}
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    n_loop_junctions: 3
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    flux_bias: on_chip_line
+    details: Three junctions form the CSFQ loop (Fig. 4c). Readout resonators of these qubits share a common feedline. The
+      flux bias line reaches the qubit through a TSV transition.
+    data_location: Fig. 4a-c and caption, Methods (Measurement)
+  fabrication:
+    data_location: Methods (TSV-integrated interposer fabrication), Fig. 3a
+    facility: MIT Lincoln Laboratory 200 mm fabrication line
+    substrate:
+      material: si
+      grade: high resistivity
+      thickness_um: 725
+      wafer_diameter_mm: 200
+      details: Blind TSVs more than 200 um deep with sidewall slope above 89 degrees etched by a Bosch process into 725 um
+        wafers. The wafer is then bonded to a temporary carrier with Brewer adhesive and thinned by grinding and CMP to
+        reveal the vias. Fig. 3a draws the interposer 200 um thick.
+    base_film:
+      material: TiN
+      deposition: other
+      details: Bottom side and via walls coated with TiN by an optimized CVD process and patterned with thick resist and
+        plasma etch. After thinning, TiN on the top surface by physical vapor deposition, then interconnects, bias lines,
+        resonators and qubit capacitors are subtractively etched.
+    patterning:
+      etch: other
+      details: Subtractive plasma etching of TiN.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      details: Double-angle shadow evaporation through an e-beam defined Dolan bridge. More details promised in a later
+        paper by Mallek and Yost.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: BlueFors XLD-1000
+  base_temperature_mK: 12
+  data_location: Methods (Measurement)
+  details: The wiring is not drawn. The text names only a high-efficiency travelling-wave parametric amplifier on the
+    measurement chain.
+  lines:
+  - role: output
+    label: Measurement chain
+    parts:
+    - {stage: not_stated, part: twpa}
+measurements:
+- device: D1
+  quantity: T1
+  value: 10
+  unit: us
+  statistic: mean
+  n: 5
+  data_location: Results (Qubit control and readout through interposer chip), Table I
+  notes: Mean lifetime across the 2-stack devices as stated in the text. The Table I values (10, 9.1, 10, 9, 9 us) are
+    rounded and their mean is a little lower, so the 5 percent consistency check may warn.
+- device: D2
+  quantity: T1
+  value: 12.5
+  unit: us
+  statistic: mean
+  n: 4
+  data_location: Results (Integration of qubits on TSV interposer surfaces), Fig. 4e
+  notes: Mean over the histogram of 100 T1 measurements per qubit over about two hours for four interposer qubits. The
+    Table I values for f to i give a higher average (18 us for f), so this stated mean may not come from the same runs,
+    reviewer check.
+- device: D1
+  quantity: P_excited
+  value: 3.3
+  unit: percent
+  statistic: single
+  labels: [e]
+  data_location: Results (Qubit thermalization in multi-chip architectures), Fig. 3b
+  conditions: {freq_GHz: 3.718}
+  notes: Passively prepared thermal state, 21,000 single shots, 2.3 mA DC on the flux line.
+- device: D1
+  quantity: T_eff
+  value: 52.5
+  unit: mK
+  statistic: single
+  labels: [e]
+  data_location: Results (Qubit thermalization in multi-chip architectures), Fig. 3b
+  conditions: {freq_GHz: 3.718}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [a, 4.189]
+  - [b, 4.091]
+  - [c, 3.671]
+  - [d, 3.698]
+  - [e, 3.718]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [a, 7.165]
+  - [b, 7.229]
+  - [c, 7.259]
+  - [d, 7.362]
+  - [e, 5.281]
+  method: table
+  data_location: Table I
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [a, 10, 3]
+  - [b, 9.1, 0.8]
+  - [c, 10, 3]
+  - [d, 9, 3]
+  - [e, 9, 2]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Errors are the standard deviation of repeated measurements over several hours.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [b, 7.7, 0.6]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Only qubit b was measured (n/m for the others). Qubit b was tuned for best phase coherence.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [b, 8.5, 0.6]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [f, 3.359]
+  - [g, 2.483]
+  - [h, 3.788]
+  - [i, 2.576]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [f, 7.324]
+  - [g, 7.395]
+  - [h, 7.469]
+  - [i, 7.658]
+  method: table
+  data_location: Table I
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [f, 18, 1]
+  - [g, 12.6, 0.5]
+  - [h, 13.8, 0.5]
+  - [i, 11.8, 0.7]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Errors are the standard deviation of repeated measurements over several hours.
+- id: S9
+  device: D2
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [f, 19, 2]
+  - [g, 1.7, 0.2]
+  - [h, 2.6, 0.3]
+  - [i, 3.0, 0.4]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: The caption says T2 values come mostly from rough calibration scans and underestimate the coherence, except
+    qubit f, which was tuned for best phase coherence.
+- id: S10
+  device: D2
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [f, 27, 2]
+  - [g, 1.6, 0.2]
+  - [h, 3.3, 0.5]
+  - [i, 4.0, 0.6]
+  method: table
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Same caveat as S9, only qubit f was tuned.
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: Data supporting the findings, from the authors on reasonable request with sponsor permission.
+  data_location: Data availability statement
+- id: R2
+  kind: analysis_code
+  availability: on_request
+  description: Data processing code, from the authors on reasonable request with sponsor permission.
+  data_location: Code availability statement
+pending_figures:
+- {figure: Fig. 4e, what: Histogram of T1 for four qubits on the interposer (100 measurements each over about two hours)}
+- {figure: Fig. 2c, what: Readout resonator spectroscopy versus TSV flux-line bias current showing avoided crossings}

@@ -1,0 +1,266 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: noguchi2020fast
+institution: The University of Tokyo and RIKEN
+key_variable: Parametric two-qubit gates through the second-order nonlinearity of a flux-biased SNAIL (cubic) transmon, static ZZ cancelled by a CW drive
+curation:
+  source_read: arXiv v2 full text and supplementary material (2005.02630v2.pdf, sha256 8d5a5a8c), Fig. 1, Fig. 2 and Fig. S1 rendered
+  source_version: arXiv:2005.02630v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 3.633
+  freq_GHz_max: 4.479
+  n_devices: 2
+  notes: Two capacitively coupled qubits with separate readout resonators. C is the cubic transmon, a capacitively shunted
+    SNAIL (one small junction in parallel with two large junctions in a loop) biased at 0.34 flux quanta, where its cubic
+    nonlinearity is estimated at -195 MHz. T is a single-junction transmon. The bare coupling is 75 MHz, the estimated
+    effective parity-violating coupling -14 MHz and the parametric drive coefficient 0.022. Sideband Rabi frequencies reach
+    30 MHz (Supplement). A CW drive 84 MHz from the swap sideband cancels the static ZZ at about 10 nW. All gates are 50 ns.
+    The echo did not change the transmon T2. Fits with the single-phase model give EC 0.21 GHz, EJ0 84 GHz and junction
+    ratios k1 0.070, k2 = k3 0.20 for the cubic transmon (Table S1, the full-circuit model needs EC 0.18 GHz and EJ0 103 GHz).
+    The abstract quotes two-qubit gate fidelities of 0.967, 0.951 and 0.956 for CZ, iSWAP and SWAP, which differ from the
+    values in the main text stored here.
+  sub_devices:
+  - label: C
+    attributes: {junction_config: other}
+    notes: Cubic transmon (capacitively shunted SNAIL)
+  - label: T
+    attributes: {junction_config: single_junction}
+    notes: Conventional transmon
+  qubit:
+    tunability: mixed
+    ground_connection: grounded
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: global_coil
+    coupler: direct_capacitive
+    details: Each qubit is a capacitor and junction element to ground with its own meandered readout resonator, each resonator
+      measured in reflection through its own circulator on a shared readout chain (Fig. S1a). Drive ports A and B reach the two
+      qubits through capacitively coupled lines. Only the SNAIL loop of the cubic transmon is flux biased, by an external
+      superconducting coil. Air bridges cross the resonators and lines.
+    data_location: Fig. 1a,b, Fig. S1a, Supplement (measurement setup) (circuit fields)
+  fabrication:
+    data_location: Fig. 1a caption, acknowledgements
+    base_film:
+      material: Nb
+    junction:
+      stack: Al/AlOx/Al
+      deposition: other
+      details: Junctions evaporated together with Al electrodes on the Nb circuit. No further process is given.
+    packaging:
+      details: External superconducting coil for the SNAIL flux. A TWPA provided by W. Oliver is used for readout.
+measurements:
+- device: D1
+  quantity: T2E
+  value: 1.5
+  unit: us
+  statistic: single
+  labels: [C]
+  data_location: Main text
+  conditions: {flux_Phi0: 0.34}
+- device: D1
+  quantity: g_qq
+  value: 75
+  unit: MHz
+  statistic: fit_parameter
+  labels: [C, T]
+  data_location: Main text
+  notes: Bare capacitive coupling g0 between the cubic transmon and the transmon, from spectroscopy.
+- device: D1
+  quantity: zz
+  value: 5
+  unit: MHz
+  statistic: single
+  labels: [C, T]
+  data_location: Main text, Fig. 2
+  notes: Static ZZ without the CW drive, the difference of the gg-ge and eg-ee transition frequencies. The CW drive brings it to
+    zero at about 10 nW.
+- device: D1
+  quantity: F2Q
+  value: 95.0
+  unit: percent
+  uncertainty: 0.1
+  statistic: mean
+  labels: [C, T]
+  data_location: Main text, Fig. 4
+  notes: Average fidelity of the two-qubit Clifford gates by standard RB, 50 ns gates. Given as 0.950 +- 0.001.
+- device: D1
+  quantity: F2Q
+  value: 97.1
+  unit: percent
+  uncertainty: 0.2
+  statistic: single
+  labels: [C, T]
+  data_location: Main text, Fig. 4a
+  notes: CZ gate by interleaved RB, 50 ns. Given as 0.971 +- 0.002 (the abstract says 0.967).
+- device: D1
+  quantity: F2Q
+  value: 95.8
+  unit: percent
+  uncertainty: 0.1
+  statistic: single
+  labels: [C, T]
+  data_location: Main text, Fig. 4b
+  notes: iSWAP gate by interleaved RB, 50 ns. Given as 0.958 +- 0.001 (the abstract says 0.951).
+- device: D1
+  quantity: F2Q
+  value: 96.2
+  unit: percent
+  uncertainty: 0.1
+  statistic: single
+  labels: [C, T]
+  data_location: Main text, Fig. 4c
+  notes: SWAP gate by interleaved RB, 50 ns. Given as 0.962 +- 0.001 (the abstract says 0.956).
+- device: D1
+  quantity: EC
+  value: 0.21
+  unit: GHz
+  statistic: fit_parameter
+  labels: [C]
+  data_location: Supplement Table S1
+  notes: Charging energy of the cubic transmon shunt from the single-phase model fit (0.18 GHz in the adjusted full-circuit model).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [[C, 3.9], [T, 4.0]]
+  method: text
+  data_location: Main text
+  conditions: {flux_Phi0: 0.34}
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points: [[C, 0.6], [T, 2.3]]
+  method: text
+  data_location: Main text
+  conditions: {flux_Phi0: 0.34}
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[C, 3.633], [T, 4.479]]
+  method: text
+  data_location: Main text
+  conditions: {flux_Phi0: 0.34}
+  notes: Dressed eigenmode frequencies at the operating flux.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points: [[C, -132], [T, -168]]
+  method: text
+  data_location: Main text
+  conditions: {flux_Phi0: 0.34}
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[C, 6.767], [T, 6.509]]
+  method: text
+  data_location: Supplement (measurement setup)
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points: [[C, 0.8], [T, 1.0]]
+  method: text
+  data_location: Supplement (measurement setup)
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: F1Q
+  unit: percent
+  statistic: mean
+  columns: [label, value, err]
+  points: [[C, 96.3, 0.1], [T, 97.7, 0.1]]
+  method: text
+  data_location: Supplement (randomized benchmarking), Fig. S8
+  notes: Average single-qubit gate fidelity by standard RB with the CW drive on, Gaussian pulses of 18.6 ns FWHM in 50 ns
+    slots. Given as 0.963 and 0.977 +- 0.001.
+setups:
+- id: W1
+  devices: [D1]
+  data_location: Supplement (measurement setup), Fig. S1a
+  details: The figure draws plates at 300 K, 4 K and 0.06 K. Parts on the 0.06 K plate and below are stored at mxc. The
+    attenuators of lines A to D on the 4 K and 0.06 K plates are drawn as one row each, with 16 dB and 26 dB printed beside
+    line D only, so dB is stored on line D and left out on A, B and C. Each readout resonator is measured in reflection
+    through its own circulator, with a bandpass and a lowpass filter in its branch. The TWPA is pumped through line D and a
+    directional coupler. Parts drawn between the 4 K and 300 K lines are stored at 4K, except the 1 dB element whose stage is
+    not clear.
+  lines:
+  - role: drive
+    label: A
+    details: Drive port of the transmon side of the coupled-qubit line.
+    parts:
+    - {stage: 4K, part: attenuator}
+    - {stage: mxc, part: attenuator}
+    - {stage: mxc, part: lowpass_filter}
+  - role: drive
+    label: B
+    parts:
+    - {stage: 4K, part: attenuator}
+    - {stage: mxc, part: attenuator}
+    - {stage: mxc, part: lowpass_filter}
+  - role: readout_input
+    label: C
+    parts:
+    - {stage: 4K, part: attenuator}
+    - {stage: mxc, part: attenuator}
+    - {stage: mxc, part: attenuator, dB: 13}
+    - {stage: mxc, part: circulator, count: 2, details: one per readout resonator}
+  - role: output
+    label: E
+    parts:
+    - {stage: mxc, part: bandpass_filter, details: in each resonator branch}
+    - {stage: mxc, part: lowpass_filter, details: in each resonator branch}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler, details: injects the TWPA pump from line D}
+    - {stage: mxc, part: twpa}
+    - {stage: 4K, part: isolator, count: 2}
+    - {stage: 4K, part: amplifier, details: cryogenic low-noise amplifier}
+    - {stage: not_stated, part: attenuator, dB: 1}
+    - {stage: room_temperature, part: amplifier}
+  - role: pump
+    label: D
+    parts:
+    - {stage: 4K, part: attenuator, dB: 16}
+    - {stage: mxc, part: attenuator, dB: 26}
+  - role: flux
+    label: Current
+    parts:
+    - {stage: 4K, part: lowpass_filter}
+    - {stage: sample, part: other, details: external superconducting coil}
+pending_figures:
+- {figure: Fig. 2, what: "Frequencies of the gg-ge and eg-ee transitions versus CW drive power (static ZZ cancellation)"}
+- {figure: Fig. 3d-e, what: "Conditional Ramsey interference for identity, CZ, iSWAP and SWAP gates"}
+- {figure: Fig. 4, what: "Standard and interleaved two-qubit RB decay curves"}
+- {figure: Fig. S5, what: "Cubic transmon frequency, anharmonicity, static ZZ and parametric coefficient versus flux"}
+- {figure: Fig. S6, what: "Parametric swap Rabi oscillations versus drive amplitude"}
+- {figure: Fig. S8, what: "Single-qubit RB decay curves"}

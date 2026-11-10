@@ -1,0 +1,267 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: rower2024suppressing
+institution: Massachusetts Institute of Technology and MIT Lincoln Laboratory
+key_variable: Commensurate pulses and circularly polarized charge plus flux drives for few-ns fluxonium single-qubit gates
+curation:
+  source_read: arXiv v1 full text and appendices A to G (2406.08295v1.pdf downloaded from arXiv, sha256 e8967d0a), Fig. 1
+    and Fig. 5 rendered
+  source_version: arXiv:2406.08295v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  freq_GHz_min: 0.243
+  freq_GHz_max: 0.243
+  n_devices: 1
+  notes: One differential fluxonium, the second fluxonium of device A of Ding et al. 2023 (Q-Vault ding2023high, label F2
+    there), which sits on a chip with a second fluxonium and a transmon coupler. Only this qubit is used here. It is
+    operated at half a flux quantum, where its frequency is about 243 MHz (Larmor period about 4.1 ns), with EC/h 1.30,
+    EL/h 0.59 and EJ/h 5.71 GHz. Coherence was generally between about 200 and 500 us for both T1 and echo T2 over the
+    weeks of measurement. Gates are made of cosine-envelope pi/2 pulses driven through a charge line, a flux line or both
+    at once with a 90 degree relative phase (a circularly polarized, co-rotating drive). Readout is heralded with a
+    preceding measurement and a 2 us buffer.
+  qubit:
+    tunability: flux_tunable
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    ground_connection: floating
+    details: Differential (floating) fluxonium capacitively coupled to a charge line and inductively coupled to an on-chip
+      flux line (Fig. 1a), both used for microwave drives. The static flux bias comes from a small superconducting
+      solenoid on the package lid, so the flux line carries only the fast flux drive. Dispersive readout through a
+      capacitively coupled resonator measured in reflection through a circulator (Fig. 5). The superinductance and small
+      junction are not described in this paper.
+    data_location: Sec. II A, Fig. 1a,b, Appendix A and Fig. 5
+  fabrication:
+    data_location: Appendix A and Fig. 5
+    packaging:
+      wirebonded: true
+      details: A superconducting solenoid is mounted on the lid of the sample package for the static flux bias. Wire bonds
+        are visible in the chip photograph of Fig. 5. No fabrication process is given in this paper.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors XLD600
+  base_temperature_mK: 22
+  data_location: Appendix A, Fig. 5 and Table I
+  details: Plates drawn at 300 K, 50 K, 4 K, still and MXC. Attenuators and filters drawn just below a plate line are
+    assigned to that plate. Attenuator values read from the legend symbol sizes (20 dB tall, 10 dB short) unless a value
+    is printed next to the part. Readout is in reflection through a circulator above the device. Control electronics
+    are Keysight M8195A (qubit pulses), M3202A (readout pulses), M3102A (ADC), R&S SGS100A sources and a QDevil QDAC I.
+  lines:
+  - role: readout_input
+    label: Readout input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20, count: 2}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: circulator, details: Routes the input to the device port and the reflected signal to the output}
+  - role: drive
+    label: Charge Drive
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 5}
+    - {stage: room_temperature, part: attenuator, details: Variable 2 to 12 dB}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 5}
+  - role: flux
+    label: Flux Drive
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 5}
+    - {stage: room_temperature, part: attenuator, details: Variable 0 to 16 dB}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 3}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 5}
+    details: The fast flux drive line used for gates, ending on the on-chip flux line.
+  - role: flux
+    label: Coil
+    parts:
+    - {stage: room_temperature, part: other, details: 1 kOhm series resistor after the DC source}
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 1.6e-5, details: Labelled 16 kHz}
+    details: Twisted pair from room temperature to the solenoid on the package lid.
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, details: Joins the output line before the TWPA with the other port terminated in 50 Ohm}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 3}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: MITEQ}
+    - {stage: room_temperature, part: amplifier, details: Labelled PreAmp}
+measurements:
+- device: D1
+  quantity: T1
+  value: 300
+  unit: us
+  statistic: min
+  qualifier: '~'
+  data_location: Fig. 4 caption
+  conditions: {flux_Phi0: 0.5, temperature_mK: 22}
+  notes: Lowest T1 measured during the two-week window of the gate-duration scans, used for the lower fidelity bound.
+    The main text (Sec. II A) gives a looser general range of about 200 to 500 us for both T1 and T2E.
+- device: D1
+  quantity: T1
+  value: 500
+  unit: us
+  statistic: max
+  qualifier: '~'
+  data_location: Fig. 4 caption
+  conditions: {flux_Phi0: 0.5, temperature_mK: 22}
+  notes: Highest T1 in the same two-week window.
+- device: D1
+  quantity: T2E
+  value: 200
+  unit: us
+  statistic: min
+  qualifier: '~'
+  data_location: Fig. 4 caption, Sec. II A
+  conditions: {flux_Phi0: 0.5, temperature_mK: 22}
+  notes: Lowest echo T2 in the two-week window.
+- device: D1
+  quantity: T2E
+  value: 500
+  unit: us
+  statistic: max
+  qualifier: '~'
+  data_location: Fig. 4 caption, Sec. II A
+  conditions: {flux_Phi0: 0.5, temperature_mK: 22}
+  notes: Highest echo T2 in the two-week window.
+- device: D1
+  quantity: F1Q
+  value: 99.99807
+  unit: percent
+  uncertainty: 0.00007
+  statistic: best
+  data_location: Appendix F 1
+  conditions: {flux_Phi0: 0.5}
+  notes: Highest measured average gate fidelity, commensurate flux-driven gates with X pulse length two Larmor periods
+    (8.21 ns), Clifford RB with the gate set I, +-X/2, +-Y/2 (about 2.208 gates per Clifford), from the error-budget
+    dataset of Fig. 7.
+- device: D1
+  quantity: F1Q
+  value: 99.997
+  unit: percent
+  statistic: bound
+  qualifier: '>'
+  data_location: Sec. III C, Fig. 4a
+  conditions: {flux_Phi0: 0.5}
+  notes: Commensurate linear flux drive at the optimal X pulse length of about two Larmor periods (about 8.2 ns).
+- device: D1
+  quantity: F1Q
+  value: 99.996
+  unit: percent
+  statistic: bound
+  qualifier: '>'
+  data_location: Sec. III C, Fig. 4a
+  conditions: {flux_Phi0: 0.5}
+  notes: Commensurate circularly polarized (co-rotating charge plus flux) drive at about two Larmor periods.
+- device: D1
+  quantity: F1Q
+  value: 99.994
+  unit: percent
+  statistic: bound
+  qualifier: '>'
+  data_location: Sec. III C, Fig. 4a
+  conditions: {flux_Phi0: 0.5}
+  notes: Commensurate linear charge drive at about two Larmor periods. Charge gates were limited by incoherent errors
+    beyond the undriven decoherence, which the authors link to heating and leakage (Appendix F).
+- device: D1
+  quantity: F1Q
+  value: 99.985
+  unit: percent
+  statistic: min
+  qualifier: '~'
+  data_location: Sec. III B, Fig. 3f
+  conditions: {flux_Phi0: 0.5}
+  notes: Lowest fidelity of incommensurate flux pulses near one Larmor period, against well above 99.997% for
+    commensurate pulses of about the same length.
+- device: D1
+  quantity: F1Q
+  value: 99.9949
+  unit: percent
+  uncertainty: 0.0003
+  statistic: single
+  data_location: Fig. 10 legend
+  conditions: {flux_Phi0: 0.5}
+  notes: Incommensurate linear flux drive, pulse length 1.7 Larmor periods (about 7.0 ns). Circular drive at the same
+    length gave 99.99570(8)%, and 99.99664(8)% with an extra 700 us wait between readouts. At 1.2 Larmor periods
+    (about 4.9 ns) flux gave 99.989(1)% and circular 99.984(2)%.
+- device: D1
+  quantity: f01
+  value: 243
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. II A
+  conditions: {flux_Phi0: 0.5}
+- device: D1
+  quantity: EC
+  value: 1.30
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II A
+- device: D1
+  quantity: EL
+  value: 0.59
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II A
+- device: D1
+  quantity: EJ
+  value: 5.71
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II A
+- device: D1
+  quantity: f_readout
+  value: 7.08
+  unit: GHz
+  statistic: reported
+  data_location: Sec. II A
+- device: D1
+  quantity: kappa
+  value: 1.5
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. II A
+- device: D1
+  quantity: chi
+  value: 1
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. II A
+  notes: Dispersive shift chi/2pi about 1 MHz, convention given only by reference to Krantz et al. (Ref. 38), stored as
+    chi; a reviewer may check whether it is the full shift.
+series: []
+pending_figures:
+- {figure: 'Fig. 2', what: 'Rabi oscillations versus relative charge-flux drive phase and Bloch trajectories for three polarizations'}
+- {figure: 'Fig. 3f', what: 'Clifford RB curves for commensurate and incommensurate flux pulses at four durations'}
+- {figure: 'Fig. 4a', what: 'Single-qubit gate fidelity versus pi/2 pulse width for charge, flux and circular drives with coherence bounds'}
+- {figure: 'Fig. 4b', what: 'Interleaved RB of each gate for the two-Larmor-period flux gate set'}
+- {figure: 'Fig. 7', what: 'Error budget (coherent, incoherent, T1 and T2E) for commensurate charge and flux gates'}
+- {figure: 'Fig. 8c', what: 'Charge-gate error versus wait time between heralding readouts'}
+- {figure: 'Fig. 9', what: 'Total and incoherent error per gate over 34 hours after calibration'}
+- {figure: 'Fig. 10', what: 'RB of incommensurate flux and circular gates at two durations'}

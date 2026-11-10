@@ -1,0 +1,190 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: watanabe2025nondemolition
+institution: The University of Tokyo
+key_variable: Resonator-free fluorescence readout and reset of a fluxonium through an on-chip CPW filter
+curation:
+  source_read: arXiv v1 PDF (2504.15901v1, sha256 426511b0) downloaded from arXiv, full text and Appendices A to D,
+    Table I and Figs. 2, A1 rendered
+  source_version: arXiv:2504.15901v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  freq_GHz_min: 0.255
+  freq_GHz_max: 0.255
+  n_devices: 1
+  notes: One fluxonium at its sweet spot with no readout resonator. It couples capacitively, through a U-shaped pad, to a
+    waveguide that contains a single-stage 50 Ohm CPW stub filter (designed centre 4.6 GHz, bandwidth 1.0 GHz, more than
+    30 dB attenuation below 1 GHz) and is read by e-f fluorescence in reflection, so the g-e transition is protected
+    while e-f and g-h decay fast. Other transitions - e-f 5.369 GHz, f-h 2.215 GHz, g-h 7.814 GHz (Table I). Not stored for
+    lack of vocabulary - external decay rate of the readout transition Gamma_r/2pi 5.4(1) MHz; relaxation time under the
+    readout drive 46(1) us and the measurement-induced part 0.55 ms; about 1.6e3 fluorescence cycles before relaxation;
+    single-shot SNR 6.3(1); thermal ground-state population 0.77(1); residual excitation after the all-microwave reset
+    of 26.2, 6.2, 1.2 and 0.7 percent for 50, 100, 150 and 200 ns pulses after correction (Sec. III C). Materials and
+    fabrication are not described.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout: other
+    readout_resonator: none
+    readout_port: reflection
+    purcell_filter: true
+    purcell_filter_type: feedline_filter
+    drive_line: dedicated
+    flux_bias: global_coil
+    details: Read out directly through a capacitively coupled waveguide with a CPW filter in it, no resonator. A separate
+      waveguide capacitively couples the control drive. Flux from a coil around the device (Fig. A1). The text names a
+      Josephson junction array for the inductance.
+    data_location: Sec. II, Sec. III A, Fig. 2(a)-(c), Fig. A1, Appendix B 3
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [magnetic_shield]
+  data_location: Appendix A, Fig. A1
+  details: Plate labels in Fig. A1 are 300 K, 56 K, 4 K, 0.8 K, 100 mK and 30 mK, stored as room_temperature, 50K, 4K,
+    still, cold_plate and mxc. Parts drawn below the 30 mK line are stored at mxc. The g-e drive comes straight from an
+    AWG and the f-h drive is up-converted, and both share the control line. The e-f readout drive is also the reset
+    drive. The JPA pump at twice the e-f frequency is always on.
+  lines:
+  - role: drive
+    label: Control
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9}
+  - role: readout_input
+    label: Readout (e-f drive)
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator, details: Sends the drive to the readout port and the reflected signal to the output}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator, details: Drawn as a circulator with a terminated port}
+    - {stage: mxc, part: jpa, details: Lumped-element JPA in reflection on a circulator and run in non-degenerate mode}
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: attenuator, details: Labelled 0 dB}
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: 4K, part: attenuator, details: Labelled 0 dB}
+    - {stage: 4K, part: hemt}
+    details: A room-temperature amplifier follows before down-conversion and the ADC.
+  - role: pump
+    label: JPA pump
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, details: Labelled 0 dB}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: mxc, part: bias_tee, details: Combines the pump with the JPA flux bias}
+  - role: flux
+    label: Coil and JPA flux bias
+    count: 2
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, details: 1 MHz cutoff}
+    - {stage: 4K, part: lowpass_filter, details: 2 kHz cutoff}
+    details: Twisted-pair lines from current sources, one to the coil at the device, one to the JPA bias tee.
+measurements:
+- device: D1
+  quantity: T1
+  value: 51
+  unit: us
+  statistic: single
+  uncertainty: 1
+  data_location: Table I, Sec. III B, Fig. 4(b)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.255}
+  notes: Exponential fit of the decay from e to equilibrium.
+- device: D1
+  quantity: T2R
+  value: 32.9
+  unit: us
+  statistic: reported
+  uncertainty: 0.6
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.255}
+- device: D1
+  quantity: T2E
+  value: 33
+  unit: us
+  statistic: reported
+  uncertainty: 1
+  data_location: Table I
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 0.255}
+- device: D1
+  quantity: F1Q
+  value: 99.940
+  unit: percent
+  statistic: reported
+  uncertainty: 0.005
+  data_location: Table I
+  notes: Single-qubit Clifford gate fidelity, method not stated in the table (randomized benchmarking implied by the
+    Clifford average).
+- device: D1
+  quantity: f01
+  value: 255
+  unit: MHz
+  statistic: reported
+  data_location: Table I, Sec. III A
+  conditions: {flux_Phi0: sweet_spot}
+- device: D1
+  quantity: EJ
+  value: 6.23
+  unit: GHz
+  statistic: reported
+  data_location: Table I
+- device: D1
+  quantity: EC
+  value: 1.25
+  unit: GHz
+  statistic: reported
+  data_location: Table I
+- device: D1
+  quantity: EL
+  value: 0.86
+  unit: GHz
+  statistic: reported
+  data_location: Table I
+- device: D1
+  quantity: x_qp
+  value: 4.0e-7
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Sec. III B, Appendix B 3
+  notes: Quasiparticle density near the single junction that explains the measurement-induced relaxation in the authors'
+    rate model.
+- device: D1
+  quantity: x_qp
+  value: 5.0e-8
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Appendix B 3
+  notes: Upper bound in the junction array set by the measured T1.
+pending_figures:
+- {figure: Fig. 3, what: Reflection coefficient of the e-f transition with fit}
+- {figure: Fig. 4(c), what: Ground-state population against readout-drive delay (relaxation under readout)}
+- {figure: Fig. 5(b), what: Residual excitation against reset-pulse duration (raw and corrected)}
+- {figure: Fig. B1, what: Single-shot histograms of the fluorescence readout}

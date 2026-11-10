@@ -1,0 +1,638 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: an2025zz
+institution: Massachusetts Institute of Technology and MIT Lincoln Laboratory
+key_variable: Transmon-fluxonium-transmon (TFT) circuit, fluxonium coupler cancels static ZZ outside the straddling regime
+curation:
+  source_read: arXiv v1 full text and appendices A to M (2511.02115v1.pdf downloaded from arXiv, sha256 9ef65c35), Table III,
+    Table V and Fig. 5 rendered
+  source_version: arXiv:2511.02115v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  substrate: high-resistivity Si
+  freq_GHz_min: 3.952
+  freq_GHz_max: 5.369
+  n_devices: 2
+  notes: Device A, the two transmon qubits of a TFT chip. QB1 is a fixed-frequency transmon at 3.991 GHz; QB2 is a
+    flux-tunable transmon (3.952 to 5.369 GHz) parked at 4.40 GHz for this work, 409 MHz above QB1, outside the
+    straddling regime. They couple through a fluxonium coupler (device D2). The flux-noise amplitude of QB2 from echo
+    dephasing versus flux sensitivity is 1.95 +- 0.03 micro Phi0 (Appendix E, no vocabulary quantity), and its Gaussian
+    echo pure-dephasing time at the idle point is 22.3 +- 3.3 us. Single-qubit gates are 40 ns cosine pulses. The
+    state-assignment matrix for three levels of each element is in Table IV.
+  sub_devices:
+  - {label: QB1, attributes: {junction_config: single_junction, mode_freq_GHz: 3.991}}
+  - {label: QB2, attributes: {junction_config: squid, mode_freq_GHz: 4.40}}
+  qubit:
+    tunability: mixed
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    coupler: tunable_coupler
+    qubits_per_resonator: 1
+    details: Two transmons capacitively coupled to a fluxonium coupler and directly to each other (J12), Fig. 1a,b and
+      Fig. 6. Each transmon and the coupler has its own readout resonator on a common feedline, measured in reflection
+      through a circulator (Fig. 5), and its own XY line. QB2 and the coupler have Z lines, fed with DC plus AWG pulses
+      combined at room temperature. Which transmon junctions form a SQUID is inferred only from QB2 being flux-tunable;
+      the paper does not say whether its SQUID is symmetric.
+    data_location: Sec. III A, Fig. 1a,b, Fig. 5, Appendix A and B
+  fabrication:
+    data_location: Sec. III A, Appendix A
+    substrate:
+      material: si
+      details: High-resistivity silicon wafer.
+    packaging:
+      enclosure: Aluminum package made by MIT Lincoln Laboratory
+      enclosure_material: al
+      wirebonded: true
+      magnetic_shield: true
+      details: Superconducting can and mu-metal cover. Materials, films and the junction process are not described.
+- id: D2
+  type: fluxonium
+  architecture: 2D
+  substrate: high-resistivity Si
+  freq_GHz_min: 4.959
+  freq_GHz_max: 4.959
+  n_devices: 1
+  notes: Device A fluxonium coupler (a small junction shunted by a junction array), biased near zero flux where its 0-1
+    transition is a plasmon-like intrawell transition; 4.959 GHz at the zero-ZZ bias of 0.0104 Phi0. Its flux-noise
+    amplitude is 2.27 +- 0.09 micro Phi0 (Appendix E). Its T1, Ramsey and echo times versus coupler flux are only in
+    Fig. 9.
+  qubit:
+    tunability: flux_tunable
+    superinductance: junction_array
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    details: Used as the coupler of the TFT circuit, with its own readout resonator (7.111 GHz bare), XY line and Z line.
+    data_location: Sec. II, Sec. III A, Fig. 1b, Table III
+  fabrication:
+    data_location: Sec. III A, Appendix A
+    substrate:
+      material: si
+      details: High-resistivity silicon wafer, same chip as D1.
+- id: D3
+  type: transmon
+  architecture: 2D
+  substrate: high-resistivity Si
+  freq_GHz_min: 2.97
+  freq_GHz_max: 4.243
+  n_devices: 2
+  notes: Device B, a second TFT chip with about twice the qubit-coupler coupling. QB1 is fixed at 4.243 GHz, QB2 tunable
+    from 2.97 to 4.06 GHz and parked at 3.627 GHz (616 MHz below QB1). Single-qubit gates were 50 ns cosine pulses. QB2
+    Gaussian echo pure-dephasing time 14.7 +- 0.6 us. The device was damaged before pulse optimization and a full error
+    analysis.
+  sub_devices:
+  - {label: QB1, attributes: {junction_config: single_junction, mode_freq_GHz: 4.243}}
+  - {label: QB2, attributes: {junction_config: squid, mode_freq_GHz: 3.627}}
+  qubit:
+    tunability: mixed
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    coupler: tunable_coupler
+    qubits_per_resonator: 1
+    details: Same TFT design as device A with different energy parameters (Table I).
+    data_location: Sec. III A, Table I, Appendix M
+  fabrication:
+    data_location: Sec. III A, Appendix A
+    substrate:
+      material: si
+      details: High-resistivity silicon wafer.
+- id: D4
+  type: fluxonium
+  architecture: 2D
+  substrate: high-resistivity Si
+  freq_GHz_min: 4.66
+  freq_GHz_max: 4.66
+  n_devices: 1
+  notes: Device B fluxonium coupler, 4.66 GHz at its zero-ZZ bias (about -33.73 mPhi0).
+  qubit:
+    tunability: flux_tunable
+    superinductance: junction_array
+    junction_config: single_junction
+    readout: planar_resonator
+    data_location: Sec. III A, Table I, Appendix M
+  fabrication:
+    data_location: Sec. III A, Appendix A
+    substrate:
+      material: si
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4]
+  fridge: Leiden CF-450
+  base_temperature_mK: 20
+  shielding: [superconducting_shield, mu_metal]
+  data_location: Appendix A, Fig. 5 and Table II
+  details: Plates drawn at 300 K, 3 K (stored as 4K), still 0.7 K, 50 mK and MXC 20 mK. Attenuators drawn just below a
+    plate line are assigned to that plate. Values read from the legend symbols (20 dB tall dark, 10 dB short dark, 6 dB
+    light blue, 0 dB white). The text gives 66 to 70 dB on the RF lines and 26 dB in total on the flux lines including
+    0 dB attenuators at the mixing chamber. 001MF, 003MF and 004MF are Quantum Microwave QMC-CRYOIRF Eccosorb filters.
+    The figure is drawn for one device; the paper does not say whether device B used the same wiring.
+  lines:
+  - role: readout_input
+    label: Readout input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 20, count: 2}
+    - {stage: mxc, part: lowpass_filter, model: RLC F-30-12.4-R}
+    - {stage: mxc, part: ir_filter, model: QMC-CRYOIRF-004MF}
+    - {stage: mxc, part: circulator}
+    - {stage: sample, part: ir_filter, model: HERD, details: On the shared device port inside the sample can}
+  - role: drive
+    label: QB1 drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 20, count: 2}
+    - {stage: mxc, part: highpass_filter, model: Mini-Circuits VHF-3100}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLF-5500+}
+    - {stage: sample, part: ir_filter, model: QMC-CRYOIRF-004MF}
+  - role: drive
+    label: QB2 Drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20, count: 2}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLF-5500+}
+    - {stage: mxc, part: highpass_filter, model: Mini-Circuits VHF-2700+}
+    - {stage: sample, part: ir_filter, model: QMC-CRYOIRF-004MF}
+  - role: flux
+    label: CPLR flux
+    stated_attenuation_dB: 26
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 0}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1, model: Mini-Circuits VLFG-1000}
+    - {stage: sample, part: ir_filter, model: QMC-CRYOIRF-001MF}
+    details: Yokogawa 7651 DC combined at room temperature with Keysight M3202A pulses (an attenuator on the AWG branch).
+  - role: flux
+    label: QB2 flux
+    stated_attenuation_dB: 26
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 0}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1, model: Mini-Circuits VLFG-1000}
+    - {stage: sample, part: ir_filter, model: QMC-CRYOIRF-001MF}
+    details: Yokogawa GS200 DC combined at room temperature with Keysight M3202A pulses.
+  - role: pump
+    label: TWPA Pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler}
+    details: Holzworth HS9001B pump, pulsed by the AWG so it is on only during readout.
+  - role: output
+    label: Output
+    parts:
+    - {stage: sample, part: ir_filter, model: HERD}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: ir_filter, model: QMC-CRYOIRF-003MF}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: isolator, details: Double-junction isolator}
+    - {stage: mxc, part: lowpass_filter, model: RLC F-30-12.4-R}
+    - {stage: mxc, part: highpass_filter, model: RLC F-18948}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: MITEQ}
+    - {stage: room_temperature, part: amplifier, model: SRS SR445A, details: After down-conversion}
+measurements:
+- device: D1
+  quantity: F2Q
+  value: 99.64
+  unit: percent
+  uncertainty: 0.06
+  statistic: best
+  data_location: Abstract, Sec. IV C, Fig. 4c
+  notes: CZ gate of device A, 70 ns adiabatic coupler flux pulse (polynomial rise plus Slepian), Clifford-interleaved RB.
+    Leakage RB at 70 ns gives a CZ error of 0.44(6)% with leakage 0.15(2)% (Fig. 11a).
+- device: D1
+  quantity: F2Q
+  value: 99.51
+  unit: percent
+  uncertainty: 0.06
+  statistic: mean
+  data_location: Sec. IV C, Fig. 4e
+  notes: Average of repeated interleaved RB of the 70 ns CZ over 17 hours, flux biases recalibrated every 30 minutes.
+- device: D3
+  quantity: F2Q
+  value: 99.68
+  unit: percent
+  uncertainty: 0.08
+  statistic: best
+  data_location: Abstract, Sec. IV C, Appendix M, Fig. 17d
+  notes: CZ gate of device B, 20 ns cosine-shaped coupler flux pulse, Clifford-interleaved RB. CZ errors below 0.5% for
+    20 to 50 ns gates (Fig. 17g).
+- device: D1
+  quantity: F1Q
+  value: 99.934
+  unit: percent
+  uncertainty: 0.002
+  statistic: single
+  labels: [QB1]
+  data_location: Sec. IV A, Fig. 4a
+  notes: Individual Clifford RB at the idling point. Simultaneous RB gave 99.924(2)%.
+- device: D1
+  quantity: F1Q
+  value: 99.897
+  unit: percent
+  uncertainty: 0.002
+  statistic: single
+  labels: [QB2]
+  data_location: Sec. IV A, Fig. 4b
+  notes: Individual Clifford RB at the idling point. Simultaneous RB gave 99.864(2)%.
+- device: D3
+  quantity: F1Q
+  value: 99.83
+  unit: percent
+  uncertainty: 0.04
+  statistic: single
+  labels: [QB1]
+  data_location: Appendix M, Fig. 17b
+  notes: Individual RB. Simultaneous RB gave 99.78(3)%.
+- device: D3
+  quantity: F1Q
+  value: 99.89
+  unit: percent
+  uncertainty: 0.02
+  statistic: single
+  labels: [QB2]
+  data_location: Appendix M, Fig. 17c
+  notes: Individual RB. Simultaneous RB gave 99.87(3)%.
+- device: D1
+  quantity: zz
+  value: 0.07
+  unit: kHz
+  uncertainty: 0.55
+  statistic: single
+  labels: [QB1, QB2]
+  data_location: Sec. III B, Fig. 3d
+  notes: Residual ZZ at the idling (zero-ZZ) coupler flux of 0.0104 Phi0 with a qubit-qubit detuning of 409 MHz.
+- device: D3
+  quantity: zz
+  value: -75
+  unit: MHz
+  statistic: single
+  labels: [QB1, QB2]
+  data_location: Appendix M, Fig. 17f
+  notes: Largest ZZ measured on device B, at a coupler flux of -0.15 Phi0, used for the CZ gate.
+- device: D1
+  quantity: f01
+  value: 3.952
+  unit: GHz
+  statistic: min
+  labels: [QB2]
+  data_location: Table I
+  notes: Lower end of the QB2 tuning range.
+- device: D1
+  quantity: f01
+  value: 5.369
+  unit: GHz
+  statistic: max
+  labels: [QB2]
+  data_location: Table I
+  notes: Upper end of the QB2 tuning range. It was parked at 4.40 GHz for the experiments (Sec. III A).
+- device: D1
+  quantity: EJ
+  value: 3.897
+  unit: GHz
+  statistic: min
+  labels: [QB2]
+  data_location: Table I
+  notes: Lower end of the flux-dependent EJ of the tunable transmon.
+- device: D1
+  quantity: EJ
+  value: 13.51
+  unit: GHz
+  statistic: max
+  labels: [QB2]
+  data_location: Table I
+- device: D3
+  quantity: f01
+  value: 2.97
+  unit: GHz
+  statistic: min
+  labels: [QB2]
+  data_location: Table I
+- device: D3
+  quantity: f01
+  value: 4.06
+  unit: GHz
+  statistic: max
+  labels: [QB2]
+  data_location: Table I
+  notes: Parked at 3.627 GHz for the experiments (Sec. III A).
+- device: D3
+  quantity: EJ
+  value: 2.7
+  unit: GHz
+  statistic: min
+  labels: [QB2]
+  data_location: Table I
+- device: D3
+  quantity: EJ
+  value: 9.35
+  unit: GHz
+  statistic: max
+  labels: [QB2]
+  data_location: Table I
+- device: D1
+  quantity: g_qq
+  value: 122
+  unit: MHz
+  statistic: fit_parameter
+  labels: [QB1]
+  data_location: Table I
+  notes: J1c/h between QB1 and the fluxonium coupler, printed as 0.122 GHz. J is the coefficient of the charge-charge
+    term J n1 nc of Eq. (1), not a g in the rotating-wave form.
+- device: D1
+  quantity: g_qq
+  value: 134
+  unit: MHz
+  statistic: fit_parameter
+  labels: [QB2]
+  data_location: Table I
+  notes: J2c/h between the coupler and QB2, printed as 0.134 GHz, same convention.
+- device: D1
+  quantity: g_qq
+  value: 12.1
+  unit: MHz
+  statistic: fit_parameter
+  labels: [QB1, QB2]
+  data_location: Table I
+  notes: Direct J12/h, printed as 0.0121 GHz.
+- device: D3
+  quantity: g_qq
+  value: 228
+  unit: MHz
+  statistic: fit_parameter
+  labels: [QB1]
+  data_location: Table I
+  notes: J1c/h, printed as 0.228 GHz. J2c/h is also 0.228 GHz.
+- device: D3
+  quantity: g_qq
+  value: 22
+  unit: MHz
+  statistic: fit_parameter
+  labels: [QB1, QB2]
+  data_location: Table I
+  notes: Direct J12/h, printed as 0.022 GHz.
+- device: D2
+  quantity: f01
+  value: 4.959
+  unit: GHz
+  statistic: reported
+  data_location: Table I
+  conditions: {flux_Phi0: 0.0104}
+  notes: Coupler 0-1 frequency at the zero-ZZ flux bias.
+- device: D2
+  quantity: EJ
+  value: 4.372
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table I
+- device: D2
+  quantity: EC
+  value: 0.890
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table I
+- device: D2
+  quantity: EL
+  value: 0.511
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table I
+- device: D2
+  quantity: f_readout
+  value: 7.111
+  unit: GHz
+  statistic: reported
+  data_location: Table III
+  notes: Bare readout resonator frequency of the coupler.
+- device: D4
+  quantity: f01
+  value: 4.66
+  unit: GHz
+  statistic: reported
+  data_location: Table I
+  notes: Coupler 0-1 frequency at its zero-ZZ flux bias (about -33.73 mPhi0, Appendix M).
+- device: D4
+  quantity: EJ
+  value: 3.93
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table I
+- device: D4
+  quantity: EC
+  value: 0.83
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table I
+- device: D4
+  quantity: EL
+  value: 0.50
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table I
+- device: D4
+  quantity: f_readout
+  value: 7.233
+  unit: GHz
+  statistic: reported
+  data_location: Table III
+  notes: Bare readout resonator frequency of the coupler.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[QB1, 51.3, 4.4], [QB2, 25.0, 6.9]]
+  method: table
+  data_location: Table V
+  conditions: {temperature_mK: 20}
+  notes: Device A, mean of repeated measurements over about 12 hours at the zero-ZZ bias (Fig. 8), error is the standard
+    deviation.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[QB1, 25.2, 5.3], [QB2, 4.8, 0.6]]
+  method: table
+  data_location: Table V
+  conditions: {temperature_mK: 20}
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[QB1, 70.0, 11.6], [QB2, 34.6, 11.0]]
+  method: table
+  data_location: Table V
+  conditions: {temperature_mK: 20}
+  notes: The paper's T2,exp^E, the exponential time of an echo decay fitted to an exponential times a Gaussian (Appendix
+    E). For QB2 the Gaussian part (pure dephasing 22.3 us) is separate, so the full echo decay is faster than this value.
+- id: S4
+  device: D3
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[QB1, 23.0, 8.5], [QB2, 45.8, 13.7]]
+  method: table
+  data_location: Table V
+  notes: Device B at its zero-ZZ bias.
+- id: S5
+  device: D3
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[QB1, 27.4, 7.5], [QB2, 5.4, 1.1]]
+  method: table
+  data_location: Table V
+- id: S6
+  device: D3
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points: [[QB1, 31.0, 10.7], [QB2, 75.1, 11.6]]
+  method: table
+  data_location: Table V
+  notes: Exponential part T2,exp^E of the echo fit, as for S3. QB2 Gaussian pure-dephasing time 14.7 us.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[QB1, 9.875]]
+  method: table
+  data_location: Table I
+  notes: QB2 is tunable, its EJ range is stored as min and max measurements.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[QB1, 0.225], [QB2, 0.227]]
+  method: table
+  data_location: Table I
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[QB1, 3.991], [QB2, 4.40]]
+  method: text
+  data_location: Table I (QB1), Sec. III A (QB2 operating point)
+- id: S10
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[QB1, 6.973], [QB2, 6.833]]
+  method: table
+  data_location: Table III
+  notes: Bare readout resonator frequencies at the zero-ZZ bias.
+- id: S11
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points: [[QB1, 0.63], [QB2, 0.69]]
+  method: table
+  data_location: Table III
+- id: S12
+  device: D3
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[QB1, 0.20], [QB2, 0.187]]
+  method: table
+  data_location: Table I
+- id: S13
+  device: D3
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[QB1, 12.6]]
+  method: table
+  data_location: Table I
+- id: S14
+  device: D3
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[QB1, 4.243], [QB2, 3.627]]
+  method: text
+  data_location: Table I (QB1), Sec. III A (QB2 operating point)
+- id: S15
+  device: D3
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[QB1, 7.081], [QB2, 6.972]]
+  method: table
+  data_location: Table III
+- id: S16
+  device: D3
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points: [[QB1, 0.511], [QB2, 0.527]]
+  method: table
+  data_location: Table III
+pending_figures:
+- {figure: 'Fig. 3d,f', what: 'ZZ versus coupler flux near the idling point and over the CZ range, device A'}
+- {figure: 'Fig. 4d', what: 'CZ gate error versus gate time 40 to 100 ns with incoherent limit'}
+- {figure: 'Fig. 4e', what: 'CZ fidelity repeated over 17 hours'}
+- {figure: 'Fig. 8', what: 'T1, T2R and T2E of QB1 and QB2 over 12 hours at the idle point'}
+- {figure: 'Fig. 9', what: 'T1, T2R and T2E of QB1, QB2 and the coupler versus coupler flux, and T1 of the 101 state'}
+- {figure: 'Fig. 10', what: 'Echo dephasing rate versus flux sensitivity for the coupler and QB2'}
+- {figure: 'Fig. 11', what: 'Leakage RB and CZ error budget versus gate time'}
+- {figure: 'Fig. 16', what: 'ZZ versus coupler flux in the straddling regime at three detunings'}
+- {figure: 'Fig. 17', what: 'Device B spectrum, RB, ZZ and CZ error versus gate time'}

@@ -1,0 +1,129 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: patel2012coherent
+institution: University of Wisconsin-Madison
+key_variable: Crystalline silicon (SOI device layer) shunt capacitor in a phase qubit instead of an amorphous dielectric
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 53ecc805, 5 pages, stamp arXiv:1210.1545v1), full text, figures
+    1 to 4
+  source_version: arXiv:1210.1545v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  substrate: silicon-on-insulator (400 um Si handle, 500 nm buried oxide, 2 um crystalline Si device layer)
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 5
+  freq_GHz_max: 6
+  notes: Flux-biased Josephson phase qubit (device type other for lack of a phase qubit type). A 1 um2, 1.5 uA junction sits in
+    the middle branch of a gradiometric loop made of two 300 x 500 um Al loops in parallel (680 pH). The shunt capacitance (about
+    1 pF) is two capacitors in series, formed by two 200 x 200 um top plates and the metallized back of a suspended Si membrane,
+    with the 2 um crystalline Si layer as dielectric. The floating bottom plate is kept at virtual ground by a symmetric layout.
+    Flux bias and fast measurement pulses come through an on-chip bias coil (mutual inductance 2.4 pH), and the qubit is
+    inductively coupled to a 3 GHz lumped LC resonator (loaded Q of order 1000) that is capacitively coupled to a feedline and
+    used for both drive and readout. Qubit operated between 5 and 6 GHz, no flux sweet spot. The paper says T1 above 1 us was
+    seen on several devices but does not give their number. A second circuit couples one qubit to two on-chip SOI LC resonators
+    (swap spectroscopy with a 5.89 GHz LC mode, 190 MHz swap frequency on resonance). The authors attribute the T1 limit to
+    overcoupling to the flux bias coil (T1 oscillates with bias frequency), not to the Si loss tangent or the Purcell effect.
+  fabrication:
+    data_location: Main text p. 2, Fig. 1(a,b), Acknowledgments
+    facility: University of Wisconsin-Madison, some work at the Cornell NanoScale Facility
+    substrate:
+      material: si
+      grade: Commercial silicon-on-insulator wafer
+      thickness_um: 400
+      preparation: [hf_dip]
+      details: 400 um handle, 500 nm buried SiO2, 2 um crystalline Si device layer. Back-side photolithography, then a Bosch deep
+        RIE and a BOE step leave a suspended Si membrane of 500 x 600 um. HF dip before metallization. The thickness stored is
+        the handle wafer.
+    base_film:
+      material: Al
+      deposition: sputter
+      details: Blanket Al sputtered on both the front and the back of the wafer. Thickness not stated.
+    patterning:
+      etch: wet
+      details: Front-side Al patterned photolithographically and chemically etched into the junction base electrode, qubit loop,
+        capacitor plates, flux bias and readout resonator.
+    junction:
+      stack: Al/AlOx/Al
+      method: other
+      ion_clean: true
+      oxidation: Thermal oxidation at ambient temperature, typical exposure 100 mT O2 for 10 min (unit printed as mT)
+      details: Native oxide of the base electrode removed by ion milling, barrier grown by oxidation, then an Al counterelectrode
+        deposited and chemically etched. Junction area 1 um2.
+    packaging:
+      enclosure: Aluminum sample box inside a cold copper can coated with infrared-absorbing epoxy
+      enclosure_material: al
+      ir_shielding: true
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.6
+  unit: us
+  statistic: max_single
+  data_location: Abstract, main text p. 3, Fig. 3(b) caption
+  notes: Largest T1, from the decay fit in Fig. 3(b). The operating frequency of this trace is not stated (the Rabi data in
+    Fig. 3(a) are at 5.093 GHz).
+- device: D1
+  quantity: T1
+  value: 1
+  unit: us
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 3
+  notes: T1 above 1 us measured on multiple devices, number of devices not stated.
+- device: D1
+  quantity: T2R
+  value: 110
+  unit: ns
+  statistic: single
+  data_location: Fig. 3(c) caption
+  notes: T2* from a fit to Ramsey fringes. The text says Ramsey decay is of order 100 ns, dominated by low-frequency flux noise
+    because the qubit has no sweet spot.
+- device: D1
+  quantity: T1_purcell
+  value: 20
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 3
+  notes: The authors' estimate of the Purcell limit through the damped readout resonator for their operating parameters.
+- device: D1
+  quantity: Ic
+  value: 1.5
+  unit: uA
+  statistic: reported
+  data_location: Fig. 1(c) caption, main text p. 2
+  notes: Junction critical current (design value of the circuit layout).
+- device: D1
+  quantity: f_readout
+  value: 3
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 2
+  notes: Lumped LC readout and excitation resonator.
+pending_figures:
+- {figure: Fig. 3(a), what: 'Rabi oscillations at 5.093 GHz, decay time 510 ns'}
+- {figure: Fig. 3(b), what: Excited-state decay with the T1 = 1.6 us fit}
+- {figure: Fig. 3(c), what: Ramsey fringes with the T2* = 110 ns fit}
+- {figure: Fig. 4(b), what: Swap spectroscopy chevron with an LC mode at 5.89 GHz}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 35
+  shielding: [ir_shield]
+  data_location: Main text p. 2 to 3
+  details: Chip in an Al box on the 35 mK mixing-chamber plate, inside a cold copper can coated with infrared-absorbing epoxy. The
+    dc and microwave control lines are described only as heavily filtered at 4.2 K and at the cold stage, without filter types,
+    so those filters are stored as parts of kind other. Readout by homodyne transmission across the LC resonator. No wiring
+    figure.
+  lines:
+  - role: other
+    label: dc and microwave control lines
+    parts:
+    - {stage: 4K, part: other, details: 'Heavy filtering at 4.2 K, type not stated'}
+    - {stage: mxc, part: other, details: 'Heavy filtering at the cold stage, type not stated'}

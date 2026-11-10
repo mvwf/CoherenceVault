@@ -1,0 +1,392 @@
+# Q-Vault source record. Written in the lab round 2 intake pass (batch 8).
+citekey: hutchings2017tunable
+institution: Syracuse University and IBM T.J. Watson Research Center
+key_variable: SQUID junction asymmetry (tunability) of transmons vs flux-noise dephasing
+curation:
+  source_read: arXiv v2 PDF (full text and supplementary material, 17 pages), downloaded from arXiv
+  source_version: arXiv:1702.02253v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle shadow evaporation
+  n_devices: 4
+  notes: Sample A, measured at Syracuse. Eight qubit and readout-cavity pairs on one chip sharing a feedline. The four
+    qubits reported are a symmetric SQUID (alpha 1), asymmetric SQUIDs with designed junction ratio 4 and 7, and a
+    single-junction qubit with the same SQUID loop but one junction left open, all designed for the same total EJ.
+    Fitted asymmetries agree with design within 5 percent, and the four designed-identical maximum frequencies spread by
+    about 200 MHz.
+    Flux-noise amplitudes from Gamma_phi against frequency slope D_Phi are 1.4 +/- 0.2 uPhi0 from a joint fit, and
+    1.3, 1.2 and 1.4 (each +/- 0.2) uPhi0 for alpha 7, 4 and 1 from separate fits, 1.3 +/- 0.2 uPhi0 for alpha 1 with a
+    composite fit form. No vocabulary quantity holds a flux-noise amplitude. T1 rises as the frequency falls, with
+    roughly constant Q for sample A, and narrow T1 dips are attributed to TLS (Fig. S2).
+  sub_devices:
+  - {label: A-alpha1, attributes: {junction_config: symmetric_squid}, notes: 'Designed junction ratio 1'}
+  - {label: A-alpha4, attributes: {junction_config: asymmetric_squid}, notes: 'Designed junction ratio 4'}
+  - {label: A-alpha7, attributes: {junction_config: asymmetric_squid}, notes: 'Designed junction ratio 7'}
+  - {label: A-fixed, attributes: {junction_config: single_junction}, notes: 'Same loop with one junction left open'}
+  qubit:
+    tunability: mixed
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: hanger
+    drive_line: through_feedline
+    flux_bias: global_coil
+    ground_connection: floating
+    pad_gap_um: 20
+    details: Capacitor pads 20 um apart bridged by two separate 0.6 um wide Al traces with junctions, forming a SQUID loop
+      of roughly 400 um2. Asymmetry set by the width of one junction at a fixed 0.2 um overlap, with the summed junction
+      area kept constant. Readout resonators 6.975 to 7.136 GHz, 20 to 25 MHz apart, with linewidths of a few hundred kHz,
+      all on one common feedline used for drive and readout. Flux from a superconducting wire coil (6 mm inner diameter)
+      2 mm above the chip. Junction configuration differs between qubits (sub-device attribute junction_config).
+    data_location: Main text p. 2, Fig. 1, Supplement (Device design and fabrication, Measurement setup), Fig. S1
+  fabrication:
+    data_location: Main text p. 2, Supplement (Device design and fabrication), acknowledgments
+    facility: Cornell NanoScale Facility (in part)
+    substrate:
+      material: si
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 100
+    patterning:
+      lithography: other
+      details: Standard photolithography and etch of the CPWs, ground plane and capacitor pads (tools not stated).
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: other
+      details: Conventional shadow-evaporated double-angle junctions on e-beam patterned Al traces.
+    packaging:
+      enclosure: Holder designed to suppress chip modes
+      magnetic_shield: true
+      wirebonded: true
+      details: Cryoperm shield anchored at the mixing chamber, room-temperature mu-metal shield.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle shadow evaporation
+  n_devices: 2
+  notes: Sample B, measured at IBM. Eight-qubit lattice with four half-wave CPW bus resonators near 6 GHz, each bus
+    coupling three neighbouring qubits, and a separate drive and readout line per qubit. Six qubits designed with
+    junction ratio 15 and two single-junction qubits, of which Q7 (ratio 15) and Q2 (fixed) are reported. Q7 tunes
+    over 337 MHz below its 5.387 GHz maximum (no frequency range is stored for the device because the
+    minimum is not stated as a number). Its dephasing rate is flat over the tuning range (mean 58 kHz),
+    with a flux-noise amplitude consistent with about 0.9 uPhi0. T1 of Q7 falls by about 10 us from the low to the high
+    end of its range, consistent with Purcell loss. Avoided crossings with Q6 near 5.33 GHz and Q8 near 5.22 GHz.
+  sub_devices:
+  - {label: Q7, attributes: {junction_config: asymmetric_squid}, notes: 'Designed junction ratio 15'}
+  - {label: Q2, attributes: {junction_config: single_junction, mode_freq_GHz: 5.346}}
+  qubit:
+    tunability: mixed
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    flux_bias: global_coil
+    ground_connection: floating
+    coupler: bus_resonator
+    pad_gap_um: 70
+    details: Nb pads 70 um apart, SQUID a roughly 20 x 20 um2 Al loop of 2 um traces midway between the pads joined to Nb
+      leads. Large and small junctions differ in both width and overlap. Separate drive and readout lines per qubit
+      (drive enters through a circulator, so readout is in reflection). Similar to the IBM lattice designs of Corcoles
+      2015 and Takita 2016. Superconducting coil about 3 mm above the chip, self inductance 3.9 mH, mutual to the loop
+      about 1 pH.
+    data_location: Main text p. 2, Fig. 1, Supplement (Device design and fabrication, Measurement setup), Fig. S1
+  fabrication:
+    data_location: Main text p. 2, Supplement (Device design and fabrication)
+    substrate:
+      material: si
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 200
+    patterning:
+      lithography: other
+      details: Standard photolithography and etch (tools not stated).
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: Conventional shadow-evaporated double-angle junctions. All SQUIDs of one ratio identical, different ratios
+        have different total junction area.
+    packaging:
+      enclosure: Holder designed to suppress chip modes
+      magnetic_shield: true
+      wirebonded: true
+      details: Cryoperm shield anchored at the mixing chamber, room-temperature mu-metal shield.
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  notes: Additional qubits of type A and type B design (ratios 1, 6.5, 9, 15 and fixed) from other chips and cooldowns,
+    shown only in Fig. S9. Several of the ratio 9 qubits have background dephasing rates of 20 to 40 kHz, flat below
+    about 1 GHz per Phi0 of flux slope. No fixed-frequency qubit was on the same chips as the ratio 9 qubits.
+  qubit:
+    tunability: mixed
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    flux_bias: global_coil
+    details: Designs and measurement methods as for sample A (type A) or sample B (type B).
+    data_location: Supplement (Dephasing rate discussion), Fig. S9
+  fabrication:
+    data_location: Supplement (Dephasing rate discussion)
+    notes: Same processes as samples A and B (Supplement, Device design and fabrication).
+    base_film:
+      material: Nb
+      deposition: sputter
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Dilution refrigerator at Syracuse University
+  base_temperature_mK: 30
+  shielding: [cryoperm, mu_metal]
+  data_location: Supplement (Measurement setup)
+  details: Signals mixed down to 10 MHz and digitized after room-temperature amplification. Nb/Nb superconducting coax
+    between mixing chamber and 4 K on the output. The 0.7 K stage is stored as still.
+  lines:
+  - role: input
+    label: drive line
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: K&L}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10}
+    - {stage: mxc, part: switch}
+    - {stage: mxc, part: isolator, count: 2, details: Magnetically shielded}
+    - {stage: 4K, part: hemt}
+  - role: flux
+    label: coil bias
+    parts:
+    - {stage: room_temperature, part: other, details: SRS SIM928 voltage source with a 2 kOhm series resistor}
+    - {stage: 4K, part: lowpass_filter, details: 80 MHz pi filter}
+    - {stage: mxc, part: lowpass_filter, details: Copper powder filter}
+    details: Brass coax anchored at each stage, to a superconducting coil 2 mm above the chip.
+- id: W2
+  devices: [D2]
+  fridge: Dilution refrigerator at IBM T.J. Watson Research Center
+  shielding: [cryoperm, mu_metal]
+  data_location: Supplement (Measurement setup)
+  details: Mixing plate at about 15 to 20 mK during measurements. Drive enters a circulator at the mixing plate whose
+    second port goes to Q7 directly in one wiring set, or to several qubits through a switch in another. The reflected
+    signal returns through the circulator to the output. Stages of the output parts below the HEMT are not stated. For
+    Q7 only, a SLUG amplifier at the mixing stage, isolated from the sample by one more isolator and biased through two
+    bias tees, adds gain. Signals mixed to 5 MHz. The 0.7 K stage is stored as still and the 100 mK stage as cold_plate.
+  lines:
+  - role: input
+    label: drive
+    parts:
+    - {stage: 50K, part: attenuator, dB: 10}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: lowpass_filter, details: Homemade Eccosorb low-pass filter}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: switch, optional: true, details: In one of the two wiring sets only}
+  - role: output
+    label: output
+    parts:
+    - {stage: not_stated, part: isolator, optional: true, details: "Q7 only, isolates the SLUG from the sample"}
+    - {stage: mxc, part: amplifier, optional: true, details: "SLUG amplifier for Q7 only, biased via two bias tees"}
+    - {stage: not_stated, part: lowpass_filter, details: "Copper powder filter, intended to block above about 10 GHz"}
+    - {stage: not_stated, part: isolator, count: 2}
+    - {stage: not_stated, part: lowpass_filter}
+    - {stage: 4K, part: hemt}
+  - role: flux
+    label: coil bias
+    parts:
+    - {stage: room_temperature, part: other, details: SRS SIM928 voltage source with a 5 kOhm series resistor}
+    details: DC pair wiring, Cu above 4 K and NbTi below, to a coil about 3 mm above the chip.
+measurements:
+- device: D1
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: min
+  qualifier: '~'
+  data_location: Main text p. 3
+  notes: Low end of the T1 range over the six reported qubits of samples A and B together (D1 and D2), over flux.
+- device: D1
+  quantity: T1
+  value: 50
+  unit: us
+  statistic: max
+  qualifier: '~'
+  data_location: Main text p. 3
+  notes: High end of the T1 range over the six reported qubits of samples A and B together (D1 and D2), over flux.
+- device: D1
+  quantity: f_readout
+  value: 6.975
+  unit: GHz
+  statistic: min
+  data_location: Supplement (Measurement setup)
+- device: D1
+  quantity: f_readout
+  value: 7.136
+  unit: GHz
+  statistic: max
+  data_location: Supplement (Measurement setup)
+- device: D1
+  quantity: T2R
+  value: 7.6
+  unit: us
+  statistic: single
+  uncertainty: 0.3
+  labels: [A-alpha1]
+  data_location: Fig. S5a (I)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Ramsey T2* of the symmetric qubit at the upper sweet spot, exponential fit (the paper's standard form).
+- device: D1
+  quantity: T2R
+  value: 10.0
+  unit: us
+  statistic: single
+  uncertainty: 0.4
+  labels: [A-alpha1]
+  data_location: Fig. S5a (II)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Same Ramsey trace as the 7.6 us value, Gaussian fit form.
+- device: D1
+  quantity: T2R
+  value: 2.0
+  unit: us
+  statistic: single
+  uncertainty: 0.1
+  labels: [A-alpha1]
+  data_location: Fig. S5b (I)
+  conditions: {flux_Phi0: 0.3}
+  notes: Ramsey T2* of the symmetric qubit at the largest flux slope measured, exponential fit.
+- device: D1
+  quantity: T2R
+  value: 2.6
+  unit: us
+  statistic: single
+  uncertainty: 0.1
+  labels: [A-alpha1]
+  data_location: Fig. S5b (II)
+  conditions: {flux_Phi0: 0.3}
+  notes: Same Ramsey trace as the 2.0 us value, Gaussian fit form, which fits better here.
+- device: D2
+  quantity: T2R
+  value: 15
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  labels: [Q7]
+  data_location: Abstract, Fig. 4b
+  notes: Flux-independent Ramsey T2* of the ratio 15 qubit over its tuning range of about 340 MHz.
+- device: D2
+  quantity: Gamma_phi
+  value: 58
+  unit: 1/ms
+  statistic: mean
+  uncertainty: 17
+  labels: [Q7]
+  data_location: Main text p. 3, Fig. 3
+  notes: Paper gives 58 kHz as the mean over the flux points of the ratio 15 qubit, with a scatter (standard deviation)
+    of 17 kHz. Gamma_phi is defined as 1/T2* - 1/(2 T1), an ordinary rate, so kHz is stored as 1/ms with no numeric
+    change. Mean over flux points of one qubit, not over devices.
+- device: D2
+  quantity: Gamma_phi
+  value: 72
+  unit: 1/ms
+  statistic: single
+  labels: [Q2]
+  data_location: Main text p. 3, Fig. 3
+  notes: Fixed-frequency qubit of sample B, 72 kHz in the paper, stored as 1/ms (same number, ordinary rate).
+- device: D2
+  quantity: f01
+  value: 5.387
+  unit: GHz
+  statistic: max
+  labels: [Q7]
+  data_location: Supplement (Measurement setup)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Maximum frequency of the ratio 15 qubit from the tuning-curve fit. Tunable range 337 MHz (main text p. 2).
+- device: D2
+  quantity: f01
+  value: 5.346
+  unit: GHz
+  statistic: single
+  labels: [Q2]
+  data_location: Supplement (Measurement setup)
+- device: D2
+  quantity: f_readout
+  value: 6.559
+  unit: GHz
+  statistic: single
+  labels: [Q7]
+  data_location: Supplement (Measurement setup)
+- device: D2
+  quantity: kappa
+  value: 300
+  unit: kHz
+  statistic: single
+  qualifier: '~'
+  labels: [Q7]
+  data_location: Supplement (Measurement setup)
+  notes: Readout resonator linewidth of Q7.
+- device: D2
+  quantity: f_readout
+  value: 6.418
+  unit: GHz
+  statistic: single
+  labels: [Q2]
+  data_location: Supplement (Measurement setup)
+- device: D2
+  quantity: kappa
+  value: 300
+  unit: kHz
+  statistic: single
+  qualifier: '~'
+  labels: [Q2]
+  data_location: Supplement (Measurement setup)
+  notes: Readout resonator linewidth of Q2.
+- device: D3
+  quantity: Gamma_phi
+  value: 20
+  unit: 1/ms
+  statistic: min
+  data_location: Supplement (Dephasing rate discussion), Fig. S9
+  notes: Low end of the background dephasing rates (20 to 40 kHz in the paper, stored as 1/ms with the same number) of
+    several ratio 9 qubits.
+- device: D3
+  quantity: Gamma_phi
+  value: 40
+  unit: 1/ms
+  statistic: max
+  data_location: Supplement (Dephasing rate discussion), Fig. S9
+  notes: High end of the same range.
+pending_figures:
+- {figure: Fig. 2, what: "f01 against flux for the four sample A qubits and the two sample B qubits, with fits"}
+- {figure: Fig. 3, what: "Dephasing rate Gamma_phi against flux for all six qubits"}
+- {figure: Fig. 4a,b, what: "Gamma_phi against flux slope D_Phi (log-log) and T2* against frequency for the sample B qubits"}
+- {figure: Fig. S2, what: "T1 against qubit frequency for all six qubits"}
+- {figure: Fig. S3, what: "T2* against flux for all six qubits"}
+- {figure: Fig. S6-S8, what: "Ramsey fit exponent against flux and D_Phi, and Gamma_phi against D_Phi for four fit forms, alpha 1 qubit"}
+- {figure: Fig. S9, what: "Gamma_phi against D_Phi for additional qubits of types A and B (ratios 1, 6.5, 9, 15, fixed)"}

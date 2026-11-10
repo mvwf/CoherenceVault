@@ -1,0 +1,364 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: melville2020comparison
+institution: MIT Lincoln Laboratory
+key_variable: Base metal TiN vs Al and a post-process HF etch, interface loss tangents from trenched CPW resonators
+curation:
+  source_read: arXiv v1 full text and supplemental information (participation Tables S1 to S4, XPS, upper-bound method) (paper.pdf, sha256 81fcb64c)
+  source_version: arXiv:2007.07338v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 6)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: high-resistivity Si(001), 8 inch
+  notes: TiN CPW resonators without the post-process HF etch, in four isotropically trenched geometries that each
+    emphasise one dielectric region (sub-devices). Between 10 and 50 resonators were measured for each material,
+    geometry and process. Loss tangents come from the surface-loss extraction (SLE) Monte Carlo fit of the TLS-limited
+    Q, 1/Q_TLS = 1/Q_LP - 1/Q_HP, assuming 2 nm thick interfaces with permittivity 11.4 (MS), 4 (SA) and 10 (MA).
+    Resonator frequencies and per-resonator Q values are not given.
+  resonator:
+    kind: cpw_unspecified
+    details: Isotropically trenched CPW; trench depth and undercut set by the SF6 etch time, together with width and gap,
+      define the four designs. Geometries come from cross-section SEM of each wafer.
+    data_location: Main text p. 1-2, Fig. 1
+  fabrication:
+    data_location: Main text p. 1-2
+    substrate:
+      material: si
+      orientation: (001)
+      grade: Siltronic AG, high resistivity
+      resistivity_kohm_cm: 3.5
+      preparation: [rca]
+      details: 8 inch wafers, more than 3,500 Ohm cm.
+    base_film:
+      material: TiN
+      deposition: dc_sputter
+      thickness_nm: 750
+      base_pressure_torr: 2.0e-8
+      details: DC reactive magnetron sputtering, background pressure below 2e-8 Torr.
+    patterning:
+      etch: dry_chlorine
+      details: Optical lithography, BCl3 and Cl2 plasma etch of the TiN, then an isotropic SF6 plasma etch of the Si
+        trenches whose duration sets the design.
+    packaging:
+      enclosure: Gold-plated copper package
+      enclosure_material: other
+    notes: Chips without HF came from different wafers than the HF-etched chips, so participations were simulated per wafer.
+  sub_devices:
+  - label: MS
+    attributes: {geometry: 'MS design, shallow trench, narrow width and gap'}
+    notes: Participation in percent from Supplement Table S1, MS 0.274, SA 0.147, MA 0.017, Si 86.149.
+  - label: SA
+    attributes: {geometry: 'SA design, deep trench, narrow width and gap'}
+    notes: Participation in percent from Supplement Table S1, MS 0.063, SA 0.172, MA 0.058, Si 41.099.
+  - label: MA
+    attributes: {geometry: 'MA design, deep trench, resonator mostly suspended'}
+    notes: Participation in percent from Supplement Table S1, MS 0.014, SA 0.029, MA 0.084, Si 10.964.
+  - label: Si
+    attributes: {geometry: 'Si design, deep trench, wide width and gap'}
+    notes: Participation in percent from Supplement Table S1, MS 0.042, SA 0.026, MA 0.006, Si 80.5158.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: high-resistivity Si(001), 8 inch
+  notes: TiN CPW resonators as D1 with a post-process 1% HF etch of about 30 s, cooled under vacuum within 2 to 3 hours.
+    XPS shows the Si surface oxide removed while the TiN surface oxide looks unchanged.
+  resonator:
+    kind: cpw_unspecified
+    data_location: Main text p. 1-2
+  fabrication:
+    data_location: Main text p. 1-2
+    substrate:
+      material: si
+      orientation: (001)
+      grade: Siltronic AG, high resistivity
+      resistivity_kohm_cm: 3.5
+      preparation: [rca]
+    base_film:
+      material: TiN
+      deposition: dc_sputter
+      thickness_nm: 750
+      base_pressure_torr: 2.0e-8
+    patterning:
+      etch: dry_chlorine
+      details: As D1, from different wafers.
+    post_treatment:
+      steps: [hf_dip]
+      details: 1% HF for about 30 s, deionized water rinse, pumped down in the fridge within 2 to 3 hours.
+    packaging:
+      enclosure: Gold-plated copper package
+      enclosure_material: other
+  sub_devices:
+  - label: MS
+    attributes: {geometry: 'MS design, shallow trench, narrow width and gap'}
+    notes: Participation in percent from Supplement Table S3, MS 0.271, SA 0.147, MA 0.018, Si 85.171.
+  - label: SA
+    attributes: {geometry: 'SA design, deep trench, narrow width and gap'}
+    notes: Participation in percent from Supplement Table S3, MS 0.096, SA 0.12, MA 0.052, Si 54.69.
+  - label: MA
+    attributes: {geometry: 'MA design, deep trench, resonator mostly suspended'}
+    notes: Participation in percent from Supplement Table S3, MS 0.02, SA 0.047, MA 0.092, Si 14.764.
+  - label: Si
+    attributes: {geometry: 'Si design, deep trench, wide width and gap'}
+    notes: Participation in percent from Supplement Table S3, MS 0.041, SA 0.025, MA 0.005, Si 80.249.
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si(001), 8 inch
+  notes: Al CPW resonators without the post-process HF etch, same four designs. All Al chips come from the same wafers,
+    so one participation matrix serves D3 and D4. The metal-air loss tangent is about ten times that of TiN.
+  resonator:
+    kind: cpw_unspecified
+    data_location: Main text p. 1-2
+  fabrication:
+    data_location: Main text p. 1-2
+    substrate:
+      material: si
+      orientation: (001)
+      grade: Siltronic AG, high resistivity
+      resistivity_kohm_cm: 3.5
+      preparation: [rca, hf_dip]
+      details: RCA clean and then 1% aqueous HF to remove the native oxide before deposition.
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 250
+      base_pressure_torr: 8.0e-11
+      details: Background pressure below 8e-11 Torr.
+    patterning:
+      etch: wet
+      details: Optical lithography, commercial acid etchant for the Al, then the isotropic SF6 Si trench etch.
+    packaging:
+      enclosure: Gold-plated copper package
+      enclosure_material: other
+  sub_devices:
+  - label: MS
+    attributes: {geometry: 'MS design, shallow trench, narrow width and gap'}
+    notes: Participation in percent from Supplement Table S2, MS 0.297, SA 0.156, MA 0.017, Si 87.839.
+  - label: SA
+    attributes: {geometry: 'SA design, deep trench, narrow width and gap'}
+    notes: Participation in percent from Supplement Table S2, MS 0.084, SA 0.193, MA 0.072, Si 46.128.
+  - label: MA
+    attributes: {geometry: 'MA design, deep trench, resonator mostly suspended'}
+    notes: Participation in percent from Supplement Table S2, MS 0.014, SA 0.041, MA 0.076, Si 15.49.
+  - label: Si
+    attributes: {geometry: 'Si design, deep trench, wide width and gap'}
+    notes: Participation in percent from Supplement Table S2, MS 0.05, SA 0.033, MA 0.007, Si 79.543.
+- id: D4
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si(001), 8 inch
+  notes: Al CPW resonators as D3 with the post-process 1% HF etch.
+  resonator:
+    kind: cpw_unspecified
+    data_location: Main text p. 1-2
+  fabrication:
+    data_location: Main text p. 1-2
+    substrate:
+      material: si
+      orientation: (001)
+      resistivity_kohm_cm: 3.5
+      preparation: [rca, hf_dip]
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 250
+      base_pressure_torr: 8.0e-11
+    patterning:
+      etch: wet
+    post_treatment:
+      steps: [hf_dip]
+      details: 1% HF for about 30 s, deionized water rinse.
+    packaging:
+      enclosure: Gold-plated copper package
+      enclosure_material: other
+  sub_devices:
+  - label: MS
+    attributes: {geometry: 'MS design, shallow trench, narrow width and gap'}
+    notes: Participation in percent from Supplement Table S4, MS 0.297, SA 0.156, MA 0.017, Si 87.839.
+  - label: SA
+    attributes: {geometry: 'SA design, deep trench, narrow width and gap'}
+    notes: Participation in percent from Supplement Table S4, MS 0.084, SA 0.193, MA 0.072, Si 46.128.
+  - label: MA
+    attributes: {geometry: 'MA design, deep trench, resonator mostly suspended'}
+    notes: Participation in percent from Supplement Table S4, MS 0.014, SA 0.041, MA 0.076, Si 15.49.
+  - label: Si
+    attributes: {geometry: 'Si design, deep trench, wide width and gap'}
+    notes: Participation in percent from Supplement Table S4, MS 0.05, SA 0.033, MA 0.007, Si 79.543.
+measurements:
+- device: D1
+  quantity: tan_delta
+  value: 0.00046
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.00024
+  data_location: Table I
+  notes: Loss tangent of the metal-substrate interface (MS) from the SLE fit, mean and standard deviation.
+- device: D1
+  quantity: tan_delta
+  value: 0.0017
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.0004
+  data_location: Table I
+  notes: Loss tangent of the substrate-air interface (SA) from the SLE fit, mean and standard deviation.
+- device: D1
+  quantity: tan_delta
+  value: 0.0033
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.0004
+  data_location: Table I
+  notes: Loss tangent of the metal-air interface (MA) from the SLE fit, mean and standard deviation.
+- device: D1
+  quantity: tan_delta
+  value: 2.6e-7
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 4.0e-8
+  data_location: Table I
+  notes: Loss tangent of the bulk silicon substrate (Si) from the SLE fit, mean and standard deviation.
+- device: D2
+  quantity: tan_delta
+  value: 0.00027
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.0003
+  data_location: Table I
+  notes: Loss tangent of the metal-substrate interface (MS) from the SLE fit, mean and standard deviation.
+- device: D2
+  quantity: tan_delta
+  value: 0.0012
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table I
+  notes: Loss tangent of the substrate-air interface (SA) from the SLE fit, upper bound because the fit could not resolve it (Supplement, upper-bound method).
+- device: D2
+  quantity: tan_delta
+  value: 0.0035
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.0012
+  data_location: Table I
+  notes: Loss tangent of the metal-air interface (MA) from the SLE fit, mean and standard deviation.
+- device: D2
+  quantity: tan_delta
+  value: 2.8e-7
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 6.0e-8
+  data_location: Table I
+  notes: Loss tangent of the bulk silicon substrate (Si) from the SLE fit, mean and standard deviation.
+- device: D3
+  quantity: tan_delta
+  value: 0.00032
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table I
+  notes: Loss tangent of the metal-substrate interface (MS) from the SLE fit, upper bound because the fit could not resolve it (Supplement, upper-bound method).
+- device: D3
+  quantity: tan_delta
+  value: 0.0029
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table I
+  notes: Loss tangent of the substrate-air interface (SA) from the SLE fit, upper bound because the fit could not resolve it (Supplement, upper-bound method).
+- device: D3
+  quantity: tan_delta
+  value: 0.0294
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.0029
+  data_location: Table I
+  notes: Loss tangent of the metal-air interface (MA) from the SLE fit, mean and standard deviation.
+- device: D3
+  quantity: tan_delta
+  value: 2.6e-7
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 8.0e-8
+  data_location: Table I
+  notes: Loss tangent of the bulk silicon substrate (Si) from the SLE fit, mean and standard deviation.
+- device: D4
+  quantity: tan_delta
+  value: 0.00013
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table I
+  notes: Loss tangent of the metal-substrate interface (MS) from the SLE fit, upper bound because the fit could not resolve it (Supplement, upper-bound method).
+- device: D4
+  quantity: tan_delta
+  value: 0.0035
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Table I
+  notes: Loss tangent of the substrate-air interface (SA) from the SLE fit, upper bound because the fit could not resolve it (Supplement, upper-bound method).
+- device: D4
+  quantity: tan_delta
+  value: 0.0327
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 0.0036
+  data_location: Table I
+  notes: Loss tangent of the metal-air interface (MA) from the SLE fit, mean and standard deviation.
+- device: D4
+  quantity: tan_delta
+  value: 1.3e-7
+  unit: '1'
+  statistic: fit_parameter
+  uncertainty: 1.7e-7
+  data_location: Table I
+  notes: Loss tangent of the bulk silicon substrate (Si) from the SLE fit, mean and standard deviation.
+- device: D1
+  quantity: Qi_SP
+  value: 8.6e+5
+  unit: '1'
+  statistic: reported
+  labels: [MS]
+  data_location: Main text p. 3
+  conditions: {photon_number: 1}
+  notes: Single-photon internal Q (Q_LP, photon number about 1) of the TiN MS design without HF. The text does not say
+    whether it is a mean over the resonators.
+- device: D1
+  quantity: Qi_SP
+  value: 8.0e+5
+  unit: '1'
+  statistic: reported
+  labels: [SA]
+  data_location: Main text p. 3
+  conditions: {photon_number: 1}
+  notes: TiN SA design without HF.
+- device: D2
+  quantity: Qi_SP
+  value: 1.3e+6
+  unit: '1'
+  statistic: reported
+  labels: [MS]
+  data_location: Main text p. 3
+  conditions: {photon_number: 1}
+  notes: TiN MS design after the HF etch, a 50% increase over D1.
+- device: D2
+  quantity: Qi_SP
+  value: 2.1e+6
+  unit: '1'
+  statistic: reported
+  labels: [SA]
+  data_location: Main text p. 3
+  conditions: {photon_number: 1}
+  notes: TiN SA design after the HF etch, a 160% increase over D1.
+pending_figures:
+- {figure: Fig. 3, what: Measured vs predicted mean Q_TLS per design for TiN, TiN with HF, Al and Al with HF}
+- {figure: Fig. 4, what: Measured 1/Q_TLS per TiN design with and without HF and the predicted substrate-air share}
+- {figure: Fig. S2, what: Measured 1/Q_TLS per Al design with and without HF and the predicted metal-air share}

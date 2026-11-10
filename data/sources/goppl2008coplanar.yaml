@@ -1,0 +1,199 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: goppl2008coplanar
+institution: ETH Zurich
+key_variable: Coupling capacitance (finger vs gap capacitors) and length of Al CPW resonators, loaded Q control
+curation:
+  source_read: arXiv PDF v1, full text, Tables I and II, Figs. 1 to 8. Copy in the worker scratch folder (sha256 00bfed3e)
+  source_version: arXiv:0807.4094v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 12)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity (100) Si with 550 nm thermal oxide
+  freq_GHz_min: 2.2678
+  freq_GHz_max: 8.1778
+  n_devices: 18
+  notes: Symmetrically capacitively coupled half-wave CPW resonators, one per 2 mm x 7 mm chip. The paper made more than
+    80 and characterized more than 30, of which it tabulates 18. Sub-devices A to L are the 2.3 GHz resonators of Table II
+    with finger (A to H, 8 down to 1 finger pairs) or gap (I to L, 10 to 50 um wide) coupling capacitors. Sub-devices
+    L1 to L6 are Q-Vault names for the six rows of Table I, gap-coupled (10 um) resonators of different designed length.
+    The first Table I row has the same frequency as device I, but the paper does not say they are the same chip. Simulated
+    coupling capacitances (0.24 to 56.4 fF, Table II) have no vocabulary quantity and are kept in the sub-device notes.
+    The paper also reports Tc 1.23 K, normal resistivity 2.06e-9 Ohm m at Tc, RRR 8.6 and an estimated London depth of
+    about 43 nm for the Al film, and an effective permittivity of 5.05 from the length dependence of f0.
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: inline_transmission
+    center_width_um: 10
+    gap_um: 6.6
+    details: Centre conductor coupled at both ends to input and output lines through gap capacitors (10 to 50 um wide) or
+      finger capacitors (1 to 8 finger pairs, fingers 100 um long, 3.3 um wide, 3.3 um apart). Designed lengths 8 to 29 mm
+      for fundamental frequencies 2 to 9 GHz. Characteristic impedance from simulation is 59.7 Ohm, because the design was
+      made for another substrate.
+    data_location: Sec. II, Fig. 1, Fig. 2, Sec. III
+  fabrication:
+    data_location: Sec. II (Device geometry, fabrication and measurement technique) and Acknowledgments
+    facility: ETH Zurich FIRST Center for Micro- and Nanoscience (acknowledged)
+    substrate:
+      material: si
+      orientation: (100)
+      grade: high resistivity, undoped, thermally oxidized
+      resistivity_kohm_cm: 3
+      thickness_um: 500
+      wafer_diameter_mm: 50.8
+      details: Two inch wafers (50.8 mm is the unit conversion), thermal oxide 550 nm plus or minus 50 nm by SEM, total
+        thickness 500 plus or minus 25 um. Bulk resistivity above 3000 Ohm cm from a room temperature van der Pauw measurement.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 200
+      details: 200 plus or minus 5 nm at 5 Angstrom per second.
+    patterning:
+      etch: liftoff
+      details: Optical lithography with about 1 um of negative resist ma-N 1410, metallization, liftoff in acetone at 50 C.
+        Diced into 2 mm x 7 mm chips. Feature sizes within 100 nm of design by SEM.
+        The exposure tool is not named, so lithography is left out.
+  sub_devices:
+  - {label: A, attributes: {mode_freq_GHz: 2.2678}, notes: '8+8 finger capacitors, simulated coupling capacitance 56.4 fF'}
+  - {label: B, attributes: {mode_freq_GHz: 2.2763}, notes: '7+7 finger, 48.6 fF'}
+  - {label: C, attributes: {mode_freq_GHz: 2.2848}, notes: '6+6 finger, 42.9 fF'}
+  - {label: D, attributes: {mode_freq_GHz: 2.2943}, notes: '5+5 finger, 35.4 fF'}
+  - {label: E, attributes: {mode_freq_GHz: 2.3086}, notes: '4+4 finger, 26.4 fF'}
+  - {label: F, attributes: {mode_freq_GHz: 2.3164}, notes: '3+3 finger, 18.0 fF'}
+  - {label: G, attributes: {mode_freq_GHz: 2.3259}, notes: '2+2 finger, 11.3 fF'}
+  - {label: H, attributes: {mode_freq_GHz: 2.3343}, notes: '1+1 finger, 3.98 fF'}
+  - {label: I, attributes: {mode_freq_GHz: 2.3430}, notes: '10 um gap, 0.44 fF'}
+  - {label: J, attributes: {mode_freq_GHz: 2.3448}, notes: '20 um gap, 0.38 fF'}
+  - {label: K, attributes: {mode_freq_GHz: 2.3459}, notes: '30 um gap, 0.32 fF'}
+  - {label: L, attributes: {mode_freq_GHz: 2.3464}, notes: '50 um gap, 0.24 fF'}
+  - {label: L1, attributes: {mode_freq_GHz: 2.3430}, notes: 'Table I, designed length 28.449 mm, 10 um gap coupling'}
+  - {label: L2, attributes: {mode_freq_GHz: 3.5199}, notes: 'Table I, designed length 18.970 mm'}
+  - {label: L3, attributes: {mode_freq_GHz: 4.6846}, notes: 'Table I, designed length 14.220 mm'}
+  - {label: L4, attributes: {mode_freq_GHz: 5.8491}, notes: 'Table I, designed length 11.380 mm'}
+  - {label: L5, attributes: {mode_freq_GHz: 7.0162}, notes: 'Table I, designed length 9.4800 mm'}
+  - {label: L6, attributes: {mode_freq_GHz: 8.1778}, notes: 'Table I, designed length 8.1300 mm'}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Pulse-tube dilution refrigerator (VeriCold, Ref. 31)
+  base_temperature_mK: 20
+  data_location: Sec. II (measurement paragraph)
+  details: Transmission S21 measured with a 40 GHz vector network analyzer. High-Q resonators were read through a HEMT
+    at the 4 K stage plus one or two room temperature amplifiers of 35 dB gain each. Low-Q resonators were measured
+    without the extra amplifiers. Input attenuation and filtering are not described.
+  lines:
+  - role: output
+    label: Output
+    parts:
+    - {stage: 4K, part: hemt, gain_dB: 32, details: 'Noise temperature about 5 K, used for high-Q resonators only', optional: true}
+measurements:
+- device: D1
+  quantity: Qi_HP
+  value: 2.3e+5
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. IV (text on Fig. 6a)
+  conditions: {temperature_mK: 20, freq_GHz: 2.3}
+  notes: Internal Q at which the loaded Q of the undercoupled 2.3 GHz resonators saturates. Spectra were taken at a drive
+    power chosen for the highest measurable Q (above the regime of strong dielectric loss, below nonlinearity, which sets
+    in near -70 dBm at the input port), so this is a high-power value. The authors attribute it to dielectric loss.
+  labels: [I, J, K, L]
+- device: D1
+  quantity: Ql
+  value: 2.3e+5
+  unit: '1'
+  statistic: max
+  data_location: Table II, device K and L
+  conditions: {temperature_mK: 20}
+  notes: Largest loaded Q in Table II (devices K and L, gap-coupled, undercoupled).
+  labels: [K, L]
+- device: D1
+  quantity: Ql
+  value: 3.7e+2
+  unit: '1'
+  statistic: min
+  data_location: Table II, device A
+  conditions: {temperature_mK: 20}
+  notes: Smallest loaded Q in Table II (8+8 finger capacitors, overcoupled).
+  labels: [A]
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Ql
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [A, 3.7e+2]
+  - [B, 4.9e+2]
+  - [C, 7.5e+2]
+  - [D, 1.1e+3]
+  - [E, 1.7e+3]
+  - [F, 3.9e+3]
+  - [G, 9.8e+3]
+  - [H, 7.5e+4]
+  - [I, 2.0e+5]
+  - [J, 2.0e+5]
+  - [K, 2.3e+5]
+  - [L, 2.3e+5]
+  method: table
+  data_location: Table II
+  conditions: {temperature_mK: 20}
+  notes: Measured loaded Q, the resonance frequency over the Lorentzian full width, at the power giving the highest Q.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [A, 2.2678]
+  - [B, 2.2763]
+  - [C, 2.2848]
+  - [D, 2.2943]
+  - [E, 2.3086]
+  - [F, 2.3164]
+  - [G, 2.3259]
+  - [H, 2.3343]
+  - [I, 2.3430]
+  - [J, 2.3448]
+  - [K, 2.3459]
+  - [L, 2.3464]
+  method: table
+  data_location: Table II
+  conditions: {temperature_mK: 20}
+  notes: Measured fundamental resonance frequency. It falls with increasing coupling capacitance (capacitive loading).
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [L1, 2.3430]
+  - [L2, 3.5199]
+  - [L3, 4.6846]
+  - [L4, 5.8491]
+  - [L5, 7.0162]
+  - [L6, 8.1778]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 20}
+  notes: Measured fundamental frequency against designed length (in the sub-device notes), all with 10 um gap capacitors.
+pending_figures:
+- {figure: Fig. 3a, what: Transmission spectrum of a 4.7 GHz gap-coupled resonator with Lorentzian fit}
+- {figure: Fig. 3b, what: Measured f0 against resonator length with fit giving the effective permittivity}
+- {figure: Fig. 4, what: S21 spectra of the twelve 2.3 GHz resonators A to L with transmission matrix fits}
+- {figure: Fig. 6, what: Loaded Q and insertion loss against coupling capacitance with LCR model}
+- {figure: Fig. 7, what: Extracted against simulated coupling capacitance, and f0 against coupling capacitance}
+- {figure: Fig. 8, what: Loaded Q against mode number for resonator D (fundamental and 5 harmonics)}

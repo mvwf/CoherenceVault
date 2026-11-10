@@ -1,0 +1,254 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: grunhaupt2018granular
+institution: Karlsruhe Institute of Technology
+key_variable: Fluxonium with a granular aluminum superinductor strip
+curation:
+  source_read: arXiv PDF v1 (sha256 71cdc75b), main text and Supplemental Material
+  source_version: arXiv:1809.10646v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D waveguide
+  base_metal: Al and granular Al (GrAl)
+  substrate: c-plane sapphire, double-side polished
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 0.594
+  freq_GHz_max: 12.540
+  n_devices: 1
+  notes: One fluxonium whose superinductor is a 300 um long GrAl strip (40 nm, 0.8e3 uOhm cm, sheet inductance 0.1 nH
+    per square), tunable from 0.594 GHz at half flux to about 12.54 GHz at zero flux (12.538 GHz in the Fig. 2 caption,
+    12.540 GHz in the supplement). Coherence is best at the half-flux sweet spot. Rabi frequency 38 MHz (13 ns pi
+    pulse). Pure dephasing time about 72 us at half flux as computed by the authors from T1 and T2R. Away from the
+    sweet spots T2 drops to about 50 ns, which the authors tie to a flux noise amplitude of 30 uPhi0. At zero flux the
+    decay is a two-exponential mix with a residual time of 13.0 us and a quasiparticle-induced extra decay of 3.2 us
+    present 34 percent of the time (Fig. S1a). Estimated superinductor impedance 10 to 16 kOhm, first self-resonance
+    17.4 GHz (simulated), junction area about 0.06 um2 from SEM, anticrossing with the readout resonator about 3 MHz.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: granular_al
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: inductive
+    feedline_coupling: other
+    readout_port: reflection
+    details: The qubit loop shares an inductance Ls of about 1 nH with a lumped readout resonator (Lr, Cr), all
+      inductors being GrAl strips. The resonator couples to a copper rectangular waveguide through its electric dipole
+      moment (no feedline) and is measured in reflection. The drive enters the sample on a separate input line
+      (Fig. S3). How the external flux is applied is not stated.
+    data_location: Fig. 1(a-e), Fig. 2, main text p. 2, Supplement Fig. S3
+  fabrication:
+    data_location: Main text p. 2, Supplement (Sample fabrication, Fig. S2), Acknowledgments
+    facility: KIT Nanostructure Service Laboratory (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      details: Double-side polished.
+    base_film:
+      material: granular Al
+      deposition: other
+      thickness_nm: 40
+      details: Zero-angle evaporation of GrAl (Al in oxygen) for all inductive parts, resistivity 0.8e3 uOhm cm, sheet
+        resistance about 0.2 kOhm at room temperature, in the same vacuum cycle as the junction. Evaporation source not
+        stated.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: Single e-beam lithography (50 keV) with a PMMA/(PMMA-MMA) stack, three-angle evaporation and liftoff for
+        the whole circuit.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      details: Niemeyer-Dolan bridge combined with an asymmetric undercut for the short Al feedlines, two-angle Al
+        evaporation of 20 nm and 30 nm, joined to the GrAl film by connection pads about 2 um from the junction.
+        Oxidation recipe not stated.
+    packaging:
+      enclosure: Hermetically sealed copper rectangular waveguide
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Inside a copper-aluminum shield with infrared-absorbing coating and a mu-metal shield, on the 25 mK stage.
+measurements:
+- device: D1
+  quantity: T1
+  value: 23
+  unit: us
+  statistic: time_avg
+  uncertainty: 4
+  data_location: Main text p. 3, Fig. 3(a)
+  conditions: {flux_Phi0: -0.5, freq_GHz: 0.594}
+  notes: Average of about 6000 T1 measurements over about 17 h at the half-flux sweet spot, the uncertainty being the
+    spread of the distribution.
+- device: D1
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: min
+  data_location: Main text p. 2
+  conditions: {flux_Phi0: -0.5, freq_GHz: 0.594}
+  notes: Low end of the stated typical T1 range at half flux.
+- device: D1
+  quantity: T1
+  value: 30
+  unit: us
+  statistic: max
+  data_location: Main text p. 2
+  conditions: {flux_Phi0: -0.5, freq_GHz: 0.594}
+  notes: High end of the stated typical T1 range at half flux.
+- device: D1
+  quantity: T2R
+  value: 28
+  unit: us
+  statistic: single
+  data_location: Fig. 3(b) caption
+  conditions: {flux_Phi0: -0.5, freq_GHz: 0.59437}
+  notes: Ramsey fringes with 110 kHz detuning averaged over 70 min.
+- device: D1
+  quantity: T2R
+  value: 30
+  unit: us
+  statistic: max
+  qualifier: '~'
+  data_location: Abstract, main text p. 2
+  conditions: {flux_Phi0: -0.5, freq_GHz: 0.594}
+  notes: Stated as up to 30 us. T2R fluctuates in time (Fig. 3b inset).
+- device: D1
+  quantity: T2E
+  value: 46
+  unit: us
+  statistic: max
+  data_location: Main text p. 3
+  conditions: {flux_Phi0: -0.5, freq_GHz: 0.594}
+  notes: Spin echo, stated as up to 46 us.
+- device: D1
+  quantity: T2R
+  value: 3.8
+  unit: us
+  statistic: single
+  data_location: Main text p. 3, Supplement Fig. S1(b)
+  conditions: {flux_Phi0: 0, freq_GHz: 12.540}
+  notes: Ramsey at the zero-flux sweet spot with 1.15 MHz detuning, averaged over 30 min.
+- device: D1
+  quantity: T1
+  value: 13.0
+  unit: us
+  statistic: fit_parameter
+  data_location: Main text p. 3, Supplement Fig. S1(a)
+  conditions: {flux_Phi0: 0, freq_GHz: 12.540}
+  notes: Residual relaxation time Tr of the two-exponential fit at zero flux. The extra quasiparticle decay time is
+    3.2 us with probability 34 percent.
+- device: D1
+  quantity: x_qp
+  value: 4.1e-7
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 3
+  conditions: {flux_Phi0: -0.5}
+  notes: Upper estimate in the GrAl superinductor, assuming quasiparticles limit T1 at half flux.
+- device: D1
+  quantity: x_qp
+  value: 1.2e-5
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 3
+  conditions: {flux_Phi0: 0}
+  notes: Near the junction, from the quasiparticle decay rate at zero flux.
+- device: D1
+  quantity: f01
+  value: 594.37
+  unit: MHz
+  statistic: single
+  data_location: Fig. 3(b) caption, Fig. 2 caption
+  conditions: {flux_Phi0: -0.5}
+- device: D1
+  quantity: f01
+  value: 12.540
+  unit: GHz
+  statistic: single
+  data_location: Supplement Fig. S1 text and caption
+  conditions: {flux_Phi0: 0}
+  notes: The Fig. 2 caption gives 12.538 GHz.
+- device: D1
+  quantity: L_J
+  value: 13.2
+  unit: nH
+  statistic: fit_parameter
+  data_location: Main text p. 2, Fig. 2 caption
+  notes: From the fit of the fluxonium Hamiltonian to the spectrum. The same fit gives the loop inductance Lq + Ls =
+    225.6 nH.
+- device: D1
+  quantity: C_sigma
+  value: 5.2
+  unit: fF
+  statistic: fit_parameter
+  data_location: Main text p. 2, Fig. 2 caption
+  notes: Fitted fluxonium capacitance CJ from the spectrum. The junction alone is estimated at 3 fF from its area.
+- device: D1
+  quantity: f_readout
+  value: 7.278
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 2, Fig. 2 caption
+  notes: Dressed readout resonator frequency.
+- device: D1
+  quantity: kappa
+  value: 3.2
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 2
+  notes: Readout resonator linewidth.
+- device: D1
+  quantity: two_chi
+  value: 130
+  unit: kHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text p. 2, Fig. 2 lower panel
+  conditions: {flux_Phi0: -0.5}
+  notes: Estimated qubit-state-dependent shift of the resonator frequency, stated as in the range of 130 kHz.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Commercial dilution refrigerator (model not stated)
+  base_temperature_mK: 25
+  shielding: [mu_metal, ir_shield]
+  data_location: Supplement Fig. S3 and caption, main text p. 2
+  details: Plates drawn at 1.6 K, 150 mK (taken as cold plate) and 25 mK (mixing chamber). A part is given the stage of
+    the dashed line to its left. Parts at the 1.6 K line are at stage not_stated because no vocabulary stage matches.
+    The home-made Stycast IR filter is designed for 50 Ohm and attenuates more than 10 dB above 60 GHz. A +63 dB
+    amplifier follows at room temperature. Interferometric readout, one copy of the pulse goes directly to the ADC.
+  lines:
+  - role: drive
+    label: manipulation
+    parts:
+    - {stage: not_stated, part: attenuator, dB: 30, details: at the 1.6 K plate}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: readout_input
+    label: readout
+    parts:
+    - {stage: not_stated, part: attenuator, dB: 30, details: at the 1.6 K plate}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: home-made Stycast filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: circulator}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: hemt, gain_dB: 43, details: at the 1.6 K plate}
+pending_figures:
+- {figure: Fig. 3(a) inset, what: Histogram of about 6000 individual T1 values at half flux}
+- {figure: Fig. 3(c), what: T2R and qubit detuning versus flux near half flux}
+- {figure: Fig. 2, what: Qubit transition frequency and resonator shift versus external flux}
+- {figure: Fig. S1(c), what: T2R and qubit detuning versus flux near zero flux}

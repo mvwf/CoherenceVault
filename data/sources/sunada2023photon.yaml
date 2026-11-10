@@ -1,0 +1,249 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sunada2023photon
+institution: The University of Tokyo and RIKEN Center for Quantum Computing
+key_variable: Nonlinear (SQUID) Purcell filter that narrows the readout linewidth only during a readout pulse
+curation:
+  source_read: arXiv v2 PDF (2309.04315v2, sha256 33ebcb6e) downloaded from arXiv, full text and Appendices A to E,
+    Figs. 2, 6 and Tables I to V rendered
+  source_version: arXiv:2309.04315v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: TiN
+  substrate: Si
+  junction_stack: Al/AlOx/Al (evaporated Al, oxide not stated)
+  freq_GHz_min: 8.4969
+  freq_GHz_max: 8.4969
+  n_devices: 1
+  notes: One data qubit read out through a half-wave readout resonator with an intrinsic Purcell filter, which couples to
+    the readout waveguide through a nonlinear filter (device D2). The chip also holds a second readout resonator and a
+    linear Purcell filter that are not used. All values are at the optimal coil current of 8 uA, where the filter is
+    resonant with the readout resonator (no flux vocabulary for a coil current). The gate-fidelity experiments of
+    Sec. IV D were done in a second cooldown with the same sample. The paper computes that without any Purcell filter the
+    qubit T1 would be limited to 47 ns and with only the nonlinear filter to 5 us (Appendix D). These are limits of
+    configurations other than the real device, so they stay here and are not stored as T1_purcell.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: none
+    details: The readout resonator is a half-wave line with an intrinsic Purcell filter as in the group's earlier work. It
+      couples capacitively to the nonlinear filter, a quarter-wave resonator interrupted by a SQUID that is galvanically
+      tied to the readout waveguide and measured in reflection. The filter is tuned by a coil in the sample holder, the
+      qubit has a single junction and its own capacitively coupled control line.
+    data_location: Sec. IV A, Fig. 2(a)-(d), Fig. 6
+  fabrication:
+    data_location: Fig. 2 caption, Fig. 6
+    substrate:
+      material: si
+    base_film:
+      material: TiN
+      details: Epitaxially grown titanium nitride. Deposition method, thickness and temperature not stated.
+    junction:
+      stack: Al/AlOx/Al
+      details: Evaporated aluminum. The filter SQUID was made in the same step as the qubit junction. The quarter-wave
+        filter was shortened by shorting its end with an aluminum pad. Junction method and oxidation not stated.
+    packaging:
+      enclosure: Sample holder with a flux coil, inside magnetic shields and a copper shield
+      magnetic_shield: true
+      details: Shields as drawn in Fig. 6. The unused chip port is terminated in 50 Ohm.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: Si
+  n_devices: 1
+  notes: The nonlinear Purcell filter, a SQUID-interrupted quarter-wave resonator on the same chip as D1. Its coupling to
+    the readout resonator g_cf/2pi is 88 MHz (Table III), stored here only in the notes because the coupling quantities are
+    defined for qubits. Its anharmonicity was taken from the power dependence of the reflection spectrum, the other values
+    from a fit of measurement-induced dephasing rates (Appendix B).
+  resonator:
+    kind: cpw_quarter_wave
+    port: reflection
+    details: Interrupted by a SQUID, galvanically connected to the readout waveguide at the SQUID end, tuned by an external coil.
+    data_location: Sec. IV A, Fig. 2(b)-(d)
+  fabrication:
+    data_location: Fig. 2 caption
+    substrate:
+      material: si
+    base_film:
+      material: TiN
+      details: Same chip as D1, epitaxial TiN with an evaporated Al SQUID.
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 44
+  shielding: [magnetic_shield, other]
+  data_location: Fig. 6, Appendix A
+  details: Stages are the plate labels of Fig. 6 (58 K, 4 K, 0.85 K, 130 mK, 44 mK), stored as 50K, 4K, still, cold_plate
+    and mxc. Parts drawn below the 44 mK line are stored at mxc. The sample sits inside magnetic shields within a copper
+    shield (other). The JPA is used only for the 40 ns readout, the 200 ns readout uses the HEMT alone. Room-temperature
+    electronics (AWGs, IQ mixers, image-reject mixer, ADC, a frequency doubler for the pump) are not listed.
+  lines:
+  - role: drive
+    label: Qubit control
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 9}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: readout_input
+    label: Readout
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator, details: Sends the readout to the filter port and the reflected signal to the output line}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator, details: Drawn as a circulator with a terminated port}
+    - {stage: mxc, part: bandpass_filter, details: 9 to 11 GHz passband}
+    - {stage: mxc, part: isolator, details: Drawn as a circulator with a terminated port}
+    - {stage: mxc, part: jpa, optional: true, details: Reflection JPA on a circulator and used for the 40 ns readout only}
+    - {stage: mxc, part: attenuator, details: Labelled 0 dB at the 44 mK plate}
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: 4K, part: attenuator, details: Labelled 0 dB}
+    - {stage: 4K, part: hemt}
+    - {stage: 50K, part: attenuator, dB: 1}
+    details: NbTi cable between the 44 mK plate and the 4 K stage. A room-temperature amplifier follows.
+  - role: pump
+    label: JPA pump
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: bandpass_filter, details: 18 to 22 GHz passband}
+    - {stage: mxc, part: bias_tee, details: Combines the pump with the JPA flux bias}
+    details: Pump at twice 9.925 GHz from a doubler, with a room-temperature amplifier.
+  - role: flux
+    label: Coil and JPA flux bias
+    count: 2
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, details: 1 MHz cutoff}
+    - {stage: 4K, part: lowpass_filter, details: 2 kHz cutoff}
+    details: Two twisted-pair dc lines from current sources, one to the coil in the sample holder, one to the JPA bias tee.
+measurements:
+- device: D1
+  quantity: T1
+  value: 17
+  unit: us
+  statistic: reported
+  uncertainty: 1
+  data_location: Table I, Sec. IV A
+  conditions: {freq_GHz: 8.4969}
+  notes: At the coil current of 8 uA. The paper says T1 barely depends on the filter detuning.
+- device: D1
+  quantity: T2R
+  value: 27
+  unit: us
+  statistic: reported
+  uncertainty: 2
+  data_location: Table I
+  conditions: {freq_GHz: 8.4969}
+  notes: Ramsey time at the coil current of 8 uA.
+- device: D1
+  quantity: T2E
+  value: 29
+  unit: us
+  statistic: reported
+  uncertainty: 2
+  data_location: Table I
+  conditions: {freq_GHz: 8.4969}
+  notes: Hahn echo at the coil current of 8 uA. Fig. 3(c) shows T2 echo against filter detuning, with error bars from
+    repeats over three hours.
+- device: D1
+  quantity: f01
+  value: 8.4969
+  unit: GHz
+  statistic: reported
+  data_location: Table I, Sec. IV A
+  notes: Resonator-dressed qubit frequency.
+- device: D1
+  quantity: anharmonicity
+  value: -346.5
+  unit: MHz
+  statistic: reported
+  data_location: Table I
+- device: D1
+  quantity: f_readout
+  value: 9.7927
+  unit: GHz
+  statistic: reported
+  data_location: Table II, Sec. IV A
+  notes: Readout resonator frequency dressed by the qubit in its ground state, assumed independent of the coil current.
+- device: D1
+  quantity: two_chi
+  value: -11.8
+  unit: MHz
+  statistic: reported
+  data_location: Table II, Sec. IV A
+  notes: The paper's full dispersive shift chi_qc of the readout resonator, with its sign.
+- device: D1
+  quantity: readout_error
+  value: 0.6
+  unit: percent
+  statistic: single
+  data_location: Table IV, Sec. IV C, Abstract
+  notes: Readout infidelity of the 40 ns readout pulse with the JPA, the complement of the 99.4 percent readout fidelity in
+    the abstract. The QND infidelity of the same readout is 0.8 percent (Table V, no vocabulary). Readout tone 9.8 GHz.
+- device: D1
+  quantity: readout_error
+  value: 1.7
+  unit: percent
+  statistic: single
+  data_location: Table IV, Sec. IV C
+  notes: Readout infidelity of the 200 ns readout pulse with the HEMT only (readout fidelity 98.3 percent). Its QND
+    infidelity is 2.2 percent (Table V).
+- device: D2
+  quantity: f_res
+  value: 9.791
+  unit: GHz
+  statistic: reported
+  data_location: Table III
+  notes: Nonlinear filter frequency at the coil current of 8 uA.
+- device: D2
+  quantity: anharmonicity
+  value: -0.12
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table III, Sec. IV A
+  notes: Filter anharmonicity at 8 uA, fitted from the power dependence of the reflection spectrum (Fig. 4b).
+- device: D2
+  quantity: kappa_ext
+  value: 310
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Table III, Sec. IV A
+  notes: External linewidth kappa_f/2pi of the nonlinear filter, printed as 0.31 GHz, from the fit of Appendix B.
+pending_figures:
+- {figure: Fig. 2(e), what: Filter frequency against coil current (reflection phase map)}
+- {figure: Fig. 3(b), what: Photon-noise-induced dephasing rate per noise photon against filter detuning}
+- {figure: Fig. 3(c), what: T2 echo and pure dephasing time against filter detuning without injected noise}
+- {figure: Fig. 4(c), what: Measurement rate against readout amplitude squared}
+- {figure: Fig. 5, what: Randomized-benchmarking gate fidelity against injected noise-photon number at 8 and 12 uA}
+- {figure: Fig. 7, what: Measurement-induced dephasing rate per power against tone frequency for nine coil currents}

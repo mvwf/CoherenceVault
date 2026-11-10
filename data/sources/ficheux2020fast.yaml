@@ -1,0 +1,272 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: ficheux2020fast
+institution: University of Maryland
+key_variable: Microwave-activated CZ gate between two capacitively coupled low-frequency (72 and 136 MHz) fluxoniums in a 3D
+  cavity
+curation:
+  source_read: arXiv v1 PDF downloaded from arxiv.org (sha256 b7bc7dfa, 17 pages, stamp arXiv:2011.02634v1), full text and
+    Appendices A to F, Tables I to IV, page 9 (Fig. 7 wiring) rendered
+  source_version: arXiv:2011.02634v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D
+  base_metal: Al
+  substrate: high-resistivity Si
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle evaporation
+  freq_GHz_min: 0.07233
+  freq_GHz_max: 0.13641
+  n_devices: 2
+  sub_devices:
+  - label: A
+    attributes: {mode_freq_GHz: 0.07233}
+    notes: Qubit A, array of 310 junctions.
+  - label: B
+    attributes: {mode_freq_GHz: 0.13641}
+    notes: Qubit B, array of 206 junctions.
+  notes: Two fluxoniums on one Si chip coupled by a shared capacitance (about 1.2 fF, J_C = 224 MHz in the n_A n_B term), both
+    read out jointly and driven through one input port of a 3D copper cavity at 7.4806 GHz. One external coil biases both
+    loops, and a small field non-uniformity leaves the two sweet spots about 0.14 percent of a flux quantum apart, so all
+    gate data are taken at a coil current of 33.7 uA halfway between them. The CZ gate is a 61.6 ns pulse between the
+    |10>-|20> (5.1766 GHz) and |11>-|21> (5.1986 GHz) transitions, which are split by 22 MHz. Those non-computational
+    transitions have T1 8.9 and 6.1 us, T2R 2.5 and 1.7 us, T2E 9.3 and 4.3 us (Table II, not stored because they are not
+    qubit transitions) and limit the gate error. The authors attribute the 50 to 60 us qubit coherence to a residual thermal
+    photon population of about 5e-3 in the cavity. Cavity-pulse initialization raises the excited populations to 86 and 88
+    percent (reversed thermal states the paper quotes as 3.7 and 5.9 mK, not stored as T_eff). Single-qubit gates (150 ns on
+    A, 75 ns on B) have Clifford error rates of 6.3e-3 (A) and 1.07e-2 (B) alone and suffer about 3 percent cross-talk error
+    when simultaneous (Table III), and two-qubit Clifford-group gate fidelities from 93.8 to 99.2 percent are in Table IV.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    flux_bias: global_coil
+    coupler: direct_capacitive
+    qubits_per_resonator: 2
+    regime: Low-frequency fluxonium operated near half flux quantum, EC about 1 GHz
+    details: Same design as the authors' earlier high-coherence fluxonium except that the antennas are made asymmetric, so the
+      charging energy and the coupling to the cavity mode can be set separately. EC designed near 1 GHz to put the 1-2
+      transitions at 4 to 5 GHz. Array of 310 junctions for A and 206 for B. Both qubits, the gate pulse and readout share
+      the cavity input port, the output port leads to the amplifier chain (Fig. 7).
+    data_location: Sec. II, Fig. 1(a), Appendix A, Appendix B and Fig. 7
+  fabrication:
+    data_location: Appendix A, Fig. 7
+    substrate:
+      material: si
+      grade: high resistivity
+    base_film:
+      material: Al
+      details: The whole circuit comes from the junction double-angle evaporation, two Al layers of 20 and 40 nm with a thin
+        oxide between them (evaporation method not named), see junction.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: MAA/PMMA resist bilayer, double-angle evaporation of 20 and 40 nm Al separated by a thin oxide barrier, which
+        sets EJ of the small junctions. Arrays of 310 (A) and 206 (B) identical junctions, matching the ratio EL_B/EL_A.
+    packaging:
+      enclosure: 3D copper cavity inside Cryoperm and aluminum foil
+      enclosure_material: cu
+      magnetic_shield: true
+measurements:
+- device: D1
+  quantity: F2Q
+  value: 99.2
+  unit: percent
+  statistic: single
+  uncertainty: 0.1
+  data_location: Abstract, Sec. IV, Fig. 6
+  notes: CZ gate fidelity from interleaved randomized benchmarking (gate error 8 +/- 1 e-3), 61.6 ns gate after CMA-ES
+    optimization. Reference two-qubit Clifford fidelity 96.0 +/- 0.1 percent.
+- device: D1
+  quantity: F2Q
+  value: 97
+  unit: percent
+  statistic: single
+  data_location: Sec. IV, Fig. 4(b)
+  notes: CZ process fidelity from quantum process tomography (printed 0.97), thought to be dominated by SPAM errors.
+- device: D1
+  quantity: T2E
+  value: 47
+  unit: us
+  statistic: single
+  labels: [A]
+  data_location: Sec. II
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Spin-echo time of qubit A at its own sweet spot (31 us at the shared operating bias, Table II).
+- device: D1
+  quantity: T2E
+  value: 67
+  unit: us
+  statistic: single
+  labels: [B]
+  data_location: Sec. II
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Spin-echo time of qubit B at its own sweet spot (64 us at the shared operating bias, Table II).
+- device: D1
+  quantity: zz
+  value: 46
+  unit: kHz
+  statistic: reported
+  data_location: Abstract, Sec. II
+  notes: Static ZZ rate xi_ZZ = (E00 + E11 - E01 - E10)/h, from the fitted spectrum (the text does not say it was measured
+    directly).
+- device: D1
+  quantity: g_qq
+  value: 224
+  unit: MHz
+  statistic: fit_parameter
+  labels: [A, B]
+  data_location: Table I, Sec. II
+  notes: J_C, the coefficient of the charge-charge term J_C n_A n_B in Eq. (1), not a g between qubit transitions. Fitted
+    from two-tone spectroscopy. Corresponds to a mutual capacitance of about 1.2 fF.
+- device: D1
+  quantity: f_readout
+  value: 7.4806
+  unit: GHz
+  statistic: single
+  data_location: Sec. II
+  notes: Frequency of the shared 3D copper readout cavity.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 0.07233]
+  - [B, 0.13641]
+  method: table
+  data_location: Table II
+  conditions: {temperature_mK: 14}
+  notes: Qubit transitions |00>-|10> (A) and |00>-|01> (B) at the shared operating bias (coil current 33.7 uA, between the
+    two sweet spots). The abstract rounds them to 72.3 and 136.3 MHz.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points:
+  - [A, 347]
+  - [B, 282]
+  method: table
+  data_location: Table II, Sec. II
+  conditions: {temperature_mK: 14}
+  notes: At the shared operating bias.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points:
+  - [A, 5.6]
+  - [B, 25.4]
+  method: table
+  data_location: Table II
+  conditions: {temperature_mK: 14}
+  notes: Ramsey times at the shared operating bias, off each qubit's sweet spot.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value]
+  points:
+  - [A, 31]
+  - [B, 64]
+  method: table
+  data_location: Table II, Sec. II
+  conditions: {temperature_mK: 14}
+  notes: Spin-echo times at the shared operating bias.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 0.973]
+  - [B, 1.027]
+  method: table
+  data_location: Table I
+  notes: Fitted to two-tone spectroscopy (Fig. 2).
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 0.457]
+  - [B, 0.684]
+  method: table
+  data_location: Table I
+  notes: Fitted to two-tone spectroscopy. Eq. (1) writes the inductive term as EL phi^2 / 2.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 5.899]
+  - [B, 5.768]
+  method: table
+  data_location: Table I
+  notes: Fitted to two-tone spectroscopy.
+pending_figures:
+- {figure: Fig. 2, what: Two-tone spectroscopy against coil current with the 22 MHz splitting and sweet-spot offset}
+- {figure: Fig. 6, what: Interleaved randomized benchmarking and fidelity of n repeated CZ gates}
+- {figure: Fig. 12, what: Single and simultaneous single-qubit randomized benchmarking}
+- {figure: Fig. 9, what: Qubit populations against cavity pulse duration (readout-induced transitions)}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 14
+  shielding: [cryoperm, other]
+  data_location: Appendix B, Fig. 7
+  details: Plate labels in Fig. 7 are RT, 53 K, 3 K, 780 mK, 80 mK and 14 mK, stored as room_temperature, 50K, 4K, still,
+    cold_plate and mxc. The cavity sits in Cryoperm wrapped in aluminum foil (stored as other). The flux coil is driven by a
+    Yokogawa GS200 through a line with no drawn filtering. Qubit pulses come straight from a Tektronix AWG5014C channel and
+    are combined at room temperature with the gate and readout tones (Rohde and Schwarz SMB100A sources). Room-temperature
+    filters on the drive and pump lines are left out. The JTWPA is from Lincoln Laboratory, its pump enters the output line
+    through a directional coupler below the JTWPA. Isolators are drawn as circulators with 50 Ohm loads, 4 to 8 GHz.
+  lines:
+  - role: input
+    label: in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb low-pass filter}
+  - role: pump
+    label: JTWPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12, details: Pass band 0.25 to 12 GHz}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler}
+  - role: output
+    label: out
+    parts:
+    - {stage: mxc, part: isolator, count: 3, details: 4 to 8 GHz}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: twpa, model: JTWPA (MIT Lincoln Laboratory)}
+    - {stage: mxc, part: isolator, count: 2, details: 4 to 8 GHz}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 12, details: Pass band 0.25 to 12 GHz}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 10, details: Pass band 0.25 to 10 GHz}
+    - {stage: 4K, part: hemt, gain_dB: 40, model: LNF LNC4_16B}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40, model: LNF}

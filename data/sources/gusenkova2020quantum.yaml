@@ -1,0 +1,251 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: gusenkova2020quantum
+institution: Karlsruhe Institute of Technology
+key_variable: Dispersive readout of a grAl fluxonium at large photon numbers (transition rates vs readout photon number)
+curation:
+  source_read: arXiv PDF v2 (sha256 5545b24a), main text and Supplemental Material Sections I to XII, pages 2, 3 and 8
+    rendered
+  source_version: arXiv:2009.14785v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D waveguide
+  base_metal: Al junctions with granular Al superinductor
+  substrate: c-plane sapphire
+  junction_stack: Josephson junctions of a SQUID (barrier not described)
+  freq_GHz_min: 0.88
+  freq_GHz_max: 1.21
+  n_devices: 1
+  notes: One fluxonium whose junction is a SQUID (two junctions EJ' and EJ''), shunted by a grAl superinductance L = 231
+    nH and inductively coupled to a grAl readout resonator through a shared grAl inductance Ls (0.57 nH from the chi fit,
+    +/- 5 percent band). Operated at two flux points Phi1 and Phi2 (frequency minima of the spectrum, Fig. 1b), where
+    the effective EJ/h is 7.1 and 5.6 GHz. The total capacitance C = 6.9 fF combines the junction parallel plate and the
+    electrode coplanar capacitance. The readout resonator has Lr = 22.5 nH and a dipole antenna capacitor Cr = 21.5 fF.
+    Quantum-jump histograms at about 91 photons (Suppl. Fig. 10) give an e to g rate of 41.5 +/- 5.7 kHz and a g to e rate
+    of 4.8 +/- 0.5 kHz at Phi1, and 62.4 +/- 14.1 kHz and 5.3 +/- 0.7 kHz at Phi2. These are not stored, because Gamma1 is
+    the total relaxation rate 1/T1 and there is no vocabulary entry for one-way transition rates. The paper says the
+    downward rate is comparable to the measured free decay rate over the whole photon-number range (Fig. 3b), with spikes
+    at about 72 photons (Phi1) and 18 to 54 photons (Phi2). Other results without vocabulary entries are the feedback state
+    preparation fidelities at 74 photons without a parametric amplifier (99 percent for g, 93 percent for e, 97 percent for
+    e with the DJJAA), the QND infidelity of 2 to 3 percent at 114 photons, the measurement efficiency of 6 percent
+    (effective noise temperature about 6 K against a nominal 2 K for the HEMT), the critical photon number of about 8e3,
+    the resonator self-Kerr of -2.6 kHz and the FPGA feedback latency of 428 ns.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    superinductance: granular_al
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: galvanic
+    feedline_coupling: other
+    readout_port: reflection
+    regime: Fluxonium with an in-situ tunable EJ, operated at frequency minima near 0.9 and 1.2 GHz
+    details: The readout resonator inductance, the fluxonium superinductance and the shared coupling inductance are all
+      grAl. The resonator capacitor is a dipole antenna that couples the resonator to a rectangular copper waveguide and
+      sets its linewidth, and the readout is a single-port reflection measurement. The EJ of the SQUID ranges from 24.0 GHz
+      at zero SQUID flux to 0.71 GHz at SQUID frustration. Fig. 1a draws the qubit drive capacitively coupled at the
+      resonator node, while Suppl. Fig. 5 shows a separate qubit control line to the sample, so drive_line is left out.
+      How flux is applied is not described.
+    data_location: Fig. 1a and caption, main text p. 2, Supplemental Material Sec. I and Fig. 5
+  fabrication:
+    data_location: Main text p. 2
+    substrate:
+      material: sapphire
+      orientation: c-plane
+    base_film:
+      material: granular Al
+      deposition_temp_C: room_temperature
+      thickness_nm: 40
+      details: All inductors are a 40 nm grAl film deposited at room temperature, resistivity 0.8e3 uOhm cm, sheet kinetic
+        inductance 0.1 nH per square. Deposition method and junction process are not described in this paper.
+    packaging:
+      enclosure: Rectangular copper waveguide sample holder
+      enclosure_material: cu
+measurements:
+- device: D1
+  quantity: f01
+  value: 0.88
+  unit: GHz
+  statistic: single
+  data_location: Fig. 3c (left panel label)
+  notes: Qubit g-e frequency at the flux point Phi1. It shifts with photon number through the AC Stark effect.
+- device: D1
+  quantity: f01
+  value: 1.21
+  unit: GHz
+  statistic: single
+  data_location: Fig. 3c (right panel label)
+  notes: Qubit g-e frequency at the flux point Phi2.
+- device: D1
+  quantity: EJ
+  value: 7.1
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. 1c (panel label)
+  notes: Effective EJ/h of the SQUID at the flux point Phi1, from the fitted spectrum.
+- device: D1
+  quantity: EJ
+  value: 5.6
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. 1c (panel label)
+  notes: Effective EJ/h of the SQUID at the flux point Phi2.
+- device: D1
+  quantity: EJ
+  value: 24.0
+  unit: GHz
+  statistic: max
+  data_location: Fig. 1 caption
+  conditions: {flux_Phi0: 0}
+  notes: Maximum EJ+/h of the SQUID at zero SQUID flux (the flux condition refers to the SQUID loop, not the fluxonium
+    loop).
+- device: D1
+  quantity: EJ
+  value: 0.71
+  unit: GHz
+  statistic: min
+  data_location: Fig. 1 caption
+  conditions: {flux_Phi0: 0.5}
+  notes: Minimum EJ-/h at SQUID frustration (half a flux quantum in the SQUID loop, not the fluxonium loop).
+- device: D1
+  quantity: C_sigma
+  value: 6.9
+  unit: fF
+  statistic: fit_parameter
+  data_location: Fig. 1 caption
+  notes: Fluxonium capacitance C, the junction parallel plate plus the coplanar electrode capacitance, as used in the
+    spectrum model.
+- device: D1
+  quantity: f_readout
+  value: 7.244
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 2, Suppl. Fig. 8 caption
+  notes: Bare readout resonator frequency fr0.
+- device: D1
+  quantity: kappa
+  value: 1.16
+  unit: MHz
+  statistic: reported
+  data_location: Main text p. 2, Suppl. Fig. 6 caption
+  notes: Resonator coupling rate kappa/2pi to the reflection readout, which the caption also calls the linewidth.
+- device: D1
+  quantity: two_chi
+  value: -0.8
+  unit: MHz
+  statistic: single
+  data_location: Suppl. Sec. V, Fig. 8a; Fig. 1c,d
+  conditions: {photon_number: 1}
+  notes: chi_ge at Phi1. The paper defines chi_ge (Eq. 2) as the full difference of the resonator transition energy
+    between qubit e and g, so it is stored as two_chi. Matched to the measured pointer-state phase separation.
+- device: D1
+  quantity: two_chi
+  value: 0.7
+  unit: MHz
+  statistic: single
+  data_location: Suppl. Sec. V, Fig. 8a; Fig. 1c,d
+  conditions: {photon_number: 1}
+  notes: chi_ge at Phi2 (positive, the sign flips between the two flux points).
+- device: D1
+  quantity: two_chi
+  value: -0.5
+  unit: MHz
+  statistic: single
+  data_location: Suppl. Fig. 8b
+  conditions: {photon_number: 144}
+  notes: chi_ge at Phi1 at the highest photon number used there.
+- device: D1
+  quantity: two_chi
+  value: 0.5
+  unit: MHz
+  statistic: single
+  data_location: Suppl. Fig. 8b
+  conditions: {photon_number: 181}
+  notes: chi_ge at Phi2 at the highest photon number used there.
+- device: D1
+  quantity: T_eff
+  value: 33
+  unit: mK
+  statistic: single
+  data_location: Fig. 3c (left panel label)
+  conditions: {temperature_mK: 31}
+  notes: Effective qubit temperature from the excited population at low photon numbers at Phi1, assuming thermal
+    equilibrium (the label marks the low photon number plateau). Labels at higher photon numbers give 12 and 22 mK.
+    Mixing chamber 31 +/- 3 mK.
+- device: D1
+  quantity: T_eff
+  value: 29
+  unit: mK
+  statistic: single
+  data_location: Fig. 3c (right panel label)
+  conditions: {temperature_mK: 31}
+  notes: Effective qubit temperature at low photon numbers at Phi2. Labels at higher photon numbers give 22 and 34 mK.
+- device: D1
+  quantity: T_eff
+  value: 31
+  unit: mK
+  statistic: single
+  data_location: Fig. 4a
+  conditions: {photon_number: 74}
+  notes: Effective temperature from the steady-state IQ histogram at Phi2 before feedback.
+pending_figures:
+- {figure: Fig. 3b, what: 'Up and down transition rates and free decay rate vs photon number at Phi1 and Phi2'}
+- {figure: Fig. 3c, what: Excited state population vs photon number at Phi1 and Phi2}
+- {figure: Fig. 1d, what: Measured chi_ge vs photon number up to 200 at both flux points}
+- {figure: Fig. 2, what: Measurement time for SNR 3 vs photon number with and without the DJJAA}
+- {figure: Suppl. Fig. 11, what: Total decay rate vs photon number from quantum jumps and from averaged decay}
+- {figure: Suppl. Fig. 12, what: QND infidelity vs photon number}
+- {figure: Suppl. Fig. 14, what: State preparation fidelity vs photon number}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 30
+  data_location: Supplemental Material Sec. II, Fig. 5
+  details: Interferometric time-domain setup with a custom FPGA platform. The figure marks plates at 1.6 K, 150 mK and 30
+    mK. Parts are assigned to the plate whose dashed line is drawn on their warm side, so 1.6 K is stored as still and
+    150 mK as cold_plate. The HEMT is drawn between the cryostat wall and the 1.6 K line, so its stage is not stated. The
+    readout is reflected from the sample through a circulator, then passes a directional coupler (pump injection), a
+    second circulator whose other port holds the DJJAA, and an isolator. When unpumped the DJJAA acts as a reflector.
+    Mixing chamber temperature 31 +/- 3 mK (Fig. 3). Fridge model and shielding are not described.
+  lines:
+  - role: drive
+    label: Qubit control
+    parts:
+    - {stage: still, part: attenuator, dB: 30}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: readout_input
+    label: Readout
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 30}
+    - {stage: still, part: attenuator, dB: 30}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator}
+  - role: pump
+    label: DJJAA pump
+    parts:
+    - {stage: still, part: attenuator, dB: 30}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, dB: 20, details: Joins the pump to the output line}
+  - role: output
+    label: Signal
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa, model: DJJAA (dimer Josephson junction array amplifier), optional: true, details: 'In reflection on the circulator port, used only for some data'}
+    - {stage: mxc, part: isolator}
+    - {stage: cold_plate, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: hemt, gain_dB: 40}
+    - {stage: room_temperature, part: amplifier, gain_dB: 53}
+    - {stage: room_temperature, part: amplifier, gain_dB: 24}

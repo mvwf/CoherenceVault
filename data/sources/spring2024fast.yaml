@@ -1,0 +1,309 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: spring2024fast
+institution: RIKEN Center for Quantum Computing
+key_variable: Readout and filter resonators coupled through a multiconductor transmission line, giving an intrinsic Purcell notch
+curation:
+  source_read: arXiv v2 PDF (2409.04967v2, sha256 ccfcafc6) downloaded from arXiv, full text and Appendices A to G,
+    Tables I, II, AII, AIII, AIV and Figs. 4, A2 rendered
+  source_version: arXiv:2409.04967v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: TiN
+  substrate: Si (through-silicon vias)
+  freq_GHz_min: 8.032
+  freq_GHz_max: 9.046
+  n_devices: 4
+  notes: Four fixed-frequency transmons Q1 to Q4 forming one four-qubit unit cell of a 16-qubit chip. Each qubit has a
+    quarter-wave readout resonator coupled to its own quarter-wave filter resonator through a short multiconductor
+    transmission-line (MTL) section, whose capacitive and inductive coupling cancel at a notch frequency tuned near the
+    qubit. The four filters share one readout port reached through an Al-lined TSV and a backside pogo pin, with a
+    backside spiral inductor screening about 230 fF of TSV shunt capacitance. Readout uses the hybridized
+    readout-resonator-like modes above 10 GHz. Not stored for lack of vocabulary - readout chain quantum efficiency
+    27, 46, 40 and 42 percent; Hahn-echo pure dephasing times 61, 55, 152 and 77 us; noise-photon upper bounds 3.1, 3.2, 1.0
+    and 2.4e-4 (all Q1 to Q4, Sec. III B); QND errors 1.91, 0.70, 1.10 and 0.55 percent and SNR (Tables II and AIV);
+    readout-filter couplings J 36.1, 39.4, 30.9, 26.2 MHz, filter frequencies, filter linewidths kappa_p and critical
+    photon numbers (Table AII); Purcell enhancement factors xi (Table I). The average simultaneous assignment fidelity is
+    99.77 percent and the best (Q2) 99.91(1) percent, for a 56 ns readout.
+  sub_devices:
+  - {label: Q1, attributes: {mode_freq_GHz: 8.032}}
+  - {label: Q2, attributes: {mode_freq_GHz: 8.189}}
+  - {label: Q3, attributes: {mode_freq_GHz: 9.046}}
+  - {label: Q4, attributes: {mode_freq_GHz: 8.98}}
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: mixed
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: none
+    ground_connection: grounded
+    coupler: direct_capacitive
+    details: Each readout resonator couples to its dedicated filter resonator through an MTL section (ground strip width
+      d of 3.8 um between the lines), and the filters couple capacitively to a shared TSV that is read in reflection
+      through a pogo pin on the chip backside. Qubit drive lines also contact the backside through pogo pins.
+      Neighbouring qubits couple through short transmission-line buses, about 7.0 MHz on average.
+    data_location: Sec. III A, Fig. 4(a),(b),(d),(e), Appendix A, Fig. A1, Fig. A2
+  fabrication:
+    data_location: Sec. III A, Fig. 4 caption
+    substrate:
+      material: si
+      details: Through-silicon vias metallized with Al connect the front ground planes through a common backside ground
+        plane, so no airbridges are used.
+    base_film:
+      material: TiN
+      details: TiN-based qubits and resonators. Deposition and patterning are not described.
+    packaging:
+      enclosure: Pogo-pin sample package contacting the chip backside
+      details: Readout and qubit-drive signals reach the chip through pogo pins on the backside (Fig. A1, Fig. A2). The
+        device sits in a shield (Fig. A2), material not stated.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors XLD1000
+  base_temperature_mK: 20
+  data_location: Appendix A, Fig. A2
+  details: Parts hang below the plate they are drawn under (50K, 4K, still 700 mK, 100 mK, MXC 20 mK), stored as 50K, 4K,
+    still, cold_plate and mxc. The device is about 20 mK. Control and acquisition with a QuEL-1 controller. For the
+    Purcell experiments the readout drive was combined at room temperature with an amplified qubit drive (Mini-Circuits
+    ZVA-183W-S+) through a 3 dB attenuator and a 7 to 10 GHz bandpass filter (configuration ii), otherwise it connects
+    directly (configuration i).
+  lines:
+  - role: drive
+    label: Qubit drive
+    count: 16
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4}
+  - role: readout_input
+    label: Readout drive
+    count: 4
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 10}
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: mxc, part: circulator, details: Routes the drive to the device port and the reflected signal onward}
+  - role: output
+    label: Output
+    count: 4
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: jpa, details: Impedance-matched parametric amplifier (IMPA) on a circulator}
+    - {stage: cold_plate, part: isolator}
+    - {stage: cold_plate, part: bandpass_filter, details: 8 to 12 GHz passband}
+    - {stage: 4K, part: isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: 50K, part: attenuator, dB: 2}
+    details: The isolator and 8 to 12 GHz bandpass filter hang below the 100 mK plate in Fig. A2. NbTi cable up to the 4 K isolator, then a room-temperature amplifier.
+  - role: pump
+    label: Pump drive
+    count: 4
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: flux
+    label: IMPA flux
+    count: 4
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, details: 1 MHz cutoff}
+    - {stage: 4K, part: lowpass_filter, details: 2 kHz cutoff}
+    details: NbTi twisted pair to the IMPA flux coil.
+measurements:
+- device: D1
+  quantity: g_qq
+  value: 7.0
+  unit: MHz
+  statistic: mean
+  data_location: Appendix A
+  notes: Average nearest-neighbour coupling over the 16-qubit device.
+- device: D1
+  quantity: zz
+  value: 80
+  unit: kHz
+  statistic: min
+  data_location: Appendix A
+  notes: Low end of the nearest-neighbour static ZZ range, sign not given.
+- device: D1
+  quantity: zz
+  value: 200
+  unit: kHz
+  statistic: max
+  data_location: Appendix A
+  notes: High end of the nearest-neighbour static ZZ range, sign not given.
+- device: D1
+  quantity: T1_purcell
+  value: 2.5
+  unit: s
+  statistic: reported
+  qualifier: '~'
+  labels: [Q1]
+  data_location: Sec. III A
+  notes: The text says the measured Purcell-limited T1 of Q1 approaches 2.5 s with the notch near the qubit. Table I
+    lists 2300 ms (series S7).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [Q1, 45, 6]
+  - [Q2, 26, 1]
+  - [Q3, 38, 1]
+  - [Q4, 34, 1]
+  method: text
+  data_location: Sec. III B
+  conditions: {temperature_mK: 20}
+  notes: Averaged T1 at the time of the readout benchmarking.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points: [[Q1, 8032], [Q2, 8189], [Q3, 9046], [Q4, 8980]]
+  method: table
+  data_location: Table I
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points: [[Q1, -326], [Q2, -333], [Q3, -414], [Q4, -425]]
+  method: table
+  data_location: Table I
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: MHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[Q1, 10221], [Q2, 10360], [Q3, 10520], [Q4, 10652]]
+  method: table
+  data_location: Table I (also Table AIII)
+  notes: Hybridized readout-mode frequency with the qubit in g, from a joint fit of all eight resonators.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[Q1, 42], [Q2, 34], [Q3, 24], [Q4, 19]]
+  method: table
+  data_location: Table I (also Table AIII)
+  notes: External linewidth of the hybridized readout mode with the qubit in g.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[Q1, -5.9], [Q2, -7.8], [Q3, -8.3], [Q4, -7.1]]
+  method: table
+  data_location: Table I
+  notes: Readout-mode dispersive shift, defined so that the e-state mode frequency is the g-state one plus 2 chi (half
+    the g-e shift). Table AIII repeats these with Q3 -8.4 and Q4 -7.2 MHz.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: T1_purcell
+  unit: ms
+  statistic: reported
+  columns: [label, value]
+  points: [[Q1, 2300], [Q2, 70], [Q3, 5], [Q4, 2]]
+  method: table
+  data_location: Table I, Fig. 5(b)
+  notes: Purcell-limited T1 at the qubit frequency, measured from the drive power and Rabi or Stark-shift drive amplitude
+    through the readout line (Appendix F).
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: readout_error
+  unit: percent
+  statistic: single
+  columns: [label, value, err]
+  points: [[Q1, 0.35, 0.02], [Q2, 0.09, 0.01], [Q3, 0.29, 0.02], [Q4, 0.20, 0.02]]
+  method: table
+  data_location: Table II
+  notes: Assignment error of the simultaneous 56 ns readout with the IMPA. Coherence-limited errors are 0.06, 0.11, 0.07
+    and 0.08 percent.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: MHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[Q1, 10250], [Q2, 10386], [Q3, 10540], [Q4, 10666]]
+  method: table
+  data_location: Table AII
+  notes: Bare readout-resonator frequency with the qubit in g, before hybridization with the filter.
+- id: S10
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[Q1, -9.4], [Q2, -9.9], [Q3, -10.5], [Q4, -8.3]]
+  method: table
+  data_location: Table AII
+  notes: Dispersive shift of the bare readout resonator, same half-shift convention as S6.
+- id: S11
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points: [[Q1, 420], [Q2, 423], [Q3, 280], [Q4, 275]]
+  method: table
+  data_location: Table AII
+- id: S12
+  device: D1
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  statistic: single
+  columns: [label, value]
+  points: [[Q1, 1.7], [Q2, 2.3], [Q3, 1.4], [Q4, 1.0]]
+  method: table
+  data_location: Table AIV
+  notes: Excited-state population before state preparation.
+pending_figures:
+- {figure: Fig. 5(b), what: Purcell-limited T1 against drive frequency for Q1 to Q4 with circuit-model curves}
+- {figure: Fig. 6, what: Measured against predicted notch frequency and readout-filter coupling J}
+- {figure: Fig. 7(a), what: Output-field separation against time for Q2}
+- {figure: Fig. A9(c), what: Stark shift per incident power against drive frequency for Q2}

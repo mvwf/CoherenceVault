@@ -1,0 +1,236 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: pinckney2026characterization
+institution: Massachusetts Institute of Technology, MIT Lincoln Laboratory and Johns Hopkins Applied Physics Laboratory
+key_variable: Superconducting-gap engineering at the junction and at the base-metal interface versus alpha-particle and linac-electron induced correlated errors
+curation:
+  source_read: arXiv v2 full text and appendices A to E (2603.13460v2.pdf downloaded from arXiv, sha256 82bdcfdf), Table II
+    read from text
+  source_version: arXiv:2603.13460v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: Si, 350 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 4.919
+  freq_GHz_max: 5.734
+  n_devices: 10
+  notes: JJ-Only array, ten transmons on a 5 mm x 5 mm silicon chip with the layout of their Ref. 7 except for the
+    junction-lead thicknesses. Designed gap difference across the junction 10.0 GHz (above the qubit energy) and only
+    0.1 GHz between the lower junction layer and the base metal, with junction layers about 200 nm (M2) and 10 nm (M3)
+    thick (nominal values from film Tc, Table I). Mean qubit frequency 5.252 GHz. Labels Q0 to Q9 are the resonator
+    indices of Table II, ordered by readout frequency; Q5 was not measured. Q4 had a baseline relaxation rate above 125
+    per ms and is excluded from the paper's averages. Junctions come in two orientations, slow (low-gap lead on the
+    isolated capacitor) and fast (low-gap lead on the ground plane); Fig. 5 gives Q0 as slow and Q6 as fast, and the
+    other qubits' orientations are only shown in the layout figure. Radiation responses (relaxation and excitation
+    transients with about 100 us recovery, frequency shifts and T2 drops) are only in figures.
+  labels: [Q0, Q1, Q2, Q3, Q4, Q6, Q7, Q8, Q9]
+  qubit:
+    junction_config: single_junction
+    readout: planar_resonator
+    ground_connection: grounded
+    details: Each transmon is a small isolated capacitor joined to the ground plane through one Dolan-bridge junction
+      (Fig. 1c,d), read out through its own resonator. Air bridges cross the layout. The base metal (M1) forms the
+      capacitor and the ground plane.
+    data_location: Sec. II, Fig. 1, Appendix A 3
+  fabrication:
+    data_location: Sec. II, Table I, Fig. 1, Fig. 10 caption, Sec. V B
+    substrate:
+      material: si
+      thickness_um: 350
+    base_film:
+      material: Al
+      details: Etched base metal (M1) forming the ground plane and capacitors, the lowest-gap layer on the chip.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      details: Shadow-evaporated Dolan junction with a thicker lower layer M2 and a thinner upper layer M3 to set the gap
+        difference across the junction. JJ-Only array nominal h2 200 nm and h3 10 nm.
+    packaging:
+      enclosure: Copper housing with a printed circuit board
+      enclosure_material: cu
+      wirebonded: true
+      details: Aluminum wire bonds join the ground plane to the PCB. For the alpha measurements a 37 kBq Am-241 source sat
+        about 3 cm from the chip behind a collimator (100 um pinhole in copper tape for this array).
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: Si, 350 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 4.704
+  freq_GHz_max: 5.502
+  n_devices: 10
+  notes: JJ&M1 array, same layout, with a designed junction gap difference of 7.0 GHz and a 3.0 GHz gap step between
+    the lower junction layer and the base metal, meant to trap quasiparticles in the base metal; junction layers about
+    30 nm (M2) and 10 nm (M3). Mean qubit frequency 5.207 GHz. Q4 was not measured. Two qubits were within 1 MHz of each
+    other during the Am-241 cooldown, so only eight were used there. The paper finds a 3 times larger peak relaxation
+    response than JJ-Only but much faster recovery of relaxation and frequency shifts.
+  labels: [Q0, Q1, Q2, Q3, Q5, Q6, Q7, Q8, Q9]
+  qubit:
+    junction_config: single_junction
+    readout: planar_resonator
+    ground_connection: grounded
+    data_location: Sec. II, Fig. 1, Appendix A 3
+  fabrication:
+    data_location: Sec. II, Table I, Fig. 1
+    substrate:
+      material: si
+      thickness_um: 350
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      details: Nominal h2 30 nm and h3 10 nm.
+    packaging:
+      enclosure_material: cu
+      wirebonded: true
+      details: For the alpha measurements the source was collimated by a 7.96 mm Cu101 block with three 180 um holes.
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: Si, 350 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 10
+  notes: No-JJ-GE control array, fabricated with the chip of their Ref. 7 and characterized there and in Ref. 36. Junction
+    gap difference 2.8 GHz (below the qubit energy), base-metal step 0.2 GHz, h2 160 nm and h3 30 nm. Only its mean
+    frequency is given here.
+  qubit:
+    junction_config: single_junction
+    readout: planar_resonator
+    ground_connection: grounded
+    data_location: Sec. II, Table I
+  fabrication:
+    data_location: Sec. II, Table I
+    substrate:
+      material: si
+      thickness_um: 350
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      details: Nominal h2 160 nm and h3 30 nm.
+measurements:
+- device: D1
+  quantity: f01
+  value: 5.252
+  unit: GHz
+  statistic: mean
+  data_location: Table I
+- device: D2
+  quantity: f01
+  value: 5.207
+  unit: GHz
+  statistic: mean
+  data_location: Table I
+- device: D3
+  quantity: f01
+  value: 4.210
+  unit: GHz
+  statistic: mean
+  data_location: Table I
+- device: D1
+  quantity: T1
+  value: 25
+  unit: us
+  statistic: typical
+  qualifier: '>'
+  data_location: Sec. II
+  notes: Typical T1 of the JJ-Only and JJ&M1 qubits, per-qubit values in series S1 and S3.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: median
+  columns: [label, value, err]
+  points:
+  - [Q0, 45.1, 6.5]
+  - [Q1, 40.1, 10.4]
+  - [Q2, 34.4, 5.2]
+  - [Q3, 37.5, 6.6]
+  - [Q4, 5.7, 0.8]
+  - [Q6, 28.9, 8.6]
+  - [Q7, 29.7, 4.0]
+  - [Q8, 25.2, 3.9]
+  - [Q9, 21.9, 2.7]
+  method: table
+  data_location: Table II
+  notes: Median T1 of each qubit over measurements taken over several days at CLIQUE (each qubit's median over time, not
+    over devices); the error is the standard deviation of the distribution. The Am-241 measurements gave consistent T1.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q0, 4.928]
+  - [Q1, 4.919]
+  - [Q2, 5.035]
+  - [Q3, 5.031]
+  - [Q4, 5.202]
+  - [Q6, 5.380]
+  - [Q7, 5.480]
+  - [Q8, 5.563]
+  - [Q9, 5.734]
+  method: table
+  data_location: Table II
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: median
+  columns: [label, value, err]
+  points:
+  - [Q0, 44.0, 7.2]
+  - [Q1, 55.1, 9.0]
+  - [Q2, 30.2, 4.4]
+  - [Q3, 39.2, 8.0]
+  - [Q5, 29.9, 6.0]
+  - [Q6, 22.3, 3.3]
+  - [Q7, 20.0, 2.1]
+  - [Q8, 22.0, 3.4]
+  - [Q9, 24.6, 2.9]
+  method: table
+  data_location: Table II
+  notes: Median over time per qubit at CLIQUE, error is the standard deviation.
+- id: S4
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [Q0, 4.704]
+  - [Q1, 4.912]
+  - [Q2, 5.164]
+  - [Q3, 5.009]
+  - [Q5, 5.211]
+  - [Q6, 5.502]
+  - [Q7, 5.433]
+  - [Q8, 5.461]
+  - [Q9, 5.468]
+  method: table
+  data_location: Table II
+pending_figures:
+- {figure: 'Fig. 3', what: 'Am-241 correlated error events, error rate above threshold, median relaxation and excitation rates and qubit temperature versus time'}
+- {figure: 'Fig. 4', what: 'Relaxation and excitation response, peak change and recovery time versus deposited energy for both arrays'}
+- {figure: 'Fig. 5', what: 'Normalized relaxation and excitation recovery by junction orientation'}
+- {figure: 'Fig. 6', what: 'Qubit frequency shift and T2 versus time after accelerator trigger'}
+- {figure: 'Fig. 7', what: 'Average transition rates versus time with the quasiparticle model'}
+- {figure: 'Fig. 8', what: 'Qubit temperature after a 508 keV deposition with model and thermal simulation'}
+- {figure: 'Fig. 17', what: 'Per-qubit transition rates with the model'}

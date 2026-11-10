@@ -1,0 +1,373 @@
+# Q-Vault source record. Written in the lab round 2 intake pass (batch 8).
+citekey: iaia2022phonon
+pi_lab: Plourde and McDermott
+institution: Syracuse University and University of Wisconsin-Madison
+key_variable: Back-side electroplated Cu phonon-downconversion islands vs none, on charge-sensitive transmon chips
+curation:
+  source_read: arXiv v2 PDF (full text, Methods and Supplementary Information, 24 pages), downloaded from arXiv
+  source_version: arXiv:2203.06586v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si (> 10 kOhm cm)
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle shadow evaporation
+  freq_GHz_min: 4.6555
+  freq_GHz_max: 4.8408
+  n_devices: 3
+  notes: Non-Cu chip, qubits QA, QB, QC (of a larger array on the chip), with no back-side metal. Charge-sensitive
+    transmons with EJ/EC 24 to 26 and peak-to-peak charge dispersion 3.743, 3.201 and 4.631 MHz (Supplementary Table 1,
+    no vocabulary quantity). Quasiparticle parity switching rate of QA 0.360 s^-1 on the first cooldown (Fig. 3a), and
+    0.351 and 0.309 s^-1 for QB and QC (Supplementary Fig. 7), rising on a second cooldown after a power outage. Parity
+    switching rates, correlated event rates (three-qubit 0.064(9) s^-1, total about 1.1 s^-1) and large offset-charge
+    jump rate 0.0012(1) s^-1 have no vocabulary quantity. Pulsed phonon injection from a perimeter junction raises
+    Gamma1 strongly about 30 us after the pulse (Fig. 2). Both chips were measured in the same cooldown below 15 mK.
+  labels: [QA, QB, QC]
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: single_pad
+    ground_connection: grounded
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    feedline_coupling: inductive
+    readout_port: hanger
+    regime: offset-charge sensitive, EJ/EC 24 to 32, charge dispersion 1 to 5 MHz
+    details: Nb qubit island with Al junction electrodes to the ground plane, a quarter-wave readout resonator per qubit
+      inductively coupled to a common CPW feedline across the chip. Charge-bias lines on the chip, connected to QB and QC
+      on this chip. Injector junctions (about three times the qubit junction area) around the chip perimeter, with no
+      galvanic path to ground, are pulsed to make pair-breaking phonons. Chip 8 mm square. Compact islands put the
+      fundamental antenna mode near 270 GHz (simulated). Qubit to injector distances in Supplementary Fig. 1g.
+    data_location: Main text (Experimental design), Fig. 1b, Supplementary Notes 2 and 4, Supplementary Fig. 1
+  fabrication:
+    data_location: Methods (Device fabrication), Supplementary Note 1, acknowledgments
+    facility: Cornell NanoScale Facility (in part)
+    substrate:
+      material: si
+      grade: high resistivity
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 100
+      preparation: [rca, hf_dip]
+      details: RCA clean then buffered 2 percent HF dip just before Nb sputtering.
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 55
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: Deep-UV photostepper, ICP dry etch in BCl3, Cl2 and Ar. Resist stripped in a hot TMAH bath.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      details: 100 keV e-beam lithography in a PMMA/MMA bilayer, in situ ion mill of the Nb contact points, bottom
+        electrode 40 nm and top electrode 80 nm of Al. Qubit witness junctions 12.2 kOhm (D3).
+    packaging:
+      enclosure: Machined Al sample box on a shared cold finger
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Chip attached at its corners with GE varnish. Single Cryoperm shield around both boxes, with the inner
+        surfaces of the Cryoperm and mixing chamber shields coated with an infrared absorber. Room-temperature mu-metal
+        shield.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si (> 10 kOhm cm), double-side polished, Cu islands on the back
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle shadow evaporation
+  freq_GHz_min: 4.9959
+  freq_GHz_max: 5.3190
+  n_devices: 3
+  notes: Cu chip, nominally identical to D1 but with 10 um electroplated Cu islands of (200 um)2 on the back side. EJ/EC
+    29 to 32, charge dispersion 1.878, 1.146 and 1.938 MHz. Parity switching rate of QA 0.023 s^-1 (Fig. 3a), and 0.036
+    and 0.0062 s^-1 for QB and QC on the first cooldown (Supplementary Fig. 7). The islands cut the flux of injected
+    pair-breaking phonons by more than a factor of 20 (95 percent downconverted), lower Gamma1 after injection by over 35
+    times at a 30 us delay, and reduce correlated poisoning from background radiation by two orders of magnitude (sum of
+    poisoning rates 0.15 s^-1). Capacitive loss to the islands is expected to be negligible for T1.
+  labels: [QA, QB, QC]
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: single_pad
+    ground_connection: grounded
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    feedline_coupling: inductive
+    readout_port: hanger
+    regime: offset-charge sensitive, EJ/EC 29 to 32
+    details: Same layout as D1. Only QA has a connected charge-bias line on this chip.
+    data_location: Main text (Experimental design), Fig. 1, Supplementary Notes 2 and 4
+  fabrication:
+    data_location: Methods (Device fabrication), Supplementary Note 1
+    facility: Cornell NanoScale Facility (in part)
+    substrate:
+      material: si
+      grade: high resistivity, double-side polished
+      resistivity_kohm_cm: 10
+      wafer_diameter_mm: 100
+      preparation: [rca, hf_dip]
+      details: RCA clean then buffered 2 percent HF dip just before Nb sputtering.
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 80
+    patterning:
+      lithography: stepper_optical
+      etch: dry_chlorine
+      details: Deep-UV photostepper, ICP dry etch in BCl3, Cl2 and Ar.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      details: As for D1 but processed separately, so the critical current density differs slightly. Qubit witness
+        junctions 10.8 kOhm (D3).
+    post_treatment:
+      details: Back-side Cu reservoirs made after the Nb etch and before the junctions. Front protected with SPR-220-3.0
+        resist, e-beam evaporated seed of 20 nm Ti at 0.1 nm/s and 100 nm Cu at 0.2 nm/s on the back, then 10 um Cu
+        electrodeposited from copper sulfate and sulfuric acid at about 3.3 um per hour in an alternating-current mode
+        (test strip RRR about 42). Islands of (200 um)2 cut with 50 um wide partial dicing cuts reaching 20 um into the Si,
+        to avoid a lossy transmission-line mode between back metal and front ground plane. Resist stripped in hot TMAH.
+    packaging:
+      enclosure: Machined Al sample box on the same cold finger as D1
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Same Cryoperm shield, IR coating and GE varnish corner attachment as D1.
+- id: D3
+  type: josephson_junction
+  base_metal: Al
+  substrate: high-resistivity Si
+  junction_stack: Al/AlOx/Al
+  n_devices: 4
+  notes: Normal-state resistances of the injector junctions and of on-chip witness junctions written with the qubit
+    junction area, for each chip. The injector junction is about three times the qubit junction area. Temperature of
+    the Rn measurement not stated.
+  sub_devices:
+  - {label: nonCu-witness, notes: 'Witness junction with the qubit junction area, non-Cu chip'}
+  - {label: nonCu-injector, notes: 'Injector junction, non-Cu chip'}
+  - {label: Cu-witness, notes: 'Witness junction with the qubit junction area, Cu chip'}
+  - {label: Cu-injector, notes: 'Injector junction, Cu chip'}
+  fabrication:
+    data_location: Supplementary Notes 1 and 4
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      details: Made in the same double-angle evaporation as the qubit junctions of each chip.
+setups:
+- id: W1
+  devices: [D1, D2]
+  shielding: [cryoperm, mu_metal, ir_shield]
+  data_location: Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2
+  details: One dilution refrigerator cooldown below 15 mK, both chips on one cold finger in one Cryoperm shield, with
+    identical MW, junction and charge lines for each chip and a Radiall relay switch selecting which chip's output is
+    read. HF Ecc filters are Eccosorb CR-110 and LF Ecc is CR-124. The HE (heat exchanger) plate is stored as cold_plate
+    and the 3 K plate as 4K. Eccosorb filters drawn inside the Cryoperm are stored at stage sample.
+  lines:
+  - role: input
+    label: MW line in
+    parts:
+    - {stage: 50K, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8, model: K&L}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: sample, part: ir_filter, model: Eccosorb CR-110}
+  - role: output
+    label: MW line out
+    parts:
+    - {stage: sample, part: ir_filter, model: Eccosorb CR-110}
+    - {stage: mxc, part: switch, model: Radiall, details: Selects the Cu or non-Cu chip}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8, model: K&L}
+    - {stage: mxc, part: isolator, count: 2, details: 4 to 8 GHz}
+    - {stage: 4K, part: hemt, model: LNF 4-8 GHz}
+  - role: other
+    label: Junction line (phonon injector bias)
+    parts:
+    - {stage: 50K, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 6}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 6, model: K&L}
+    - {stage: sample, part: ir_filter, model: Eccosorb CR-110}
+  - role: other
+    label: Charge line (offset-charge bias)
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, details: 80 MHz}
+    - {stage: mxc, part: ir_filter, model: Eccosorb CR-124}
+measurements:
+- device: D1
+  quantity: T1
+  value: 34
+  unit: us
+  statistic: best
+  uncertainty: 10
+  labels: [QA]
+  data_location: Supplementary Table 1
+  notes: Highest baseline T1 on the non-Cu chip, mean of repeated measurements with standard deviation 10 us (QA).
+- device: D2
+  quantity: T1
+  value: 21
+  unit: us
+  statistic: best
+  uncertainty: 5
+  labels: [QB]
+  data_location: Supplementary Table 1
+  notes: Highest baseline T1 on the Cu chip, mean of repeated measurements with standard deviation 5 us (QB).
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [QA, 4.6555]
+  - [QB, 4.7363]
+  - [QC, 4.8408]
+  method: table
+  data_location: Supplementary Table 1
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [QA, 6.0431]
+  - [QB, 6.1506]
+  - [QC, 6.229]
+  method: table
+  data_location: Supplementary Table 1
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [QA, 34, 10]
+  - [QB, 20, 2]
+  - [QC, 16, 2]
+  method: table
+  data_location: Supplementary Table 1
+  conditions: {temperature_mK: 15}
+  notes: Baseline T1 with no injection, mean and standard deviation of repeated measurements. Fridge below 15 mK.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: EJ_EC
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [QA, 24]
+  - [QB, 26]
+  - [QC, 25]
+  method: table
+  data_location: Supplementary Table 1
+- id: S5
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [QA, 4.9959]
+  - [QB, 5.2536]
+  - [QC, 5.3190]
+  method: table
+  data_location: Supplementary Table 1
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [QA, 6.3977]
+  - [QB, 6.4868]
+  - [QC, 6.5963]
+  method: table
+  data_location: Supplementary Table 1
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  points:
+  - [QA, 16, 3]
+  - [QB, 21, 5]
+  - [QC, 13, 4]
+  method: table
+  data_location: Supplementary Table 1
+  conditions: {temperature_mK: 15}
+  notes: Baseline T1 with no injection, mean and standard deviation of repeated measurements. Fridge below 15 mK.
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: EJ_EC
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [QA, 29]
+  - [QB, 32]
+  - [QC, 31]
+  method: table
+  data_location: Supplementary Table 1
+- id: S9
+  device: D3
+  kind: per_device
+  quantity: Rn
+  unit: kOhm
+  columns: [label, value]
+  points:
+  - [nonCu-witness, 12.2]
+  - [nonCu-injector, 3.5]
+  - [Cu-witness, 10.8]
+  - [Cu-injector, 3.0]
+  method: text
+  data_location: Supplementary Note 4
+resources:
+- id: R1
+  kind: raw_data
+  availability: open
+  url: https://doi.org/10.5281/zenodo.7114229
+  license: not_stated
+  description: Data used in the paper, on Zenodo. Supplementary data and code available on request.
+  data_location: Data availability statement
+- id: R2
+  kind: analysis_code
+  availability: on_request
+  description: Analysis code, available from the authors on reasonable request.
+  data_location: Code availability statement
+pending_figures:
+- {figure: Fig. 2a,b, what: "Extra relaxation rate Delta Gamma1 against delay after a 1 mV injection pulse and against injection amplitude at 30 us delay, non-Cu QC and Cu QB"}
+- {figure: Fig. 3a-d, what: "Parity switching PSDs of QA on both chips, switching probability per injection pulse against pulse length, parity time traces"}
+- {figure: Fig. 4b, what: "Observed parity switching rates and extracted single, double and triple poisoning event rates for both chips"}
+- {figure: Supplementary Fig. 3-5, what: "Delta Gamma1 against delay and injection amplitude (30 us and 100 ns delay) for all six qubits"}
+- {figure: Supplementary Fig. 7, what: "Parity switching PSDs with fitted rates for all six qubits on two cooldowns"}
+- {figure: Supplementary Fig. 8, what: "Single, double and triple switching probability against injection pulse length"}

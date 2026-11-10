@@ -1,0 +1,241 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: ateshian2025temperature
+institution: Massachusetts Institute of Technology and MIT Lincoln Laboratory
+key_variable: Fluxonium T1 versus flux bias, mixing-chamber temperature (to 100 mK) and in-plane magnetic field (to 100 G)
+curation:
+  source_read: arXiv v1 full text and appendices A to K (2507.01175v1.pdf downloaded from arXiv, sha256 a8473d65),
+    Fig. 5 rendered
+  source_version: arXiv:2507.01175v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle shadow evaporation
+  freq_GHz_min: 0.052
+  n_devices: 1
+  notes: One floating aluminum fluxonium on silicon, designed for a low minimum frequency of 52 MHz at half flux so that
+    free-decay T1 probes noise down to that frequency. It is one of six uncoupled fluxoniums on the chip (each with its
+    own readout resonator on a common line, EJ varied by design), and the only one with charge and flux lines bonded.
+    T1 was measured versus flux from half flux to integer flux over three cooldowns (Fig. 2a), versus mixing-chamber
+    temperature to about 100 mK (Fig. 3) and versus in-plane field to 100 G in two sweeps (Fig. 4, Appendix K). The
+    authors model T1 with 1/f^alpha flux noise, dielectric loss, Purcell decay and small-junction quasiparticle
+    tunneling, including transitions to higher levels (N-level rate model). Fit results without vocabulary terms are kept
+    here, in the authors' terms - flux-noise amplitude A_Phi (0.25 micro Phi0)^2 with exponent 0.62 from spin locking
+    and echo, or (3.7 micro Phi0)^2 if the exponent is fixed at 1; A_Phi grows about linearly with temperature;
+    dielectric-loss frequency exponent 0.26 (Fig. 2) and 0.45 (Fig. 3 cooldown); an equivalent inductive quality factor
+    of 3.2e8; a phenomenological charge-noise temperature exponent of about 2.9 (T^3). Echo pure dephasing time at half
+    flux is 71 us (Appendix F 7), which with shot-noise dephasing bounds the resonator temperature at 70 mK. The
+    estimated T1 limits from radiation into the charge line are above 1e5 us at half flux and above 100 us at the
+    plasmon transition (coupling capacitance 20 aF from design), and the flux-line mutual inductance is Phi0/21.5 mA.
+    The in-plane field reduces EJ along a Fraunhofer pattern (period 857 G, offset 2.2 G), from which the authors
+    estimate a junction length of about 240 nm against a 230 nm design; f01 at half flux changes by about 5% up to
+    100 G.
+  qubit:
+    tunability: flux_tunable
+    superinductance: junction_array
+    n_array_junctions: 151
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    readout_port: hanger
+    drive_line: dedicated
+    flux_bias: line_and_coil
+    ground_connection: floating
+    details: A small Al/AlOx/Al junction shunted by a 151-junction array (SEM inset of Fig. 1b) and a capacitor, with a
+      capacitively coupled charge drive line and readout resonator (Fig. 1c). The Purcell model treats the readout
+      resonator as a quarter-wave line inductively coupled to the feedline (Appendix F 7, Fig. 10). The six resonators
+      share one transmission line, measured in transmission. Flux bias came from a 500-turn coil on the package lid;
+      the on-chip flux line exists but was terminated at room temperature for the main measurements. The micrograph is
+      of a nominally identical circuit, not the measured one.
+    data_location: Sec. II, Fig. 1b,c, Appendix A (Sample), Appendix F 7 and Fig. 10
+  fabrication:
+    data_location: Appendix A (Sample)
+    facility: MIT Lincoln Laboratory
+    substrate:
+      material: si
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: The small junction and the 151 array junctions were all made by electron-beam lithography and double-angle
+        shadow evaporation in the Lincoln Laboratory standard aluminum-on-silicon process.
+    packaging:
+      magnetic_shield: true
+      details: A cut-out from each qubit to the chip edge breaks the ground plane to avoid screening currents, bridged by a
+        TiPt patch for grounding. The package sits on a cold finger between two hand-wound NbTi coils (627 turns each,
+        inner radius 15 mm, 0.1418 G/mA) for the in-plane field, inside an aluminum superconducting shield and a mu-metal
+        can, with a 500-turn bobbin on the lid for the out-of-plane flux bias.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Leiden CF-650
+  shielding: [superconducting_shield, mu_metal]
+  data_location: Appendix A, Fig. 5 and Table S1
+  details: Base temperature about 30 to 40 mK (the T1 baseline was at a mixing-chamber temperature of about 35 mK).
+    Plates drawn at 300 K, 50 K, 4 K, 800 mK, 100 mK and 30 mK; the 800 mK plate is stored as still and the 100 mK plate
+    as cold_plate. Parts drawn just below a plate line are assigned to that plate, and parts drawn just above the 30 mK
+    line to mxc. Attenuator values are read from the legend symbol sizes (20 dB tall, 10 dB short). The text states 30 dB
+    in total on the charge and flux lines and 1 GHz low-pass filters on both during T1 measurements. Readout is in
+    transmission through the common feedline. Two NbTi magnet coils are fed by four Yokogawa GS200 current sources in
+    parallel through a 40 Ohm resistor and room-temperature filters, with no cryogenic parts drawn.
+  lines:
+  - role: readout_input
+    label: Res Input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: drive
+    label: QB Charge
+    stated_attenuation_dB: 30
+    parts:
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1}
+  - role: flux
+    label: QB Flux
+    stated_attenuation_dB: 30
+    parts:
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1}
+    - {stage: mxc, part: bias_tee, details: Adds DC flux from a room-temperature voltage source}
+    details: Terminated at room temperature for the main measurements, used only to measure the mutual inductance.
+  - role: flux
+    label: Flux bias
+    parts:
+    - {stage: room_temperature, part: other, count: 2, details: 1 kOhm resistor on each side of the differential QDAC output}
+    - {stage: 4K, part: lowpass_filter, details: Cutoff not given}
+    details: Twisted pair down to the 500-turn coil on the package lid.
+  - role: pump
+    label: TWPA Pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, details: Joins the output line at the TWPA input; the other port goes through a 20 dB attenuator to 50 Ohm}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: other, cutoff_GHz: 12, details: Filter labelled 12 GHz}
+    - {stage: mxc, part: other, cutoff_GHz: 3, details: Filter labelled 3 GHz}
+    - {stage: mxc, part: isolator, count: 2, details: Drawn between the 100 mK and 30 mK lines}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, model: Stanford Research Systems SR445A}
+    details: The two filter icons next to the 3 GHz and 12 GHz labels do not match the legend unambiguously (read
+      literally they would be a 3 GHz low-pass and a 12 GHz high-pass), so they are stored as other with their cutoffs.
+measurements:
+- device: D1
+  quantity: f01
+  value: 52
+  unit: MHz
+  statistic: min
+  data_location: Sec. II, Fig. 1d caption
+  conditions: {flux_Phi0: 0.5}
+  notes: Minimum qubit frequency at the degeneracy point.
+- device: D1
+  quantity: EC
+  value: 0.957
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Sec. II, Appendix B
+  notes: From fits to two-tone spectroscopy. Appendix J fixes EC at 0.9544 GHz for the field-dependent fits.
+- device: D1
+  quantity: EJ
+  value: 6.814
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Sec. II, Appendix B
+- device: D1
+  quantity: EL
+  value: 0.560
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Sec. II, Appendix B
+- device: D1
+  quantity: f_readout
+  value: 7.439
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Appendix B
+  notes: Bare resonator frequency from a fit to the dispersive shifts of the qubit states 0 and 1.
+- device: D1
+  quantity: g_qr
+  value: 124.6
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Appendix B
+- device: D1
+  quantity: T1
+  value: 5
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. III (Purcell paragraph)
+  conditions: {flux_Phi0: 0}
+  notes: Measured T1 at integer flux, compared with the estimated Purcell limit of about 80 us there.
+- device: D1
+  quantity: T1_purcell
+  value: 80
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. III, Appendix F 7
+  conditions: {flux_Phi0: 0}
+  notes: Model estimate with a resonator temperature of 70 mK.
+- device: D1
+  quantity: T_eff
+  value: 50
+  unit: mK
+  statistic: mean
+  qualifier: '~'
+  data_location: Sec. III, Appendix C
+  notes: Average effective qubit temperature from the 0 and 1 populations over |flux - Phi0/2| up to 15 mPhi0, with the
+    mixing chamber at about 35 mK. The authors caution that measurement-induced transitions can bias this estimate.
+- device: D1
+  quantity: tan_delta
+  value: 4.0e-6
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Sec. III
+  notes: Upper bound on the capacitive loss tangent at the 6 GHz reference frequency, assuming dielectric loss limits T1
+    near integer flux; then used as a fixed parameter of the loss model with tan_delta(omega) proportional to
+    omega^epsilon.
+- device: D1
+  quantity: x_qp
+  value: 7.0e-9
+  unit: '1'
+  statistic: bound
+  qualifier: '<'
+  data_location: Appendix F 5
+  notes: Upper bound on the quasiparticle density in the junction array from the half-flux T1. The main-text model
+    assumes 1e-7 for the small junction, a value not measured.
+series: []
+pending_figures:
+- {figure: 'Fig. 2a', what: 'T1 versus external flux at about 35 mK and zero field over three cooldowns with loss models'}
+- {figure: 'Fig. 2b-c', what: 'Depolarization rate normalized by the phase and charge matrix elements versus qubit frequency'}
+- {figure: 'Fig. 3', what: 'Normalized relaxation rate versus frequency at mixing-chamber temperatures up to about 100 mK'}
+- {figure: 'Fig. 4a', what: 'T1 versus flux at four in-plane fields with fits'}
+- {figure: 'Fig. 4f', what: 'Box plot (median, quartiles, range) of T1 near half flux versus in-plane field 0 to 100 G'}
+- {figure: 'Fig. 8', what: 'Flux-noise spectrum from Ramsey, spin locking and T1'}
+- {figure: 'Fig. 9', what: 'Echo pure dephasing versus flux sensitivity at several temperatures and fitted A_Phi versus temperature'}
+- {figure: 'Fig. 17', what: 'EJ, EL and f01 versus in-plane field'}
+- {figure: 'Fig. 18-21', what: 'Magnetic-field dataset B and the full T1 versus flux sets for both field sweeps'}

@@ -1,0 +1,267 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: maleeva2018circuit
+institution: Karlsruhe Institute of Technology
+key_variable: Dispersion and self-Kerr nonlinearity of granular aluminum resonators versus resistivity and volume
+curation:
+  source_read: arXiv PDF v2 (sha256 1e40dbae), main text, Methods and Supplementary Information
+  source_version: arXiv:1802.01859v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_stripline
+  architecture: 3D waveguide
+  base_metal: granular Al (GrAl)
+  substrate: c-plane sapphire, double-side polished
+  freq_GHz_min: 6.024
+  freq_GHz_max: 8.635
+  n_devices: 6
+  notes: GrAl strip resonators (green points of Fig. 4) in a copper 3D waveguide, measured in reflection. Labels are
+    Q-Vault's row numbers of Supplement Table I. Row 4 (600 x 10 um, 4000 uOhm cm) is the paper's GrAl#1, whose third
+    mode is 18.255 GHz, giving an estimated effective plasma frequency of 68 +/- 0.1 GHz, and whose self-Kerr K11/2pi is
+    21 Hz. Measured self-Kerr coefficients across the fourteen samples run from about 2e-2 Hz to 3e4 Hz (Table I, Fig. 4)
+    and are not stored because no Kerr quantity exists. Films are 20 nm thick (main text, the Fig. 1 caption gives 20 to
+    30 nm). The supplement describes the Fig. 3a resonator as 0.6 mm by 0.04 mm, which does not match any 600 um row of
+    Table I, so the example Qi is not tied to a label.
+  resonator:
+    kind: stripline
+    feedline_coupling: waveguide_mode
+    port: reflection
+    details: Rectangular GrAl strips with open ends acting as dipoles in a copper waveguide (Fig. 2a, Fig. 6d-f). Fig. 6
+      calls them microstrip-stripline resonators.
+    data_location: Fig. 2(a), Supplement Fig. 6(d-f), Table I
+  sub_devices:
+  - {label: T3, attributes: {geometry: 400 x 5.4 um strip}, notes: "resistivity 4000 uOhm cm, GrAl volume 43.2 um3"}
+  - {label: T4, attributes: {geometry: 600 x 10 um strip}, notes: "resistivity 4000 uOhm cm, volume 120 um3, the paper's GrAl#1"}
+  - {label: T5, attributes: {geometry: 600 x 8.9 um strip}, notes: "resistivity 2800 uOhm cm, volume 107 um3"}
+  - {label: T6, attributes: {geometry: 600 x 7.3 um strip}, notes: "resistivity 2800 uOhm cm, volume 88 um3"}
+  - {label: T7, attributes: {geometry: 1000 x 40 um strip}, notes: "resistivity 4000 uOhm cm, volume 800 um3"}
+  - {label: T8, attributes: {geometry: 1000 x 31.2 um strip}, notes: "resistivity 2800 uOhm cm, volume 624 um3"}
+  fabrication: &fab
+    data_location: Fig. 2 caption, Methods, Supplement Fig. 6
+    facility: KIT Nanostructure Service Laboratory (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      details: Double-side polished.
+    base_film:
+      material: granular Al
+      deposition: other
+      thickness_nm: 20
+      details: Al evaporated in an oxygen atmosphere, resistivity set by the oxygen pressure, 40 to 4000 uOhm cm across
+        the samples (per-sample values in the sub-device notes). Grain size about 3 nm.
+    patterning:
+      lithography: other
+      etch: liftoff
+      details: Standard e-beam and optical lithography liftoff. The Al feedline, ground plane or shunt islands of the
+        other device types are a separate Al layer.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: granular Al (GrAl)
+  substrate: c-plane sapphire, double-side polished
+  freq_GHz_min: 2.57
+  freq_GHz_max: 5.18
+  n_devices: 6
+  notes: Hilbert-shaped kinetic inductance detector resonators (blue points of Fig. 4), each row a set of nominally
+    identical resonators (22 on a common Al feedline per chip, Fig. 2c), measured by microwave transmission and, for the
+    plasma-frequency study, in an optical cryostat with a Martin-Puplett interferometer. Row 12 (80 uOhm cm) is the
+    paper's GrAl#2. GrAl#3 (3000 uOhm cm), used only for the interferometer response near 65 GHz, has no row. Labels are
+    Q-Vault's row numbers of Table I, with the lengths and widths as Table I prints them.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: other
+    port: hanger
+    lumped_capacitor: interdigitated
+    lumped_inductor: other
+    n_per_feedline: 22
+    details: Hilbert 2 or Hilbert 3 fractal meander inductor with an interdigitated capacitor, coupled capacitively or
+      inductively (not resolved per row) to an Al CPW feedline in notch geometry, each resonator inside an Al ground plane.
+    data_location: Fig. 2(c), Supplement Fig. 6(a-c)
+  sub_devices:
+  - {label: T9, notes: "resistivity 1600 uOhm cm, volume 288 um3"}
+  - {label: T10, notes: "resistivity 900 uOhm cm, volume 288 um3"}
+  - {label: T11, notes: "resistivity 40 uOhm cm, volume 100 um3"}
+  - {label: T12, notes: "resistivity 80 uOhm cm, volume 100 um3, the paper's GrAl#2"}
+  - {label: T13, notes: "resistivity 220 uOhm cm, volume 100 um3"}
+  - {label: T14, notes: "resistivity 160 uOhm cm, volume 100 um3"}
+  fabrication: *fab
+- id: D3
+  type: resonator_lumped
+  architecture: 3D waveguide
+  base_metal: granular Al (GrAl) with Al shunt islands
+  substrate: c-plane sapphire, double-side polished
+  freq_GHz_min: 4.7031
+  freq_GHz_max: 4.9555
+  n_devices: 2
+  notes: Al-shunted GrAl resonators (red points of Fig. 4), two large Al islands joined by a thin bridge in which only a
+    small unshunted GrAl section (2.7 um long, 0.05 or 0.2 um wide, 2000 uOhm cm) carries the kinetic inductance. They
+    show the largest self-Kerr values (about 3e4 and 7e3 Hz). Labels are Q-Vault's Table I row numbers.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: waveguide_mode
+    port: reflection
+    lumped_capacitor: dipole_pads
+    lumped_inductor: other
+    details: Al islands as capacitor pads, inductance from the GrAl bridge (Supplement Fig. 6g-i). Mounted in the 3D
+      waveguide holder (Fig. 6d), as stated for the stripline-type samples.
+    data_location: Supplement Fig. 6(g-i), Table I
+  sub_devices:
+  - {label: T1, attributes: {geometry: 2.7 x 0.05 um GrAl section}, notes: "resistivity 2000 uOhm cm, volume 0.003 um3"}
+  - {label: T2, attributes: {geometry: 2.7 x 0.2 um GrAl section}, notes: "resistivity 2000 uOhm cm, volume 0.01 um3"}
+  fabrication: *fab
+- id: D4
+  type: other
+  architecture: 2D
+  base_metal: granular Al (GrAl)
+  substrate: Si/SiO2
+  n_devices: 1
+  notes: GrAl dc SQUID used to calibrate the critical current density, two 90 nm wide constrictions in a 20 nm film of
+    1600 uOhm cm, giving the paper's jc of about 1.1 mA/um2 (not stored, the vocabulary has no mA/um2 unit).
+  fabrication:
+    data_location: Supplement Fig. 9 caption
+    substrate:
+      material: other
+      details: Si/SiO2 wafer.
+    base_film:
+      material: granular Al
+      thickness_nm: 20
+      details: Evaporated after e-beam patterning, resistivity 1600 uOhm cm.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 1.0e+5
+  unit: '1'
+  statistic: single
+  data_location: Fig. 3(a,b), main text p. 4, Supplement Sec. D
+  conditions: {photon_number: 1}
+  notes: Circle fit of a GrAl#1 film stripline near one photon (Qc 1e4, f about 6.3 GHz). The authors call 1e5 typical.
+- device: D2
+  quantity: Qi_SP
+  value: 1.0e+5
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 4
+  conditions: {photon_number: 1}
+  notes: Stated as similar to the stripline result for tens of Hilbert-shaped and Al-shunted resonators up to 4000
+    uOhm cm.
+- device: D3
+  quantity: Qi_SP
+  value: 1.0e+5
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 4
+  conditions: {photon_number: 1}
+  notes: Same joint statement as for D2.
+- device: D1
+  quantity: f_res
+  value: 18.255
+  unit: GHz
+  statistic: single
+  labels: [T4]
+  data_location: Main text p. 4, Supplement Table I and Sec. D
+  notes: Third mode of GrAl#1 from two-tone spectroscopy, +/- 0.001 GHz. The fundamental is 6.287 GHz.
+- device: D1
+  quantity: f_res
+  value: 17.645
+  unit: GHz
+  statistic: single
+  labels: [T7]
+  data_location: Supplement Table I
+  notes: Third mode of the 1000 x 40 um, 4000 uOhm cm strip.
+- device: D4
+  quantity: Ic
+  value: 4.01
+  unit: uA
+  statistic: mean
+  data_location: Supplement Fig. 9(a) caption
+  notes: Mean switching current of the GrAl SQUID from a fit to the switching histogram, used as the critical current.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [T3, 6.995]
+  - [T4, 6.287]
+  - [T5, 7.6139]
+  - [T6, 7.231]
+  - [T7, 6.024]
+  - [T8, 8.635]
+  method: table
+  data_location: Supplement Table I
+  notes: Fundamental frequency f1.
+- id: S2
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [T9, 3.16]
+  - [T10, 3.51]
+  - [T11, 5.18]
+  - [T12, 4.12]
+  - [T13, 2.58]
+  - [T14, 2.57]
+  method: table
+  data_location: Supplement Table I
+  notes: Fundamental frequency f1.
+- id: S3
+  device: D3
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [T1, 4.7031]
+  - [T2, 4.9555]
+  method: table
+  data_location: Supplement Table I
+  notes: Fundamental frequency f1.
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Commercial dilution refrigerator (model not stated)
+  base_temperature_mK: 20
+  shielding: [ir_shield]
+  data_location: Fig. 2(b) and caption, Methods
+  details: Low-frequency reflection setup with a VNA and an RF generator for two-tone spectroscopy. The caption gives
+    70 dB input attenuation in total and low-pass filters with at least 30 dB rejection above 9 GHz on input and output.
+    The waveguide sits in a hermetic copper shield coated with IR absorber, with filters, circulators and absorbers as
+    in Grunhaupt et al. 2018. Fig. 2(b) draws plates at 1.6 K and 20 mK. Parts drawn between them are at stage
+    not_stated, parts below 20 mK at mxc. The
+    Hilbert resonators were also measured in this setup by transmission, and in a separate optical cryostat with a
+    Martin-Puplett interferometer (Fig. 2d, lens and aperture pairs at 4 K and 100 mK), not drawn as a setup here.
+  lines:
+  - role: input
+    label: VNA and RF generator input
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: not_stated, part: attenuator, dB: 20}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: circulator}
+    - {stage: sample, part: lowpass_filter, cutoff_GHz: 8.2, details: shared with the output path}
+  - role: output
+    label: output
+    parts:
+    - {stage: sample, part: lowpass_filter, cutoff_GHz: 8.2, details: shared with the input path}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: circulator}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: hemt, details: "drawn below the 1.6 K line, labelled +43 dBm while the caption says 40 dB"}
+pending_figures:
+- {figure: "Fig. 3(c,d)", what: Fundamental frequency shift versus photon number of GrAl#1 (self-Kerr fit)}
+- {figure: Fig. 3(f), what: Martin-Puplett interferometer response versus illumination frequency for Al and GrAl#2 and GrAl#3}
+- {figure: Fig. 4, what: Self-Kerr coefficient versus f1 squared over jc V for fourteen samples}

@@ -1,0 +1,225 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: berritta2026adaptive
+institution: Massachusetts Institute of Technology, MIT Lincoln Laboratory, University of Wisconsin-Madison and Qolab
+key_variable: FPGA-based adaptive (Bayesian) relaxation spectroscopy resolving second-scale TLS switching and diffusion in flux-tunable transmons
+curation:
+  source_read: arXiv v1 full text and Supplemental Material sections I to V (2608.02086v1.pdf downloaded from arXiv, sha256
+    bb716393)
+  source_version: arXiv:2608.02086v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si (above 10 kOhm cm)
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_max: 5.1
+  n_devices: 6
+  notes: Device A, a 10 mm chip with six uncoupled flux-tunable (DC SQUID) transmons, designed at UW-Madison, made by
+    Qolab and measured at the Israeli Quantum Computing Center. Qubits Q1, Q2 and Q3 are used in Fig. 2. The paper reports
+    its relaxation data only as maps of the decay rate versus qubit frequency (500 MHz below the upper sweet spot in 1
+    MHz steps) and laboratory time, each rate estimated adaptively from 30 single-shot probe cycles in about 1.5 ms. It
+    finds a telegraphic TLS switching on a few-second timescale (switching rates from a two-state Bayesian analysis,
+    direct-count dwell time 3.59 s) and a diffusing TLS with diffusivity about 0.93 MHz^2/s (95% bootstrap interval 0.57
+    to 1.28), about 300 times faster than earlier non-adaptive tracking; no vocabulary quantity holds these.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    coupler: none
+    details: Uncoupled transmons with DC SQUIDs, on-chip XY and Z lines and dispersive readout through resonators on a
+      feedline measured in transmission. Operated from the upper sweet spot.
+    data_location: Sec. II, Supplemental Sec. I A, Fig. S1a
+  fabrication:
+    data_location: Supplemental Sec. I A (Device fabrication), Acknowledgments
+    facility: Qolab, at the UW-Madison Wisconsin Center for Nanoscale Technology
+    substrate:
+      material: si
+      resistivity_kohm_cm: 10
+      preparation: [hf_dip]
+      details: Diluted HF to remove the native oxide before deposition.
+    base_film:
+      material: Al
+      deposition: sputter
+    patterning:
+      lithography: laser_direct_write
+      etch: wet
+      details: Positive photoresist written on a Heidelberg DWL 66+, developed and etched with a TMAH-based developer.
+    junction:
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: Bilayer EBL resist exposed on an Elionix 100 keV writer and developed in a dilute solvent mixture,
+        counterelectrode by e-beam evaporation, liftoff in an NMP-based solvent with sonication.
+    packaging:
+      enclosure: Qolab sample mount, a PCB in a superconducting aluminum enclosure, inside a light-tight Cryoperm can
+      enclosure_material: al
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Dense package-to-chip and chip-to-chip aluminum wire bonds for grounding.
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_max: 6.2
+  n_devices: 3
+  notes: Device B, a 5 mm three-qubit chip of flux-tunable transmons joined by tunable couplers, made at MIT Lincoln
+    Laboratory and measured at MIT; data are from the middle qubit Q2. Its TLS map shows a telegraphic TLS with three
+    stable configurations over slow diffusion. Single-qubit RB (20 ns pulses) interleaved with adaptive decay-rate
+    estimates shows gate infidelity following the relaxation-limited infidelity on the TLS and not away from it (Fig. 3b,
+    Fig. S9). All values are figure-only.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    coupler: tunable_coupler
+    data_location: Sec. II, Supplemental Sec. I B, Fig. S1b
+  fabrication:
+    data_location: Supplemental Sec. I B (Device fabrication)
+    facility: MIT Lincoln Laboratory
+    substrate:
+      material: si
+      wafer_diameter_mm: 200
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      details: Shadow evaporation through a Ge-based mask patterned for Dolan-bridge junctions, 200 mm aluminum-on-silicon
+        process.
+    packaging:
+      magnetic_shield: true
+      details: Superconducting can.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors XLD1000
+  shielding: [cryoperm, superconducting_shield, light_tight]
+  data_location: Supplemental Sec. I A
+  details: Israeli Quantum Computing Center setup, base temperature below 10 mK, Quantum Machines OPX1000. Described in
+    words only; the text says control and readout lines are filtered at the mixing chamber, so those filters are stored at
+    mxc, while stages of the cryogenic attenuators and output parts are not given except the HEMT at 3 K (stored as 4K).
+  lines:
+  - role: flux
+    label: Z
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 10}
+    - {stage: not_stated, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: QMC-CRYOIRF-001}
+  - role: input
+    label: XY and readout
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: mxc, part: lowpass_filter, model: RLC Electronics F-30-8000-R}
+    - {stage: mxc, part: ir_filter, model: QMC-CRYOIRF-003}
+    details: Readout tone near 6.3 GHz.
+  - role: output
+    label: Feedline output
+    parts:
+    - {stage: not_stated, part: ir_filter}
+    - {stage: not_stated, part: bandpass_filter, model: Keenlion 4-8 GHz}
+    - {stage: not_stated, part: isolator, model: Low Noise Factory 4-8 GHz, details: Single-junction and double-junction isolators}
+    - {stage: 4K, part: hemt, model: LNF-LNA-4-8G}
+    - {stage: room_temperature, part: amplifier, model: Narda-MITEQ LNA-40-04000800-07-10P}
+- id: W2
+  devices: [D2]
+  fridge: Bluefors XLD-1000
+  base_temperature_mK: 13
+  shielding: [superconducting_shield]
+  data_location: Supplemental Sec. I B
+  details: MIT setup, Quantum Machines OPX1000. Described in words only. The HEMT is at 3 K (stored as 4K).
+  lines:
+  - role: flux
+    label: Z
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, model: Mini-Circuits VLFX-300}
+    - {stage: mxc, part: ir_filter, model: QMC-CRYOIRF-001}
+  - role: input
+    label: XY and readout
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: not_stated, part: ir_filter, model: QMC-CRYOIRF-004}
+    details: Readout tone near 8.3 GHz.
+  - role: pump
+    label: JTWPA pump
+    parts:
+    - {stage: not_stated, part: other, details: Holzworth HS9000 synthesizer with its cryogenic path not described}
+  - role: output
+    label: Feedline output
+    parts:
+    - {stage: not_stated, part: ir_filter, model: QMC-CRYOIRF-003}
+    - {stage: not_stated, part: isolator, model: Low Noise Factory 4-8 GHz double-junction, details: Dumps JTWPA noise into 50 Ohm}
+    - {stage: not_stated, part: twpa}
+    - {stage: not_stated, part: highpass_filter, model: RLC Electronics F-19704}
+    - {stage: mxc, part: isolator, model: Low Noise Factory 4-8 GHz single-junction}
+    - {stage: 4K, part: hemt, model: LNC0.3_14B}
+    - {stage: room_temperature, part: amplifier, model: Narda-MITEQ LNA-40-00101200-17-10P}
+    details: The text places the double-junction isolator before the JTWPA in its description of the signal path.
+measurements:
+- device: D1
+  quantity: f01
+  value: 5.1
+  unit: GHz
+  statistic: max
+  qualifier: '~'
+  data_location: Sec. II
+  notes: Maximum (upper sweet spot) qubit frequencies are near 5.1 GHz.
+- device: D2
+  quantity: f01
+  value: 6.2
+  unit: GHz
+  statistic: max
+  qualifier: '~'
+  data_location: Sec. II
+  notes: Maximum qubit frequency near 6.2 GHz.
+- device: D1
+  quantity: anharmonicity
+  value: -300
+  unit: MHz
+  statistic: mean
+  qualifier: '~'
+  data_location: Supplemental Sec. I A
+- device: D2
+  quantity: anharmonicity
+  value: -210
+  unit: MHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplemental Sec. I B
+- device: D1
+  quantity: f_readout
+  value: 6.3
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplemental Sec. I A
+  notes: Readout tone frequency.
+- device: D2
+  quantity: f_readout
+  value: 8.3
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Supplemental Sec. I B
+  notes: Readout tone frequency.
+series: []
+pending_figures:
+- {figure: 'Fig. 2a-c', what: 'Adaptive decay-rate maps versus qubit frequency and laboratory time for Q1, Q2 and Q3 of device A'}
+- {figure: 'Fig. 3', what: 'Decay-rate map near a telegraphic TLS on device B and RB gate infidelity versus relaxation-limited infidelity over time'}
+- {figure: 'Fig. S8', what: 'TLS centre-frequency trajectory, mean squared displacement and diffusion fit, device A'}
+- {figure: 'Fig. S9', what: 'RB infidelity and relaxation-limited infidelity on and off the TLS, device B'}
+- {figure: 'Fig. S10', what: 'Wide-range decay-rate maps for the qubits of both devices'}

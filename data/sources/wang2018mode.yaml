@@ -1,0 +1,80 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wang2018mode
+institution: Syracuse University
+key_variable: Mode structure and losses of a lumped-element left-handed metamaterial transmission-line resonator
+curation:
+  source_read: arXiv PDF v3 (sha256 ce0ae833), full text with Appendices A to G
+  source_version: arXiv:1812.02579v3
+  tier: B
+  curated_by: Claude (intake labs2 batch 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si
+  freq_GHz_min: 4.2
+  freq_GHz_max: 20
+  n_devices: 1
+  notes: Left-handed transmission-line resonator of 42 unit cells (interdigitated series capacitors, meander inductors
+    to ground staggered on both sides of the line) with coupling capacitors at both ends, giving 41 left-handed modes
+    above an infrared cutoff near 4.2 GHz with spacing growing at higher frequency (minimum spacing 147 MHz). Modes were
+    measured in transmission on an ADR at 65 mK and imaged with laser scanning microscopy at about 5 K. Internal and
+    coupling losses per mode are only plotted (Fig. 14), most modes strongly overcoupled, with 1/Qi of order 1e-5 for
+    most modes and about ten times higher for a few of the lowest-frequency modes. No internal Q is printed as a number,
+    so no measurement is stored. Design values Cl 250 fF, Ll 0.625 nH, coupling capacitors 30 fF (HFSS Q3D), stray
+    reactances inferred from the simulated gap Lr 59.5 pH and Cr 21.8 fF.
+  resonator:
+    kind: other
+    feedline_coupling: capacitive
+    port: inline_transmission
+    lumped_capacitor: interdigitated
+    lumped_inductor: meander
+    details: Discrete left-handed line, 26 finger pairs per capacitor (50 um long, 4 um wide, 1 um spacing), 17-turn
+      meander inductors of 2 um lines, staggered up and down to the ground plane. Coupling-capacitor gaps at the first
+      and last cells to CPW traces running to launchers at opposite chip corners, 4 x 4 mm active area.
+    data_location: Sec. III, Fig. 2(a), Fig. 3
+  fabrication:
+    data_location: Sec. III, Acknowledgments
+    facility: Cornell NanoScale Facility
+    substrate:
+      material: si
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 90
+    patterning:
+      etch: liftoff
+      details: Photolithography with a standard liftoff after Nb sputtering. Earlier devices of the same kind were made
+        of Al on Si (not measured here).
+    packaging:
+      magnetic_shield: true
+      details: Cryogenic mu-metal can in the ADR. Chip in a standard microwave holder.
+measurements: []
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Adiabatic demagnetization refrigerator
+  base_temperature_mK: 65
+  shielding: [mu_metal]
+  data_location: Sec. III
+  details: Transmission measured with a VNA, normalised by a baseline measured without the sample. Output amplified by a
+    cryogenic HEMT and a room-temperature low-noise amplifier. The LSM setup (optical cryostat at about 5 K, 640 nm laser,
+    60 dB output gain) is described in Sec. IV and not drawn here.
+  lines:
+  - role: input
+    label: input
+    stated_attenuation_dB: 74
+    parts:
+    - {stage: not_stated, part: attenuator, details: cold attenuation given only as the 74 dB total}
+  - role: output
+    label: output
+    parts:
+    - {stage: not_stated, part: hemt}
+pending_figures:
+- {figure: Fig. 14, what: Internal loss 1/Qi and coupling loss 1/Qc versus mode number from the 65 mK transmission fits}
+- {figure: Fig. 15, what: "Coupling loss 1/Qc versus mode number, measured and simulated"}
+- {figure: Fig. 4, what: Transmission spectrum at 65 mK and 3 K}
+- {figure: Fig. 13, what: "Mode frequency versus normalised wavenumber, measured and simulated"}

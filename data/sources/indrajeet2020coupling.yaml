@@ -1,0 +1,192 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: indrajeet2020coupling
+institution: Syracuse University
+key_variable: Flux-tunable transmon coupled to a left-handed metamaterial resonator with a dense mode spectrum
+curation:
+  source_read: arXiv PDF v2 (sha256 d359953d), full text with Appendices A to F
+  source_version: arXiv:2007.10932v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si
+  junction_stack: Al/AlOx/Al
+  junction_method: double-angle shadow evaporation (bridge)
+  freq_GHz_max: 9.25
+  n_devices: 1
+  notes: One split-junction transmon tuned by an external coil through the dense spectrum of a hybrid left-handed /
+    right-handed metamaterial resonator (D2), and read out through a separate half-wave CPW resonator. T1 was mapped
+    against qubit frequency over about 6 GHz (Fig. 4a). Below the metamaterial infrared cutoff (about 5 GHz) T1 lies
+    between 10 and 19 us, and above it T1 drops to below 1 us whenever the qubit meets a metamaterial mode, which the
+    authors model as multimode Purcell loss. The vacuum Rabi couplings to the metamaterial modes reach about 22 MHz
+    near 7.8 GHz (Fig. 2b), not stored because no quantity covers a qubit to non-readout mode coupling. The readout
+    resonator total Q is 15,463 (Table III), kept here because the record has no readout-resonator device. Table III
+    also gives designed capacitances (shunt CQ 48 fF, CQR 4.8 fF, CQM 4.3 fF, junction 2.5 fF) from simulation.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: through_readout_resonator
+    flux_bias: global_coil
+    details: Design follows Chow et al. 2015. Split junction treated as symmetric in the fits. Coupled through CQM to
+      the output end of the right-handed CPW section of the metamaterial and through CQR to a 7.7 mm half-wave CPW
+      readout resonator (10 um centre, 6 um gaps) with input and output coupling capacitors to ports Rin and Rout. Rabi
+      pulses are sent to the readout resonator. Flux from a wire-wound superconducting coil in the sample-box lid.
+    data_location: Sec. II, Fig. 1(a,b,f,g), Fig. 8, Sec. IV, Table III, Appendix C
+  fabrication:
+    data_location: Sec. II, Appendix A (Fabrication details), Appendix C, Acknowledgments
+    facility: Cornell NanoScale Facility
+    substrate:
+      material: si
+      details: High-resistivity Si wafer, resistivity value not stated.
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 80
+    patterning:
+      lithography: other
+      etch: dry_chlorine
+      details: One photolithography step with UVN2300 deep-UV negative resist (exposure tool not stated), then ICP etch
+        with BCl3, Cl2 and Ar.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      details: MMA/PMMA bilayer with an airbridge for shadow evaporation, developed in MIBK. Double-angle Al deposition
+        of 35 nm then 65 nm with in situ oxidation between them, liftoff in dichloromethane. The evaporation
+        source type is not stated.
+    packaging:
+      enclosure: Machined aluminum sample box with a lid holding a superconducting wire-wound coil
+      enclosure_material: al
+      wirebonded: true
+      magnetic_shield: true
+      details: 6.25 x 6.25 mm chip on the cold finger, single-layer cryogenic magnetic shield, plus a room-temperature
+        mu-metal shield around the vacuum jacket.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si
+  freq_GHz_min: 5
+  freq_GHz_max: 12
+  n_devices: 1
+  notes: Hybrid metamaterial resonator on the same chip as D1, 42 left-handed unit cells (interdigitated series
+    capacitors, staggered meander inductors to ground) joined to a 5 mm right-handed CPW section. Infrared cutoff about
+    5 GHz, 21 modes below the qubit maximum frequency. Mode quality factors are dominated by the coupling capacitors
+    (Fig. 10 shows total Q only), so no internal Q is reported. Simulated circuit values in Table II (Ll 0.7 nH,
+    Cl 250 fF, stray Lr 0.03 nH and Cr 25 fF, coupling 30 fF in and 25 fF out).
+  resonator:
+    kind: other
+    feedline_coupling: capacitive
+    port: inline_transmission
+    lumped_capacitor: interdigitated
+    lumped_inductor: meander
+    details: Left-handed transmission line of 42 cells, interdigitated capacitors with 29 finger pairs (4 um wide,
+      52 um long), 9-turn meander inductors of 2 um traces. Input coupling through a 4.9 um gap, output through an
+      interdigitated capacitor. Right-handed section is a 5 mm CPW (10 um centre, 6 um gaps). Measured between ports
+      Min and Mout.
+    data_location: Sec. II, Fig. 1(a-e), Fig. 8, Table II
+  fabrication:
+    data_location: Sec. II, Appendix A (Fabrication details)
+    facility: Cornell NanoScale Facility
+    substrate:
+      material: si
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 80
+    patterning:
+      lithography: other
+      etch: dry_chlorine
+      details: Same single photolithography and BCl3/Cl2/Ar ICP etch step as the qubit circuit (UVN2300 deep-UV resist).
+measurements:
+- device: D1
+  quantity: T1
+  value: 10
+  unit: us
+  statistic: min
+  data_location: Sec. IV, Fig. 4(a)
+  notes: Low end of the T1 range stated for qubit frequencies below the metamaterial infrared cutoff (about 5 GHz).
+- device: D1
+  quantity: T1
+  value: 19
+  unit: us
+  statistic: max
+  data_location: Sec. IV, Fig. 4(a)
+  notes: High end of the T1 range stated for qubit frequencies below the metamaterial infrared cutoff, T1 falling
+    gradually with frequency.
+- device: D1
+  quantity: f01
+  value: 9.25
+  unit: GHz
+  statistic: reported
+  data_location: Sec. III, Table III
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Maximum qubit frequency at the upper sweet spot, from qubit spectroscopy.
+- device: D1
+  quantity: EC
+  value: 0.31
+  unit: GHz
+  statistic: reported
+  data_location: Appendix D
+- device: D1
+  quantity: EJ
+  value: 37
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Appendix D, Sec. III
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Maximum Josephson energy EJ0/h of the split junction, from fitting the vacuum Rabi splitting positions.
+- device: D1
+  quantity: g_qr
+  value: 65
+  unit: MHz
+  statistic: reported
+  data_location: Table III
+  notes: Qubit to readout resonator coupling from resonator transmission versus flux.
+- device: D1
+  quantity: f_readout
+  value: 7.07
+  unit: GHz
+  statistic: reported
+  data_location: Table III
+  notes: Fundamental of the half-wave readout resonator from transmission.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Dilution refrigerator (model not stated)
+  base_temperature_mK: 25
+  shielding: [magnetic_shield, mu_metal]
+  data_location: Appendix C (Measurement setup)
+  details: Base temperature given as around 25 mK. A single-layer cryogenic magnetic shield around the sample box and a
+    room-temperature mu-metal shield around the vacuum jacket. Stages of the input attenuation, filters, switch and
+    isolators are not given beyond the millikelvin stage for the isolators. 35 dB of room-temperature amplification
+    after the HEMT. Separate input lines go to the metamaterial (Min) and readout resonator (Rin).
+  lines:
+  - role: input
+    label: Min and Rin inputs
+    count: 2
+    stated_attenuation_dB: 50
+    parts:
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+  - role: output
+    label: outputs
+    parts:
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: switch, details: microwave relay switch}
+    - {stage: mxc, part: isolator, details: "a series of isolators, number not stated"}
+    - {stage: 4K, part: hemt}
+pending_figures:
+- {figure: "Fig. 4(a,c,d)", what: Qubit T1 versus frequency over about 6 GHz with dips at metamaterial modes}
+- {figure: Fig. 2(b), what: Measured qubit to metamaterial mode coupling g_i versus mode frequency}
+- {figure: Fig. 10, what: Total quality factor of the metamaterial modes versus frequency}
+- {figure: Fig. 5(j), what: Stark shift versus mean photon number for six metamaterial modes}

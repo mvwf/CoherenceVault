@@ -1,0 +1,180 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: bylander2011noise
+institution: Massachusetts Institute of Technology (device made at NEC)
+key_variable: CPMG dynamical decoupling and noise spectroscopy of a four-junction flux qubit
+curation:
+  source_read: arXiv v1 PDF (1101.4707v1, sha256 ca8e8eb2) downloaded from arXiv, main text and Appendix, Table 1 and
+    Figs. 1, A1, A7 rendered
+  source_version: arXiv:1101.4707v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 4)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  substrate: SiO2/Si
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 5.3662
+  freq_GHz_max: 5.3662
+  n_devices: 1
+  notes: Persistent-current qubit, an Al loop of about 2 um diameter with four junctions, read out by a galvanically
+    coupled hysteretic dc SQUID (device D2). Tunnel splitting Delta/h 5.3662 GHz at the degeneracy point, persistent
+    current 0.18 uA, low-power spectroscopic linewidth 0.18 MHz FWHM at the degeneracy point. Not stored for lack of
+    vocabulary - Rabi decay time 13 us at the degeneracy point; quasi-static noise widths and 1/f noise amplitudes of
+    Table 1 (flux noise amplitude (1.7e-6)^2 Phi0^2 from Ramsey and echo, and (0.8 uPhi0)^2 with alpha 0.9 from the CPMG
+    spectrum); readout visibility 79 percent. The paper also gives a pulse-induced decay time of 1.75 us used to fit the
+    84-pulse CPMG data. T1 varies by about 10 percent between repeated measurements over 14 hours (Fig. A7).
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    n_loop_junctions: 4
+    small_junction_ratio: 0.54
+    readout: other
+    readout_resonator: none
+    drive_line: dedicated
+    flux_bias: global_coil
+    regime: Flux regime, EJ/EC about 50
+    details: Three junctions with EJ about 210 GHz and EC about 4 GHz, the fourth smaller by 0.54. Readout by a sample and
+      hold current pulse on a hysteretic dc SQUID sharing the loop (mutual inductance 21 pH). Microwave pulses through an
+      on-chip antenna (estimated 0.1 pH mutual), dc flux from a coil (0.6 pH mutual). Loop inductances are small next to
+      the about 10 nH Josephson inductance.
+    data_location: Main text (device description), Appendix (Description of the qubit, Description of the read-out SQUID),
+      Fig. 1a, Fig. A1
+  fabrication:
+    data_location: Appendix (Description of the qubit)
+    facility: NEC
+    substrate:
+      material: si
+      details: SiO2 on Si wafer.
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      details: The group's standard Dolan angle-evaporation process at NEC. The whole circuit, loop and junctions, is Al.
+    packaging:
+      magnetic_shield: true
+      details: Four Cryoperm-10 cylinders and a superconducting enclosure in a dilution refrigerator with a 12 mK base
+        temperature at MIT. All leads attenuated or filtered, values not given and wiring not drawn, so no setup entry
+        (Appendix, Measurement set-up).
+- id: D2
+  type: josephson_junction
+  architecture: 2D
+  base_metal: Al
+  substrate: SiO2/Si
+  junction_stack: Al/AlOx/Al
+  n_devices: 1
+  notes: The hysteretic dc readout SQUID on the same chip, with on-chip capacitors of about 10 pF, inductors of about
+    0.1 nH, bias resistors of 0.2 and 1 kOhm and a plasma frequency of 2.1 GHz. Its junctions are close to symmetric, as
+    the optimal bias was near zero.
+  fabrication:
+    data_location: Appendix (Description of the qubit)
+    facility: NEC
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+measurements:
+- device: D1
+  quantity: T1
+  value: 12
+  unit: us
+  statistic: reported
+  uncertainty: 1
+  data_location: Abstract, main text, Fig. 1d, Table 1
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 5.3662, temperature_mK: 12}
+  notes: At the degeneracy point with a repetition period above 1 ms. Repeated measurements vary by about 10 percent
+    (Fig. A7). Table 1 also lists 12 us at a flux detuning of 0.4 milli Phi0.
+- device: D1
+  quantity: T2E
+  value: 23
+  unit: us
+  statistic: reported
+  data_location: Main text, Fig. 1d, Table 1 (CPMG with N = 1)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 5.3662, n_pulses: 1}
+  notes: Hahn echo at the degeneracy point, nearly T1 limited.
+- device: D1
+  quantity: T2R
+  value: 2.5
+  unit: us
+  statistic: reported
+  data_location: Main text, Fig. 1e, Table 1
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 5.3662}
+  notes: Ramsey free-induction decay at the degeneracy point, the 1/e time.
+- device: D1
+  quantity: T2R
+  value: 0.27
+  unit: us
+  statistic: reported
+  data_location: Table 1
+  notes: Ramsey 1/e time at a flux detuning of 0.4 milli Phi0 from half a flux quantum, where flux noise dominates.
+- device: D1
+  quantity: T2CPMG
+  value: 13
+  unit: us
+  statistic: reported
+  data_location: Table 1, Fig. 2d
+  conditions: {n_pulses: 200}
+  notes: CPMG 1/e time with 200 pi pulses at a flux detuning of 0.4 milli Phi0 (Fig. 2d gives minus 0.4, where epsilon/2pi
+    is 430 MHz), a 48-fold gain over the Ramsey time there. The abstract quotes the relaxation-limited CPMG time of 23 us.
+- device: D1
+  quantity: f01
+  value: 5.3662
+  unit: GHz
+  statistic: reported
+  data_location: Main text (device description), Fig. 1b,c
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Tunnel splitting Delta/h, the qubit frequency at the degeneracy point.
+- device: D1
+  quantity: EJ
+  value: 210
+  unit: GHz
+  statistic: reported
+  data_location: Appendix (Description of the qubit)
+  notes: Each of the three larger junctions. The fourth is smaller by the factor 0.54.
+- device: D1
+  quantity: EC
+  value: 4
+  unit: GHz
+  statistic: reported
+  data_location: Appendix (Description of the qubit)
+  notes: Each of the three larger junctions.
+- device: D1
+  quantity: EJ_EC
+  value: 50
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Appendix (Description of the qubit)
+- device: D1
+  quantity: L_J
+  value: 10
+  unit: nH
+  statistic: reported
+  qualifier: '~'
+  data_location: Appendix (Description of the qubit)
+  notes: Josephson inductance estimate, compared with loop geometric (about 2 pH) and kinetic (about 30 pH) inductances.
+- device: D2
+  quantity: Ic
+  value: 4.5
+  unit: uA
+  statistic: reported
+  data_location: Appendix (Description of the read-out SQUID)
+  notes: Critical current of the readout dc SQUID.
+- device: D2
+  quantity: Rn
+  value: 0.25
+  unit: kOhm
+  statistic: reported
+  data_location: Appendix (Description of the read-out SQUID)
+  notes: Normal resistance of the readout dc SQUID.
+pending_figures:
+- {figure: Fig. 2c, what: Ramsey and CPMG decay rates against flux detuning for N from 0 to 48}
+- {figure: Fig. 2d, what: CPMG and CP and UDD 1/e decay time against number of pi pulses at minus 0.4 milli Phi0}
+- {figure: Fig. 3b, what: Rabi decay rate against flux detuning at 2 MHz Rabi frequency}
+- {figure: Fig. 4, what: Noise power spectral density from 0.2 MHz to 21 GHz from CPMG and Rabi and T1 spectroscopy}
+- {figure: Fig. A4, what: Ramsey and echo decay rates against flux detuning}
+- {figure: Fig. A7, what: Repeated T1 measurements over about 14 hours and their histogram at the degeneracy point}

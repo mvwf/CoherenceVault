@@ -1,0 +1,350 @@
+# Q-Vault source record. Written in the lab round 2 intake pass (batch 8).
+citekey: bogorin2014copper
+institution: Syracuse University
+key_variable: Surface treatment of Cu waveguide cavities (as machined, electropolished, Sn electroplated) and transmons in them
+curation:
+  source_read: arXiv v1 PDF (full text, 7 pages), downloaded from arXiv
+  source_version: arXiv:1409.3245v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: 3D rectangular waveguide cavity, TE101 mode
+  base_metal: Cu (OFHC)
+  n_devices: 1
+  notes: One bare OFHC Cu cavity measured as machined and again after electropolishing (sub-devices). The paper does not
+    say whether this is cavity-I or cavity-II. Electropolishing lowered the average surface roughness from 4 um to
+    0.4 um (profilometer). The 2.9 K values were measured on a pulse-tube cryostat. Room-temperature Q values (2500 as
+    machined, 4800 electropolished) are stored with no temperature condition because the paper gives no number for it.
+  sub_devices:
+  - {label: as_machined, physical: Cu-cavity, notes: 'Acetone and IPA ultrasonic clean, copper-bright acid etch, not electropolished'}
+  - {label: electropolished, physical: Cu-cavity, notes: 'Same cavity after electropolishing'}
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Cavity 18.6 x 15.4 x 4.1 mm3 split into two halves along the middle, with a chip recess at the TE101 electric
+      field antinode. Two SMA connectors, one in each half, with pins reaching into apertures in a cavity wall, measured
+      in transmission between them. Pin depth sets the external coupling. OFHC block 3.8 x 2.3 cm2 open face, 1.4 cm tall.
+    data_location: Sec. II, Fig. 1 caption
+  fabrication:
+    data_location: Sec. II (Cavity fabrication), Fig. 2
+    base_film:
+      material: Cu
+      details: Machined from oxygen-free high-conductivity copper.
+    post_treatment:
+      steps: [solvent_clean, other, other]
+      details: Ultrasonic acetone (10 min, changed halfway) and isopropyl alcohol (5 min), N2 dry, then a copper-bright acid
+        etch (55 percent H3PO4, 25 percent HNO3 and 20 percent of a third acid, as printed HC3H2O3) for about 1 min, DI rinse, N2 dry. The electropolished state then got
+        an immediate electropolish in EP 3000 Chemtrec with stainless electrodes, voltage cycled by hand between 2 and 4 V
+        with a period of about 3 min for about 30 min in total, then a solvent rinse.
+- id: D2
+  type: cavity_3d
+  architecture: 3D rectangular waveguide cavity, TE101 mode
+  base_metal: Sn electroplated on electropolished Cu (OFHC)
+  freq_GHz_min: 12.833
+  freq_GHz_max: 12.833
+  n_devices: 1
+  notes: Cavity-II, electropolished and then electroplated with Sn (Tc about 3.7 K), measured empty. The loss rises
+    sharply near 3.6 K on warming with a broad transition attributed to non-uniform coating (Fig. 4). Plating and Q
+    survived several thermal cycles. Q went from about 900 at room temperature to 92000 at 2.7 K (that number attributed
+    to Ref. 15, the group's ISEC 2013 paper) and 124000 total at about 30 mK. The 12.833 GHz mode frequency is the bare
+    cavity without a chip, and the paper does not say whether before or after plating. Cavity-I (12.607 GHz bare) was
+    also Sn plated and holds Qubit A (D3).
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Same design as D1, 18.6 x 15.4 x 4.1 mm3, two SMA pin couplers. Sn removed from the chip pockets so a chip
+      rests on bare copper.
+    data_location: Sec. II, Fig. 1
+  fabrication:
+    data_location: Sec. II (Cavity fabrication)
+    base_film:
+      material: Sn on Cu
+      deposition: other
+      thickness_nm: 2000
+      details: Electroplated with a commercial Transene Sn solution in an in-house setup (cathode on the block back, anode
+        cut to fit inside the half cavity), fresh solution, bias 1.5 to 2.5 V for the most uniform coat. Thickness 2 to 3 um
+        on the walls from a co-processed test piece (thickness_nm holds the low end), thinner at edges and corners. Sn on the
+        outside removed mechanically, loose whiskers removed by a short ultrasonic clean in DI water.
+    post_treatment:
+      details: Solvent clean, copper-bright etch and electropolish as for D1 before plating.
+- id: D3
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: high-resistivity Si
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 4.3362
+  freq_GHz_max: 4.3362
+  n_devices: 1
+  notes: Qubit A in Sn-plated Cu cavity-I. Measured at IBM (high-power, many-photon readout) and several weeks earlier
+    at Syracuse (low-power dispersive readout) with similar coherence. Fig. 5 is based on Fig. 3 of Ref. 15. No
+    thermal excited-state population was seen in spectroscopy of the 1-2 transition.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    ground_connection: floating
+    pad_gap_um: 50
+    details: Two Al paddles of 350 x 700 um2 each, 50 um apart, with one Al/AlOx/Al junction, geometry similar to Rigetti
+      et al. 2012. Paddles carry an array of 20 x 20 um2 holes at 25 um spacing to avoid trapping vortices. Chip 3.2 x
+      6.8 mm2 placed at the TE101 field antinode. Tunability is not stated, single fixed junction.
+    data_location: Sec. IV, Fig. 5a inset
+  fabrication:
+    data_location: Sec. IV
+    substrate:
+      material: si
+      grade: high resistivity
+      resistivity_kohm_cm: 10
+      details: Resistivity above 10 kOhm cm.
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+    packaging:
+      enclosure: Sn-plated OFHC Cu waveguide cavity-I
+      enclosure_material: other
+      magnetic_shield: true
+      ir_shielding: true
+      details: Chip pressed into the cavity recess (sanded and solvent cleaned) resting on bare Cu, anchored with small
+        amounts of indium in the enlarged recess corners. Cavity block covered with Eccosorb strips, copper tape and
+        aluminized Mylar, inside an Eccosorb-lined cryogenic magnetic shield on the cold plate.
+- id: D4
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 5.9903
+  freq_GHz_max: 5.9903
+  n_devices: 1
+  notes: Qubit B in Sn-plated Cu cavity-II, measured at Syracuse with low-power dispersive readout. The Ramsey trace
+    could not be taken to long delays, so T2* carries a large fit uncertainty. Chips from the same sapphire wafer
+    measured at IBM in nearly identical Al cavities gave coherence times in the 30 us range (no single value given).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    feedline_coupling: pin
+    readout_port: inline_transmission
+    ground_connection: floating
+    pad_gap_um: 50
+    details: Same paddle geometry as Qubit A, but only one row of 20 x 20 um2 holes along the inner edge of each paddle at
+      60 um spacing. Chip 2.0 x 6.8 mm2.
+    data_location: Sec. IV, Fig. 6a inset
+  fabrication:
+    data_location: Sec. IV
+    substrate:
+      material: sapphire
+    base_film:
+      material: Al
+    junction:
+      stack: Al/AlOx/Al
+    packaging:
+      enclosure: Sn-plated OFHC Cu waveguide cavity-II
+      enclosure_material: other
+      magnetic_shield: true
+      ir_shielding: true
+      details: Same mounting (indium in the recess corners, chip on bare Cu) and shielding as Qubit A.
+setups:
+- id: W1
+  devices: [D2, D3, D4]
+  fridge: Dilution refrigerators at Syracuse (base typically 30 mK) and IBM
+  base_temperature_mK: 30
+  shielding: [magnetic_shield, ir_shield]
+  data_location: Sec. III and Sec. IV (measurement paragraph)
+  details: Only a conventional arrangement of cold attenuators, isolators and filters is described, with no values or
+    stages. Base temperature 30 mK is the Syracuse fridge. Eccosorb-lined cryogenic magnetic shield on the cold plate.
+    D1 and the 2.7 to 2.9 K values of D2 were measured on a separate pulse-tube cryostat with no wiring described.
+  lines:
+  - role: input
+    label: cavity input
+    parts:
+    - {stage: not_stated, part: attenuator}
+    - {stage: not_stated, part: other, details: Filters of unstated type}
+  - role: output
+    label: cavity output
+    parts:
+    - {stage: not_stated, part: isolator}
+measurements:
+- device: D1
+  quantity: Ql
+  value: 2500
+  unit: '1'
+  statistic: single
+  qualifier: '~'
+  labels: [as_machined]
+  data_location: Sec. II (electropolishing paragraph)
+  notes: Total Q at room temperature from a fit of the transmission resonance, unpolished cavity.
+- device: D1
+  quantity: Ql
+  value: 4800
+  unit: '1'
+  statistic: single
+  labels: [electropolished]
+  data_location: Sec. II (electropolishing paragraph)
+  notes: Total Q at room temperature of the same cavity after electropolishing.
+- device: D1
+  quantity: Ql
+  value: 8800
+  unit: '1'
+  statistic: single
+  labels: [as_machined]
+  data_location: Sec. II (electropolishing paragraph)
+  conditions: {temperature_mK: 2900}
+  notes: Total Q at 2.9 K on the pulse-tube cryostat, unpolished.
+- device: D1
+  quantity: Ql
+  value: 12000
+  unit: '1'
+  statistic: single
+  labels: [electropolished]
+  data_location: Sec. II (electropolishing paragraph)
+  conditions: {temperature_mK: 2900}
+  notes: Total Q at 2.9 K after electropolishing.
+- device: D2
+  quantity: f_res
+  value: 12.833
+  unit: GHz
+  statistic: single
+  data_location: Sec. II
+  notes: Bare cavity-II resonance with no chip (12.607 GHz for cavity-I). Temperature not stated.
+- device: D2
+  quantity: Ql
+  value: 900
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Sec. III
+  notes: Typical total Q of Sn-plated cavities at room temperature.
+- device: D2
+  quantity: Ql
+  value: 92000
+  unit: '1'
+  statistic: single
+  data_location: Sec. III, Fig. 4
+  conditions: {temperature_mK: 2700}
+  notes: Total Q of the empty Sn-plated cavity-II at 2.7 K on the pulse-tube cryostat. The text cites Ref. 15 for it.
+- device: D2
+  quantity: Ql
+  value: 124000
+  unit: '1'
+  statistic: single
+  data_location: Sec. III
+  conditions: {temperature_mK: 30}
+  notes: Total Q of the empty Sn-plated cavity-II on the Syracuse dilution refrigerator (typical base 30 mK), from a
+    linewidth fit.
+- device: D2
+  quantity: Qc
+  value: 950000
+  unit: '1'
+  statistic: single
+  data_location: Sec. III
+  conditions: {temperature_mK: 30}
+  notes: From a circuit-model fit using a calibrated baseline from an identical set of leads.
+- device: D2
+  quantity: Qi_LP
+  value: 143000
+  unit: '1'
+  statistic: single
+  data_location: Sec. III
+  conditions: {temperature_mK: 30}
+  notes: Internal Q of the empty Sn-plated cavity from the same fit. Drive power and photon number not stated.
+- device: D3
+  quantity: f01
+  value: 4.3362
+  unit: GHz
+  statistic: single
+  data_location: Sec. IV
+- device: D3
+  quantity: f_readout
+  value: 10.917
+  unit: GHz
+  statistic: single
+  data_location: Sec. IV
+  conditions: {temperature_mK: 30}
+  notes: TE101 mode of cavity-I with the Si chip inside, at 30 mK.
+- device: D3
+  quantity: Ql
+  value: 42600
+  unit: '1'
+  statistic: single
+  data_location: Sec. IV
+  notes: Low-temperature total Q of readout cavity-I with Qubit A inside, set by the SMA pin depth.
+- device: D3
+  quantity: T1
+  value: 33
+  unit: us
+  statistic: single
+  data_location: Sec. IV, Fig. 5a
+  notes: Measured at IBM with high-power (many-photon) readout.
+- device: D3
+  quantity: T2R
+  value: 41
+  unit: us
+  statistic: single
+  data_location: Sec. IV, Fig. 5b
+  notes: Ramsey T2*, at IBM with high-power readout, same cooldown as the 33 us T1.
+- device: D3
+  quantity: T1
+  value: 36
+  unit: us
+  statistic: single
+  data_location: Sec. IV (text, data not shown)
+  notes: Earlier cooldown at Syracuse with low-power dispersive readout.
+- device: D3
+  quantity: T2R
+  value: 42
+  unit: us
+  statistic: single
+  data_location: Sec. IV (text, data not shown)
+  notes: Ramsey T2*, earlier Syracuse cooldown with low-power dispersive readout.
+- device: D4
+  quantity: f01
+  value: 5.9903
+  unit: GHz
+  statistic: single
+  data_location: Sec. IV
+- device: D4
+  quantity: f_readout
+  value: 12.274
+  unit: GHz
+  statistic: single
+  data_location: Sec. IV
+  notes: Cavity-II resonance with the sapphire chip inside (the paper calls it the bare cavity resonance).
+- device: D4
+  quantity: Ql
+  value: 89000
+  unit: '1'
+  statistic: single
+  data_location: Sec. IV
+  notes: Total Q of readout cavity-II with Qubit B inside, weaker external coupling than for Qubit A. Internal and
+    external parts could not be separated.
+- device: D4
+  quantity: T1
+  value: 31
+  unit: us
+  statistic: single
+  data_location: Sec. IV, Fig. 6a
+  notes: Syracuse, low-power dispersive readout.
+- device: D4
+  quantity: T2R
+  value: 39
+  unit: us
+  statistic: single
+  uncertainty: 7
+  data_location: Sec. IV, Fig. 6b
+  notes: Ramsey T2* with a large fit uncertainty because the delay range was short.
+pending_figures:
+- {figure: Fig. 4, what: "Total loss 1/Q of the empty Sn-plated cavity-II against temperature across the Sn transition"}

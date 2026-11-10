@@ -1,0 +1,348 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: geisert2024pure
+institution: Karlsruhe Institute of Technology
+key_variable: Readout of granular aluminum generalized flux qubits through pure kinetic inductance coupling (loop asymmetry)
+curation:
+  source_read: arXiv PDF v2 (sha256 6327a4aa), main text and Appendices A to F (Tables S1 to S4)
+  source_version: arXiv:2407.16342v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 11)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D chip in a modular flip-chip copper sample holder
+  base_metal: Al and granular Al (three-angle shadow evaporation, 20 nm Al, 30 nm Al, 70 nm grAl)
+  substrate: c-plane sapphire, 330 um, double-side polished
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 15
+  notes: Generalized flux qubits (a single Al/AlOx/Al junction shunted by a grAl loop inductance and a capacitor) whose
+    readout mode is the in-phase mode of a three-island circuit, coupled to the qubit only through the kinetic inductance
+    asymmetry of the two loop branches. Spectra of 14 devices (q1 to q14) were fitted (Table S2), spanning plasmon to
+    fluxon regimes, and coherence is reported for 11 devices including q15 (Table S4). All values at the half-flux sweet
+    spot. Coherence of 1 to 10 us is attributed mainly to inductive loss in grAl, with inductive quality factors of order
+    1e5 to 1e6 computed by the paper from T1 (Table S4, no vocabulary entry). grAl resistivity varies between 450 and
+    1000 uOhm cm between depositions (Table S1). Sub-devices q1-c1 to q1-c4 and q11-c1 to q11-c4 are four cooldowns of q1
+    and q11 months apart in different sample holders, stored in air in between. Table S2 also gives the fitted loop and
+    readout inductances Lq and Lr, the asymmetry Delta_k and the junction capacitance CJ for every device, not stored for
+    lack of vocabulary entries.
+  sub_devices:
+  - {label: q1, physical: q1}
+  - {label: q1-c1, physical: q1, cooldown: 1}
+  - {label: q1-c2, physical: q1, cooldown: 2}
+  - {label: q1-c3, physical: q1, cooldown: 3}
+  - {label: q1-c4, physical: q1, cooldown: 4}
+  - {label: q2, physical: q2}
+  - {label: q3, physical: q3}
+  - {label: q4, physical: q4}
+  - {label: q5, physical: q5}
+  - {label: q6, physical: q6}
+  - {label: q7, physical: q7}
+  - {label: q8, physical: q8}
+  - {label: q9, physical: q9}
+  - {label: q10, physical: q10}
+  - {label: q11, physical: q11}
+  - {label: q11-c1, physical: q11, cooldown: 1}
+  - {label: q11-c2, physical: q11, cooldown: 2}
+  - {label: q11-c3, physical: q11, cooldown: 3}
+  - {label: q11-c4, physical: q11, cooldown: 4}
+  - {label: q12, physical: q12}
+  - {label: q13, physical: q13}
+  - {label: q14, physical: q14}
+  - {label: q15, physical: q15}
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: granular_al
+    capacitor_geometry: other
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: galvanic
+    feedline_coupling: capacitive
+    readout_port: reflection
+    flux_bias: global_coil
+    ground_connection: floating
+    n_loop_junctions: 1
+    regime: Generalized flux qubit from plasmon (EJ below EL) to fluxon (EJ above EL) regimes
+    details: Three islands joined by grAl inductors, a junction of about 0.06 um2 between islands 1 and 2 shunted by a
+      capacitor, and a third island joined to the loop by the inductance Lr. The readout mode charges islands 1 and 2 in
+      phase and lives inside the qubit loop, the qubit mode is the out-of-phase mode, and their coupling is set by the
+      designed difference in grAl length of the two loop branches, with capacitive coupling suppressed by symmetry. Island
+      3 couples to the readout port through a skeletal pad capacitance Cc. Measured in reflection with a DJJAA amplifier, flux
+      from a bias coil. The readout mode is a lumped mode of the same circuit rather than a separate resonator.
+    data_location: Fig. 1a-d, main text p. 1-3, Appendix A
+  fabrication:
+    data_location: Appendix B (Fabrication, Evaporation procedure, Fig. S3, Table S1), main text p. 3, Acknowledgements
+    facility: KIT Nanostructure Service Laboratory (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 330
+      wafer_diameter_mm: 50.8
+      details: Double-side polished 2 inch wafer (50.8 mm is the unit conversion).
+    base_film:
+      material: Al and granular Al
+      deposition: ebeam_evaporation
+      thickness_nm: 70
+      vendor_or_tool: Plassys MEB 550S
+      details: The whole device is made in one three-angle shadow evaporation (-alpha, 0, +alpha with alpha 26 to 30
+        degrees). 20 nm Al at -alpha, oxidation, 30 nm Al at +alpha, Ar milling, then about 70 nm of grAl at zero angle (Al
+        at 2 nm/s with 9.4 sccm O2 and planetary rotation). The thickness field holds the grAl layer. Room-temperature grAl
+        resistivity 450 to 1000 uOhm cm depending on the deposition date (Table S1).
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: MMA(8.5)MAA EL13 (700 nm) and 950 PMMA A4 (300 nm) bilayer with a 5 nm sputtered gold anti-charge layer, 50
+        keV e-beam writer, gold removed in 15 percent Lugol solution, developed in IPA and water 3 to 1 at 6 C for 90 s. Lift
+        off for two hours in 60 C acetone. An undercut separates the Al depositions from the zero-angle grAl one.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      tool: Plassys MEB 550S
+      uhv: true
+      ion_clean: true
+      oxidation: Static pure O2 at 50 mbar for 4 min (plus 20 s ramp)
+      details: Load lock pumped below 5e-7 mbar for at least 2 h, Kaufman oxygen and argon plasma clean at zero angle, Ti
+        gettering with shutter closed, then the Dolan bridge junction from the two Al layers. Argon milling before the grAl
+        layer. Junction area about 0.06 um2.
+    packaging:
+      enclosure: Modular flip-chip architecture in a copper sample box
+      enclosure_material: cu
+      magnetic_shield: true
+      details: Copper sample box from the Appendix D simulations. Magnetic shielding and a bias coil are drawn in Fig. 1d.
+        Base plate at about 10 mK.
+measurements:
+- device: D1
+  quantity: T1
+  value: 8.0
+  unit: us
+  statistic: mean
+  uncertainty: 2.4
+  labels: [q7]
+  data_location: Main text p. 3, Table S4
+  conditions: {flux_Phi0: sweet_spot}
+  notes: T1 of device q7, mean and standard deviation of repeated measurements. Mean over time, not over devices.
+- device: D1
+  quantity: two_chi
+  value: 60
+  unit: kHz
+  statistic: min
+  data_location: Abstract
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Low end of the stated range of dispersive shifts across devices. The paper defines chi as the full resonator
+    shift between qubit states, so it is stored as two_chi.
+- device: D1
+  quantity: two_chi
+  value: 2
+  unit: MHz
+  statistic: max
+  data_location: Abstract
+  conditions: {flux_Phi0: sweet_spot}
+  notes: High end of the stated range of dispersive shifts across devices (magnitude).
+- device: D1
+  quantity: f_readout
+  value: 5.77
+  unit: GHz
+  statistic: single
+  labels: [q6]
+  data_location: Fig. 2a caption
+  notes: Readout mode of device q6.
+- device: D1
+  quantity: T_eff
+  value: 40
+  unit: mK
+  statistic: min
+  labels: [q7]
+  data_location: Main text p. 3
+  notes: Low end of the effective temperature from the qubit populations of q7, roughly constant up to about 100 readout
+    photons. Leakage outside the computational subspace stays below 0.1 percent.
+- device: D1
+  quantity: T_eff
+  value: 45
+  unit: mK
+  statistic: max
+  labels: [q7]
+  data_location: Main text p. 3
+  notes: High end of the stated effective temperature range.
+- device: D1
+  quantity: F1Q
+  value: 99
+  unit: percent
+  statistic: bound
+  qualifier: '>'
+  data_location: Main text p. 4, Appendix F
+  notes: Pi-pulse fidelity from a repeated pi-pulse calibration (not randomized benchmarking), dominated by energy decay.
+    The paper also reports active-reset state preparation fidelities of 99.7 percent (ground) and 92.7 percent (excited) at
+    85 photons with 208 ns integration, which have no vocabulary entry.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: single
+  columns: [label, value, err]
+  points:
+  - [q1-c1, 7.6, null]
+  - [q1-c2, 9.8, null]
+  - [q1-c3, 4.7, null]
+  - [q1-c4, 3.2, 0.3]
+  - [q2, 10.3, null]
+  - [q3, 2.4, null]
+  - [q4, 1.3, null]
+  - [q5, 4.3, null]
+  - [q7, 8.0, 2.4]
+  - [q8, 1.4, null]
+  - [q10, 4.1, null]
+  - [q11-c1, 10.5, null]
+  - [q11-c2, 9.9, null]
+  - [q11-c3, 6.7, null]
+  - [q11-c4, 6.2, 0.4]
+  - [q13, 4.4, null]
+  - [q15, 15.3, 2.1]
+  method: table
+  data_location: Appendix E, Table S4
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Rows with an err are the mean and standard deviation of many repetitions, the others single values.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [q1-c1, 5.7]
+  - [q1-c2, 2.1]
+  - [q2, 2.0]
+  - [q4, 2.1]
+  - [q5, 2.4]
+  - [q7, 6.0]
+  - [q8, 2.3]
+  - [q11-c1, 5.6]
+  - [q11-c2, 2.6]
+  - [q13, 1.4]
+  - [q15, 9.1]
+  method: table
+  data_location: Appendix E, Table S4
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Ramsey T2*. Dashes in the table are left out.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  statistic: single
+  columns: [label, value]
+  points:
+  - [q1-c1, 10.8]
+  - [q1-c2, 12.6]
+  - [q1-c3, 3.0]
+  - [q7, 7.7]
+  - [q11-c2, 4.8]
+  - [q11-c3, 10.2]
+  method: table
+  data_location: Appendix E, Table S4
+  conditions: {flux_Phi0: sweet_spot}
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [q1, 0.06]
+  - [q2, 1.19]
+  - [q3, -1.80]
+  - [q4, -0.52]
+  - [q5, 2.00]
+  - [q6, 0.53]
+  - [q7, 0.91]
+  - [q8, 0.45]
+  - [q9, 0.07]
+  method: table
+  data_location: Appendix C, Table S2 (chi_meas column)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Measured from single-shot pointer states. The paper's chi is the difference of resonator transition energies with
+    the qubit in 1 and 0, the full shift, so two_chi. Signs as printed.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  statistic: reported
+  columns: [label, value]
+  points:
+  - [q1, 0.28]
+  - [q2, 1.55]
+  - [q3, -1.75]
+  - [q4, -0.56]
+  - [q5, 2.05]
+  - [q6, 0.47]
+  - [q7, 0.98]
+  - [q8, 0.58]
+  - [q9, 0.11]
+  method: table
+  data_location: Appendix C, Table S2 (chi_fit column)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Calculated from the circuit model with the fitted parameters, assuming pure kinetic inductance coupling. Not a
+    measurement.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [q1, 13.44]
+  - [q2, 13.74]
+  - [q3, 13.72]
+  - [q4, 13.89]
+  - [q5, 9.88]
+  - [q6, 6.77]
+  - [q7, 4.83]
+  - [q8, 3.09]
+  - [q9, 1.28]
+  - [q10, 11.84]
+  - [q11, 11.75]
+  - [q12, 13.44]
+  - [q13, 5.14]
+  - [q14, 3.33]
+  method: table
+  data_location: Appendix C, Table S2
+  notes: Josephson energy from the joint fit of qubit and resonator spectra.
+pending_figures:
+- {figure: Fig. 2b, what: 'EL vs EJ phase diagram with half-flux qubit frequency (grey scale) and anharmonicity labels for each device'}
+- {figure: Fig. 2c, what: Fitted vs designed loop asymmetry Delta_k for selected devices}
+- {figure: Fig. 3c-d, what: 'State populations and successive-measurement correlations P00, P11 vs readout photon number for q7'}
+- {figure: Fig. S4, what: 'Qubit and resonator spectra vs flux for each device, dispersive shift traces for q1 to q9'}
+- {figure: Fig. S6b, what: Pi-pulse infidelity vs time over one hour}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 10
+  shielding: [magnetic_shield]
+  data_location: Fig. 1d, main text p. 3
+  details: Schematic only. Reflection measurement through a circulator at 10 mK, output amplified by a dimer Josephson
+    junction array amplifier (DJJAA) near the quantum limit, flux from a bias coil next to the device, all inside magnetic
+    shielding. No attenuators or filters are given.
+  lines:
+  - role: input
+    label: in
+    parts:
+    - {stage: mxc, part: circulator}
+  - role: output
+    label: out
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa, model: DJJAA (dimer Josephson junction array amplifier)}
+  - role: flux
+    label: bias coil
+    parts:
+    - {stage: sample, part: other, details: Bias coil next to the device}

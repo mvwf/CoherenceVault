@@ -1,0 +1,289 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kono2020breaking
+institution: RIKEN and The University of Tokyo
+key_variable: Josephson quantum filter (a strongly coupled transmon on the control line) on or off resonance with the data qubit
+curation:
+  source_read: arXiv v2 full text and supplementary materials S1-S6 (2002.01635v2.pdf, sha256 e3ad9aa4), Fig. S1 and Table S1 rendered
+  source_version: arXiv:2002.01635v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si, above 10 kOhm-cm
+  junction_stack: Al/AlOx/Al
+  junction_method: bridgeless
+  freq_GHz_min: 8.002
+  freq_GHz_max: 8.002
+  n_devices: 1
+  notes: Fixed-frequency data qubit at the open end of a control CPW. A second transmon, the Josephson quantum filter (D2), sits
+    on the same control line about half a qubit wavelength away (0.526 lambda, about 7.5 mm). With the filter tuned onto the
+    qubit, the qubit's radiative decay into the control line is suppressed, while strong control pulses saturate the filter
+    and pass through, so the Rabi frequency is unchanged. Values marked with and without the filter are the filter on
+    resonance and far detuned. The external coupling of the qubit to the control line is 123 kHz, its intrinsic loss rate 16
+    kHz and its pure dephasing rate 6 kHz (all rate/2pi, Table S1), with 0.29 intrinsic thermal quanta. The qubit external
+    coupling is suppressed most at a filter detuning of 9 MHz because the spacing is not exactly half a wavelength. The chip
+    holds three qubits with readout resonators behind one Purcell filter, and the measured sample is nominally identical to
+    the imaged one (Supplement S1).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    ground_connection: floating
+    readout: planar_resonator
+    purcell_filter: true
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: none
+    details: Two rectangular pads inside an opening of the Nb ground plane, one pad facing the end of the control CPW, the
+      other the readout resonator (Fig. S1d). The readout resonator is measured in reflection through a Purcell filter shared
+      with two other qubits on the chip, whose type is not stated. The control line is a semi-infinite CPW measured in
+      reflection through a circulator. Al air bridges across the waveguides suppress spurious modes.
+    data_location: Fig. 1c,d, Supplement S1, Fig. S1a,d,e,g (circuit fields)
+  fabrication:
+    data_location: Supplement S1
+    substrate:
+      material: si
+      grade: high resistivity
+      resistivity_kohm_cm: 10
+    base_film:
+      material: Nb
+      thickness_nm: 200
+    patterning:
+      etch: dry_fluorine
+      details: Photolithography and CF4 plasma etch of the pads, resonators, Purcell filter and waveguides, together with
+        flux-trapping holes in the ground plane.
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: O2 plasma ashing and HF cleaning before the junction step. 300 nm Al air bridges about 3 um high, an Al frame and
+        Al bonding pads are made in a four-step process (photolithography, e-beam evaporation, photolithography, Al etch).
+    post_treatment:
+      steps: [solvent_clean, oxygen_ash]
+      details: After dicing, NMP clean and O2 plasma ashing.
+    packaging:
+      enclosure: sample holder in a magnetic shield at the mixing-chamber stage, superconducting coil around the chip
+      magnetic_shield: true
+      wirebonded: true
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si, above 10 kOhm-cm
+  junction_stack: Al/AlOx/Al
+  junction_method: bridgeless
+  freq_GHz_min: 6.3
+  freq_GHz_max: 8.5
+  n_devices: 1
+  notes: The Josephson quantum filter, a frequency-tunable transmon strongly coupled to the control line (external coupling
+    113 MHz in Table S1, 112 MHz in the main text), with an intrinsic loss rate of 3 MHz and no pure dephasing or thermal
+    quanta in the model. It saturates near the single-photon power of about -120 dBm (Fig. 1e,f).
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    capacitor_geometry: single_pad
+    ground_connection: grounded
+    readout: other
+    drive_line: dedicated
+    flux_bias: global_coil
+    details: One electrode against the ground plane, coupled directly to the control CPW and probed in reflection through it.
+      A superconducting coil around the chip sets the SQUID flux.
+    data_location: Fig. 1c,d, Supplement S1 and S2, Fig. S1b,c,g (circuit fields)
+  fabrication:
+    data_location: Supplement S1
+    notes: Same chip and process as D1.
+measurements:
+- device: D1
+  quantity: T1
+  value: 1.1
+  unit: us
+  statistic: single
+  data_location: Table S1
+  conditions: {freq_GHz: 8.002}
+  notes: Without the quantum filter (filter far detuned).
+- device: D1
+  quantity: T1
+  value: 5.2
+  unit: us
+  statistic: single
+  data_location: Table S1
+  conditions: {freq_GHz: 8.002}
+  notes: With the quantum filter on resonance with the qubit.
+- device: D1
+  quantity: T2E
+  value: 2.3
+  unit: us
+  statistic: single
+  data_location: Table S1
+  conditions: {freq_GHz: 8.002}
+  notes: Without the quantum filter.
+- device: D1
+  quantity: T2E
+  value: 7.3
+  unit: us
+  statistic: single
+  data_location: Table S1
+  conditions: {freq_GHz: 8.002}
+  notes: With the quantum filter on resonance.
+- device: D1
+  quantity: T2R
+  value: 1.7
+  unit: us
+  statistic: single
+  data_location: Table S1
+  conditions: {freq_GHz: 8.002}
+  notes: T2* without the quantum filter.
+- device: D1
+  quantity: T2R
+  value: 3.8
+  unit: us
+  statistic: single
+  data_location: Table S1
+  conditions: {freq_GHz: 8.002}
+  notes: T2* with the quantum filter on resonance.
+- device: D1
+  quantity: P_excited
+  value: 2.8
+  unit: percent
+  statistic: single
+  data_location: Main text, Table S1
+  notes: Thermal population without the quantum filter, given as 0.028 in Table S1.
+- device: D1
+  quantity: P_excited
+  value: 16
+  unit: percent
+  statistic: single
+  data_location: Main text, Table S1
+  notes: Thermal population with the quantum filter on resonance (16.2% in the text, 0.16 in Table S1). The rise points to an
+    intrinsic loss channel hotter than the control line.
+- device: D1
+  quantity: f01
+  value: 8.002
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Main text, Table S1
+- device: D1
+  quantity: anharmonicity
+  value: -398
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Main text, Table S1
+- device: D1
+  quantity: f_readout
+  value: 10.1564
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table S1
+  notes: The main text rounds it to 10.156 GHz.
+- device: D1
+  quantity: kappa_ext
+  value: 2.152
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Table S1
+  notes: The main text gives 2.16 MHz.
+- device: D1
+  quantity: kappa_int
+  value: 0.015
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Table S1
+- device: D1
+  quantity: two_chi
+  value: -1.87
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Main text, Table S1
+  notes: State-dependent dispersive shift 2chi/2pi, signed in the main text and given as 1.870 MHz without sign in Table S1.
+- device: D2
+  quantity: f01
+  value: 6.3
+  unit: GHz
+  statistic: min
+  data_location: Main text, Table S1
+  notes: Lower end of the tuning range of the quantum filter.
+- device: D2
+  quantity: f01
+  value: 8.5
+  unit: GHz
+  statistic: max
+  data_location: Main text, Table S1
+  notes: Upper end of the tuning range of the quantum filter.
+- device: D2
+  quantity: anharmonicity
+  value: -387
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Main text, Table S1
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 50
+  shielding: [magnetic_shield]
+  data_location: Supplement S2, Fig. S1g
+  details: Base temperature about 50 mK. Attenuators are drawn on the plate lines and stored at those plates (100 mK plate as
+    cold_plate, MC as mxc). The control and readout ports are each measured in reflection, a circulator at the mixing chamber
+    separating input and output. Output lines run in NbTi from the mixing chamber to 4 K and in stainless steel above, with a
+    1 dB element drawn at 70 K. Input lines are CuNi.
+  lines:
+  - role: drive
+    label: Control input
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6, details: drawn at the 70 K plate}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: mxc, part: attenuator, dB: 26}
+    - {stage: mxc, part: circulator, details: 8 to 12 GHz}
+  - role: output
+    label: Control output
+    parts:
+    - {stage: mxc, part: circulator, details: shared with the control input}
+    - {stage: mxc, part: isolator, count: 2, details: 8 to 12 GHz}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: 4K, part: isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: 50K, part: attenuator, dB: 1, details: drawn at the 70 K plate}
+    - {stage: room_temperature, part: amplifier, details: room-temperature amplifier}
+  - role: readout_input
+    label: Readout input
+    parts:
+    - {stage: 50K, part: attenuator, dB: 6, details: drawn at the 70 K plate}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12.4}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator, details: 8 to 12 GHz}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: circulator, details: shared with the readout input}
+    - {stage: mxc, part: bandpass_filter, details: 8 to 12 GHz}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: isolator}
+    - {stage: 4K, part: hemt}
+    - {stage: 50K, part: attenuator, dB: 1, details: drawn at the 70 K plate}
+    - {stage: room_temperature, part: amplifier, details: room-temperature amplifier}
+  - role: flux
+    label: Current input to the superconducting coil
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 0.001, details: pi filter about 1 MHz}
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 0.000002, details: RC filter about 2 kHz}
+    - {stage: sample, part: other, details: superconducting coil around the chip fed by NbTi twisted pair}
+pending_figures:
+- {figure: Fig. 1e-f, what: "Reflection amplitude and phase of the quantum filter at three probe powers"}
+- {figure: Fig. 2, what: "Qubit reflection spectra with and without the filter, and qubit external coupling versus filter detuning"}
+- {figure: Fig. 3, what: "Qubit decay curves, T1 and T2E versus filter-qubit detuning, Rabi oscillations and Rabi frequency versus detuning"}
+- {figure: Fig. 4, what: "Rabi frequency and Rabi decay time versus control amplitude, and average Clifford gate error versus pulse duration by RB"}

@@ -27,6 +27,7 @@ from qvlib import (BUILD_DIR, PARAM_COLS, parameter_rows, design_columns, design
                    sub_device_map, to_si)
 
 CITE_COLS = ["citing", "cited", "source"]   # source: which open index reported the link
+COUNT_COLS = ["citekey", "openalex", "semanticscholar", "date"]   # total citations of each paper, and when they were read
 
 SRC_COLS = ["citekey", "first_author", "last_author", "pi_lab", "year", "title", "journal", "volume", "pages", "doi", "arxiv",
             "qv_status", "qv_extracted_from", "qv_vor_checked", "tier", "human_verified", "institution",
@@ -252,6 +253,17 @@ def main() -> None:
         w.writeheader()
         w.writerows(cite_rows)
 
+    count_rows = []
+    count_src = BUILD_DIR.parent / "citations" / "counts.csv"
+    if count_src.exists():
+        keys = {r["citekey"] for r in src_rows}
+        with open(count_src, newline="") as f:
+            count_rows = [r for r in csv.DictReader(f) if r["citekey"] in keys]
+    with open(BUILD_DIR / "qvault_citation_counts.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COUNT_COLS)
+        w.writeheader()
+        w.writerows(count_rows)
+
     db = BUILD_DIR / "qvault.sqlite"
     db.unlink(missing_ok=True)
     con = sqlite3.connect(db)
@@ -259,7 +271,7 @@ def main() -> None:
                              ("series_points", POINT_COLS, point_rows), ("series_summary", SUMMARY_COLS, summary_rows),
                              ("sub_devices", SUBDEV_COLS, sub_rows), ("setup_parts", SETUP_COLS, setup_rows),
                              ("resources", RESOURCE_COLS, res_rows), ("parameters", PARAM_COLS, param_rows),
-                             ("citations", CITE_COLS, cite_rows)):
+                             ("citations", CITE_COLS, cite_rows), ("citation_counts", COUNT_COLS, count_rows)):
         con.execute(f"CREATE TABLE {name} ({', '.join(cols)})")
         con.executemany(f"INSERT INTO {name} VALUES ({', '.join('?' for _ in cols)})",
                         [[None if r.get(c) is None else (r[c] if isinstance(r[c], (int, float)) else str(r[c])) for c in cols] for r in rows])

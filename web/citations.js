@@ -4,12 +4,12 @@
 
 const CITE_PALETTE = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00", "#8C6BB1", "#B8A000"];
 const CITE_OTHER = "var(--series-other, #999)";
-// Colour groups. Every paper with de Leon in its lab label (de Leon, Houck and de Leon, ...) shares the de Leon colour,
-// which is always shown, with Houck: de Leon is PI of the MARQUIS grant and the lab holds some of the longest T1s recorded.
-const CITE_PINNED = ["de Leon", "Houck"];
-const CITE_PINNED_COLOR = { "de Leon": "#FF3B6B" };   // a colour no other lab uses
-const citeGroup = s => { const lab = s.pi_lab || s.last_author || ""; return /\bde Leon\b/.test(lab) ? "de Leon" : lab; };
-const citeGroupName = gname => gname === "de Leon" ? "de Leon lab (with joint Houck and de Leon papers)" : `${gname} lab`;
+// Colour groups. Houck, de Leon and their joint papers share one colour that is always shown first: de Leon is PI of
+// the MARQUIS grant, and the two Princeton labs hold some of the longest transmon T1s recorded.
+const CITE_PINNED = ["Houck and de Leon"];
+const CITE_PINNED_COLOR = { "Houck and de Leon": "#FF3B6B" };   // a colour no other lab uses
+const citeGroup = s => { const lab = s.pi_lab || s.last_author || ""; return /\bde Leon\b|^Houck\b/.test(lab) ? "Houck and de Leon" : lab; };
+const citeGroupName = gname => gname === "Houck and de Leon" ? "Houck and de Leon labs" : `${gname} lab`;
 function citeLabColors(g) {
   const labs = CitationEngine.topGroups(g.nodes, CITE_PALETTE.length, CITE_PINNED);
   const free = [...CITE_PALETTE];
@@ -25,6 +25,20 @@ function citeGraph() {
   g.pos = CitationEngine.layout(g, { width: 1000, height: 760 });
   QV.citeGraph = g;
   return g;
+}
+
+// Total citations in the literature: the larger of the OpenAlex and Semantic Scholar counts, with both on hover.
+function citeTotal(key) {
+  const r = (QV.citeCounts || {})[key];
+  if (!r) return null;
+  const a = r.openalex === "" ? null : +r.openalex, b = r.semanticscholar === "" ? null : +r.semanticscholar;
+  const n = Math.max(a ?? -1, b ?? -1);
+  return n < 0 ? null : { n, a, b, date: r.date };
+}
+function citeTotalCell(key) {
+  const t = citeTotal(key);
+  if (!t) return h("span.muted", {}, "–");
+  return h("span", { title: `OpenAlex ${t.a ?? "n/a"}, Semantic Scholar ${t.b ?? "n/a"} (read ${t.date})` }, t.n.toLocaleString("en-US"));
 }
 
 const citeLink = key => h("a", { href: `#/paper/${encodeURIComponent(key)}` }, sourceLabel(key));
@@ -49,6 +63,7 @@ function citeSection(key) {
     h("h2", {}, "Citations within Q-Vault"),
     ...(ego && (v.cites.length + v.citedBy.length) ? [h("div.cite-ego-wrap", {}, ego)] : []),
     h("dl.facts", {},
+      ...(citeTotal(key) ? fact("Total citations", h("span", {}, citeTotalCell(key), h("small.muted", {}, ` in the literature (larger of OpenAlex and Semantic Scholar, read ${citeTotal(key).date}), ${v.citedBy.length} of them from papers in Q-Vault`))) : []),
       fact(`Cited by ${v.citedBy.length}`, list(v.citedBy)),
       fact(`Cites ${v.cites.length}`, list(v.cites))),
     h("p", {}, h("a", { href: `#/citations?focus=${encodeURIComponent(key)}` }, "Show it in the citation graph"),
@@ -126,7 +141,8 @@ route("citations", (main, _args, params) => {
     const p = g.pos[i];
     const c = svgEl("circle", { cx: p.x, cy: p.y, r: radius(v), fill: nodeColor(v), class: "cite-node", tabindex: 0,
       "aria-label": `${sourceLabel(v.key)}, cited by ${v.citedBy.length}, cites ${v.cites.length}` });
-    const t = svgEl("title", {}, `${sourceLabel(v.key)}\ncited by ${v.citedBy.length} Q-Vault papers, cites ${v.cites.length}`);
+    const tot = citeTotal(v.key);
+    const t = svgEl("title", {}, `${sourceLabel(v.key)}\ncited by ${v.citedBy.length} Q-Vault papers${tot ? ` (${tot.n.toLocaleString("en-US")} citations in total)` : ""}, cites ${v.cites.length}`);
     c.append(t);
     c.addEventListener("mouseenter", () => light(i));
     c.addEventListener("mouseleave", () => light(focus ? g.index.get(focus) : null));
@@ -190,12 +206,13 @@ route("citations", (main, _args, params) => {
   main.append(h("h2", {}, "Most cited within Q-Vault"),
     table(rank.map(r => ({ ...r, label: r.key })), [
       ["label", "Paper", r => h("a", { href: `#/citations?focus=${encodeURIComponent(r.key)}` }, sourceLabel(r.key))],
-      ["citedBy", "Cited by"], ["cites", "Cites"],
+      ["citedBy", "Cited by in Q-Vault"], ["total", "Total citations", r => citeTotalCell(r.key)], ["cites", "Cites in Q-Vault"],
       ["", "", r => h("a", { href: `#/paper/${encodeURIComponent(r.key)}` }, "Open the paper")]]),
     h("p", {}, h("small.muted", {}, "Reference lists from ",
       h("a", { href: "https://openalex.org", target: "_blank", rel: "noopener" }, "OpenAlex"), " and ",
       h("a", { href: "https://www.semanticscholar.org", target: "_blank", rel: "noopener" }, "Semantic Scholar"),
-      ". A link counts only when both papers are in Q-Vault. The table data/build/qvault_citations.csv says which index reported each link.")));
+      ". A link counts only when both papers are in Q-Vault. The table data/build/qvault_citations.csv says which index reported each link. ",
+      "Total citations is the larger of the two indexes' counts on the date shown on hover (data/build/qvault_citation_counts.csv).")));
   if (focus && g.index.has(focus)) select(focus, true);
 });
 

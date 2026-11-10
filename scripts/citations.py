@@ -12,7 +12,8 @@ which index reported it (openalex, semanticscholar or both), so a reviewer can s
 
 The raw API answers are cached in data/citations/cache/ (one JSON file per index), so a rerun only asks about new
 papers and the edges can be rebuilt without the network. No contact details are sent with the requests.
-build.py turns edges.csv into data/build/qvault_citations.csv for the papers currently in Q-Vault.
+It also writes data/citations/counts.csv, each paper's total citation count in OpenAlex and in Semantic Scholar (with
+the date, because counts grow). build.py turns both into data/build/qvault_citations.csv and qvault_citation_counts.csv.
 """
 from __future__ import annotations
 
@@ -146,6 +147,39 @@ def edges(bib, oa, s2):
     return found
 
 
+def counts(bib):
+    """Total citation counts, which change over time, so they are fetched fresh: {citekey: (openalex, semanticscholar)}.
+
+    OpenAlex lists a preprint and its published version as separate works, so the larger of the two counts is used
+    (adding them would count a paper that cites both twice). Semantic Scholar merges versions itself."""
+    oa = {}
+    dois = {}
+    for k, b in bib.items():
+        for d in (b["doi"], f"10.48550/arxiv.{b['arxiv']}" if b["arxiv"] else ""):
+            if d:
+                dois[d] = k
+    todo = sorted(dois)
+    for i in range(0, len(todo), 40):
+        chunk = todo[i:i + 40]
+        filt = "doi:" + "|".join(urllib.parse.quote(d, safe="/") for d in chunk)
+        res = get(f"https://api.openalex.org/works?filter={filt}&select=doi,cited_by_count&per-page=50") or {"results": []}
+        for w in res.get("results", []):
+            k = dois.get(norm_doi(w.get("doi")))
+            if k:
+                oa[k] = max(oa.get(k, 0), w.get("cited_by_count") or 0)
+        time.sleep(1)
+    s2 = {}
+    ids = [(k, f"ARXIV:{b['arxiv']}" if b["arxiv"] else f"DOI:{b['doi']}") for k, b in bib.items() if b["arxiv"] or b["doi"]]
+    for i in range(0, len(ids), 400):
+        chunk = ids[i:i + 400]
+        res = get("https://api.semanticscholar.org/graph/v1/paper/batch?fields=citationCount", {"ids": [x for _, x in chunk]}) or []
+        for (k, _), p in zip(chunk, res):
+            if p:
+                s2[k] = p.get("citationCount")
+        time.sleep(3)
+    return {k: (oa.get(k), s2.get(k)) for k in bib}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bib", action="append")
@@ -174,6 +208,17 @@ def main():
         w.writerow(["citing", "cited", "source"])
         for (a, b), src in sorted(found.items()):
             w.writerow([a, b, "+".join(sorted(src))])
+    if not o.offline:
+        import datetime
+        today = datetime.date.today().isoformat()
+        cp = OUT / "counts.csv"
+        old_counts = {r["citekey"]: r for r in csv.DictReader(cp.open())} if cp.exists() else {}
+        for k, (a, b) in counts(bib).items():
+            old_counts[k] = {"citekey": k, "openalex": a if a is not None else "", "semanticscholar": b if b is not None else "", "date": today}
+        with cp.open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["citekey", "openalex", "semanticscholar", "date"])
+            w.writeheader()
+            w.writerows(sorted(old_counts.values(), key=lambda r: r["citekey"]))
     cov = sum(1 for k, b in bib.items() if any((oa.get(d) or {}).get("refs") for d in (b["doi"], f"10.48550/arxiv.{b['arxiv']}")) or
               ((s2.get(f"ARXIV:{b['arxiv']}") if b["arxiv"] else s2.get(f"DOI:{b['doi']}")) or {}).get("refs"))
     print(f"{len(bib)} papers, {cov} with a reference list, {len(found)} citation links inside Q-Vault -> {ep.relative_to(ROOT)}")

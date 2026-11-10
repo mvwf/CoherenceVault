@@ -1,0 +1,70 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sandberg2012radiation
+institution: National Institute of Standards and Technology, Boulder (with Raytheon BBN Technologies)
+key_variable: Backside superconducting ground plane under a planar TiN transmon to suppress radiation loss
+curation:
+  source_read: arXiv v1 PDF (sha256 9d8da425, 4 pages), digest via scripts/paperkit.py plus pages 1 to 3 text
+  source_version: arXiv:1211.2017v1
+  tier: B
+  curated_by: Claude (intake r6 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: TiN
+  substrate: intrinsic Si, TiN ground plane on the back side
+  n_devices: 2
+  labels: [q1, q2]
+  notes: Two transmons with TiN pads capacitively coupled to one TiN microstrip resonator (bare frequency 6.55 GHz) whose
+    ground is a continuous TiN plane on the chip back side. Ec/h about 270 MHz, g/h about 150 MHz, EJ/EC about 100.
+    The authors attribute q1 T1 to the combined Purcell limit (20 us) and a simulated radiation limit (26 us for a
+    5 x 5 mm chip on 350 um Si), and q2 T1 to the Purcell limit. Measured at about 20 mK in a magnetically shielded
+    3He/4He dilution refrigerator with pulsed strong readout at the bare resonator frequency. No wiring is given.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: microstrip
+    readout_coupling: capacitive
+    qubits_per_resonator: 2
+    flux_bias: none
+    data_location: Fig. 1 and p2
+  fabrication:
+    data_location: p1-2
+    substrate: {material: si, details: Intrinsic silicon with a hydrogen-terminated surface before deposition.}
+    base_film:
+      material: TiN
+      deposition: sputter
+      details: Stoichiometric TiN reactively sputtered at about 500 C on both top and bottom wafer faces.
+    patterning:
+      details: Junction window opened first, then the TiN circuit etched with an SF6-based RIE.
+    junction:
+      stack: Al/AlOx/Al
+      deposition: ebeam_evaporation
+      details: Small shadow-evaporated junction bridging the TiN pads.
+measurements:
+- {device: D1, quantity: T1, value: 11.7, unit: us, statistic: single, labels: [q1], data_location: Abstract and Fig. 2a caption,
+   notes: Uncertainty 0.2 us., conditions: {temperature_mK: 20}}
+- {device: D1, quantity: T2E, value: 8.7, unit: us, statistic: single, labels: [q1], data_location: Abstract and Fig. 2b caption,
+   notes: Spin echo. Uncertainty 0.3 us., conditions: {temperature_mK: 20}}
+- {device: D1, quantity: T1, value: 9.7, unit: us, statistic: single, data_location: p3 text,
+   notes: Sample box lid removed. The text does not name the qubit. Uncertainty 0.5 us.}
+- {device: D1, quantity: T2, value: 8, unit: us, statistic: single, data_location: p3 text,
+   notes: Sample box lid removed. Protocol and qubit not named for this value. Uncertainty 0.5 us.}
+- {device: D1, quantity: T2E, value: 4.6, unit: us, statistic: single, labels: [q2], data_location: p2 text and Fig. 2b caption,
+   notes: Spin echo. Uncertainty 0.2 us. As printed this exceeds 2 T1 of q2 (2 x 2.1 us) by about 10 percent but agrees
+     within the stated uncertainties. It is kept as a measurement rather than in a per-label series.,
+   conditions: {temperature_mK: 20}}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value, err], method: text,
+   data_location: Fig. 2a caption, points: [[q1, 11.7, 0.2], [q2, 2.1, 0.1]]}
+- {id: S3, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: text,
+   data_location: p2 text, points: [[q1, 5.24], [q2, 6.18]]}
+- {id: S4, device: D1, kind: per_device, quantity: EJ, unit: GHz, columns: [label, value, qualifier], method: text,
+   data_location: p2 text, points: [[q1, 15, '~'], [q2, 21, '~']]}
+- {id: S5, device: D1, kind: per_device, quantity: T1_purcell, unit: us, columns: [label, value], method: text,
+   data_location: p2 text, notes: Expected Purcell limit for q1 as stated, points: [[q1, 20]]}
+pending_figures:
+- {figure: Fig. 2, what: T1 and echo decays for q1 and q2}

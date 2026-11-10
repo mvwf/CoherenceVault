@@ -1,0 +1,54 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: duty2003coherent
+institution: Chalmers University of Technology, MC2, Goteborg
+key_variable: Nonadiabatic DC-pulse control of a Cooper-pair box read out by an RF-SET, with gate charge and repetition time varied
+curation:
+  source_read: arXiv v4 PDF (sha256 8222e520, 5 pages), digest via scripts/paperkit.py plus pages 3 and 4 text
+  source_version: arXiv:cond-mat/0305433v4
+  tier: B
+  curated_by: Claude (intake r6 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  substrate: oxidized Si
+  n_devices: 2
+  labels: [sample_Fig2b, sample_Fig2iii]
+  notes: Single-Cooper-pair box with a SQUID junction, capacitively coupled (0.5 to 4 percent of the box capacitance) to
+    a radio-frequency single-electron transistor electrometer (tank circuit at 380 MHz). Several samples were measured
+    with EC/h of 9 to 34 GHz and EJ/EC of 0.4 to 2.25. The paper does not say which sample gave the Fig. 4 coherence
+    data. Labels are the two samples whose EC and EJmax are given with Fig. 2.
+  fabrication:
+    data_location: Fig. 1 caption
+    substrate: {material: si, details: Oxidized silicon.}
+    base_film:
+      material: Al
+      details: Box and SET made of evaporated Al. The evaporation method is not named.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  data_location: p2
+  lines:
+  - role: drive
+    label: Fast gate pulse line
+    stated_attenuation_dB: 30
+    parts:
+    - {stage: 4K, part: attenuator, dB: 10, details: Stated at 4.2 K}
+    - {stage: still, part: attenuator, dB: 20, details: Stated at 1.5 K}
+measurements:
+- {device: D1, quantity: T1, value: 108, unit: ns, statistic: single, data_location: Fig. 4b caption and p3,
+   notes: "Uncertainty 20 ns. At the readout point ng about 0.25, from the repetition-time dependence."}
+- {device: D1, quantity: T2, value: 2.9, unit: ns, statistic: single, qualifier: '~', data_location: Fig. 4a caption and p4,
+   notes: Decay of coherent charge oscillations at 3.6 GHz near the charge degeneracy point.}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: EC, unit: GHz, columns: [label, value, err], method: text,
+   data_location: Fig. 2 caption, points: [[sample_Fig2b, 9.25, 0.10], [sample_Fig2iii, 17.45, 0.13]]}
+- {id: S2, device: D1, kind: per_device, quantity: EJ, unit: GHz, columns: [label, value, err], method: text,
+   data_location: Fig. 2 caption, notes: Maximum EJ of the SQUID., points: [[sample_Fig2b, 20.24, 0.10], [sample_Fig2iii, 15.5, 0.2]]}
+pending_figures:
+- {figure: Fig. 4c, what: T2 against gate charge}
+- {figure: Fig. 4b, what: Peak charge against repetition time with T1 fit}

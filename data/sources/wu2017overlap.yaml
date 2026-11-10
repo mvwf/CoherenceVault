@@ -1,0 +1,48 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wu2017overlap
+institution: National Institute of Standards and Technology, Boulder, and University of Colorado Boulder
+key_variable: Al/AlOx/Al overlap junctions made with two separate lithography steps and an Ar clean, tested in a concentric transmon
+curation:
+  source_read: arXiv v1 PDF (sha256 4f3fbf0f, 4 pages), digest via scripts/paperkit.py plus one grep for substrate and film
+  source_version: arXiv:1705.08993v1
+  tier: B
+  curated_by: Claude (intake r6 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: Si
+  n_devices: 1
+  notes: One concentric transmon whose shunt capacitor and resonator are NbTiN, with an overlap Al junction. The
+    authors estimate a 47 us Purcell limit from the qubit-resonator coupling and suggest the measured T1 may be
+    Purcell limited.
+  qubit: {tunability: fixed_frequency, junction_config: single_junction, capacitor_geometry: concentric,
+          readout: planar_resonator, readout_resonator: microstrip, readout_coupling: capacitive, data_location: Fig. 2 and p2}
+  fabrication:
+    data_location: p1 to p2, Fig. 1
+    substrate: {material: si}
+    base_film: {material: NbTiN, deposition: sputter, deposition_temp_C: 500, thickness_nm: 35,
+                details: Reactive sputtering at 500 C}
+    patterning: {etch: reactive_ion, details: "SF6 reactive ion etch, NbTiN removed from the junction area by a wet etch"}
+    junction:
+      stack: Al/AlOx/Al
+      method: overlap
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      ion_clean: true
+      oxidation: Ar RF plasma clean (50 W, 10 mTorr) then room temperature oxidation at 150 mTorr for about 1 to 5 min
+      details: Bottom Al about 20 nm and top Al about 40 nm, defined in two separate lithography steps with a PMMA/copolymer bilayer
+measurements:
+- {device: D1, quantity: T1, value: 34.3, unit: us, statistic: single, data_location: Table I}
+- {device: D1, quantity: T2R, value: 22.5, unit: us, statistic: single, data_location: Table I}
+- {device: D1, quantity: T2E, value: 31.4, unit: us, statistic: single, data_location: Table I}
+- {device: D1, quantity: f01, value: 5.647, unit: GHz, statistic: single, data_location: Table I}
+- {device: D1, quantity: chi, value: 1.35, unit: MHz, statistic: single, data_location: Table I}
+- {device: D1, quantity: anharmonicity, value: 262.5, unit: MHz, statistic: single, data_location: Table I}
+- {device: D1, quantity: f_readout, value: 6.48, unit: GHz, statistic: single, data_location: p3}
+- {device: D1, quantity: kappa, value: 1.1, unit: MHz, statistic: single, data_location: p3}
+- {device: D1, quantity: g_qr, value: 69, unit: MHz, statistic: single, data_location: p2}
+pending_figures: []

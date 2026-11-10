@@ -1,0 +1,63 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: bell2013protected
+institution: Rutgers University (with LPTHE, CNRS Paris)
+key_variable: Symmetry protection of a two-rhombus Josephson chain, set by frustration and gate charge of the central island
+curation:
+  source_read: arXiv v1 PDF (sha256 ecbc71b4, 8 pages), digest via scripts/paperkit.py plus page 4 text (Table 1, T2 passage)
+  source_version: arXiv:1311.6521v1
+  tier: B
+  curated_by: Claude (intake r6 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  n_devices: 2
+  labels: [Dev1_ng0, Dev1_ng0.5, Dev2_ng0.5]
+  notes: Chain of two Josephson rhombi (cos 2phi elements) with a gate-controlled central island, operated at full
+    frustration as a protected qubit. Read out through an inductively coupled lumped LC resonator (Al meander, about
+    3 nH kinetic inductance, 100 fF interdigitated capacitor) on a microstrip line. Representative device has EJL 190
+    GHz, ECL 4 GHz, EJS 60 GHz. Small and large junctions 0.14 x 0.13 um2 and 0.25 x 0.25 um2. Chain phase is
+    set by flux and the central island charge by a gate. Labels are Table 1 rows (device number and gate charge ng). Substrate not stated.
+  fabrication:
+    data_location: p2
+    base_film:
+      material: Al
+      details: Multi-angle e-beam deposition of Al through a lift-off mask (details in earlier group papers).
+    junction:
+      stack: Al/AlOx/Al
+      deposition: ebeam_evaporation
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  data_location: Fig. 6, p6-7
+  details: Cryogen-free dilution refrigerator. Probe and second tone enter through 16 dB couplers.
+  lines:
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator, count: 2, model: Pamtech}
+    - {stage: 4K, part: hemt, gain_dB: 35, model: Caltech CITCRYO 1-12}
+measurements:
+- {device: D1, quantity: T1, value: 70, unit: us, statistic: best, labels: [Dev1_ng0.5], data_location: Table 1 and Abstract,
+   conditions: {temperature_mK: 20}}
+- {device: D1, quantity: T2R, value: 0.45, unit: us, statistic: single, data_location: p4 text and Fig. 4b,
+   notes: Ramsey at phase 0 and half-flux frustration. The text does not name the device or gate charge.}
+- {device: D1, quantity: T2E, value: 0.8, unit: us, statistic: single, data_location: p4 text and Fig. 4b,
+   notes: Spin echo under the same conditions as the Ramsey value.}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value, qualifier], method: table,
+   data_location: Table 1, points: [[Dev1_ng0, 30, ''], [Dev1_ng0.5, 70, ''], [Dev2_ng0.5, 1, '<']]}
+- {id: S2, device: D1, kind: per_device, quantity: Q, unit: '1', columns: [label, value], method: table,
+   data_location: Table 1, notes: Printed omega01 T1 column in units of 1e6.,
+   points: [[Dev1_ng0, 1.1e+6], [Dev1_ng0.5, 0.9e+6], [Dev2_ng0.5, 0.03e+6]]}
+- {id: S3, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table,
+   data_location: Table 1, notes: Printed E01 column in GHz.,
+   points: [[Dev1_ng0, 6], [Dev1_ng0.5, 2], [Dev2_ng0.5, 4]]}
+pending_figures:
+- {figure: Fig. 4, what: T1 decay at two gate charges and Ramsey and echo decays}
+- {figure: Fig. 3, what: f01 against phase and gate charge}
+- {figure: Fig. 8, what: f01 against phase near full frustration at ng 0 and 0.5}

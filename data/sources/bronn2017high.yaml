@@ -1,0 +1,67 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: bronn2017high
+institution: IBM T.J. Watson Research Center and National Institute of Standards and Technology, Boulder
+key_variable: Out-of-plane pogo-pin package for a seven-qubit transmon processor compared with standard wirebonded packaging
+curation:
+  source_read: arXiv v2 PDF (sha256 400b89ca, 9 pages), digest via scripts/paperkit.py plus page 7 text (Tables 1 and 2), pages 1 and 6 grep
+  source_version: arXiv:1709.02402v2
+  tier: B
+  curated_by: Claude (intake r6 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 7
+  labels: [Q1, Q2, Q3, Q4, Q5, Q6, Q7]
+  freq_GHz_min: 4.3012
+  freq_GHz_max: 5.0391
+  notes: Pogo1 experiment. Seven-qubit lattice with a center qubit (Q4) unreachable from the chip edges, coupled by bus
+    resonators (6.7 to 7.0 GHz readout, 5.9 to 6.4 GHz bus targets), in a pogo-pin package with aluminum boss extruders,
+    measured at 10 mK. Q is the paper's omega_q T1. Single-qubit RB error per Clifford and coherence-limited EPC are in
+    Table 1 (not stored; no matching quantity). Base metal and substrate not stated.
+  qubit: {tunability: fixed_frequency, readout: planar_resonator, coupler: bus_resonator, data_location: Sec. 2 and Table 1}
+  fabrication:
+    data_location: Sec. 3, Fig. 4
+    packaging:
+      details: Pogo pins in Teflon plugs held by an interposer route signals vertically from a PCB to capture pads on the
+        die; gold-plated copper base, silver-plated Duroid spacer board. Simulated fundamental package mode 13.4 GHz.
+- id: D2
+  type: transmon
+  architecture: 2D
+  n_devices: 7
+  labels: [Q1, Q2, Q3, Q4, Q5, Q6, Q7]
+  freq_GHz_min: 4.7921
+  freq_GHz_max: 5.1413
+  notes: Pogo2 experiment, a nominally identical processor and package to D1 with modified cryogenic input attenuation
+    for faster gates. Simultaneous RB on Q4 and Q7 and a 400 ns cross-resonance gate between Q1 and Q2 are reported
+    as error per Clifford (not stored).
+  qubit: {tunability: fixed_frequency, readout: planar_resonator, coupler: bus_resonator, data_location: Sec. 4 and Table 2}
+measurements:
+- {device: D1, quantity: Q, value: 1.49e+6, unit: '1', statistic: min, data_location: Table 1}
+- {device: D1, quantity: Q, value: 2.27e+6, unit: '1', statistic: max, data_location: Table 1}
+- {device: D1, quantity: T2E, value: 10.6, unit: us, statistic: min, data_location: Table 1}
+- {device: D1, quantity: T2E, value: 95.3, unit: us, statistic: max, data_location: Table 1}
+- {device: D2, quantity: Q, value: 1.0e+6, unit: '1', statistic: min, data_location: Table 2}
+- {device: D2, quantity: Q, value: 1.73e+6, unit: '1', statistic: max, data_location: Table 2}
+- {device: D2, quantity: T2E, value: 22.0, unit: us, statistic: min, data_location: Table 2}
+- {device: D2, quantity: T2E, value: 75.4, unit: us, statistic: max, data_location: Table 2}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: Q, unit: '1', columns: [label, value], method: table, data_location: Table 1,
+   points: [[Q1, 2270000], [Q2, 2060000], [Q3, 1490000], [Q4, 2180000], [Q5, 1540000], [Q6, 2200000], [Q7, 1670000]]}
+- {id: S2, device: D1, kind: per_device, quantity: T2E, unit: us, columns: [label, value], method: table, data_location: Table 1,
+   points: [[Q1, 41.0], [Q2, 41.1], [Q3, 10.6], [Q4, 95.3], [Q5, 79.0], [Q6, 23.3], [Q7, 86.8]]}
+- {id: S3, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table, data_location: Table 1,
+   points: [[Q1, 4.3012], [Q2, 4.7673], [Q3, 4.9912], [Q4, 4.7404], [Q5, 5.0391], [Q6, 4.8277], [Q7, 4.9889]]}
+- {id: S4, device: D1, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], method: table, data_location: Table 1,
+   points: [[Q1, 6.8753], [Q2, 6.7297], [Q3, 6.9033], [Q4, 6.9728], [Q5, 6.8332], [Q6, 6.7574], [Q7, 6.9370]]}
+- {id: S5, device: D2, kind: per_device, quantity: Q, unit: '1', columns: [label, value], method: table, data_location: Table 2,
+   points: [[Q1, 1520000], [Q2, 1730000], [Q3, 1470000], [Q4, 1220000], [Q5, 1000000], [Q6, 1310000], [Q7, 1450000]]}
+- {id: S6, device: D2, kind: per_device, quantity: T2E, unit: us, columns: [label, value], method: table, data_location: Table 2,
+   points: [[Q1, 31.9], [Q2, 23.9], [Q3, 75.4], [Q4, 48.3], [Q5, 50.2], [Q6, 22.0], [Q7, 70.0]]}
+- {id: S7, device: D2, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table, data_location: Table 2,
+   points: [[Q1, 4.9961], [Q2, 5.1413], [Q3, 4.7921], [Q4, 4.8721], [Q5, 4.9491], [Q6, 4.8731], [Q7, 4.9314]]}
+- {id: S8, device: D2, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], method: table, data_location: Table 2,
+   points: [[Q1, 6.8703], [Q2, 6.7223], [Q3, 6.8976], [Q4, 6.9656], [Q5, 6.8247], [Q6, 6.7499], [Q7, 6.9264]]}
+pending_figures: []

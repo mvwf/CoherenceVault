@@ -1,0 +1,57 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sarabi2015projected
+institution: Laboratory for Physical Sciences and University of Maryland, College Park (with Tulane University)
+key_variable: DC electric field across SiNx capacitors of a lumped resonator, used to tune individual TLS into resonance
+curation:
+  source_read: arXiv v3 PDF (sha256 2e969a1f, 5 pages), digest via scripts/paperkit.py plus page 2 text
+  source_version: arXiv:1501.05865v3
+  tier: B
+  curated_by: Claude (intake r6 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 1
+  notes: Lumped LC resonator near 6.0 GHz whose capacitors are Al/SiNx/Al parallel plates (125 nm PECVD SiNx, 78 um3
+    dielectric volume) with a dc bias across them, plus a quadrupole spiral inductor. Individual TLS are tuned through
+    the resonance and their projected dipole moments fitted (two populations, about 2.8 and 8.3 Debye). One strongly
+    coupled TLS has g/2pi 753 kHz and a TLS T2 of 313 ns (a defect property, not stored as a circuit coherence time).
+    Measured in three cooldowns at 25 mK or below with maximum photon occupancy about 0.4.
+  resonator:
+    kind: lumped_lc
+    lumped_capacitor: parallel_plate
+    lumped_inductor: spiral
+    data_location: p2 and Fig. 1
+  fabrication:
+    data_location: p2
+    substrate: {material: sapphire}
+    base_film:
+      material: Al
+      details: Two Al films with the SiNx dielectric between them in the capacitors.
+    post_treatment:
+      details: 125 nm SiNx deposited by PECVD as the capacitor dielectric.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 25
+  data_location: p2
+  lines:
+  - role: other
+    label: DC bias line
+    parts:
+    - {stage: room_temperature, part: lowpass_filter}
+    - {stage: 4K, part: lowpass_filter, details: Stated as the 3 K stage}
+    - {stage: still, part: attenuator, dB: 3, details: "Stated as the 0.7 K plate, to thermalize the coax center conductor"}
+    - {stage: mxc, part: lowpass_filter, details: Cu-powder filter}
+measurements:
+- {device: D1, quantity: tan_delta, value: 7.8e-4, unit: '1', statistic: fit_parameter, data_location: p2 text,
+   notes: Intrinsic TLS loss tangent of the SiNx film obtained from the fitted projected dipole moment distribution
+     (details in the supplement).}
+- {device: D1, quantity: f_res, value: 6.0, unit: GHz, statistic: single, data_location: p2 text}
+pending_figures:
+- {figure: Fig. 3, what: Distribution of projected TLS dipole moments with the two-population fit}
+- {figure: Fig. 2, what: Transmission against frequency and bias showing TLS crossings}

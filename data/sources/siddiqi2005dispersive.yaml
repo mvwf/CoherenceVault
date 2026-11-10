@@ -1,0 +1,41 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: siddiqi2005dispersive
+institution: Yale University
+key_variable: Dispersive latching readout (Josephson bifurcation amplifier) of a quantronium; coherence of two samples
+curation:
+  source_read: arXiv v2 PDF (sha256 6055538d, 7 pages), digest via scripts/paperkit.py plus paperkit grep for fabrication
+  source_version: arXiv:cond-mat/0507548v2
+  tier: B
+  curated_by: Claude (intake r6 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  n_devices: 2
+  labels: [A, B]
+  notes: Quantronium (split Cooper pair box with a large readout junction inserted in its loop, shunted by on-chip
+    capacitors to form a nonlinear readout resonator). Two samples; readout at 1.55 GHz (A) and 1.70 GHz (B), detuned
+    6 percent below the plasma frequency. Measured at the optimal bias point in a dilution refrigerator at 10 mK. Materials
+    and fabrication are not described.
+measurements:
+- {device: D1, sub_device: A, quantity: T1, value: 4.0, unit: us, statistic: typical, data_location: Table I}
+- {device: D1, sub_device: A, quantity: T1, value: 2.5, unit: us, statistic: min, data_location: p5 text}
+- {device: D1, sub_device: A, quantity: T1, value: 5, unit: us, statistic: max, data_location: p5 text}
+- {device: D1, sub_device: A, quantity: T2R, value: 320, unit: ns, statistic: single, data_location: Table I and Fig. 6 caption}
+- {device: D1, sub_device: A, quantity: T2E, value: 400, unit: ns, statistic: min, data_location: Table I}
+- {device: D1, sub_device: A, quantity: T2E, value: 500, unit: ns, statistic: max, data_location: Table I}
+- {device: D1, sub_device: A, quantity: f01, value: 9.513, unit: GHz, statistic: single, data_location: Table I}
+- {device: D1, sub_device: A, quantity: EJ_EC, value: 2.7, unit: '1', statistic: single, data_location: Table I}
+- {device: D1, sub_device: B, quantity: T1, value: 1.0, unit: us, statistic: typical, data_location: Table I}
+- {device: D1, sub_device: B, quantity: T1, value: 1.0, unit: us, statistic: min, data_location: p5 text}
+- {device: D1, sub_device: B, quantity: T1, value: 1.3, unit: us, statistic: max, data_location: p5 text}
+- {device: D1, sub_device: B, quantity: T2R, value: 300, unit: ns, statistic: single, data_location: Table I}
+- {device: D1, sub_device: B, quantity: T2E, value: 300, unit: ns, statistic: single, data_location: Table I}
+- {device: D1, sub_device: B, quantity: f01, value: 18.989, unit: GHz, statistic: single, data_location: Table I}
+- {device: D1, sub_device: B, quantity: EJ_EC, value: 6.0, unit: '1', statistic: single, data_location: Table I}
+pending_figures:
+- {figure: Fig. 5, what: T1 decay of sample A (fit 3.2 us)}
+- {figure: Fig. 6, what: Ramsey fringes of sample A}
+- {figure: Fig. 7, what: Echo and Ramsey decay}

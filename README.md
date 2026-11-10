@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/logo.svg" alt="Q-Vault logo: a Q whose tail crosses its loop" width="96">
+<img src="docs/images/logo.svg" alt="Q-Vault logo: a Q whose tail crosses its loop and forms a V" width="96">
 
 # MARQUIS Q-Vault
 

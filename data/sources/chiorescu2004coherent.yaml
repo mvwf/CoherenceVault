@@ -1,0 +1,49 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chiorescu2004coherent
+institution: Delft University of Technology, NTT Basic Research Laboratories and NEC Fundamental Research Laboratories
+key_variable: Coherent coupling of a flux qubit to the plasma mode of its readout SQUID (sideband Rabi oscillations)
+curation:
+  source_read: arXiv v1 PDF (sha256 ad73a7f1, 5 pages), digest via scripts/paperkit.py plus paperkit grep and page 1 text
+  source_version: arXiv:cond-mat/0407810v1
+  tier: B
+  curated_by: Claude (intake important4 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  n_devices: 1
+  notes: Three-junction flux qubit merged with a DC SQUID that both reads it out (switching) and acts as a harmonic
+    oscillator (plasma mode, device D2). Qubit-oscillator coupling about 0.2 GHz. Rabi oscillations at the symmetry point
+    decay in roughly 25 ns, and coupled sideband oscillations in about 3 ns. No qubit T1 or T2 is reported. EJ and EC come
+    from a fit of the spectroscopy with junction area ratio 0.76 and persistent current 275 nA.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    readout: other
+    details: Switching readout with a merged DC SQUID (qubit to SQUID area ratio 0.37); shunt capacitor about 12 pF.
+    data_location: p1-2, Fig. 1a
+  fabrication:
+    data_location: Fig. 1 caption
+    base_film: {material: Al, deposition: ebeam_evaporation}
+    junction: {stack: Al/AlOx/Al, method: double_angle}
+    notes: Aluminium shunt capacitors and lines, gold quasiparticle traps and resistive leads.
+- id: D2
+  type: other
+  architecture: 2D
+  base_metal: Al
+  n_devices: 1
+  notes: Plasma mode of the readout DC SQUID (Josephson inductance about 80 pH, shunt about 12 pF, line inductance about
+    170 pH) treated as a harmonic oscillator. Its quality factor of 100 to 150 is estimated by the authors from the
+    resonance width.
+measurements:
+- {device: D1, quantity: f01, value: 5.9, unit: GHz, statistic: single, data_location: Fig. 2 caption, conditions: {flux_Phi0: sweet_spot}, notes: Qubit gap at the symmetry point.}
+- {device: D1, quantity: EJ, value: 225, unit: GHz, statistic: fit_parameter, data_location: Fig. 1 caption}
+- {device: D1, quantity: EC, value: 7.3, unit: GHz, statistic: fit_parameter, data_location: Fig. 1 caption}
+- {device: D2, quantity: f_res, value: 2.91, unit: GHz, statistic: single, data_location: p1-2, qualifier: '~'}
+- {device: D2, quantity: T1, value: 6, unit: ns, statistic: single, qualifier: '~', data_location: Fig. 4b and p4,
+   conditions: {temperature_mK: 25}}
+pending_figures:
+- {figure: Fig. 4b, what: Sideband Rabi amplitude against delay giving the oscillator relaxation}

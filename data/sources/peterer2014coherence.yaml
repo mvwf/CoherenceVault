@@ -1,0 +1,73 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+# Prefilled by scripts/intake_prep.py: check the version line, then fill devices and measurements from digest.md.
+citekey: peterer2014coherence
+institution: Massachusetts Institute of Technology (RLE), MIT Lincoln Laboratory and University of Oxford
+key_variable: Transmon energy level (states 1 to 4), relaxation and dephasing of higher levels
+curation:
+  source_read: arXiv v2 PDF (sha256 b1c1f624, 11 pages), digest via scripts/paperkit.py plus p1, p3 Table I, p6 text and Fig. S1 crop
+  source_version: arXiv:1409.6031v2
+  tier: B
+  curated_by: Claude (intake important4 batch 3)
+  curated_date: '2026-11-10'
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire, 5 mm x 5 mm chip
+  n_devices: 1
+  notes: Single fixed-frequency transmon (EJ 14.07 GHz, EC 243 MHz from fits to dispersive shifts) in an Al 3D cavity
+    (bare mode 10.975 GHz, kappa about 100 kHz, g 164.5 MHz), driven up to its fourth excited state. Table I lists
+    sequential decay times 84, 41, 30, 22 us for 1-0, 2-1, 3-2, 4-3, non-sequential times of 1.3 to 2.6 ms, and Ramsey
+    T2 of 72, 32, 12 and below 2 us for the 01, 12, 23, 34 superpositions (all plus or minus 20 percent), with charge
+    dispersion explaining the higher-level dephasing. Anharmonicities alpha_ij = f01 - fij of 274.8, 583.7, 941.2 MHz.
+    In a different cooldown T2* was 90 to 115 us and T2E 154 us.
+  qubit: {tunability: fixed_frequency, junction_config: single_junction, readout: 3d_cavity, readout_resonator: cavity_3d_unspecified,
+          readout_port: inline_transmission, drive_line: cavity_port, flux_bias: none, data_location: "p. 1, p. 6, Fig. S1b"}
+  fabrication:
+    data_location: p. 6
+    substrate: {material: sapphire}
+    junction: {stack: Al/AlOx/Al}
+    packaging: {enclosure_material: al, details: Al 3D cavity with two SMA coupled ports.}
+measurements:
+- {device: D1, quantity: T1, value: 84, unit: us, statistic: single, uncertainty: 0.24, data_location: Table I, conditions: {temperature_mK: 15}, notes: Sequential decay time from state 1 to 0.}
+- {device: D1, quantity: T2R, value: 72, unit: us, statistic: single, data_location: Table I, conditions: {temperature_mK: 15}, notes: Ramsey T2 of the 01 superposition; table quotes plus or minus 20 percent.}
+- {device: D1, quantity: T2R, value: 90, unit: us, statistic: min, data_location: p. 6, notes: "Different cooldown, T2* 90 to 115 us."}
+- {device: D1, quantity: T2R, value: 115, unit: us, statistic: max, data_location: p. 6, notes: Different cooldown.}
+- {device: D1, quantity: T2E, value: 154, unit: us, statistic: single, data_location: p. 6, notes: Different cooldown.}
+- {device: D1, quantity: f01, value: 4.9692, unit: GHz, statistic: single, data_location: Table I}
+- {device: D1, quantity: anharmonicity, value: 274.8, unit: MHz, statistic: single, data_location: p. 6, notes: "Printed as alpha12 = f01 - f12, positive."}
+- {device: D1, quantity: EJ, value: 14.07, unit: GHz, statistic: fit_parameter, data_location: p. 6}
+- {device: D1, quantity: EC, value: 243, unit: MHz, statistic: fit_parameter, data_location: p. 6}
+- {device: D1, quantity: EJ_EC, value: 58, unit: '1', statistic: fit_parameter, data_location: p. 6}
+- {device: D1, quantity: g_qr, value: 164.5, unit: MHz, statistic: single, data_location: p. 6}
+- {device: D1, quantity: kappa, value: 100, unit: kHz, statistic: single, qualifier: '~', data_location: p. 6}
+- {device: D1, quantity: chi, value: 2.8, unit: MHz, statistic: single, data_location: Table I, notes: Dispersive shift chi_0 as printed.}
+- {device: D1, quantity: f_readout, value: 10.97537, unit: GHz, statistic: single, data_location: p. 6, notes: Bare cavity fundamental mode.}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Dilution refrigerator
+  base_temperature_mK: 15
+  data_location: Fig. S1a
+  details: Input and output pass microwave switches (1-6) at the mixing chamber; Al cavity in a can below the mixing chamber.
+  lines:
+  - role: input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, details: IVC 3 K stage}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: mxc, part: attenuator, dB: 23}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 4}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: switch}
+  - role: output
+    parts:
+    - {stage: mxc, part: switch}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 4}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: isolator, count: 3, details: Three isolator or circulator symbols as drawn}
+    - {stage: 4K, part: dc_block}
+    - {stage: 4K, part: hemt, model: Caltech amplifier, details: IVC 3 K stage}
+pending_figures:
+- {figure: Fig. 2, what: Population decay traces from states 1 to 3 with multi-level rate fits}
+- {figure: Fig. 3, what: Ramsey fringes and spectra for each transition up to state 4}

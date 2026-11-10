@@ -1,0 +1,59 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: devisser2013evidence
+institution: SRON Netherlands Institute for Space Research, Delft University of Technology and University of Cambridge
+key_variable: Readout power and bath temperature (Tc/18 to Tc/3), nonequilibrium quasiparticles in an Al resonator
+curation:
+  source_read: arXiv v2 PDF (sha256 84ae50c2, 10 pages), digest via scripts/paperkit.py plus paperkit grep
+  source_version: arXiv:1306.4992v2
+  tier: B
+  curated_by: Claude (intake important4 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 2
+  sub_devices:
+  - {label: A, attributes: {film_thickness_nm: 60, geometry: 9.84 mm long}}
+  - {label: B, attributes: {film_thickness_nm: 40, geometry: 8.33 mm long}}
+  notes: Half-wave Al CPW resonators (3 um centre strip, 2 um gaps) capacitively coupled to a CPW through line. Sample A
+    (Tc 1.17 K) carries the Qi and frequency against power and temperature data, sample B (Tc 1.11 K) the
+    quasiparticle recombination time from noise. Below about 200 mK Qi and frequency fall with readout power, above
+    about 200 mK they rise, which the authors explain by a microwave-driven nonequilibrium quasiparticle distribution.
+    Qi values appear only in Fig. 1a inset and Fig. 4b.
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: hanger
+    center_width_um: 3
+    gap_um: 2
+    data_location: p1, Supplement Table I, Fig. S1
+  fabrication:
+    data_location: p1
+    substrate: {material: sapphire}
+    base_film: {material: Al, deposition: sputter}
+    patterning: {details: Wet etching}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Pulse-tube precooled adiabatic demagnetization refrigerator
+  data_location: p1-2
+  details: Only the amplifiers are stated.
+  lines:
+  - role: output
+    label: Readout
+    parts:
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+measurements: []
+series:
+- {id: S1, device: D1, kind: per_device, quantity: Qc, unit: '1', columns: [label, value], method: table,
+   data_location: Supplement Table I, points: [[A, 20100], [B, 54285]]}
+- {id: S2, device: D1, kind: per_device, quantity: f_res, unit: GHz, columns: [label, value], method: table,
+   data_location: Supplement Table I, points: [[A, 5.28], [B, 6.62]]}
+pending_figures:
+- {figure: Fig. 1a, what: Qi and resonant frequency of sample A against readout power at 64 and 349 mK (inset) and S21 traces}
+- {figure: Fig. 4, what: "Recombination time, Qi and resonant frequency of sample B against temperature for several readout powers"}

@@ -1,0 +1,68 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: vijay2012stabilizing
+institution: University of California, Berkeley (Quantum Nanoelectronics Laboratory) and University of California, Riverside
+key_variable: Continuous weak measurement with analog feedback to stabilize Rabi oscillations of a 3D transmon
+curation:
+  source_read: arXiv v1 PDF (sha256 1018c6d1, 14 pages), digest via scripts/paperkit.py plus pdftotext of pages 1 and 6
+  source_version: arXiv:1205.5591v1
+  tier: B
+  curated_by: Claude (intake important4 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: high-resistivity Si
+  n_devices: 1
+  notes: Single-junction transmon with two rectangular paddles (425 um x 225 um) in a machined Al 6061 cavity whose
+    output port is strongly coupled (set by the SMA pin length) and input port weakly coupled. Readout through a
+    paramp; the paper is about feedback stabilization, coherence is given only as device parameters.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    flux_bias: none
+    readout_cavities: 1
+    data_location: Supplement Sec. I (p. 6)
+  fabrication:
+    data_location: Supplement Sec. I (p. 6)
+    substrate: {material: si, details: Bare high-resistivity Si wafer.}
+    base_film: {material: Al, details: Junction and paddles in one double-angle Al evaporation (evaporation kind not named).}
+    junction: {stack: Al/AlOx/Al, method: double_angle, lithography: ebeam}
+    packaging: {enclosure: Machined aluminum (6061 alloy) cavity with two SMA ports, enclosure_material: al}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 30
+  data_location: Fig. 1b
+  details: Simplified drawing only; all cryogenic parts at 30 mK except the HEMT at 4 K. Output passes a paramp
+    (drawn as x2) before the HEMT. No attenuations given. Readout-chain loss estimated at about 2.5 dB with cryogenic
+    switches (p. 7).
+  lines:
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: jpa, details: Paramp}
+    - {stage: 4K, part: hemt}
+measurements:
+- {device: D1, quantity: T1, value: 20, unit: us, statistic: single, data_location: Supplement Sec. I (p. 6)}
+- {device: D1, quantity: T2, value: 8, unit: us, statistic: single, data_location: Supplement Sec. I (p. 6),
+   notes: The text calls it T2* but says it came from echo experiments; type left generic.}
+- {device: D1, quantity: f01, value: 5.4853, unit: GHz, statistic: single, data_location: Supplement Sec. I (p. 6),
+   notes: Second transition omega02/2pi = 10.7382 GHz.}
+- {device: D1, quantity: EJ, value: 19.274, unit: GHz, statistic: single, data_location: Supplement Sec. I (p. 6), notes: Calculated from spectroscopy.}
+- {device: D1, quantity: EC, value: 0.211, unit: GHz, statistic: single, data_location: Supplement Sec. I (p. 6), notes: Calculated from spectroscopy.}
+- {device: D1, quantity: EJ_EC, value: 91, unit: '1', statistic: single, data_location: Supplement Sec. I (p. 6)}
+- {device: D1, quantity: f_readout, value: 7.2756, unit: GHz, statistic: single, data_location: p. 1 text, notes: Cavity frequency with qubit in the ground state.}
+- {device: D1, quantity: kappa, value: 13.4, unit: MHz, statistic: single, data_location: p. 1 text, notes: "kappa/2pi, set by the strongly coupled output port."}
+- {device: D1, quantity: chi, value: 0.687, unit: MHz, statistic: single, data_location: p. 1 text, notes: chi/2pi.}
+- {device: D1, quantity: two_chi, value: 1.375, unit: MHz, statistic: single, data_location: Supplement Sec. II (p. 6), notes: From the Ramsey calibration.}
+- {device: D1, quantity: T_eff, value: 140, unit: mK, statistic: single, qualifier: '~', data_location: Supplement p. 10, conditions: {temperature_mK: 30},
+   notes: From single-shot histograms of thermal population (Fig. S2).}
+pending_figures: []

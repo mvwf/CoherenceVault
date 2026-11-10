@@ -1,0 +1,78 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: lindstrom2009properties
+institution: National Physical Laboratory, Teddington; University of Birmingham
+key_variable: Nb half-wave, quarter-wave and lumped-element resonators on oxidised Si against sapphire, power and
+  temperature dependence of TLS loss and frequency shift
+curation:
+  source_read: arXiv v2 PDF (sha256 3470e768, 5 pages), digest via scripts/paperkit.py
+  source_version: arXiv:0905.1481v2
+  tier: B
+  curated_by: Claude (intake important4 batch 4)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: thermally oxidised high-resistivity Si with 400 nm SiO2
+  n_devices: 7
+  notes: Resonators on oxidised Si, chips A (R1, half-wave CPW), B (R2 to R4, quarter-wave CPW) and C (R5 to R7, lumped
+    element), each on a 5 x 10 mm chip with a central 50 Ohm CPW feedline. Device type follows the lumped-element
+    majority; per-resonator kind is in sub_devices. Loss tangent is strongly power dependent. The TLS frequency-shift fit
+    parameter (F delta / combined dipole term) is 6e-5 for this substrate, 4.95e-5 for the half-wave R1 above 1 K.
+  sub_devices:
+  - {label: R1, attributes: {resonator_kind: cpw_half_wave}}
+  - {label: R2, attributes: {resonator_kind: cpw_quarter_wave}}
+  - {label: R3, attributes: {resonator_kind: cpw_quarter_wave}}
+  - {label: R4, attributes: {resonator_kind: cpw_quarter_wave}}
+  - {label: R5, attributes: {resonator_kind: lumped_lc}}
+  - {label: R6, attributes: {resonator_kind: lumped_lc}}
+  - {label: R7, attributes: {resonator_kind: lumped_lc}}
+  resonator: {kind: other, feedline_coupling: capacitive, port: hanger, details: Mixed set of half-wave and quarter-wave
+      CPW and lumped-element resonators along a feedline (Fig. 1 geometry; the half-wave port configuration is drawn
+      in Fig. 1 and not transcribed)., data_location: "Fig. 1, Table I"}
+  fabrication:
+    data_location: p. 2
+    substrate: {material: si, details: Thermally oxidised high-resistivity Si with 400 nm SiO2.}
+    base_film: {material: Nb, deposition: sputter, thickness_nm: 200}
+    patterning: {details: Ion-beam etching.}
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: R-cut sapphire
+  n_devices: 3
+  labels: [R8, R9, R10]
+  notes: Lumped-element resonators (about 200 x 200 um) on chip D, overcoupled by design; loaded Q close to 1e5 with an
+    unloaded Q about three times higher. Loss changes only by about a factor of two over more than 40 dB of power. TLS
+    frequency-shift fit parameter 2.8e-6, about twenty times lower than on oxidised Si.
+  resonator: {kind: lumped_lc, feedline_coupling: capacitive, port: hanger, data_location: "Fig. 1, Table I, p. 2"}
+  fabrication:
+    data_location: p. 2
+    substrate: {material: sapphire, orientation: R-plane}
+    base_film: {material: Nb, deposition: sputter, thickness_nm: 200}
+    patterning: {details: Ion-beam etching.}
+measurements:
+- {device: D2, quantity: Ql, value: 1.0e+5, unit: '1', statistic: typical, qualifier: '~', data_location: p. 2,
+   notes: Loaded Q close to this value for the Nb lumped-element resonators on sapphire.}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: f_res, unit: MHz, columns: [label, value], method: table,
+   data_location: Table I, conditions: {temperature_mK: 50},
+   points: [[R1, 6037], [R2, 5040], [R3, 5795], [R4, 8100], [R5, 6805], [R6, 7250], [R7, 7813]]}
+- {id: S2, device: D2, kind: per_device, quantity: f_res, unit: MHz, columns: [label, value], method: table,
+   data_location: Table I, conditions: {temperature_mK: 50}, points: [[R8, 6046], [R9, 6458], [R10, 6959]]}
+setups:
+- id: W1
+  devices: [D1, D2]
+  data_location: p. 3
+  details: Dilution refrigerator with heavily filtered microwave lines; maximum power at the chip estimated near -70 dBm.
+  lines:
+  - role: output
+    label: Transmitted signal
+    parts:
+    - {stage: still, part: hemt, details: InP HEMT held at 1 K with noise temperature about 4 K}
+pending_figures:
+- {figure: Fig. 2, what: Loss tangent against power for R5 to R7 at four temperatures and R8 on sapphire at 30 mK}
+- {figure: Fig. 3, what: Frequency shift against hf/kT at several powers for R2 to R10}
+- {figure: Fig. 4, what: Centre frequency and 1/Ql against temperature at five powers for R1}

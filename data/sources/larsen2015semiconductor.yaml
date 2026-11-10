@@ -1,0 +1,62 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: larsen2015semiconductor
+institution: Center for Quantum Devices and Nano-Science Center, Niels Bohr Institute, University of Copenhagen
+key_variable: First gatemon, a transmon whose junction is an InAs nanowire with epitaxial Al shell, tuned by a side gate
+curation:
+  source_read: arXiv v1 PDF (sha256 8bba3fbb, 5 pages), digest via scripts/paperkit.py plus grep and pages 3 to 4 text
+  source_version: arXiv:1503.08339v1
+  tier: B
+  curated_by: Claude (intake important4 batch 4)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: gatemon
+  architecture: 2D
+  base_metal: Al
+  substrate: oxidised high-resistivity Si
+  junction_stack: InAs nanowire (about 75 nm diameter) with in situ epitaxial Al shell (about 30 nm), about 180 nm of
+    shell wet-etched to form the weak link
+  junction_method: nanowire
+  n_devices: 2
+  labels: [Sample 1, Sample 2]
+  notes: Two gatemon devices of similar performance, each capacitively coupled to a half-wave CPW cavity (bare frequency
+    about 5.96 GHz, Q about 1500) read out by homodyne detection. EJ is set by a side-gate voltage that depletes the
+    nanowire core. Sample 1 is measured at VG = 3.4 V (point b in Fig. 3a), Sample 2 at VG = -11.3 V and fQ 4.426 GHz.
+  qubit:
+    tunability: gate_tunable
+    junction_config: nanowire_junction
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    flux_bias: none
+    qubits_per_resonator: 1
+    data_location: "p. 2, Fig. 1"
+  fabrication:
+    data_location: p. 2
+    substrate: {material: si, details: Oxidised high-resistivity Si.}
+    base_film: {material: Al, details: Cavity and qubit leads patterned by wet etching an Al film.}
+    patterning: {details: Wet etching of the Al film.}
+    junction: {stack: InAs nanowire with epitaxial Al shell, method: nanowire, details: MBE-grown nanowire about 75 nm
+        in diameter with an about 30 nm Al shell; an about 180 nm shell segment is wet-etched away.}
+measurements:
+- {device: D1, quantity: T1, value: 0.56, unit: us, statistic: single, labels: [Sample 1], data_location: "p. 3; Fig. 4a"}
+- {device: D1, quantity: T2R, value: 0.91, unit: us, statistic: single, labels: [Sample 1], data_location: "p. 3; Fig. 4a",
+   notes: Ramsey T2*.}
+- {device: D1, quantity: T1, value: 0.83, unit: us, statistic: single, labels: [Sample 2], data_location: "p. 3; Fig. 4b",
+   conditions: {freq_GHz: 4.426}}
+- {device: D1, quantity: T2R, value: 0.73, unit: us, statistic: single, labels: [Sample 2], data_location: "p. 3; Fig. 4b",
+   conditions: {freq_GHz: 4.426}, notes: Ramsey T2*.}
+- {device: D1, quantity: T2E, value: 0.95, unit: us, statistic: single, labels: [Sample 2], data_location: "p. 4; Fig. 4b",
+   conditions: {freq_GHz: 4.426}}
+- {device: D1, quantity: anharmonicity, value: -100, unit: MHz, statistic: typical, qualifier: '~', data_location: p. 2,
+   notes: Estimated from spectroscopy.}
+- {device: D1, quantity: g_qr, value: 99, unit: MHz, statistic: fit_parameter, data_location: "p. 2; Fig. 2"}
+- {device: D1, quantity: f_res, value: 5.96, unit: GHz, statistic: reported, qualifier: '~', data_location: p. 2,
+   notes: Bare cavity frequency.}
+- {device: D1, quantity: Ql, value: 1500, unit: '1', statistic: reported, qualifier: '~', data_location: p. 2,
+   notes: Cavity quality factor as stated (loaded not specified).}
+- {device: D1, quantity: f01, value: 4.426, unit: GHz, statistic: single, labels: [Sample 2], data_location: Fig. 4 caption}
+pending_figures:
+- {figure: Fig. 3a, what: Qubit frequency against gate voltage}
+- {figure: Fig. 2, what: Cavity transmission and vacuum Rabi splitting against gate voltage}

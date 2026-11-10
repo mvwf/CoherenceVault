@@ -1,0 +1,56 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+# Prefilled by scripts/intake_prep.py: check the version line, then fill devices and measurements from digest.md.
+citekey: macha2009losses
+institution: Universitaet Karlsruhe, Institut fuer Mikro- und Nanoelektronische Systeme
+key_variable: Film and substrate (Nb or Al on sapphire, Nb on Si) of CPW resonators, loss against power and temperature
+curation:
+  source_read: arXiv v2 PDF (sha256 94355fba, 3 pages), digest via scripts/paperkit.py plus p1 and p2 text
+  source_version: arXiv:0910.0685v2
+  tier: B
+  curated_by: Claude (intake important4 batch 3)
+  curated_date: '2026-11-10'
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  n_devices: 3
+  freq_GHz_min: 2.5
+  freq_GHz_max: 2.7
+  notes: Three under-coupled half-wave transmission CPW resonators (50 um center, 30 um gaps), Nb (220 nm, dry etched)
+    or Al (250 nm, lift-off) on sapphire and Nb on undoped Si above 5 kOhm cm; fundamental 2.5 GHz on Si, 2.7 GHz on
+    sapphire. Measured from 20 to 900 mK. Table I gives the TLS fit parameter F alpha_TLS (2.6e-6, 2.0e-6, 1.3e-6 from
+    the loss rate), a background loss rate delta_L of 31, 25, 25 kHz and the power exponent; neither maps to a
+    vocabulary quantity, so they are kept here. The stored Q values are the loaded Q at the loss-rate minimum near Tc/10
+    (about 1 K for Nb, 0.2 K for Al) in the low-power limit.
+  sub_devices:
+  - {label: Nb-Al2O3, attributes: {film_thickness_nm: 220}}
+  - {label: Al-Al2O3, attributes: {film_thickness_nm: 250}}
+  - {label: Nb-Si, attributes: {film_thickness_nm: 220}}
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: inline_transmission
+    center_width_um: 50
+    gap_um: 30
+    data_location: p. 1
+  fabrication:
+    data_location: p. 1
+    notes: Nb films dry etched (220 nm), Al films by lift-off (250 nm); substrates sapphire or undoped Si above 5 kOhm cm.
+measurements:
+- {device: D1, quantity: Ql, value: 4.5e+5, unit: '1', statistic: single, labels: [Nb-Al2O3], data_location: p. 2, notes: Loaded Q at the loss-rate minimum near Tc/10 in the low-power limit; resonators under-coupled.}
+- {device: D1, quantity: Ql, value: 3.6e+5, unit: '1', statistic: single, labels: [Al-Al2O3], data_location: p. 2, notes: Loaded Q at the loss-rate minimum near Tc/10 in the low-power limit.}
+- {device: D1, quantity: Ql, value: 5.7e+5, unit: '1', statistic: single, labels: [Nb-Si], data_location: p. 2, notes: Loaded Q at the loss-rate minimum near Tc/10 in the low-power limit.}
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [magnetic_shield]
+  data_location: p. 1
+  details: Two cryoperm shields and one lead superconducting shield around the samples. Transmission amplified by a
+    cryogenic amplifier at 4.2 K and room-temperature amplifiers.
+  lines:
+  - role: output
+    parts:
+    - {stage: 4K, part: amplifier}
+pending_figures:
+- {figure: Fig. 2, what: Loss rate against input power at 20 mK for the three samples}
+- {figure: Fig. 3, what: Low-power loss rate against temperature with TLS fits}

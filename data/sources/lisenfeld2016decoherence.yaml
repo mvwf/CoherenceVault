@@ -1,0 +1,43 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+# Prefilled by scripts/intake_prep.py: check the version line, then fill devices and measurements from digest.md.
+citekey: lisenfeld2016decoherence
+institution: Karlsruhe Institute of Technology, with Ben-Gurion University of the Negev (theory); sample fabricated at UC Santa Barbara
+key_variable: Strain-tuned asymmetry energy of individual junction TLS defects, probed by a phase qubit
+curation:
+  source_read: arXiv v1 PDF (sha256 8ab32b41, 7 pages), digest via scripts/paperkit.py plus p4 Table I and p6 Methods
+  source_version: arXiv:1601.03213v1
+  tier: B
+  curated_by: Claude (intake important4 batch 3)
+  curated_date: '2026-11-10'
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  n_devices: 1
+  notes: Josephson phase qubit (no phase-qubit device type in the vocabulary, so type other) made at UC Santa Barbara in
+    the Martinis group, with an Al/AlOx/Al junction of about 1 um2. It serves as the probe for TLS defects in its
+    junction barrier, whose asymmetry is tuned by bending the chip with a piezo. Data at about 35 mK.
+  fabrication:
+    data_location: Methods, p. 6
+    junction: {stack: Al/AlOx/Al, details: "Thermally grown Al oxide barrier, junction area about 1 um2; fabricated at UCSB."}
+- id: D2
+  type: other
+  architecture: 2D
+  n_devices: 4
+  labels: [TLS1, TLS2, TLS3, TLS4]
+  notes: Four individual two-level tunnelling defects in the tunnel barrier of the D1 qubit junction (type other).
+    Table I gives their gap energy (6.2 to 7.3 GHz), strain coupling, dipole moment, T1 at the symmetry point and the
+    fitted echo (A) and Ramsey (B) dephasing coefficients; Ramsey and echo T2 against asymmetry are in Fig. 3c,d.
+measurements:
+- {device: D1, quantity: T1, value: 100, unit: ns, statistic: typical, qualifier: '~', data_location: p. 2, conditions: {temperature_mK: 35}, notes: Qubit energy relaxation time during the readout sequence that limits the TLS signal.}
+- {device: D2, quantity: T1, value: 0.44, unit: us, statistic: single, labels: [TLS1], data_location: Table I, conditions: {temperature_mK: 35}, notes: TLS T1 at its symmetry point.}
+- {device: D2, quantity: T1, value: 0.99, unit: us, statistic: single, labels: [TLS2], data_location: Table I, conditions: {temperature_mK: 35}, notes: TLS T1 at its symmetry point.}
+- {device: D2, quantity: T1, value: 2, unit: us, statistic: single, labels: [TLS3], data_location: Table I, conditions: {temperature_mK: 35}, notes: TLS T1 at its symmetry point.}
+- {device: D2, quantity: T1, value: 3.2, unit: us, statistic: single, labels: [TLS4], data_location: Table I, conditions: {temperature_mK: 35}, notes: TLS T1 at its symmetry point.}
+series:
+- {id: S1, device: D2, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: table,
+   data_location: Table I, points: [[TLS1, 0.44], [TLS2, 0.99], [TLS3, 2], [TLS4, 3.2]]}
+pending_figures:
+- {figure: Fig. 3c, what: TLS T1 and Ramsey and echo T2 against asymmetry energy for four TLSs}
+- {figure: Fig. 3d, what: TLS Ramsey and echo dephasing rates against asymmetry energy}

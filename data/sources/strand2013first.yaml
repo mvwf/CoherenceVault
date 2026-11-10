@@ -1,0 +1,62 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: strand2013first
+institution: Syracuse University; McGill University; Raytheon BBN Technologies; Universite de Sherbrooke
+key_variable: First-order red sideband transitions driven by fast flux modulation of an asymmetric-SQUID transmon
+curation:
+  source_read: arXiv v2 PDF (sha256 fce2bf5a, 5 pages), digest via scripts/paperkit.py plus grep and pages 2 to 3 text
+  source_version: arXiv:1301.0535v2
+  tier: B
+  curated_by: Claude (intake important4 batch 4)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 2
+  labels: [Q1, Q2]
+  notes: Two nominally identical asymmetric transmons capacitively coupled at the voltage antinodes of a CPW resonator
+    (8.102 GHz, kappa/2pi 0.37 MHz), each with its own flux line (mutual inductance 1 pH for Q2, 2 pH for Q1) used for
+    dc bias and for flux modulation near 400 MHz. Designed junction asymmetry about 0.5 gives nearly 3 GHz of tuning
+    with the upper and lower sweet spots on either side of the resonator. All data are on Q2; sideband swap rates up to
+    85 MHz. Qubits are driven through the resonator; high-power readout. Materials and fabrication not described.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    drive_line: through_readout_resonator
+    flux_bias: on_chip_line
+    qubits_per_resonator: 2
+    data_location: "p. 2 to 3, Fig. 1"
+measurements:
+- {device: D1, quantity: T1, value: 2.7, unit: us, statistic: single, labels: [Q2], data_location: p. 3,
+   conditions: {flux_Phi0: sweet_spot}, notes: Lower flux sweet spot.}
+- {device: D1, quantity: T2R, value: 3.0, unit: us, statistic: single, labels: [Q2], data_location: p. 3,
+   conditions: {flux_Phi0: sweet_spot}, notes: T2* at the lower flux sweet spot.}
+- {device: D1, quantity: T1, value: 1.7, unit: us, statistic: single, labels: [Q2], data_location: p. 3,
+   notes: At the sideband bias point (off sweet spot and closer to the resonator).}
+- {device: D1, quantity: T2R, value: 0.6, unit: us, statistic: single, labels: [Q2], data_location: p. 3,
+   notes: T2* at the sideband bias point.}
+- {device: D1, quantity: EJ, value: 66, unit: GHz, statistic: fit_parameter, labels: [Q2], data_location: "p. 3, Fig. 2"}
+- {device: D1, quantity: EC, value: 158, unit: MHz, statistic: fit_parameter, labels: [Q2], data_location: "p. 3, Fig. 2"}
+- {device: D1, quantity: g_qr, value: 129, unit: MHz, statistic: fit_parameter, labels: [Q2], data_location: "p. 3, Fig. 2"}
+- {device: D1, quantity: f_res, value: 8.102, unit: GHz, statistic: single, data_location: p. 3, notes: Bare cavity frequency.}
+- {device: D1, quantity: kappa, value: 0.37, unit: MHz, statistic: single, data_location: p. 3}
+setups:
+- id: W1
+  devices: [D1]
+  data_location: p. 3
+  details: Only the flux line is described. dc flux lines pass cryogenic filters and join the ac flux line at a bias tee.
+  lines:
+  - role: flux
+    label: ac flux line
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6, details: 0.7 K plate}
+    - {stage: mxc, part: attenuator, dB: 10, details: 0.03 K plate}
+    - {stage: not_stated, part: bias_tee}
+pending_figures:
+- {figure: Fig. 2, what: g-e and e-f transition frequencies of Q2 against flux}
+- {figure: Fig. 4d, what: Sideband oscillation frequency against flux drive amplitude}

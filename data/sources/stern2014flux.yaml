@@ -1,0 +1,105 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: stern2014flux
+institution: Quantronics Group, SPEC, IRAMIS, CEA Saclay; Forschungszentrum Julich, Peter Grunberg Institut (PGI-2)
+key_variable: Four-junction Al flux qubits on sapphire, galvanically coupled to an LC resonator inside a 3D copper
+  cavity, coherence at the flux-insensitive point
+curation:
+  source_read: arXiv v2 PDF (sha256 17710bfd, 8 pages), digest via scripts/paperkit.py plus grep and page 3 layout text
+    (Table I)
+  source_version: arXiv:1403.3871v2
+  tier: B
+  curated_by: Claude (intake important4 batch 4)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 6
+  labels: [Q1, Q2, Q3, Q4, Q5, Q6]
+  notes: Six four-junction flux qubits (three identical junctions with EJ/h 250 GHz and EC/h 3.6 GHz from room-temperature
+    resistance and assumed capacitance, the fourth smaller by alpha) coupled with about 50 MHz to a lumped LC resonator
+    (4.643 GHz) on one sapphire chip in a copper 3D cavity that allows a magnetic field to be applied. Table I per qubit
+    (gap GHz, IP nA, alpha, T1 us, Purcell TP us, Ramsey and echo pure dephasing us) are Q1 2.70/245/0.61/6-10/1.1e5/2/7,
+    Q2 4.91/207/0.55/2/3/-/-, Q3 8.47/169/0.49/6.5-8/30/8/17, Q4 9.01/160/0.49/13-18/270/10/16, Q5
+    9.71/171/0.43/5.5-12/90/5/>100, Q6 15.15/140/0.4/4/12/-/-. T1 ranges reflect frequency dependence near the optimal
+    point (Fig. 4). Main text quotes Q3 Ramsey/echo pure dephasing 8.5/17 us and Q4 10/16 us; low-frequency Ramsey pure
+    dephasing after removing photon noise 16 us (Q3) and 30 us (Q4). Dephasing away from the optimal point is set by
+    flux noise. At 150 mK the Q4 relaxation rate rises to about (5 us)^-1 from quasiparticles. Flux qubits on
+    high-resistivity Si measured in the same setup relaxed five times faster.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    readout: 3d_cavity
+    readout_resonator: lumped_lc
+    readout_coupling: inductive
+    readout_port: inline_transmission
+    flux_bias: global_coil
+    qubits_per_resonator: 6
+    details: The LC resonator on the chip is read in transmission through input and output antennas of the copper cavity;
+      the qubits share an island galvanically with the LC circuit (Fig. 5). Flux is set by an applied magnetic field.
+    data_location: "p. 1 to 2, Fig. 1, Fig. 5"
+  fabrication:
+    data_location: p. 2
+    substrate: {material: sapphire}
+    junction: {stack: Al/AlOx/Al, method: double_angle, deposition: ebeam_evaporation, details: Tri-layer PMMA/Ge/MAA
+        process with a rigid Ge mask; O2 ashing and ion milling cleaning steps.}
+    packaging: {enclosure: Copper 3D cavity, enclosure_material: cu}
+- id: D2
+  type: resonator_lumped
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire
+  notes: On-chip LC resonator (the qubits' readout) inside the copper cavity; quality factor set by the antenna lengths.
+  resonator: {kind: lumped_lc, feedline_coupling: cavity_mode, port: inline_transmission, data_location: "p. 1, Fig. 1"}
+measurements:
+- {device: D1, quantity: T1, value: 8, unit: us, statistic: single, labels: [Q3], data_location: "p. 3, Fig. 2c",
+   conditions: {flux_Phi0: sweet_spot, temperature_mK: 33}}
+- {device: D1, quantity: T1, value: 18, unit: us, statistic: single, labels: [Q4], data_location: "p. 3, Fig. 2d",
+   conditions: {flux_Phi0: sweet_spot, temperature_mK: 33}}
+- {device: D1, quantity: T1, value: 6, unit: us, statistic: min, data_location: p. 4, conditions: {flux_Phi0: sweet_spot},
+   notes: Intrinsic T1 of all six qubits with the Purcell contribution removed by the authors.}
+- {device: D1, quantity: T1, value: 20, unit: us, statistic: max, data_location: p. 4, conditions: {flux_Phi0: sweet_spot},
+   notes: Intrinsic T1 of all six qubits with the Purcell contribution removed by the authors.}
+- {device: D1, quantity: T2, value: 2, unit: us, statistic: min, data_location: p. 1, notes: Six qubits; T2 type not specified.}
+- {device: D1, quantity: T2, value: 8, unit: us, statistic: max, data_location: p. 1, notes: Six qubits; T2 type not specified.}
+- {device: D1, quantity: EJ, value: 250, unit: GHz, statistic: reported, data_location: "p. 2, Appendix",
+   notes: From room-temperature resistance with an assumed gap (250 +- 15 GHz).}
+- {device: D1, quantity: EC, value: 3.6, unit: GHz, statistic: reported, data_location: "p. 2, Appendix",
+   notes: From an assumed specific capacitance (3.6 +- 0.4 GHz).}
+- {device: D2, quantity: f_res, value: 4.643, unit: GHz, statistic: single, data_location: "p. 1, Fig. 1b"}
+- {device: D2, quantity: Ql, value: 1.5e+4, unit: '1', statistic: single, qualifier: '~', data_location: p. 1,
+   notes: Set by the antenna coupling.}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table,
+   data_location: Table I, conditions: {flux_Phi0: sweet_spot}, notes: Flux-qubit gap Delta/2pi.,
+   points: [[Q1, 2.70], [Q2, 4.91], [Q3, 8.47], [Q4, 9.01], [Q5, 9.71], [Q6, 15.15]]}
+- {id: S2, device: D1, kind: per_device, quantity: T1_purcell, unit: us, columns: [label, value], method: table,
+   data_location: Table I, notes: Purcell limit TP as tabulated by the authors.,
+   points: [[Q1, 1.1e+5], [Q2, 3], [Q3, 30], [Q4, 270], [Q5, 90], [Q6, 12]]}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: cryogen-free dilution refrigerator
+  base_temperature_mK: 33
+  shielding: [cryoperm, superconducting_shield]
+  data_location: p. 2
+  details: Two Cryoperm boxes around a superconducting enclosure. Attenuation values not given.
+  lines:
+  - role: input
+    label: Input
+    parts:
+    - {stage: not_stated, part: attenuator}
+    - {stage: not_stated, part: ir_filter, details: Impedance-matched radiation-absorbing filters}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: not_stated, part: other, details: Several filters}
+    - {stage: not_stated, part: isolator, count: 2}
+    - {stage: not_stated, part: hemt}
+pending_figures:
+- {figure: Fig. 3, what: Ramsey and echo pure dephasing rates of Q4 against flux}
+- {figure: Fig. 4, what: Relaxation rate of Q4 against frequency at 33 and 150 mK}
+- {figure: Fig. 2, what: Q3 and Q4 spectroscopy and T1 / Ramsey / echo decays}

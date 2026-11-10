@@ -1,0 +1,77 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: mallet2009single
+institution: CEA-Saclay (Quantronics group, SPEC)
+key_variable: Single-shot transmon readout with a Josephson bifurcation amplifier built into the readout resonator
+curation:
+  source_read: arXiv v1 PDF (sha256 81de33f8, 14 pages), digest via scripts/paperkit.py plus pages 6 and 7 text
+  source_version: arXiv:1005.3436v1
+  tier: B
+  curated_by: Claude (intake important4 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: oxidized high-resistivity silicon
+  n_devices: 1
+  notes: Flux-tunable Al transmon capacitively coupled to a Nb CPW resonator made nonlinear by a junction at its centre
+    (Ic 0.72 uA), used as a cavity bifurcation amplifier. Coherence is reported against qubit frequency (Fig. 4a). Over a
+    400 MHz window with readout contrast above 85 percent, T1 lies between 0.3 and 0.7 us and the pure dephasing time
+    between 0.7 and 1.5 us. Pure dephasing time about 2.5 us at the flux sweet spot (detuning about -0.75 GHz). Best
+    readout contrast 92 percent with shelving to the second excited state. Rabi decay 0.5 us. About 1 percent residual
+    excited population is estimated.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: reflection
+    qubits_per_resonator: 1
+    details: Readout resonator contains a Josephson junction and is read in reflection through a circulator by
+      bifurcation. Control and readout pulses share the input line.
+    data_location: p3, Fig. 1, Methods
+  fabrication:
+    data_location: Methods A
+    substrate: {material: si, details: Oxidized high-resistivity silicon}
+    base_film: {material: Nb, deposition: sputter, thickness_nm: 120}
+    patterning: {details: Optical lithography and reactive ion etching of the Nb resonator}
+    junction: {stack: Al/AlOx/Al, method: double_angle, lithography: ebeam, deposition: ebeam_evaporation}
+    packaging: {enclosure: Copper box with a printed-circuit board, enclosure_material: cu, wirebonded: true}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  data_location: Methods B
+  lines:
+  - role: input
+    label: Control and readout
+    stated_attenuation_dB: 77
+    parts:
+    - {stage: not_stated, part: bandpass_filter, details: Filters at several stages}
+    - {stage: not_stated, part: attenuator, details: Total about 77 dB down to the sample}
+    - {stage: mxc, part: circulator, details: Separates input and reflected waves}
+  - role: output
+    label: Readout
+    parts:
+    - {stage: not_stated, part: bandpass_filter, details: 4 to 8 GHz}
+    - {stage: not_stated, part: isolator, count: 2}
+    - {stage: not_stated, part: hemt, gain_dB: 38, model: CITCRYO 1-12, details: Noise temperature 3 K}
+    - {stage: room_temperature, part: amplifier, gain_dB: 56}
+measurements:
+- {device: D1, quantity: T1, value: 0.5, unit: us, statistic: single, data_location: p5, conditions: {freq_GHz: 6.07},
+   notes: At the detuning of best readout contrast (0.38 GHz). The frequency comes from Fig. 2 caption.}
+- {device: D1, quantity: T1, value: 0.3, unit: us, statistic: min, data_location: p5, notes: Over the 400 MHz high-contrast window.}
+- {device: D1, quantity: T1, value: 0.7, unit: us, statistic: max, data_location: p5, notes: Over the 400 MHz high-contrast window.}
+- {device: D1, quantity: f01, value: 6.07, unit: GHz, statistic: single, data_location: Fig. 2 caption}
+- {device: D1, quantity: EJ, value: 21, unit: GHz, statistic: single, data_location: Methods C}
+- {device: D1, quantity: EC, value: 1.2, unit: GHz, statistic: single, data_location: Methods C}
+- {device: D1, quantity: g_qr, value: 44, unit: MHz, statistic: single, uncertainty: 3, data_location: p3}
+- {device: D1, quantity: f_readout, value: 6.4535, unit: GHz, statistic: single, data_location: p3}
+- {device: D1, quantity: Ql, value: 685, unit: '1', statistic: single, uncertainty: 15, data_location: p3,
+   notes: "Quality factor of the nonlinear readout resonator as stated, not split into internal and coupling parts."}
+pending_figures:
+- {figure: Fig. 4a, what: T1 and pure dephasing time against qubit frequency}
+- {figure: Fig. 3b, what: T1 against readout power}

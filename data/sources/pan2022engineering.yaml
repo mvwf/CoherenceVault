@@ -1,0 +1,111 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: pan2022engineering
+institution: Southern University of Science and Technology (SUSTech) and International Quantum Academy, Shenzhen, with Southeast University, Forschungszentrum Juelich and Technology Innovation Institute Abu Dhabi
+key_variable: Floating-transmon pad geometry (pad length, width, pad-to-ground distance) and a flip-chip aluminium cap, varied to suppress pair-breaking photon absorption, charge-parity switching and offset-charge noise
+curation:
+  source_read: arXiv v2 PDF (sha256 7a6d7a7d, 27 pages), digest via scripts/paperkit.py plus pdftotext of p1 and p11 (Supplementary Table 1); supplement otherwise not read beyond the digest
+  source_version: arXiv:2202.01435v2
+  tier: B
+  curated_by: Claude (intake important4 batch 5)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 48
+  labels: [S1-Q1, S1-Q2, S1-Q3, S1-Q4, S1-Q5, S1-Q6, S2-Q1, S2-Q2, S2-Q3, S2-Q4, S2-Q5, S2-Q6, S3-Q1, S3-Q2, S3-Q3,
+    S3-Q4, S3-Q5, S3-Q6, S4-Q1, S4-Q2, S4-Q3, S4-Q4, S4-Q5, S4-Q6, S5-Q1, S5-Q2, S5-Q3, S5-Q4, S5-Q5, S5-Q6, S6-Q1,
+    S7-Q1, S7-Q2, S7-Q3, S7-Q4, S7-Q5, S7-Q6, S9-Q1, S9-Q2, S9-Q3, S9-Q4, S9-Q5, S9-Q6, S10-Q1, S10-Q2, S10-Q3, S10-Q4, S10-Q6]
+  notes: Uncapped planar floating transmons, six per 6 mm chip, many in the charge regime (EJ/EC about 2 to 3) so the
+    charge parity can be read dispersively; larger-pad qubits reach EJ/EC of 20 to 40. Samples vary pad length L (80 to
+    420 um), pad width W (35 to 100 um) and pad-to-ground distance d (5 to 400 um); per-qubit L, W and d are in
+    Supplementary Table 1. Each qubit has its own readout resonator and a dedicated control line carrying dc and rf. The
+    sample holder is Al except S2 (Cu). S6, S7, S9 and S10 used a non-standard wiring or shielding setup; S2, S7, S9 and
+    S10 have only parity-switching data. S10-Q5 is broken; S6 has six
+    identical qubits, of which only S6-Q1 is tabulated. The main result is the charge-parity lifetime (up to about 2.7 s), which has no vocabulary quantity.
+  qubit: {tunability: fixed_frequency, junction_config: single_junction, capacitor_geometry: double_pad, ground_connection: floating,
+    readout: planar_resonator, drive_line: dedicated, data_location: p2 text and Fig. 1}
+  fabrication:
+    data_location: Methods (p7) and Supplementary Note 1 (p12)
+    notes: "Base Al deposited in a PLASSYS system at 1 nm/s (base pressure 1e-10 Torr), patterned by photolithography and BCl3/Cl2 ICP dry etch. Bridge-free Manhattan junctions by double-angle evaporation (about 30 nm and 40 nm Al films), lift-off, then ion milling and 200 nm Al bandages for galvanic contact."
+    substrate: {material: sapphire, orientation: c-plane}
+    base_film: {material: Al, thickness_nm: 100}
+    patterning: {etch: dry_chlorine}
+    junction: {stack: Al/AlOx/Al, method: manhattan}
+- id: D2
+  type: transmon
+  architecture: flip-chip
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 7
+  labels: [S8-Q2, S8-Q3, S8-Q4, S8-Q5, S8-Q6, S8-Q7, S8-Q8]
+  notes: Sample S8, flip-chip version of the floating transmons with a floating square Al cap on a top sapphire die about
+    10 um above each qubit, bonded with SU-8 spacers; cap size 300 um (Q2 to Q6) or 500 um (Q7, Q8). Pad length 80 to
+    260 um, d = 5 um. Same fabrication as D1 for the bottom die.
+  qubit: {tunability: fixed_frequency, junction_config: single_junction, capacitor_geometry: double_pad, ground_connection: floating,
+    readout: planar_resonator, data_location: "p3 text, Fig. 1d and Supplementary Table 1"}
+measurements:
+- {device: D1, quantity: EJ, value: 4.6, unit: GHz, statistic: single, data_location: p4 text, notes: Fitted from the spectroscopy of the charge-regime qubit in Fig. 2.}
+- {device: D1, quantity: EC, value: 1.4, unit: GHz, statistic: single, data_location: p4 text, notes: Same qubit as the EJ row.}
+- {device: D1, quantity: g_qr, value: 24, unit: MHz, statistic: single, data_location: p4 text, notes: Same qubit as the EJ row.}
+- {device: D1, quantity: T1, value: 10, unit: us, statistic: min, data_location: p5 text (Fig. 3g), notes: Charge qubit Q1 of Fig. 3g measured at different offset biases.}
+- {device: D1, quantity: T1, value: 25, unit: us, statistic: max, data_location: p5 text (Fig. 3g), notes: Charge qubit Q1 of Fig. 3g measured at different offset biases.}
+- {device: D1, quantity: kappa, value: 0.8, unit: MHz, statistic: reported, data_location: Supplementary Note 8 (p24), notes: Resonator decay rate used in the thermal-photon dephasing model.}
+- {device: D1, quantity: chi, value: 0.4, unit: MHz, statistic: reported, data_location: Supplementary Note 8 (p24), notes: Dispersive shift due to the qubit state used in the thermal-photon dephasing model.}
+- {device: D1, quantity: P_excited, value: 0.5, unit: percent, statistic: min, data_location: Supplementary Note 4 (p15), notes: Typical excited-state level at low readout power.}
+- {device: D1, quantity: P_excited, value: 1, unit: percent, statistic: max, data_location: Supplementary Note 4 (p15), notes: Typical excited-state level at low readout power.}
+- {device: D1, quantity: T_eff, value: 50, unit: mK, statistic: min, data_location: Supplementary Note 4 (p15)}
+- {device: D1, quantity: T_eff, value: 60, unit: mK, statistic: max, data_location: Supplementary Note 4 (p15)}
+- {device: D1, quantity: x_qp, value: 1.0e-7, unit: '1', statistic: typical, qualifier: '~', data_location: Supplementary Note 8 (p25), notes: Stated as of order 1e-7.}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: BlueFors LD400
+  base_temperature_mK: 10
+  data_location: Methods (p7), Supplementary Note 1 and Supplementary Fig. 3 (p12)
+  details: Base temperature stated as below 10 mK. Samples sit in Al or Cu boxes inside copper, aluminium and mu-metal
+    shields, with a CR110 IR filter after the bias tee on S1 to S5. Line parts are read from the text layer of
+    Supplementary Fig. 3; their assignment to lines and the stage of the 8 GHz filters should be checked against the figure.
+    Zero-dB attenuators at 50 K and 100 mK are omitted.
+  lines:
+  - role: drive
+    details: AWG drive combined with the dc bias line
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 8}
+  - role: readout_input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 8}
+  - role: output
+    parts:
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: 4K, part: hemt}
+pending_figures:
+- {figure: Fig. 3g, what: Energy relaxation rate of the charge qubit against offset bias}
+- {figure: Supplementary Fig. 22, what: Coherence (T1 and dephasing) against temperature}
+- {figure: Fig. 4b, what: Normalized quasiparticle density x_qp against parity switching rate per qubit}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: 'us', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S1-Q1, 24.4], [S1-Q2, 29.4], [S1-Q3, 16.7], [S1-Q4, 25.8], [S1-Q5, 22.0], [S1-Q6, 23.8], [S3-Q1, 54.2], [S3-Q2, 42], [S4-Q3, 4.4], [S4-Q4, 12.3], [S5-Q4, 8.6], [S5-Q5, 13.1], [S5-Q6, 16.1], [S6-Q1, 5]], notes: "Measured at the minimum qubit frequency at ng = 0. S6 used a non-standard wiring or shielding setup; the S6 value is the typical one from S6-Q1."}
+- {id: S2, device: D2, kind: per_device, quantity: T1, unit: 'us', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S8-Q2, 55.3], [S8-Q5, 39.2], [S8-Q7, 13.8], [S8-Q8, 35.3]], notes: "Measured at the minimum qubit frequency at ng = 0."}
+- {id: S3, device: D1, kind: per_device, quantity: f01, unit: 'GHz', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S1-Q1, 6.833], [S1-Q2, 6.954], [S1-Q3, 7.191], [S1-Q4, 7.268], [S1-Q5, 7.255], [S1-Q6, 7.325], [S3-Q1, 6.585], [S3-Q2, 6.729], [S3-Q3, 6.728], [S3-Q4, 6.806], [S4-Q1, 7.845], [S4-Q2, 5.774], [S4-Q3, 6.068], [S4-Q4, 6.5402], [S4-Q6, 6.2184], [S5-Q1, 7.246], [S5-Q2, 4.907], [S5-Q3, 6.2013], [S5-Q4, 5.9853], [S5-Q5, 6.061], [S5-Q6, 5.8345], [S6-Q1, 6.558], [S7-Q1, 6.214]], notes: "Table column for the maximum qubit transition frequency."}
+- {id: S4, device: D1, kind: per_device, quantity: f01, unit: 'GHz', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S1-Q1, 4.473], [S1-Q2, 4.135], [S1-Q3, 4.289], [S1-Q4, 4.469], [S1-Q5, 4.364], [S1-Q6, 4.414], [S3-Q1, 3.126], [S3-Q2, 3.279], [S3-Q3, 3.13], [S3-Q4, 3.386], [S4-Q1, 6.754], [S4-Q2, 5.505], [S4-Q3, 6.067], [S4-Q4, 6.5401], [S4-Q6, 6.2184], [S5-Q1, 5.74], [S5-Q2, 4.4], [S5-Q3, 6.2012], [S5-Q4, 5.984], [S5-Q5, 6.061], [S5-Q6, 5.8345], [S6-Q1, 3.257], [S7-Q1, 2.774]], notes: "Table column for the minimum qubit transition frequency."}
+- {id: S5, device: D2, kind: per_device, quantity: f01, unit: 'GHz', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S8-Q2, 5.566], [S8-Q3, 4.26], [S8-Q4, 3.65], [S8-Q5, 4.254], [S8-Q6, 4.104], [S8-Q7, 3.832], [S8-Q8, 4.116]], notes: "Table column for the maximum qubit transition frequency."}
+- {id: S6, device: D2, kind: per_device, quantity: f01, unit: 'GHz', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S8-Q2, 2.281], [S8-Q3, 2.23], [S8-Q4, 2.32], [S8-Q5, 3.858], [S8-Q6, 3.899], [S8-Q7, 3.712], [S8-Q8, 4.059]], notes: "Table column for the minimum qubit transition frequency."}
+- {id: S7, device: D1, kind: per_device, quantity: EJ, unit: 'GHz', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S1-Q1, 4.67], [S1-Q2, 4.27], [S1-Q3, 4.45], [S1-Q4, 4.63], [S1-Q5, 4.52], [S1-Q6, 4.59], [S3-Q1, 3.23], [S3-Q2, 3.36], [S3-Q3, 3.24], [S3-Q4, 3.47], [S4-Q1, 7.61], [S4-Q2, 6.92], [S4-Q3, 12.25], [S4-Q4, 15.31], [S5-Q1, 6.25], [S5-Q2, 5.12], [S5-Q3, 14.66], [S5-Q4, 11.99], [S6-Q1, 3.5], [S7-Q1, 2.79]]}
+- {id: S8, device: D2, kind: per_device, quantity: EJ, unit: 'GHz', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S8-Q2, 2.35], [S8-Q3, 2.23], [S8-Q4, 2.43], [S8-Q5, 4.45], [S8-Q6, 4.71], [S8-Q7, 4.84], [S8-Q8, 5.79]]}
+- {id: S9, device: D1, kind: per_device, quantity: EC, unit: 'GHz', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S1-Q1, 1.4], [S1-Q2, 1.48], [S1-Q3, 1.52], [S1-Q4, 1.53], [S1-Q5, 1.54], [S1-Q6, 1.54], [S3-Q1, 1.49], [S3-Q2, 1.51], [S3-Q3, 1.52], [S3-Q4, 1.51], [S4-Q1, 1.3], [S4-Q2, 0.78], [S4-Q3, 0.44], [S4-Q4, 0.4], [S5-Q1, 1.31], [S5-Q2, 0.76], [S5-Q3, 0.37], [S5-Q4, 0.43], [S6-Q1, 1.4], [S7-Q1, 1.43]]}
+- {id: S10, device: D2, kind: per_device, quantity: EC, unit: 'GHz', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S8-Q2, 1.29], [S8-Q3, 0.95], [S8-Q4, 0.75], [S8-Q5, 0.66], [S8-Q6, 0.59], [S8-Q7, 0.49], [S8-Q8, 0.46]]}
+- {id: S11, device: D1, kind: per_device, quantity: EJ_EC, unit: '1', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S1-Q1, 3.34], [S1-Q2, 2.89], [S1-Q3, 2.93], [S1-Q4, 3.03], [S1-Q5, 2.94], [S1-Q6, 2.98], [S3-Q1, 2.17], [S3-Q2, 2.23], [S3-Q3, 2.13], [S3-Q4, 2.3], [S4-Q1, 5.87], [S4-Q2, 8.89], [S4-Q3, 28.09], [S4-Q4, 38.66], [S5-Q1, 4.77], [S5-Q2, 6.73], [S5-Q3, 39.62], [S5-Q4, 27.88], [S6-Q1, 2.5], [S7-Q1, 1.95]]}
+- {id: S12, device: D2, kind: per_device, quantity: EJ_EC, unit: '1', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S8-Q2, 1.82], [S8-Q3, 2.35], [S8-Q4, 3.2], [S8-Q5, 6.74], [S8-Q6, 7.97], [S8-Q7, 9.92], [S8-Q8, 12.58]]}
+- {id: S13, device: D1, kind: per_device, quantity: g_qr, unit: 'MHz', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S1-Q1, 24.3], [S1-Q2, 20.4], [S1-Q3, 22.5], [S1-Q4, 23.3], [S1-Q5, 22.6], [S1-Q6, 22.7], [S3-Q1, 15.7], [S3-Q2, 15.5], [S3-Q3, 13.2], [S3-Q4, 14.3], [S4-Q1, 46.5], [S4-Q2, 4.7], [S5-Q1, 50.0], [S5-Q2, 119.1], [S6-Q1, 16.1], [S7-Q1, 11.25]]}
+- {id: S14, device: D2, kind: per_device, quantity: g_qr, unit: 'MHz', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S8-Q2, 16.9], [S8-Q3, 12.9], [S8-Q4, 5.2], [S8-Q5, 19.2], [S8-Q6, 18.6], [S8-Q7, 18.0], [S8-Q8, 23.0]]}
+- {id: S15, device: D1, kind: per_device, quantity: f_readout, unit: 'GHz', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S1-Q1, 5.556], [S1-Q2, 5.607], [S1-Q3, 5.712], [S1-Q4, 5.753], [S1-Q5, 5.83], [S1-Q6, 5.883], [S2-Q1, 5.552], [S2-Q2, 5.61], [S2-Q3, 5.713], [S2-Q4, 5.756], [S2-Q5, 5.831], [S2-Q6, 5.882], [S3-Q1, 5.554], [S3-Q2, 5.609], [S3-Q3, 5.712], [S3-Q4, 5.754], [S3-Q5, 5.833], [S3-Q6, 5.885], [S4-Q1, 5.521], [S4-Q2, 5.581], [S4-Q3, 5.634], [S4-Q4, 5.7], [S4-Q5, 5.756], [S4-Q6, 5.8], [S5-Q1, 5.515], [S5-Q2, 5.596], [S5-Q3, 5.628], [S5-Q4, 5.695], [S5-Q5, 5.752], [S5-Q6, 5.799], [S6-Q1, 5.703], [S7-Q1, 5.556], [S9-Q1, 5.85], [S9-Q2, 5.8], [S9-Q3, 5.751], [S9-Q4, 5.75], [S9-Q5, 5.7], [S9-Q6, 5.65], [S10-Q1, 5.85], [S10-Q2, 5.8], [S10-Q3, 5.753], [S10-Q4, 5.75], [S10-Q6, 5.65]], notes: "Readout resonator frequency."}
+- {id: S16, device: D2, kind: per_device, quantity: f_readout, unit: 'GHz', columns: [label, value], method: table, data_location: Supplementary Table 1 (p11), points: [[S8-Q2, 4.611], [S8-Q3, 4.673], [S8-Q4, 4.702], [S8-Q5, 4.733], [S8-Q6, 4.77], [S8-Q7, 4.805], [S8-Q8, 4.835]], notes: "Readout resonator frequency."}

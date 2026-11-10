@@ -1,0 +1,44 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: foxen2020demonstrating
+institution: University of California, Santa Barbara and Google Research, Santa Barbara
+key_variable: Continuous fSim two-qubit gate family (iSWAP-like and CPHASE) using strong tunable gmon coupling
+curation:
+  source_read: arXiv v2 PDF (sha256 91c063fa, 20 pages), digest via scripts/paperkit.py plus paperkit grep for device details
+  source_version: arXiv:2001.08343v2
+  tier: B
+  curated_by: Claude (intake important4 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 4
+  labels: [q0_0, q0_1, q0_2, q0_3]
+  notes: Processors of four gmon transmon qubits in a chain with three tunable couplers, fabricated at the UCSB
+    Nanofabrication Facility. Gate results are Pauli errors from XEB and RB (iSWAP-like 1.2e-3 and CPHASE 1.9e-3
+    average, single-qubit RB 0.7e-3 and 0.9e-3, interleaved CZ 4.1e-3), kept here as text because the vocabulary holds
+    fidelities, not Pauli errors. Materials and fabrication are not described.
+  qubit:
+    tunability: flux_tunable
+    coupler: tunable_coupler
+    flux_bias: on_chip_line
+    data_location: p. 2, Fig. 1
+  fabrication:
+    data_location: Acknowledgements (p. 5)
+    facility: UC Santa Barbara Nanofabrication Facility
+measurements:
+- {device: D1, quantity: T1, value: 25.3, unit: us, statistic: mean, labels: [q0_0, q0_1, q0_2, q0_3], data_location: Fig. 8 caption,
+   notes: "Average over all four qubits and 5 to 6 GHz by swap spectroscopy, +/- 7.3 us."}
+- {device: D1, quantity: T1, value: 27.6, unit: us, statistic: mean, labels: [q0_0], data_location: Fig. 8 panel label, notes: "Average over 5 to 6 GHz, +/- 5.8 us."}
+- {device: D1, quantity: T1, value: 25.5, unit: us, statistic: mean, labels: [q0_1], data_location: Fig. 8 panel label, notes: "Average over 5 to 6 GHz, +/- 5.8 us."}
+- {device: D1, quantity: T1, value: 21.4, unit: us, statistic: mean, labels: [q0_2], data_location: Fig. 8 panel label, notes: "Average over 5 to 6 GHz, +/- 8.5 us."}
+- {device: D1, quantity: T1, value: 26.5, unit: us, statistic: mean, labels: [q0_3], data_location: Fig. 8 panel label, notes: "Average over 5 to 6 GHz, +/- 6.8 us."}
+- {device: D1, quantity: anharmonicity, value: 240, unit: MHz, statistic: typical, data_location: p. 2 text,
+   notes: Nonlinearity eta printed as a positive 240 MHz and said to be fixed by the qubit capacitance.}
+- {device: D1, quantity: g_qq, value: 6, unit: MHz, statistic: single, data_location: p. 2 text, notes: g/2pi with the coupler at zero flux.}
+- {device: D1, quantity: g_qq, value: 45, unit: MHz, statistic: max, qualifier: '~', data_location: p. 2 text,
+   notes: "Magnitude of gmax/2pi, printed as -45 MHz (validator takes positive values only); coupling exceeds -50 MHz near half a flux quantum."}
+pending_figures:
+- {figure: Fig. 8, what: T1 against frequency 5 to 6 GHz for four qubits by swap spectroscopy}
+- {figure: Fig. 4, what: Two-qubit Pauli error for 525 fSim gates}

@@ -1,0 +1,80 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: zhao2021realization
+institution: University of Science and Technology of China (Hefei and Shanghai)
+key_variable: Distance-three surface code with repeated error correction cycles on 17 qubits of Zuchongzhi 2.1
+curation:
+  source_read: arXiv v2 PDF (sha256 90e713aa, 10 pages), digest via scripts/paperkit.py plus pdftotext of pages 1 and 8
+  source_version: arXiv:2112.13505v2
+  tier: B
+  curated_by: Claude (intake important4 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 17
+  labels: [X1, Z1, X2, Z2, Z3, X3, Z4, X4, D1, D2, D3, D4, D5, D6, D7, D8, D9]
+  notes: Seventeen qubits of the Zuchongzhi 2.1 processor (8 ancilla X1-X4 and Z1-Z4, 9 data D1-D9) used for a
+    distance-three surface code. Table S1 also lists readout F00 and F11 and single-qubit XEB errors (averages 0.110
+    percent ancilla, 0.088 percent data); Table S2 lists CZ XEB errors per pattern (averages 0.92 to 1.14 percent).
+    Fabrication is not described here (refs. 26 and 27).
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    data_location: Fig. 1, Table S1
+measurements:
+- {device: D1, quantity: readout_error, value: 4.752, unit: percent, statistic: mean, data_location: p. 2 text}
+- {device: D1, quantity: f01, value: 5.005, unit: GHz, statistic: mean, labels: [X1, Z1, X2, Z2, Z3, X3, Z4, X4], data_location: Table S1,
+   notes: "Printed average over the 8 ancilla qubits. Idle frequency."}
+- {device: D1, quantity: f01, value: 4.795, unit: GHz, statistic: mean, labels: [D1, D2, D3, D4, D5, D6, D7, D8, D9], data_location: Table S1,
+   notes: "Printed average over the 9 data qubits. Idle frequency."}
+- {device: D1, quantity: f_readout, value: 6.380, unit: GHz, statistic: mean, labels: [X1, Z1, X2, Z2, Z3, X3, Z4, X4], data_location: Table S1,
+   notes: "Printed average over the 8 ancilla qubits. Readout drive frequency."}
+- {device: D1, quantity: f_readout, value: 6.433, unit: GHz, statistic: mean, labels: [D1, D2, D3, D4, D5, D6, D7, D8, D9], data_location: Table S1,
+   notes: "Printed average over the 9 data qubits. Readout drive frequency."}
+- {device: D1, quantity: anharmonicity, value: -244, unit: MHz, statistic: mean, labels: [X1, Z1, X2, Z2, Z3, X3, Z4, X4], data_location: Table S1,
+   notes: "Printed average over the 8 ancilla qubits. Printed with negative sign."}
+- {device: D1, quantity: anharmonicity, value: -248, unit: MHz, statistic: mean, labels: [D1, D2, D3, D4, D5, D6, D7, D8, D9], data_location: Table S1,
+   notes: "Printed average over the 9 data qubits. Printed with negative sign."}
+- {device: D1, quantity: T1, value: 23.5, unit: us, statistic: mean, labels: [X1, Z1, X2, Z2, Z3, X3, Z4, X4], data_location: Table S1,
+   notes: "Printed average over the 8 ancilla qubits. At idle frequency."}
+- {device: D1, quantity: T1, value: 28.4, unit: us, statistic: mean, labels: [D1, D2, D3, D4, D5, D6, D7, D8, D9], data_location: Table S1,
+   notes: "Printed average over the 9 data qubits. At idle frequency."}
+- {device: D1, quantity: T2E, value: 6.9, unit: us, statistic: mean, labels: [X1, Z1, X2, Z2, Z3, X3, Z4, X4], data_location: Table S1,
+   notes: "Printed average over the 8 ancilla qubits. Echo, at idle frequency."}
+- {device: D1, quantity: T2E, value: 5.3, unit: us, statistic: mean, labels: [D1, D2, D3, D4, D5, D6, D7, D8, D9], data_location: Table S1,
+   notes: "Printed average over the 9 data qubits. Echo, at idle frequency."}
+- {device: D1, quantity: T2R, value: 4.3, unit: us, statistic: mean, labels: [X1, Z1, X2, Z2, Z3, X3, Z4, X4], data_location: Table S1,
+   notes: "Printed average over the 8 ancilla qubits. Ramsey T2*, at idle frequency."}
+- {device: D1, quantity: T2R, value: 2.9, unit: us, statistic: mean, labels: [D1, D2, D3, D4, D5, D6, D7, D8, D9], data_location: Table S1,
+   notes: "Printed average over the 9 data qubits. Ramsey T2*, at idle frequency."}
+- {device: D1, quantity: kappa, value: 1.05, unit: MHz, statistic: mean, labels: [X1, Z1, X2, Z2, Z3, X3, Z4, X4], data_location: Table S1,
+   notes: "Printed average over the 8 ancilla qubits. Readout linewidth kappa/2pi."}
+- {device: D1, quantity: kappa, value: 0.76, unit: MHz, statistic: mean, labels: [D1, D2, D3, D4, D5, D6, D7, D8, D9], data_location: Table S1,
+   notes: "Printed average over the 9 data qubits. Readout linewidth kappa/2pi."}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table,
+   data_location: Table S1, notes: "Idle frequency.",
+   points: [[X1, 4.876], [Z1, 5.060], [X2, 4.949], [Z2, 5.115], [Z3, 4.950], [X3, 4.907], [Z4, 5.017], [X4, 5.168], [D1, 4.852], [D2, 4.782], [D3, 4.744], [D4, 4.780], [D5, 4.824], [D6, 4.726], [D7, 4.827], [D8, 4.789], [D9, 4.831]]}
+- {id: S2, device: D1, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], method: table,
+   data_location: Table S1, notes: "Readout drive frequency.",
+   points: [[X1, 6.352], [Z1, 6.467], [X2, 6.412], [Z2, 6.352], [Z3, 6.410], [X3, 6.347], [Z4, 6.288], [X4, 6.409], [D1, 6.382], [D2, 6.437], [D3, 6.491], [D4, 6.380], [D5, 6.435], [D6, 6.488], [D7, 6.374], [D8, 6.428], [D9, 6.481]]}
+- {id: S3, device: D1, kind: per_device, quantity: anharmonicity, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S1, notes: "Printed with negative sign.",
+   points: [[X1, -248], [Z1, -242], [X2, -242], [Z2, -236], [Z3, -243], [X3, -244], [Z4, -248], [X4, -248], [D1, -246], [D2, -247], [D3, -249], [D4, -246], [D5, -247], [D6, -249], [D7, -248], [D8, -246], [D9, -252]]}
+- {id: S4, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: table,
+   data_location: Table S1, notes: "At idle frequency.",
+   points: [[X1, 30.3], [Z1, 18.5], [X2, 26.9], [Z2, 26.2], [Z3, 20.9], [X3, 22.3], [Z4, 22.1], [X4, 21.1], [D1, 35.9], [D2, 35.8], [D3, 26.6], [D4, 22.0], [D5, 30.2], [D6, 31.4], [D7, 24.5], [D8, 27.8], [D9, 21.5]]}
+- {id: S5, device: D1, kind: per_device, quantity: T2E, unit: us, columns: [label, value], method: table,
+   data_location: Table S1, notes: "Echo, at idle frequency.",
+   points: [[X1, 7.1], [Z1, 5.9], [X2, 8.6], [Z2, 9.8], [Z3, 9.9], [X3, 5.7], [Z4, 4.7], [X4, 3.2], [D1, 4.9], [D2, 4.5], [D3, 3.8], [D4, 6.3], [D5, 8.4], [D6, 3.6], [D7, 4.1], [D8, 4.9], [D9, 7.0]]}
+- {id: S6, device: D1, kind: per_device, quantity: T2R, unit: us, columns: [label, value], method: table,
+   data_location: Table S1, notes: "Ramsey T2*, at idle frequency.",
+   points: [[X1, 3.4], [Z1, 3.3], [X2, 5.7], [Z2, 5.4], [Z3, 6.3], [X3, 4.7], [Z4, 4.3], [X4, 1.3], [D1, 2.1], [D2, 1.8], [D3, 2.6], [D4, 3.2], [D5, 6.2], [D6, 1.6], [D7, 1.3], [D8, 2.2], [D9, 5.2]]}
+- {id: S7, device: D1, kind: per_device, quantity: kappa, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S1, notes: "Readout linewidth kappa/2pi.",
+   points: [[X1, 1.11], [Z1, 0.47], [X2, 1.08], [Z2, 1.53], [Z3, 1.87], [X3, 0.85], [Z4, 0.51], [X4, 0.96], [D1, 0.99], [D2, 1.16], [D3, 0.33], [D4, 0.96], [D5, 0.47], [D6, 0.36], [D7, 1.22], [D8, 0.77], [D9, 0.59]]}
+pending_figures:
+- {figure: Fig. 2a, what: Integrated histograms of 1Q and 2Q XEB errors and readout error}
+- {figure: Fig. 5, what: Logical state fidelity against error correction cycles}

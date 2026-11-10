@@ -1,0 +1,67 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: degraaf2020two
+institution: National Physical Laboratory (UK), with Sorbonne Universite, University of Wisconsin-Madison, Google and Chalmers University of Technology
+key_variable: Spectral and temporal TLS maps in tunable NbN resonators, thermal cycling to about 300 mK and magnetic field
+curation:
+  source_read: arXiv v1 PDF (sha256 a78bca40, 25 pages), digest via scripts/paperkit.py plus supplement pages 12, 13, 23 to 25 text
+  source_version: arXiv:2004.02485v1
+  tier: B
+  curated_by: Claude (intake important4 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbN
+  substrate: sapphire
+  notes: Kinetic-inductance current-tunable NbN resonators (3 to 7 GHz, design of the group's earlier work, several
+    lengths), used to map individual TLS against frequency and time. The authors identify a coherent TLS subset (linewidths
+    down to about 70 kHz, set by the resonator linewidth) that reconfigures after visits near 300 mK, attributed to
+    quasiparticles trapped in gap fluctuations. One strongly coupled TLS has g0 about 270 kHz and damping about 200 kHz.
+    Surface density of weakly coupled TLS about 50 per GHz per um2. Film Tc 14.2 K. A second sample set used a 17 nm film.
+    Qi stays above 1e5 above 1 T.
+  resonator:
+    kind: other
+    details: Current-tunable kinetic-inductance resonator, resonator film thinned to 50 nm, ground plane thicker.
+    data_location: Supplement, Device design and fabrication
+  fabrication:
+    data_location: Supplement, Device design and fabrication
+    substrate: {material: sapphire, details: "2 inch wafer, heated during deposition"}
+    base_film: {material: NbN, deposition: sputter, thickness_nm: 140}
+    patterning: {details: "Electron beam lithography and Ar/Cl2 reactive ion etch, Au bond pads, resonator thinned to 50 nm in the same plasma"}
+    post_treatment: {details: "Resist removed in 1165 remover, isopropanol and water rinse, soft O2 plasma"}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 10
+  data_location: Supplement, Measurement setup, Fig. S2
+  details: Wiring shown only schematically. Some magnet-bore runs used lighter filtering and shielding, and isolators then
+    sat at the 800 mK stage.
+  lines:
+  - role: input
+    label: Microwave lines
+    parts:
+    - {stage: mxc, part: ir_filter, details: Home-made eccosorb filters}
+    - {stage: mxc, part: bandpass_filter, details: Commercial band-pass or low-pass filters as appropriate}
+  - role: output
+    label: Readout
+    parts:
+    - {stage: not_stated, part: isolator}
+  - role: other
+    label: Tuning current
+    parts:
+    - {stage: not_stated, part: lowpass_filter, details: Unattenuated low-pass filtered coax}
+    - {stage: 4K, part: attenuator, details: Current returns to 4 K and is dissipated in an attenuator with a 50 Ohm load}
+measurements:
+- {device: D1, quantity: tan_delta, value: 0.7e-5, unit: '1', statistic: typical, uncertainty: 0.1e-5, data_location: p4 and Supplement Fig. S3,
+   notes: "Printed as F tan delta from the temperature-dependent frequency shift, the same for all resonators over three cooldowns."}
+- {device: D1, quantity: Q_TLS0, value: 1.0e+5, unit: '1', statistic: single, data_location: Supplement p24,
+   notes: Stated measured single-photon total TLS quality factor used to estimate the TLS density.}
+- {device: D1, quantity: Qi, value: 1.0e+5, unit: '1', statistic: bound, qualifier: '>', data_location: Supplement p25,
+   notes: Retained above 1 T in-plane field.}
+pending_figures:
+- {figure: Fig. 2, what: Qi fluctuation maps against frequency and time before and after a 300 mK visit}
+- {figure: Fig. 3a, what: Histogram of TLS linewidths at 10 mK}
+- {figure: Fig. S3, what: Frequency shift against temperature and fitted loss tangents for three cooldowns}
+- {figure: Fig. S5, what: Loss rate of individual TLS against gate voltage and power}

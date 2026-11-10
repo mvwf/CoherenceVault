@@ -1,0 +1,67 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+# Prefilled by scripts/intake_prep.py: check the version line, then fill devices and measurements from digest.md.
+citekey: paik2009reducing
+institution: Laboratory for Physical Sciences, College Park
+key_variable: Stoichiometry (N2/SiH4 gas ratio) of ICP-CVD a-SiNx:H used as parallel-plate capacitor dielectric
+curation:
+  source_read: arXiv v3 PDF (sha256 37cce6c2, 8 pages), digest via scripts/paperkit.py plus p2 Table I and p4 text
+  source_version: arXiv:0908.2948v3
+  tier: B
+  curated_by: Claude (intake important4 batch 3)
+  curated_date: '2026-11-10'
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 5
+  labels: [A, B, C, D, E]
+  freq_GHz_min: 4.970
+  freq_GHz_max: 5.350
+  notes: One lumped LC notch resonator per a-SiNx:H film (A to C Si-rich, D and E N-rich), each a meandering Al inductor
+    in parallel with an 80 um by 80 um parallel-plate capacitor with a 250 nm a-SiNx:H dielectric, coupled to a CPW
+    feedline. Loss tangents come from a two-level-system fit of the power dependence at 30 mK. The paper attributes
+    the Si-rich floor partly to the Al native oxide (its own estimate, not stored). Table I also lists Vc and the
+    exponent Delta per film.
+  resonator:
+    kind: lumped_lc
+    lumped_capacitor: parallel_plate
+    lumped_inductor: meander
+    port: hanger
+    data_location: p. 4 and Fig. 2a
+  fabrication:
+    data_location: p. 3 to 4
+    substrate: {material: sapphire}
+    base_film: {material: Al}
+    notes: a-SiNx:H by ICP-CVD (Oxford Plasmalab 100) from N2 and SiH4 at 300 C, 5 mTorr, 500 W ICP, about 4 W rf;
+      gas ratio 1 to 1.21 sets the stoichiometry. Capacitor dielectric 250 nm thick.
+measurements:
+- {device: D1, quantity: tan_delta, value: 2.5e-5, unit: '1', statistic: single, labels: [A], data_location: Table I, conditions: {temperature_mK: 30}, notes: TLS-fit tan delta_0 of film A (Si rich).}
+- {device: D1, quantity: tan_delta, value: 2.5e-5, unit: '1', statistic: single, labels: [B], data_location: Table I, conditions: {temperature_mK: 30}}
+- {device: D1, quantity: tan_delta, value: 2.5e-5, unit: '1', statistic: single, labels: [C], data_location: Table I, conditions: {temperature_mK: 30}}
+- {device: D1, quantity: tan_delta, value: 5.0e-4, unit: '1', statistic: single, labels: [D], data_location: Table I, conditions: {temperature_mK: 30}, notes: N rich film.}
+- {device: D1, quantity: tan_delta, value: 1.2e-3, unit: '1', statistic: single, labels: [E], data_location: Table I, conditions: {temperature_mK: 30}, notes: N rich film.}
+- {device: D1, quantity: Qc, value: 2.0e+4, unit: '1', statistic: typical, qualifier: '~', data_location: p. 4, notes: Coupling Q stated for all resonators.}
+- {device: D1, quantity: f_res, value: 4.970, unit: GHz, statistic: single, labels: [A], data_location: Table I}
+- {device: D1, quantity: f_res, value: 5.350, unit: GHz, statistic: single, labels: [E], data_location: Table I}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+   data_location: Table I, points: [[A, 2.5e-5], [B, 2.5e-5], [C, 2.5e-5], [D, 5.0e-4], [E, 1.2e-3]]}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 30
+  data_location: p. 4
+  details: Notch transmission through the CPW feedline; synthesizer locked to a spectrum analyzer.
+  lines:
+  - role: input
+    parts:
+    - {stage: still, part: attenuator, dB: 20, details: 1 K stage}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    parts:
+    - {stage: still, part: circulator, details: 1 K stage, model: PAMTech}
+    - {stage: 4K, part: hemt, model: Caltech 4-12 GHz}
+pending_figures:
+- {figure: Fig. 2b, what: Loss tangent against rms resonator voltage for films A to E with TLS fits}

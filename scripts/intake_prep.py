@@ -70,13 +70,44 @@ pending_figures: []
 """
 
 
+def openalex_arxiv(doi):
+    """arXiv ID that OpenAlex lists among the locations of a DOI's work, or "" (no contact details are sent)."""
+    import json, urllib.request
+    try:
+        req = urllib.request.Request(f"https://api.openalex.org/works/doi:{doi}?select=locations",
+                                     headers={"User-Agent": "citation-graph-script/1.0"})
+        locs = json.load(urllib.request.urlopen(req, timeout=60)).get("locations") or []
+    except Exception:
+        return ""
+    for l in locs:
+        for u in (l.get("landing_page_url") or "", l.get("pdf_url") or ""):
+            m = re.search(r"arxiv\.org/(?:abs|pdf)/([\w./-]+?)(?:v\d+)?(?:\.pdf)?$", u)
+            if m:
+                return m.group(1)
+    return ""
+
+
+def add_eprint(key, arx):
+    """Record an arXiv ID found for a DOI-only candidate in bib/candidates.bib, as `eprint` + `archivePrefix`."""
+    p = "bib/candidates.bib"
+    t = open(p, encoding="utf-8").read()
+    m = re.search(r"@\w+\{" + re.escape(key) + r",\n", t)
+    if m and not re.search(r"\beprint\s*=", t[m.end():t.find("\n@", m.end()) if "\n@" in t[m.end():] else len(t)]):
+        t = t[:m.end()] + f"  eprint              = {{{arx}}},\n  archivePrefix       = {{arXiv}},\n" + t[m.end():]
+        open(p, "w", encoding="utf-8").write(t)
+
+
 def prep(key, ident, lab, note, worker, out, bib):
     d = os.path.join(out, key)
-    os.makedirs(d, exist_ok=True)
     e = bib.get(key, {})
     arx = e.get("eprint") or (ident if re.match(r"^\d{4}\.\d{4,5}|^[a-z-]+/\d{7}", ident) else "")
-    if not arx:
+    if not arx and e.get("doi"):
+        arx = openalex_arxiv(e["doi"])        # many published papers list their arXiv copy in OpenAlex
+        if arx:
+            add_eprint(key, arx)
+    if not arx:                                # no folder, so a worker never mistakes it for a prepared paper
         return f"{key}\tNO ARXIV ID (DOI only: {e.get('doi') or ident}); check for an open version by hand"
+    os.makedirs(d, exist_ok=True)
     pdf = os.path.join(d, "paper.pdf")
     if not os.path.exists(pdf):
         cache = os.path.join(out, "_pdf")
@@ -157,6 +188,8 @@ def main():
         worker, rows = batch_keys(o.batch)
         worker = o.worker or worker
     else:
+        if not o.worker:
+            sys.exit("--keys needs --worker (the name the log rows will carry)")
         worker, rows = o.worker, [(k, "", "", "to do") for k in o.keys.split(",")]
     for k, ident, lab, st in rows:
         note = (re.search(r"`pi_lab: ([^`]+)`", st) or [None, ""])[1]

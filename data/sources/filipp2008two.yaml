@@ -1,0 +1,51 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: filipp2008two
+institution: ETH Zurich, with University of Waterloo and Universite de Sherbrooke
+key_variable: Two-qubit state tomography from a joint dispersive readout through one resonator
+curation:
+  source_read: arXiv v1 PDF (sha256 afc43427, 4 pages), digest via scripts/paperkit.py plus paperkit grep and the page 1 header
+  source_version: arXiv:0812.2485v1
+  tier: B
+  curated_by: Claude (intake important4 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 2
+  labels: [Q1, Q2]
+  notes: Two split-junction transmons capacitively coupled to one CPW resonator (6.442 GHz) in transmission, flux-tuned
+    by external fluxes and driven through separate capacitively coupled lines. The only coherence figure is the qubit
+    decay rate gamma1/2pi of about 0.25 MHz (p. 1), kept here as text because storing it as Gamma1 would need a
+    2pi conversion. Materials and fabrication are not described.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: dedicated
+    qubits_per_resonator: 2
+    data_location: Fig. 1 and p. 1
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  data_location: Fig. 1 caption
+  details: Resonator at about 20 mK; homodyne detection at room temperature. No attenuation or amplifier chain given.
+  lines:
+  - role: output
+    label: Output
+    parts:
+    - {stage: room_temperature, part: other, details: Homodyne detection}
+measurements:
+- {device: D1, quantity: kappa, value: 1.65, unit: MHz, statistic: single, qualifier: '~', data_location: p. 1 text, notes: kappa/2pi.}
+- {device: D1, quantity: g_qr, value: 133, unit: MHz, statistic: single, qualifier: '~', labels: [Q1, Q2], data_location: p. 1 text, notes: g/2pi stated as similar for both qubits.}
+- {device: D1, quantity: f_readout, value: 6.442, unit: GHz, statistic: single, data_location: p. 3 text}
+- {device: D1, quantity: f01, value: 4.5, unit: GHz, statistic: single, labels: [Q1], data_location: p. 3 text, notes: Operating point for tomography.}
+- {device: D1, quantity: f01, value: 4.85, unit: GHz, statistic: single, labels: [Q2], data_location: p. 3 text, notes: Operating point for tomography.}
+- {device: D1, quantity: chi, value: -1, unit: MHz, statistic: single, labels: [Q1], data_location: p. 3 text, notes: Cavity pull at the operating point.}
+- {device: D1, quantity: chi, value: -1.5, unit: MHz, statistic: single, labels: [Q2], data_location: p. 3 text, notes: Cavity pull at the operating point.}
+pending_figures: []

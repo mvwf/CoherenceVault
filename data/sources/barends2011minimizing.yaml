@@ -55,12 +55,10 @@ devices:
   - {label: can_removed, attributes: {packaging: light-tight stage with the outer can removed}}
   - {label: light_tight, attributes: {packaging: box-in-a-box light-tight stage with black-coated outer can and coax filters}}
 measurements:
-- {device: D1, quantity: Qi_HP, value: 1.0e+5, unit: '1', statistic: typical, qualifier: '~', labels: [plain_box], data_location: Abstract,
-    p. 1-2 and Fig. 1, conditions: {temperature_mK: 50}, notes: Low-temperature plateau of the internal Q in the plain sample box.}
-- {device: D1, quantity: Qi_HP, value: 2.0e+6, unit: '1', statistic: typical, labels: [light_tight], data_location: p. 2, p. 3 and Fig. 1,
-    conditions: {temperature_mK: 50}, notes: Internal Q of the same resonators in the light-tight stage, insensitive to the cryostat temperature.}
-- {device: D2, quantity: T1, value: 450, unit: ns, statistic: single, labels: [light_tight], data_location: p. 3, notes: With filters and
-    black outer can, no rise of the relaxation rate as the 4 K stage is warmed (Fig. 4).}
+- {device: D1, quantity: Qi_HP, value: 1.0e+5, unit: '1', statistic: typical, qualifier: '~', labels: [plain_box], data_location: "Abstract, p. 1-2 and Fig. 1", conditions: {temperature_mK: 50}, notes: Low-temperature plateau of the internal Q in the plain sample box.}
+- {device: D1, quantity: Qi_HP, value: 2.0e+6, unit: '1', statistic: typical, labels: [light_tight], data_location: "p. 2, p. 3 and Fig. 1",
+    conditions: {temperature_mK: 50}, notes: "Internal Q of the same resonators in the light-tight stage, insensitive to the cryostat temperature."}
+- {device: D2, quantity: T1, value: 450, unit: ns, statistic: single, labels: [light_tight], data_location: p. 3, notes: "With filters and black outer can, no rise of the relaxation rate as the 4 K stage is warmed (Fig. 4)."}
 - {device: D2, quantity: T1, value: 120, unit: ns, statistic: single, labels: [can_removed], data_location: Abstract and p. 3-4}
 setups:
 - id: W1

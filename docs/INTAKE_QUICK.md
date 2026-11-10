@@ -74,7 +74,7 @@ pending_figures:
 - {figure: Fig. 4, what: T1 against flux for Q2}
 ```
 
-Exponents need a decimal point and a sign (`1.2e+6`). No colon inside a plain YAML value: quote it or reword.
+Exponents need a decimal point and a sign (`1.2e+6`). No colon inside a plain YAML value, and no comma inside a value in a `{...}` entry (YAML ends the value at the comma): quote such values in double quotes. validate.py reports the leftover text as unknown keys.
 
 ## Habits that save tokens
 

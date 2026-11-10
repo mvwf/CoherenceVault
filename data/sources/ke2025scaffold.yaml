@@ -97,7 +97,7 @@ devices:
   fabrication: *fab
 measurements:
 - {device: D1, quantity: T1, value: 2, unit: us, statistic: best, labels: [Q0], data_location: Table I}
-- {device: D1, quantity: T1, value: 57, unit: us, statistic: best, labels: [Q1], data_location: Table I, Abstract and Fig. 5a, conditions: {
+- {device: D1, quantity: T1, value: 57, unit: us, statistic: best, labels: [Q1], data_location: "Table I, Abstract and Fig. 5a", conditions: {
     temperature_mK: 10}}
 - {device: D1, quantity: T1, value: 40, unit: us, statistic: best, labels: [Q2], data_location: Table I}
 - {device: D1, quantity: T2R, value: 21.2, unit: us, statistic: single, labels: [Q1], data_location: Fig. 5b caption}
@@ -106,7 +106,7 @@ measurements:
     conditions: {photon_number: 1}, notes: 20 um centre width (12 um gap) resonator after PVD SiO2 deposition and vapor-HF removal.}
 - {device: D3, quantity: Ic, value: 17.1, unit: nA, statistic: single, data_location: Section II.B and Fig. 2e, conditions: {temperature_mK: 100}}
 - {device: D3, quantity: Rn, value: 6.1, unit: Ohm, statistic: single, data_location: Section II.B and Fig. 2e, conditions: {temperature_mK: 100},
-    notes: From a linear fit above 0.5 mV of the low-temperature I-V, as stated.}
+    notes: "From a linear fit above 0.5 mV of the low-temperature I-V, as stated."}
 - {device: D3, quantity: gap_voltage, value: 0.38, unit: mV, statistic: single, data_location: Section II.B and Fig. 2e, notes: Stated as 2 Delta.}
 series:
 - id: S1
@@ -206,5 +206,5 @@ setups:
 pending_figures:
 - {figure: Fig. 3, what: Qi against photon number for 2 to 20 um resonators before and after the SiO2 scaffold step}
 - {figure: Fig. 5a, what: T1 decays of Q0 and Q1}
-- {figure: Fig. 2d, what: ECDF of room-temperature junction resistance for 300, 325 and 350 nm vias}
+- {figure: Fig. 2d, what: "ECDF of room-temperature junction resistance for 300, 325 and 350 nm vias"}
 - {figure: Supplement Fig. S6, what: Time-dependent T1 swap spectroscopy of Q2 over 7 hours}

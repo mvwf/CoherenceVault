@@ -103,7 +103,7 @@ measurements:
 - {device: D2, quantity: Qi_SP, value: 8.0e+5, unit: '1', statistic: typical, qualifier: '~', data_location: p. 1-2, conditions: {photon_number: 1},
     notes: Typical single-photon Qi of e-beam-film resonators.}
 - {device: D1, quantity: Qi_HP, value: 1.86e+7, unit: '1', statistic: single, uncertainty: 2.58e+5, data_location: Supplement Fig. S1 text,
-    notes: Example high-power fit of an MBE resonator with holes, said to be representative of Fig. S2.}
+    notes: "Example high-power fit of an MBE resonator with holes, said to be representative of Fig. S2."}
 series:
 - id: S1
   device: D1
@@ -179,7 +179,7 @@ setups:
     - {stage: room_temperature, part: attenuator, dB: 3}
     - {stage: room_temperature, part: amplifier, gain_dB: 50}
 pending_figures:
-- {figure: Fig. 2a,b, what: Loss and fractional frequency shift against cooling field for MBE resonators by hole spacing}
+- {figure: "Fig. 2a,b", what: Loss and fractional frequency shift against cooling field for MBE resonators by hole spacing}
 - {figure: Fig. 2c, what: Qi against photon number for MBE resonators with TLS model fits}
 - {figure: Fig. 2d-g, what: Mean TLS and power-independent quality factors against hole spacing for both films}
 - {figure: Supplement Fig. S2, what: Loss against cooling field from 1.4 to 6.4 uT for 11 resonators with holes}

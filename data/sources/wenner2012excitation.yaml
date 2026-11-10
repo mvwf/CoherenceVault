@@ -42,11 +42,9 @@ devices:
       details: Multi-layer process with optical lithography (the paper does not say contact or stepper). The qubit is
         shunted by a 1 pF parallel-plate capacitor with a hydrogenated amorphous silicon dielectric.
 measurements:
-- {device: D1, quantity: P_excited, value: 3, unit: percent, statistic: min, labels: [1-triangles], data_location: Table S1, notes: Pe0
-    without injection, stated as a 3 to 4 percent range across data points.}
+- {device: D1, quantity: P_excited, value: 3, unit: percent, statistic: min, labels: [1-triangles], data_location: Table S1, notes: "Pe0 without injection, stated as a 3 to 4 percent range across data points."}
 - {device: D1, quantity: P_excited, value: 4, unit: percent, statistic: max, labels: [1-triangles], data_location: Table S1}
-- {device: D1, quantity: P_excited, value: 1, unit: percent, statistic: min, labels: [1-circles], data_location: Table S1, notes: Pe0
-    without injection, stated as a 1 to 9 percent range across data points.}
+- {device: D1, quantity: P_excited, value: 1, unit: percent, statistic: min, labels: [1-circles], data_location: Table S1, notes: "Pe0 without injection, stated as a 1 to 9 percent range across data points."}
 - {device: D1, quantity: P_excited, value: 9, unit: percent, statistic: max, labels: [1-circles], data_location: Table S1}
 series:
 - id: S1

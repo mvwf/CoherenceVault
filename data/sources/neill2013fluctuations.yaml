@@ -52,11 +52,10 @@ devices:
       wirebonded: true
 measurements:
 - {device: D1, quantity: Qi_LP, value: 250000, unit: '1', statistic: single, labels: [a], data_location: Fig. 4 caption,
-    notes: Low-power internal Q (Qi,0) of the Fig. 4a resonator.}
+    notes: "Low-power internal Q (Qi,0) of the Fig. 4a resonator."}
 - {device: D1, quantity: Qi_LP, value: 725000, unit: '1', statistic: single, labels: [b], data_location: Fig. 4 caption,
-    notes: Low-power internal Q (Qi,0) of the Fig. 4b resonator, which shows about ten times lower fluctuation variance.}
-- {device: D1, quantity: tan_delta, value: 1.1e-3, unit: '1', statistic: fit_parameter, data_location: p. 4, notes: Intrinsic TLS
-    loss tangent of an assumed 3 nm, permittivity 10 interface layer, from matching a finite-element simulation to the Fig. 4a data.}
+    notes: "Low-power internal Q (Qi,0) of the Fig. 4b resonator, which shows about ten times lower fluctuation variance."}
+- {device: D1, quantity: tan_delta, value: 1.1e-3, unit: '1', statistic: fit_parameter, data_location: p. 4, notes: "Intrinsic TLS loss tangent of an assumed 3 nm, permittivity 10 interface layer, from matching a finite-element simulation to the Fig. 4a data."}
 pending_figures:
 - {figure: Fig. 3, what: Power spectral densities of the loss and frequency fluctuations at 7500 photons}
-- {figure: Fig. 4, what: Loss squared and fluctuation variances against photon number for two resonators, with simulation}
+- {figure: Fig. 4, what: "Loss squared and fluctuation variances against photon number for two resonators, with simulation"}

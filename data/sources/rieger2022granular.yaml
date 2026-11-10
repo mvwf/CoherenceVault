@@ -99,32 +99,32 @@ measurements:
 - {device: D1, quantity: T2E, value: 9, unit: us, statistic: mean, data_location: Abstract,
    conditions: {flux_Phi0: 0.5}, notes: Average Hahn echo time stated in the abstract.}
 - {device: D1, quantity: T1, value: 14, unit: us, statistic: mean, labels: [cd4], data_location: Appendix G,
-   notes: Average over the flux sweep from 0.48 to 0.52 flux quanta (Fig. 3c), where T1 is flat. Each point there is the mean of 5 sweeps.}
-- {device: D1, quantity: T1, value: 9.8, unit: us, statistic: single, labels: [cd4], data_location: Appendix H, Fig. 12,
+   notes: "Average over the flux sweep from 0.48 to 0.52 flux quanta (Fig. 3c), where T1 is flat. Each point there is the mean of 5 sweeps."}
+- {device: D1, quantity: T1, value: 9.8, unit: us, statistic: single, labels: [cd4], data_location: "Appendix H, Fig. 12",
    conditions: {flux_Phi0: 0.5, photon_number: 10}, notes: 'From quantum-jump dwell times under continuous readout (about 10 photons), combining a decay time of 9.9 us and an excitation time of 1.1 ms. Close to the free decay value.'}
 - {device: D1, quantity: T2R, value: 1, unit: us, statistic: min, labels: [cd4], data_location: Fig. 3d caption,
    conditions: {flux_Phi0: 0.5}, notes: 'Low end of the fitted T2* range from two-frequency fits of beating Ramsey fringes.'}
 - {device: D1, quantity: T2R, value: 10, unit: us, statistic: max, labels: [cd4], data_location: Fig. 3d caption,
    conditions: {flux_Phi0: 0.5}, notes: High end of the fitted T2* range.}
-- {device: D1, quantity: T1, value: 11.9, unit: us, statistic: single, data_location: Appendix F, Fig. 9a,
+- {device: D1, quantity: T1, value: 11.9, unit: us, statistic: single, data_location: "Appendix F, Fig. 9a",
    conditions: {flux_Phi0: 0}, notes: Zero flux. The cooldown is not stated.}
-- {device: D1, quantity: T2E, value: 5.2, unit: us, statistic: single, data_location: Appendix F, Fig. 9b,
-   conditions: {flux_Phi0: 0}, notes: Zero flux, about half the half-flux echo time.}
-- {device: D1, quantity: T2R, value: 1.4, unit: us, statistic: single, data_location: Appendix F, Fig. 9c,
-   conditions: {flux_Phi0: 0}, notes: Zero flux Ramsey with 2 MHz detuning, no beating.}
-- {device: D1, quantity: EJ, value: 23.4, unit: GHz, statistic: fit_parameter, labels: [cd4], data_location: Main text p. 2, Fig. 2 caption,
+- {device: D1, quantity: T2E, value: 5.2, unit: us, statistic: single, data_location: "Appendix F, Fig. 9b",
+   conditions: {flux_Phi0: 0}, notes: "Zero flux, about half the half-flux echo time."}
+- {device: D1, quantity: T2R, value: 1.4, unit: us, statistic: single, data_location: "Appendix F, Fig. 9c",
+   conditions: {flux_Phi0: 0}, notes: "Zero flux Ramsey with 2 MHz detuning, no beating."}
+- {device: D1, quantity: EJ, value: 23.4, unit: GHz, statistic: fit_parameter, labels: [cd4], data_location: "Main text p. 2, Fig. 2 caption",
    notes: Effective EJ/h of the nano-junction from a joint fit of the g-e and g-f transitions.}
-- {device: D1, quantity: C_sigma, value: 1.26, unit: fF, statistic: fit_parameter, labels: [cd4], data_location: Main text p. 2, Fig. 2 caption,
+- {device: D1, quantity: C_sigma, value: 1.26, unit: fF, statistic: fit_parameter, labels: [cd4], data_location: "Main text p. 2, Fig. 2 caption",
    notes: Fitted total capacitance across the junction (Cq plus CJ).}
 - {device: D1, quantity: EC, value: 15, unit: GHz, statistic: fit_parameter, labels: [cd4], data_location: Fig. 2 caption,
    notes: Total charging energy EC_Sigma/h corresponding to the fitted C_sigma.}
-- {device: D1, quantity: two_chi, value: -1.72, unit: MHz, statistic: single, labels: [cd4], data_location: Appendix D, Fig. 7; Fig. 2c caption,
+- {device: D1, quantity: two_chi, value: -1.72, unit: MHz, statistic: single, labels: [cd4], data_location: "Appendix D, Fig. 7; Fig. 2c caption",
    conditions: {flux_Phi0: 0.5}, notes: 'Separation of the dressed resonator responses for qubit g and e, which the paper calls chi (rounded to -1.7 MHz in Fig. 2c). Stored as two_chi because it is the full g-e shift.'}
-- {device: D1, quantity: kappa, value: 1.00, unit: MHz, statistic: single, labels: [cd4], data_location: Appendix D, Fig. 7 caption,
+- {device: D1, quantity: kappa, value: 1.00, unit: MHz, statistic: single, labels: [cd4], data_location: "Appendix D, Fig. 7 caption",
    notes: Resonator linewidth kappa/2pi from the same phase-response fits.}
 - {device: D1, quantity: f_readout, value: 7.4086, unit: GHz, statistic: single, labels: [cd4], data_location: Fig. 2c caption,
    conditions: {flux_Phi0: 0.5}, notes: Readout frequency used at half flux (green marker of Fig. 2a). In an earlier cooldown the resonance was 2.5 MHz higher (Fig. 5).}
-- {device: D1, quantity: T_eff, value: 37, unit: mK, statistic: single, labels: [cd4], data_location: Fig. 2c caption, Appendix H,
+- {device: D1, quantity: T_eff, value: 37, unit: mK, statistic: single, labels: [cd4], data_location: "Fig. 2c caption, Appendix H",
    conditions: {flux_Phi0: 0.5, photon_number: 10}, notes: Effective qubit temperature from the steady-state populations in the IQ histogram.}
 - {device: D1, quantity: yield, value: 22, unit: percent, statistic: reported, n: 53, data_location: Appendix C,
    notes: Share of nano-junctions found by SEM in the working regime (connected with epsilon at most 25 nm) out of 53 imaged devices.}

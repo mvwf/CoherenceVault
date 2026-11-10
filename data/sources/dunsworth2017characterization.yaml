@@ -114,7 +114,7 @@ devices:
     patterning: {lithography: contact_optical, etch: other, details: Photolithography and a dry etch (chemistry not given).}
 measurements:
 - {device: D1, quantity: Qi_SP, value: 2.0e+6, unit: '1', statistic: min, labels: [bare], data_location: p. 2, conditions: {photon_number: 1,
-    temperature_mK: 50}, notes: Device-to-device range of low-power Qi of bare resonators, 2 to 3 million.}
+    temperature_mK: 50}, notes: "Device-to-device range of low-power Qi of bare resonators, 2 to 3 million."}
 - {device: D1, quantity: Qi_SP, value: 3.0e+6, unit: '1', statistic: max, labels: [bare], data_location: p. 2, conditions: {photon_number: 1,
     temperature_mK: 50}}
 - {device: D1, quantity: Qi_SP, value: 1.0e+6, unit: '1', statistic: typical, qualifier: '~', labels: [bandaged_4_sites], data_location: p. 3,
@@ -128,11 +128,11 @@ measurements:
 - {device: D3, quantity: Qi_SP, value: 2.0e+5, unit: '1', statistic: single, labels: [liftoff_center_trace], data_location: Supplement Fig. 3 table,
     conditions: {photon_number: 1}}
 - {device: D3, quantity: tan_delta, value: 7.0e-3, unit: '1', statistic: fit_parameter, qualifier: '~', labels: [liftoff_center_trace], data_location: p. 3
-    and Supplement Section III, notes: Intrinsic TLS loss tangent of the 3.9 nm interfacial layer from 2D simulation, permittivity 11.6, assuming all excess loss is at the substrate-metal interface.}
+    and Supplement Section III, notes: "Intrinsic TLS loss tangent of the 3.9 nm interfacial layer from 2D simulation, permittivity 11.6, assuming all excess loss is at the substrate-metal interface."}
 pending_figures:
 - {figure: Fig. 2, what: Qi against photon number for resonators with 0 to 7 lift-off sites and hooks}
 - {figure: Fig. 4c, what: Effective qubit Q (2 pi f T1) against frequency for ion-milled and bandaged Xmons}
-- {figure: Fig. 4d, what: Qi against photon number for bare, ion-milled and bandaged 4-site resonators}
+- {figure: Fig. 4d, what: "Qi against photon number for bare, ion-milled and bandaged 4-site resonators"}
 - {figure: Supplement Fig. 1, what: Low-power loss against number of electrode sites for both processes}
 - {figure: Supplement Fig. 2, what: Qubit T1 against frequency for both junction processes}
 - {figure: Supplement Fig. 3e, what: Qi against photon number of lift-off centre-trace resonators and etched witnesses}

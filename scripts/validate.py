@@ -414,6 +414,26 @@ def check_summaries(stem: str, s: dict, W) -> None:
                         f"from series {x.get('id')} ({len(vals)} points)")
 
 
+# Keys each list entry may have. A key outside these is almost always the rest of a value cut off at an unquoted
+# comma inside a {...} entry (YAML ends a plain value at the comma), so it is an error. scripts/repair_split_values.py
+# rebuilds such values from the original text.
+ENTRY_KEYS = {
+    "measurements": {"value", "unit", "statistic", "quantity", "device", "data_location", "notes", "conditions", "labels",
+                     "uncertainty", "qualifier", "source_version", "n", "status", "per_device_statistic", "sub_device"},
+    "pending_figures": {"figure", "what"},
+    "series": {"id", "device", "kind", "quantity", "unit", "method", "columns", "points", "points_file", "data_location",
+               "notes", "statistic", "conditions", "source_version", "x", "label", "digitization"},
+}
+
+
+def check_entry_keys(stem: str, s: dict, E) -> None:
+    for sec, ok in ENTRY_KEYS.items():
+        for i, x in enumerate(s.get(sec) or []):
+            extra = [str(k) for k in x if str(k) not in ok] if isinstance(x, dict) else []
+            if extra:
+                E(stem, f"{sec} {i}: unknown keys {extra[:3]}, probably a value cut at an unquoted comma; quote the value")
+
+
 def check_pending(stem: str, s: dict, E) -> None:
     for i, f in enumerate(s.get("pending_figures") or []):
         if not isinstance(f, dict) or not f.get("figure") or not f.get("what"):
@@ -560,6 +580,7 @@ def main() -> int:
         check_series(stem, s, devs, vocab, E, W)
         check_summaries(stem, s, W)
         check_pending(stem, s, E)
+        check_entry_keys(stem, s, E)
 
     for k in bibmap:
         if k not in sources:

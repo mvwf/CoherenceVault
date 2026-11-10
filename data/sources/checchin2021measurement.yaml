@@ -58,11 +58,11 @@ devices:
 measurements:
 - {device: D1, quantity: tan_delta, value: 2.7e-6, unit: '1', statistic: single, data_location: Main text p. 3 and Fig. 3,
    conditions: {temperature_mK: 74, freq_GHz: 2.6},
-   notes: Bulk loss tangent of the silicon at the lowest sample temperature, with a peak field on the sample of about 10 V/m (of order 5e9 photons in the cavity).}
+   notes: "Bulk loss tangent of the silicon at the lowest sample temperature, with a peak field on the sample of about 10 V/m (of order 5e9 photons in the cavity)."}
 - {device: D2, quantity: Qc, value: 5.8e+9, unit: '1', statistic: reported, data_location: Main text p. 2 (Eq. 1),
-   conditions: {temperature_mK: 1500}, notes: External Q of antenna 1 (input), measured in a liquid helium bath at 1.5 K.}
+   conditions: {temperature_mK: 1500}, notes: "External Q of antenna 1 (input), measured in a liquid helium bath at 1.5 K."}
 - {device: D2, quantity: Qc, value: 6.5e+11, unit: '1', statistic: reported, data_location: Main text p. 2 (Eq. 1),
-   conditions: {temperature_mK: 1500}, notes: External Q of antenna 2 (transmitted line), measured in a liquid helium bath at 1.5 K.}
+   conditions: {temperature_mK: 1500}, notes: "External Q of antenna 2 (transmitted line), measured in a liquid helium bath at 1.5 K."}
 - {device: D2, quantity: f_res, value: 2.6, unit: GHz, statistic: reported, data_location: Main text p. 1}
 setups:
 - id: W1
@@ -90,7 +90,7 @@ setups:
     - {stage: 4K, part: hemt, gain_dB: 35}
     - {stage: room_temperature, part: amplifier, gain_dB: 40}
 pending_figures:
-- {figure: Fig. 2, what: Loaded Q of the cavity with the Si sample against temperature, with the empty-cavity Q0 from Ref. 11}
+- {figure: Fig. 2, what: "Loaded Q of the cavity with the Si sample against temperature, with the empty-cavity Q0 from Ref. 11"}
 - {figure: Fig. 3, what: Si loss tangent against temperature from 74 mK to 1 K with the hopping-model fit}
-- {figure: Fig. 4, what: Si loss tangent against peak field (and photon number) at 74, 82 and 200 mK}
-- {figure: Fig. 5, what: Si loss tangent against peak field at 82 mK for several input powers, with ring-down traces}
+- {figure: Fig. 4, what: "Si loss tangent against peak field (and photon number) at 74, 82 and 200 mK"}
+- {figure: Fig. 5, what: "Si loss tangent against peak field at 82 mK for several input powers, with ring-down traces"}

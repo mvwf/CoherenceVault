@@ -104,7 +104,7 @@ measurements:
 - {device: D1, quantity: T2R, value: 115, unit: us, statistic: reported, data_location: Main text p. 2, notes: Ramsey T2* the paper quotes for this sample.}
 - {device: D1, quantity: T2R, value: 90, unit: us, statistic: min, data_location: Main text p. 2, notes: Lowest T2* over several cooldowns.}
 - {device: D1, quantity: T2R, value: 115, unit: us, statistic: max, data_location: Main text p. 2, notes: Highest T2* over several cooldowns.}
-- {device: D1, quantity: T2E, value: 154, unit: us, statistic: reported, data_location: Main text p. 2, notes: Hahn echo time, which the authors note is close to 2 T1.}
+- {device: D1, quantity: T2E, value: 154, unit: us, statistic: reported, data_location: Main text p. 2, notes: "Hahn echo time, which the authors note is close to 2 T1."}
 - {device: D1, quantity: f01, value: 4.97, unit: GHz, statistic: reported, data_location: Main text p. 2 and Supplement (Device parameters)}
 - {device: D1, quantity: EJ, value: 14.07, unit: GHz, statistic: reported, data_location: Supplement (Device parameters)}
 - {device: D1, quantity: EC, value: 0.24, unit: GHz, statistic: reported, data_location: Supplement (Device parameters)}
@@ -112,24 +112,24 @@ measurements:
 - {device: D1, quantity: C_sigma, value: 80, unit: fF, statistic: reported, data_location: Supplement (Device parameters), notes: Derived by the authors from EC.}
 - {device: D1, quantity: g_qr, value: 160, unit: MHz, statistic: reported, data_location: Main text p. 2}
 - {device: D1, quantity: f_readout, value: 10.976, unit: GHz, statistic: reported, data_location: Main text p. 2, notes: TE101 mode with the sapphire chip loaded.}
-- {device: D1, quantity: P_excited, value: 0.1, unit: percent, statistic: typical, qualifier: '~', data_location: Abstract, main text p. 3 and Fig. 3b,
-   notes: Saturation level of the excited-state population below about 35 mK, with error bars of about 0.04 percent.}
+- {device: D1, quantity: P_excited, value: 0.1, unit: percent, statistic: typical, qualifier: '~', data_location: "Abstract, main text p. 3 and Fig. 3b",
+   notes: "Saturation level of the excited-state population below about 35 mK, with error bars of about 0.04 percent."}
 - {device: D1, quantity: P_excited, value: 0.067, unit: percent, statistic: fit_parameter, data_location: Main text p. 3 and Fig. 2,
    conditions: {temperature_mK: 15}, notes: Intercept of the linear fit in the pumped-population calibration; the paper prints the 95 percent confidence bounds as 0.025 and 0.011 percent.}
 - {device: D1, quantity: P_excited, value: 0.055, unit: percent, statistic: mean, uncertainty: 0.039, data_location: Supplement (Data processing) and Table S1,
    conditions: {temperature_mK: 15}, notes: Sample mean over 3000 cycles (1.5e7 averages) with the two-point method; uncertainty is the standard error of the mean.}
 - {device: D1, quantity: T_eff, value: 35, unit: mK, statistic: reported, data_location: Abstract and main text p. 3, notes: Crossover from thermal equilibrium to the saturated population.}
 - {device: D1, quantity: x_qp, value: 2.2e-7, unit: '1', statistic: bound, qualifier: '<', data_location: Main text p. 3-4,
-   notes: Upper limit on the quasiparticle density per Cooper pair, assuming the whole residual population comes from hot quasiparticles.}
+   notes: "Upper limit on the quasiparticle density per Cooper pair, assuming the whole residual population comes from hot quasiparticles."}
 - {device: D2, quantity: P_excited, value: 0.17, unit: percent, statistic: mean, uncertainty: 0.0097, data_location: Supplement (Effective temperature of a capacitively shunted flux qubit) and Fig. S3,
-   notes: Mean over 100 samples taken over about 16 hours; uncertainty is the standard error, the sample standard deviation is 0.097 percent.}
+   notes: "Mean over 100 samples taken over about 16 hours; uncertainty is the standard error, the sample standard deviation is 0.097 percent."}
 - {device: D2, quantity: T_eff, value: 35, unit: mK, statistic: reported, uncertainty: 4, data_location: Main text p. 4 and Supplement}
 - {device: D2, quantity: f01, value: 4.7, unit: GHz, statistic: reported, data_location: Main text p. 4 and Supplement}
 - {device: D2, quantity: f_readout, value: 8.3, unit: GHz, statistic: reported, data_location: Main text p. 4 and Supplement}
 - {device: D2, quantity: g_qr, value: 100, unit: MHz, statistic: reported, data_location: Main text p. 4 and Supplement}
 - {device: D3, quantity: f_res, value: 10.976, unit: GHz, statistic: reported, data_location: Main text p. 2, notes: TE101 mode with the sapphire chip loaded.}
 - {device: D3, quantity: Qi_LP, value: 1.0e+6, unit: '1', statistic: bound, qualifier: '>', data_location: Main text p. 2 and Supplement (cavity paragraph),
-   notes: Internal Q of the loaded readout cavity, power not stated.}
+   notes: "Internal Q of the loaded readout cavity, power not stated."}
 - {device: D3, quantity: Qc, value: 1.0e+5, unit: '1', statistic: reported, data_location: Main text p. 2, notes: Net coupling Q of the two ports.}
 series:
 - id: S1
@@ -214,9 +214,9 @@ setups:
     - {stage: room_temperature, part: bandpass_filter, details: "Sapphire-loaded 3D cavity used as a narrow band-pass filter, Q about 500 at 10.98 GHz, 25 dB insertion loss"}
     - {stage: room_temperature, part: amplifier, gain_dB: 43, model: MITEQ AMF-5D-00101200-23-10P}
 pending_figures:
-- {figure: Fig. 1a, what: Readout signal against readout frequency showing the dressed cavity peaks for g, e and f}
+- {figure: Fig. 1a, what: "Readout signal against readout frequency showing the dressed cavity peaks for g, e and f"}
 - {figure: Fig. 1c, what: e-f Rabi oscillations with and without the swap pulse at 150 mK}
 - {figure: Fig. 2, what: Measured against pumped excited-state population in the calibration experiment}
-- {figure: Fig. 3a, what: Excited-state population ratio against bath temperature from 15 to 150 mK, trace fitting and two-point method}
+- {figure: Fig. 3a, what: "Excited-state population ratio against bath temperature from 15 to 150 mK, trace fitting and two-point method"}
 - {figure: Fig. S2, what: Histograms of the population estimator at 15 to 60 mK}
 - {figure: Fig. S3, what: Excited-state population of the capacitively shunted flux qubit over 16 hours and its histogram}

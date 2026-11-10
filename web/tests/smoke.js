@@ -29,6 +29,8 @@ const routes = ["#/", "#/citations", "#/citations?focus=place2020new&color=year"
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
+  // Every visit reloads the full data bundle (tens of MB), which can take over 30 s on a busy CI runner.
+  page.setDefaultNavigationTimeout(120000);
   const errors = [];
   page.on("pageerror", e => errors.push(`${page.url()}: ${e.message}`));
   for (const r of routes) {
@@ -95,6 +97,7 @@ const routes = ["#/", "#/citations", "#/citations?focus=place2020new&color=year"
   if (menu !== "fabrication fablab setups" || !/^#\/paper\/place2020new/.test(landed) || toc < 4) errors.push(`getting around: menu "${menu}", search went to ${landed}, ${toc} section links`);
   else console.log(`ok menus, search (/ → "place 2021" → ${landed}), on-this-page bar with ${toc} sections`);
   const phone = await browser.newPage({ viewport: { width: 390, height: 800 } });
+  phone.setDefaultNavigationTimeout(120000);
   phone.on("pageerror", e => errors.push(`phone ${phone.url()}: ${e.message}`));
   await phone.goto(base + "#/fabrication");
   await phone.waitForTimeout(500);
@@ -284,7 +287,7 @@ const routes = ["#/", "#/citations", "#/citations?focus=place2020new&color=year"
   if (await page.evaluate(() => document.documentElement.dataset.theme) !== "phosphor") errors.push("?theme=phosphor not applied");
   else console.log("ok ?theme= picks a theme");
   await page.goto(base + "#/sql");
-  await page.waitForFunction(() => /\d+ rows/.test(document.querySelector("main").innerText), null, { timeout: 30000 });
+  await page.waitForFunction(() => /\d+ rows/.test(document.querySelector("main").innerText), null, { timeout: 90000 });
   console.log("ok SQL returns rows");
 
   // Each synthetic trace is fitted, and the fit must land near the value it started from.

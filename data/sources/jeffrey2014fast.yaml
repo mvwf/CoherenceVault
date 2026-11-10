@@ -1,0 +1,65 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: jeffrey2014fast
+institution: University of California, Santa Barbara
+key_variable: Bandpass (Purcell) filter on a shared readout line, readout speed against qubit T1 via the kappa_r T1 product
+curation:
+  source_read: arXiv v3 PDF (sha256 c0fb565f, 9 pages), digest via scripts/paperkit.py plus paperkit grep and pages 8-9 text
+  source_version: arXiv:1401.0257v3
+  tier: B
+  curated_by: Claude (intake important batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 4
+  labels: [Q1, Q2, Q3, Q4]
+  notes: Four transmons on one chip, each with its own quarter-wave readout resonator, all resonators coupled in parallel
+    to a common bandpass filter (designed Q_F = 30). Each qubit was designed with a different resonator leakage rate
+    (kappa_r^-1 from 12 to 71 ns designed, 19 to 147 ns measured). No T1 suppression was seen down to about 800 MHz
+    detuning. The fastest qubit reached 99.8 percent separation fidelity in 140 ns. Equilibrium excited populations 5
+    to 10 percent. Materials, fabrication and fridge stages are not given; the setup figure is schematic.
+  qubit:
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    purcell_filter: true
+    purcell_filter_type: feedline_filter
+    qubits_per_resonator: 1
+    details: Qubit coupled through Cg to the voltage antinode of its quarter-wave resonator; resonators coupled through
+      C_kappa to a common bandpass filter whose output tap sits near its voltage node. JPA then HEMT on the output.
+    data_location: Fig. 1 caption, p2 and Supplement
+measurements:
+- {device: D1, quantity: T1, value: 10, unit: us, statistic: min, data_location: p3 text,
+   notes: All four qubits operated with T1 between 10 and 12 us.}
+- {device: D1, quantity: T1, value: 12, unit: us, statistic: max, data_location: p3 text}
+- {device: D1, quantity: P_excited, value: 5, unit: percent, statistic: min, data_location: p4 text,
+   notes: Equilibrium excited population 5 to 10 percent, upward rate about 1/100 us.}
+- {device: D1, quantity: P_excited, value: 10, unit: percent, statistic: max, data_location: p4 text}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[Q1, 6.835], [Q2, 6.789], [Q3, 6.848], [Q4, 6.737]]
+  method: table
+  data_location: Table I
+  notes: Measured values (in parentheses in the table); design values 6.805, 6.765, 6.735, 6.705.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  columns: [label, value]
+  points: [[Q1, 100], [Q2, 86], [Q3, 76], [Q4, 50]]
+  method: table
+  data_location: Table I
+  notes: Measured values; design values 146, 102, 84, 59 MHz. Table I also lists measured kappa_r^-1 of 19, 37, 50,
+    147 ns (not stored, it is a time constant).
+pending_figures:
+- {figure: Fig. 4, what: Measurement errors against integration time for one qubit}
+- {figure: Fig. 5, what: Separation and state fidelities against time for four simultaneous qubits}
+- {figure: Fig. 1, what: Filter and resonator transmission spectrum}

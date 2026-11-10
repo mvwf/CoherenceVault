@@ -1,0 +1,182 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: valenti2025spatial
+institution: Karlsruhe Institute of Technology
+key_variable: Six-resonator granular aluminum seismic array locating ionizing impacts and the millimetre decay of phonon-mediated poisoning
+curation:
+  source_read: arXiv PDF v1 (sha256 e6aeb0fc), main text and Appendices A to C (Table I)
+  source_version: arXiv:2505.04902v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 11)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 3D waveguide (copper, chip coupled to the TE10 mode)
+  base_metal: granular Al
+  substrate: c-plane sapphire, 330 um
+  freq_GHz_min: 8.708
+  freq_GHz_max: 8.989
+  n_devices: 6
+  notes: Six grAl lumped resonators (two electrode pads joined by an inductive wire, pitch swept for 50 MHz spacing) on a
+    3 x 2 grid with 2 mm spacing, read out by frequency-multiplexed reflection with custom RFSoC electronics at 20 ns
+    effective sampling. Kinetic inductance 155 pH per square from room-temperature resistance (Mattis-Bardeen), kinetic
+    inductance fraction about 0.4, Kerr shift 150 +/- 20 mHz per photon across resonators (no vocabulary entries). The
+    phonon wavefront travels at 3.2 +/- 1.1 km/s and the deposited-energy proxy decays over about 1 mm from the impact
+    (Fig. 2c). Correlated burst rates are in Fig. 2b, single-resonator triggering gives about 40 mHz. Table I was measured
+    with a VNA 2 to 3 months before the main run, after which the resonances are expected 10 to 15 MHz lower from grAl
+    oxidation aging. Labels R1 to R6 are Q-Vault names in order of the Table I rows (increasing frequency), since the paper
+    does not name its resonators.
+  sub_devices:
+  - {label: R1, attributes: {mode_freq_GHz: 8.708}}
+  - {label: R2, attributes: {mode_freq_GHz: 8.772}}
+  - {label: R3, attributes: {mode_freq_GHz: 8.828}}
+  - {label: R4, attributes: {mode_freq_GHz: 8.883}}
+  - {label: R5, attributes: {mode_freq_GHz: 8.943}}
+  - {label: R6, attributes: {mode_freq_GHz: 8.989}}
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: waveguide_mode
+    port: reflection
+    lumped_capacitor: dipole_pads
+    lumped_inductor: other
+    details: Two electrode pads (top pad with swept pitch) joined by a single grAl wire inductor, design from an earlier grAl
+      detector paper. The suspended chip couples to the TE10 mode of a copper waveguide with 4.5 GHz cutoff, driven through a
+      circulator in reflection.
+    data_location: Fig. 1a,b, Sec. III, Appendix C
+  fabrication:
+    data_location: Sec. III (Experimental setup), Acknowledgements
+    facility: KIT Nanostructure Service Laboratory (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 330
+    base_film:
+      material: granular Al
+      thickness_nm: 55
+      details: Kinetic inductance set by the oxygen flow during deposition. Deposited by evaporation (test stripes come from the
+        same evaporation step); the evaporator type is not stated.
+    patterning:
+      lithography: other
+      etch: liftoff
+      details: Single optical lift-off lithography step (exposure tool not stated).
+    packaging:
+      enclosure: Copper rectangular waveguide sample holder, chip glued with a 1 to 1 epoxy and silver powder (4 um particles)
+        mixture
+      enclosure_material: cu
+      details: Waveguide mounted on the mixing chamber plate. A Co-57 source can be placed next to the cryostat for control
+        runs.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [R1, 4.73e+5]
+  - [R2, 5.72e+5]
+  - [R3, 11.2e+5]
+  - [R4, 4.44e+5]
+  - [R5, 3.03e+5]
+  - [R6, 2.03e+5]
+  method: table
+  data_location: Appendix C, Table I
+  notes: Internal Q from VNA reflection fits (Qkit circle fit). The drive power or photon number of these fits is not
+    stated.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [R1, 0.89e+5]
+  - [R2, 0.89e+5]
+  - [R3, 1.47e+5]
+  - [R4, 0.40e+5]
+  - [R5, 0.27e+5]
+  - [R6, 0.61e+5]
+  method: table
+  data_location: Appendix C, Table I
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [R1, 8.708]
+  - [R2, 8.772]
+  - [R3, 8.828]
+  - [R4, 8.883]
+  - [R5, 8.943]
+  - [R6, 8.989]
+  method: table
+  data_location: Appendix C, Table I
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: kHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [R1, 120]
+  - [R2, 116]
+  - [R3, 71]
+  - [R4, 242]
+  - [R5, 357]
+  - [R6, 194]
+  method: table
+  data_location: Appendix C, Table I
+  notes: Linewidth kappa/2pi. Table I also gives the Kerr coefficient per photon (-133 to -195 mHz), the critical photon
+    number (0.36e6 to 1.05e6) and the operating photon number in the bifurcated regime (3.4e6 to 17.8e6), not stored for
+    lack of vocabulary entries.
+pending_figures:
+- {figure: Fig. 1e, what: Histogram of reconstructed phonon propagation velocities}
+- {figure: Fig. 2a, what: Reconstructed impact positions over about 27 hours}
+- {figure: Fig. 2b, what: Waiting-time distributions and correlated burst rates with and without a Co-57 source for 4 and 6 resonator triggers}
+- {figure: Fig. 2c, what: Phase-rise slope vs distance from impact with a 1 mm exponential decay}
+measurements:
+- device: D1
+  quantity: f_res
+  value: 8.7
+  unit: GHz
+  statistic: min
+  data_location: Sec. III
+  notes: Low end of the stated resonance span (8.7 to 9 GHz).
+- device: D1
+  quantity: f_res
+  value: 9
+  unit: GHz
+  statistic: max
+  data_location: Sec. III
+  notes: High end of the stated resonance span.
+setups:
+- id: W1
+  devices: [D1]
+  data_location: Fig. 1b, Sec. III, Appendix C
+  details: Dilution cryostat with plates drawn at 50 K, 4 K, 1 K and 20 mK. The input attenuators are drawn between plates,
+    the 30 dB one on the 20 mK side, the 10 dB one between 20 mK and 1 K and the 20 dB one between 1 K and 4 K; here they
+    are assigned to mxc, still and 4K, which a reviewer should check. Nominal input attenuation 60 dB, measured about 84 dB
+    from room temperature to the chip including cables and insertion loss (Appendix C). Room-temperature electronics are a
+    Xilinx RFSoC board with a custom superheterodyne front end.
+  lines:
+  - role: input
+    label: in
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, details: Drawn between the 1 K and 4 K plates}
+    - {stage: still, part: attenuator, dB: 10, details: Drawn between the 20 mK and 1 K plates}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: circulator}
+  - role: output
+    label: out
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: 4K, part: hemt, gain_dB: 40}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40}

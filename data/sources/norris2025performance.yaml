@@ -1,0 +1,164 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: norris2025performance
+institution: ETH Zurich (Department of Physics, Quantum Center)
+key_variable: Multi-chip module with four single-qubit modules flip-chip bonded to a carrier and static galvanic
+  inter-chip couplers through indium bumps, characterized for coherence, readout and gates
+curation:
+  source_read: arXiv v1 PDF (sha256 bd3ae13a, 29 pages), digest via scripts/paperkit.py plus paperkit grep, text of
+    pages 11 to 13 (Appendix A, B), layout text of pages 15 to 17 (Tables C1, C2, D3) and a 110 dpi crop of Fig. B1
+  source_version: arXiv:2503.12603v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 13)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: flip-chip
+  base_metal: Nb
+  junction_metal: Al
+  substrate: high-resistivity Si
+  n_devices: 6
+  notes: Two multi-chip devices (A and B), each a 14.3 mm carrier chip with four 5.8 mm single-qubit modules bonded by
+    indium bumps over SU-8 spacers. Qubit islands sit on the modules; readout, Purcell filters and charge lines are on
+    the carrier. Neighbouring modules (400 um apart) are coupled by a high-impedance CPW routed through galvanic indium
+    bump couplers; measured 2Jqq/2pi is 13.4 MHz against 13.6 MHz simulated. Device A qubits 1 and 2 have median T1 of
+    83 and 50 us over 10^4 repetitions in 16 h; the other values are single measurements. Device B T2 values are low
+    because they were taken away from the flux sweet spots, and the chip was exposed to air longer. Gate results on
+    device A, simultaneous single-qubit RB error 5.0e-4 and 7.4e-4, CZ error 7.0e-3 per gate from IRB, are not stored
+    as fidelities. Only device B qubits 1 and 2 are reported for that device.
+  sub_devices:
+  - {label: A1}
+  - {label: A2}
+  - {label: A3}
+  - {label: A4}
+  - {label: B1}
+  - {label: B2}
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_port: inline_transmission
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    coupler: direct_capacitive
+    qubits_per_resonator: 1
+    details: Readout pad directly under the island couples to the readout resonator on the carrier, each resonator with
+      its own Purcell filter on a shared feedline (frequency multiplexed); weakly coupled charge line on the carrier.
+      Inter-module coupling is a static coupler CPW that crosses chips through indium bumps.
+    data_location: Sec. 2, Fig. 1, Sec. 4
+  fabrication:
+    data_location: Sec. 2 and Appendix A
+    substrate:
+      material: si
+      details: High-resistivity silicon; Nb and SU-8 patterning follow the group's earlier reference and are not
+        described here.
+    base_film:
+      material: Nb
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      bandage: true
+      details: Junctions deposited on bare Si after O2 plasma ashing (no ion milling under the leads), 30 nm Al at 45
+        degrees, 180 s static oxidation in 15 percent O2/Ar at 400 Pa, then two 40 nm Al layers from opposite tilts, final
+        300 s oxidation at 2 kPa. Bandages of 300 nm Al after Ar ion milling, capped with a controlled oxide.
+    packaging:
+      enclosure: Metal sample package, wire-bonded to a microwave PCB, inside aluminium and Cryoperm magnetic shields
+      wirebonded: true
+      magnetic_shield: true
+      details: Flip-chip bonding of the four modules to the carrier with 10 um evaporated indium (ion-milled Nb first) at
+        21.6 N. Device A mount had limited infrared screening, device B a nearly light-tight one.
+measurements:
+- {device: D1, quantity: readout_error, value: 0.9, unit: percent, statistic: mean, labels: [B1, B2],
+   data_location: Abstract and Sec. 4, notes: Three-level state-assignment error (9e-3) in 200 ns}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: us, statistic: median, columns: [label, value],
+   method: text, data_location: Sec. 3 and Fig. 2b, points: [[A1, 83], [A2, 50]]}
+- {id: S2, device: D1, kind: per_device, quantity: T2R, unit: us, statistic: median, columns: [label, value],
+   method: text, data_location: Sec. 3 and Fig. 2c, points: [[A1, 63], [A2, 50]]}
+- {id: S3, device: D1, kind: per_device, quantity: T2E, unit: us, statistic: median, columns: [label, value],
+   method: text, data_location: Sec. 3 and Fig. 2c, points: [[A1, 109], [A2, 77]]}
+- {id: S4, device: D1, kind: per_device, quantity: T1, unit: us, statistic: single, columns: [label, value],
+   method: table, data_location: Table C2, notes: Measured at 5.584, 3.585, 4.454 and 5.894 GHz,
+   points: [[A3, 37], [A4, 53], [B1, 57], [B2, 41]]}
+- {id: S5, device: D1, kind: per_device, quantity: T2R, unit: us, statistic: single, columns: [label, value],
+   method: table, data_location: Table C2, points: [[A3, 47], [A4, 18], [B1, 1.8], [B2, 6.1]]}
+- {id: S6, device: D1, kind: per_device, quantity: T2E, unit: us, statistic: single, columns: [label, value],
+   method: table, data_location: Table C2, points: [[A3, 62], [A4, 71], [B1, 4.8], [B2, 22]]}
+- {id: S7, device: D1, kind: per_device, quantity: f01, unit: GHz, statistic: max, columns: [label, value],
+   method: table, data_location: Table C1, conditions: {flux_Phi0: 0}, points: [[A1, 5.415], [A2, 5.662], [A3, 5.584],
+   [A4, 5.008]]}
+- {id: S8, device: D1, kind: per_device, quantity: f01, unit: GHz, statistic: min, columns: [label, value],
+   method: table, data_location: Table C1, conditions: {flux_Phi0: 0.5}, points: [[A1, 4.421], [A2, 4.736],
+   [A3, 4.411], [A4, 3.585]]}
+- {id: S9, device: D1, kind: per_device, quantity: EJ, unit: GHz, statistic: fit_parameter, columns: [label, value],
+   method: table, data_location: Table C1, notes: EJ at zero flux, points: [[A1, 25.44], [A2, 27.79], [A3, 25.94]]}
+- {id: S10, device: D1, kind: per_device, quantity: EC, unit: GHz, statistic: fit_parameter, columns: [label, value],
+   method: table, data_location: Table C1, points: [[A1, 0.154], [A2, 0.154], [A3, 0.161]]}
+- {id: S11, device: D1, kind: per_device, quantity: g_qr, unit: GHz, statistic: fit_parameter, columns: [label, value],
+   method: table, data_location: Table C1, points: [[A1, 0.108], [A2, 0.117], [A3, 0.115]]}
+- {id: S12, device: D1, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], method: table,
+   data_location: Table D3, notes: Dressed resonator frequency with the qubit in g, points: [[A1, 6.646], [A2, 7.044],
+   [B1, 6.728], [B2, 7.097]]}
+- {id: S13, device: D1, kind: per_device, quantity: kappa, unit: MHz, columns: [label, value], method: table,
+   data_location: Table D3, notes: Effective readout-resonator decay rate into the feedline, points: [[A1, 3.2],
+   [A2, 1.8], [B1, 7.5], [B2, 11.2]]}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 15
+  shielding: [superconducting_shield, cryoperm]
+  data_location: Appendix B, Fig. B1
+  details: Drawn for device A. For device B the readout input has only the 20 dB attenuation at base, the eccosorb
+    filters sit before the base 20 dB attenuators, the pump line has an eccosorb filter at base instead of 3 dB, and no
+    AWG drives the flux bias tees. Stages are 4 K, 0.1 K and 15 mK.
+  lines:
+  - role: readout_input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: drive
+    label: Charge lines
+    count: 4
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 13}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: flux
+    count: 4
+    parts:
+    - {stage: room_temperature, part: bias_tee, details: RC bias tee combining DC source and AWG pulses}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: directional_coupler}
+  - role: output
+    parts:
+    - {stage: mxc, part: circulator, details: Terminated port}
+    - {stage: mxc, part: directional_coupler}
+    - {stage: mxc, part: twpa, details: MIT Lincoln Laboratory}
+    - {stage: mxc, part: circulator, details: Terminated port}
+    - {stage: mxc, part: bandpass_filter}
+    - {stage: cold_plate, part: circulator, details: Terminated port}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: room_temperature, part: amplifier}
+pending_figures:
+- {figure: Fig. 2b, what: Temporal CDF of T1 for device A qubits 1 and 2 over 16 h}
+- {figure: Fig. 2c, what: Temporal CDF of T2 Ramsey and echo for device A qubits 1 and 2}

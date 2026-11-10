@@ -48,6 +48,8 @@ jobs:
         run: node web/tests/physics.test.js
       - name: Benchmark page ranking, duplicate check and abstract reader
         run: node web/tests/benchmark.test.js
+      - name: Citation graph engine
+        run: node web/tests/citations.test.js
       - name: Circuit schematic topology
         run: node web/tests/schematic.test.js
       - name: Usage counts send nothing private

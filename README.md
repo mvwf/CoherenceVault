@@ -205,6 +205,7 @@ python scripts/validate.py     # schema, vocabulary, bibliography and physics ch
 python scripts/build.py        # data/build/*.csv, the SQLite database and the website's data
 python scripts/vor_queue.py    # logs/vor_queue.csv, the to-do list
 python scripts/sync_bib.py     # needs internet: checks citations against doi.org and arXiv
+python scripts/citations.py    # needs internet: which Q-Vault papers cite each other (OpenAlex, Semantic Scholar), then build.py
 ```
 
 Work on a branch, run the three offline checks, commit the regenerated `data/build/*.csv` and open a pull request. The rules are in [`CLAUDE.md`](CLAUDE.md).

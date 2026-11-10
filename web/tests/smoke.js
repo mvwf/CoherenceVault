@@ -6,7 +6,7 @@ const fs = require("fs");
 const { chromium } = require("playwright");
 
 const base = "file://" + path.resolve(__dirname, "..", "index.html");
-const routes = ["#/", "#/explore", "#/explore?quantity=T1&type=transmon", "#/paper/place2020new", "#/sql",
+const routes = ["#/", "#/citations", "#/citations?focus=place2020new&color=year", "#/explore", "#/explore?quantity=T1&type=transmon", "#/paper/place2020new", "#/sql",
   "#/suggest?id=2301.07848", "#/report?source=place2020new", "#/edit", "#/edit/place2020new", "#/tasks",
   "#/tasks?tab=intake", "#/tasks?tab=curation", "#/tasks?tab=versions", "#/download", "#/tools", "#/help",
   "#/figures", "#/figures?quantity=T1", "#/simulate", "#/simulate?kind=ramsey&value=150", "#/simulate?kind=echo&value=200",

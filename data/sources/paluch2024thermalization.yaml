@@ -1,0 +1,230 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: paluch2024thermalization
+institution: Karlsruhe Institute of Technology and Delft Circuits
+key_variable: Flexible stripline input line with integrated attenuators vs conventional coaxial line, probed by fluxonium dephasing
+curation:
+  source_read: arXiv PDF v1 (sha256 c4551499), main text and Appendices A to D
+  source_version: arXiv:2410.01053v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 11)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  n_devices: 1
+  notes: One fluxonium inductively coupled to a lumped readout resonator, measured in reflection in two cooldowns, one with
+    a Delft Circuits Cri/oFlex 3 flexible stripline readout input (setup B, W2) and one with a conventional coaxial input
+    with SMA attenuators (setup A, W1). All coherence values at half flux. The paper uses photon shot noise dephasing to
+    infer a residual readout photon number of 0.9e-3 to 3.5e-3 with the flexline and 6.5e-3 with the coaxial line (no
+    vocabulary entry), and a thermalization time of the input attenuators after a heat pulse of 0.28 ms (flexline) and 0.55
+    ms (coaxial). Fitted loop inductance Lq is 176 nH (no vocabulary entry). Materials and fabrication of the qubit are not
+    described. Appendix A also reports dc thermal tests of flexline strips with different clamps and contact layers,
+    which are not superconducting-circuit data. The qubit frequency is swept over 0.285 to 1.23 GHz for the temperature
+    comparison (Fig. 3a).
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: inductive
+    feedline_coupling: capacitive
+    readout_port: reflection
+    drive_line: dedicated
+    flux_bias: global_coil
+    details: The fluxonium loop (Lq plus a shared inductance Ls, capacitance Cq, junction EJ) shares Ls with the readout
+      resonator (Lr, Cr), which couples to the microwave lines through Cc (Fig. 1c). A separate qubit drive line and a dc
+      bias line feeding a coil are drawn in Fig. 1b. The superinductance material is not stated.
+    data_location: Fig. 1b,c, Sec. II, Table I
+measurements:
+- device: D1
+  quantity: f_readout
+  value: 7.458
+  unit: GHz
+  statistic: reported
+  data_location: Table I
+- device: D1
+  quantity: kappa
+  value: 4.10
+  unit: MHz
+  statistic: reported
+  data_location: Table I, Appendix C
+  notes: Mean of the linewidths with the qubit in g (3.79 MHz) and e (4.47 MHz), roughly independent of photon number.
+- device: D1
+  quantity: two_chi
+  value: -2.70
+  unit: MHz
+  statistic: reported
+  data_location: Table I, Appendix C, Fig. 7b
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Extrapolated to zero photons. Fig. 7a draws the paper's chi as the full separation of the g and e resonator
+    responses, so it is stored as two_chi with the printed sign.
+- device: D1
+  quantity: two_chi
+  value: -2.66
+  unit: MHz
+  statistic: single
+  data_location: Fig. 7a
+  conditions: {flux_Phi0: sweet_spot, photon_number: 0.16}
+  notes: Dispersive shift from separate fits of the g and e phase responses at about 0.16 photons.
+- device: D1
+  quantity: EJ
+  value: 16.6
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table I
+  notes: From the fit of the flux spectrum (Fig. 1d).
+- device: D1
+  quantity: C_sigma
+  value: 5.73
+  unit: fF
+  statistic: fit_parameter
+  data_location: Table I
+  notes: The paper's qubit capacitance Cq from the spectrum fit (not a design or simulation value).
+- device: D1
+  quantity: Gamma1
+  value: 477
+  unit: 1/ms
+  statistic: mean
+  uncertainty: 9
+  data_location: Fig. 2a caption
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Printed as 477 +/- 9 kHz (1 kHz is 1/ms), center and width of a Gaussian fit to 12 hours of interleaved
+    measurements with the flexline input (setup B). Whether the rate is angular is not stated. The same fit gives Ramsey and
+    echo decoherence rates of 335 +/- 4 kHz and 256 +/- 6 kHz, which have no vocabulary entry.
+- device: D1
+  quantity: Gamma_phi
+  value: 7
+  unit: 1/ms
+  statistic: min
+  data_location: Sec. III, Fig. 2a
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Low end of the photon shot noise dephasing rate (printed 7 kHz), taken as Gamma2echo - Gamma1/2, over the 12 hour
+    run with the flexline input.
+- device: D1
+  quantity: Gamma_phi
+  value: 27
+  unit: 1/ms
+  statistic: max
+  data_location: Sec. III, Fig. 2a
+  conditions: {flux_Phi0: sweet_spot}
+  notes: High end of the photon shot noise dephasing rate (printed 27 kHz), flexline input.
+- device: D1
+  quantity: T_eff
+  value: 26.4
+  unit: mK
+  statistic: mean
+  uncertainty: 2.0
+  data_location: Abstract, Sec. III, Fig. 3a
+  notes: Qubit temperature from Gaussian mixture fits of IQ data, mean and standard deviation over qubit frequencies 0.285
+    to 1.23 GHz, flexline input (setup B, W2).
+- device: D1
+  quantity: T_eff
+  value: 30.4
+  unit: mK
+  statistic: mean
+  uncertainty: 1.4
+  data_location: Sec. III, Fig. 3a
+  notes: Same with the coaxial input (setup A, W1). The difference is within typical cooldown-to-cooldown variation.
+- device: D1
+  quantity: T_eff
+  value: 30.7
+  unit: mK
+  statistic: single
+  data_location: Fig. 3a inset
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Single IQ distribution at half flux with the coaxial input.
+pending_figures:
+- {figure: Fig. 2a, what: 'Gamma1, Gamma2 Ramsey, Gamma2 echo and photon shot noise dephasing over 12 hours at half flux (flexline)'}
+- {figure: Fig. 2b, what: Qubit frequency fluctuations from Ramsey over 12 hours}
+- {figure: Fig. 2d-e, what: Photon shot noise dephasing and Stark shift vs wait time after heat pulses (flexline)}
+- {figure: Fig. 3a, what: Qubit temperature vs qubit frequency for coaxial and flexline inputs}
+- {figure: Fig. 3b, what: 'Gamma1, Ramsey and echo rates vs flux near half flux for both setups'}
+- {figure: Fig. 7b-c, what: Dispersive shift and resonator linewidths vs photon number}
+- {figure: Fig. 8, what: Photon shot noise dephasing and Stark shift vs wait time after heat pulses (coaxial)}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Qinu Sionludi XL
+  base_temperature_mK: 20
+  shielding: [superconducting_shield, mu_metal]
+  data_location: Fig. 1b, Appendix B 2, Fig. 6
+  details: Setup A, coaxial readout input. Plates at 300 K, 80 K, 20 K, 4 K, 0.2 K, 40 mK and 20 mK. The 0.2 K plate is
+    assigned to cold_plate and 20 mK to mxc. Coaxial lines are heat sunk at 40 mK with Ag-plated Cu wires (no part there).
+    The 4 K and 0.2 K readout attenuators are XMA stainless steel, the two 10 dB attenuators at 20 mK have OFHC copper bodies
+    (Quantum Microwave) with copper braids to the plate. The circulator is a Quinstar part with 20 dB isolation in 4 to 8
+    GHz. Output gain is 60 dB in total from the HEMT at 4 K and a room-temperature amplifier. Aluminum and mu-metal shield
+    around the sample.
+  lines:
+  - role: readout_input
+    label: setup A (coaxial)
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: XMA}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 10, model: Quantum Microwave}
+    - {stage: mxc, part: attenuator, dB: 10, model: Quantum Microwave}
+    - {stage: mxc, part: circulator, model: Quinstar}
+    - {stage: sample, part: ir_filter, details: THz absorber between circulator and sample}
+  - role: drive
+    label: qubit drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: THz absorber}
+  - role: output
+    label: output
+    parts:
+    - {stage: sample, part: ir_filter, details: THz absorber between sample and circulator}
+    - {stage: mxc, part: circulator, model: Quinstar}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: hemt, gain_dB: 30}
+    - {stage: room_temperature, part: amplifier, gain_dB: 30}
+  - role: flux
+    label: DC bias
+    parts:
+    - {stage: sample, part: other, details: Coil next to the sample inside the magnetic shield}
+- id: W2
+  devices: [D1]
+  fridge: Qinu Sionludi XL
+  base_temperature_mK: 20
+  shielding: [superconducting_shield, mu_metal]
+  data_location: Fig. 1b, Appendix B 1, Fig. 5
+  details: Setup B, the same wiring as W1 except the readout input, a Delft Circuits Cri/oFlex 3 flexible coplanar stripline
+    with three integrated 20 dB attenuators, each made of four 5 dB unit cells. Custom thermal clamps of 26 mm length with
+    Apiezon N grease at 80 K, 20 K, 4 K, 200 mK and 20 mK, the clamps at 4 K, 200 mK and 20 mK sitting on the attenuators.
+    The 0.2 K plate is assigned to cold_plate. Drive, output and dc lines as in W1.
+  lines:
+  - role: readout_input
+    label: setup B (flexline)
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: Delft Circuits Cri/oFlex 3 integrated, details: Four 5 dB unit cells}
+    - {stage: cold_plate, part: attenuator, dB: 20, model: Delft Circuits Cri/oFlex 3 integrated, details: Four 5 dB unit cells}
+    - {stage: mxc, part: attenuator, dB: 20, model: Delft Circuits Cri/oFlex 3 integrated, details: Four 5 dB unit cells}
+    - {stage: mxc, part: circulator, model: Quinstar}
+    - {stage: sample, part: ir_filter, details: THz absorber between circulator and sample}
+  - role: drive
+    label: qubit drive
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: THz absorber}
+  - role: output
+    label: output
+    parts:
+    - {stage: sample, part: ir_filter, details: THz absorber between sample and circulator}
+    - {stage: mxc, part: circulator, model: Quinstar}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: hemt, gain_dB: 30}
+    - {stage: room_temperature, part: amplifier, gain_dB: 30}

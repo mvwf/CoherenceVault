@@ -1,0 +1,197 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: walter2017rapid
+institution: ETH Zurich
+key_variable: Readout circuit design (large chi, chosen kappa, Purcell filter, phase-sensitive paramp) for fast single-shot readout
+curation:
+  source_read: arXiv PDF v2, full text, Figs. 1 to 7 and Appendices A to D. Copy in the worker scratch folder (sha256 bcc0ec2c)
+  source_version: arXiv:1701.06933v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 12)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: sapphire
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 6.316
+  freq_GHz_max: 6.316
+  n_devices: 1
+  notes: One flux-tunable transmon (Al shadow-evaporated junctions) with Nb resonators on sapphire, read out through a
+    readout resonator coupled to a Purcell filter cavity. The operating point is 6.316 GHz. Fig. 5b shows T1, T2* and T2
+    echo against qubit frequency from about 4 to 8 GHz. Readout results (98.25 percent fidelity in 48 ns with a two-step
+    pulse, 98.42 percent in 56 ns gated, 99.2 percent in 88 ns at higher paramp gain, overlap and state-resolved errors,
+    measurement efficiency 0.66 and 0.75) have no vocabulary quantity except readout_error, which the paper does not
+    give as such, so they stay here. The readout drive was 2.5 plus or minus 0.25 photons, critical photon number about
+    13, detuning 1562 MHz. Resonator to Purcell filter coupling J is 25 MHz, their detuning 2 MHz, and the filter Q is 74.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: inline_transmission
+    drive_line: dedicated
+    flux_bias: global_coil
+    details: Qubit capacitively coupled to the readout resonator (green in Fig. 1a), which couples to a Purcell filter
+      cavity (orange) whose input and output ports form the measurement line. Drive through a separate capacitively coupled
+      line. The setup schematic draws a SQUID, a readout resonator with one grounded end, and an external coil.
+    data_location: Sec. II, Fig. 1a, Fig. 5a
+  fabrication:
+    data_location: Sec. II
+    substrate:
+      material: sapphire
+    base_film:
+      material: Nb
+      deposition: sputter
+    patterning:
+      etch: reactive_ion
+      details: Photolithography (exposure tool not given) and reactive ion etching of the Nb film for the resonators and other
+        on-chip elements.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      details: The paper says shadow-evaporated aluminum, without the bridge geometry or evaporator type.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 10
+  data_location: Fig. 5a, Appendix A, Appendix C
+  details: Plates drawn at 300 K, 70 K, 4 K, 100 mK and 10 mK. Parts drawn just below a plate line are assigned to that plate
+    (the HEMT hangs below the 4 K line), so attenuators between the 4 K and 100 mK lines are on the 4K plate. The output
+    leaves the Purcell filter through a 3 to 12 GHz isolator and a circulator to the JPD (reflection amplifier, a Josephson
+    parametric dimer of two coupled lumped resonators with 45-SQUID arrays), whose amplified signal returns through the
+    circulator. A cancellation tone through the directional coupler suppresses pump leakage. Downconversion to 250 MHz and
+    FPGA processing at 1 GS/s. Loss between sample and JPD about 1.3 dB (efficiency 0.75).
+  lines:
+  - role: readout_input
+    label: Resonator Drive
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: drive
+    label: Qubit Drive
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: pump
+    label: Pump Drive
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: directional_coupler, details: Into the JPD port}
+  - role: other
+    label: Cancel Drive
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: directional_coupler, details: Cancellation tone that interferes away pump leakage}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator, details: 3 to 12 GHz}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: jpa, gain_dB: 26, details: 'Josephson parametric dimer in phase-sensitive mode, 27 MHz bandwidth. Fig. 7a gives a phase-insensitive peak gain of 19.7 dB. Also run at 35 dB with 10 MHz bandwidth'}
+    - {stage: mxc, part: bandpass_filter, details: 4 to 8 GHz}
+    - {stage: cold_plate, part: isolator, details: '4 to 8 GHz circulator with a terminated port, drawn between the 100 mK and 10 mK lines'}
+    - {stage: 4K, part: hemt}
+  - role: flux
+    label: Coil
+    parts:
+    - {stage: room_temperature, part: lowpass_filter}
+    details: Voltage source through a low-pass filter to a coil at the chip.
+measurements:
+- device: D1
+  quantity: T1
+  value: 7.6
+  unit: us
+  statistic: single
+  data_location: Abstract and Sec. II
+  conditions: {freq_GHz: 6.316, temperature_mK: 10}
+  notes: Qubit lifetime at the readout operating point. It accounts for 76 percent of the excited-state readout error.
+- device: D1
+  quantity: T2
+  value: 5
+  unit: us
+  statistic: reported
+  qualifier: '~'
+  data_location: Appendix A
+  notes: Dephasing time at the maximum qubit frequency (flux sweet spot), where it equals about 2 T1 because T1 is Purcell
+    limited there. The protocol is not named in the text and the frequency is not given as a number, see Fig. 5b.
+- device: D1
+  quantity: f01
+  value: 6.316
+  unit: GHz
+  statistic: single
+  data_location: Sec. II
+- device: D1
+  quantity: anharmonicity
+  value: -340
+  unit: MHz
+  statistic: single
+  data_location: Sec. II
+- device: D1
+  quantity: g_qr
+  value: 208
+  unit: MHz
+  statistic: single
+  data_location: Sec. II
+  notes: Design target about 210 MHz (Sec. III B).
+- device: D1
+  quantity: f_readout
+  value: 4.754
+  unit: GHz
+  statistic: single
+  data_location: Sec. II
+- device: D1
+  quantity: chi
+  value: -7.9
+  unit: MHz
+  statistic: single
+  data_location: Sec. II
+  notes: Dispersive coupling rate, defined in Eq. 3 by the transmon formula g2/Delta times alpha/(Delta+alpha), which is the
+    half-shift convention.
+- device: D1
+  quantity: kappa
+  value: 37.5
+  unit: MHz
+  statistic: reported
+  data_location: Sec. II
+  notes: Effective readout resonator linewidth that the authors find from J, the resonator to filter detuning and the filter
+    Q, not a directly fitted width.
+- device: D1
+  quantity: T1_purcell
+  value: 600
+  unit: us
+  statistic: reported
+  data_location: Sec. IV
+  notes: Expected lifetime limit set by the chosen circuit parameters. The matching dephasing limit of 150 us has no
+    vocabulary quantity.
+- device: D1
+  quantity: P_excited
+  value: 0.3
+  unit: percent
+  statistic: reported
+  uncertainty: 0.1
+  data_location: Appendix B, Fig. 6d
+  notes: Excess fraction of preselection rejections beyond the 1 percent threshold as the drive goes to zero, attributed by
+    the authors to residual thermal population.
+pending_figures:
+- {figure: Fig. 5b, what: T1, T2* and T2 echo against qubit frequency with Purcell limits with and without the filter}
+- {figure: Fig. 5c, what: Readout transmission with qubit in g and e with input-output fits}
+- {figure: Fig. 3, what: Readout errors against integration time and drive photon number}
+- {figure: Fig. 6, what: AC Stark calibration of photon number and preselection rejection against drive}
+- {figure: Fig. 7, what: JPD gain against frequency and signal power, and noise PSD}

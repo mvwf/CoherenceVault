@@ -1,0 +1,210 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: norris2023improved
+institution: ETH Zurich
+key_variable: SU-8 polymer spacers in indium flip-chip modules, metal- vs dielectric-facing CPW resonators and CPW width
+curation:
+  source_read: arXiv PDF v1, full text, Table I, Figs. 1 to 11 and Appendices A to I. Copy in the worker scratch folder
+    (sha256 dae00cd5)
+  source_version: arXiv:2307.00046v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 12)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: flip-chip
+  base_metal: Nb
+  substrate: high-resistivity float-zone (100) Si
+  freq_GHz_min: 4.3347
+  freq_GHz_max: 6.3988
+  n_devices: 16
+  notes: Design A, two to three copies (A-1 to A-3) of a flip-chip module with a 12 mm top chip carrying sixteen
+    quarter-wave CPW resonators (5 um centre conductor) and a 14.3 mm bottom wiring chip carrying two feedlines, joined by
+    indium bumps over SU-8 spacers at a nominal 10 um separation. Resonators 0 to 7 face solid Nb on the bottom chip (metal
+    facing), 8 to 15 face a 140 um strip of exposed Si (dielectric facing). Sub-devices are the Table I rows, whose
+    frequency is the mean over copies. Copy-to-copy frequency deviations average 3 MHz (metal facing, 2 copies) and 15 MHz
+    (dielectric facing, 3 copies, dominated by the damaged copy A-3). The fitted phase velocities and the mechanical tilt
+    and separation results have no vocabulary quantity.
+  sub_devices:
+  - {label: '0', attributes: {geometry: metal-facing, mode_freq_GHz: 4.9729}, notes: 'gap 3.24 um, length 6049.8 um'}
+  - {label: '1', attributes: {geometry: metal-facing, mode_freq_GHz: 5.1724}, notes: 'gap 3.24 um, length 5816.1 um'}
+  - {label: '2', attributes: {geometry: metal-facing, mode_freq_GHz: 5.3748}, notes: 'gap 3.24 um, length 5599.7 um'}
+  - {label: '3', attributes: {geometry: metal-facing, mode_freq_GHz: 5.5797}, notes: 'gap 3.24 um, length 5398.7 um'}
+  - {label: '4', attributes: {geometry: metal-facing, mode_freq_GHz: 5.7865}, notes: 'gap 3.24 um, length 5211.6 um'}
+  - {label: '5', attributes: {geometry: metal-facing, mode_freq_GHz: 5.9921}, notes: 'gap 3.24 um, length 5037.0 um'}
+  - {label: '6', attributes: {geometry: metal-facing, mode_freq_GHz: 6.1990}, notes: 'gap 3.24 um, length 4873.7 um'}
+  - {label: '7', attributes: {geometry: metal-facing, mode_freq_GHz: 6.3988}, notes: 'gap 3.24 um, length 4720.5 um'}
+  - {label: '8', attributes: {geometry: dielectric-facing, mode_freq_GHz: 4.3347}, notes: 'gap 3.14 um, length 6749.1 um'}
+  - {label: '9', attributes: {geometry: dielectric-facing, mode_freq_GHz: 4.5386}, notes: 'gap 3.14 um, length 6447.9 um'}
+  - {label: '10', attributes: {geometry: dielectric-facing, mode_freq_GHz: 4.7407}, notes: 'gap 3.14 um, length 6172.4 um'}
+  - {label: '11', attributes: {geometry: dielectric-facing, mode_freq_GHz: 4.9423}, notes: 'gap 3.14 um, length 5919.4 um'}
+  - {label: '12', attributes: {geometry: dielectric-facing, mode_freq_GHz: 5.1448}, notes: 'gap 3.14 um, length 5686.2 um'}
+  - {label: '13', attributes: {geometry: dielectric-facing, mode_freq_GHz: 5.3458}, notes: 'gap 3.14 um, length 5470.6 um'}
+  - {label: '14', attributes: {geometry: dielectric-facing, mode_freq_GHz: 5.5467}, notes: 'gap 3.14 um, length 5270.7 um'}
+  - {label: '15', attributes: {geometry: dielectric-facing, mode_freq_GHz: 5.7475}, notes: 'gap 3.14 um, length 5082.8 um'}
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 8
+    center_width_um: 5
+    details: Weakly coupled quarter-wave resonators on the top chip, coupled to feedlines on the bottom chip through inter-chip
+      parallel-plate capacitors of overlapping 16 um square pads (about 0.44 fF simulated). Design frequencies staggered in
+      200 MHz steps from 4.5 to 6.5 GHz with coupling Q near 2e6. Gaps 3.24 um (metal facing) and 3.14 um (dielectric facing)
+      for 50 Ohm.
+    data_location: Sec. IV, Appendix D, Table I, Figs. 1 and 8
+  fabrication: &fab
+    data_location: Sec. II and Appendix B (fabrication details), Appendix C
+    facility: ETH Zurich FIRST and Binnig and Rohrer Nanotechnology Center cleanrooms (acknowledged)
+    substrate:
+      material: si
+      orientation: (100)
+      grade: intrinsic float zone, Topsil GlobalWafers, single-side polished for resonator samples
+      resistivity_kohm_cm: 20
+      thickness_um: 525.2
+      wafer_diameter_mm: 100
+      preparation: [rca, hf_dip]
+      details: 5 min in 1 to 1 ammonium hydroxide and hydrogen peroxide at 60 C, then 60 s in 7 percent HF, DI rinse, loaded
+        within 20 min. Thickness is the measured mean of the single-side polished wafers, 525.2 plus or minus 0.4 um. The
+        ammonia peroxide step is entered as rca.
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 125
+      vendor_or_tool: AJA International UHV magnetron sputter system
+      details: About 125 nm from a 99.99 percent Nb target, face to face, 300 s, 25 sccm Ar at about 1 Pa, base pressure below
+        1e-7 Pa. Film exposed to N2 for 15 min before venting.
+    patterning:
+      lithography: contact_optical
+      etch: dry_fluorine
+      details: AZ 5214E, EVG 620NT mask aligner in contact mode with LED illumination, AZ 726 MIF. SF6 reactive ion etch in an
+        Oxford Plasmalab 80 Plus with laser endpoint, overetch into Si about 30 nm at the wafer centre and 60 nm at the edge.
+        Resist stripped in NMP at 80 C, then NMP, acetone and isopropanol sonication.
+    post_treatment:
+      steps: [hf_dip, other]
+      details: SU-8 3010 spacers 10 um tall patterned on the wiring chips after an HF dip, hard baked at 180 C. HF dip again,
+        nLOF 2070 liftoff resist, in situ Ar ion mill, about 10 um thermally evaporated indium in a Plassys MEB550S, liftoff
+        in acetone. Dicing under protective resist, solvent cleans and a 12 h vacuum bake at 50 C to dry the SU-8 (height
+        10.2 plus or minus 0.2 um before bonding). Room temperature flip-chip bonding in an SET FC150 at about 20 N per mm2
+        of indium, no plasma clean of the indium.
+    packaging:
+      enclosure: OFHC copper base with PCB and 6082 aluminum alloy lid
+      enclosure_material: other
+      magnetic_shield: true
+      ir_shielding: true
+      wirebonded: true
+      details: Module glued with GE 7031 varnish, Al wedge bonds of 25 um. Inside a high-purity Al shield and two Cryophy
+        shields. Coaxial Eccosorb filter on the input line.
+- id: D2
+  type: resonator_cpw
+  architecture: flip-chip
+  base_metal: Nb
+  substrate: high-resistivity float-zone (100) Si
+  notes: Design B, a flip-chip module with the same process whose quarter-wave CPW resonators have centre widths of 2.5, 5,
+    10 and 20 um with gaps scaled for about 50 Ohm, metal and dielectric facing. Single-photon Qi grows by about a factor of
+    5 from 2.5 to 20 um (Fig. 4b), which the authors relate to surface participation. Per-resonator values are only in the
+    figure.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    details: Centre width swept over 2.5, 5, 10 and 20 um per resonator type (Fig. 6 and Fig. 8c).
+    data_location: Sec. V, Appendix B 6, Fig. 8c
+  fabrication: *fab
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Bluefors LD250
+  base_temperature_mK: 15
+  shielding: [superconducting_shield, cryoperm]
+  data_location: Appendix E, Fig. 9
+  details: Two feedlines are measured (2x in Fig. 9). The TWPA was left unpumped for all measurements. Outside the cryostat the
+    output has a DC block, an ultra-low-noise amplifier, a low-pass filter, 10 dB and 3 dB attenuators, a further amplifier and
+    another DC block. Input line choice follows the paper's Ref. 41.
+  lines:
+  - role: input
+    label: VNA output
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 40}
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, model: Laird Eccosorb CR-110 (custom coaxial)}
+  - role: pump
+    label: MWG
+    parts:
+    - {stage: room_temperature, part: dc_block}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+  - role: output
+    label: VNA input
+    parts:
+    - {stage: mxc, part: isolator, model: Low Noise Factory ISIS4 12A}
+    - {stage: mxc, part: directional_coupler, dB: 20}
+    - {stage: mxc, part: twpa, model: MIT Lincoln Laboratory, details: Not pumped during these measurements}
+    - {stage: mxc, part: isolator, model: Low Noise Factory}
+    - {stage: mxc, part: bandpass_filter}
+    - {stage: cold_plate, part: circulator}
+    - {stage: 4K, part: hemt, model: LNF LNC4_8A}
+    - {stage: room_temperature, part: dc_block}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 0.5e+6
+  unit: '1'
+  statistic: mean
+  uncertainty: 0.1e+6
+  n: 24
+  data_location: Abstract, Sec. V, Fig. 4a
+  conditions: {photon_number: 1, temperature_mK: 15}
+  notes: Mean single-photon internal Q of 24 resonators with 5 um centre conductors on two devices, metal and dielectric
+    facing together (no significant difference between them). The text says the 5 um resonators of both designs A and B
+    reach this level.
+- device: D2
+  quantity: Qi_SP
+  value: 1.0e+6
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. V, Fig. 4b
+  conditions: {photon_number: 1, temperature_mK: 15}
+  notes: Single-photon internal Q of the 10 um wide resonators, comparable to HF-treated planar resonators of the same width
+    made without spacers or indium.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  statistic: mean
+  columns: [label, value]
+  points:
+  - ['0', 4.9729]
+  - ['1', 5.1724]
+  - ['2', 5.3748]
+  - ['3', 5.5797]
+  - ['4', 5.7865]
+  - ['5', 5.9921]
+  - ['6', 6.1990]
+  - ['7', 6.3988]
+  - ['8', 4.3347]
+  - ['9', 4.5386]
+  - ['10', 4.7407]
+  - ['11', 4.9423]
+  - ['12', 5.1448]
+  - ['13', 5.3458]
+  - ['14', 5.5467]
+  - ['15', 5.7475]
+  method: table
+  data_location: Appendix D, Table I
+  conditions: {temperature_mK: 15}
+  notes: Mean measured resonance frequency over the copies of design A.
+pending_figures:
+- {figure: Fig. 3, what: Resonator frequency against inverse length per copy and deviations from the per-resonator mean}
+- {figure: Fig. 4a, what: Histogram of single-photon Qi of 24 resonators with 5 um centre width, metal and dielectric facing}
+- {figure: Fig. 4b, what: Single-photon Qi against CPW centre width (2.5 to 20 um) for design B with participation-ratio curves}
+- {figure: Fig. 2, what: Profilometer height maps and inter-chip separations of modules with and without spacers}

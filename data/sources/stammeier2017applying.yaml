@@ -1,0 +1,267 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: stammeier2017applying
+institution: ETH Zurich
+key_variable: DC electrodes at field nodes and flux-trapping holes in a bulk Nb rectangular cavity, electrode material and frequency tuning inserts
+curation:
+  source_read: arXiv PDF v1, full text, Figs. 1 to 5. Copy in the worker scratch folder (sha256 e2f57262)
+  source_version: arXiv:1712.08631v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 12)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: 3D
+  base_metal: Nb
+  substrate: none (bulk machined cavity)
+  freq_GHz_min: 12.08
+  freq_GHz_max: 20.59
+  n_devices: 1
+  notes: One split rectangular cavity, about 25.6 x 7 x 14 mm, milled from high-purity RRR 300 Nb in two halves. Modes TE101,
+    TE201 and TE301 are measured, the TE301 mode is the one used with electrodes. Two 0.5 mm Nb dc electrodes enter at the
+    TE301 electric field nodes, two 3 mm access holes trap dc magnetic flux and let Rydberg atoms through, and a 2.3 mm side
+    hole takes a 1.9 mm sapphire or Nb tuning rod. Sub-devices are the configurations of the same cavity measured in the
+    paper (Q-Vault labels). All measurements are at 3 K to 5.2 K, far above usual dilution temperatures, because the cavity
+    sits in a Rydberg-atom beam apparatus or a dipstick. The paper also simulates the electrode loss scaling and infers
+    conductivities of stainless steel and SPCW electrodes, not stored.
+  sub_devices:
+  - {label: empty, physical: cavity, notes: 'Access holes only, no electrodes or tuning rod, dipstick at 4.5 to 5.2 K'}
+  - {label: Nb_electrodes, physical: cavity, notes: 'Two 50 Ohm terminated Nb dc electrodes, no tuning rod, dipstick'}
+  - {label: SPCW_electrodes, physical: cavity, notes: 'Silver-plated copper-weld electrodes of the same size, dipstick at 4.5 K'}
+  - {label: SS_electrodes, physical: cavity, notes: 'Stainless steel electrodes of the same size, dipstick at 4.5 K'}
+  - {label: Nb_electrodes_sapphire, physical: cavity, notes: 'Nb electrodes plus sapphire rod inserted up to 4.2 mm, 5.2 K'}
+  - {label: Nb_electrodes_Nb_rod, physical: cavity, notes: 'Nb electrodes plus Nb rod inserted 1.55 mm, 5.2 K'}
+  - {label: Nb_electrodes_3K, physical: cavity, notes: 'Nb electrodes, sapphire rod in by 1.6 mm, mounted in the 3 K Rydberg apparatus with better thermalization of cavity and electrodes'}
+  resonator:
+    kind: rectangular_3d
+    feedline_coupling: pin
+    port: inline_transmission
+    details: Two evanescent microwave couplers retracted in feedthrough holes, coupled symmetrically, measured in
+      transmission. Undercoupled.
+    data_location: Sec. II, Fig. 1a,b
+  fabrication:
+    data_location: Sec. II, Fig. 1a,b, Acknowledgments
+    facility: ETH physics machine shop (acknowledged)
+    base_film:
+      material: Nb
+      details: Bulk high-purity Nb with RRR 300, milled into two symmetric halves aligned by stainless steel posts and held by
+        stainless steel screws. No surface treatment is described. Tc about 9.2 K.
+    packaging:
+      enclosure: Copper mounting bracket, also used for thermalization
+      details: Each dc electrode is the stripped centre conductor of a coaxial cable, with about 30 mm of cable clamped outside
+        the cavity by a copper plate for thermalization. Magnetic field from 60 cm Helmholtz coils outside the vacuum,
+        trapped in the access holes on cooling through Tc.
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 3000
+  data_location: Sec. V
+  details: Cryogenic Rydberg-atom apparatus at 3 K. Thermalized attenuators on the input and circulators on the output leave
+    about three thermal photons in the cavity. A HEMT at 3 K, then room temperature amplification, filtering, analog
+    heterodyne and digital homodyne downconversion. Stages, attenuation values and counts are not given. The 4.5 to 5.2 K
+    dipstick measurements used a VNA with cable losses subtracted.
+  lines:
+  - role: input
+    label: Input
+    parts:
+    - {stage: not_stated, part: attenuator, details: Thermalized at the 3 K environment}
+  - role: output
+    label: Output
+    parts:
+    - {stage: not_stated, part: circulator}
+    - {stage: not_stated, part: hemt, details: At 3 K}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 1.7e+6
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Abstract and Sec. VI
+  conditions: {temperature_mK: 3000, photon_number: 1}
+  labels: [Nb_electrodes_3K]
+  notes: Internal Q of the TE301 mode at the few photon level with electrodes, access holes and sapphire rod in place. The
+    linewidth does not change between 1 and 1e8 photons (Fig. 5), so this is also the high-power value.
+- device: D1
+  quantity: Ql
+  value: 1.65e+6
+  unit: '1'
+  statistic: single
+  uncertainty: 0.01e+6
+  data_location: Sec. V (text on Fig. 5)
+  conditions: {temperature_mK: 3000}
+  labels: [Nb_electrodes_3K]
+  notes: Quality factor from the TE301 linewidth, independent of photon number over 1 to 1e8 photons.
+- device: D1
+  quantity: kappa
+  value: 12.4
+  unit: kHz
+  statistic: single
+  uncertainty: 0.1
+  data_location: Sec. V (text on Fig. 5)
+  conditions: {temperature_mK: 3000}
+  labels: [Nb_electrodes_3K]
+  notes: TE301 linewidth, photon-number independent.
+- device: D1
+  quantity: f_res
+  value: 12.08
+  unit: GHz
+  statistic: single
+  data_location: Sec. III
+  labels: [empty]
+  notes: TE101 mode of the empty cavity, dipstick at 4.5 to 5.2 K.
+- device: D1
+  quantity: f_res
+  value: 15.86
+  unit: GHz
+  statistic: single
+  data_location: Sec. III
+  labels: [empty]
+  notes: TE201 mode of the empty cavity.
+- device: D1
+  quantity: f_res
+  value: 20.59
+  unit: GHz
+  statistic: single
+  data_location: Sec. III
+  labels: [empty]
+  notes: TE301 mode of the empty cavity.
+- device: D1
+  quantity: kappa
+  value: 5.1
+  unit: kHz
+  statistic: single
+  uncertainty: 0.1
+  data_location: Sec. III
+  conditions: {freq_GHz: 12.08}
+  labels: [empty]
+  notes: TE101 linewidth of the empty cavity in the dipstick (4.5 to 5.2 K, Fig. 2a at 4.5 K).
+- device: D1
+  quantity: kappa
+  value: 7.6
+  unit: kHz
+  statistic: single
+  uncertainty: 0.1
+  data_location: Sec. III
+  conditions: {freq_GHz: 15.86}
+  labels: [empty]
+  notes: TE201 linewidth of the empty cavity.
+- device: D1
+  quantity: kappa
+  value: 11.9
+  unit: kHz
+  statistic: single
+  uncertainty: 0.1
+  data_location: Sec. III
+  conditions: {freq_GHz: 20.59}
+  labels: [empty]
+  notes: TE301 linewidth of the empty cavity.
+- device: D1
+  quantity: Ql
+  value: 2.4e+6
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. III
+  conditions: {freq_GHz: 12.08}
+  labels: [empty]
+  notes: Q of the TE101 mode of the empty cavity from its linewidth.
+- device: D1
+  quantity: Ql
+  value: 1.7e+6
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. III
+  conditions: {freq_GHz: 20.59}
+  labels: [empty]
+  notes: Q of the TE301 mode of the empty cavity from its linewidth.
+- device: D1
+  quantity: Qi
+  value: 2.4e+6
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. III
+  conditions: {freq_GHz: 12.08}
+  labels: [empty]
+  notes: Internal Q of TE101 from the insertion loss, dipstick at 4.5 to 5.2 K. Photon number not stated. The authors
+    attribute the loss to the cavity walls, as simulated hole leakage is below 0.3 kHz.
+- device: D1
+  quantity: Qi
+  value: 1.9e+6
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Sec. III
+  conditions: {freq_GHz: 20.59}
+  labels: [empty]
+  notes: Internal Q of TE301 from the insertion loss, dipstick.
+- device: D1
+  quantity: kappa
+  value: 24.8
+  unit: kHz
+  statistic: single
+  uncertainty: 0.1
+  data_location: Sec. III, Fig. 2
+  conditions: {temperature_mK: 4500}
+  labels: [Nb_electrodes]
+  notes: TE301 linewidth with 50 Ohm terminated Nb electrodes, reproduced after remounting. The TE101 and TE201 widths with
+    electrodes varied between mountings and are not given as numbers.
+- device: D1
+  quantity: kappa
+  value: 28.2
+  unit: kHz
+  statistic: single
+  uncertainty: 0.2
+  data_location: Sec. III, Fig. 2a
+  conditions: {temperature_mK: 5200}
+  labels: [Nb_electrodes]
+  notes: Same mode and electrodes at 5.2 K.
+- device: D1
+  quantity: kappa
+  value: 58.2
+  unit: kHz
+  statistic: single
+  uncertainty: 0.2
+  data_location: Sec. III, Fig. 2b
+  conditions: {temperature_mK: 4500}
+  labels: [SPCW_electrodes]
+  notes: TE301 linewidth with silver-plated copper-weld electrodes.
+- device: D1
+  quantity: kappa
+  value: 649
+  unit: kHz
+  statistic: single
+  uncertainty: 3
+  data_location: Sec. III, Fig. 2b
+  conditions: {temperature_mK: 4500}
+  labels: [SS_electrodes]
+  notes: TE301 linewidth with stainless steel electrodes.
+- device: D1
+  quantity: kappa
+  value: 28
+  unit: kHz
+  statistic: reported
+  uncertainty: 1
+  data_location: Sec. III, Fig. 3a
+  conditions: {temperature_mK: 5200}
+  labels: [Nb_electrodes_sapphire]
+  notes: TE301 linewidth, unchanged over sapphire insertion depths that shift the mode by up to -230 MHz at 4.2 mm.
+- device: D1
+  quantity: kappa
+  value: 42
+  unit: kHz
+  statistic: single
+  uncertainty: 2
+  data_location: Sec. III, Fig. 3b inset
+  conditions: {temperature_mK: 5200}
+  labels: [Nb_electrodes_Nb_rod]
+  notes: TE301 linewidth with the Nb tuning rod in by 1.55 mm (frequency shift saturates at +54 MHz there), attributed to
+    antenna coupling to the rod.
+pending_figures:
+- {figure: Fig. 2, what: S21 spectra of TE101 to TE301 with and without electrodes, and TE301 with Nb, SPCW and stainless electrodes}
+- {figure: Fig. 3a, what: TE301 frequency shift and linewidth against sapphire insertion depth at 5.2 K}
+- {figure: Fig. 3b, what: TE301 frequency shift against Nb rod insertion depth at 300 K}
+- {figure: Fig. 5, what: TE301 linewidth against photon number from 1 to 1e8 at 3 K}

@@ -1,0 +1,190 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: valenti2023hydrogen
+institution: Karlsruhe Institute of Technology and TU Wien
+key_variable: Para-hydrogen crystal grown on top of granular aluminum lumped resonators under terahertz loading
+curation:
+  source_read: arXiv PDF v2 (sha256 7c7e2164), main text and Appendices A to E
+  source_version: arXiv:2306.04112v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 11)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: granular Al (resonators), Al (feedline and ground plane)
+  substrate: c-plane sapphire, 330 um
+  freq_GHz_min: 2.4
+  freq_GHz_max: 3.2
+  n_devices: 22
+  notes: Sample S (small loading). One 2 x 2 cm2 chip with 22 grAl lumped resonators on one CPW feedline, not all of them
+    visible. Film sheet resistance 800 Ohm per square, kinetic inductance 640 pH per square (no vocabulary entry),
+    inductor a degree-2 Hilbert curve with width w 12 um, zeroth-order cell size s 100 um and capacitor pitch p 12 um, giving
+    a computed absorptivity to free-space radiation of 11 percent. Measured in a home-built adiabatic demagnetization
+    refrigerator under deliberate terahertz loading through a 1 cm or 1 mm lid aperture or an Al-taped lid. This is the
+    only sample on which hydrogen crystals of about 1, 10 and more than 100 um were grown and tracked (three cooldowns, one
+    crystal each). Crystals lower the resonance by about 30 MHz when saturating and raise Qi by roughly 8 percent on
+    average regardless of thickness. Resonances span roughly 2.4 to 3.2 GHz (Appendix D, Fig. 3a).
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: capacitive
+    port: hanger
+    lumped_capacitor: interdigitated
+    lumped_inductor: other
+    n_per_feedline: 22
+    details: Four-finger interdigitated capacitor (finger length swept for 40 to 60 fF) and a Hilbert-curve inductor meander,
+      capacitively loaded on a CPW feedline with Al centre pin and ground plane, measured in transmission. Design provided
+      by the NIKA kinetic inductance detector team.
+    data_location: Fig. 1f, Fig. 2a, Sec. III
+  fabrication:
+    data_location: Sec. III (Samples), Sec. II (Setup), Fig. 1b,c, Acknowledgements
+    facility: KIT Nanostructure Service Laboratory (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 330
+    base_film:
+      material: granular Al
+      thickness_nm: 20
+      details: Granular aluminum whose resistivity is set by the oxygen flow during Al deposition. Deposition method and
+        temperature are not stated. The feedline and ground plane are a separate 50 nm Al layer.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: grAl resonators by e-beam lift-off lithography, then an optical lift-off step for the 50 nm Al feedline and
+        ground plane.
+    packaging:
+      enclosure: Solid aluminum transmission sample holder with PCBs and SMA connectors (NIKA design), 1.5 x 1.5 cm2 back
+        opening sealed with Al tape, lid with a 1 cm hole, a 1 mm hole in Al tape, or the hole taped over
+      enclosure_material: al
+      wirebonded: true
+      details: Al wire bonds from chip to PCB. The lid aperture lets the 3 to 4 K gas tube shine blackbody radiation onto the
+        chip, so all crystal measurements are under far higher terahertz load than in a standard dilution refrigerator.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: granular Al (resonators), Al (feedline and ground plane)
+  substrate: c-plane sapphire, 330 um
+  n_devices: 22
+  notes: Sample L (large loading). Same chip layout as sample S but with a 20 Ohm per square grAl film, kinetic inductance
+    16 pH per square, a degree-3 Hilbert-curve inductor with w 2 um, s 40 um and p 12 um, giving a computed absorptivity of
+    97 percent. With the 1 cm aperture its resonances were not visible, so no crystal was tracked on it. Only the Qi vs
+    photon number trace with the taped lid is shown (Fig. 2b).
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: capacitive
+    port: hanger
+    lumped_capacitor: interdigitated
+    lumped_inductor: other
+    n_per_feedline: 22
+    details: Same interdigitated capacitor design as sample S with a degree-3 Hilbert-curve inductor.
+    data_location: Fig. 1f, Fig. 2a, Sec. III
+  fabrication:
+    data_location: Sec. III (Samples), Sec. II (Setup), Fig. 1b,c
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 330
+    base_film:
+      material: granular Al
+      thickness_nm: 20
+      details: Same process as sample S with a lower oxygen content (20 Ohm per square).
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: As sample S.
+    packaging:
+      enclosure: Same aluminum transmission sample holder as sample S
+      enclosure_material: al
+      wirebonded: true
+measurements:
+- device: D1
+  quantity: Qc
+  value: 2.3e+5
+  unit: '1'
+  statistic: reported
+  uncertainty: 0.3e+5
+  data_location: Fig. 2a
+  notes: Coupling quality factor printed for sample S. The paper does not say whether the spread is over resonators or a fit
+    uncertainty.
+- device: D2
+  quantity: Qc
+  value: 1.2e+5
+  unit: '1'
+  statistic: reported
+  uncertainty: 0.4e+5
+  data_location: Fig. 2a
+  notes: Coupling quality factor printed for sample L.
+- device: D1
+  quantity: Qi
+  value: 0.99e+5
+  unit: '1'
+  statistic: single
+  data_location: Appendix A, Fig. S1
+  conditions: {freq_GHz: 2.448}
+  notes: One resonator of sample S with the 1 cm aperture before a thick (saturating) hydrogen crystal was grown, circle
+    fit. Photon number not stated. The same resonator has Qc 1.66e5 (Fig. S1 caption).
+- device: D1
+  quantity: Qi
+  value: 1.09e+5
+  unit: '1'
+  statistic: single
+  data_location: Appendix A, Fig. S1
+  conditions: {freq_GHz: 2.417}
+  notes: The same resonator after the thick crystal was grown, about 10 percent higher Qi and a resonance about 30 MHz
+    lower.
+- device: D1
+  quantity: Qc
+  value: 1.66e+5
+  unit: '1'
+  statistic: single
+  data_location: Fig. S1 caption
+  notes: Coupling Q of the resonator shown in Fig. S1, linewidth about 25 kHz.
+- device: D1
+  quantity: f_res
+  value: 2.448
+  unit: GHz
+  statistic: single
+  data_location: Fig. S1
+  notes: Resonance of the Fig. S1 resonator before crystal growth.
+- device: D1
+  quantity: f_res
+  value: 2.417
+  unit: GHz
+  statistic: single
+  data_location: Fig. S1
+  notes: Resonance of the Fig. S1 resonator after a thick crystal.
+pending_figures:
+- {figure: Fig. 2b, what: 'Qi vs mean photon number averaged over resonators, sample S with taped lid, 1 mm and 1 cm apertures, and sample L with taped lid'}
+- {figure: Fig. 3a, what: 'Qi of every visible sample S resonator vs frequency before and after hydrogen crystals of three thicknesses, at the highest power (about -95 dBm on chip)'}
+- {figure: Fig. 3b, what: Relative Qi change vs crystal-induced frequency shift for the three crystals}
+- {figure: Fig. 3c, what: Histogram of relative Qi change}
+- {figure: Fig. S2d, what: Histogram of measured frequency shifts of sample S resonators after crystal growth}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Home-built adiabatic demagnetization refrigerator (GGG and FAA salt pills) with pulse tube and liquid helium
+  base_temperature_mK: 50
+  data_location: Sec. II, Fig. 1a, Appendix B
+  details: Stages are 50 K, 4 K, a GGG pill at about 1 K and an FAA pill at about 50 mK holding the sample. The 1 K GGG
+    attenuator is assigned to still and the 50 mK FAA attenuator to mxc, since the vocabulary has no ADR stages. The output
+    isolator is drawn below the 4 K plate, and the cryogenic amplifier between the 50 K and 4 K plates, assigned here to 4K.
+    Appendix B gives about 65 dB measured total input attenuation in 2 to 6 GHz, the nominal 50 dB of attenuators plus
+    about 15 dB of cable loss. A hydrogen gas line with iron oxide para-conversion stages at 50 K and 4 K ends above the
+    sample lid.
+  lines:
+  - role: input
+    label: VNA in
+    parts:
+    - {stage: room_temperature, part: attenuator, details: 'Variable, -30 to 0 dB'}
+    - {stage: 50K, part: attenuator, dB: 10}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 10, details: On the GGG (about 1 K) pill}
+    - {stage: mxc, part: attenuator, dB: 20, details: On the FAA (about 50 mK) pill}
+  - role: output
+    label: VNA out
+    parts:
+    - {stage: not_stated, part: isolator, details: Drawn below the 4 K plate}
+    - {stage: 4K, part: amplifier, gain_dB: 25, details: Cryogenic amplifier drawn between the 50 K and 4 K plates}
+    - {stage: room_temperature, part: amplifier, gain_dB: 30}

@@ -1,0 +1,243 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: gunzler2025spin
+institution: Karlsruhe Institute of Technology
+key_variable: Gradiometric granular aluminum nanojunction fluxonium (gralmonium) operated in in-plane magnetic fields up to 1.2 T
+curation:
+  source_read: arXiv PDF v2 (sha256 2473de8f), main text and Appendices A to E
+  source_version: arXiv:2501.03661v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 11)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D waveguide (cylindrical copper)
+  base_metal: granular Al (single 20 nm layer, whole circuit)
+  substrate: c-plane sapphire, double-side polished
+  junction_stack: grAl nano-junction (about 20 nm cube constriction), no separate tunnel barrier
+  junction_method: single-layer evaporation through a single resist layer
+  freq_GHz_min: 2.365
+  freq_GHz_max: 2.365
+  n_devices: 1
+  notes: One gradiometric gralmonium with two flux loops of 10 percent mismatched area, which cuts the sensitivity to
+    perpendicular flux by a factor of 4.6. Galvanically coupled to a 1 mm grAl stripline readout resonator. Film sheet
+    inductance 0.75 nH per square (resistivity 2000 uOhm cm, sheet resistance 1 kOhm per square). Fitted loop inductance Lq
+    360 nH (no vocabulary entry). In-plane field up to 1.2 T shifts the sweet-spot qubit frequency up by only 32 MHz (1
+    percent). T1 and T2E stay roughly constant up to 1.2 T, T2R drops above 1 T, a T1 dip near 85 mT marks a g = 2 spin-1/2
+    ensemble crossing the qubit, and the echo flux noise amplitude falls by about 2 with field (spin freezing, fitted spin
+    bath temperature 85 mK). Critical fields from the field dependence of the fitted energies are 6.8 T for the
+    nanojunction and 4.9 T for the inductor and resonator (no vocabulary entry). The qubit frequency changes after thermal
+    cycling (1.8, 2.37 and 2.5 GHz in different cooldowns, Fig. 8). All values at the half-flux sweet spot in zero field
+    unless conditions or notes say otherwise. A non-gradiometric twin device was used only for the flux period comparison
+    (Fig. 6) and has no coherence data.
+  qubit:
+    tunability: flux_tunable
+    junction_config: nanowire_junction
+    superinductance: granular_al
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    readout_resonator: stripline
+    readout_coupling: galvanic
+    feedline_coupling: other
+    readout_port: reflection
+    flux_bias: global_coil
+    regime: EJ/h 32.2 GHz, EC/h 14.1 GHz, EL/h 0.454 GHz
+    details: grAl nanojunction shunted by an interdigitated finger capacitor and two grAl flux loops (gradiometric), one loop
+      extending into the 4 um wide, 1 mm long grAl stripline readout resonator, coupled through a shared inductance Ls. The
+      resonator couples to the evanescent field of a stripped coaxial pin in a cylindrical copper waveguide below cutoff
+      (single-port reflection). Flux from a Helmholtz pair perpendicular to the chip, in-plane field from a solenoid of a
+      2D vector magnet.
+    data_location: Fig. 1a,b, main text p. 2-3, Appendix B, Fig. 4
+  fabrication:
+    data_location: Appendix A (Fabrication details), Appendix B, Fig. 4, Acknowledgements
+    facility: KIT Nanostructure Service Laboratory and Karlsruhe Nano Micro Facility (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      details: Double-side polished. Chip 3 x 10 mm.
+    base_film:
+      material: granular Al
+      deposition_temp_C: room_temperature
+      thickness_nm: 20
+      details: Single evaporation step in an oxygen atmosphere at about 1e-4 mbar and about 1 nm/s, after Ti gettering to
+        about 1e-8 mbar. Final sheet resistance 1 kOhm per square. The kind of evaporation source is not named, so the
+        deposition field is left out.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: Single PMMA A4 layer with an 8 nm Al anti-static layer, 100 keV e-beam writer, anti-static layer removed in
+        MF319 (TMAH), developed in IPA and water 1 to 3 at 6 C. 15 s Ar/O2 Kaufman plasma clean before deposition. Lift off in
+        acetone, 30 min ultrasonic NEP and ethanol.
+    junction:
+      method: nanowire
+      lithography: ebeam
+      details: The nanojunction is a lithographically defined grAl constriction of about 20 nm in the same single layer as
+        the rest of the circuit.
+    packaging:
+      enclosure: Cylindrical copper waveguide sample holder (3 mm inner diameter, 0.3 mm wall, cutoff about 60 GHz) inside a
+        2D vector magnet
+      enclosure_material: cu
+      magnetic_shield: false
+      ir_shielding: true
+      details: Chip clamped with a copper dowel and Apiezon N grease, holder anchored to the 30 mK stage. The vector magnet
+        sits on the 4 K stage with a 1 mm gap and no shielding between it and the holder. An infrared filter sits in front of
+        the holder on the microwave line, but no extra thermal shielding, which the paper blames for the high qubit
+        population.
+measurements:
+- device: D1
+  quantity: T1
+  value: 8
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 1, Fig. 2a
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Energy relaxation time that stays roughly constant in in-plane fields from 0 to beyond 1 T.
+- device: D1
+  quantity: T2E
+  value: 3
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: Main text p. 1, Fig. 2a
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Hahn echo time, robust in fields beyond 1 T.
+- device: D1
+  quantity: T2R
+  value: 1.5
+  unit: us
+  statistic: max
+  data_location: Main text p. 3, Fig. 2a
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Largest Ramsey time over the field sweep, at low field.
+- device: D1
+  quantity: T2R
+  value: 0.7
+  unit: us
+  statistic: reported
+  data_location: Main text p. 3, Fig. 2a
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Ramsey time in in-plane fields above 1 T, attributed to more low-frequency flux noise (magnet vibration, vortices).
+- device: D1
+  quantity: T1
+  value: 5.4
+  unit: us
+  statistic: fit_parameter
+  data_location: Main text p. 5, Fig. 3b
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Total qubit relaxation time 1/Gamma1 from the TLS ladder model fit (102 TLSs) of the hyperpolarization data in
+    zero field, of which cross-relaxation to the long-lived TLSs is 1/(22 us). At the ESR field the fitted cross-relaxation
+    is 1/(33 us).
+- device: D1
+  quantity: Gamma1
+  value: 140
+  unit: 1/ms
+  statistic: fit_parameter
+  data_location: Appendix E, Fig. 9
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Intrinsic qubit relaxation rate Gamma_q printed as 140 kHz (1 kHz is 1/ms) from the joint Solomon-equation fit of
+    the varying-N hyperpolarization data. The same fit gives a total cross-relaxation of 45 kHz. Angular or not is unstated.
+- device: D1
+  quantity: f01
+  value: 2.365
+  unit: GHz
+  statistic: single
+  data_location: Main text p. 3, Fig. 1c
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Zero field. Rises by 32 MHz at 1.2 T in-plane field (Fig. 1d).
+- device: D1
+  quantity: EJ
+  value: 32.2
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. 1e caption, main text p. 3
+  notes: Joint fit of g-e and g-f transitions to the fluxonium Hamiltonian in zero field. Corresponds to Ic 64.9 nA.
+- device: D1
+  quantity: EC
+  value: 14.1
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. 1e caption, main text p. 3
+- device: D1
+  quantity: EL
+  value: 0.454
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. 1e caption, main text p. 3
+  notes: Corresponds to Lq 360 nH.
+- device: D1
+  quantity: C_sigma
+  value: 1.37
+  unit: fF
+  statistic: fit_parameter
+  data_location: Fig. 1e caption, main text p. 3
+  notes: Total qubit capacitance C from the spectrum fit, dominated by the interdigitated capacitor.
+- device: D1
+  quantity: Ic
+  value: 64.9
+  unit: nA
+  statistic: reported
+  data_location: Fig. 1e caption
+  notes: Nanojunction critical current the paper derives from the fitted EJ.
+- device: D1
+  quantity: kappa
+  value: 1.2
+  unit: MHz
+  statistic: reported
+  data_location: Appendix B, Fig. 5 caption
+  notes: Readout resonator linewidth.
+- device: D1
+  quantity: T_eff
+  value: 165
+  unit: mK
+  statistic: single
+  data_location: Appendix B, Fig. 5 caption
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Qubit temperature from the IQ histogram population in zero field, 540 ns readout at about 25 photons.
+- device: D1
+  quantity: T_eff
+  value: 150
+  unit: mK
+  statistic: single
+  data_location: Appendix B, Fig. 5 caption
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Same at 1.2 T in-plane field.
+- device: D1
+  quantity: P_excited
+  value: 40
+  unit: percent
+  statistic: reported
+  qualifier: '~'
+  data_location: Appendix B
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 2.36}
+  notes: Thermal excited population, attributed to thermal photons entering the holder for lack of extra shielding.
+pending_figures:
+- {figure: Fig. 2a, what: 'T1, T2R and T2E vs in-plane magnetic field up to 1.2 T at half flux'}
+- {figure: Fig. 2d, what: T1 vs in-plane field up to 120 mT with the ESR dip, inset ESR field vs qubit frequency}
+- {figure: Fig. 2e, what: Ramsey and echo pure dephasing times vs field}
+- {figure: Fig. 2f-g, what: Echo flux noise dephasing rate vs flux at three fields and flux noise amplitude vs field}
+- {figure: Fig. 1d,f, what: Sweet-spot qubit frequency vs field and relative superconducting gap suppression vs field}
+- {figure: Fig. 3b-d, what: Qubit population relaxation after TLS hyperpolarization at 0 T, at the ESR field and above 1 T}
+- {figure: Fig. 8, what: Flux noise amplitude vs field for three qubit frequencies from different cooldowns}
+- {figure: Fig. 9, what: Hyperpolarization relaxation curves for N = 1 to 10000 preparations}
+resources:
+- id: R1
+  kind: raw_data
+  availability: open
+  url: https://doi.org/10.5281/zenodo.17312111
+  license: not_stated
+  description: Data and code behind the article (Zenodo), license not checked
+  data_location: Data availability statement, Ref. 63
+setups:
+- id: W1
+  devices: [D1]
+  data_location: Appendix B, Fig. 4
+  details: Only partly described. The sample holder is anchored to the 30 mK stage (the stage name is the paper's) and
+    measured in single-port reflection through a stripped coaxial pin, with an infrared filter in front of the holder. The
+    2D vector magnet is on the 4 K stage. No attenuators, amplifiers or other parts are listed.
+  lines:
+  - role: input
+    label: reflection port
+    parts:
+    - {stage: sample, part: ir_filter, details: Infrared filter in front of the sample holder}

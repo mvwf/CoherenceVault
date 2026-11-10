@@ -174,11 +174,21 @@ function card(ic, title, text, href) {
 // ------------------------------------------------------------------ Explore
 
 const FACETS = [["quantity", "Quantity"], ["type", "Device type"], ["metal_family", "Metal (grouped)"], ["base_metal", "Base metal as stated"], ["fab_substrate_material", "Substrate material"], ["substrate", "Substrate as stated"],
-  ["statistic", "Statistic"], ["tier", "Tier"]];
+  ["statistic", "Statistic"], ["tier", "Tier"], ["shared_files", "Data or code shared"], ["read_free", "Published version"]];
 
 route("explore", (main, _args, params) => {
   // Grouped labels next to the free text, so "Nb (Ta-capped)" and "c-plane sapphire, 500 um" filter with their family.
   QV.measAll.forEach(r => { if (r.metal_family == null) r.metal_family = metalGroup(r.base_metal) === "not stated" ? "" : metalGroup(r.base_metal); });
+  // What a reader can get beyond the numbers: shared files (records' resources) and an openly licensed published version.
+  if (!QV.paperAccess) {
+    const open = new Set(QV.resources.filter(x => x.availability === "open").map(x => x.citekey));
+    const asked = new Set(QV.resources.filter(x => x.availability === "on_request").map(x => x.citekey));
+    QV.paperAccess = k => ({
+      shared_files: open.has(k) ? "public files" : asked.has(k) ? "on request only" : "none listed",
+      read_free: (QV.openAccess || {})[k]?.published_open === "yes" ? "open access (CC)" : (QV.openAccess || {})[k] ? "not openly licensed" : "preprint only",
+    });
+  }
+  QV.measAll.forEach(r => { if (r.shared_files == null) Object.assign(r, QV.paperAccess(r.citekey)); });
   const state = Object.fromEntries(FACETS.map(([k]) => [k, params.get(k) || ""]));
   state.text = params.get("text") || "";
   state.all = params.get("all") === "1";
@@ -271,6 +281,14 @@ route("paper", (main, [key]) => {
   if (s.doi) links.push(h("a", { href: `https://doi.org/${s.doi}`, target: "_blank", rel: "noopener" }, `doi:${s.doi}`));
   if (s.arxiv) links.push(h("a", { href: `https://arxiv.org/abs/${s.arxiv}`, target: "_blank", rel: "noopener" }, `arXiv:${s.arxiv}`));
   links.push(h("a", { href: ghURL(`blob/main/data/sources/${key}.yaml`), target: "_blank", rel: "noopener" }, "record on GitHub"));
+  // Where to read it free: the published version when it is openly licensed, otherwise the arXiv version.
+  const oa = (QV.openAccess || {})[key];
+  const readFree = oa?.published_open === "yes"
+    ? h("span.oa-badge.open", { title: `OpenAlex lists the published version under ${oa.license.toUpperCase()} (checked ${oa.date})` },
+        "Published version open access (", oa.license.toUpperCase(), ") · ", h("a", { href: oa.url, target: "_blank", rel: "noopener" }, "read it"))
+    : oa ? h("span.oa-badge", { title: `OpenAlex finds no openly licensed published version (checked ${oa.date})` },
+        "Published version not openly licensed", s.arxiv ? [" · ", h("a", { href: `https://arxiv.org/abs/${s.arxiv}`, target: "_blank", rel: "noopener" }, "read the arXiv version free")] : "")
+    : null;
   const meas = QV.measAll.filter(r => r.citekey === key);
   const cur = rec.curation || {};
   main.append(
@@ -278,6 +296,7 @@ route("paper", (main, [key]) => {
     h("h1", {}, plainBib(f.title) || s.title),
     h("p", {}, shortAuthors(plainBib(f.author) || s.first_author, s.pi_lab), h("br"), h("i", {}, plainBib(f.journal || s.journal)), s.year ? ` (${s.year})` : ""),
     h("p.links", {}, links.flatMap((a, i) => (i ? [" · ", a] : [a]))),
+    ...(readFree ? [h("p.oa-line", {}, readFree)] : []),
     paperSummary(key, rec, s),
     h("dl.facts", {},
       fact("Tier", h("span", {}, tierBadge(s.tier), " ", TIER_TEXT[s.tier] || "")),

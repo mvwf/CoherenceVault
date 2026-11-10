@@ -37,8 +37,17 @@ def library_vor() -> set[str]:
     return {r["citekey"] for r in csv.DictReader(open(path, newline="")) if r["kind"] == "vor"}
 
 
+def open_vor() -> dict:
+    """{citekey: license} for papers whose published version is openly licensed (data/open_access.csv, OpenAlex)."""
+    path = LOG_DIR.parent / "data" / "open_access.csv"
+    if not path.exists():
+        return {}
+    return {r["citekey"]: r["license"] for r in csv.DictReader(open(path, newline="")) if r["published_open"] == "yes"}
+
+
 def main() -> None:
     sources = load_sources()
+    oa = open_vor()
     vor_in_library = library_vor()
     _, bib = read_bib()
     pp = LOG_DIR / "params_pass.csv"
@@ -55,6 +64,7 @@ def main() -> None:
             rows.append((k, "confirm_pub", f.get("qv_publication_hint", "")))
         if f.get("qv_status") == "published" and f.get("qv_vor_checked") != "yes":
             lib = ("openly licensed VoR is in the paper library" if k in vor_in_library
+                   else f"the VoR is {oa[k]} (OpenAlex), fetch it with scripts/library.py fetch-oa" if k in oa
                    else "no openly licensed VoR, so it cannot be checked from open sources")
             rows.append((k, "check_vor", f"numbers from {f.get('qv_extracted_from')}; {lib}"))
         m_read = re.search(r"v(\d+)$", f.get("qv_extracted_from", ""))

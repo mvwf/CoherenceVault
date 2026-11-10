@@ -1,0 +1,472 @@
+# Q-Vault source record. Written in the lab round 2 intake pass (batch 8).
+citekey: jha2026bosonic
+institution: Massachusetts Institute of Technology (RLE and Lincoln Laboratory)
+key_variable: Planar Archimedean spiral storage resonator controlled by a weakly coupled heavy fluxonium (GKP error correction)
+curation:
+  source_read: arXiv v2 PDF (full text and supplementary material S1 to S8, 40 pages), downloaded from arXiv
+  source_version: arXiv:2609.26880v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si, 725 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  freq_GHz_min: 0.233
+  freq_GHz_max: 0.233
+  n_devices: 1
+  notes: Heavy fluxonium control qubit operated at the half-flux sweet spot, dispersively coupled to the on-chip spiral
+    storage resonator D2 and to a readout resonator. The half-flux coherence is probably limited by photon shot noise
+    of the readout resonator, from which the paper infers a readout resonator temperature of 41 +/- 1 mK. Lifetimes
+    vary in time; the headline values are the mean and sample standard deviation over several hours of one day, while
+    values measured alongside the logical error budget were T1 331 +/- 24 us and T2E 36.1 +/- 3.6 us. Native-gate RB
+    infidelity 0.216 +/- 0.012 percent (coherence limit 0.140 percent), GST infidelities 0.148 and 0.140 percent for X/2
+    and Y/2, and a pulsed reset to 96.59 percent ground state in 484 ns (Sec. S7 C, S4 A 3); infidelities are not stored
+    because F1Q holds fidelities. The f0-g1 sideband used for reset is at 3.295 GHz and the e-f transition at 2.667 GHz.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_port: reflection
+    flux_bias: on_chip_line
+    regime: heavy fluxonium, EJ/EC about 3.5, operated at half flux
+    details: Single small Dolan junction shunted by a Josephson junction array (junction count not given) and a capacitor.
+      An on-chip flux line carries the DC bias, the baseband pulses for single-qubit rotations and the two upconverted
+      reset tones, so the qubit has no separate charge drive line. The readout resonator stub couples through an on-chip
+      Purcell filter to a port measured in reflection through a circulator. Weak coupling to the storage resonator
+      (two_chi 23 kHz, g about 1.626 MHz from diagonalization). Chip 5 x 5 mm, with Al airbridge crossovers joining
+      ground-plane sections.
+    data_location: Main text Sec. I, Fig. 1b, Supplement S1 (Control, Fabrication), Fig. S1, Table S2, Sec. S8
+  fabrication:
+    data_location: Supplement S1 (Fabrication)
+    facility: MIT Lincoln Laboratory
+    substrate:
+      material: si
+      grade: high resistivity
+      thickness_um: 725
+      wafer_diameter_mm: 200
+      details: 8 inch wafer (200 mm is the nominal size).
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 250
+      vendor_or_tool: MIT Lincoln Laboratory, process similar to its process of record (Ref. 1 of the supplement)
+    patterning:
+      lithography: other
+      details: Optical lithography for resonators, drive lines, qubit pads and the spiral (tool not stated). Al airbridge
+        crossovers in a separate step.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      details: Dolan junction and junction array by e-beam lithography and double-angle Al evaporation.
+    post_treatment:
+      steps: [solvent_clean]
+      details: Protective resist, dicing into 5 x 5 mm dies, then NMP, acetone and isopropanol clean.
+    packaging:
+      enclosure: Aluminum sample holder with a Rogers TMM10i PCB
+      enclosure_material: al
+      magnetic_shield: true
+      details: Mu-metal shield around the sample can, and a mu-metal mixing chamber can.
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si, 725 um
+  freq_GHz_min: 4.138
+  freq_GHz_max: 4.138
+  n_devices: 2
+  notes: Archimedean spiral resonator (ASR) storage mode on the fluxonium chip D1 (sub-device ASR-main), plus the same
+    design on an earlier wafer (ASR-prior). Intrinsic storage pure dephasing time 1.08 +/- 0.16 ms (no vocabulary
+    quantity for a dephasing time), self-Kerr 2.4 Hz with the qubit in g and -0.007 Hz in e. GKP logical lifetimes
+    (Table S4) uncorrected TX 49.6, TY 23.2, TZ 46.2, average 35.3 us; with error correction 73.6, 39.1, 70.3 and 56.2 us,
+    a 1.59 +/- 0.05 gain (no vocabulary quantity). The paper attributes the remaining logical error mainly to the storage
+    dephasing. Stored as resonator_lumped because the vocabulary has no spiral resonator kind.
+  sub_devices:
+  - {label: ASR-main, attributes: {mode_freq_GHz: 4.138}, notes: 'Storage resonator of the reported device'}
+  - {label: ASR-prior, notes: 'Same ASR design on a device from an earlier Lincoln Laboratory fabrication run, packaged identically'}
+  resonator:
+    kind: other
+    port: other
+    details: Circular Archimedean spiral of 14 turns, 8 um trace, 8 um gap between rungs, 6 um inner radius. Couples to a
+      dedicated storage drive line, to the fluxonium drive and to the readout line, with coupling Q values 1.11e7, 3.74e7
+      and 1.51e9 estimated from a nominally identical device. Displacement pulses reach the storage drive line through
+      hybrid couplers shared with other devices.
+    data_location: Supplement S2 A, Fig. 1b, Fig. S1
+  fabrication:
+    data_location: Supplement S1 (Fabrication)
+    facility: MIT Lincoln Laboratory
+    notes: Same chip and process as D1 (250 nm MBE Al on 725 um high-resistivity Si, optical lithography).
+    substrate:
+      material: si
+      thickness_um: 725
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 250
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  freq_GHz_min: 4.18
+  freq_GHz_max: 4.18
+  n_devices: 1
+  notes: Storage resonator of an earlier fluxonium device iteration made as a CPW instead of a spiral, from the same
+    Lincoln Laboratory run as ASR-prior, with identical qubit, readout and packaging. The about threefold higher Q of the
+    spiral is attributed to the geometry.
+  resonator:
+    kind: cpw_unspecified
+    center_width_um: 10
+    gap_um: 60
+    details: CPW with a 10 um centre trace and a 60 um gap.
+    data_location: Supplement S2 A
+  fabrication:
+    data_location: Supplement S2 A
+    facility: MIT Lincoln Laboratory
+    notes: Nominally identical process parameters to D1 in a prior fabrication run.
+    base_film:
+      material: Al
+      deposition: mbe
+- id: D4
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si, 500 um
+  n_devices: 6
+  notes: Separate resonator-only test chip from the group's Nb process at MIT.nano, 5 x 5 mm, with three spirals and three
+    quarter-wave CPW resonators on one feedline at gaps of 10, 22 and 34 um (CPW trace 10 um, ASR trace 6 um). Qi rises
+    with gap for both kinds and the spirals reach about twice the CPW Qi at each gap (Fig. S2c). Measured at 14 mK base
+    with about -172 dBm at the mixing chamber (after an estimated -82 dB of input attenuation), giving mean photon number
+    well below one. Individual Qi values are only in Fig. S2c.
+  sub_devices:
+  - {label: CPW-10, attributes: {resonator_kind: cpw_quarter_wave}, notes: '10 um gap'}
+  - {label: CPW-22, attributes: {resonator_kind: cpw_quarter_wave}, notes: '22 um gap'}
+  - {label: CPW-34, attributes: {resonator_kind: cpw_quarter_wave}, notes: '34 um gap'}
+  - {label: ASR-10, attributes: {resonator_kind: other}, notes: 'Archimedean spiral, 10 um gap'}
+  - {label: ASR-22, attributes: {resonator_kind: other}, notes: 'Archimedean spiral, 22 um gap'}
+  - {label: ASR-34, attributes: {resonator_kind: other}, notes: 'Archimedean spiral, 34 um gap'}
+  resonator:
+    port: hanger
+    n_per_feedline: 6
+    details: Mixed spirals and quarter-wave CPWs (sub-device resonator_kind), fitted with a hanger model including a Fano
+      phase.
+    data_location: Supplement S2 B, Fig. S2a
+  fabrication:
+    data_location: Supplement S2 B
+    facility: MIT.nano
+    substrate:
+      material: si
+      thickness_um: 500
+      wafer_diameter_mm: 50.8
+      details: 2 inch wafer (50.8 mm is the unit conversion).
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 275
+    patterning:
+      lithography: other
+      etch: dry_chlorine
+      details: Optical photolithography and a chlorine-based reactive ion etch.
+    post_treatment:
+      steps: [solvent_clean, boe]
+      details: Protective resist for dicing, stripped in NMP, acetone and isopropanol rinses, then 20 min buffered oxide etch
+        just before packaging and cooldown within 24 h.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Leiden Cryogenics CS-CF81-1500
+  base_temperature_mK: 10
+  shielding: [mu_metal]
+  data_location: Supplement S1 (Control), Fig. S1, Table S1
+  details: Plates drawn as 300 K, 50 K, 4 K, still (600 mK), cold plate (80 mK), mixing chamber (10 mK) and the sample
+    can. Attenuator values are read from the symbol sizes of the Fig. S1 legend (20, 10, 6, 3 dB); a small attenuator
+    whose size is ambiguous is listed without dB. The final 20 dB of the readout input sits on the sample can through a
+    directional coupler, lowering the readout resonator temperature. The flux line combines a twisted-pair DC bias (CRC
+    filter at 4 K, CLC 1.9 MHz and stainless steel powder filters at the mixing chamber) with RF control at a bias tee.
+    TWPA from MIT Lincoln Laboratory, HEMT at 4 K, MITEQ amplifier at room temperature. The storage drive line feeds
+    several devices through hybrid couplers. D3 and D4 were measured in other cooldowns with no wiring described.
+  lines:
+  - role: flux
+    label: Fluxonium flux line (RF and DC)
+    parts:
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: bias_tee, details: Joins the twisted-pair DC bias}
+  - role: readout_input
+    label: Readout in
+    parts:
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, details: "Small attenuator, value not legible from the symbol"}
+    - {stage: sample, part: directional_coupler, dB: 20, details: "Coupler drawn with a -20 dB port; the caption says the final 20 dB of the readout input is thermalized to the sample can through it"}
+    - {stage: sample, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: sample, part: circulator}
+  - role: output
+    label: Readout out
+    parts:
+    - {stage: sample, part: circulator}
+    - {stage: sample, part: isolator, count: 2}
+    - {stage: mxc, part: directional_coupler, details: Brings in the TWPA pump}
+    - {stage: mxc, part: twpa, model: MIT Lincoln Laboratory TWPA}
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 4}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: 4K, part: hemt}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+  - role: drive
+    label: Storage drive
+    parts:
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: other, count: 2, details: Hybrid couplers splitting the line to other devices}
+measurements:
+- device: D1
+  quantity: T1
+  value: 451
+  unit: us
+  statistic: time_avg
+  uncertainty: 70
+  data_location: Abstract, main text Sec. I, Table S2, Fig. S3c
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Mean and sample standard deviation over several hours of one day at half flux.
+- device: D1
+  quantity: T2R
+  value: 85
+  unit: us
+  statistic: time_avg
+  uncertainty: 11
+  data_location: Table S2, Fig. S3
+  conditions: {flux_Phi0: sweet_spot}
+- device: D1
+  quantity: T2E
+  value: 91
+  unit: us
+  statistic: time_avg
+  uncertainty: 10
+  data_location: Main text Sec. I, Table S2, Fig. S3
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Limited by photon shot-noise dephasing from the readout resonator, per the paper.
+- device: D1
+  quantity: T1
+  value: 331
+  unit: us
+  statistic: reported
+  uncertainty: 24
+  data_location: Supplement S7 C
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Measured alongside the logical error budget (Fig. S12), lower than the long-term average because lifetimes drift.
+- device: D1
+  quantity: T2E
+  value: 36.1
+  unit: us
+  statistic: reported
+  uncertainty: 3.6
+  data_location: Supplement S7 C
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Measured alongside the logical error budget (Fig. S12).
+- device: D1
+  quantity: EC
+  value: 0.789
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table S2
+  notes: From fitting the diagonalized spectrum to spectroscopy (Sec. S4 A 1).
+- device: D1
+  quantity: EJ
+  value: 2.782
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table S2
+- device: D1
+  quantity: EL
+  value: 0.372
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Table S2
+- device: D1
+  quantity: EJ_EC
+  value: 3.5
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text Sec. I
+- device: D1
+  quantity: f01
+  value: 0.233
+  unit: GHz
+  statistic: single
+  data_location: Table S2
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Main text rounds it to about 230 MHz.
+- device: D1
+  quantity: anharmonicity
+  value: 2.4
+  unit: GHz
+  statistic: reported
+  qualifier: '~'
+  data_location: Main text Sec. I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Stated as (omega_ef - omega_ge)/2pi, positive for this fluxonium. Table S2 gives omega_ef/2pi = 2.667 GHz.
+- device: D1
+  quantity: f_readout
+  value: 6.170
+  unit: GHz
+  statistic: single
+  data_location: Table S2
+- device: D1
+  quantity: two_chi
+  value: 7.0
+  unit: MHz
+  statistic: single
+  data_location: Table S2
+  notes: Readout dispersive coupling chi_qr/2pi. Stored as two_chi on the assumption that it follows the paper's
+    -chi a^dag a sigma_z / 2 convention used for the storage coupling, in which chi is the full g-e shift. Reviewer check.
+- device: D1
+  quantity: kappa_ext
+  value: 2.42
+  unit: MHz
+  statistic: single
+  data_location: Table S2
+- device: D1
+  quantity: kappa_int
+  value: 0.41
+  unit: MHz
+  statistic: single
+  data_location: Table S2
+- device: D1
+  quantity: g_qr
+  value: 39.9
+  unit: MHz
+  statistic: reported
+  data_location: Supplement S8 (other advantages of the fluxonium, Fig. S13 discussion)
+  notes: Derived by matching numerical diagonalization to the measured 7.0 MHz dispersive coupling, not measured directly.
+- device: D2
+  quantity: f_res
+  value: 4.138
+  unit: GHz
+  statistic: single
+  labels: [ASR-main]
+  data_location: Main text Sec. I, Table S2
+- device: D2
+  quantity: T1
+  value: 103
+  unit: us
+  statistic: single
+  uncertainty: 2
+  labels: [ASR-main]
+  data_location: Main text Sec. I, Table S2, Fig. S6c
+  notes: Single-photon lifetime of the storage spiral from an exponential fit.
+- device: D2
+  quantity: Ql
+  value: 2650000
+  unit: '1'
+  statistic: reported
+  labels: [ASR-main]
+  data_location: Main text Sec. I, Supplement S2 A, S4 B
+  notes: Overall resonator Q, which the paper gives as omega_a times T1a.
+- device: D2
+  quantity: Qi_SP
+  value: 3850000
+  unit: '1'
+  statistic: reported
+  qualifier: '~'
+  labels: [ASR-main]
+  data_location: Supplement S2 A
+  notes: Internal Q estimated by the authors by removing coupling Q values measured on a nominally identical device.
+- device: D2
+  quantity: two_chi
+  value: 23
+  unit: kHz
+  statistic: single
+  labels: [ASR-main]
+  data_location: Main text Sec. I, Table S2
+  notes: Dispersive coupling chi/2pi at half flux, defined by -chi a^dag a sigma_z / 2, so the full g-e shift.
+- device: D2
+  quantity: Ql
+  value: 2290000
+  unit: '1'
+  statistic: single
+  labels: [ASR-prior]
+  data_location: Supplement S2 A
+  notes: Resonator Q of the ASR storage on the earlier device.
+- device: D3
+  quantity: Ql
+  value: 720000
+  unit: '1'
+  statistic: single
+  data_location: Supplement S2 A
+  conditions: {freq_GHz: 4.18}
+  notes: Resonator Q of the CPW storage on the earlier device.
+- device: D4
+  quantity: Qi_SP
+  value: 4000000
+  unit: '1'
+  statistic: min
+  qualifier: '~'
+  labels: [ASR-10, ASR-22, ASR-34]
+  data_location: Supplement S2 B, Fig. S2c
+  conditions: {temperature_mK: 14}
+  notes: Low end of the low-power (mean photon number well below one) internal Q range of the three Nb spirals.
+- device: D4
+  quantity: Qi_SP
+  value: 6000000
+  unit: '1'
+  statistic: max
+  qualifier: '~'
+  labels: [ASR-10, ASR-22, ASR-34]
+  data_location: Supplement S2 B, Fig. S2c
+  conditions: {temperature_mK: 14}
+  notes: High end of the same range.
+- device: D4
+  quantity: kappa_ext
+  value: 2.53
+  unit: kHz
+  statistic: single
+  labels: [ASR-34]
+  data_location: Supplement S2 B, Fig. S2b
+  conditions: {temperature_mK: 14}
+- device: D4
+  quantity: kappa_int
+  value: 0.807
+  unit: kHz
+  statistic: single
+  labels: [ASR-34]
+  data_location: Supplement S2 B, Fig. S2b
+  conditions: {temperature_mK: 14}
+  notes: Lowest-power trace of the 34 um gap spiral.
+resources:
+- id: R1
+  kind: analysis_code
+  availability: open
+  url: https://github.com/EQuS/jaxquantum
+  license: not_stated
+  description: JAXQuantum, the open-source toolkit used for offline GKP control compilation (Sec. S5)
+  data_location: Supplement S5 and references
+pending_figures:
+- {figure: Fig. S2c, what: "Low-power internal Q against gap for three Nb spirals and three Nb quarter-wave CPWs"}
+- {figure: Fig. S3, what: "Fluxonium spectroscopy against flux, and histograms and traces of T1, T2R and T2E at half flux over several hours"}
+- {figure: Fig. S4a, what: "Fluxonium coherence against flux bias"}
+- {figure: Fig. S6, what: "Storage spectroscopy and single-photon decay giving T1a"}
+- {figure: Fig. S8d, what: "Storage dephasing envelope giving T_phi of 1.08 ms"}
+- {figure: Fig. 3-4 and Fig. S12, what: "GKP logical decay with and without error correction, RB, GST and repeated-ECD fluxonium decay"}

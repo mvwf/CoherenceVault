@@ -235,6 +235,9 @@ blok2020quantum,W1,D1 D2 D3,BlueFors XLD,10,,4,output,,,,7,still,isolator,,,,,,,
 blok2020quantum,W1,D1 D2 D3,BlueFors XLD,10,,4,output,,,,8,4K,lowpass_filter,,,,,,,Box with the low-pass glyph labeled Cu in Fig. 6. The Cu label is not explained,Appendix B (Experimental setup) and Fig. 6,arXiv:2003.03307v2
 blok2020quantum,W1,D1 D2 D3,BlueFors XLD,10,,4,output,,,,9,4K,hemt,,,,,,,,Appendix B (Experimental setup) and Fig. 6,arXiv:2003.03307v2
 blok2020quantum,W1,D1 D2 D3,BlueFors XLD,10,,4,output,,,,10,room_temperature,highpass_filter,,,,,,,Drawn after the HEMT in the 300 K section before the demodulation box,Appendix B (Experimental setup) and Fig. 6,arXiv:2003.03307v2
+bogorin2014copper,W1,D2 D3 D4,Dilution refrigerators at Syracuse (base typically 30 mK) and IBM,30,magnetic_shield; ir_shield,1,input,cavity input,,,1,not_stated,attenuator,,,,,,,,Sec. III and Sec. IV (measurement paragraph),arXiv:1409.3245v1
+bogorin2014copper,W1,D2 D3 D4,Dilution refrigerators at Syracuse (base typically 30 mK) and IBM,30,magnetic_shield; ir_shield,1,input,cavity input,,,2,not_stated,other,,,,,,,Filters of unstated type,Sec. III and Sec. IV (measurement paragraph),arXiv:1409.3245v1
+bogorin2014copper,W1,D2 D3 D4,Dilution refrigerators at Syracuse (base typically 30 mK) and IBM,30,magnetic_shield; ir_shield,2,output,cavity output,,,1,not_stated,isolator,,,,,,,,Sec. III and Sec. IV (measurement paragraph),arXiv:1409.3245v1
 bottcher2025transmon,W1,D1 D2,,,light_tight; mu_metal,1,input,IN,,135,1,not_stated,attenuator,,,,,,,,"Supplement Measurement Setup, Fig. S6a; main text Sec. III",arXiv:2510.19983v1
 bottcher2025transmon,W1,D1 D2,,,light_tight; mu_metal,1,input,IN,,135,2,not_stated,ir_filter,,,,,,,Eccosorb filters in series with the attenuators,"Supplement Measurement Setup, Fig. S6a; main text Sec. III",arXiv:2510.19983v1
 bottcher2025transmon,W1,D1 D2,,,light_tight; mu_metal,2,output,OUT,,,1,not_stated,ir_filter,,,,,HERD,,,"Supplement Measurement Setup, Fig. S6a; main text Sec. III",arXiv:2510.19983v1
@@ -1374,6 +1377,84 @@ huang2025fast,W1,D1 D2 D3,Bluefors LD-400,8,mu_metal; ir_shield,5,output,Readout
 huang2025fast,W1,D1 D2 D3,Bluefors LD-400,8,mu_metal; ir_shield,5,output,Readout output,,,3,not_stated,circulator,,,,3,LNF-CICICIC4_8A,,triple circulator,"Supplement S2, Fig. S1",arXiv:2503.10623v1
 huang2025fast,W1,D1 D2 D3,Bluefors LD-400,8,mu_metal; ir_shield,5,output,Readout output,,,4,4K,hemt,,,,,LNF-LNC4_8C,,,"Supplement S2, Fig. S1",arXiv:2503.10623v1
 huang2025fast,W1,D1 D2 D3,Bluefors LD-400,8,mu_metal; ir_shield,5,output,Readout output,,,5,room_temperature,amplifier,,,,3,Mini-Circuits ZX60-83LN-S+,,,"Supplement S2, Fig. S1",arXiv:2503.10623v1
+hutchings2017tunable,W1,D1,Dilution refrigerator at Syracuse University,30,cryoperm; mu_metal,1,input,drive line,,70,1,4K,attenuator,20,,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W1,D1,Dilution refrigerator at Syracuse University,30,cryoperm; mu_metal,1,input,drive line,,70,2,still,attenuator,20,,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W1,D1,Dilution refrigerator at Syracuse University,30,cryoperm; mu_metal,1,input,drive line,,70,3,mxc,attenuator,30,,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W1,D1,Dilution refrigerator at Syracuse University,30,cryoperm; mu_metal,1,input,drive line,,70,4,mxc,lowpass_filter,,10,,,K&L,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W1,D1,Dilution refrigerator at Syracuse University,30,cryoperm; mu_metal,2,output,output,,,1,mxc,lowpass_filter,,10,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W1,D1,Dilution refrigerator at Syracuse University,30,cryoperm; mu_metal,2,output,output,,,2,mxc,switch,,,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W1,D1,Dilution refrigerator at Syracuse University,30,cryoperm; mu_metal,2,output,output,,,3,mxc,isolator,,,,2,,,Magnetically shielded,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W1,D1,Dilution refrigerator at Syracuse University,30,cryoperm; mu_metal,2,output,output,,,4,4K,hemt,,,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W1,D1,Dilution refrigerator at Syracuse University,30,cryoperm; mu_metal,3,flux,coil bias,,,1,room_temperature,other,,,,,,,SRS SIM928 voltage source with a 2 kOhm series resistor,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W1,D1,Dilution refrigerator at Syracuse University,30,cryoperm; mu_metal,3,flux,coil bias,,,2,4K,lowpass_filter,,,,,,,80 MHz pi filter,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W1,D1,Dilution refrigerator at Syracuse University,30,cryoperm; mu_metal,3,flux,coil bias,,,3,mxc,lowpass_filter,,,,,,,Copper powder filter,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,1,input,drive,,,1,50K,attenuator,10,,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,1,input,drive,,,2,4K,attenuator,10,,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,1,input,drive,,,3,still,attenuator,6,,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,1,input,drive,,,4,cold_plate,attenuator,10,,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,1,input,drive,,,5,mxc,attenuator,30,,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,1,input,drive,,,6,mxc,lowpass_filter,,,,,,,Homemade Eccosorb low-pass filter,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,1,input,drive,,,7,mxc,circulator,,,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,1,input,drive,,,8,mxc,switch,,,,,,1,In one of the two wiring sets only,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,2,output,output,,,1,not_stated,isolator,,,,,,1,"Q7 only, isolates the SLUG from the sample",Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,2,output,output,,,2,mxc,amplifier,,,,,,1,"SLUG amplifier for Q7 only, biased via two bias tees",Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,2,output,output,,,3,not_stated,lowpass_filter,,,,,,,"Copper powder filter, intended to block above about 10 GHz",Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,2,output,output,,,4,not_stated,isolator,,,,2,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,2,output,output,,,5,not_stated,lowpass_filter,,,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,2,output,output,,,6,4K,hemt,,,,,,,,Supplement (Measurement setup),arXiv:1702.02253v2
+hutchings2017tunable,W2,D2,Dilution refrigerator at IBM T.J. Watson Research Center,,cryoperm; mu_metal,3,flux,coil bias,,,1,room_temperature,other,,,,,,,SRS SIM928 voltage source with a 5 kOhm series resistor,Supplement (Measurement setup),arXiv:1702.02253v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW line in,,,1,50K,attenuator,3,,,,,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW line in,,,2,4K,attenuator,10,,,,,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW line in,,,3,still,attenuator,6,,,,,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW line in,,,4,cold_plate,attenuator,10,,,,,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW line in,,,5,mxc,attenuator,20,,,,,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW line in,,,6,mxc,lowpass_filter,,8,,,K&L,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW line in,,,7,mxc,attenuator,10,,,,,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW line in,,,8,sample,ir_filter,,,,,Eccosorb CR-110,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,2,output,MW line out,,,1,sample,ir_filter,,,,,Eccosorb CR-110,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,2,output,MW line out,,,2,mxc,switch,,,,,Radiall,,Selects the Cu or non-Cu chip,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,2,output,MW line out,,,3,mxc,lowpass_filter,,8,,,K&L,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,2,output,MW line out,,,4,mxc,isolator,,,,2,,,4 to 8 GHz,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,2,output,MW line out,,,5,4K,hemt,,,,,LNF 4-8 GHz,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,3,other,Junction line (phonon injector bias),,,1,50K,attenuator,3,,,,,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,3,other,Junction line (phonon injector bias),,,2,4K,attenuator,10,,,,,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,3,other,Junction line (phonon injector bias),,,3,still,attenuator,20,,,,,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,3,other,Junction line (phonon injector bias),,,4,cold_plate,attenuator,6,,,,,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,3,other,Junction line (phonon injector bias),,,5,mxc,attenuator,6,,,,,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,3,other,Junction line (phonon injector bias),,,6,mxc,lowpass_filter,,6,,,K&L,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,3,other,Junction line (phonon injector bias),,,7,sample,ir_filter,,,,,Eccosorb CR-110,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,4,other,Charge line (offset-charge bias),,,1,4K,attenuator,20,,,,,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,4,other,Charge line (offset-charge bias),,,2,mxc,lowpass_filter,,,,,,,80 MHz,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+iaia2022phonon,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,4,other,Charge line (offset-charge bias),,,3,mxc,ir_filter,,,,,Eccosorb CR-124,,,"Methods (Measurement setup), Supplementary Note 3, Supplementary Fig. 2",arXiv:2203.06586v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,1,flux,Fluxonium flux line (RF and DC),,,1,still,attenuator,20,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,1,flux,Fluxonium flux line (RF and DC),,,2,cold_plate,attenuator,10,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,1,flux,Fluxonium flux line (RF and DC),,,3,mxc,attenuator,20,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,1,flux,Fluxonium flux line (RF and DC),,,4,mxc,lowpass_filter,,12,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,1,flux,Fluxonium flux line (RF and DC),,,5,mxc,ir_filter,,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,1,flux,Fluxonium flux line (RF and DC),,,6,mxc,bias_tee,,,,,,,Joins the twisted-pair DC bias,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,2,readout_input,Readout in,,,1,still,attenuator,20,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,2,readout_input,Readout in,,,2,cold_plate,attenuator,20,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,2,readout_input,Readout in,,,3,mxc,attenuator,20,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,2,readout_input,Readout in,,,4,mxc,attenuator,,,,,,,"Small attenuator, value not legible from the symbol","Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,2,readout_input,Readout in,,,5,sample,directional_coupler,20,,,,,,Coupler drawn with a -20 dB port; the caption says the final 20 dB of the readout input is thermalized to the sample can through it,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,2,readout_input,Readout in,,,6,sample,lowpass_filter,,12,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,2,readout_input,Readout in,,,7,sample,circulator,,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,3,output,Readout out,,,1,sample,circulator,,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,3,output,Readout out,,,2,sample,isolator,,,,2,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,3,output,Readout out,,,3,mxc,directional_coupler,,,,,,,Brings in the TWPA pump,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,3,output,Readout out,,,4,mxc,twpa,,,,,MIT Lincoln Laboratory TWPA,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,3,output,Readout out,,,5,mxc,isolator,,,,2,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,3,output,Readout out,,,6,mxc,highpass_filter,,4,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,3,output,Readout out,,,7,mxc,lowpass_filter,,12,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,3,output,Readout out,,,8,4K,hemt,,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,4,pump,TWPA pump,,,1,still,attenuator,20,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,4,pump,TWPA pump,,,2,cold_plate,attenuator,10,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,5,drive,Storage drive,,,1,still,attenuator,20,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,5,drive,Storage drive,,,2,cold_plate,attenuator,10,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,5,drive,Storage drive,,,3,mxc,attenuator,10,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,5,drive,Storage drive,,,4,mxc,attenuator,3,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,5,drive,Storage drive,,,5,mxc,lowpass_filter,,12,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
+jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,5,drive,Storage drive,,,6,mxc,other,,,,2,,,Hybrid couplers splitting the line to other devices,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
 jin2014thermal,W1,D1,Leiden Cryogenics CF-450 (cryogen-free),15,mu_metal; ir_shield; light_tight; other,1,input,input,,49,1,4K,attenuator,20,,,,XMA,,,"Supplement (Experimental set-up), Fig. S1a",arXiv:1412.2772v3
 jin2014thermal,W1,D1,Leiden Cryogenics CF-450 (cryogen-free),15,mu_metal; ir_shield; light_tight; other,1,input,input,,49,2,still,attenuator,6,,,,XMA,,,"Supplement (Experimental set-up), Fig. S1a",arXiv:1412.2772v3
 jin2014thermal,W1,D1,Leiden Cryogenics CF-450 (cryogen-free),15,mu_metal; ir_shield; light_tight; other,1,input,input,,49,3,mxc,attenuator,3,,,,XMA,,,"Supplement (Experimental set-up), Fig. S1a",arXiv:1412.2772v3
@@ -1799,6 +1880,30 @@ kurilovich2025high,W1,D1,,16,light_tight; mu_metal; ir_shield,2,output,output,,,
 kurilovich2025high,W1,D1,,16,light_tight; mu_metal; ir_shield,3,pump,SPA pump,,,1,4K,attenuator,20,,,,,,,"Supplement Fig. S1, I C",arXiv:2501.09161v1
 kurilovich2025high,W1,D1,,16,light_tight; mu_metal; ir_shield,3,pump,SPA pump,,,2,still,attenuator,10,,,,,,,"Supplement Fig. S1, I C",arXiv:2501.09161v1
 kurilovich2025high,W1,D1,,16,light_tight; mu_metal; ir_shield,3,pump,SPA pump,,,3,mxc,ir_filter,,,,,,,,"Supplement Fig. S1, I C",arXiv:2501.09161v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW in,,,1,50K,attenuator,3,,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW in,,,2,4K,attenuator,10,,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW in,,,3,still,attenuator,6,,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW in,,,4,cold_plate,attenuator,10,,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW in,,,5,mxc,attenuator,20,,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW in,,,6,mxc,lowpass_filter,,8,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW in,,,7,mxc,attenuator,10,,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,1,input,MW in,,,8,sample,ir_filter,,,,,,,HF Eccosorb filter inside the Cryoperm,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,2,output,MW out,,,1,sample,ir_filter,,,,,,,HF Eccosorb filter inside the Cryoperm,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,2,output,MW out,,,2,mxc,switch,,,,,Radiall,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,2,output,MW out,,,3,mxc,isolator,,,,2,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,2,output,MW out,,,4,mxc,directional_coupler,,,,,,,Brings in the TWPA pump,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,2,output,MW out,,,5,mxc,twpa,,,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,2,output,MW out,,,6,mxc,lowpass_filter,,8,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,2,output,MW out,,,7,mxc,isolator,,,,2,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,2,output,MW out,,,8,4K,hemt,,,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,3,pump,TWPA pump,,,1,4K,attenuator,20,,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,3,pump,TWPA pump,,,2,still,attenuator,10,,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,3,pump,TWPA pump,,,3,mxc,lowpass_filter,,12,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,3,pump,TWPA pump,,,4,mxc,attenuator,20,,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,4,other,Charge bias,,,1,room_temperature,other,,,,,,,"AWG, 1.9 MHz low-pass filter and 2 kOhm resistor","Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,4,other,Charge bias,,,2,4K,attenuator,20,,,,,,,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,4,other,Charge bias,,,3,mxc,lowpass_filter,,,,,,,80 MHz,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
+larson2025quasiparticle,W1,D1 D2,,,cryoperm; mu_metal; ir_shield,4,other,Charge bias,,,4,mxc,ir_filter,,,,,,,LF Eccosorb filter,"Appendix A.3, Fig. 7",arXiv:2503.07354v1
 leghtas2014confining,W1,D1 D2,"Dilution refrigerator, make not stated",20,cryoperm; ir_shield,1,pump,Pump,,,1,4K,attenuator,20,,,,,,,"Fig. S1, Supplement (Amplification chain)",arXiv:1412.4633v1
 leghtas2014confining,W1,D1 D2,"Dilution refrigerator, make not stated",20,cryoperm; ir_shield,1,pump,Pump,,,2,mxc,lowpass_filter,,,,,,,Low-pass and Eccosorb filter in one block,"Fig. S1, Supplement (Amplification chain)",arXiv:1412.4633v1
 leghtas2014confining,W1,D1 D2,"Dilution refrigerator, make not stated",20,cryoperm; ir_shield,1,pump,Pump,,,3,mxc,attenuator,30,,,,,,,"Fig. S1, Supplement (Amplification chain)",arXiv:1412.4633v1
@@ -2661,6 +2766,8 @@ noguchi2020fast,W1,D1,,,,5,pump,D,,,1,4K,attenuator,16,,,,,,,"Supplement (measur
 noguchi2020fast,W1,D1,,,,5,pump,D,,,2,mxc,attenuator,26,,,,,,,"Supplement (measurement setup), Fig. S1a",arXiv:2005.02630v2
 noguchi2020fast,W1,D1,,,,6,flux,Current,,,1,4K,lowpass_filter,,,,,,,,"Supplement (measurement setup), Fig. S1a",arXiv:2005.02630v2
 noguchi2020fast,W1,D1,,,,6,flux,Current,,,2,sample,other,,,,,,,external superconducting coil,"Supplement (measurement setup), Fig. S1a",arXiv:2005.02630v2
+nsanzineza2014trapping,W1,D1,Adiabatic demagnetization refrigerator with a 3 K pulse-tube stage,100,mu_metal,1,input,driveline,,,1,not_stated,attenuator,,,,,,,"Conventional cold attenuators, values not given","Main text p. 2, Supplement (configuration of cryostat), Fig. S1",arXiv:1405.0256v2
+nsanzineza2014trapping,W1,D1,Adiabatic demagnetization refrigerator with a 3 K pulse-tube stage,100,mu_metal,2,output,output,,,1,4K,hemt,,,,,,,On the 3 K pulse-tube stage,"Main text p. 2, Supplement (configuration of cryostat), Fig. S1",arXiv:1405.0256v2
 odeh2023non,W1,D1 D2,Bluefors BF-LD250,,magnetic_shield,1,drive,XY,,60,1,4K,attenuator,20,,,,,,,"Appendix C (Cryogenic setup), Fig. S6a",arXiv:2312.01031v1
 odeh2023non,W1,D1 D2,Bluefors BF-LD250,,magnetic_shield,1,drive,XY,,60,2,cold_plate,attenuator,20,,,,,,,"Appendix C (Cryogenic setup), Fig. S6a",arXiv:2312.01031v1
 odeh2023non,W1,D1 D2,Bluefors BF-LD250,,magnetic_shield,1,drive,XY,,60,3,mxc,ir_filter,,,,,QMC-CRYOIRF-002MF-S,,,"Appendix C (Cryogenic setup), Fig. S6a",arXiv:2312.01031v1
@@ -3305,6 +3412,14 @@ somoroff2021millisecond,W1,D1,,8,cryoperm,2,output,Out,,,1,mxc,circulator,,,,2,L
 somoroff2021millisecond,W1,D1,,8,cryoperm,2,output,Out,,,2,mxc,lowpass_filter,,10,,,K&L,,,Supplementary Note 9B and Supplementary Figure 7,arXiv:2103.08578v1
 somoroff2021millisecond,W1,D1,,8,cryoperm,2,output,Out,,,3,4K,hemt,,,,,,,,Supplementary Note 9B and Supplementary Figure 7,arXiv:2103.08578v1
 somoroff2021millisecond,W1,D1,,8,cryoperm,3,flux,SC coil,,,1,sample,other,,,,,,,"Superconducting coil inside the Cryoperm shield, fed by a twisted pair",Supplementary Note 9B and Supplementary Figure 7,arXiv:2103.08578v1
+song2008microwave,W1,D1 D2,3He refrigerator,,mu_metal,1,input,Signal in,,56,1,4K,attenuator,20,,,,,,,"Sec. Resonator design and measurement procedure, Fig. 1c",arXiv:0812.3645v3
+song2008microwave,W1,D1 D2,3He refrigerator,,mu_metal,1,input,Signal in,,56,2,still,attenuator,10,,,,,,Drawn on the 2 K plate,"Sec. Resonator design and measurement procedure, Fig. 1c",arXiv:0812.3645v3
+song2008microwave,W1,D1 D2,3He refrigerator,,mu_metal,1,input,Signal in,,56,3,mxc,attenuator,6,,,,,,Drawn on the 0.3 K plate,"Sec. Resonator design and measurement procedure, Fig. 1c",arXiv:0812.3645v3
+song2008microwave,W1,D1 D2,3He refrigerator,,mu_metal,1,input,Signal in,,56,4,mxc,attenuator,20,,,,,,Drawn on the 0.3 K plate,"Sec. Resonator design and measurement procedure, Fig. 1c",arXiv:0812.3645v3
+song2008microwave,W1,D1 D2,3He refrigerator,,mu_metal,2,output,Signal out,,,1,mxc,attenuator,3,,,,,,"Between chip carrier and the coax to the HEMT, to suppress spurious resonances and noise from the HEMT input","Sec. Resonator design and measurement procedure, Fig. 1c",arXiv:0812.3645v3
+song2008microwave,W1,D1 D2,3He refrigerator,,mu_metal,2,output,Signal out,,,2,4K,hemt,,,38,,Caltech 165D,,"Gain about 38 dB from 0.5 to 11 GHz, noise temperature about 5 K","Sec. Resonator design and measurement procedure, Fig. 1c",arXiv:0812.3645v3
+song2009reducing,W1,D1 D2,3He refrigerator,,mu_metal,1,input,feedline input,,,1,not_stated,attenuator,,,,,,,"A series of cold attenuators, values not given",Main text p. 2 (measurement paragraph),arXiv:0911.3131v1
+song2009reducing,W1,D1 D2,3He refrigerator,,mu_metal,2,output,feedline output,,,1,not_stated,hemt,,,38,,,,,Main text p. 2 (measurement paragraph),arXiv:0911.3131v1
 spiecker2022two,W1,D1,,,,1,readout_input,f_res,,,1,still,attenuator,30,,,,,,,"Supplement Sec. D, Fig. S3",arXiv:2204.00499v2
 spiecker2022two,W1,D1,,,,1,readout_input,f_res,,,2,cold_plate,lowpass_filter,,12,,,,,,"Supplement Sec. D, Fig. S3",arXiv:2204.00499v2
 spiecker2022two,W1,D1,,,,1,readout_input,f_res,,,3,cold_plate,attenuator,20,,,,,,,"Supplement Sec. D, Fig. S3",arXiv:2204.00499v2

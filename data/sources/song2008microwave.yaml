@@ -1,0 +1,156 @@
+# Q-Vault source record. Written in the lab round 2 intake pass (batch 8).
+citekey: song2008microwave
+institution: Syracuse University
+key_variable: Trapped vortices from field cooling in Re vs Al CPW resonators
+curation:
+  source_read: arXiv v3 PDF (full text, 10 pages), downloaded from arXiv
+  source_version: arXiv:0812.3645v3
+  tier: B
+  curated_by: Claude (intake labs2 batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Re
+  substrate: a-plane sapphire
+  n_devices: 4
+  notes: One Re chip with four quarter-wave CPW resonators on one feedline, designed (Sonnet, kinetic inductance
+    neglected) near 1.8, 3.3, 6.9 and 11.0 GHz. Only the resonance of the 1.8 GHz resonator is stated as a number
+    (Fig. 2b caption). Film Tc 1.70 K from the step in feedline transmission,
+    normal-state resistivity 1.6 uOhm cm at 4 K with RRR 11 (Sec. Resonator design). Measured at about 300 mK in a 3He
+    refrigerator, where thermal quasiparticles dominate the zero-field loss, so the resonators were designed overcoupled.
+    The study cools through Tc in fields up to about 150 uT and extracts the excess vortex loss 1/Qv and fractional
+    frequency shift against cooling field (Fig. 4, 5, 9). Table I gives depinning frequency 22 GHz, creep factor 0.003,
+    estimated coherence length 50 to 100 nm and threshold cooling field 45 uT (resonator near 1.8 GHz, 45 +/- 2 uT in
+    text). These vortex parameters have no vocabulary quantity.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 4
+    center_width_um: 11.9
+    details: Serpentine quarter-wave resonators 15.2, 9.3, 4.4 and 2.8 mm long, shorted at one end, with an elbow at the
+      open end whose length sets the coupling capacitance to a 50 Ohm CPW feedline across the chip centre. Ground plane
+      patterned with a lattice of holes so that the ground webbing and feedline are about three times narrower than the
+      nominally 12 um resonator centre conductor, so vortices trap preferentially in the resonators. Measured centre
+      width 11.9 um for the Re chip. Chip about 6.5 mm across (Fig. 1a scale bar).
+    data_location: Sec. Resonator design and measurement procedure, Fig. 1a,b
+  fabrication:
+    data_location: Sec. Resonator design and measurement procedure
+    facility: Cornell NanoScale Facility (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: a-plane
+    base_film:
+      material: Re
+      deposition: ebeam_evaporation
+      deposition_temp_C: 850
+      thickness_nm: 50
+      details: RHEED during growth shows nearly epitaxial but highly twinned films (Sec. Analysis).
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Photolithography (exposure tool not stated), then reactive ion etch in SF6 and Ar.
+    packaging:
+      enclosure: Custom chip carrier with ports for the feedline
+      magnetic_shield: true
+      wirebonded: true
+      details: Superconducting Helmholtz coil around the sample sets the cooling field, inside a mu-metal cylinder that
+        attenuates stray laboratory fields.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  n_devices: 4
+  notes: Al chip with the same layout as D1 (four quarter-wave resonators designed near 1.8, 3.3, 6.9 and 11.0 GHz). No
+    resonance frequency or Q of the Al resonators is stated as a number. Film Tc 1.13 K, resistivity 0.33 uOhm cm at 2 K
+    with RRR 10, estimated mean free path of order 100 nm, effective coherence length about 230 nm from the Tc shift in
+    field. Measured at 310 mK. Table I gives depinning frequency 4 GHz, creep factor 0.15 and threshold cooling field
+    30 uT (resonator near 1.8 GHz). Vortices in Al add more loss than in Re, and the vortex loss falls with frequency in
+    Al but rises in Re.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 4
+    center_width_um: 11.5
+    gap_um: 6.4
+    details: Same layout as the Re chip. Measured centre width 11.5 um, and the 6.4 um gap is the value used for the current
+      distribution calculation of Fig. 10a.
+    data_location: Sec. Resonator design and measurement procedure, Fig. 1a,b, Fig. 10 caption
+  fabrication:
+    data_location: Sec. Resonator design and measurement procedure
+    facility: Cornell NanoScale Facility (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      deposition_temp_C: room_temperature
+      thickness_nm: 150
+      details: Substrate not heated during evaporation.
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Photolithography (exposure tool not stated), then reactive ion etch in BCl3, Cl2 and CH4.
+    packaging:
+      enclosure: Custom chip carrier with ports for the feedline
+      magnetic_shield: true
+      wirebonded: true
+      details: Same Helmholtz coil and mu-metal cylinder as for the Re chip.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: 3He refrigerator
+  shielding: [mu_metal]
+  data_location: Sec. Resonator design and measurement procedure, Fig. 1c
+  details: Sample at about 300 mK (Re) or 310 mK (Al), regulated within 0.2 mK. Fig. 1c draws plates at 4 K, 2 K and
+    about 0.3 K. Q-Vault stores the 2 K plate as still and the 0.3 K plate as mxc, the coldest stage of this 3He system.
+    Input through lossy stainless steel semirigid coax with 56 dB of cold attenuation in total. Agilent N5230A network
+    analyzer. No circulator on the output because of the wide bandwidth needed.
+  lines:
+  - role: input
+    label: Signal in
+    stated_attenuation_dB: 56
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10, details: Drawn on the 2 K plate}
+    - {stage: mxc, part: attenuator, dB: 6, details: Drawn on the 0.3 K plate}
+    - {stage: mxc, part: attenuator, dB: 20, details: Drawn on the 0.3 K plate}
+  - role: output
+    label: Signal out
+    parts:
+    - {stage: mxc, part: attenuator, dB: 3, details: "Between chip carrier and the coax to the HEMT, to suppress spurious
+        resonances and noise from the HEMT input"}
+    - {stage: 4K, part: hemt, gain_dB: 38, model: Caltech 165D, details: "Gain about 38 dB from 0.5 to 11 GHz, noise
+        temperature about 5 K"}
+measurements:
+- device: D1
+  quantity: Ql
+  value: 10040
+  unit: '1'
+  statistic: single
+  data_location: Fig. 2b caption
+  conditions: {temperature_mK: 300, freq_GHz: 1.758499}
+  notes: Fitted total quality factor Qfit of the Re resonator near 1.8 GHz after field cooling in 56.4 uT (trapped
+    vortices present), from a 10-parameter fit of the resonance in the complex plane. Drive below -82 dBm at the feedline
+    is typical for the study, the exact power of this trace is not given.
+- device: D1
+  quantity: f_res
+  value: 1.758499
+  unit: GHz
+  statistic: single
+  data_location: Fig. 2b caption
+  conditions: {temperature_mK: 300}
+  notes: Centre frequency from the same fit, after field cooling in 56.4 uT.
+pending_figures:
+- {figure: Fig. 3a,b, what: "|S21| of the 1.8 GHz resonator for several cooling fields, Re (0 to 149.6 uT) and Al (0 to 94.5 uT)"}
+- {figure: Fig. 4a-d, what: "Fractional frequency shift and excess vortex loss 1/Qv against cooling field for the four Re and four Al resonators"}
+- {figure: Fig. 5a,b, what: "Ratio r of reactive to resistive vortex response against field for the four resonators of each film"}
+- {figure: Fig. 6, what: "r against frequency for Re at -130.9 uT and Al at -75.5 uT with model fits"}
+- {figure: Fig. 7a-d, what: "Fitted depinning frequency and creep factor against cooling field for Re and Al"}
+- {figure: Fig. 9a,b, what: "1/Qv against cooling field for Re and Al, lowest- and highest-frequency resonators, with linear fits giving Bth"}

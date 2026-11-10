@@ -1,0 +1,132 @@
+# Q-Vault source record. Written in the lab round 2 intake pass (batch 8).
+citekey: song2009reducing
+institution: Syracuse University
+key_variable: Etched pinning slot along the CPW centre conductor vs no slot, under trapped vortices
+curation:
+  source_read: arXiv v1 PDF (full text, 3 pages), downloaded from arXiv
+  source_version: arXiv:0911.3131v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 8)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire, 2 inch wafer
+  n_devices: 3
+  notes: Three dies without a slot, cut from the same Al film as the slotted dies of D2 and patterned at the same time.
+    Each die carries four quarter-wave resonators designed (Sonnet) near 1.8, 3.3, 6.9 and 11.0 GHz, and the paper
+    focuses on the one near 1.8 GHz. Film RRR 19. Measured at 310 mK where thermal quasiparticles dominate the
+    intrinsic loss, so the resonators are designed overcoupled and the zero-field Q is set mostly by the feedline
+    coupling. The excess vortex loss 1/Qv against cooling field is only in Fig. 3. Two more chips from the wafer (one
+    with and one without a slot) were measured in other cooldowns with similar results.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 4
+    details: Same layout as song2008microwave (Ref. 6), four quarter-wave resonators capacitively coupled to one CPW
+      feedline, chip about 6.5 mm across (Fig. 1a).
+    data_location: Main text p. 1, Fig. 1a,b
+  fabrication:
+    data_location: Main text p. 2 (fabrication paragraph), acknowledgments
+    facility: Cornell NanoScale Facility
+    substrate:
+      material: sapphire
+      wafer_diameter_mm: 50.8
+      details: 2 inch wafer (50.8 mm is the unit conversion). Orientation not stated.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 150
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Photolithography (tool not stated) aligned to e-beam alignment marks, then RIE of the resonator pattern
+        into the Al. The no-slot dies got no slot pattern in the first e-beam step.
+    packaging:
+      magnetic_shield: true
+      details: Superconducting Helmholtz coil sets the cooling field, mu-metal cylinder attenuates stray laboratory fields.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire, 2 inch wafer
+  n_devices: 3
+  notes: Three dies from the same film as D1 with a 200 nm wide slot etched 90 nm deep into the 150 nm Al along the
+    whole length of each resonator centre conductor up to the coupling elbow, to pin vortices. A 1.5 um misalignment of
+    the photolithography leaves the slot offset from the centreline by that amount. Above an onset cooling field of
+    about 25 uT the slot lowers 1/Qv of the 1.8 GHz resonator by a factor of 10 to 20 over most of the field range
+    (Fig. 3c), and by about 8, 6 and 3 for the resonators near 3.3, 6.9 and 11.0 GHz. A kink in 1/Qv near 80 uT may
+    mark where vortices start to sit outside the slot.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    n_per_feedline: 4
+    details: Same layout as D1 plus a single longitudinal slot, 200 nm wide and 90 nm deep, in the centre conductor
+      (Fig. 1c,d AFM).
+    data_location: Main text p. 2, Fig. 1c,d
+  fabrication:
+    data_location: Main text p. 2 (fabrication paragraph), acknowledgments
+    facility: Cornell NanoScale Facility
+    substrate:
+      material: sapphire
+      wafer_diameter_mm: 50.8
+      details: 2 inch wafer (50.8 mm is the unit conversion). Orientation not stated.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      thickness_nm: 150
+    patterning:
+      lithography: other
+      etch: reactive_ion
+      details: Slots and alignment marks first, by e-beam lithography and a timed RIE in BCl3, Cl2 and CH4 stopping at
+        90 nm depth. Then photolithography aligned to the slots and a second RIE that patterns the resonators.
+    packaging:
+      magnetic_shield: true
+      details: Superconducting Helmholtz coil sets the cooling field, mu-metal cylinder attenuates stray laboratory fields.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: 3He refrigerator
+  shielding: [mu_metal]
+  data_location: Main text p. 2 (measurement paragraph)
+  details: Sample regulated at 310 +/- 0.2 mK after heating to 1.4 K and field cooling. Agilent N5230A network analyzer.
+    A series of cold attenuators on the input (values and stages not given here, the layout and setup follow Ref. 6),
+    and a cryogenic HEMT on the output with gain about 38 dB from 0.5 to 11 GHz and noise temperature about 5 K. Stage
+    of the HEMT not stated in this paper.
+  lines:
+  - role: input
+    label: feedline input
+    parts:
+    - {stage: not_stated, part: attenuator, details: "A series of cold attenuators, values not given"}
+  - role: output
+    label: feedline output
+    parts:
+    - {stage: not_stated, part: hemt, gain_dB: 38}
+measurements:
+- device: D1
+  quantity: Ql
+  value: 14700
+  unit: '1'
+  statistic: single
+  data_location: Fig. 2a (printed in the panel)
+  conditions: {temperature_mK: 310, power_dBm: -90}
+  notes: Fitted Q at zero cooling field of the no-slot resonator near 1.8 GHz, dominated by feedline coupling at this
+    temperature. Power is the approximate drive delivered to the feedline. The fit with trapped vortices (86 uT) is shown
+    but its Q is not printed.
+- device: D2
+  quantity: Ql
+  value: 16500
+  unit: '1'
+  statistic: single
+  data_location: Fig. 2b (printed in the panel)
+  conditions: {temperature_mK: 310, power_dBm: -90}
+  notes: Fitted Q at zero cooling field of the slotted resonator near 1.8 GHz, dominated by feedline coupling at this
+    temperature. Power is the approximate drive delivered to the feedline.
+pending_figures:
+- {figure: Fig. 2a,b, what: "|S21| against frequency at 0 and 86 uT for the 1.8 GHz resonators without and with a slot, with fits"}
+- {figure: Fig. 3a-d, what: "Excess vortex loss 1/Qv and fractional frequency shift against cooling field for the 1.8 GHz resonators with and without a slot, linear and log scale"}

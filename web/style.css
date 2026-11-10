@@ -1145,3 +1145,9 @@ svg.schematic .sl.dip { fill: #e0a72e; font-size: 11px; }
 .cite-ego-label { font-size: 10px; fill: var(--text); }
 .cite-ego-me-label { font-size: 12px; font-weight: 700; fill: var(--text); }
 .cite-ego-head { font-size: 10px; fill: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* where to read a paper free (scripts/open_access.py) */
+.oa-line { margin: -4px 0 10px; font-size: 13px; }
+.oa-badge { color: var(--muted); }
+.oa-badge.open { color: var(--text); }
+.oa-badge.open::before { content: "\25CF  "; color: var(--series-3, #2ca02c); }

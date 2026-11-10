@@ -165,6 +165,7 @@ function loadBundle() {
   QV.params = QV.csv("data/build/qvault_parameters.csv");
   QV.resources = QV.csv("data/build/qvault_resources.csv");
   QV.citations = QV.csv("data/build/qvault_citations.csv");
+  QV.openAccess = Object.fromEntries(QV.csv("data/build/qvault_open_access.csv").map(r => [r.citekey, r]));
   QV.citeCounts = Object.fromEntries(QV.csv("data/build/qvault_citation_counts.csv").map(r => [r.citekey, r]));
   QV.audit = QV.csv("data/build/qvault_audit.csv");
   QV.tasks = QV.csv("logs/vor_queue.csv");
@@ -229,6 +230,7 @@ async function getSQL() {
     resources: "data/build/qvault_resources.csv",
     citations: "data/build/qvault_citations.csv",
     citation_counts: "data/build/qvault_citation_counts.csv",
+    open_access: "data/build/qvault_open_access.csv",
     audit: "data/build/qvault_audit.csv",
     vor_queue: "logs/vor_queue.csv",
     curation_log: "logs/curation_log.csv",

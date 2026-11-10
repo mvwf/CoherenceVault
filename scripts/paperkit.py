@@ -289,12 +289,12 @@ def fetch(arxiv_id, d):
     if have and re.search(r"v\d+$", arxiv_id) is None:
         path = os.path.join(d, have[-1])
     else:
-        req = urllib.request.Request(f"https://arxiv.org/abs/{arxiv_id}", headers={"User-Agent": "qvault-paperkit"})
+        req = urllib.request.Request(f"https://arxiv.org/abs/{arxiv_id}", headers={"User-Agent": "paper-reader/1.0"})
         page = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
         ver = arxiv_id if re.search(r"v\d+$", arxiv_id) else base + max(re.findall(r"/abs/" + re.escape(base) + r"(v\d+)", page) or ["v1"], key=lambda v: int(v[1:]))
         path = os.path.join(d, ver.replace("/", "_") + ".pdf")
         if not os.path.exists(path):
-            req = urllib.request.Request(f"https://arxiv.org/pdf/{ver}", headers={"User-Agent": "qvault-paperkit"})
+            req = urllib.request.Request(f"https://arxiv.org/pdf/{ver}", headers={"User-Agent": "paper-reader/1.0"})
             data = urllib.request.urlopen(req, timeout=120).read()
             if not data.startswith(b"%PDF"):
                 sys.exit("arXiv did not return a PDF (rate limit?). Wait a minute and retry.")

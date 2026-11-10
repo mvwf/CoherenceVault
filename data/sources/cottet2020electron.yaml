@@ -146,3 +146,9 @@ setups:
     - {stage: mxc, part: lowpass_filter, cutoff_GHz: 10, model: K&L}
     - {stage: mxc, part: isolator, count: 2, details: 4 to 12 GHz}
     - {stage: 4K, part: hemt}
+resources:
+- id: R1
+  kind: raw_data
+  availability: on_request
+  description: The authors offer the data on request
+  data_location: Data availability statement

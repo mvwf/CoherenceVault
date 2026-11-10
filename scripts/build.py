@@ -27,6 +27,7 @@ from qvlib import (BUILD_DIR, PARAM_COLS, parameter_rows, design_columns, design
                    sub_device_map, to_si)
 
 CITE_COLS = ["citing", "cited", "source"]   # source: which open index reported the link
+OA_COLS = ["citekey", "published_open", "license", "url", "oa_status", "date"]   # scripts/open_access.py
 COUNT_COLS = ["citekey", "openalex", "semanticscholar", "reference_count", "date"]   # total citations and references of each paper, and when they were read
 
 SRC_COLS = ["citekey", "first_author", "last_author", "pi_lab", "year", "title", "journal", "volume", "pages", "doi", "arxiv",
@@ -264,6 +265,17 @@ def main() -> None:
         w.writeheader()
         w.writerows(count_rows)
 
+    oa_rows = []
+    oa_src = BUILD_DIR.parent / "open_access.csv"
+    if oa_src.exists():
+        keys = {r["citekey"] for r in src_rows}
+        with open(oa_src, newline="") as f:
+            oa_rows = [{c: r.get(c, "") for c in OA_COLS} for r in csv.DictReader(f) if r["citekey"] in keys]
+    with open(BUILD_DIR / "qvault_open_access.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=OA_COLS)
+        w.writeheader()
+        w.writerows(oa_rows)
+
     db = BUILD_DIR / "qvault.sqlite"
     db.unlink(missing_ok=True)
     con = sqlite3.connect(db)
@@ -271,7 +283,7 @@ def main() -> None:
                              ("series_points", POINT_COLS, point_rows), ("series_summary", SUMMARY_COLS, summary_rows),
                              ("sub_devices", SUBDEV_COLS, sub_rows), ("setup_parts", SETUP_COLS, setup_rows),
                              ("resources", RESOURCE_COLS, res_rows), ("parameters", PARAM_COLS, param_rows),
-                             ("citations", CITE_COLS, cite_rows), ("citation_counts", COUNT_COLS, count_rows)):
+                             ("citations", CITE_COLS, cite_rows), ("citation_counts", COUNT_COLS, count_rows), ("open_access", OA_COLS, oa_rows)):
         con.execute(f"CREATE TABLE {name} ({', '.join(cols)})")
         con.executemany(f"INSERT INTO {name} VALUES ({', '.join('?' for _ in cols)})",
                         [[None if r.get(c) is None else (r[c] if isinstance(r[c], (int, float)) else str(r[c])) for c in cols] for r in rows])

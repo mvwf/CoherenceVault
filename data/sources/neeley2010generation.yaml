@@ -1,0 +1,45 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: neeley2010generation
+institution: University of California, Santa Barbara
+key_variable: Three-qubit GHZ and W state generation with capacitively coupled phase qubits
+curation:
+  source_read: arXiv v2 PDF (sha256 124011ef, 9 pages), digest via scripts/paperkit.py plus page 6 text
+  source_version: arXiv:1004.4246v2
+  tier: B
+  curated_by: Claude (intake important4 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 3
+  sub_devices:
+  - {label: A}
+  - {label: B}
+  - {label: C}
+  notes: Three Josephson phase qubits (no phase-qubit device type, so type other), designed for I0 about 2 uA, C about
+    1 pF and L about 720 pH, each pair joined by a fixed coupling capacitor and read out by its own three-junction SQUID.
+    Each qubit has one line carrying DC flux bias, detuning and measurement pulses, and microwaves. Coupling is switched
+    by tuning qubits into resonance at 6.55 GHz. Pairwise 2g/2pi measured at 12.2 to 12.9 MHz (Table II, design 15 MHz).
+    Single-qubit coherence was measured with the qubits detuned by 250 MHz. Sample in a superconducting Al box at about
+    25 mK.
+  fabrication:
+    data_location: Supplementary Information, Materials and Methods
+    substrate: {material: sapphire}
+    base_film: {material: Al}
+    junction: {stack: Al/AlOx/Al}
+    patterning: {details: "Hydrogenated amorphous silicon dielectric for the qubit and SQUID shunt capacitors and wiring crossovers, as in
+      the group's earlier process."}
+    packaging: {enclosure: Superconducting aluminum sample holder}
+measurements: []
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: ns, columns: [label, value], method: table,
+   data_location: Supplementary Table I, points: [[A, 460], [B, 460], [C, 450]]}
+- {id: S2, device: D1, kind: per_device, quantity: T2E, unit: ns, columns: [label, value], method: table,
+   data_location: Supplementary Table I, points: [[A, 270], [B, 300], [C, 390]]}
+- {id: S3, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table,
+   data_location: Supplementary Table I, points: [[A, 6.2995], [B, 6.5506], [C, 6.7988]]}
+pending_figures: []

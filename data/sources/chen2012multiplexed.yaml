@@ -1,0 +1,26 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chen2012multiplexed
+institution: University of California, Santa Barbara
+key_variable: Frequency-multiplexed dispersive readout of four phase qubits through lumped-element resonators on one reflection line, replacing SQUID readout
+curation:
+  source_read: arXiv v1 PDF (sha256 020c859c, 4 pages), digest via scripts/paperkit.py plus pdftotext of p2 to p3
+  source_version: arXiv:1209.1781v1
+  tier: B
+  curated_by: Claude (intake important4 batch 5)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  n_devices: 4
+  labels: [Q1, Q2, Q3, Q4]
+  notes: Four superconducting phase qubits (type other for lack of a phase qubit type), each inductively coupled to its
+    own lumped-element LC readout resonator; the resonators sit at 3 to 4 GHz with loaded linewidths of a few hundred kHz
+    and are capacitively coupled in parallel to one readout line measured in reflection through a circulator. Qubit
+    transitions are at 6 to 7 GHz, controlled by individual differential flux-bias lines. The paper also gives a pure
+    dephasing time of about 150 ns for all qubits, not stored because the vocabulary has no pure dephasing time. Readout
+    fidelity is about 90 percent. Materials and fabrication are not described.
+measurements:
+- {device: D1, quantity: T1, value: 600, unit: ns, statistic: typical, qualifier: '~', labels: [Q1, Q2, Q3, Q4], data_location: p3 text, notes: One value stated for all four qubits.}
+pending_figures: []

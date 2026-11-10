@@ -1,0 +1,63 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: degraaf2017suppression
+institution: National Physical Laboratory (UK), with CNRS LPTHE Paris, Chalmers University of Technology and partners
+key_variable: Surface spin desorption by a 300 C vacuum anneal, frequency noise and loss of NbN resonators before and after
+curation:
+  source_read: arXiv v1 PDF (sha256 39d5fa4b, 13 pages), digest via scripts/paperkit.py plus pages 5 and 6 text
+  source_version: arXiv:1705.09158v1
+  tier: B
+  curated_by: Claude (intake important4 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: NbN
+  substrate: c-plane sapphire
+  n_devices: 2
+  sub_devices:
+  - {label: 4.6 GHz before, physical: R4.6, attributes: {mode_freq_GHz: 4.6}}
+  - {label: 4.6 GHz after, physical: R4.6, attributes: {mode_freq_GHz: 4.6}}
+  - {label: 5.0 GHz before, physical: R5.0, attributes: {mode_freq_GHz: 5.0}}
+  - {label: 5.0 GHz after, physical: R5.0, attributes: {mode_freq_GHz: 5.0}}
+  notes: Two NbN resonators (4.6 and 5.0 GHz) on one sapphire chip, design of the group's earlier work, measured before
+    and after a 15 min vacuum anneal near 300 C that removes surface spins (ESR shows g=2 spin density falling from 0.91 to
+    0.17 and hydrogen from 2.0 to 0, in 1e17 per m2). Frequency noise falls by about 9 times, while the intrinsic
+    loss tangent falls by only 25 to 30 percent. TLS 1/f noise parameters (P gamma, alpha, 2 mu, A0) are in Table I.
+    Resonator geometry is only referenced (likely the group's fractal design), so the type is other.
+  fabrication:
+    data_location: Methods
+    substrate: {material: sapphire, orientation: c-plane, details: "Annealed in situ at 800 C for 20 min before deposition"}
+    base_film: {material: NbN, deposition: sputter, thickness_nm: 142, details: "2 nm NbN at high temperature, then 140 nm after cooling to 20 C"}
+    patterning: {details: "Electron beam lithography (UV60 resist) and NF3 reactive ion etch, resist removed in 1165 remover and oxygen plasma"}
+    post_treatment: {details: "After the first cooldown, vacuum anneal near 300 C for 15 min to desorb surface spins, remeasured about 72 h later"}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Cryogen-free dilution refrigerator with a 3-axis superconducting vector magnet
+  base_temperature_mK: 10
+  data_location: Methods, Fig. S3
+  details: Dual Pound-locking frequency noise readout, the two resonator signals split by tunable YIG filters. Magnet
+    leads disconnected during noise measurements.
+  lines:
+  - role: input
+    label: Microwave input
+    parts:
+    - {stage: not_stated, part: attenuator, details: Heavily attenuated coax}
+  - role: output
+    label: Readout
+    parts:
+    - {stage: not_stated, part: isolator}
+    - {stage: not_stated, part: hemt, details: Noise temperature about 4 K}
+measurements: []
+series:
+- {id: S1, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value, err], method: table,
+   data_location: Table I, points: [[4.6 GHz before, 10.6e-6, 0.15e-6], [4.6 GHz after, 7.44e-6, 0.13e-6],
+   [5.0 GHz before, 10.4e-6, 0.27e-6], [5.0 GHz after, 7.69e-6, 0.12e-6]],
+   notes: Printed as F tan delta_i in units of 1e-6 from the temperature-dependent frequency shift. Errors are 95 percent confidence bounds.}
+pending_figures:
+- {figure: Fig. 3, what: Inverse Qi against photon number for the 5 GHz resonator at several temperatures before and after}
+- {figure: Fig. S1, what: Inverse Qi against photon number for the 4.6 GHz resonator before and after}
+- {figure: Fig. 1a, what: Noise amplitude A0 against temperature before and after for both resonators}
+- {figure: Fig. S4, what: Frequency shift against temperature with loss tangent fits}

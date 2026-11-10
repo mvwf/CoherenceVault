@@ -1,0 +1,70 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: johnson2012heralded
+institution: University of California, Berkeley
+key_variable: Heralded ground-state preparation and paramp-based single-shot readout of a flux qubit
+curation:
+  source_read: arXiv v2 PDF (sha256 2f751f88, 5 pages), digest via scripts/paperkit.py plus page 1 and 2 text
+  source_version: arXiv:1202.5541v2
+  tier: B
+  curated_by: Claude (intake important4 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  substrate: silicon
+  n_devices: 1
+  notes: Three-junction flux qubit (loop about 3.8 x 4.0 um) sharing a narrow constriction of the meander inductor of a
+    quasi-lumped readout resonator. Operated away from the degeneracy point (gap 6.15 GHz, circulating current 204 nA) to
+    avoid resonator nonlinearity. Readout through a Josephson paramp; raw fidelity 91.0 percent, 93.9 percent after
+    heralding. Residual excited population corresponds to an 88 mK effective temperature.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: inductive
+    readout_port: reflection
+    drive_line: through_readout_resonator
+    qubits_per_resonator: 1
+    details: Resonator is an interdigitated capacitor (600 fF) in parallel with a meander inductor (1.3 nH), coupled to
+      the 50 Ohm line by planar capacitors. Control and readout pulses enter through the weak port of a directional
+      coupler.
+    data_location: p1-2, Fig. 1
+  fabrication:
+    data_location: p1
+    substrate: {material: si}
+    base_film: {material: Al, deposition: ebeam_evaporation}
+    junction: {stack: Al/AlOx/Al, method: double_angle, details: Double-angle shadow evaporation}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 30
+  data_location: Fig. 1b, p1-2
+  details: Only the readout path is described. Paramp gain 20 dB with 7 MHz instantaneous bandwidth.
+  lines:
+  - role: input
+    label: Control and readout
+    parts:
+    - {stage: mxc, part: directional_coupler, details: Weakly coupled port}
+  - role: output
+    label: Readout
+    parts:
+    - {stage: mxc, part: circulator, count: 3}
+    - {stage: mxc, part: directional_coupler, details: Paramp pump injection}
+    - {stage: mxc, part: jpa, gain_dB: 20}
+    - {stage: not_stated, part: amplifier, details: "Cryogenic amplifier, type not stated"}
+    - {stage: room_temperature, part: amplifier}
+measurements:
+- {device: D1, quantity: T1, value: 1.8, unit: us, statistic: single, data_location: p2}
+- {device: D1, quantity: T2R, value: 55, unit: ns, statistic: single, data_location: p2}
+- {device: D1, quantity: f01, value: 7.80, unit: GHz, statistic: single, data_location: p2}
+- {device: D1, quantity: f_res, value: 5.780, unit: GHz, statistic: single, data_location: p1}
+- {device: D1, quantity: kappa, value: 9, unit: MHz, statistic: single, data_location: p1}
+- {device: D1, quantity: g_qr, value: 105, unit: MHz, statistic: single, data_location: p2}
+- {device: D1, quantity: two_chi, value: 7.4, unit: MHz, statistic: single, data_location: p2}
+- {device: D1, quantity: T_eff, value: 88, unit: mK, statistic: single, data_location: p3}
+pending_figures:
+- {figure: Fig. 3, what: T1 during readout and raw fidelity against mean cavity photon number}

@@ -1,0 +1,25 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+# Prefilled by scripts/intake_prep.py: check the version line, then fill devices and measurements from digest.md.
+citekey: bialczak2010fast
+institution: University of California Santa Barbara and NEC Green Innovation Research Laboratories
+key_variable: Coupler bias of a tunable inductive coupler between two phase qubits (coupling strength 0 to 100 MHz)
+curation:
+  source_read: arXiv v1 PDF (sha256 0e8ed50e, 23 pages), digest via scripts/paperkit.py plus paperkit grep (supplement p15 for T1)
+  source_version: arXiv:1007.2219v1
+  tier: B
+  curated_by: Claude (intake important4 batch 3)
+  curated_date: '2026-11-10'
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  n_devices: 2
+  labels: [QA, QB]
+  notes: Two Josephson phase qubits (no phase-qubit device type in the vocabulary, so type other), each a junction
+    shunted by C = 1 pF and L = 750 pH, joined by a three-terminal tunable coupler made of a fixed negative mutual
+    inductance and a current-biased junction (Ic0 about 1.58 uA). Coupling tuned from about 0 to 100 MHz with an on/off
+    ratio of about 1000. Materials and fabrication are not described in this paper. The only coherence figure is the
+    T1 of about 350 ns per qubit used as input to the supplementary simulations.
+measurements:
+- {device: D1, quantity: T1, value: 350, unit: ns, statistic: typical, qualifier: '~', data_location: "Supplementary Information, p. 15", notes: Stated as the measured T1 of each qubit and used in the simulations bounding the off-coupling strength.}
+pending_figures: []

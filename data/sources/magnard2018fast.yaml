@@ -1,0 +1,65 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: magnard2018fast
+institution: Department of Physics, ETH Zurich; Institut Quantique, Universite de Sherbrooke; CIFAR
+key_variable: All-microwave unconditional reset of a transmon through an f0-g1 sideband to a dedicated Purcell-filtered
+  reset resonator
+curation:
+  source_read: arXiv v1 PDF (sha256 ba011856, 9 pages), digest via scripts/paperkit.py plus page 6 layout text
+    (Table I)
+  source_version: arXiv:1801.07689v1
+  tier: B
+  curated_by: Claude (intake important4 batch 4)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 1
+  notes: One transmon capacitively coupled to two resonators, each with its own Purcell filter, a readout resonator
+    (4.787 GHz, filter 4.778 GHz, Q 91) and a reset resonator (8.400 GHz, filter 8.443 GHz, Q 60). A driven f0-g1
+    transition swaps qutrit excitation into the reset resonator, which decays into a cold line. Best configuration
+    brings the excited population below 1 percent in 280 ns and to about 0.2 to 0.3 percent (measurement limited) at
+    steady state. Thermal up-rate 5 kHz; nth 17 percent in Table I (model parameter, not stored). Qutrit readout
+    assignment fidelities 98.2, 95.7, 93.0 percent for g, e, f (Table II). e-f transition times in Table I are T1 2.1 us, T2 4.2 us, T2* 2.0 us. Substrate and fabrication not described.
+  qubit:
+    tunability: fixed_frequency
+    readout: planar_resonator
+    readout_coupling: capacitive
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    details: Separate Purcell-filtered resonators for readout and for reset; JPA (20 dB, 20 MHz bandwidth, efficiency
+      0.61) at 10 mK and a HEMT at 4 K on the readout output.
+    data_location: p. 1 to 2, Fig. 1, Table I
+measurements:
+- {device: D1, quantity: f01, value: 6.343, unit: GHz, statistic: single, data_location: Table I}
+- {device: D1, quantity: anharmonicity, value: -265, unit: MHz, statistic: single, data_location: Table I}
+- {device: D1, quantity: T1, value: 5.5, unit: us, statistic: single, data_location: Table I, notes: g-e transition.}
+- {device: D1, quantity: T2, value: 7.6, unit: us, statistic: single, data_location: Table I,
+   notes: g-e transition; T2 without star in the table (echo or other method not stated).}
+- {device: D1, quantity: T2R, value: 3.5, unit: us, statistic: single, data_location: Table I, notes: g-e T2*.}
+- {device: D1, quantity: f_readout, value: 4.787, unit: GHz, statistic: single, data_location: Table I}
+- {device: D1, quantity: g_qr, value: 210, unit: MHz, statistic: single, data_location: Table I, notes: Readout resonator.}
+- {device: D1, quantity: chi, value: -5.8, unit: MHz, statistic: single, data_location: Table I, notes: Readout resonator.}
+- {device: D1, quantity: kappa, value: 12.6, unit: MHz, statistic: single, data_location: Table I,
+   notes: Effective readout resonator linewidth (kappa_m/2pi).}
+- {device: D1, quantity: f_res, value: 8.400, unit: GHz, statistic: single, data_location: Table I, notes: Reset resonator.}
+- {device: D1, quantity: g_qr, value: 335, unit: MHz, statistic: single, data_location: Table I, notes: Reset resonator.}
+- {device: D1, quantity: chi, value: -6.3, unit: MHz, statistic: single, data_location: Table I, notes: Reset resonator.}
+- {device: D1, quantity: kappa, value: 9.0, unit: MHz, statistic: single, data_location: Table I,
+   notes: Effective reset resonator linewidth.}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 10
+  data_location: p. 2, Fig. 1a
+  details: Only the amplification chain is described.
+  lines:
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: jpa, gain_dB: 20, details: "20 MHz bandwidth, phase-preserving efficiency 0.61"}
+    - {stage: not_stated, part: bandpass_filter}
+    - {stage: 4K, part: hemt}
+pending_figures:
+- {figure: Fig. 4, what: Qutrit populations against reset time for configurations A to C}

@@ -1,0 +1,73 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: steffen2010high
+institution: IBM T. J. Watson Research Center, Yorktown Heights
+key_variable: Capacitively shunted three-junction flux qubit (low-impedance or Z flux qubit), coherence at the sweet spot
+curation:
+  source_read: arXiv v1 PDF (sha256 c8fb02d6, 4 pages), digest via scripts/paperkit.py plus grep
+  source_version: arXiv:1003.3054v1
+  tier: B
+  curated_by: Claude (intake important4 batch 4)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si (> 1000 Ohm cm), no thermal oxide, 200 mm wafer
+  n_devices: 1
+  notes: Three-junction flux qubit whose small junction is shunted by an Al interdigitated capacitor (design 100 fF,
+    fit 110 fF; I0 0.34 uA, alpha 0.43), grounded and end-coupled (about 1.5 to 1.6 fF) to a Nb half-wave CPW
+    resonator at 10.35 GHz, itself capacitively coupled (about 2 fF) to a feedline. Flux and microwaves couple
+    inductively. Anharmonicity is inverted near the sweet spot (omega12 above omega01). Sweet-spot frequency 4.4225
+    GHz; flux noise amplitude of order 1 to 2 uPhi0/rtHz; the authors attribute Q near 40k to dielectric loss. A box
+    mode near 5.6 GHz couples strongly to the qubit. Weak dispersive shift (about 40 kHz) prevents single-shot readout.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    ground_connection: grounded
+    flux_bias: on_chip_line
+    data_location: "Figs. 1 and 2, p. 1 to 2"
+  fabrication:
+    data_location: p. 2
+    substrate: {material: si, resistivity_kohm_cm: 1, details: 200 mm high-resistivity wafer (> 1000 Ohm cm) with no thermal oxide.}
+    base_film: {material: Nb, thickness_nm: 200, details: Feedline and resonator and ground plane
+        of Nb deposited by physical vapor deposition (stated as PVD).}
+    junction: {details: Al junctions following the group's earlier Z flux qubit process; the shunt capacitor (2 um lines
+        and spaces) is formed in the same Al deposition.}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si, no thermal oxide
+  notes: Resonators made separately (10 um centre strip, 6 um gap) to check substrate and process cleanliness.
+  resonator: {center_width_um: 10, gap_um: 6, kind: cpw_unspecified, data_location: p. 2}
+measurements:
+- {device: D1, quantity: T1, value: 1.6, unit: us, statistic: single, data_location: "p. 3, Fig. 4",
+   conditions: {flux_Phi0: sweet_spot, freq_GHz: 4.4225}}
+- {device: D1, quantity: T2R, value: 1.3, unit: us, statistic: single, data_location: "p. 3, Fig. 4",
+   conditions: {flux_Phi0: sweet_spot, freq_GHz: 4.4225}, notes: Ramsey T2*.}
+- {device: D1, quantity: T2E, value: 1.5, unit: us, statistic: single, data_location: p. 3,
+   conditions: {flux_Phi0: sweet_spot, freq_GHz: 4.4225}, notes: Spin echo; data not shown in the paper.}
+- {device: D1, quantity: Q, value: 44000, unit: '1', statistic: single, data_location: p. 3,
+   conditions: {flux_Phi0: sweet_spot, freq_GHz: 4.4225}, notes: Stated by the authors from T1 and omega10.}
+- {device: D1, quantity: T1, value: 0.86, unit: us, statistic: single, data_location: p. 3, conditions: {freq_GHz: 7.12}}
+- {device: D1, quantity: Q, value: 38500, unit: '1', statistic: single, data_location: p. 3, conditions: {freq_GHz: 7.12},
+   notes: Stated by the authors from T1 and omega10.}
+- {device: D1, quantity: f01, value: 4.4225, unit: GHz, statistic: single, data_location: "p. 3, Fig. 3c",
+   conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, quantity: anharmonicity, value: 400, unit: MHz, statistic: single, qualifier: '~', data_location: p. 3,
+   conditions: {flux_Phi0: sweet_spot}, notes: Positive (inverted) anharmonicity from the two-photon 0-2 transition.}
+- {device: D1, quantity: g_qr, value: 45, unit: MHz, statistic: single, data_location: "p. 3, Fig. 3a"}
+- {device: D1, quantity: f_readout, value: 10.35, unit: GHz, statistic: single, data_location: Fig. 1 caption}
+- {device: D1, quantity: Ql, value: 60000, unit: '1', statistic: single, qualifier: '~', data_location: p. 3,
+   notes: Readout cavity quality factor as stated (loaded or internal not specified).}
+- {device: D2, quantity: Qi, value: 80000, unit: '1', statistic: min, data_location: p. 2}
+- {device: D2, quantity: Qi, value: 100000, unit: '1', statistic: max, data_location: p. 2}
+pending_figures:
+- {figure: Fig. 3b, what: Qubit spectroscopy against flux (raster)}

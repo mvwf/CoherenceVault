@@ -1,0 +1,61 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+# Prefilled by scripts/intake_prep.py: check the version line, then fill devices and measurements from digest.md.
+citekey: mundada2018suppression
+institution: Princeton University
+key_variable: Flux-tuned coupler frequency in a two-qubit circuit with a bus cavity and a tunable coupler, ZZ crosstalk cancellation
+curation:
+  source_read: arXiv v2 PDF (sha256 0a2f980d, 11 pages), digest via scripts/paperkit.py plus paperkit grep and p6 Table S1
+  source_version: arXiv:1810.04182v2
+  tier: B
+  curated_by: Claude (intake important4 batch 3)
+  curated_date: '2026-11-10'
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 2
+  labels: [Q1, Q2]
+  freq_GHz_min: 4.973
+  freq_GHz_max: 5.163
+  notes: Device A. Two fixed-frequency transmons, each with its own readout resonator, coupled both through a half-wave
+    CPW bus cavity (7.036 GHz) and a flux-tunable SQUID coupler (up to 7.18 GHz); destructive interference of the two
+    paths cancels the static ZZ. EJ/EC about 20. Coupler anharmonicity 750 MHz, qubit-bus coupling 135 MHz,
+    qubit-coupler coupling 95 MHz (Table S1). Materials and fabrication are not described.
+  qubit: {tunability: fixed_frequency, junction_config: single_junction, readout: planar_resonator, qubits_per_resonator: 1,
+          coupler: tunable_coupler, flux_bias: on_chip_line, data_location: "p. 1-2, Fig. 1b"}
+- id: D2
+  type: transmon
+  architecture: 2D
+  n_devices: 2
+  labels: [Q1, Q2]
+  freq_GHz_min: 6.143
+  freq_GHz_max: 6.421
+  notes: Device B, same design as device A with larger EJ/EC (about 53). Bus cavity 7.073 GHz, coupler up to 7.19 GHz,
+    coupler anharmonicity 290 MHz, qubit-bus coupling 102 MHz, qubit-coupler coupling 85 MHz (Table S1). Measured in a
+    different setup with more cold attenuation on the cavity and coupler lines and a 12 GHz low-pass filter.
+  qubit: {tunability: fixed_frequency, junction_config: single_junction, readout: planar_resonator, qubits_per_resonator: 1,
+          coupler: tunable_coupler, flux_bias: on_chip_line, data_location: "p. 1-2, p. 11"}
+measurements:
+- {device: D1, quantity: T1, value: 15.2, unit: us, statistic: single, labels: [Q1], data_location: Table S1}
+- {device: D1, quantity: T1, value: 12.1, unit: us, statistic: single, labels: [Q2], data_location: Table S1}
+- {device: D1, quantity: T2E, value: 4.2, unit: us, statistic: single, labels: [Q1], data_location: Table S1}
+- {device: D1, quantity: T2E, value: 4.0, unit: us, statistic: single, labels: [Q2], data_location: Table S1}
+- {device: D2, quantity: T1, value: 12.5, unit: us, statistic: single, labels: [Q1], data_location: Table S1}
+- {device: D2, quantity: T1, value: 7.0, unit: us, statistic: single, labels: [Q2], data_location: Table S1}
+- {device: D2, quantity: T2E, value: 22.5, unit: us, statistic: single, labels: [Q1], data_location: Table S1}
+- {device: D2, quantity: T2E, value: 9.3, unit: us, statistic: single, labels: [Q2], data_location: Table S1}
+- {device: D1, quantity: f01, value: 4.973, unit: GHz, statistic: single, labels: [Q1], data_location: Table S1}
+- {device: D1, quantity: f01, value: 5.163, unit: GHz, statistic: single, labels: [Q2], data_location: Table S1}
+- {device: D2, quantity: f01, value: 6.143, unit: GHz, statistic: single, labels: [Q1], data_location: Table S1}
+- {device: D2, quantity: f01, value: 6.421, unit: GHz, statistic: single, labels: [Q2], data_location: Table S1}
+- {device: D1, quantity: anharmonicity, value: 400, unit: MHz, statistic: single, data_location: Table S1, notes: Printed positive for both qubits.}
+- {device: D2, quantity: anharmonicity, value: 330, unit: MHz, statistic: single, data_location: Table S1, notes: Printed positive for both qubits.}
+- {device: D1, quantity: EJ_EC, value: 20, unit: '1', statistic: typical, data_location: p. 2}
+- {device: D2, quantity: EJ_EC, value: 53, unit: '1', statistic: typical, data_location: p. 2}
+- {device: D1, quantity: F1Q, value: 99.8, unit: percent, statistic: single, qualifier: '>', data_location: "p. 2, Fig. 3", notes: Individual RB average gate fidelity for both qubits.}
+- {device: D2, quantity: F2Q, value: 94.8, unit: percent, statistic: single, data_location: p. 4, notes: Parametrically activated iSWAP gate fidelity from process tomography (fit; raw 96.3 percent).}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: table, data_location: Table S1, points: [[Q1, 15.2], [Q2, 12.1]]}
+- {id: S2, device: D2, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: table, data_location: Table S1, points: [[Q1, 12.5], [Q2, 7.0]]}
+pending_figures:
+- {figure: Fig. 2, what: ZZ strength against coupler detuning for devices A and B}

@@ -1,0 +1,46 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: mckay2016universal
+institution: IBM T.J. Watson Research Center and IBM Research Zurich
+key_variable: Parametric iSWAP gate between two fixed-frequency transmons via a flux-modulated tunable bus
+curation:
+  source_read: arXiv v3 PDF (sha256 097825fd, 10 pages), digest via scripts/paperkit.py plus pdftotext of pages 1, 3 and 4
+  source_version: arXiv:1604.03076v3
+  tier: B
+  curated_by: Claude (intake important4 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 2
+  labels: [Q1, Q2]
+  notes: Two fixed-frequency transmons coupled through a third, flux-tunable transmon acting as a tunable bus (bare
+    frequency 7.445 GHz, couplings 100.0 and 71.4 MHz to Q1 and Q2), tuned by a DC coil and a high-speed flux line.
+    Qubits detuned by 854 MHz; 183 ns iSWAP by flux modulation of the bus. Dressed qubits inherit some flux
+    sensitivity, reduced by (g/Delta)^2. Fabrication is not described.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    coupler: tunable_coupler
+    flux_bias: line_and_coil
+    qubits_per_resonator: 1
+    details: Coupler is a tunable transmon bus; flux line and coil act on the bus only.
+    data_location: Sec. II B, Fig. 2
+measurements:
+- {device: D1, quantity: T1, value: 26.3, unit: us, statistic: single, labels: [Q1], data_location: Sec. II B (p. 3), notes: "+/- 0.7 us, at the gate flux-bias point."}
+- {device: D1, quantity: T1, value: 50, unit: us, statistic: single, labels: [Q2], data_location: Sec. II B (p. 3), notes: "+/- 3 us, at the gate flux-bias point."}
+- {device: D1, quantity: T2, value: 12.1, unit: us, statistic: single, labels: [Q1], data_location: Sec. II B (p. 3), notes: "+/- 0.4 us; Ramsey or echo not stated."}
+- {device: D1, quantity: T2, value: 28, unit: us, statistic: single, labels: [Q2], data_location: Sec. II B (p. 3), notes: "+/- 1 us; Ramsey or echo not stated."}
+- {device: D1, quantity: F1Q, value: 99.909, unit: percent, statistic: single, labels: [Q1], data_location: Sec. II B (p. 3), notes: Randomized benchmarking; printed as the fraction 0.99909(2).}
+- {device: D1, quantity: F1Q, value: 99.949, unit: percent, statistic: single, labels: [Q2], data_location: Sec. II B (p. 3), notes: Randomized benchmarking; printed as the fraction 0.99949(1).}
+- {device: D1, quantity: F2Q, value: 98.23, unit: percent, statistic: single, data_location: Abstract; Sec. IV,
+   notes: "183 ns iSWAP, interleaved RB, printed as 0.9823(4); gate error 1.77(4)e-2 with systematic bounds 0 to 0.08."}
+- {device: D1, quantity: f01, value: 5.8899, unit: GHz, statistic: fit_parameter, labels: [Q1], data_location: Sec. II B (p. 3), notes: Bare qubit frequency from the tuning-curve fit.}
+- {device: D1, quantity: f01, value: 5.0311, unit: GHz, statistic: fit_parameter, labels: [Q2], data_location: Sec. II B (p. 3), notes: Bare qubit frequency from the tuning-curve fit.}
+- {device: D1, quantity: anharmonicity, value: -324, unit: MHz, statistic: single, labels: [Q1], data_location: Sec. II B (p. 3)}
+- {device: D1, quantity: anharmonicity, value: -235, unit: MHz, statistic: single, labels: [Q2], data_location: Sec. II B (p. 3)}
+pending_figures:
+- {figure: Fig. 5a, what: iSWAP gate error against pulse width}
+- {figure: Fig. 6, what: Standard and interleaved and purity RB of the iSWAP gate}

@@ -1,0 +1,60 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: leduc2010titanium
+institution: Jet Propulsion Laboratory and California Institute of Technology, with NIST Boulder and UC Santa Barbara
+key_variable: Reactively sputtered TiN films (Tc tuned by N2 flow) for low-loss microresonator detectors
+curation:
+  source_read: arXiv v2 PDF (sha256 b4e60f60, 4 pages), digest via scripts/paperkit.py plus pdftotext of pages 1 to 3 (captions)
+  source_version: arXiv:1003.5584v2
+  tier: B
+  curated_by: Claude (intake important4 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: TiN
+  substrate: high-resistivity Si (100)
+  notes: Close-packed 16 x 14 array of 1.5 GHz lumped-element far-IR pixels (meandered inductor and interdigitated
+    capacitor, about 1 mm2 each) on a single coplanar-strip feedline, 40 nm TiN with Tc 4.1 K, Rs 25 Ohm, Ls 8.4 pH.
+    Measured Qc scatters widely (0.002 to 6 times the 1.7e6 design) because of pixel-pixel coupled modes.
+  resonator:
+    kind: lumped_lc
+    lumped_capacitor: interdigitated
+    lumped_inductor: meander
+    details: Read out on a coplanar strip (CPS) feedline; coupling type and port not stated.
+    data_location: Fig. 2, p. 2
+  fabrication:
+    data_location: p. 2, Fig. 1 caption
+    substrate: {material: si, orientation: (100), resistivity_kohm_cm: 10, wafer_diameter_mm: 100, preparation: [hf_dip],
+      details: More than 10 kOhm cm; ambient-temperature substrate during deposition.}
+    base_film: {material: TiN, deposition: dc_sputter, deposition_temp_C: room_temperature, thickness_nm: 40,
+      details: "Reactive magnetron sputtering from a 99.995 percent Ti target in N2 and Ar (99.9995 percent), Ar 15 sccm, 2 mTorr total, 1 kW DC, 35 nm/min, 15 cm throw. Tc set by N2 flow (Fig. 1); films 0.7 to 4.5 K, 20 to 100 nm, resistivity about 100 uOhm cm."}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: high-resistivity Si (100)
+  notes: TiN CPW resonator, 20 nm film with Tc 1.1 K, center strip 3 um, gap 2 um, length 4.5 mm (200 Ohm impedance).
+    Measured on its third harmonic at 5.380 GHz (fundamental 1.794 GHz). Quasiparticle lifetime 100 us.
+  resonator:
+    kind: cpw_unspecified
+    center_width_um: 3
+    gap_um: 2
+    length_mm: 4.5
+    data_location: Fig. 3 caption
+  fabrication:
+    data_location: p. 2
+    substrate: {material: si, orientation: (100), resistivity_kohm_cm: 10, preparation: [hf_dip]}
+    base_film: {material: TiN, deposition: dc_sputter, deposition_temp_C: room_temperature, thickness_nm: 20, details: Same reactive sputter process; Tc 1.1 K.}
+measurements:
+- {device: D1, quantity: Qi, value: 3.0e+7, unit: '1', statistic: best, data_location: Fig. 2 caption, conditions: {temperature_mK: 100, power_dBm: -90, freq_GHz: 1.53},
+   notes: Deepest resonance; power is the generator power.}
+- {device: D1, quantity: Ql, value: 3.6e+6, unit: '1', statistic: single, data_location: Fig. 2 caption, conditions: {temperature_mK: 100, power_dBm: -90, freq_GHz: 1.53}}
+- {device: D1, quantity: Qi, value: 2.0e+7, unit: '1', statistic: bound, qualifier: '>', data_location: Fig. 2 caption, notes: Six resonances above this value.}
+- {device: D1, quantity: Qi, value: 1.0e+7, unit: '1', statistic: bound, qualifier: '>', data_location: Fig. 2 caption, notes: At least 50 resonances above this value.}
+- {device: D2, quantity: Qi, value: 1.0e+5, unit: '1', statistic: single, data_location: Fig. 3 caption, conditions: {temperature_mK: 52, power_dBm: -93, freq_GHz: 5.38},
+   notes: Third harmonic; power is the readout power.}
+- {device: D2, quantity: Ql, value: 3.2e+4, unit: '1', statistic: single, data_location: Fig. 3 caption, conditions: {temperature_mK: 52, power_dBm: -93, freq_GHz: 5.38}}
+pending_figures:
+- {figure: Fig. 1, what: TiN critical temperature against N2 flow rate}

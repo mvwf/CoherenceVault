@@ -301,6 +301,7 @@ bao2021fluxonium,W1,D1,BlueFors LD-400,10,superconducting_shield; mu_metal; ir_s
 bao2021fluxonium,W1,D1,BlueFors LD-400,10,superconducting_shield; mu_metal; ir_shield,5,output,readout-out,,,2,mxc,bandpass_filter,,,,,,,5.6 to 7 GHz,"Supplementary Sec. II, Fig. S2",arXiv:2111.13504v2
 bao2021fluxonium,W1,D1,BlueFors LD-400,10,superconducting_shield; mu_metal; ir_shield,5,output,readout-out,,,3,mxc,isolator,,,,3,,,Called circulators in the text,"Supplementary Sec. II, Fig. S2",arXiv:2111.13504v2
 bao2021fluxonium,W1,D1,BlueFors LD-400,10,superconducting_shield; mu_metal; ir_shield,5,output,readout-out,,,4,4K,hemt,,,,,,,,"Supplementary Sec. II, Fig. S2",arXiv:2111.13504v2
+barends2008contribution,W1,D1,He-3 sorption cooler,350,superconducting_shield,1,output,Feedline output,,,1,not_stated,amplifier,,,,,,,Low-noise amplifier,"p2, Fig. 1",arXiv:0804.3499v2
 barends2010minimal,W1,D1 D2 D3,,,superconducting_shield; cryoperm,1,output,feedline output,,,1,not_stated,isolator,,,,,,,,Main text p. 1,arXiv:1005.0408v1
 barends2010minimal,W1,D1 D2 D3,,,superconducting_shield; cryoperm,1,output,feedline output,,,2,not_stated,amplifier,,,,,,,Low-noise amplifier,Main text p. 1,arXiv:1005.0408v1
 barends2011minimizing,W1,D1 D2,Adiabatic demagnetization refrigerator,50,magnetic_shield; ir_shield; light_tight,1,readout_input,input coax,,,1,4K,other,,,,,,,0.86 mm CuNi coaxial cable from the 4 K stage to the sample stage,p. 2 and Fig. 2,arXiv:1105.4642v1
@@ -881,6 +882,13 @@ cottet2020electron,W1,D1,,,cryoperm; ir_shield,2,output,Output,,,1,mxc,direction
 cottet2020electron,W1,D1,,,cryoperm; ir_shield,2,output,Output,,,2,mxc,lowpass_filter,,10,,,K&L,,,"Supplementary Note 1, Supplementary Fig. 1b",VoR
 cottet2020electron,W1,D1,,,cryoperm; ir_shield,2,output,Output,,,3,mxc,isolator,,,,2,,,4 to 12 GHz,"Supplementary Note 1, Supplementary Fig. 1b",VoR
 cottet2020electron,W1,D1,,,cryoperm; ir_shield,2,output,Output,,,4,4K,hemt,,,,,,,,"Supplementary Note 1, Supplementary Fig. 1b",VoR
+creedon2011high,W1,D1,Dilution refrigerator,25,,1,input,,,,1,room_temperature,attenuator,40,,,,,,,Fig. 1 and p. 1-2,arXiv:1103.6094v2
+creedon2011high,W1,D1,Dilution refrigerator,25,,1,input,,,,2,4K,attenuator,30,,,,,,,Fig. 1 and p. 1-2,arXiv:1103.6094v2
+creedon2011high,W1,D1,Dilution refrigerator,25,,1,input,,,,3,still,attenuator,10,,,,,,,Fig. 1 and p. 1-2,arXiv:1103.6094v2
+creedon2011high,W1,D1,Dilution refrigerator,25,,1,input,,,,4,cold_plate,attenuator,10,,,,,,,Fig. 1 and p. 1-2,arXiv:1103.6094v2
+creedon2011high,W1,D1,Dilution refrigerator,25,,2,output,,,,1,cold_plate,other,,,,,,,Unlabelled component drawn on the output line (marked with an asterisk),Fig. 1 and p. 1-2,arXiv:1103.6094v2
+creedon2011high,W1,D1,Dilution refrigerator,25,,2,output,,,,2,4K,hemt,,,35,,JPL R3C3M1 CIT-4254-077,,,Fig. 1 and p. 1-2,arXiv:1103.6094v2
+creedon2011high,W1,D1,Dilution refrigerator,25,,2,output,,,,3,room_temperature,amplifier,,,35,,Low Noise Factory LNF-LNR1-11B,,,Fig. 1 and p. 1-2,arXiv:1103.6094v2
 crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,1,input,Input,,,1,50K,attenuator,,,,,,,0 to 10 dB depending on the line,"Appendix A 3, Fig. 6",VoR
 crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,1,input,Input,,,2,4K,attenuator,,,,,,,15 to 25 dB depending on the line,"Appendix A 3, Fig. 6",VoR
 crowley2023disentangling,W1,D1,BlueFors XLD,17,magnetic_shield,1,input,Input,,,3,cold_plate,attenuator,,,,,,,"0 to 10 dB depending on the line, plate drawn at 100 mK","Appendix A 3, Fig. 6",VoR
@@ -921,6 +929,14 @@ degnan2026reducing,W1,D1,BlueFors SD,,mu_metal; superconducting_shield,2,output,
 degnan2026reducing,W1,D1,BlueFors SD,,mu_metal; superconducting_shield,2,output,Output,,,3,mxc,circulator,,,,,,,"One port terminated in 50 Ohm, used as an isolator","Appendix B (Resonator measurements), Fig. 5",arXiv:2601.16369v2
 degnan2026reducing,W1,D1,BlueFors SD,,mu_metal; superconducting_shield,2,output,Output,,,4,4K,hemt,,,,,,,Gain drawn as +30 to 40 dB,"Appendix B (Resonator measurements), Fig. 5",arXiv:2601.16369v2
 degnan2026reducing,W1,D1,BlueFors SD,,mu_metal; superconducting_shield,2,output,Output,,,5,room_temperature,amplifier,,,55,,,,Room-temperature amplifiers,"Appendix B (Resonator measurements), Fig. 5",arXiv:2601.16369v2
+degraaf2017suppression,W1,D1,Cryogen-free dilution refrigerator with a 3-axis superconducting vector magnet,10,,1,input,Microwave input,,,1,not_stated,attenuator,,,,,,,Heavily attenuated coax,"Methods, Fig. S3",arXiv:1705.09158v1
+degraaf2017suppression,W1,D1,Cryogen-free dilution refrigerator with a 3-axis superconducting vector magnet,10,,2,output,Readout,,,1,not_stated,isolator,,,,,,,,"Methods, Fig. S3",arXiv:1705.09158v1
+degraaf2017suppression,W1,D1,Cryogen-free dilution refrigerator with a 3-axis superconducting vector magnet,10,,2,output,Readout,,,2,not_stated,hemt,,,,,,,Noise temperature about 4 K,"Methods, Fig. S3",arXiv:1705.09158v1
+degraaf2020two,W1,D1,,10,,1,input,Microwave lines,,,1,mxc,ir_filter,,,,,,,Home-made eccosorb filters,"Supplement, Measurement setup, Fig. S2",arXiv:2004.02485v1
+degraaf2020two,W1,D1,,10,,1,input,Microwave lines,,,2,mxc,bandpass_filter,,,,,,,Commercial band-pass or low-pass filters as appropriate,"Supplement, Measurement setup, Fig. S2",arXiv:2004.02485v1
+degraaf2020two,W1,D1,,10,,2,output,Readout,,,1,not_stated,isolator,,,,,,,,"Supplement, Measurement setup, Fig. S2",arXiv:2004.02485v1
+degraaf2020two,W1,D1,,10,,3,other,Tuning current,,,1,not_stated,lowpass_filter,,,,,,,Unattenuated low-pass filtered coax,"Supplement, Measurement setup, Fig. S2",arXiv:2004.02485v1
+degraaf2020two,W1,D1,,10,,3,other,Tuning current,,,2,4K,attenuator,,,,,,,Current returns to 4 K and is dissipated in an attenuator with a 50 Ohm load,"Supplement, Measurement setup, Fig. S2",arXiv:2004.02485v1
 deng2022titanium,W1,D1,,,mu_metal; other; light_tight,1,drive,XY,,,1,4K,attenuator,20,,,,XMA,,,"Appendix (Measurement), Fig. 6",arXiv:2205.03528v1
 deng2022titanium,W1,D1,,,mu_metal; other; light_tight,1,drive,XY,,,2,still,lowpass_filter,,8,,,RLC F-30-8000-R,,,"Appendix (Measurement), Fig. 6",arXiv:2205.03528v1
 deng2022titanium,W1,D1,,,mu_metal; other; light_tight,1,drive,XY,,,3,still,attenuator,10,,,,XMA,,,"Appendix (Measurement), Fig. 6",arXiv:2205.03528v1
@@ -941,6 +957,8 @@ deng2022titanium,W1,D1,,,mu_metal; other; light_tight,3,output,ADC,,,1,mxc,lowpa
 deng2022titanium,W1,D1,,,mu_metal; other; light_tight,3,output,ADC,,,2,mxc,isolator,,,,2,Low Noise Factory LNF-ISISC4_8A,,One 2-stage isolator drawn as two,"Appendix (Measurement), Fig. 6",arXiv:2205.03528v1
 deng2022titanium,W1,D1,,,mu_metal; other; light_tight,3,output,ADC,,,3,4K,hemt,,,,,Low Noise Factory LNC4_8C,,,"Appendix (Measurement), Fig. 6",arXiv:2205.03528v1
 deng2022titanium,W1,D1,,,mu_metal; other; light_tight,3,output,ADC,,,4,room_temperature,amplifier,,,,,Low Noise Factory LNR4_8C,,,"Appendix (Measurement), Fig. 6",arXiv:2205.03528v1
+devisser2013evidence,W1,D1,Pulse-tube precooled adiabatic demagnetization refrigerator,,,1,output,Readout,,,1,4K,hemt,,,,,,,,p1-2,arXiv:1306.4992v2
+devisser2013evidence,W1,D1,Pulse-tube precooled adiabatic demagnetization refrigerator,,,1,output,Readout,,,2,room_temperature,amplifier,,,,,,,,p1-2,arXiv:1306.4992v2
 dhundhwal2025high,W1,D1 D2 D3,BlueFors dilution cryostat,,mu_metal,1,input,,,,1,4K,attenuator,30,,,,,,,"Supplement Sec. 9 (Microwave Measurement Setup), Fig. S4(a)",arXiv:2502.17247v1
 dhundhwal2025high,W1,D1 D2 D3,BlueFors dilution cryostat,,mu_metal,1,input,,,,2,still,attenuator,10,,,,,,Plate labelled 700 mK,"Supplement Sec. 9 (Microwave Measurement Setup), Fig. S4(a)",arXiv:2502.17247v1
 dhundhwal2025high,W1,D1 D2 D3,BlueFors dilution cryostat,,mu_metal,1,input,,,,3,mxc,lowpass_filter,,12,,,,,,"Supplement Sec. 9 (Microwave Measurement Setup), Fig. S4(a)",arXiv:2502.17247v1
@@ -1216,6 +1234,7 @@ ficheux2020fast,W1,D1,,14,cryoperm; other,3,output,out,,,5,cold_plate,lowpass_fi
 ficheux2020fast,W1,D1,,14,cryoperm; other,3,output,out,,,6,cold_plate,lowpass_filter,,10,,,,,Pass band 0.25 to 10 GHz,"Appendix B, Fig. 7",arXiv:2011.02634v1
 ficheux2020fast,W1,D1,,14,cryoperm; other,3,output,out,,,7,4K,hemt,,,40,,LNF LNC4_16B,,,"Appendix B, Fig. 7",arXiv:2011.02634v1
 ficheux2020fast,W1,D1,,14,cryoperm; other,3,output,out,,,8,room_temperature,amplifier,,,40,,LNF,,,"Appendix B, Fig. 7",arXiv:2011.02634v1
+filipp2008two,W1,D1,,20,,1,output,Output,,,1,room_temperature,other,,,,,,,Homodyne detection,Fig. 1 caption,arXiv:0812.2485v1
 ganjam2023surpassing,W1,D1,,20,ir_shield; light_tight; superconducting_shield; cryoperm,1,input,Qubit/RO/Storage In (A7),,,1,4K,attenuator,20,,,,,,,"Methods (Measurement setup), Supplementary Fig. S1",VoR
 ganjam2023surpassing,W1,D1,,20,ir_shield; light_tight; superconducting_shield; cryoperm,1,input,Qubit/RO/Storage In (A7),,,2,mxc,directional_coupler,20,,,,,,,"Methods (Measurement setup), Supplementary Fig. S1",VoR
 ganjam2023surpassing,W1,D1,,20,ir_shield; light_tight; superconducting_shield; cryoperm,1,input,Qubit/RO/Storage In (A7),,,3,mxc,attenuator,30,,,,,,,"Methods (Measurement setup), Supplementary Fig. S1",VoR
@@ -1346,6 +1365,10 @@ geisert2024pure,W1,D1,,10,magnetic_shield,2,output,out,,,1,mxc,circulator,,,,,,,
 geisert2024pure,W1,D1,,10,magnetic_shield,2,output,out,,,2,mxc,jpa,,,,,DJJAA (dimer Josephson junction array amplifier),,,"Fig. 1d, main text p. 3",arXiv:2407.16342v2
 geisert2024pure,W1,D1,,10,magnetic_shield,3,flux,bias coil,,,1,sample,other,,,,,,,Bias coil next to the device,"Fig. 1d, main text p. 3",arXiv:2407.16342v2
 goppl2008coplanar,W1,D1,"Pulse-tube dilution refrigerator (VeriCold, Ref. 31)",20,,1,output,Output,,,1,4K,hemt,,,32,,,1,"Noise temperature about 5 K, used for high-Q resonators only",Sec. II (measurement paragraph),arXiv:0807.4094v1
+gordon2021environmental,W1,D1,BlueFors LD400,,cryoperm; light_tight,1,input,Readout and control,,,1,not_stated,attenuator,,,,,,,Several attenuators at the temperature stages,"p. 2, setup paragraph; Fig. 1",arXiv:2105.14003v1
+gordon2021environmental,W1,D1,BlueFors LD400,,cryoperm; light_tight,2,output,Output,,,1,not_stated,isolator,,,,,,,A set of isolators,"p. 2, setup paragraph; Fig. 1",arXiv:2105.14003v1
+gordon2021environmental,W1,D1,BlueFors LD400,,cryoperm; light_tight,2,output,Output,,,2,4K,hemt,,,,,,,At the 3 K stage,"p. 2, setup paragraph; Fig. 1",arXiv:2105.14003v1
+gordon2021environmental,W1,D1,BlueFors LD400,,cryoperm; light_tight,2,output,Output,,,3,room_temperature,amplifier,,,,,,,,"p. 2, setup paragraph; Fig. 1",arXiv:2105.14003v1
 goronzy2025comparison,W1,D1 D2 D3,FormFactor JDRY-250 dilution refrigerator,10,mu_metal,1,input,Port 1,,60,1,4K,attenuator,20,,,,,,Drawn on the plate labelled 3 K,"Sec. IV, Appendix C, Fig. 7",arXiv:2512.05407v1
 goronzy2025comparison,W1,D1 D2 D3,FormFactor JDRY-250 dilution refrigerator,10,mu_metal,1,input,Port 1,,60,2,mxc,attenuator,30,,,,,,,"Sec. IV, Appendix C, Fig. 7",arXiv:2512.05407v1
 goronzy2025comparison,W1,D1 D2 D3,FormFactor JDRY-250 dilution refrigerator,10,mu_metal,1,input,Port 1,,60,3,mxc,attenuator,10,,,,,,,"Sec. IV, Appendix C, Fig. 7",arXiv:2512.05407v1
@@ -1780,6 +1803,7 @@ indrajeet2020coupling,W1,D1 D2,Dilution refrigerator (model not stated),25,magne
 indrajeet2020coupling,W1,D1 D2,Dilution refrigerator (model not stated),25,magnetic_shield; mu_metal,2,output,outputs,,,2,not_stated,switch,,,,,,,microwave relay switch,Appendix C (Measurement setup),arXiv:2007.10932v2
 indrajeet2020coupling,W1,D1 D2,Dilution refrigerator (model not stated),25,magnetic_shield; mu_metal,2,output,outputs,,,3,mxc,isolator,,,,,,,"a series of isolators, number not stated",Appendix C (Measurement setup),arXiv:2007.10932v2
 indrajeet2020coupling,W1,D1 D2,Dilution refrigerator (model not stated),25,magnetic_shield; mu_metal,2,output,outputs,,,4,4K,hemt,,,,,,,,Appendix C (Measurement setup),arXiv:2007.10932v2
+janvier2015coherent,W1,D1 D2,,30,other,1,output,Reflected signal,,,1,not_stated,hemt,,,32,,Caltech CITCRYO112A-1,,Noise temperature 7 K at 10 GHz,Fig. S2 and caption,arXiv:1509.03961v1
 jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,1,flux,Fluxonium flux line (RF and DC),,,1,still,attenuator,20,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
 jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,1,flux,Fluxonium flux line (RF and DC),,,2,cold_plate,attenuator,10,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
 jha2026bosonic,W1,D1 D2,Leiden Cryogenics CS-CF81-1500,10,mu_metal,1,flux,Fluxonium flux line (RF and DC),,,3,mxc,attenuator,20,,,,,,,"Supplement S1 (Control), Fig. S1, Table S1",arXiv:2609.26880v2
@@ -1825,6 +1849,12 @@ jin2014thermal,W1,D1,Leiden Cryogenics CF-450 (cryogen-free),15,mu_metal; ir_shi
 jin2014thermal,W1,D1,Leiden Cryogenics CF-450 (cryogen-free),15,mu_metal; ir_shield; light_tight; other,2,output,output,,,7,room_temperature,amplifier,,,43,,MITEQ AMF-5D-00101200-23-10P,,,"Supplement (Experimental set-up), Fig. S1a",arXiv:1412.2772v3
 jin2014thermal,W1,D1,Leiden Cryogenics CF-450 (cryogen-free),15,mu_metal; ir_shield; light_tight; other,2,output,output,,,8,room_temperature,bandpass_filter,,,,,,,"Sapphire-loaded 3D cavity used as a narrow band-pass filter, Q about 500 at 10.98 GHz, 25 dB insertion loss","Supplement (Experimental set-up), Fig. S1a",arXiv:1412.2772v3
 jin2014thermal,W1,D1,Leiden Cryogenics CF-450 (cryogen-free),15,mu_metal; ir_shield; light_tight; other,2,output,output,,,9,room_temperature,amplifier,,,43,,MITEQ AMF-5D-00101200-23-10P,,,"Supplement (Experimental set-up), Fig. S1a",arXiv:1412.2772v3
+johnson2012heralded,W1,D1,,30,,1,input,Control and readout,,,1,mxc,directional_coupler,,,,,,,Weakly coupled port,"Fig. 1b, p1-2",arXiv:1202.5541v2
+johnson2012heralded,W1,D1,,30,,2,output,Readout,,,1,mxc,circulator,,,,3,,,,"Fig. 1b, p1-2",arXiv:1202.5541v2
+johnson2012heralded,W1,D1,,30,,2,output,Readout,,,2,mxc,directional_coupler,,,,,,,Paramp pump injection,"Fig. 1b, p1-2",arXiv:1202.5541v2
+johnson2012heralded,W1,D1,,30,,2,output,Readout,,,3,mxc,jpa,,,20,,,,,"Fig. 1b, p1-2",arXiv:1202.5541v2
+johnson2012heralded,W1,D1,,30,,2,output,Readout,,,4,not_stated,amplifier,,,,,,,"Cryogenic amplifier, type not stated","Fig. 1b, p1-2",arXiv:1202.5541v2
+johnson2012heralded,W1,D1,,30,,2,output,Readout,,,5,room_temperature,amplifier,,,,,,,,"Fig. 1b, p1-2",arXiv:1202.5541v2
 joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,1,50K,attenuator,0,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
 joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,2,4K,attenuator,10,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
 joshi2026beta,W1,D1,Bluefors XLD400 or LD400,,magnetic_shield; ir_shield,1,input,IN,,66,3,still,attenuator,20,,,,XMA 2082-6418-dB-CRYO series,,,"Supplement Sections S2 and S3, Figure S2",arXiv:2603.13174v2
@@ -2542,6 +2572,7 @@ lin2024days,W1,D1,,,,2,output,Read-out line,,,3,room_temperature,dc_block,,,,,,,
 lin2024days,W1,D1,,,,2,output,Read-out line,,,4,room_temperature,amplifier,,,40,,,,,"Appendix A, Fig. 5",arXiv:2407.15783v2
 lin2024days,W1,D1,,,,2,output,Read-out line,,,5,room_temperature,dc_block,,,,,,,,"Appendix A, Fig. 5",arXiv:2407.15783v2
 lin2024days,W1,D1,,,,3,flux,Coil,2,,1,room_temperature,other,,,,,,,2 kOhm series resistor from the current source,"Appendix A, Fig. 5",arXiv:2407.15783v2
+lindstrom2009properties,W1,D1 D2,,,,1,output,Transmitted signal,,,1,still,hemt,,,,,,,InP HEMT held at 1 K with noise temperature about 4 K,p. 3,arXiv:0905.1481v2
 lisenfeld2019electric,W1,D1,Oxford Kelvinox 100 (wet),30,cryoperm; light_tight; ir_shield,1,input,readout,,,1,4K,attenuator,30,,,,,,,"Supplementary Methods B, Fig. S1",arXiv:1909.09749v2
 lisenfeld2019electric,W1,D1,Oxford Kelvinox 100 (wet),30,cryoperm; light_tight; ir_shield,1,input,readout,,,2,still,attenuator,10,,,,,,,"Supplementary Methods B, Fig. S1",arXiv:1909.09749v2
 lisenfeld2019electric,W1,D1,Oxford Kelvinox 100 (wet),30,cryoperm; light_tight; ir_shield,1,input,readout,,,3,mxc,bandpass_filter,,,,,Mini-Circuits,,4.5 to 10 GHz,"Supplementary Methods B, Fig. S1",arXiv:1909.09749v2
@@ -2717,6 +2748,10 @@ ma2018dissipatively,W1,D1 D2,Bluefors dilution refrigerator,20,superconducting_s
 ma2018dissipatively,W1,D1 D2,Bluefors dilution refrigerator,20,superconducting_shield; mu_metal,4,flux,DC flux (Q1 to Q8),8,,3,mxc,bias_tee,,,,,modified Minicircuits ZFBT-4R2GW,,"DC port, shared path with the fast flux line after the tee","SI B, Fig. S1a",arXiv:1807.11342v2
 ma2018dissipatively,W1,D1 D2,Bluefors dilution refrigerator,20,superconducting_shield; mu_metal,5,output,Readout output,,,1,mxc,isolator,,,,2,QuinStar,,,"SI B, Fig. S1a",arXiv:1807.11342v2
 ma2018dissipatively,W1,D1 D2,Bluefors dilution refrigerator,20,superconducting_shield; mu_metal,5,output,Readout output,,,2,4K,hemt,,,,,Low Noise Factory,,Reached through a superconducting NbTi coax,"SI B, Fig. S1a",arXiv:1807.11342v2
+macha2009losses,W1,D1,,,magnetic_shield,1,output,,,,1,4K,amplifier,,,,,,,,p. 1,arXiv:0910.0685v2
+magnard2018fast,W1,D1,,10,,1,output,Readout output,,,1,mxc,jpa,,,20,,,,"20 MHz bandwidth, phase-preserving efficiency 0.61","p. 2, Fig. 1a",arXiv:1801.07689v1
+magnard2018fast,W1,D1,,10,,1,output,Readout output,,,2,not_stated,bandpass_filter,,,,,,,,"p. 2, Fig. 1a",arXiv:1801.07689v1
+magnard2018fast,W1,D1,,10,,1,output,Readout output,,,3,4K,hemt,,,,,,,,"p. 2, Fig. 1a",arXiv:1801.07689v1
 magoon2026first,W1,D1,Bluefors XLD400,,cryoperm; ir_shield; light_tight,1,input,TL In,,70,1,4K,attenuator,20,,,,,,,"Fig. 10, Appendix D",arXiv:2601.16261v1
 magoon2026first,W1,D1,Bluefors XLD400,,cryoperm; ir_shield; light_tight,1,input,TL In,,70,2,cold_plate,attenuator,20,,,,,,,"Fig. 10, Appendix D",arXiv:2601.16261v1
 magoon2026first,W1,D1,Bluefors XLD400,,cryoperm; ir_shield; light_tight,1,input,TL In,,70,3,mxc,attenuator,10,,,,,,,"Fig. 10, Appendix D",arXiv:2601.16261v1
@@ -2755,6 +2790,13 @@ maleeva2018circuit,W1,D1 D2 D3,Commercial dilution refrigerator (model not state
 maleeva2018circuit,W1,D1 D2 D3,Commercial dilution refrigerator (model not stated),20,ir_shield,2,output,output,,,3,mxc,circulator,,,,,,,,"Fig. 2(b) and caption, Methods",arXiv:1802.01859v2
 maleeva2018circuit,W1,D1 D2 D3,Commercial dilution refrigerator (model not stated),20,ir_shield,2,output,output,,,4,not_stated,lowpass_filter,,12,,,,,,"Fig. 2(b) and caption, Methods",arXiv:1802.01859v2
 maleeva2018circuit,W1,D1 D2 D3,Commercial dilution refrigerator (model not stated),20,ir_shield,2,output,output,,,5,not_stated,hemt,,,,,,,"drawn below the 1.6 K line, labelled +43 dBm while the caption says 40 dB","Fig. 2(b) and caption, Methods",arXiv:1802.01859v2
+mallet2009single,W1,D1,,20,,1,input,Control and readout,,77,1,not_stated,bandpass_filter,,,,,,,Filters at several stages,Methods B,arXiv:1005.3436v1
+mallet2009single,W1,D1,,20,,1,input,Control and readout,,77,2,not_stated,attenuator,,,,,,,Total about 77 dB down to the sample,Methods B,arXiv:1005.3436v1
+mallet2009single,W1,D1,,20,,1,input,Control and readout,,77,3,mxc,circulator,,,,,,,Separates input and reflected waves,Methods B,arXiv:1005.3436v1
+mallet2009single,W1,D1,,20,,2,output,Readout,,,1,not_stated,bandpass_filter,,,,,,,4 to 8 GHz,Methods B,arXiv:1005.3436v1
+mallet2009single,W1,D1,,20,,2,output,Readout,,,2,not_stated,isolator,,,,2,,,,Methods B,arXiv:1005.3436v1
+mallet2009single,W1,D1,,20,,2,output,Readout,,,3,not_stated,hemt,,,38,,CITCRYO 1-12,,Noise temperature 3 K,Methods B,arXiv:1005.3436v1
+mallet2009single,W1,D1,,20,,2,output,Readout,,,4,room_temperature,amplifier,,,56,,,,,Methods B,arXiv:1005.3436v1
 manucharyan2009fluxonium,W1,D1,,,cryoperm,1,input,input,,,1,not_stated,directional_coupler,,,,,"Krytar, 2-20 GHz",,,Supporting Material (cryogenic setup),arXiv:0906.0831v2
 manucharyan2009fluxonium,W1,D1,,,cryoperm,1,input,input,,,2,not_stated,other,,,,,"Krytar 180 degree hybrid, 2-18 GHz",,Splits the drive differentially onto the two sample ports,Supporting Material (cryogenic setup),arXiv:0906.0831v2
 manucharyan2009fluxonium,W1,D1,,,cryoperm,2,output,output,,,1,mxc,isolator,,,,,Pamtech 4-12 GHz,,,Supporting Material (cryogenic setup),arXiv:0906.0831v2
@@ -3406,6 +3448,10 @@ owens2021chiral,W1,D1 D2,Bluefors LD-250,31,,2,output,Readout,,,2,mxc,isolator,,
 owens2021chiral,W1,D1 D2,Bluefors LD-250,31,,2,output,Readout,,,3,4K,hemt,,,,,,,4-12 GHz HEMT,"SI A, Fig. S1",arXiv:2109.06033v1
 owens2021chiral,W1,D1 D2,Bluefors LD-250,31,,2,output,Readout,,,4,room_temperature,amplifier,,,,,Miteq AFS3-00101200-22-10P-4,,,"SI A, Fig. S1",arXiv:2109.06033v1
 owens2021chiral,W1,D1 D2,Bluefors LD-250,31,,2,output,Readout,,,5,room_temperature,amplifier,,,,,Minicircuits ZX60-123LN-S+,,,"SI A, Fig. S1",arXiv:2109.06033v1
+paik2009reducing,W1,D1,,30,,1,input,,,,1,still,attenuator,20,,,,,,1 K stage,p. 4,arXiv:0908.2948v3
+paik2009reducing,W1,D1,,30,,1,input,,,,2,mxc,attenuator,20,,,,,,,p. 4,arXiv:0908.2948v3
+paik2009reducing,W1,D1,,30,,2,output,,,,1,still,circulator,,,,,PAMTech,,1 K stage,p. 4,arXiv:0908.2948v3
+paik2009reducing,W1,D1,,30,,2,output,,,,2,4K,hemt,,,,,Caltech 4-12 GHz,,,p. 4,arXiv:0908.2948v3
 paluch2024thermalization,W1,D1,Qinu Sionludi XL,20,superconducting_shield; mu_metal,1,readout_input,setup A (coaxial),,60,1,4K,attenuator,20,,,,XMA,,,"Fig. 1b, Appendix B 2, Fig. 6",arXiv:2410.01053v1
 paluch2024thermalization,W1,D1,Qinu Sionludi XL,20,superconducting_shield; mu_metal,1,readout_input,setup A (coaxial),,60,2,cold_plate,attenuator,20,,,,XMA,,,"Fig. 1b, Appendix B 2, Fig. 6",arXiv:2410.01053v1
 paluch2024thermalization,W1,D1,Qinu Sionludi XL,20,superconducting_shield; mu_metal,1,readout_input,setup A (coaxial),,60,3,mxc,lowpass_filter,,12,,,,,,"Fig. 1b, Appendix B 2, Fig. 6",arXiv:2410.01053v1
@@ -3443,8 +3489,30 @@ paluch2024thermalization,W2,D1,Qinu Sionludi XL,20,superconducting_shield; mu_me
 paluch2024thermalization,W2,D1,Qinu Sionludi XL,20,superconducting_shield; mu_metal,3,output,output,,,4,mxc,isolator,,,,,,,,"Fig. 1b, Appendix B 1, Fig. 5",arXiv:2410.01053v1
 paluch2024thermalization,W2,D1,Qinu Sionludi XL,20,superconducting_shield; mu_metal,3,output,output,,,5,4K,hemt,,,30,,,,,"Fig. 1b, Appendix B 1, Fig. 5",arXiv:2410.01053v1
 paluch2024thermalization,W2,D1,Qinu Sionludi XL,20,superconducting_shield; mu_metal,3,output,output,,,6,room_temperature,amplifier,,,30,,,,,"Fig. 1b, Appendix B 1, Fig. 5",arXiv:2410.01053v1
+pan2022engineering,W1,D1 D2,BlueFors LD400,10,,1,drive,,,,1,4K,attenuator,20,,,,,,,"Methods (p7), Supplementary Note 1 and Supplementary Fig. 3 (p12)",arXiv:2202.01435v2
+pan2022engineering,W1,D1 D2,BlueFors LD400,10,,1,drive,,,,2,mxc,attenuator,20,,,,,,,"Methods (p7), Supplementary Note 1 and Supplementary Fig. 3 (p12)",arXiv:2202.01435v2
+pan2022engineering,W1,D1 D2,BlueFors LD400,10,,1,drive,,,,3,not_stated,lowpass_filter,,8,,,,,,"Methods (p7), Supplementary Note 1 and Supplementary Fig. 3 (p12)",arXiv:2202.01435v2
+pan2022engineering,W1,D1 D2,BlueFors LD400,10,,2,readout_input,,,,1,4K,attenuator,20,,,,,,,"Methods (p7), Supplementary Note 1 and Supplementary Fig. 3 (p12)",arXiv:2202.01435v2
+pan2022engineering,W1,D1 D2,BlueFors LD400,10,,2,readout_input,,,,2,still,attenuator,6,,,,,,,"Methods (p7), Supplementary Note 1 and Supplementary Fig. 3 (p12)",arXiv:2202.01435v2
+pan2022engineering,W1,D1 D2,BlueFors LD400,10,,2,readout_input,,,,3,cold_plate,attenuator,10,,,,,,,"Methods (p7), Supplementary Note 1 and Supplementary Fig. 3 (p12)",arXiv:2202.01435v2
+pan2022engineering,W1,D1 D2,BlueFors LD400,10,,2,readout_input,,,,4,mxc,attenuator,20,,,,,,,"Methods (p7), Supplementary Note 1 and Supplementary Fig. 3 (p12)",arXiv:2202.01435v2
+pan2022engineering,W1,D1 D2,BlueFors LD400,10,,2,readout_input,,,,5,not_stated,lowpass_filter,,8,,,,,,"Methods (p7), Supplementary Note 1 and Supplementary Fig. 3 (p12)",arXiv:2202.01435v2
+pan2022engineering,W1,D1 D2,BlueFors LD400,10,,3,output,,,,1,not_stated,lowpass_filter,,8,,,,,,"Methods (p7), Supplementary Note 1 and Supplementary Fig. 3 (p12)",arXiv:2202.01435v2
+pan2022engineering,W1,D1 D2,BlueFors LD400,10,,3,output,,,,2,4K,hemt,,,,,,,,"Methods (p7), Supplementary Note 1 and Supplementary Fig. 3 (p12)",arXiv:2202.01435v2
 patel2012coherent,W1,D1,,35,ir_shield,1,other,dc and microwave control lines,,,1,4K,other,,,,,,,"Heavy filtering at 4.2 K, type not stated",Main text p. 2 to 3,arXiv:1210.1545v1
 patel2012coherent,W1,D1,,35,ir_shield,1,other,dc and microwave control lines,,,2,mxc,other,,,,,,,"Heavy filtering at the cold stage, type not stated",Main text p. 2 to 3,arXiv:1210.1545v1
+peterer2014coherence,W1,D1,Dilution refrigerator,15,,1,input,,,,1,4K,attenuator,20,,,,,,IVC 3 K stage,Fig. S1a,arXiv:1409.6031v2
+peterer2014coherence,W1,D1,Dilution refrigerator,15,,1,input,,,,2,still,attenuator,6,,,,,,,Fig. S1a,arXiv:1409.6031v2
+peterer2014coherence,W1,D1,Dilution refrigerator,15,,1,input,,,,3,mxc,attenuator,23,,,,,,,Fig. S1a,arXiv:1409.6031v2
+peterer2014coherence,W1,D1,Dilution refrigerator,15,,1,input,,,,4,mxc,highpass_filter,,4,,,,,,Fig. S1a,arXiv:1409.6031v2
+peterer2014coherence,W1,D1,Dilution refrigerator,15,,1,input,,,,5,mxc,lowpass_filter,,12,,,,,,Fig. S1a,arXiv:1409.6031v2
+peterer2014coherence,W1,D1,Dilution refrigerator,15,,1,input,,,,6,mxc,switch,,,,,,,,Fig. S1a,arXiv:1409.6031v2
+peterer2014coherence,W1,D1,Dilution refrigerator,15,,2,output,,,,1,mxc,switch,,,,,,,,Fig. S1a,arXiv:1409.6031v2
+peterer2014coherence,W1,D1,Dilution refrigerator,15,,2,output,,,,2,mxc,highpass_filter,,4,,,,,,Fig. S1a,arXiv:1409.6031v2
+peterer2014coherence,W1,D1,Dilution refrigerator,15,,2,output,,,,3,mxc,lowpass_filter,,12,,,,,,Fig. S1a,arXiv:1409.6031v2
+peterer2014coherence,W1,D1,Dilution refrigerator,15,,2,output,,,,4,mxc,isolator,,,,3,,,Three isolator or circulator symbols as drawn,Fig. S1a,arXiv:1409.6031v2
+peterer2014coherence,W1,D1,Dilution refrigerator,15,,2,output,,,,5,4K,dc_block,,,,,,,,Fig. S1a,arXiv:1409.6031v2
+peterer2014coherence,W1,D1,Dilution refrigerator,15,,2,output,,,,6,4K,hemt,,,,,Caltech amplifier,,IVC 3 K stage,Fig. S1a,arXiv:1409.6031v2
 pfaff2016controlled,W1,D1 D2 D3,Oxford Triton 200,15,,1,drive,cavity drive,,,1,room_temperature,amplifier,,,,,MiniCircuits ZVA-183-S+,,,"Fig. S1a and caption, Appendix A (Setup and signals, Quantum-limited amplification)",arXiv:1612.05238v1
 pfaff2016controlled,W1,D1 D2 D3,Oxford Triton 200,15,,2,input,output drive and qubit drive,,,1,room_temperature,amplifier,,,,,MiniCircuits ZVA-183-S+,,,"Fig. S1a and caption, Appendix A (Setup and signals, Quantum-limited amplification)",arXiv:1612.05238v1
 pfaff2016controlled,W1,D1 D2 D3,Oxford Triton 200,15,,3,output,b_out,,,1,mxc,circulator,,,,2,,,,"Fig. S1a and caption, Appendix A (Setup and signals, Quantum-limited amplification)",arXiv:1612.05238v1
@@ -4090,6 +4158,15 @@ stehli2020coherent,W1,D1,,,,1,input,in,,,6,mxc,circulator,,,,,,,Routes the input
 stehli2020coherent,W1,D1,,,,2,output,out,,,1,mxc,circulator,,,,,,,,"Supplementary material (Microwave setup), Fig. S2a",arXiv:2006.16862v2
 stehli2020coherent,W1,D1,,,,2,output,out,,,2,4K,highpass_filter,,3.4,,,,,,"Supplementary material (Microwave setup), Fig. S2a",arXiv:2006.16862v2
 stehli2020coherent,W1,D1,,,,2,output,out,,,3,4K,hemt,,,40,,,,,"Supplementary material (Microwave setup), Fig. S2a",arXiv:2006.16862v2
+stern2014flux,W1,D1 D2,cryogen-free dilution refrigerator,33,cryoperm; superconducting_shield,1,input,Input,,,1,not_stated,attenuator,,,,,,,,p. 2,arXiv:1403.3871v2
+stern2014flux,W1,D1 D2,cryogen-free dilution refrigerator,33,cryoperm; superconducting_shield,1,input,Input,,,2,not_stated,ir_filter,,,,,,,Impedance-matched radiation-absorbing filters,p. 2,arXiv:1403.3871v2
+stern2014flux,W1,D1 D2,cryogen-free dilution refrigerator,33,cryoperm; superconducting_shield,2,output,Readout output,,,1,not_stated,other,,,,,,,Several filters,p. 2,arXiv:1403.3871v2
+stern2014flux,W1,D1 D2,cryogen-free dilution refrigerator,33,cryoperm; superconducting_shield,2,output,Readout output,,,2,not_stated,isolator,,,,2,,,,p. 2,arXiv:1403.3871v2
+stern2014flux,W1,D1 D2,cryogen-free dilution refrigerator,33,cryoperm; superconducting_shield,2,output,Readout output,,,3,not_stated,hemt,,,,,,,,p. 2,arXiv:1403.3871v2
+strand2013first,W1,D1,,,,1,flux,ac flux line,,,1,4K,attenuator,20,,,,,,,p. 3,arXiv:1301.0535v2
+strand2013first,W1,D1,,,,1,flux,ac flux line,,,2,still,attenuator,6,,,,,,0.7 K plate,p. 3,arXiv:1301.0535v2
+strand2013first,W1,D1,,,,1,flux,ac flux line,,,3,mxc,attenuator,10,,,,,,0.03 K plate,p. 3,arXiv:1301.0535v2
+strand2013first,W1,D1,,,,1,flux,ac flux line,,,4,not_stated,bias_tee,,,,,,,,p. 3,arXiv:1301.0535v2
 suleymanzade2019tunable,W1,D1 D2,Helium-4 adsorption cryostat,1000,,1,input,6xIF2,,,1,room_temperature,other,,,,,VNAX-WR10,,Frequency multiplier x6 for up-conversion of IF2,"Fig. 1c, main text (measurement paragraph)",arXiv:1911.00553v1
 suleymanzade2019tunable,W1,D1 D2,Helium-4 adsorption cryostat,1000,,1,input,6xIF2,,,2,still,directional_coupler,,,,,QJR-W40-S,,Shared by input and output at the cavity port,"Fig. 1c, main text (measurement paragraph)",arXiv:1911.00553v1
 suleymanzade2019tunable,W1,D1 D2,Helium-4 adsorption cryostat,1000,,2,output,IF1,,,1,still,directional_coupler,,,,,QJR-W40-S,,,"Fig. 1c, main text (measurement paragraph)",arXiv:1911.00553v1
@@ -4618,6 +4695,8 @@ vijay2010observation,W1,D1,,30,,3,output,OUTPUT,,,4,not_stated,other,,,,,,,180 d
 vijay2010observation,W1,D1,,30,,3,output,OUTPUT,,,5,not_stated,jpa,,,,,,,Lumped low-Q Josephson paramp operated in reflection,"Fig. 1, main text p. 1, Supplement",arXiv:1009.2969v3
 vijay2010observation,W1,D1,,30,,3,output,OUTPUT,,,6,not_stated,circulator,,,,,,,Sends the amplified signal to the output,"Fig. 1, main text p. 1, Supplement",arXiv:1009.2969v3
 vijay2010observation,W1,D1,,30,,3,output,OUTPUT,,,7,not_stated,amplifier,,,,,,,"Cryogenic and room-temperature amplifiers, not itemized","Fig. 1, main text p. 1, Supplement",arXiv:1009.2969v3
+vijay2012stabilizing,W1,D1,,30,,1,output,Output,,,1,mxc,jpa,,,,,,,Paramp,Fig. 1b,arXiv:1205.5591v1
+vijay2012stabilizing,W1,D1,,30,,1,output,Output,,,2,4K,hemt,,,,,,,,Fig. 1b,arXiv:1205.5591v1
 vissers2010low,W1,D1 D2,adiabatic demagnetization refrigerator,100,cryoperm; superconducting_shield,1,input,,,,1,room_temperature,attenuator,,,,,,,,p3 and p4,arXiv:1007.5096v1
 vissers2010low,W1,D1 D2,adiabatic demagnetization refrigerator,100,cryoperm; superconducting_shield,1,input,,,,2,not_stated,attenuator,,,,,,,Cold attenuators,p3 and p4,arXiv:1007.5096v1
 vissers2010low,W1,D1 D2,adiabatic demagnetization refrigerator,100,cryoperm; superconducting_shield,2,output,,,,1,not_stated,isolator,,,,,,,,p3 and p4,arXiv:1007.5096v1

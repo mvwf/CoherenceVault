@@ -1,0 +1,58 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: barends2008contribution
+institution: Delft University of Technology and SRON Netherlands Institute for Space Research
+key_variable: SiOx coverage thickness (0 to 160 nm) on NbTiN resonators, compared with Ta and Nb, frequency shift and noise
+curation:
+  source_read: arXiv v2 PDF (sha256 e8187978, 4 pages), digest via scripts/paperkit.py plus page 1 and 2 text
+  source_version: arXiv:0804.3499v2
+  tier: B
+  curated_by: Claude (intake important4 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: high-resistivity (100) silicon, HF cleaned
+  sub_devices:
+  - {label: bare}
+  - {label: SiOx 10 nm}
+  - {label: SiOx 40 nm}
+  - {label: SiOx 160 nm}
+  notes: Quarter-wave NbTiN CPW resonators (3 to 6 GHz) capacitively coupled to a CPW feedline, some covered with RF
+    sputtered SiOx of 10, 40 or 160 nm. Film Tc 14.8 K, resistivity 170 uOhm cm, kinetic inductance fraction 0.35.
+    Quality factors are stated to be of order one million. Covered resonators show a nonmonotonic frequency against
+    temperature and about 7 dBc/Hz more frequency noise, independent of SiOx thickness. Comparison Ta (150 nm, Tc 4.43 K)
+    and Nb (100 nm, Tc 9.23 K) resonators on Si appear only in Fig. 2 and 3.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    center_width_um: 3
+    gap_um: 2
+    data_location: p1, Fig. 1
+  fabrication:
+    data_location: p2
+    substrate: {material: si, orientation: (100), details: "Resistivity above 1 kOhm cm, HF cleaned"}
+    base_film: {material: NbTiN, deposition: sputter, thickness_nm: 300, details: DC magnetron sputtering}
+    post_treatment: {details: RF-sputtered SiOx cover layer of 10 or 40 or 160 nm on selected resonators after patterning}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: He-3 sorption cooler
+  base_temperature_mK: 350
+  shielding: [superconducting_shield]
+  data_location: p2, Fig. 1
+  details: Lowest temperature shown is 350 mK. Homodyne detection with a quadrature mixer.
+  lines:
+  - role: output
+    label: Feedline output
+    parts:
+    - {stage: not_stated, part: amplifier, details: Low-noise amplifier}
+measurements:
+- {device: D1, quantity: Ql, value: 6.3e+5, unit: '1', statistic: single, labels: [bare], data_location: Fig. 1 caption}
+- {device: D1, quantity: f_res, value: 4.47, unit: GHz, statistic: single, labels: [bare], data_location: Fig. 1 caption}
+pending_figures:
+- {figure: Fig. 2, what: Resonance frequency shift against temperature for NbTiN with and without SiOx and for Ta and Nb}
+- {figure: Fig. 3, what: Frequency noise spectra at 350 mK and noise at 1 kHz against temperature}

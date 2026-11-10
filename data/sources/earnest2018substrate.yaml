@@ -1,0 +1,58 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+# Prefilled by scripts/intake_prep.py: check the version line, then fill devices and measurements from digest.md.
+citekey: earnest2018substrate
+institution: University of Waterloo (Institute for Quantum Computing) and McMaster University (Canadian Centre for Electron Microscopy)
+key_variable: Si substrate surface treatment before Al deposition (RCA 1 plus HF clean, 880 C or 950 C high-vacuum anneal, or both)
+curation:
+  source_read: arXiv v1 PDF (sha256 e2e89ca9, 13 pages), digest via scripts/paperkit.py plus paperkit grep (p5)
+  source_version: arXiv:1807.08072v1
+  tier: B
+  curated_by: Claude (intake important4 batch 3)
+  curated_date: '2026-11-10'
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity float-zone undoped Si (100), 500 um
+  n_devices: 4
+  freq_GHz_min: 4.487
+  freq_GHz_max: 4.512
+  notes: One meandered quarter-wave CPW resonator (designed 4.5 GHz, kappa 40 kHz) analysed from each of four samples,
+    each sample carrying nine resonators capacitively coupled to a feedline. Al films 150 nm from e-beam evaporation at
+    about 1e-10 mbar base pressure, chlorine ICP etched. Table 1 also gives the TLS fit parameters (critical photon
+    number, exponent, F tan delta_TLS at zero photon number of 3.27, 1.53, 1.56, 0.80 x 1e-6) and 1/QHP. The combined
+    treatment's time-averaged F tan delta_TLS over 3 h was about 3.5e-7 (sd about 0.9e-7). A 950 C anneal sample (Fig. 4)
+    and a sample aged 6 months (Fig. 2b) are shown only in figures. All at about 10 mK in a quantum socket package on the mixing chamber, total input attenuation about 76 dB at 5 GHz (p. 4).
+  sub_devices:
+  - {label: Unprocessed, attributes: {surface_treatment: native}}
+  - {label: RCA1_HF, attributes: {surface_treatment: boe, geometry: 10 min RCA SC-1 then 1 min buffered oxide etch}}
+  - {label: Anneal880, attributes: {surface_treatment: native, geometry: 10 min high-vacuum anneal at 880 C}}
+  - {label: RCA1_HF_Anneal880, attributes: {surface_treatment: boe, geometry: RCA SC-1 and BOE then 880 C high-vacuum anneal}}
+  resonator: {kind: cpw_quarter_wave, feedline_coupling: capacitive, port: hanger, n_per_feedline: 9, data_location: p. 5}
+  fabrication:
+    data_location: p. 3
+    substrate: {material: si, orientation: (100), resistivity_kohm_cm: 10, thickness_um: 500, details: "Float-zone, undoped, above 10 kOhm cm."}
+    base_film: {material: Al, deposition: ebeam_evaporation, thickness_nm: 150}
+    patterning: {details: "Optical lithography (S1811) and chlorine ICP etch."}
+measurements:
+- {device: D1, quantity: Qi_LP, value: 3.2e+5, unit: '1', statistic: fit_parameter, labels: [Unprocessed], data_location: Table 1, conditions: {temperature_mK: 10}}
+- {device: D1, quantity: Qi_LP, value: 5.3e+5, unit: '1', statistic: fit_parameter, labels: [RCA1_HF], data_location: Table 1, conditions: {temperature_mK: 10}}
+- {device: D1, quantity: Qi_LP, value: 5.6e+5, unit: '1', statistic: fit_parameter, labels: [Anneal880], data_location: Table 1, conditions: {temperature_mK: 10}}
+- {device: D1, quantity: Qi_LP, value: 8.2e+5, unit: '1', statistic: fit_parameter, labels: [RCA1_HF_Anneal880], data_location: Table 1, conditions: {temperature_mK: 10}}
+- {device: D1, quantity: Qc, value: 3.9e+5, unit: '1', statistic: fit_parameter, labels: [Unprocessed], data_location: Table 1, conditions: {temperature_mK: 10}, notes: Rescaled coupling Q.}
+- {device: D1, quantity: Qc, value: 2.7e+5, unit: '1', statistic: fit_parameter, labels: [RCA1_HF], data_location: Table 1, conditions: {temperature_mK: 10}, notes: Rescaled coupling Q.}
+- {device: D1, quantity: Qc, value: 3.4e+5, unit: '1', statistic: fit_parameter, labels: [Anneal880], data_location: Table 1, conditions: {temperature_mK: 10}, notes: Rescaled coupling Q.}
+- {device: D1, quantity: Qc, value: 3.4e+5, unit: '1', statistic: fit_parameter, labels: [RCA1_HF_Anneal880], data_location: Table 1, conditions: {temperature_mK: 10}, notes: Rescaled coupling Q.}
+- {device: D1, quantity: f_res, value: 4.487, unit: GHz, statistic: fit_parameter, labels: [Unprocessed], data_location: Table 1, conditions: {temperature_mK: 10}}
+- {device: D1, quantity: f_res, value: 4.501, unit: GHz, statistic: fit_parameter, labels: [RCA1_HF], data_location: Table 1, conditions: {temperature_mK: 10}}
+- {device: D1, quantity: f_res, value: 4.512, unit: GHz, statistic: fit_parameter, labels: [Anneal880], data_location: Table 1, conditions: {temperature_mK: 10}}
+- {device: D1, quantity: f_res, value: 4.506, unit: GHz, statistic: fit_parameter, labels: [RCA1_HF_Anneal880], data_location: Table 1, conditions: {temperature_mK: 10}}
+- {device: D1, quantity: Qi_HP, value: 2.5e+6, unit: '1', statistic: typical, qualifier: '~', data_location: p. 8, notes: Typical high-photon internal Q of the resonators.}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: Qi_LP, unit: '1', columns: [label, value], method: table, data_location: Table 1,
+   points: [[Unprocessed, 3.2e+5], [RCA1_HF, 5.3e+5], [Anneal880, 5.6e+5], [RCA1_HF_Anneal880, 8.2e+5]]}
+pending_figures:
+- {figure: Fig. 2, what: Qi against mean photon number for the four treatments and the 6-month aged sample with TLS fits}
+- {figure: Fig. 3, what: Histogram of TLS loss over 3 h for the combined-treatment resonator}
+- {figure: Fig. 4c, what: Qi against mean photon number for the 950 C anneal sample}

@@ -1,0 +1,91 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: gordon2021environmental
+institution: IBM Quantum, T.J. Watson Research Center and Almaden Research Center
+key_variable: Environmental radiation shielding (lid gasket, vacuum pipe, Cryoperm, MXC shield) and capacitor pad geometry
+  against T1, T2 and quasiparticle tunneling rates of fixed-frequency transmons
+curation:
+  source_read: arXiv v1 PDF (sha256 00fdcc0f, 6 pages), digest via scripts/paperkit.py plus pdftotext of pages 1 to 3
+  source_version: arXiv:2105.14003v1
+  tier: B
+  curated_by: Claude (intake important4 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si
+  labels: ['#1', '#2', '#3', '#4', '#5']
+  notes: Fixed-frequency transmons in five capacitor pad designs (Table I), rectangular paddles with coplanar gaps from
+    1.5 to 70 um plus a tapered design (#5, gap 70 narrowing to 6 um); junction nominally identical across designs,
+    metallization adjusted to keep capacitance and anharmonicity similar. Table I also lists the simulated real part
+    of the qubit admittance relative to design #1. Each device value is an average of about 30 runs over eight hours.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    data_location: Sec. II, Table I
+  fabrication:
+    data_location: p. 1 to 2, device section
+    substrate: {material: si, details: High-resistivity silicon.}
+    base_film: {material: Nb, deposition: sputter, thickness_nm: 200}
+    patterning: {details: Lithographic patterning and Nb etch (etch chemistry not stated).}
+    junction: {stack: Al/AlOx/Al, method: dolan, lithography: ebeam, deposition: ebeam_evaporation, oxidation: 65 Torr s
+        oxygen exposure of the first Al layer, details: PMMA/MMA mask with two evaporation angles.}
+    packaging:
+      details: Device package connected through two 12-pin single-row Ardent connectors; measurement can with an
+        indium-gasketed lid inside a Cryoperm shield and the MXC shield, varied in the study (Fig. 1).
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors LD400
+  shielding: [cryoperm, light_tight]
+  data_location: p. 2, setup paragraph; Fig. 1
+  details: Input lines pass several attenuators at the stages (values not given). Output goes through isolators and
+    superconducting cables to a HEMT at the 3 K stage, then room-temperature amplification and down-conversion. The
+    shields (indium lid gasket, Cryoperm, MXC shield, capped SMA, vacuum pipe) are the variable of the study.
+  lines:
+  - role: input
+    label: Readout and control
+    parts:
+    - {stage: not_stated, part: attenuator, details: Several attenuators at the temperature stages}
+  - role: output
+    label: Output
+    parts:
+    - {stage: not_stated, part: isolator, details: A set of isolators}
+    - {stage: 4K, part: hemt, details: At the 3 K stage}
+    - {stage: room_temperature, part: amplifier}
+measurements:
+- {device: D1, quantity: T1, value: 400, unit: us, statistic: median, qualifier: '~', labels: ['#5'], data_location: p. 3 text,
+   notes: Best design; the text says nearly 400 us. Fig. 2 shows all designs.}
+- {device: D1, quantity: T1, value: 600, unit: us, statistic: max, qualifier: '~', labels: ['#5'], data_location: p. 3 text,
+   notes: Highest value for design 5 (nearly 600 us).}
+- {device: D1, quantity: Q, value: 1.4e+7, unit: '1', statistic: max, qualifier: '>', labels: ['#5'], data_location: p. 3 text,
+   notes: Qubit Q stated as over 14 million alongside the highest T1 of design 5.}
+- {device: D1, quantity: T2, value: 320, unit: us, statistic: median, qualifier: '~', labels: ['#1'], data_location: p. 3 text,
+   notes: Best design for T2; echo or Ramsey not stated.}
+- {device: D1, quantity: T2, value: 550, unit: us, statistic: max, qualifier: '~', labels: ['#1'], data_location: p. 3 text}
+- {device: D1, quantity: Gamma1, value: 4118.2, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+   notes: "All shields, capped SMA. QP tunneling rate 181.2 1/s and Gamma2 3538.3 1/s in the same row."}
+- {device: D1, quantity: Gamma_phi, value: 845.4, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+   notes: "All shields, capped SMA."}
+- {device: D1, quantity: Gamma1, value: 3972.2, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+   notes: "Shielding configuration: No In lid gasket."}
+- {device: D1, quantity: Gamma_phi, value: 865.3, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+   notes: "Shielding configuration: No In lid gasket."}
+- {device: D1, quantity: Gamma1, value: 4253.6, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+   notes: "Shielding configuration: No Cryoperm shield."}
+- {device: D1, quantity: Gamma_phi, value: 1177.7, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+   notes: "Shielding configuration: No Cryoperm shield."}
+- {device: D1, quantity: Gamma1, value: 11001.8, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+   notes: "Shielding configuration: No MXC shield and no Cryoperm shield."}
+- {device: D1, quantity: Gamma_phi, value: 13668.7, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+   notes: "Shielding configuration: No MXC shield and no Cryoperm shield."}
+pending_figures:
+- {figure: Fig. 2, what: "Q, T1 and T2 distributions for the five designs"}
+- {figure: Fig. 3, what: QP tunneling rates per design and shielding configuration}
+- {figure: Fig. 4, what: Relaxation rate per design for six shielding configurations}
+- {figure: Fig. 5, what: Decoherence rate Gamma2 per design and configuration}
+- {figure: Fig. 6, what: Dephasing rate per design and configuration}
+- {figure: Fig. 7, what: QP tunneling rate against normalized admittance}

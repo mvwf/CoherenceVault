@@ -1,0 +1,82 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: janvier2015coherent
+institution: Quantronics Group, SPEC (CNRS UMR 3680), IRAMIS, CEA-Saclay; Centro Atomico Bariloche and Instituto Balseiro
+key_variable: Andreev two-level system in a single-channel superconducting atomic contact, phase across the contact
+curation:
+  source_read: arXiv v1 PDF (sha256 94d7d5a0, 25 pages), digest via scripts/paperkit.py plus grep and pages 4, 5, 13, 14
+    text; supplement read only through the digest captions
+  source_version: arXiv:1509.03961v1
+  tier: B
+  curated_by: Claude (intake important4 batch 4)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  substrate: polyimide (flexible, on a bending mechanism)
+  junction_stack: Al suspended constriction broken into an atomic contact (mechanically controlled break junction)
+  notes: Andreev quantum dot in a superconducting atomic contact, embedded in an Al loop that is inductively coupled to
+    a Nb quarter-wave coplanar meander resonator read in reflection. The two-level system is the pair of even Andreev
+    states of a highly transmitting channel (main-text contact transmission 0.99217); its frequency is set by the flux
+    phase across the loop and is minimal at phase pi, where the coherence data are taken. Al gap from fits 44.3 GHz.
+    A real-time trace gives a parity switching rate of about 50 kHz from quasiparticle trapping. The relaxation rate
+    at phase pi is about five times the expected Purcell rate; an empirical phase-independent rate of 180 kHz is added
+    in the fit. Several other contacts on the same sample (minimal Andreev frequency 3 to 8 GHz) give similar times.
+  fabrication:
+    data_location: p. 3, Fig. 2
+    substrate: {material: other, details: Polyimide flexible substrate mounted on a bending mechanism.}
+    base_film: {material: Al, details: Al loop with a narrow suspended constriction; the resonator is Nb.}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: polyimide (shared chip with the atomic contact)
+  notes: Nb quarter-wave coplanar meander resonator with an interdigitated coupling capacitor of about 3 fF, read in
+    reflection, close to critical coupling; measured with the atomic contact attached and far detuned.
+  resonator: {kind: cpw_quarter_wave, port: reflection, feedline_coupling: capacitive, lumped_capacitor: interdigitated,
+    data_location: "p. 3, Fig. 2B"}
+measurements:
+- {device: D1, quantity: T1, value: 4, unit: us, statistic: single, qualifier: '~', data_location: "p. 5, Fig. 4D",
+   conditions: {flux_Phi0: 0.5}, notes: Main-text contact at phase pi (half flux quantum).}
+- {device: D1, quantity: T2R, value: 38, unit: ns, statistic: single, qualifier: '~', data_location: "p. 5, Fig. 4F",
+   conditions: {flux_Phi0: 0.5}, notes: Gaussian 1/e decay of detuned Ramsey fringes; limited by low-frequency fluctuations of the Andreev energy.}
+- {device: D1, quantity: T2E, value: 565, unit: ns, statistic: single, qualifier: '~', data_location: "p. 5, Fig. 4G",
+   conditions: {flux_Phi0: 0.5}}
+- {device: D1, quantity: T1, value: 4, unit: us, statistic: typical, data_location: p. 5, conditions: {flux_Phi0: 0.5},
+   notes: Other contacts on the same sample; mostly around this value.}
+- {device: D1, quantity: T1, value: 8.5, unit: us, statistic: max, data_location: p. 5, conditions: {flux_Phi0: 0.5},
+   notes: Other contacts on the same sample.}
+- {device: D1, quantity: T2R, value: 40, unit: ns, statistic: typical, data_location: p. 5, conditions: {flux_Phi0: 0.5},
+   notes: Other contacts on the same sample.}
+- {device: D1, quantity: T2R, value: 180, unit: ns, statistic: max, data_location: p. 5, conditions: {flux_Phi0: 0.5},
+   notes: Other contacts on the same sample.}
+- {device: D1, quantity: T2E, value: 1, unit: us, statistic: typical, data_location: p. 5, conditions: {flux_Phi0: 0.5},
+   notes: Other contacts on the same sample.}
+- {device: D1, quantity: T2E, value: 1.8, unit: us, statistic: max, data_location: p. 5, conditions: {flux_Phi0: 0.5},
+   notes: Other contacts on the same sample.}
+- {device: D1, quantity: g_qr, value: 74, unit: MHz, statistic: fit_parameter, data_location: p. 4,
+   notes: At the two degeneracy points where the Andreev frequency equals the resonator frequency.}
+- {device: D2, quantity: f_res, value: 10.134, unit: GHz, statistic: single, data_location: "p. 11, Fig. S4"}
+- {device: D2, quantity: Ql, value: 2200, unit: '1', statistic: single, qualifier: '~', data_location: "p. 11, Fig. S4"}
+- {device: D2, quantity: Qc, value: 4800, unit: '1', statistic: single, qualifier: '~', data_location: Fig. S4 caption}
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 30
+  shielding: [other]
+  data_location: Fig. S2 and caption
+  details: Sample in four nested shields, the inner one of epoxy loaded with brass and carbon powder (Fig. S2 caption). Separate drive and measurement input lines and one output line; wiring diagram is a raster image, not
+    transcribed beyond the stated amplifier.
+  lines:
+  - role: output
+    label: Reflected signal
+    parts:
+    - {stage: not_stated, part: hemt, gain_dB: 32, model: Caltech CITCRYO112A-1, details: Noise temperature 7 K at 10 GHz}
+pending_figures:
+- {figure: Fig. 4E, what: Relaxation rate against phase with Purcell model}
+- {figure: Fig. 4C, what: Spectral linewidth against phase}
+- {figure: Fig. S7, what: Coherence data for a second contact}
+- {figure: Fig. S8, what: Coherence data for a contact with transmission 0.99647}
+- {figure: Fig. S2, what: Low-temperature wiring (raster)}

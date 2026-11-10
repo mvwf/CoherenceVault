@@ -1,0 +1,286 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: zaman2025kinetic
+institution: Massachusetts Institute of Technology, MIT Lincoln Laboratory and Harvard University
+key_variable: Kinetic inductance of hBN-encapsulated few-layer NbSe2 (1.5 to 52 nm) terminating Al quarter-wave CPW resonators
+curation:
+  source_read: arXiv v3 full text and Supplementary Information sections 1 to 9 (2511.08466v3.pdf downloaded from arXiv,
+    sha256 974e5cea), Table 1 read from text, Fig. S2 rendered
+  source_version: arXiv:2511.08466v3
+  tier: B
+  curated_by: Claude (intake labs2 batch 7)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  freq_GHz_min: 3.62
+  freq_GHz_max: 5.6
+  n_devices: 12
+  notes: Twelve aluminum quarter-wave CPW resonators, each shorted to ground through an hBN-encapsulated NbSe2 flake
+    (labels D1 to D12 as in Table 1) whose kinetic inductance lowers the resonance. Flake thickness from AFM is stored
+    as film_thickness_nm (the monolayer-like D1 is 1.99 nm by AFM but 1.5 nm from Raman, which the analysis uses).
+    Nominal flake width and length per device, kinetic inductance Lk (0.008 to 1.195 nH), sheet kinetic inductance
+    (0.004 to 1.195 nH per square) and self-Kerr coefficients (-0.006 to -14.7 Hz per photon) are in Table 1 but have no
+    vocabulary quantity. For D6 (8.81 nm) a DC-bias depairing current of 0.4 mA was fitted. The authors attribute the
+    lower Qi of the NbSe2-terminated resonators to the Al-NbSe2 edge contacts and polymer residue from the transfer.
+  sub_devices:
+  - {label: D1, attributes: {film_thickness_nm: 1.99, mode_freq_GHz: 3.62}}
+  - {label: D2, attributes: {film_thickness_nm: 4.08, mode_freq_GHz: 4.14}}
+  - {label: D3, attributes: {film_thickness_nm: 5.86, mode_freq_GHz: 4.88}}
+  - {label: D4, attributes: {film_thickness_nm: 7.13, mode_freq_GHz: 4.93}}
+  - {label: D5, attributes: {film_thickness_nm: 7.98, mode_freq_GHz: 4.63}}
+  - {label: D6, attributes: {film_thickness_nm: 8.81, mode_freq_GHz: 4.79}}
+  - {label: D7, attributes: {film_thickness_nm: 8.90, mode_freq_GHz: 5.26}}
+  - {label: D8, attributes: {film_thickness_nm: 10.07, mode_freq_GHz: 5.16}}
+  - {label: D9, attributes: {film_thickness_nm: 11.89, mode_freq_GHz: 5.46}}
+  - {label: D10, attributes: {film_thickness_nm: 24.73, mode_freq_GHz: 5.34}}
+  - {label: D11, attributes: {film_thickness_nm: 30.20, mode_freq_GHz: 5.42}}
+  - {label: D12, attributes: {film_thickness_nm: 52.12, mode_freq_GHz: 5.6}}
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    details: Quarter-wave Al CPW resonators capacitively coupled to a common feedline and measured in S21 with a VNA. The
+      shorted end runs into a 200 um square window where the NbSe2 flake is edge-contacted to the resonator and ground.
+      A DC bias line contacts the microwave line just above the termination. Each chip also carries an Al spectator
+      resonator (D3) and Al-terminated control resonators of the same geometry (D2).
+    data_location: Device Design section, Fig. 1b, Fig. 2a-d, Supplementary Section 4
+  fabrication:
+    data_location: Device Design section, Supplementary Section 1 (Device Assembly and Fabrication)
+    facility: MIT.nano
+    substrate:
+      material: si
+      wafer_diameter_mm: 50.8
+      details: High-resistivity 2-inch Si wafer, diced into 5 mm chips after patterning. The diameter is stored from the
+        stated 2 inches.
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 250
+    patterning:
+      etch: wet
+      details: Photolithography and Transene aluminum etchant.
+    post_treatment:
+      steps: [other]
+      details: NbSe2 (HQ Graphene crystal) exfoliated and encapsulated in hBN in an argon glove box below 0.1 ppm O2 and
+        H2O, then dry-transferred onto the patterned chip. Edge contacts by reactive-ion etching of the stack with
+        O2/Ar/CHF3, in-situ argon ion milling (105 s chosen from DC test devices) and Al evaporated at 30 degrees tilt with
+        the substrate rotating at 60 rpm, then a second ion mill and Al bridging layer to the resonator and ground.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  freq_GHz_min: 5.21
+  freq_GHz_max: 5.62
+  n_devices: 12
+  notes: Al-terminated control resonators of the same geometry as the NbSe2 resonators, one per NbSe2 device (labels
+    follow the NbSe2 device they serve in Table 1). The termination is a 250 nm Al film joined to the MBE Al through an
+    ion-milled e-beam evaporated Al bridge (Fig. S4a). No power dependence of the frequency up to -60 dBm at the sample.
+  labels: [D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12]
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    data_location: Device Design section, Fig. 2c, Fig. S4a
+  fabrication:
+    data_location: Supplementary Section 1, Fig. S4a
+    substrate:
+      material: si
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 250
+    patterning:
+      etch: wet
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  freq_GHz_min: 6.0583
+  freq_GHz_max: 6.0583
+  n_devices: 1
+  notes: Aluminum spectator quarter-wave resonator on the same chip, a witness of the van der Waals processing without
+    any NbSe2. Strongly overcoupled (Qc about 1e5).
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    data_location: Device Design section, Fig. S3
+  fabrication:
+    data_location: Supplementary Section 1
+    substrate:
+      material: si
+    base_film:
+      material: Al
+      deposition: mbe
+      thickness_nm: 250
+    patterning:
+      etch: wet
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Bluefors XLD1000
+  base_temperature_mK: 10
+  data_location: Supplementary Section 3, Fig. S2 and Table S2
+  details: Stages and attenuations are read from Fig. S2, which prints each value. The Supplementary text lists a
+    different split on the input (20 dB at 4 K, 20 dB at the still, 30 dB at the mixing chamber) and a 50 kHz filter
+    at the mixing chamber plus an RC pi filter at 4 K on the DC line; both give 70 dB in total on the input, the value
+    the main text states. Output filters, circulators and the TWPA are drawn below the mixing-chamber line and stored
+    at mxc. A switch bank at the sample selects among chips. Keysight N5232A VNA, QDevil QDAC, SR830 lock-in.
+  lines:
+  - role: readout_input
+    label: MW INPUT
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20, count: 2}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: sample, part: switch}
+  - role: pump
+    label: TWPA PUMP
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler}
+  - role: other
+    label: DC I/O
+    parts:
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 1.5e-5, details: Labelled 15 kHz in Fig. S2}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 5.0e-5, details: Labelled 50 kHz}
+    details: DC bias line to the NbSe2 termination.
+  - role: output
+    label: MW OUTPUT
+    parts:
+    - {stage: sample, part: switch}
+    - {stage: mxc, part: isolator, details: Circulator with a 50 Ohm termination}
+    - {stage: mxc, part: directional_coupler, details: Pump injection}
+    - {stage: mxc, part: twpa}
+    - {stage: mxc, part: isolator, count: 2, details: Circulators with 50 Ohm terminations}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: highpass_filter, cutoff_GHz: 2}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, details: Second HEMT-symbol amplifier at room temperature}
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 2.8e+4
+  unit: '1'
+  statistic: single
+  labels: [D6]
+  data_location: Microwave Characterization section, Fig. 3a
+  conditions: {photon_number: 1, temperature_mK: 10, freq_GHz: 4.79}
+  notes: NbSe2-terminated resonator with an 8.81 nm flake, single-photon limit, circle fit.
+- device: D2
+  quantity: Qi_SP
+  value: 1.0e+5
+  unit: '1'
+  statistic: single
+  labels: [D6]
+  data_location: Microwave Characterization section
+  conditions: {photon_number: 1, temperature_mK: 10, freq_GHz: 5.34}
+  notes: The Al-terminated control resonator compared with NbSe2 device D6.
+- device: D3
+  quantity: Qi_SP
+  value: 5.985e+6
+  unit: '1'
+  statistic: single
+  data_location: Fig. S3 caption
+  conditions: {photon_number: 1, freq_GHz: 6.0583}
+  notes: Al spectator resonator in the single-photon limit. With a coupling Q of about 1e5 the resonator is strongly
+    overcoupled, so this internal Q has a large uncertainty that the paper does not state.
+- device: D3
+  quantity: Qc
+  value: 1.0e+5
+  unit: '1'
+  statistic: single
+  data_location: Fig. S3 caption
+  notes: Printed as 10^5.
+- device: D3
+  quantity: f_res
+  value: 6.0583
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Fig. S3 caption
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qi_LP
+  unit: '1'
+  statistic: single
+  columns: [label, value]
+  points:
+  - [D1, 8.0e+3]
+  - [D2, 6.0e+4]
+  - [D3, 7.0e+3]
+  - [D4, 2.4e+4]
+  - [D5, 1.2e+4]
+  - [D6, 2.8e+4]
+  - [D7, 2.1e+4]
+  - [D8, 7.0e+3]
+  - [D9, 6.0e+3]
+  - [D10, 1.8e+5]
+  - [D11, 2.5e+4]
+  - [D12, 5.8e+4]
+  method: table
+  data_location: Table 1
+  conditions: {temperature_mK: 10}
+  notes: Internal Q of each NbSe2-terminated resonator, printed in units of 1e4. The table does not state the photon
+    number; the text gives the D6 value in the single-photon limit.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [D1, 3.62]
+  - [D2, 4.14]
+  - [D3, 4.88]
+  - [D4, 4.93]
+  - [D5, 4.63]
+  - [D6, 4.79]
+  - [D7, 5.26]
+  - [D8, 5.16]
+  - [D9, 5.46]
+  - [D10, 5.34]
+  - [D11, 5.42]
+  - [D12, 5.6]
+  method: table
+  data_location: Table 1
+  notes: Resonance of the NbSe2-terminated resonator in the linear regime.
+- id: S3
+  device: D2
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [D1, 5.30]
+  - [D2, 5.21]
+  - [D3, 5.33]
+  - [D4, 5.35]
+  - [D5, 5.33]
+  - [D6, 5.34]
+  - [D7, 5.49]
+  - [D8, 5.49]
+  - [D9, 5.60]
+  - [D10, 5.37]
+  - [D11, 5.44]
+  - [D12, 5.62]
+  method: table
+  data_location: Table 1
+  notes: Resonance of the Al-terminated control resonator paired with each NbSe2 device.
+pending_figures:
+- {figure: 'Fig. 3b-c', what: 'S21 versus probe power and frequency shift versus photon number of the D6 NbSe2 resonator'}
+- {figure: 'Fig. 3e-f', what: 'Resonance frequency and sheet kinetic inductance versus DC bias current, D6'}
+- {figure: 'Fig. 4a-c', what: 'Sheet kinetic inductance versus thickness and versus Rs/Tc'}
+- {figure: 'Fig. S4c', what: 'Internal Q of six quarter-wave resonators of different types'}
+- {figure: 'Fig. S1', what: 'DC contact resistance and Tc versus NbSe2 thickness'}

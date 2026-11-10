@@ -1,0 +1,197 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: gusenkova2022operating
+institution: Karlsruhe Institute of Technology and INFN Laboratori Nazionali del Gran Sasso
+key_variable: Gradiometric grAl fluxonium locked at half flux by flux trapping, fluxon lifetime above ground vs deep underground
+curation:
+  source_read: arXiv PDF v1 (sha256 76db7fd4), main text and Supplementary Material S1 to S5
+  source_version: arXiv:2201.09779v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D waveguide
+  base_metal: Al junction with granular Al superinductor
+  substrate: c-plane sapphire, 330 um
+  junction_stack: Al/AlOx/Al
+  junction_method: three-angle shadow evaporation
+  n_devices: 1
+  notes: Gradiometric fluxonium, a single Al/AlOx/Al junction shunted by two symmetric grAl superinductors that form an
+    outer loop of 50 x 150 um2 and two inner loops of half that area. Cooling through the grAl transition (Tc about 2 K)
+    in a field of one flux quantum in the outer loop (B0 = 0.28 uT) locks it at the effective half-flux sweet spot. Its
+    sensitivity to a homogeneous field is about 120 times lower than the single-loop device D2. Coherence values are at
+    the half-flux bias after this initialization, with the fridge at 20 mK. T1 fluctuates by 10 percent over two hours.
+    The paper finds no coherence improvement near the sweet spot (Fig. S4.1b). Above ground (Karlsruhe, four cooldowns)
+    the trapped flux escapes once every few hours, for example after about 85 minutes in Fig. 2b. In the Gran Sasso
+    underground cryostat three similar gradiometric devices (A, B and C on another chip) kept their flux for days, and a
+    ThO2 source brought the lifetime down to about 30 minutes. Fluxon lifetimes have no vocabulary entry. The calculated
+    phase-slip rate of the grAl loop is about 1e-20 Hz, and current-activated phase slips appear above about 130 flux
+    quanta in the outer loop.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: granular_al
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: galvanic
+    feedline_coupling: other
+    readout_port: reflection
+    flux_bias: global_coil
+    details: Gradiometric loop geometry (three loops, the junction joins the two inner loops). Read out dispersively
+      through a dedicated linear mode that shares part of the loop inductance (Ls = 2.8 nH from the measured chi). The
+      readout mode capacitor is a microwave antenna coupling it to the field of a 3D copper waveguide, measured in
+      reflection (arg S11). Readout mode Cr = 20.2 fF, Lr = 21.6 nH. The effective fluxonium inductance is 172 nH.
+      Flux from a superconducting field coil much larger than the chip.
+    data_location: Fig. 1 and caption, main text p. 2-3, Supplementary S1, S3 and S4
+  fabrication:
+    data_location: Main text p. 2, Supplementary S2 (Fabrication), Fig. 1a caption
+    facility: KIT Nanostructure Service Laboratory (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 330
+      details: Chip 0.33 x 10 x 15 mm3.
+    base_film:
+      material: granular Al
+      thickness_nm: 50
+      details: Third layer of a three-angle shadow evaporation, deposited at zero angle after the junction layers. The
+        undercut in the double resist stack leaves most of the grAl loop wire unshunted by Al. The grAl wire cross-section
+        is 50 x 160 nm2.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      oxidation: 340 s at 30 mbar oxygen partial pressure
+      details: 20 nm Al at +30 degrees from the normal, oxidized, then 30 nm Al at -30 degrees overlapping it to form the
+        junction, as in the earlier grAl fluxonium of Gruenhaupt et al. Evaporation tool and lithography not stated.
+    packaging:
+      enclosure: 3D copper waveguide sample holder
+      enclosure_material: cu
+      details: Underground runs in the Gran Sasso cryostat under 1.4 km of granite (3.6 km water equivalent) with lead
+        shields inside and outside the refrigerator.
+- id: D2
+  type: fluxonium
+  architecture: 3D waveguide
+  base_metal: Al junction with granular Al superinductor
+  substrate: c-plane sapphire, 330 um
+  junction_stack: Al/AlOx/Al
+  junction_method: three-angle shadow evaporation
+  n_devices: 1
+  notes: Non-gradiometric (single-loop) fluxonium on the same chip, about 1 mm from D1, with the same loop area. Used to
+    calibrate the field (one flux quantum every 280 nT). Its readout mode is at 7.445 GHz.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: granular_al
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_coupling: galvanic
+    feedline_coupling: other
+    readout_port: reflection
+    flux_bias: global_coil
+    details: Single grAl loop shunting one junction, read out through its own linear antenna mode in the same waveguide.
+    data_location: Fig. 1a,b and caption, main text p. 3
+  fabrication:
+    data_location: Main text p. 2, Supplementary S2 (Fabrication)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 330
+    base_film:
+      material: granular Al
+      thickness_nm: 50
+      details: Same three-angle evaporation as D1, on the same chip.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      oxidation: 340 s at 30 mbar oxygen partial pressure
+    packaging:
+      enclosure: 3D copper waveguide sample holder
+      enclosure_material: cu
+measurements:
+- device: D1
+  quantity: T1
+  value: 10.0
+  unit: us
+  uncertainty: 0.3
+  statistic: mean
+  data_location: Main text p. 2 and p. 4, Fig. 2c
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 20}
+  notes: Average energy relaxation time at the effective half-flux bias after flux-trapping initialization.
+- device: D1
+  quantity: T2R
+  value: 0.59
+  unit: us
+  uncertainty: 0.02
+  statistic: single
+  data_location: Main text p. 2 and p. 4, Fig. 2c
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 20}
+  notes: Ramsey T2*. Fig. 2c labels it 0.6 us.
+- device: D1
+  quantity: T2E
+  value: 5.3
+  unit: us
+  uncertainty: 0.3
+  statistic: single
+  data_location: Main text p. 2 and p. 4, Fig. 2c
+  conditions: {flux_Phi0: sweet_spot, temperature_mK: 20}
+  notes: Hahn echo time. The paper attributes the gap to Ramsey to local low-frequency noise of unknown origin.
+- device: D2
+  quantity: T1
+  value: 2.5
+  unit: us
+  uncertainty: 0.3
+  statistic: single
+  data_location: Main text p. 4
+  notes: Flux point not stated.
+- device: D2
+  quantity: T2R
+  value: 0.76
+  unit: us
+  uncertainty: 0.04
+  statistic: single
+  data_location: Main text p. 4
+- device: D2
+  quantity: T2E
+  value: 2.6
+  unit: us
+  uncertainty: 0.4
+  statistic: single
+  data_location: Main text p. 4
+  notes: Echo improves on Ramsey by a factor 3.5 for this device.
+- device: D1
+  quantity: EJ
+  value: 5.1
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplementary S4, Fig. S4.1 caption
+  notes: From a fit of the spectrum to the uncoupled fluxonium Hamiltonian (with effective inductance 172 nH).
+- device: D1
+  quantity: C_sigma
+  value: 3.4
+  unit: fF
+  statistic: fit_parameter
+  data_location: Supplementary S4, Fig. S4.1 caption
+  notes: The fitted capacitance CJ of the fluxonium model.
+- device: D1
+  quantity: chi
+  value: -7.8
+  unit: MHz
+  statistic: single
+  data_location: Supplementary S1 and S4
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Measured dispersive shift chi_ge/2pi at half flux. The paper does not say whether this is half or the full g-e
+    shift (the same group's 2020 paper used the full shift). The numerical model gives -7.683 MHz.
+- device: D2
+  quantity: f_readout
+  value: 7.445
+  unit: GHz
+  statistic: reported
+  data_location: Main text p. 3, Fig. 2a
+  notes: Readout mode frequency of the single-loop fluxonium, near which the field calibration sweep was taken.
+pending_figures:
+- {figure: Fig. 2c, what: 'T1, Ramsey and echo decay traces of the gradiometric fluxonium at half flux'}
+- {figure: Fig. S4.1b, what: Ramsey T2* vs flux around the spectrum minimum of the gradiometric fluxonium}
+- {figure: Fig. S4.1a, what: Spectrum of the gradiometric fluxonium vs effective flux}
+- {figure: Fig. 3, what: Readout-mode time traces showing fluxon switching for devices A to C underground and under ThO2 exposure}

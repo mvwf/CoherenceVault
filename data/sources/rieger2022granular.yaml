@@ -1,0 +1,177 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: rieger2022granular
+institution: Karlsruhe Institute of Technology
+key_variable: Granular aluminum nano-junction replacing the Al/AlOx/Al junction of a fluxonium (gralmonium)
+curation:
+  source_read: arXiv PDF v2 (sha256 b7c5c0fd), main text and Appendices A to K
+  source_version: arXiv:2202.01776v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D waveguide (cylindrical)
+  base_metal: granular Al (single layer, whole circuit)
+  substrate: c-plane sapphire, double side polished
+  junction_stack: grAl nano-junction (constriction of about 20 x 20 x 20 nm3), no separate tunnel barrier layer
+  junction_method: single-layer zero-angle evaporation
+  n_devices: 20
+  notes: Gralmonium, a fluxonium whose junction is a lithographically defined grAl constriction (epsilon about 20 nm)
+    that behaves as an SIS junction with a sinusoidal current-phase relation (higher harmonics below 5 percent, App. E).
+    The main sample (sub-devices cd1 to cd6, its six cooldowns) gives every coherence value, measured in cooldown 4 at
+    half flux unless conditions say zero flux. Samples s2 to s4 have the same design (App. K). In total 20 devices from
+    11 wafers gave spectra consistent with the fluxonium Hamiltonian. The superinductance Lq is 285 nH in cooldown 4 and
+    stays within a few percent across cooldowns (281, 274, 275 and 274 nH, samples 284, 316 and 264 nH, no vocabulary
+    entry). The finger capacitance Cq is about 0.8 fF from simulation, which bounds the charging energy below about 24
+    GHz, and the junction quasiparticle capacitance is estimated near 0.05 fF. The qubit frequency toggles by 0.2 MHz on
+    millisecond scales, jumps by 1.5 MHz on minute scales (random telegraph switching rate 9.4 mHz, App. J), changes by 10
+    to 100 MHz every few days and most after thermal cycling, which the paper traces to EJ changes of the nano-junction.
+    The echo decoherence near half flux gives a 1/f flux noise amplitude of 30 uPhi0 and a residual thermal photon number
+    of about 0.007 in the readout resonator (App. G). Cooldown 2 had two plausible fits (EJ 8 or 14 GHz, C_sigma 0.9 or
+    0.8 fF) and is left out of the series.
+  sub_devices:
+  - {label: cd1, physical: main-sample, cooldown: 1}
+  - {label: cd2, physical: main-sample, cooldown: 2}
+  - {label: cd3, physical: main-sample, cooldown: 3}
+  - {label: cd4, physical: main-sample, cooldown: 4}
+  - {label: cd5, physical: main-sample, cooldown: 5}
+  - {label: cd6, physical: main-sample, cooldown: 6}
+  - {label: s2, physical: sample-2}
+  - {label: s3, physical: sample-3}
+  - {label: s4, physical: sample-4}
+  qubit:
+    tunability: flux_tunable
+    junction_config: nanowire_junction
+    superinductance: granular_al
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    readout_resonator: other
+    readout_coupling: galvanic
+    feedline_coupling: other
+    readout_port: reflection
+    regime: EJ comparable to the total charging energy (EJ/h 23.4 GHz, EC/h 15 GHz in cooldown 4)
+    details: A meandered 170 nm wide grAl superinductor loop, closed by the nano-junction and a coplanar interdigitated
+      capacitor in parallel with it. The loop shares an 8 um wire with the readout resonator, a grAl stripline antenna
+      modelled as a lumped LC (Fig. 1e). The antenna couples through evanescent waves to the stripped centre pin of a 2.2
+      mm coaxial cable in a cylindrical copper waveguide, measured in single-port reflection with a DJJAA parametric
+      amplifier. How the external flux is applied is not described.
+    data_location: Fig. 1 and caption, main text p. 1-2, Appendix B and Fig. 4
+  fabrication:
+    data_location: Appendix A (Fabrication details), Appendix B, Appendix C, main text p. 1
+    facility: Karlsruhe Nano Micro Facility and KIT Nanostructure Service Laboratory (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      preparation: [other]
+      details: Double side polished. Ar/O2 descum with a Kaufman ion source in the evaporator before deposition.
+    base_film:
+      material: granular Al
+      deposition_temp_C: room_temperature
+      thickness_nm: 20
+      vendor_or_tool: PreVac evaporation system
+      details: Single zero-angle evaporation at about 1 nm/s in a dynamic oxygen atmosphere (chamber 1e-5 to 1e-4 mbar),
+        vacuum improved by titanium gettering. Sheet resistance 1.5 kOhm per square for the main sample. The same layer
+        forms the junction, superinductor, capacitor and readout antenna.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: Bilayer of 700 to 800 nm MMA EL-13 and 300 nm PMMA A4 with a 10 nm Cr anti-static layer, written at 100 keV,
+        developed in a spray of MIBK and isopropanol (1 to 3).
+    junction:
+      stack: grAl nano-junction
+      method: nanowire
+      lithography: ebeam
+      details: The nano-junction is a constriction of the grAl wire, formed in the same zero-angle layer. SEM of 53
+        devices found 22 percent in the working regime (connected, epsilon at most 25 nm), others too wide (about 50 nm)
+        or interrupted.
+    packaging:
+      enclosure: Cylindrical copper waveguide (3 mm inner diameter, cut-off 60 GHz) with the chip held by a copper dowel
+      enclosure_material: cu
+measurements:
+- {device: D1, quantity: T1, value: 11.4, unit: us, statistic: single, labels: [cd4], data_location: Fig. 3a,
+   conditions: {flux_Phi0: 0.5}, notes: Free decay with a single exponential fit at half flux.}
+- {device: D1, quantity: T2E, value: 10.5, unit: us, statistic: single, labels: [cd4], data_location: Fig. 3b,
+   conditions: {flux_Phi0: 0.5}, notes: Hahn echo at half flux. The text says the maximum echo time is reached at half flux.}
+- {device: D1, quantity: T1, value: 10, unit: us, statistic: mean, data_location: Abstract,
+   conditions: {flux_Phi0: 0.5}, notes: Average T1 stated in the abstract.}
+- {device: D1, quantity: T2E, value: 9, unit: us, statistic: mean, data_location: Abstract,
+   conditions: {flux_Phi0: 0.5}, notes: Average Hahn echo time stated in the abstract.}
+- {device: D1, quantity: T1, value: 14, unit: us, statistic: mean, labels: [cd4], data_location: Appendix G,
+   notes: Average over the flux sweep from 0.48 to 0.52 flux quanta (Fig. 3c), where T1 is flat. Each point there is the mean of 5 sweeps.}
+- {device: D1, quantity: T1, value: 9.8, unit: us, statistic: single, labels: [cd4], data_location: Appendix H, Fig. 12,
+   conditions: {flux_Phi0: 0.5, photon_number: 10}, notes: 'From quantum-jump dwell times under continuous readout (about 10 photons), combining a decay time of 9.9 us and an excitation time of 1.1 ms. Close to the free decay value.'}
+- {device: D1, quantity: T2R, value: 1, unit: us, statistic: min, labels: [cd4], data_location: Fig. 3d caption,
+   conditions: {flux_Phi0: 0.5}, notes: 'Low end of the fitted T2* range from two-frequency fits of beating Ramsey fringes.'}
+- {device: D1, quantity: T2R, value: 10, unit: us, statistic: max, labels: [cd4], data_location: Fig. 3d caption,
+   conditions: {flux_Phi0: 0.5}, notes: High end of the fitted T2* range.}
+- {device: D1, quantity: T1, value: 11.9, unit: us, statistic: single, data_location: Appendix F, Fig. 9a,
+   conditions: {flux_Phi0: 0}, notes: Zero flux. The cooldown is not stated.}
+- {device: D1, quantity: T2E, value: 5.2, unit: us, statistic: single, data_location: Appendix F, Fig. 9b,
+   conditions: {flux_Phi0: 0}, notes: Zero flux, about half the half-flux echo time.}
+- {device: D1, quantity: T2R, value: 1.4, unit: us, statistic: single, data_location: Appendix F, Fig. 9c,
+   conditions: {flux_Phi0: 0}, notes: Zero flux Ramsey with 2 MHz detuning, no beating.}
+- {device: D1, quantity: EJ, value: 23.4, unit: GHz, statistic: fit_parameter, labels: [cd4], data_location: Main text p. 2, Fig. 2 caption,
+   notes: Effective EJ/h of the nano-junction from a joint fit of the g-e and g-f transitions.}
+- {device: D1, quantity: C_sigma, value: 1.26, unit: fF, statistic: fit_parameter, labels: [cd4], data_location: Main text p. 2, Fig. 2 caption,
+   notes: Fitted total capacitance across the junction (Cq plus CJ).}
+- {device: D1, quantity: EC, value: 15, unit: GHz, statistic: fit_parameter, labels: [cd4], data_location: Fig. 2 caption,
+   notes: Total charging energy EC_Sigma/h corresponding to the fitted C_sigma.}
+- {device: D1, quantity: two_chi, value: -1.72, unit: MHz, statistic: single, labels: [cd4], data_location: Appendix D, Fig. 7; Fig. 2c caption,
+   conditions: {flux_Phi0: 0.5}, notes: 'Separation of the dressed resonator responses for qubit g and e, which the paper calls chi (rounded to -1.7 MHz in Fig. 2c). Stored as two_chi because it is the full g-e shift.'}
+- {device: D1, quantity: kappa, value: 1.00, unit: MHz, statistic: single, labels: [cd4], data_location: Appendix D, Fig. 7 caption,
+   notes: Resonator linewidth kappa/2pi from the same phase-response fits.}
+- {device: D1, quantity: f_readout, value: 7.4086, unit: GHz, statistic: single, labels: [cd4], data_location: Fig. 2c caption,
+   conditions: {flux_Phi0: 0.5}, notes: Readout frequency used at half flux (green marker of Fig. 2a). In an earlier cooldown the resonance was 2.5 MHz higher (Fig. 5).}
+- {device: D1, quantity: T_eff, value: 37, unit: mK, statistic: single, labels: [cd4], data_location: Fig. 2c caption, Appendix H,
+   conditions: {flux_Phi0: 0.5, photon_number: 10}, notes: Effective qubit temperature from the steady-state populations in the IQ histogram.}
+- {device: D1, quantity: yield, value: 22, unit: percent, statistic: reported, n: 53, data_location: Appendix C,
+   notes: Share of nano-junctions found by SEM in the working regime (connected with epsilon at most 25 nm) out of 53 imaged devices.}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [cd1, 27]
+  - [cd3, 18]
+  - [cd4, 23]
+  - [cd5, 17]
+  - [cd6, 15]
+  - [s2, 7]
+  - [s3, 36]
+  - [s4, 40]
+  method: text
+  data_location: Appendix K, Fig. 15 and Fig. 16 panel labels
+  notes: Nano-junction EJ/h from fluxonium fits, per cooldown of the main sample and for three other samples, printed as
+    numbers in the panels. Cooldown 4 is given as 23.4 GHz in the main text.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: C_sigma
+  unit: fF
+  statistic: fit_parameter
+  columns: [label, value]
+  points:
+  - [cd1, 1.4]
+  - [cd3, 1.3]
+  - [cd4, 1.3]
+  - [cd5, 1.2]
+  - [cd6, 1.2]
+  - [s2, 0.9]
+  - [s3, 1.3]
+  - [s4, 1.3]
+  method: text
+  data_location: Appendix K, Fig. 15 and Fig. 16 panel labels
+  notes: Fitted total capacitance C_sigma, same fits as S1.
+pending_figures:
+- {figure: Fig. 3c, what: T1 and echo T2 vs flux from 0.48 to 0.52 flux quanta (mean of 5 sweeps)}
+- {figure: Fig. 3e, what: Qubit frequency and EJ changes vs timescale (ms to cooldowns)}
+- {figure: Fig. 2b, what: Gralmonium g-e and g-f spectrum vs flux up to 14 GHz}
+- {figure: Fig. 11, what: Echo decoherence rate vs flux near half flux with flux-noise and shot-noise models}
+- {figure: Fig. 14, what: Power spectral density of the qubit frequency on minute timescales}
+- {figure: Fig. 15 and 16, what: Spectra vs flux for six cooldowns and three other samples}

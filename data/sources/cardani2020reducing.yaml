@@ -1,0 +1,199 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: cardani2020reducing
+institution: Karlsruhe Institute of Technology and INFN (Sezione di Roma, Laboratori Nazionali del Gran Sasso)
+key_variable: Radioactivity shielding (above ground vs deep underground, Pb shield, ThO2 source) of grAl resonators
+curation:
+  source_read: arXiv PDF v1 (sha256 fcef9a7b), main text and Supplementary Material Sections I to VIII, pages 4 and 8
+    rendered
+  source_version: arXiv:2005.02286v1
+  tier: B
+  curated_by: Claude (intake labs2 batch 10)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 3D waveguide
+  base_metal: granular Al
+  substrate: sapphire, 330 um
+  freq_GHz_min: 7.193234
+  freq_GHz_max: 7.709244
+  n_devices: 3
+  notes: Three 20 nm thick granular aluminum (grAl) resonators, A, B and C, on one sapphire chip, used as quasiparticle
+    probes. The same chip was measured in four runs in three setups, Karlsruhe (K, July 2018), Rome (R, July 2019 with
+    vacuum grease and November 2019 with silver paste) and the Gran Sasso underground laboratory (G, April 2019, with the
+    Pb shield, then without it, then with a ThO2 source). Qi near one circulating photon is given per resonator and per
+    setup only in Fig. 3 (bottom), on a log axis, and is not stored here. The text says Qi improves by up to a factor four
+    in G relative to above ground, and that the ThO2 source lowers Qi by 18 +/- 3 percent (no vocabulary entry for a
+    relative change). The quasiparticle burst rate (one burst every ~10 s above ground, one every ~10 min in G with the Pb
+    shield, a factor fifty reduction) and the phonon absorption efficiencies (about 1e-4, 1e-3 and 0.5e-4 for A, B and C,
+    and 0.32 percent for a separate 60 nm grAl KID) have no vocabulary entry. Between cooldowns the resonance frequencies
+    drift down, roughly 1.3 MHz per week (reference line of Suppl. Fig. 6).
+  sub_devices:
+  - {label: A, attributes: {geometry: 600 x 10 um2 grAl strip}}
+  - {label: B, attributes: {geometry: 1000 x 40 um2 grAl strip}}
+  - {label: C, attributes: {geometry: 420 x 5 um2 grAl strip}}
+  resonator:
+    kind: other
+    feedline_coupling: waveguide_mode
+    port: reflection
+    details: Each resonator is a rectangular grAl film whose kinetic inductance and mode capacitance set the frequency
+      (Fig. 1a gives the dimensions). The chip sits in a 3D copper waveguide sample holder and the resonators couple to
+      its field. Measured in single-port reflection (S11) through a circulator, Qi from a circle fit (Suppl. Sec. V).
+    data_location: Fig. 1a, Fig. 2 caption, Supplementary Sections II and V
+  fabrication:
+    data_location: Main text p. 3, Fig. 1a, Fig. 2 caption, Supplementary Section II and Fig. 5
+    substrate:
+      material: sapphire
+      thickness_um: 330
+      details: 1.2 cm2 area in the text, Fig. 1a gives the full chip as 15 x 8 mm2.
+    base_film:
+      material: granular Al
+      thickness_nm: 20
+      details: grAl gap about 300 ueV, used to convert the frequency shift into an absorbed energy. Deposition not
+        described in this paper.
+    patterning:
+      lithography: other
+      details: Optical lithography (type not stated).
+    packaging:
+      enclosure: Copper 3D waveguide sample holder with a copper cap, on a copper mounting rod
+      enclosure_material: cu
+      details: Chip glued to the waveguide with silver paste (K and the November 2019 R run) or vacuum grease (G and the
+        July 2019 R run). For R and G the waveguide and mounting parts were cleaned with citric acid and hydrogen peroxide,
+        the indium seal of the cap removed and lead solder replaced with Araldite glue. In K a Cu/Al bilayer barrel and a
+        mu-metal barrel enclose the rod and waveguide. In G the cryostat has a ~2 mm mu-metal barrel and a 10 cm wall of
+        Pb bricks outside (removed for later runs), under 1.4 km of granite (3.6 km water equivalent).
+measurements: []
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 7.293158]
+  - [B, 7.465360]
+  - [C, 7.709244]
+  method: table
+  data_location: Supplementary Section III, table in Fig. 6 (row K)
+  notes: Resonance frequencies in the Karlsruhe setup (K, July 2018).
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 7.243984]
+  - [B, 7.419364]
+  - [C, 7.658760]
+  method: table
+  data_location: Supplementary Section III, table in Fig. 6 (row G)
+  notes: Resonance frequencies in the Gran Sasso underground setup (G, April 2019).
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 7.239192]
+  - [B, 7.415607]
+  - [C, 7.654537]
+  method: table
+  data_location: Supplementary Section III, table in Fig. 6 (row R, vg)
+  notes: Resonance frequencies in the Rome setup with the chip glued with vacuum grease (July 2019).
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 7.193234]
+  - [B, 7.369042]
+  - [C, 7.610113]
+  method: table
+  data_location: Supplementary Section III, table in Fig. 6 (row R, sp)
+  notes: Resonance frequencies in the Rome setup with the chip glued with silver paste (November 2019).
+pending_figures:
+- {figure: Fig. 3 (bottom), what: 'Qi at one circulating photon for resonators A, B and C in each setup (K, R silver paste, R vacuum grease, G with Pb, G without Pb, G with ThO2), log axis'}
+- {figure: Fig. 3 (top), what: Quasiparticle burst rate per resonator and setup}
+- {figure: Fig. 1b-d, what: Frequency shift time traces, burst correlations between resonators and burst energy histograms in K}
+- {figure: Suppl. Fig. 6, what: Resonance frequency drift over 70 weeks}
+- {figure: Suppl. Fig. 8, what: Reflection circles of resonators A and C in K, G and G with ThO2}
+- {figure: Suppl. Fig. 10, what: Burst size distributions in R and G}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 25
+  shielding: [superconducting_shield, mu_metal, ir_shield]
+  data_location: Supplementary Section I, Fig. 4 (K); Fig. 2; Supplementary Fig. 5b
+  details: Karlsruhe setup (K). Parts are assigned to the stage drawn above them, as the caption says. The input starts at
+    a variable attenuator at room temperature. The +40 dB amplifiers are not named. Cu/Al bilayer and mu-metal barrels
+    enclose the waveguide. Fridge model not stated.
+  lines:
+  - role: input
+    label: IN
+    parts:
+    - {stage: room_temperature, part: attenuator, details: Variable attenuator after the VNA}
+    - {stage: 4K, part: attenuator, dB: 30}
+    - {stage: still, part: attenuator, dB: 10, details: Stage labelled 500 mK}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: circulator}
+  - role: output
+    label: OUT
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: 4K, part: amplifier, gain_dB: 40}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40}
+- id: W2
+  devices: [D1]
+  base_temperature_mK: 20
+  data_location: Supplementary Section I, Fig. 4 (R); Fig. 2
+  details: Rome setup (R), above ground, cleaned sample holder, no microwave or IR filters. Parts are assigned to the
+    stage drawn above them. Shielding not described beyond being less than in K. Fridge model not stated.
+  lines:
+  - role: input
+    label: IN
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 30}
+    - {stage: 4K, part: attenuator, dB: 35}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: circulator}
+  - role: output
+    label: OUT
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: amplifier, gain_dB: 40}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40}
+- id: W3
+  devices: [D1]
+  base_temperature_mK: 30
+  shielding: [mu_metal, other]
+  data_location: Supplementary Section I, Fig. 4 (G); Fig. 2; Supplementary Fig. 5c
+  details: Gran Sasso setup (G) under 1.4 km of granite, with a ~2 mm mu-metal barrel and a removable 10 cm wall of Pb
+    bricks around the cryostat (shielding other). Parts are assigned to the stage drawn above them. The input starts at a
+    variable attenuator at room temperature. No microwave or IR filters. Fridge model not stated.
+  lines:
+  - role: input
+    label: IN
+    parts:
+    - {stage: room_temperature, part: attenuator, details: Variable attenuator after the VNA}
+    - {stage: 4K, part: attenuator, dB: 40}
+    - {stage: mxc, part: attenuator, dB: 30}
+    - {stage: mxc, part: circulator}
+  - role: output
+    label: OUT
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: amplifier, gain_dB: 40}
+    - {stage: room_temperature, part: amplifier, gain_dB: 40}

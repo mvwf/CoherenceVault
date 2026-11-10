@@ -1,0 +1,72 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: murch2012cavity
+institution: Quantum Nanoelectronics Laboratory, University of California, Berkeley (theory with Yale University)
+key_variable: Cavity-assisted bath engineering, stabilising a driven transmon in a chosen dressed state by a detuned
+  cavity drive
+curation:
+  source_read: arXiv v3 PDF (sha256 a575e9aa, 11 pages), digest via scripts/paperkit.py plus supplement page 6 text
+  source_version: arXiv:1207.0053v3
+  tier: B
+  curated_by: Claude (intake r5 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: high-resistivity Si
+  freq_GHz_min: 5.0258
+  freq_GHz_max: 5.0258
+  n_devices: 1
+  notes: Single-junction transmon with two paddles in a 6061 aluminum 3D cavity (35.6 x 5.2 x 28.1 mm3), placed away from
+    the field antinode to set the coupling. Read in reflection from the strongly coupled port through an LJPA; qubit
+    pulses enter through a weakly coupled port. Excess excited-state population above that expected at 20 mK is noted.
+    The main text uses a dispersive shift of -0.66 MHz for theory comparison, the supplement measures -0.55 MHz. The
+    best stabilised-state purity is 70 percent as measured (94 percent estimated after correcting for readout),
+    equivalent to a dressed-state temperature of 150 uK.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_port: reflection
+    drive_line: cavity_port
+    flux_bias: none
+    data_location: Supplement Sec. I and II
+  fabrication:
+    data_location: Supplement Sec. I
+    substrate: {material: si, details: High resistivity}
+    base_film: {material: Al, deposition: ebeam_evaporation}
+    junction: {stack: Al/AlOx/Al, method: double_angle}
+    packaging: {enclosure: Machined 6061 aluminum rectangular cavity with SMA pin coupling, enclosure_material: al}
+measurements:
+- {device: D1, quantity: T1, value: 10, unit: us, statistic: reported, data_location: p3}
+- {device: D1, quantity: T2R, value: 4.9, unit: us, statistic: typical, data_location: p2, notes: Ramsey T2 star}
+- {device: D1, quantity: T2, value: 10.6, unit: us, statistic: reported, data_location: p2, notes: "Lab-frame T2 combining
+    T1 and pure dephasing, used in the cooling-rate model"}
+- {device: D1, quantity: f01, value: 5.0258, unit: GHz, statistic: single, data_location: p1}
+- {device: D1, quantity: f_readout, value: 6.826, unit: GHz, statistic: single, data_location: p1}
+- {device: D1, quantity: kappa, value: 4.3, unit: MHz, statistic: single, data_location: p1 and Supplement Sec. I}
+- {device: D1, quantity: chi, value: -0.55, unit: MHz, statistic: single, data_location: Supplement Sec. I,
+   notes: Uncertainty 0.11 MHz from AC Stark shift and measurement-induced dephasing}
+- {device: D1, quantity: g_qr, value: 70, unit: MHz, statistic: reported, data_location: Supplement Sec. I}
+- {device: D1, quantity: EC, value: 145, unit: MHz, statistic: reported, data_location: Supplement Sec. I}
+- {device: D1, quantity: Ic, value: 46, unit: nA, statistic: reported, data_location: Supplement Sec. I}
+setups:
+- id: W1
+  devices: [D1]
+  data_location: Supplement Sec. II
+  details: Drive lines heavily attenuated, values not given.
+  lines:
+  - role: output
+    label: Reflected readout
+    parts:
+    - {stage: mxc, part: circulator, count: 4, details: Between cavity and LJPA}
+    - {stage: mxc, part: jpa, gain_dB: 19, details: "Lumped-element JPA in phase-sensitive mode, 30 MHz bandwidth"}
+    - {stage: not_stated, part: isolator, count: 3}
+    - {stage: 4K, part: hemt, details: At 2.7 K}
+pending_figures:
+- {figure: Fig. 3, what: Dressed-state tomography against cavity drive power and qubit detuning}
+- {figure: Fig. 2, what: Ramsey decay and stabilised coherence against time}

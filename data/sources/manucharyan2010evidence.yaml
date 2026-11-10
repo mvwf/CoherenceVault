@@ -1,0 +1,103 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: manucharyan2010evidence
+institution: Yale University (Department of Applied Physics)
+key_variable: Flux dependence of fluxonium coherence, used to resolve coherent quantum phase slips in its 43-junction array
+curation:
+  source_read: arXiv v2 PDF (sha256 c73e27ea, 18 pages), digest via scripts/paperkit.py plus page 18 (Table I)
+  source_version: arXiv:1012.1928v2
+  tier: B
+  curated_by: Claude (intake r5 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  n_devices: 1
+  notes: Fluxonium with a 43-junction array superinductance (about 300 nH), coupled through finger capacitors (about
+    1 fF) to a coupled-strip readout resonator at 8.175 GHz measured in reflection. Coherence of the g-e transition was
+    measured over the full flux range (0.369 to 9.1 GHz); per-flux T1, T2* and echo values are in Fig. 3a. Parameters
+    from Table I.
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: junction_array
+    n_array_junctions: 43
+    readout: planar_resonator
+    readout_coupling: capacitive
+    readout_port: reflection
+    data_location: Table I, Fig. 1, Sec. on readout
+- id: D2
+  type: fluxonium
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  n_devices: 1
+  notes: Control device with the same array geometry and junction number but a larger array Josephson energy, so the
+    phase-slip rate is suppressed. Parameters from spectroscopy (EJ 12.0, EC 2.46, EL 0.89 GHz).
+  qubit:
+    tunability: flux_tunable
+    superinductance: junction_array
+    n_array_junctions: 43
+    data_location: p8, Fig. 4
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  n_devices: 1
+  notes: Readout resonator of D1, a coupled-strip line (15 um strips, 4 um apart, about 80 Ohm), measured in
+    reflection. Qint is quoted as a range in Table I.
+  resonator:
+    kind: other
+    port: reflection
+    details: Coupled-strip (CPS) transmission line resonator
+    data_location: Table I
+measurements:
+- {device: D1, quantity: T2R, value: 250, unit: ns, statistic: min, qualifier: '~', data_location: p5, conditions: {flux_Phi0: 0.5},
+   notes: Ramsey T2* of the g-e transition at the flux sweet spot}
+- {device: D1, quantity: T2R, value: 2, unit: us, statistic: single, qualifier: '>', data_location: p5, conditions: {flux_Phi0: 0.2},
+   notes: Ramsey T2* of the g-e transition at 5.5 GHz}
+- {device: D1, quantity: T1, value: 3, unit: us, statistic: max, qualifier: '~', data_location: p7, conditions: {flux_Phi0: 0},
+   notes: Lifetime of the g-f transition}
+- {device: D1, quantity: T2R, value: 2.5, unit: us, statistic: single, qualifier: '~', data_location: p7, conditions: {flux_Phi0: 0},
+   notes: Ramsey T2* of the g-f transition}
+- {device: D1, quantity: Q, value: 1.0e+5, unit: '1', statistic: reported, qualifier: '>', data_location: p8, notes: Stated as nu_eg T1 of order or above 1e5}
+- {device: D1, quantity: EJ, value: 8.9, unit: GHz, statistic: fit_parameter, data_location: Table I}
+- {device: D1, quantity: EC, value: 2.5, unit: GHz, statistic: fit_parameter, data_location: Table I}
+- {device: D1, quantity: EL, value: 0.525, unit: GHz, statistic: fit_parameter, data_location: Table I}
+- {device: D1, quantity: g_qr, value: 181, unit: MHz, statistic: fit_parameter, data_location: Table I}
+- {device: D2, quantity: T2R, value: 4, unit: us, statistic: single, data_location: p8, conditions: {flux_Phi0: 0.5},
+   notes: Ramsey T2* of the g-e transition}
+- {device: D2, quantity: EJ, value: 12.0, unit: GHz, statistic: fit_parameter, data_location: p8}
+- {device: D2, quantity: EC, value: 2.46, unit: GHz, statistic: fit_parameter, data_location: p8}
+- {device: D2, quantity: EL, value: 0.89, unit: GHz, statistic: fit_parameter, data_location: p8}
+- {device: D3, quantity: f_res, value: 8.175, unit: GHz, statistic: fit_parameter, data_location: Table I}
+- {device: D3, quantity: Qc, value: 400, unit: '1', statistic: single, data_location: Table I}
+- {device: D3, quantity: Qi, value: 2000, unit: '1', statistic: min, data_location: Table I, notes: Lower end of the stated Qint range}
+- {device: D3, quantity: Qi, value: 5000, unit: '1', statistic: max, data_location: Table I, notes: Upper end of the stated Qint range}
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 15
+  data_location: p9, Fig. 7
+  details: Input attenuated by cryogenic resistive film attenuators totalling more than 50 dB. The output passes two
+    4 to 12 GHz isolators and a low-pass filter (rejection 10 to 40 GHz), then a HEMT with 5 K noise temperature.
+  lines:
+  - role: input
+    label: Readout and drive input
+    stated_attenuation_dB: 50
+    parts:
+    - {stage: not_stated, part: attenuator, details: Resistive film attenuators totalling more than 50 dB}
+  - role: output
+    label: Output
+    parts:
+    - {stage: not_stated, part: isolator, count: 2}
+    - {stage: not_stated, part: lowpass_filter}
+    - {stage: 4K, part: hemt}
+pending_figures:
+- {figure: Fig. 3a, what: T1 and T2* and echo T2 of the g-e transition against flux}
+- {figure: Fig. 4, what: T2* against flux for the control device D2}
+- {figure: Fig. 14, what: T1 and T2* and T2 against time at mext 0.2}

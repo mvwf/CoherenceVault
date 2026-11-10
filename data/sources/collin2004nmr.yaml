@@ -1,0 +1,36 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: collin2004nmr
+institution: Quantronics group, SPEC, CEA Saclay
+key_variable: NMR-style composite pulse sequences (Ramsey, spin echo, spin locking, CORPSE) on a quantronium qubit
+curation:
+  source_read: arXiv v1 PDF (sha256 ec0eb898, 10 pages), digest via scripts/paperkit.py plus a grep of p1
+  source_version: arXiv:cond-mat/0404503v1
+  tier: B
+  curated_by: Claude (intake r5 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  n_devices: 1
+  notes: Quantronium (charge-phase qubit, split Cooper pair box with a large readout junction of about 15 times EJ in
+    the loop), read out by switching of the large junction. The paper gives EJ = 0.87 K and EC = 0.66 K in temperature
+    units (not stored, units outside the vocabulary) and a readout junction critical current near 550 nA. Fabrication
+    is only described as standard e-beam lithography; film metal and substrate are not stated. Readout fidelity 0.3 to
+    0.4. Spin-locking decay of 650 +/- 50 ns at the optimal point (a T1rho-like time, not stored).
+  fabrication:
+    data_location: p1
+    patterning: {details: Standard e-beam lithography; no further detail given.}
+measurements:
+- {device: D1, quantity: T1, value: 500, unit: ns, statistic: single, data_location: p2, conditions: {temperature_mK: 20, flux_Phi0: sweet_spot},
+   notes: '500 +/- 50 ns at the optimal working point'}
+- {device: D1, quantity: T2R, value: 300, unit: ns, statistic: single, data_location: p2, conditions: {temperature_mK: 20, flux_Phi0: sweet_spot},
+   notes: '300 +/- 50 ns at the optimal point in the text; the Fig. 5 caption fit gives 350 ns'}
+- {device: D1, quantity: T2R, value: 350, unit: ns, statistic: fit_parameter, data_location: Fig. 5 caption, conditions: {temperature_mK: 20, flux_Phi0: sweet_spot}}
+- {device: D1, quantity: T2E, value: 550, unit: ns, statistic: single, data_location: p2, conditions: {temperature_mK: 20, flux_Phi0: sweet_spot},
+   notes: '550 +/- 50 ns echo decay time at the optimal point'}
+- {device: D1, quantity: f01, value: 16.40, unit: GHz, statistic: single, qualifier: '~', data_location: p1}
+pending_figures:
+- {figure: Fig. 2, what: Ramsey switching probability against delay for four rotation axes}
+- {figure: Fig. 5, what: Ramsey decay and spin-locking decay against time at the optimal point}

@@ -1,0 +1,37 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: lisenfeld2015observation
+institution: Physikalisches Institut, Karlsruhe Institute of Technology (qubit fabricated at UC Santa Barbara)
+key_variable: Mechanical strain tuning of junction-barrier TLS, revealing two directly coupled defects
+curation:
+  source_read: arXiv v1 PDF (sha256 fc1d96c3, 13 pages), digest via scripts/paperkit.py plus page 5 text and a grep
+    for coherence times
+  source_version: arXiv:1503.03681v1
+  tier: B
+  curated_by: Claude (intake r5 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  junction_stack: Al/AlOx/Al
+  freq_GHz_min: 6.5
+  freq_GHz_max: 10
+  n_devices: 1
+  notes: Flux-tunable phase qubit made in the Martinis group at UCSB, junction area about 1 um2 with a thermally grown
+    Al oxide barrier about 2 nm thick, measured at about 35 mK on a chip bent by a piezo actuator. The qubit serves as a
+    probe of TLS in its junction; T1 and T2 are given only as a round figure used to choose the swap time. The paper's
+    focus is the coupled TLS pair (tunneling energies 5.47 and 1.3 GHz, Table I) with inter-TLS coupling about -872 MHz;
+    about 50 TLS are visible between about 6 and 9 GHz. No TLS lifetimes are stated.
+  fabrication:
+    data_location: Methods
+    junction: {stack: Al/AlOx/Al, details: Thermally grown barrier; fabricated at UCSB}
+measurements:
+- {device: D1, quantity: T1, value: 100, unit: ns, statistic: typical, qualifier: '~', data_location: Sec. Results p2}
+- {device: D1, quantity: T2, value: 100, unit: ns, statistic: typical, qualifier: '~', data_location: Sec. Results p2,
+   notes: Type of T2 measurement not stated}
+- {device: D1, quantity: C_sigma, value: 850, unit: fF, statistic: reported, data_location: Supplementary Note p9}
+pending_figures:
+- {figure: Fig. 2, what: Swap spectroscopy of TLS against strain and qubit decay traces}
+- {figure: Fig. 3, what: Spectroscopic signature of two coupled TLS against piezo voltage}

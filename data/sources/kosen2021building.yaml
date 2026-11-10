@@ -1,0 +1,110 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kosen2021building
+institution: Chalmers University of Technology, with VTT Technical Research Centre of Finland
+key_variable: Flip-chip (In bump bonded) integration of transmon qubits, coherence and gate fidelity compared with single-chip devices
+curation:
+  source_read: arXiv v2 PDF (sha256 7301f73f, 33 pages), digest via scripts/paperkit.py (Tables S8 and S10, text); supplement not read in full
+  source_version: arXiv:2112.02717v2
+  tier: B
+  curated_by: Claude (intake r5 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: flip_chip
+  base_metal: Al
+  substrate: high-resistivity intrinsic Si, 280 um
+  n_devices: 2
+  labels: [q1, q2]
+  notes: Two fixed-frequency transmons on the qubit chip joined by a flux-tunable coupler, with control lines, quarter-wave
+    readout resonators and feedline on the facing control chip; interchip spacing 6.9 um. T1 and T2* are mean and
+    standard deviation over 17 h (coupler at zero flux) and 36 h (coupler at 0.34 flux quanta). Parameters in Table S8.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    drive_line: dedicated
+    coupler: tunable_coupler
+    data_location: Fig. 2, Table S8
+  fabrication:
+    data_location: Sec. 3
+    facility: Chalmers (qubit process) and VTT (bumps)
+    substrate: {material: si, thickness_um: 280, details: High-resistivity intrinsic Si}
+    base_film: {material: Al, thickness_nm: 150}
+    packaging: {details: 50 nm sputtered NbN under-bump pads and 8 um evaporated In bumps; flip-chip module in a PCB and microwave package}
+- id: D2
+  type: transmon
+  architecture: flip_chip
+  base_metal: Al
+  substrate: high-resistivity intrinsic Si, 280 um
+  n_devices: 5
+  labels: [q3, q4, q5, q6, q7]
+  notes: Five single-qubit flip-chip Xmons on the qubit chip, each coupled to a quarter-wave resonator on the control
+    chip that also carries drive pulses; interchip spacing 7.1 um. T1 and T2* are time averages with standard deviation
+    (Table S10, Fig. 4b).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    drive_line: through_readout_resonator
+    coupler: none
+    data_location: Fig. 4a, Table S10
+measurements:
+- {device: D2, quantity: T1, value: 110, unit: us, statistic: max, data_location: Table S10, notes: q6 time average}
+- {device: D1, quantity: F1Q, value: 99.97, unit: percent, statistic: mean, qualifier: '~', data_location: p10, notes: Average of q1 and q2 from RB}
+- {device: D1, quantity: F2Q, value: 98.66, unit: percent, statistic: single, data_location: p10, notes: CZ gate from interleaved RB}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: us, statistic: time_avg, columns: [label, value, err], method: table,
+   data_location: Table S8, notes: Coupler at zero flux, points: [[q1, 79, 11], [q2, 39, 6]]}
+- {id: S2, device: D1, kind: per_device, quantity: T1, unit: us, statistic: time_avg, columns: [label, value, err], method: table,
+   data_location: Table S8, notes: Coupler at 0.34 flux quanta, points: [[q1, 55, 11], [q2, 36, 6]]}
+- {id: S3, device: D1, kind: per_device, quantity: T2R, unit: us, statistic: time_avg, columns: [label, value, err], method: table,
+   data_location: Table S8, notes: T2* with coupler at zero flux, points: [[q1, 90, 25], [q2, 67, 12]]}
+- {id: S4, device: D1, kind: per_device, quantity: T2R, unit: us, statistic: time_avg, columns: [label, value, err], method: table,
+   data_location: Table S8, notes: T2* with coupler at 0.34 flux quanta, points: [[q1, 62, 20], [q2, 59, 14]]}
+- {id: S5, device: D1, kind: per_device, quantity: f01, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S8, points: [[q1, 4146], [q2, 4776]]}
+- {id: S6, device: D1, kind: per_device, quantity: anharmonicity, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S8, points: [[q1, -217], [q2, -210]]}
+- {id: S7, device: D1, kind: per_device, quantity: EC, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S8, points: [[q1, 194], [q2, 192]]}
+- {id: S8, device: D1, kind: per_device, quantity: EJ_EC, unit: '1', columns: [label, value], method: table,
+   data_location: Table S8, points: [[q1, 63], [q2, 84]]}
+- {id: S9, device: D1, kind: per_device, quantity: f_readout, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S8, points: [[q1, 6210], [q2, 6370]]}
+- {id: S10, device: D1, kind: per_device, quantity: kappa, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S8, points: [[q1, 0.63], [q2, 0.76]]}
+- {id: S11, device: D1, kind: per_device, quantity: g_qr, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S8, points: [[q1, 95], [q2, 115]]}
+- {id: S12, device: D1, kind: per_device, quantity: T1_purcell, unit: us, columns: [label, value], method: table,
+   data_location: Table S8, notes: Estimated Purcell limit via readout and XY together, points: [[q1, 80], [q2, 33]]}
+- {id: S13, device: D2, kind: per_device, quantity: T1, unit: us, statistic: time_avg, columns: [label, value, err], method: table,
+   data_location: Table S10, points: [[q3, 89, 25], [q4, 98, 24], [q5, 95, 31], [q6, 110, 16], [q7, 96, 29]]}
+- {id: S14, device: D2, kind: per_device, quantity: T2R, unit: us, statistic: time_avg, columns: [label, value, err], method: table,
+   data_location: Table S10, notes: T2*, points: [[q3, 100, 27], [q4, 133, 43], [q5, 132, 42], [q6, 72, 24], [q7, 125, 37]]}
+- {id: S15, device: D2, kind: per_device, quantity: f01, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S10, points: [[q3, 3974], [q4, 4454], [q5, 4890], [q6, 3854], [q7, 4887]]}
+- {id: S16, device: D2, kind: per_device, quantity: anharmonicity, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S10, points: [[q3, -172], [q4, -178], [q5, -203], [q6, -222], [q7, -214]]}
+- {id: S17, device: D2, kind: per_device, quantity: EC, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S10, points: [[q3, 157], [q4, 164], [q5, 186], [q6, 196], [q7, 195]]}
+- {id: S18, device: D2, kind: per_device, quantity: EJ_EC, unit: '1', columns: [label, value], method: table,
+   data_location: Table S10, points: [[q3, 87], [q4, 100], [q5, 93], [q6, 54], [q7, 85]]}
+- {id: S19, device: D2, kind: per_device, quantity: f_readout, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S10, points: [[q3, 5727], [q4, 6185], [q5, 6691], [q6, 5887], [q7, 6720]]}
+- {id: S20, device: D2, kind: per_device, quantity: kappa, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S10, points: [[q3, 0.23], [q4, 0.19], [q5, 0.49], [q6, 0.25], [q7, 0.37]]}
+- {id: S21, device: D2, kind: per_device, quantity: g_qr, unit: MHz, columns: [label, value], method: table,
+   data_location: Table S10, points: [[q3, 85], [q4, 84], [q5, 79], [q6, 80], [q7, 81]]}
+- {id: S22, device: D2, kind: per_device, quantity: T1_purcell, unit: us, columns: [label, value], method: table,
+   data_location: Table S10, notes: Estimated Purcell limit via readout, points: [[q3, 294], [q4, 356], [q5, 169], [q6, 411], [q7, 220]]}
+pending_figures:
+- {figure: Fig. S3, what: T1 and T2* against time for q1 and q2}
+- {figure: Fig. S6, what: T1 and T2* against time for q3 to q7}

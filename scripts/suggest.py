@@ -28,6 +28,7 @@ import urllib.error
 from import_zotero import (CANDIDATES_HEADER, earliest_year, first_family, load_qv, match, norm_title, propose_key,
                            score)
 from qvlib import CANDIDATES_PATH, read_bib, write_bib
+import openalex  # noqa: E402
 from sync_bib import arxiv_lookup, arxiv_search, crossref_bibtex
 
 TODAY = dt.date.today().isoformat()
@@ -87,9 +88,21 @@ def resolve(kind: str, ident: str) -> dict:
         etype, fields = crossref_bibtex(ident)
         fields["doi"] = ident
         fields["_type"] = etype
-        ax, exact = arxiv_search(fields.get("title", ""), fields.get("author", ""))
-        if ax and exact:
-            fields["eprint"], fields["archiveprefix"] = ax["id"], "arXiv"
+        # A collaboration listed first ("Google Quantum AI and Chen, Zijun and ...") leaves a dangling "and".
+        fields["author"] = re.sub(r"^\s*and\s+", "", fields.get("author", ""))
+        # OpenAlex first: it lists the arXiv copy of most published papers and is not throttled like arXiv search.
+        try:
+            work = openalex.work_by_doi(ident) or {}
+        except (urllib.error.URLError, ValueError):
+            work = {}
+        abstract = openalex.abstract(work)
+        aid = openalex.arxiv_from_locations(work)
+        if aid:
+            fields["eprint"], fields["archiveprefix"] = aid, "arXiv"
+        else:
+            ax, exact = arxiv_search(fields.get("title", ""), fields.get("author", ""))
+            if ax and exact:
+                fields["eprint"], fields["archiveprefix"] = ax["id"], "arXiv"
     else:
         ax = arxiv_lookup(ident)
         if not ax:

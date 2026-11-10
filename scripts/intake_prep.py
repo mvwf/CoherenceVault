@@ -71,20 +71,12 @@ pending_figures: []
 
 
 def openalex_arxiv(doi):
-    """arXiv ID that OpenAlex lists among the locations of a DOI's work, or "" (no contact details are sent)."""
-    import json, urllib.request
+    """arXiv ID that OpenAlex lists among the locations of a DOI's work, or ""."""
+    import openalex
     try:
-        req = urllib.request.Request(f"https://api.openalex.org/works/doi:{doi}?select=locations",
-                                     headers={"User-Agent": "citation-graph-script/1.0"})
-        locs = json.load(urllib.request.urlopen(req, timeout=60)).get("locations") or []
+        return openalex.arxiv_from_locations(openalex.work_by_doi(doi, select="locations") or {})
     except Exception:
         return ""
-    for l in locs:
-        for u in (l.get("landing_page_url") or "", l.get("pdf_url") or ""):
-            m = re.search(r"arxiv\.org/(?:abs|pdf)/([\w./-]+?)(?:v\d+)?(?:\.pdf)?$", u)
-            if m:
-                return m.group(1)
-    return ""
 
 
 def add_eprint(key, arx):
@@ -143,7 +135,7 @@ def prep(key, ident, lab, note, worker, out, bib):
     with open(os.path.join(d, "log.sh"), "w") as f:
         f.write(f'{sys.executable} scripts/log_pass.py --log intake_pass record --citekey {key} --status done '
                 f'--worker "{worker}" --read "arXiv {version} PDF (sha256 {sha[:8]}), digest + <pages opened>" '
-                f'--version arXiv:{version} --vor-confirmed na --checked <n> --added "<devices, measurements, series>" '
+                f'--version arXiv:{version} --vor-confirmed {"no" if e.get("doi") else "na"} --checked <n> --added "<devices, measurements, series>" '
                 f'--tier B --flags "<flags>"\n')
     coh = len(re.findall(r"^- ", dg.split("## Sentences with numbers: coherence")[1].split("\n## ")[0], re.M)) if "numbers: coherence" in dg else 0
     ntab = dg.count("\n### Table")

@@ -1,0 +1,67 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: roch2014observation
+institution: University of California, Berkeley (Quantum Nanoelectronics Laboratory), with Tata Institute of Fundamental Research
+key_variable: Measurement-induced entanglement of two transmons in separate 3D cavities joined by a cable, with continuous readout
+curation:
+  source_read: arXiv v2 PDF (sha256 e4c44f74, 18 pages), digest via scripts/paperkit.py plus paperkit grep for device and tuning details
+  source_version: arXiv:1402.1868v2
+  tier: B
+  curated_by: Claude (intake r5 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  n_devices: 2
+  labels: [Qubit 1, Qubit 2]
+  notes: Two transmons, each in its own copper waveguide cavity wound with a superconducting bias coil, read out in
+    sequence in reflection by one coherent tone through circulators and a 1.3 m copper cable, followed by a Josephson
+    parametric amplifier. Qubit parameters are listed in Supplement Table S1.
+  qubit:
+    tunability: flux_tunable
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    readout_port: reflection
+    drive_line: cavity_port
+    flux_bias: global_coil
+    data_location: p1, Supplement p11
+measurements:
+- {device: D1, quantity: T1, value: 27, unit: us, statistic: single, data_location: Supplement Table S1, notes: Qubit 1, uncertainty: 5}
+- {device: D1, quantity: T1, value: 20, unit: us, statistic: single, data_location: Supplement Table S1, notes: Qubit 2, uncertainty: 3}
+- {device: D1, quantity: T2R, value: 16, unit: us, statistic: single, data_location: Supplement Table S1, notes: Qubit 1 T2*, uncertainty: 3}
+- {device: D1, quantity: T2R, value: 12, unit: us, statistic: single, data_location: Supplement Table S1, notes: Qubit 2 T2*, uncertainty: 2}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value, err], method: table,
+   data_location: Supplement Table S1, points: [[Qubit 1, 27, 5], [Qubit 2, 20, 3]]}
+- {id: S2, device: D1, kind: per_device, quantity: T2R, unit: us, columns: [label, value, err], method: table,
+   data_location: Supplement Table S1, points: [[Qubit 1, 16, 3], [Qubit 2, 12, 2]]}
+- {id: S3, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table,
+   data_location: Supplement Table S1, points: [[Qubit 1, 4.31143], [Qubit 2, 4.46143]]}
+- {id: S4, device: D1, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], method: table,
+   data_location: Supplement Table S1, points: [[Qubit 1, 7.1864], [Qubit 2, 7.1984]]}
+- {id: S5, device: D1, kind: per_device, quantity: kappa, unit: MHz, columns: [label, value], method: table,
+   data_location: Supplement Table S1, points: [[Qubit 1, 18.5], [Qubit 2, 21]]}
+- {id: S6, device: D1, kind: per_device, quantity: chi, unit: MHz, columns: [label, value, err], method: table,
+   data_location: Supplement Table S1, points: [[Qubit 1, 1.275, 0.025], [Qubit 2, 1.085, 0.035]]}
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [mu_metal, ir_shield, light_tight, other]
+  data_location: Supplement p11, Fig. S1
+  details: Shielding is a blackened copper can, indium-sealed cavities, aluminum foil around each cavity and a mu-metal outer shield. Input lines carry 50 to 60 dB of attenuation in total plus homemade Eccosorb low-pass filters at the base
+    stage. Readout passes two circulators in series (one per cavity), then an isolator and a lumped JPA, then a HEMT.
+  lines:
+  - role: input
+    label: Drive and readout inputs
+    parts:
+    - {stage: mxc, part: lowpass_filter, details: Homemade Eccosorb filter}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: circulator, count: 2}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: jpa, details: Lumped JPA with double pump}
+    - {stage: 4K, part: hemt}
+pending_figures:
+- {figure: Fig. S3, what: Measurement-induced dephasing and ac Stark shift against measurement power for both qubits}

@@ -4,11 +4,22 @@
 
 const CITE_PALETTE = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00", "#8C6BB1", "#B8A000"];
 const CITE_OTHER = "var(--series-other, #999)";
+// Colour groups. Every paper with de Leon in its lab label (de Leon, Houck and de Leon, ...) shares the de Leon colour,
+// which is always shown, with Houck: de Leon is PI of the MARQUIS grant and the lab holds some of the longest T1s recorded.
+const CITE_PINNED = ["de Leon", "Houck"];
+const CITE_PINNED_COLOR = { "de Leon": "#FF3B6B" };   // a colour no other lab uses
+const citeGroup = s => { const lab = s.pi_lab || s.last_author || ""; return /\bde Leon\b/.test(lab) ? "de Leon" : lab; };
+const citeGroupName = gname => gname === "de Leon" ? "de Leon lab (with joint Houck and de Leon papers)" : `${gname} lab`;
+function citeLabColors(g) {
+  const labs = CitationEngine.topGroups(g.nodes, CITE_PALETTE.length, CITE_PINNED);
+  const free = [...CITE_PALETTE];
+  return { labs, color: Object.fromEntries(labs.map(l => [l, CITE_PINNED_COLOR[l] || free.shift()])) };
+}
 
 QV.citeGraph = null;
 function citeGraph() {
   if (QV.citeGraph) return QV.citeGraph;
-  const nodes = QV.sources.map(s => ({ key: s.citekey, group: s.pi_lab || s.last_author || "", year: +s.year || null }));
+  const nodes = QV.sources.map(s => ({ key: s.citekey, group: citeGroup(s), year: +s.year || null }));
   const g = CitationEngine.build(nodes, QV.citations || []);
   g.index = new Map(g.nodes.map((v, i) => [v.key, i]));
   g.pos = CitationEngine.layout(g, { width: 1000, height: 760 });
@@ -50,8 +61,7 @@ route("citations", (main, _args, params) => {
   const color = params.get("color") || "lab";
   const onlyLinked = params.get("all") !== "1";
   let focus = params.get("focus") || "";
-  const labs = CitationEngine.topGroups(g.nodes, CITE_PALETTE.length);
-  const labColor = Object.fromEntries(labs.map((l, i) => [l, CITE_PALETTE[i]]));
+  const { labs, color: labColor } = citeLabColors(g);
   const years = g.nodes.map(v => v.year).filter(Boolean);
   const [y0, y1] = [Math.min(...years), Math.max(...years)];
   const nodeColor = v => color === "year"
@@ -91,7 +101,7 @@ route("citations", (main, _args, params) => {
   const legend = color === "year"
     ? h("p.legend", {}, h("span", { style: `color:hsl(220,70%,50%)` }, "●"), ` ${y0} `, "→ ",
         h("span", { style: `color:hsl(20,70%,50%)` }, "●"), ` ${y1}`)
-    : h("p.legend", {}, ...labs.flatMap(l => [h("span", { style: `color:${labColor[l]}` }, "●"), ` ${l} lab  `]),
+    : h("p.legend", {}, ...labs.flatMap(l => [h("span", { style: `color:${labColor[l]}` }, "●"), ` ${citeGroupName(l)}  `]),
         h("span", { style: `color:${CITE_OTHER}` }, "●"), " other labs");
   main.append(legend);
 
@@ -192,8 +202,7 @@ route("citations", (main, _args, params) => {
 // A small, non-interactive picture of the whole graph (home page). Clicking it opens #/citations.
 function citeMiniGraph({ width = 520, height = 300 } = {}) {
   const g = citeGraph();
-  const labs = CitationEngine.topGroups(g.nodes, CITE_PALETTE.length);
-  const labColor = Object.fromEntries(labs.map((l, i) => [l, CITE_PALETTE[i]]));
+  const { labs, color: labColor } = citeLabColors(g);
   const sx = width / 1000, sy = height / 760;
   const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, class: "cite-mini", role: "img",
     "aria-label": `Citation graph: ${g.edges.length} links among the papers in Q-Vault. Opens the Citations page.` });
@@ -228,7 +237,7 @@ function citeEgoGraph(key, { width = 760, rowH = 15, max = 18 } = {}) {
     svg.append(svgEl("path", { d: `M${dir < 0 ? x + 6 : cx + 8},${dir < 0 ? y : cy} C${cx + dir * 60},${dir < 0 ? y : cy} ${cx + dir * 60},${dir < 0 ? cy : y} ${dir < 0 ? cx - 8 : x - 6},${dir < 0 ? cy : y}`,
       class: "cite-ego-edge", "marker-end": "url(#cite-ego-arrow)" }));
     const a = svgEl("a", { href: `#/paper/${encodeURIComponent(u.key)}` });
-    a.append(svgEl("circle", { cx: x, cy: y, r: 3.5, class: "cite-ego-dot" }),
+    a.append(svgEl("circle", { cx: x, cy: y, r: 3.5, class: "cite-ego-dot", fill: citeLabColors(g).color[u.group] || CITE_OTHER }),
       svgEl("text", { x: x + (anchor === "end" ? -8 : 8), y: y + 3.5, "text-anchor": anchor, class: "cite-ego-label" }, sourceLabel(u.key)));
     svg.append(a);
   });

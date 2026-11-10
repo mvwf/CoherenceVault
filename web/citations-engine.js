@@ -103,10 +103,13 @@ const CitationEngine = (() => {
   }
 
   // Groups with at least `min` papers keep their own colour; the rest share "Other".
-  function topGroups(nodes, max = 8) {
+  // `pinned` groups always get a colour, first, whatever their size.
+  function topGroups(nodes, max = 8, pinned = []) {
     const count = new Map();
     for (const v of nodes) count.set(v.group, (count.get(v.group) || 0) + 1);
-    return [...count.entries()].filter(([gname]) => gname).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, max).map(([gname]) => gname);
+    const rest = [...count.entries()].filter(([gname]) => gname && !pinned.includes(gname))
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([gname]) => gname);
+    return [...pinned.filter(p => count.has(p)), ...rest].slice(0, max);
   }
 
   return { build, layout, ranking, topGroups, rng };

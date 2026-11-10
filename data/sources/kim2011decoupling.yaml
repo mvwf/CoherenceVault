@@ -1,0 +1,96 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kim2011decoupling
+institution: Laboratory for Physical Sciences and University of Maryland, College Park
+key_variable: Cooper-pair box transition frequency relative to its readout resonator, which sets coupling to the drive line
+curation:
+  source_read: arXiv v2 PDF (sha256 13f79080, 12 pages), digest via scripts/paperkit.py plus pages 1 and 6 text
+  source_version: arXiv:1101.4692v2
+  tier: B
+  curated_by: Claude (intake r6 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  n_devices: 1
+  notes: Flux-tunable Cooper-pair box (Al island 100 nm x 2 um x 30 nm with two ultrasmall junctions) read out
+    dispersively through a quasi-lumped Al resonator (meander inductor about 2 nH, interdigital capacitor about 400 fF)
+    coupled to a transmission line. The CPB is driven through that line, and below the resonator frequency the drive
+    coupling is weak, which the authors link to the long T1. The authors bound the junction barrier loss tangent from
+    the 200 us T1.
+  fabrication:
+    data_location: p3
+    substrate: {material: sapphire, orientation: c-plane}
+    base_film:
+      material: Al
+      thickness_nm: 100
+      details: Resonator patterned by photolithographic lift-off.
+    junction:
+      stack: Al/AlOx/Al
+      deposition: ebeam_evaporation
+      details: E-beam lithography with an MMA copolymer and ZEP520 bilayer, 30 nm Al island and 50 nm Al leads.
+    packaging:
+      enclosure: rf-tight Cu box
+      enclosure_material: cu
+- id: D2
+  type: other
+  architecture: 2D
+  base_metal: Al
+  n_devices: 1
+  notes: Second Cooper-pair box mentioned briefly, with only its charging energy and one T1 given.
+- id: D3
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  n_devices: 1
+  notes: The quasi-lumped readout resonator of D1.
+  resonator:
+    kind: lumped_lc
+    lumped_capacitor: interdigitated
+    lumped_inductor: meander
+    data_location: p3 and Fig. 1a
+setups:
+- id: W1
+  devices: [D1, D2, D3]
+  fridge: Oxford Instruments Kelvinox 100
+  base_temperature_mK: 25
+  data_location: p3 and Fig. 1
+  lines:
+  - role: input
+    label: Input and drive
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 20, details: Stated at 0.7 K}
+    - {stage: mxc, part: attenuator, dB: 30}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: isolator, count: 2, details: At least 18 dB isolation from 4 to 8 GHz}
+    - {stage: 4K, part: amplifier}
+    - {stage: room_temperature, part: amplifier}
+measurements:
+- {device: D1, quantity: T1, value: 200, unit: us, statistic: best, data_location: Abstract and p4,
+   conditions: {freq_GHz: 4.5}, notes: At the charge degeneracy point below the resonator frequency.}
+- {device: D1, quantity: T1, value: 30, unit: us, statistic: typical, qualifier: '~', data_location: p4 text and Fig. 2 caption,
+   notes: Typical value for transition frequencies above the resonator.}
+- {device: D1, quantity: T2R, value: 70, unit: ns, statistic: single, data_location: p6 text, notes: Ramsey T2 star at EJ/h 6.4 GHz.}
+- {device: D1, quantity: tan_delta, value: 4.0e-8, unit: '1', statistic: bound, qualifier: '<', data_location: Abstract and p6,
+   conditions: {freq_GHz: 4.5}, notes: Authors' upper bound for the AlOx barrier if the 200 us T1 were all junction dielectric loss.}
+- {device: D1, quantity: EC, value: 6.24, unit: GHz, statistic: fit_parameter, data_location: p4 text}
+- {device: D1, quantity: EJ, value: 6.35, unit: GHz, statistic: fit_parameter, data_location: p4 text,
+   notes: Flux tunable with a stated maximum EJ/h of 19 GHz.}
+- {device: D1, quantity: g_qr, value: 5, unit: MHz, statistic: single, data_location: p4 text}
+- {device: D2, quantity: EC, value: 12.48, unit: GHz, statistic: single, data_location: p6 text}
+- {device: D2, quantity: T1, value: 8, unit: us, statistic: single, data_location: p6 text, conditions: {freq_GHz: 7.5}}
+- {device: D3, quantity: f_res, value: 5.44, unit: GHz, statistic: single, data_location: p3 text}
+- {device: D3, quantity: Ql, value: 22000, unit: '1', statistic: single, data_location: p3 text}
+- {device: D3, quantity: Qi, value: 32000, unit: '1', statistic: single, data_location: p3 text}
+pending_figures:
+- {figure: Fig. 3b, what: CPB T1 against transition frequency from 3.8 to 8.5 GHz}
+- {figure: Fig. 3c, what: Drive coupling dV/dfRabi against frequency}
+- {figure: Fig. 2, what: T1 decay curve with 30 us fit}

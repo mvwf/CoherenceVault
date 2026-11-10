@@ -1,0 +1,45 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: healey2008magnetic
+institution: University of Birmingham and National Physical Laboratory, Teddington
+key_variable: Small magnetic fields and control-line currents used to tune the frequency of Nb coplanar resonators
+curation:
+  source_read: arXiv v2 PDF (sha256 612eb70f, 15 pages), digest via scripts/paperkit.py plus text of pages 3 and 4
+  source_version: arXiv:0805.2818v2
+  tier: B
+  curated_by: Claude (intake r6 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: R-plane sapphire (0.5 mm) or thermally oxidised high-resistivity Si
+  notes: Meandered Nb coplanar resonators, fundamental near 5.7 GHz on sapphire and 6.0 GHz on silicon. Loaded Q
+    reaches 9e5 independent of power on the sapphire resonators (coupling-limited, tuned by FIB trimming of the
+    coupling gaps) and 1.1e6 at the lowest temperatures with power high enough to saturate TLS. The paper does not say
+    which substrate gave the 1.1e6. Lowering power by 6 dB at a few hundred mK cut Q tenfold. Only loaded Q is
+    reported, no internal Q.
+  resonator: {kind: cpw_unspecified, center_width_um: 10, gap_um: 5, length_mm: 11, data_location: Fig. 1 caption}
+  fabrication:
+    data_location: p3
+    substrate: {material: other, details: "R-plane sapphire 0.5 mm thick, or thermally oxidised high-resistivity Si"}
+    base_film: {material: Nb, deposition: sputter, thickness_nm: 200}
+    patterning: {lithography: contact_optical, etch: ion_mill, details: Photolithography and Ar ion beam milling}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: dilution refrigerator (20 mK to 2 K) and a glass cryostat (1.2 to 4.2 K)
+  data_location: p3
+  details: Only the cold amplifier of the dilution refrigerator is described.
+  lines:
+  - role: output
+    label: Output
+    parts:
+    - {stage: not_stated, part: hemt, details: Cold InP HEMT with 48 GHz bandwidth}
+measurements:
+- {device: D1, quantity: Ql, value: 9.0e+5, unit: '1', statistic: max, data_location: p3, notes: "Sapphire resonators, power independent"}
+- {device: D1, quantity: Ql, value: 1.1e+6, unit: '1', statistic: max, data_location: p4, notes: Lowest temperatures and TLS-saturating power}
+pending_figures:
+- {figure: Fig. 2, what: Resonance frequency and Q against temperature for a sapphire resonator}
+- {figure: Fig. 3, what: Frequency shift and Q against in-plane magnetic field at 25 mK}

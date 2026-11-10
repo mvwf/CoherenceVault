@@ -1,0 +1,41 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: gao2008experimental
+institution: California Institute of Technology
+key_variable: CPW center-strip width (3 to 50 um) against the TLS loss F delta from the low-temperature frequency shift of Nb on sapphire resonators
+curation:
+  source_read: arXiv v2 PDF (sha256 c680b12e, 13 pages), digest via scripts/paperkit.py (Table 1 and text)
+  source_version: arXiv:0802.4457v2
+  tier: B
+  curated_by: Claude (intake important batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: sapphire
+  n_devices: 5
+  labels: [3um, 5um, 10um, 20um, 50um]
+  resonator: {kind: cpw_quarter_wave, feedline_coupling: capacitive, port: hanger, n_per_feedline: 5, length_mm: 5,
+    details: "Each resonator has a 200 um long coupler with a 3 um center strip widened into the body (center strip 3 to 50 um);
+      fr about 6 GHz and design Qc about 5e4", data_location: p3 and p4}
+  notes: Labels are the body center-strip widths. F delta is fitted from the TLS frequency shift between 100 and 800 mK at
+    high readout power (TLS loss saturated) and corrected for the 3 um coupler section (F* delta). Its scaling with width
+    follows the surface-field geometric factors rather than the kinetic inductance fraction, pointing to a TLS layer of a
+    few nm on the metal or gap surfaces. The paper notes the low-power Q of the 3 um resonator should be limited near
+    1/(F delta), about 3e4. Measured in a dilution refrigerator with a HEMT on the 4 K stage.
+  fabrication:
+    data_location: p3
+    substrate: {material: sapphire, details: crystalline}
+    base_film: {material: Nb, thickness_nm: 120}
+measurements:
+- {device: D1, sub_device: 3um, quantity: tan_delta, value: 2.98e-5, unit: '1', statistic: fit_parameter, data_location: Table 1,
+   notes: F delta (TLS filling factor times TLS loss tangent) from the frequency-shift fit for the 3 um resonator (no coupler correction needed); error 0.12e-5.}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value, err], method: table,
+   data_location: Table 1, notes: Coupler-corrected F* delta against center-strip width.,
+   points: [[3um, 2.98e-5, 0.12e-5], [5um, 2.00e-5, 0.07e-5], [10um, 1.10e-5, 0.03e-5], [20um, 0.54e-5, 0.03e-5], [50um, 0.24e-5, 0.02e-5]]}
+pending_figures:
+- {figure: Fig. 2, what: Fractional frequency shift against temperature for the five resonators}
+- {figure: Fig. 3, what: Ratios of F*, kinetic inductance fraction and geometric factors against center-strip width}

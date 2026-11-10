@@ -1,0 +1,46 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: ithier2005decoherence
+institution: CEA-Saclay
+pi_lab: Esteve
+key_variable: NMR-style characterisation of decoherence in a quantronium (T1, Ramsey, echo, detuning pulses) against gate charge and phase away from the optimal point, analysed through noise spectral densities
+curation:
+  source_read: arXiv v1 PDF (sha256 dd8d86aa, 66 pages). The text layer uses unmapped fonts, so the digest was empty;
+    page 1 and figure pages 49, 53, 54 and 60 (figure plus caption) were read as 70 to 80 dpi images. The main text
+    body was not read.
+  source_version: arXiv:cond-mat/0508588v1
+  tier: B
+  curated_by: Claude (intake important batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  n_devices: 1
+  notes: Quantronium (split Cooper pair box with a larger readout junction in the loop, switching readout). Stored as type
+    other because the vocabulary has no charge qubit or quantronium type. Aluminum loop of about 5.6 um2 with 200 nm lines,
+    an 890 x 410 nm island between two 160 x 160 nm junctions, a 1.6 x 0.5 um readout junction and gold quasiparticle
+    traps (Fig. 2b). Ramsey traces show sudden phase and amplitude jumps attributed to strongly coupled charged TLFs.
+    Measured at 20 mK in a dilution refrigerator (Fig. 2a) with 50 Ohm attenuators on the microwave gate line, a
+    divide-by-10 divider on the DC gate, copper powder and microfabricated RC filters, lossy manganin coaxes and shielded
+    manganin twisted pairs.
+  fabrication:
+    data_location: Fig. 2b caption
+    junction: {stack: Al/AlOx/Al, details: Two 160 x 160 nm box junctions and a 1.6 x 0.5 um readout junction; deposition
+        method is in the unread main text.}
+measurements:
+- {device: D1, quantity: T1, value: 0.5, unit: us, statistic: single, data_location: Fig. 6 caption (inset example),
+   conditions: {temperature_mK: 20, flux_Phi0: sweet_spot}, notes: Example exponential fit at the optimal point P0 (Ng = 1/2, delta = 0); the scatter of T1 at P0 in the main panel spans roughly 0.4 to 0.6 us.}
+- {device: D1, quantity: T2R, value: 300, unit: ns, statistic: fit_parameter, data_location: Fig. 7 caption,
+   conditions: {temperature_mK: 20, flux_Phi0: sweet_spot}, notes: Envelope fit of Ramsey fringes at the optimal point with about 50 MHz detuning; successive records are only partly reproducible.}
+- {device: D1, quantity: T2E, value: 600, unit: ns, statistic: single, qualifier: '~', data_location: Fig. 13 caption,
+   conditions: {temperature_mK: 20, flux_Phi0: sweet_spot}, notes: Spin echo at the optimal point; the Ramsey signal of the same run gave about 250 ns (T_phi 450 ns).}
+- {device: D1, quantity: f01, value: 16.41, unit: GHz, statistic: single, data_location: Fig. 6 upper axis,
+   notes: Transition frequency at the optimal point as labelled on the axis at delta = 0.}
+pending_figures:
+- {figure: Fig. 6, what: T1 against phase detuning delta and against gate charge}
+- {figure: Fig. 7, what: Ramsey fringes at the optimal point}
+- {figure: Fig. 13, what: Spin-echo decay at the optimal point}
+- {figure: Figs. on pp. 56-57, what: Ramsey and detuning-pulse decays away from the optimal point (T2 about 30 to 70 ns as labelled)}
+- {figure: Fig. on p. 62, what: Summary of coherence times from linewidth, Ramsey and detuning pulse against working point}

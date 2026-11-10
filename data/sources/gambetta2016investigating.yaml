@@ -1,0 +1,44 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: gambetta2016investigating
+institution: IBM T.J. Watson Research Center
+key_variable: Transmon shunt-capacitor size (five designs, MOD A to E) against qubit Q, compared with simulated SM, SA and MA surface participation
+curation:
+  source_read: arXiv v1 PDF (sha256 75549bb6, 5 pages), digest via scripts/paperkit.py plus pages 1, 3 and 4 text
+  source_version: arXiv:1605.08009v1
+  tier: B
+  curated_by: Claude (intake important batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: si
+  n_devices: 40
+  labels: [MOD_A, MOD_B, MOD_C, MOD_D, MOD_E]
+  qubit: {tunability: fixed_frequency, junction_config: single_junction, readout: planar_resonator, capacitor_geometry: other,
+    readout_resonator: cpw_half_wave, feedline_coupling: capacitive, qubits_per_resonator: 1,
+    details: "MOD A to C have interdigitated shunt capacitors with 1, 5 and 20 um fingers and gaps; MOD D and E have two pads (500 x 60 um2 at 20 um gap and 500 x 120 um2 at 70 um gap); EC about 350 MHz by design", data_location: Sec. II and Figs. 4 to 8}
+  notes: Five designs of identical target EC and very different footprint; each point in Fig. 3 is the mean Q of eight
+    qubits. Four half-wave CPW resonators per chip at 6.75 to 7.5 GHz (Qc 1e4 to 4e4), design couplings g of 8, 20, 45,
+    52 and 53 MHz for MOD A to E, qubits at 4 to 5 GHz, Purcell loss calculated negligible. Simulated participations with
+    a 50 nm trench are in Table I (simulation, not stored). Small (low MOD) designs follow the SA participation, while large
+    designs saturate near Q of 1.5 to 2 million from an unidentified loss. T1 averaged over hours, with fluctuations near 20
+    percent and rarely a factor 2 to 4. Chips back-mounted on a PC board in a light-tight enclosure; output with 3 to 12 GHz
+    isolators and a 4 K HEMT.
+  fabrication:
+    data_location: Sec. III
+    substrate: {material: si, resistivity_kohm_cm: 1, preparation: [other, hf_dip], details: "Huang clean, then a 2 min 100:1 HF dip and 5 min water rinse within 30 min of Nb deposition"}
+    base_film: {material: Nb, deposition: sputter, thickness_nm: 200}
+    patterning: {etch: dry_chlorine, details: Chlorine RIE over-etching about 50 to 100 nm into the silicon}
+    junction: {stack: Al/AlOx/Al, method: dolan, ion_clean: true, details: "PMMA/MMA resist, cold develop and acetone lift-off at room temperature; gentle low-power ion mill before Al contacts Nb"}
+measurements:
+- {device: D1, quantity: T1, value: 50, unit: us, statistic: typical, qualifier: '~', data_location: Abstract,
+   notes: Saturation value for the large-footprint designs, quoted with Q about 1.5 million at 4 to 5 GHz.}
+- {device: D1, quantity: Q, value: 1.5e+6, unit: '1', statistic: typical, qualifier: '~', data_location: Abstract and Sec. III,
+   notes: Saturation of the high MOD designs; Sec. III gives 1.5 to 2 million.}
+- {device: D1, quantity: tan_delta, value: 5.0e-7, unit: '1', statistic: bound, qualifier: '<', data_location: Sec. III,
+   notes: Upper bound on the bulk silicon loss tangent implied by the saturated Q (stated as approximately 5e-7).}
+pending_figures:
+- {figure: Fig. 3, what: Mean measured qubit Q per design (MOD A to E) against inverse simulated SA participation}

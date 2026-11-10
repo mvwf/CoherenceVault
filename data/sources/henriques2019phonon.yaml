@@ -1,0 +1,136 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: henriques2019phonon
+institution: Karlsruhe Institute of Technology
+key_variable: Al phonon-trap filling factor around granular aluminum resonators
+curation:
+  source_read: arXiv PDF v3 (sha256 662e5d9a), main text and supplementary material
+  source_version: arXiv:1908.04257v3
+  tier: B
+  curated_by: Claude (intake labs2 batch 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_stripline
+  architecture: 3D waveguide
+  base_metal: granular Al (GrAl)
+  substrate: c-plane sapphire, 330 um
+  n_devices: 11
+  notes: Eleven 20 nm GrAl strip resonators (resistivity about 5 mOhm cm, Tc about 1.8 K, 2 nH per square) on four
+    15 x 8 mm chips, three per chip (A 600 x 10 um, B 1000 x 40 um, C 420 x 5 um), each chip surrounded by a square
+    lattice of 10 x 10 um, 60 nm Al islands acting as phonon traps with filling factor F of 0 (witness chip), 8.5, 19 and
+    34 percent (spacing 20, 10, 5 um). Resonator B at 34 percent was not found. Labels are Q-Vault's, resonator type
+    plus the paper's chip number 0 to 3 (F = 0, 8.5, 19, 34 percent). Single-photon Qi rises by up to a factor of three
+    with F, 1/f frequency noise drops by about ten, and the quasiparticle burst rate halves. Quasiparticle lifetime after
+    a burst is 0.5 +/- 0.1 s for all resonators. Burst-rate fits give F = 0 rates of 7.7, 5.6 and 2.3 times 1e-2 per s
+    for A, B and C with a phonon relaxation ratio of 0.18 (no quantity for these). Resistivity drifts across the wafer
+    from 6 mOhm cm (chip 0) to 4 mOhm cm (chip 3), which raises f0. Resonant frequencies and Qc are only plotted (Fig.
+    III.2).
+  resonator:
+    kind: stripline
+    feedline_coupling: waveguide_mode
+    port: reflection
+    n_per_feedline: 3
+    details: Strips coupled to the TE10 mode of a copper waveguide, measured in reflection. B couples most strongly
+      (largest dipole, central position).
+    data_location: Fig. 1, main text p. 2, Suppl. Mat. III
+  sub_devices:
+  - {label: A0, attributes: {geometry: 600 x 10 um strip}, notes: no phonon traps (witness chip)}
+  - {label: B0, attributes: {geometry: 1000 x 40 um strip}, notes: no phonon traps (witness chip)}
+  - {label: C0, attributes: {geometry: 420 x 5 um strip}, notes: no phonon traps (witness chip)}
+  - {label: A1, attributes: {geometry: 600 x 10 um strip}, notes: trap filling factor 8.5 percent}
+  - {label: B1, attributes: {geometry: 1000 x 40 um strip}, notes: trap filling factor 8.5 percent}
+  - {label: C1, attributes: {geometry: 420 x 5 um strip}, notes: trap filling factor 8.5 percent}
+  - {label: A2, attributes: {geometry: 600 x 10 um strip}, notes: trap filling factor 19 percent}
+  - {label: B2, attributes: {geometry: 1000 x 40 um strip}, notes: trap filling factor 19 percent}
+  - {label: C2, attributes: {geometry: 420 x 5 um strip}, notes: trap filling factor 19 percent}
+  - {label: A3, attributes: {geometry: 600 x 10 um strip}, notes: trap filling factor 34 percent}
+  - {label: C3, attributes: {geometry: 420 x 5 um strip}, notes: trap filling factor 34 percent}
+  fabrication:
+    data_location: Fig. 1 caption, main text p. 2
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 330
+      details: Double-side polished wafer, 15 x 8 mm chips.
+    base_film:
+      material: granular Al
+      deposition: ebeam_evaporation
+      thickness_nm: 20
+      details: Resistivity about 5 mOhm cm (6 to 4 mOhm cm across the wafer), Tc about 1.8 K. The phonon traps are a
+        second layer of 60 nm Al islands made with the same liftoff process.
+    patterning:
+      lithography: other
+      etch: liftoff
+      details: Optical liftoff lithography for the resonators and, in a second step, the Al islands.
+    packaging:
+      enclosure: Copper waveguide sealed with indium wire, chip glued with silver paste
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Waveguides on copper rods inside cylinders with an outer mu-metal layer and an inner Cu/Al bilayer.
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 8.3e+4
+  unit: '1'
+  statistic: fit_parameter
+  labels: [A0]
+  data_location: Suppl. Mat. II, Fig. 2(b)
+  conditions: {photon_number: 1}
+  notes: Qi,0 of the phonon-trap model (Eq. 1, beta = 9) for type A resonators, the single-photon Qi expected without
+    traps. Fitted over all filling factors, attached to the witness-chip resonator.
+- device: D1
+  quantity: Qi_SP
+  value: 1.9e+4
+  unit: '1'
+  statistic: fit_parameter
+  labels: [B0]
+  data_location: Suppl. Mat. II, Fig. 2(b)
+  conditions: {photon_number: 1}
+  notes: Qi,0 of the phonon-trap model for type B resonators.
+- device: D1
+  quantity: Qi_SP
+  value: 2.0e+4
+  unit: '1'
+  statistic: fit_parameter
+  labels: [C0]
+  data_location: Suppl. Mat. II, Fig. 2(b)
+  conditions: {photon_number: 1}
+  notes: Qi,0 of the phonon-trap model for type C resonators, printed as 2e4.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Dilution refrigerator (model not stated)
+  base_temperature_mK: 15
+  shielding: [mu_metal, ir_shield]
+  data_location: Suppl. Mat. I, Fig. I.1(a), Fig. 1
+  details: Reflection with a VNA through a circulator. Plates drawn at 4 K, 500 mK (taken as still), 100 mK and 15 mK,
+    each part given the plate above it in the drawing. The cold HEMT is drawn between the 500 mK and 100 mK lines, so
+    its stage is not_stated. A +40 dB amplifier follows at room temperature. The reduced schematic of Fig. 1 draws a single 70 dB attenuator, while Fig. I.1 draws 20 dB at room temperature and 60 dB inside the cryostat.
+  lines:
+  - role: input
+    label: input
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 20}
+    - {stage: 4K, part: attenuator, dB: 30}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: circulator}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: hemt, gain_dB: 40, details: drawn between the 500 mK and 100 mK lines}
+pending_figures:
+- {figure: Fig. 2(b), what: Single-photon Qi versus phonon-trap filling factor for resonators A to C}
+- {figure: Fig. 3(b), what: Quasiparticle burst rate versus filling factor for resonators A to C}
+- {figure: Fig. 2(d), what: 1/f noise amplitude and exponent versus filling factor}
+- {figure: Fig. III.2, what: Resonant frequency and Qc of all eleven resonators}
+- {figure: Fig. IV.1, what: Qi versus mean photon number}

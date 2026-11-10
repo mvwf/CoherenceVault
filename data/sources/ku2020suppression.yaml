@@ -1,0 +1,337 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: ku2020suppression
+institution: Syracuse University
+key_variable: Static ZZ cancellation between a capacitively shunted flux qubit and a transmon with opposite anharmonicity
+curation:
+  source_read: arXiv PDF v2 (sha256 cda130ec), main text and Supplementary Material
+  source_version: arXiv:2003.02775v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si, 730 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 5.2855
+  freq_GHz_max: 5.2855
+  n_devices: 1
+  notes: Fixed-frequency transmon on a 4 x 8 mm chip made at IBM, coupled to the CSFQ (D2) through a bus resonator
+    (bus dressed frequency 6.3226 GHz). It is the cross-resonance target. Coherence from Table S.III at the CSFQ sweet
+    spot. Single-qubit RB error per gate 4.2e-4 (Fig. S12a), not stored because the vocabulary has F1Q but no error
+    quantity. Bus to transmon coupling 76.4 MHz and dispersive shift -2.2 MHz (Table S.I, calculated or bus
+    spectroscopy).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: reflection
+    drive_line: through_readout_resonator
+    coupler: bus_resonator
+    details: Bus and readout resonators are half-wave CPW sections ended by pads that form the coupling capacitors.
+      Each qubit has its own readout resonator with one microwave port, measured through a circulator, and qubit and
+      readout pulses are combined onto that port (Fig. S2). Shunt capacitor pads formed with the same Al layer as the
+      CSFQ's.
+    data_location: Main text p. 1, Fig. 1(a), Supplement (Device and measurement setup), Fig. S2, Fig. S3
+  fabrication: &fab
+    data_location: Supplement (Device and measurement setup)
+    facility: IBM T. J. Watson Research Center
+    substrate:
+      material: si
+      thickness_um: 730
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 200
+      details: About 200 nm.
+    patterning:
+      etch: other
+      details: Photolithography and plasma etch, chemistry not stated. Process as in Sheldon et al. 2016 and Hutchings
+        et al. 2017.
+    junction:
+      stack: Al/AlOx/Al
+      method: manhattan
+      lithography: ebeam
+      details: Manhattan-style double-angle shadow evaporation and liftoff. The Al elements of both qubits formed at the
+        same time, oxidation not stated.
+    packaging:
+      enclosure: Circuit board on a copper backing plate with coaxial connectors and a superconducting bobbin coil, not
+        potted, inside a light-tight magnetically shielded can
+      magnetic_shield: true
+      ir_shielding: true
+      details: Cryoperm magnetic shield around the sample and coil, room-temperature mu-metal shield outside (Fig. S2b).
+- id: D2
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si, 730 um
+  junction_stack: Al/AlOx/Al
+  junction_method: Manhattan
+  freq_GHz_min: 5.0511
+  freq_GHz_max: 5.0511
+  n_devices: 1
+  notes: Capacitively shunted flux qubit (three junctions in a 30 x 20 um loop) with positive anharmonicity, the
+    cross-resonance control. Static ZZ with the transmon is 140 kHz at the sweet spot and crosses zero near 0.496 and
+    0.504 Phi0 (detuning 191 MHz). Lowest two-qubit RB error per gate 1.6e-2 at 200 ns and 0.496 or 0.504 Phi0 (main
+    text), and 1.8e-2 at the sweet spot (Fig. S12c). Single-qubit error per gate 7.3e-4 (Fig. S12b). These errors are not
+    stored because no error-per-gate quantity exists. Flux noise amplitude 1.5 uPhi0 at 1 Hz from echo dephasing versus
+    flux slope (Supplement). Bus to CSFQ coupling 111.7 MHz and dispersive shift 5.9 MHz (Table S.I).
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    n_loop_junctions: 3
+    small_junction_ratio: 0.43
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    feedline_coupling: capacitive
+    readout_port: reflection
+    drive_line: through_readout_resonator
+    flux_bias: global_coil
+    coupler: bus_resonator
+    details: Two large junctions and one smaller one (critical current ratio 0.43, Table S.II) in the loop, with shunt
+      capacitor pads in an opening of the ground plane (Fig. S1). Flux from a superconducting bobbin coil, current
+      biased through a 10 kOhm resistor with a pi filter at 3 K and Eccosorb at the mixing chamber.
+    data_location: Supplement (Device and measurement setup), Fig. S1, Fig. S2, Table S.II
+  fabrication: *fab
+measurements:
+- device: D1
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: single
+  data_location: Supplement Table S.III
+  conditions: {freq_GHz: 5.2855}
+  notes: Measured with the CSFQ at its sweet spot.
+- device: D1
+  quantity: T2R
+  value: 25
+  unit: us
+  statistic: single
+  data_location: Supplement Table S.III
+  conditions: {freq_GHz: 5.2855}
+- device: D1
+  quantity: T2E
+  value: 45
+  unit: us
+  statistic: single
+  data_location: Supplement Table S.III
+  conditions: {freq_GHz: 5.2855}
+  notes: The table's T2 next to T2*, taken as Hahn echo because the supplement defines its T2 by a single-echo sequence
+    (Fig. S9, Fig. S11).
+- device: D2
+  quantity: T1
+  value: 18
+  unit: us
+  statistic: single
+  data_location: Supplement Table S.III
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 5.0511}
+- device: D2
+  quantity: T2R
+  value: 13
+  unit: us
+  statistic: single
+  data_location: Supplement Table S.III
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 5.0511}
+- device: D2
+  quantity: T2E
+  value: 18
+  unit: us
+  statistic: single
+  data_location: Supplement Table S.III, Fig. S11(c)
+  conditions: {flux_Phi0: sweet_spot, freq_GHz: 5.0511}
+  notes: Hahn echo with a single echo pulse.
+- device: D1
+  quantity: f01
+  value: 5.2855
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Table S.I
+  notes: Dressed frequency from low-power spectroscopy, bare value 5.2920 GHz calculated.
+- device: D1
+  quantity: anharmonicity
+  value: -326.6
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S.I
+- device: D1
+  quantity: f_readout
+  value: 6.8059
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Table S.I
+  notes: Dressed (low-power) readout frequency, bare 6.8050 GHz at high power.
+- device: D1
+  quantity: g_qr
+  value: 36.2
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S.I
+  notes: Calculated, not measured.
+- device: D1
+  quantity: chi
+  value: 200
+  unit: kHz
+  statistic: reported
+  data_location: Supplement Table S.I
+  notes: Readout dispersive shift from resonator measurements with the transmon in 0 and 1. The paper does not say
+    whether this is the half or full shift, so the convention is unchecked. Printed without sign.
+- device: D1
+  quantity: EJ
+  value: 13.7
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Table S.II
+  notes: Calculated from the measured dressed frequency.
+- device: D1
+  quantity: EC
+  value: 0.286
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Table S.II
+  notes: Calculated from the measured dressed frequency.
+- device: D2
+  quantity: f01
+  value: 5.0511
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Table S.I, Fig. 1(b)
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Dressed frequency from low-power spectroscopy, bare 5.0616 GHz calculated.
+- device: D2
+  quantity: anharmonicity
+  value: 592.7
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S.I
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Positive, from low- and high-power spectroscopy. Fig. 1(b) rounds it to +590 MHz.
+- device: D2
+  quantity: anharmonicity
+  value: 560
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S.IV
+  conditions: {flux_Phi0: 0.504}
+  notes: At the ZZ-free flux point.
+- device: D2
+  quantity: f_readout
+  value: 6.9074
+  unit: GHz
+  statistic: reported
+  data_location: Supplement Table S.I
+  notes: Dressed (low-power) readout frequency, bare 6.9065 GHz.
+- device: D2
+  quantity: g_qr
+  value: 34
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S.I
+  notes: Calculated, not measured.
+- device: D2
+  quantity: chi
+  value: 550
+  unit: kHz
+  statistic: reported
+  data_location: Supplement Table S.I
+  notes: Readout dispersive shift from resonator measurements with the CSFQ in 0 and 1, convention not stated.
+- device: D2
+  quantity: EJ
+  value: 123.1
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplement Table S.II
+  notes: Josephson energy of each larger loop junction, from a fit to spectroscopy versus flux.
+- device: D2
+  quantity: EC
+  value: 0.268
+  unit: GHz
+  statistic: fit_parameter
+  data_location: Supplement Table S.II
+- device: D2
+  quantity: g_qq
+  value: 6.3
+  unit: MHz
+  statistic: fit_parameter
+  data_location: Main text p. 2, Fig. 1(c) inset, Table S.I
+  notes: Zeroth-order exchange coupling J00 between CSFQ and transmon from the anticrossing fit.
+- device: D2
+  quantity: g_qq
+  value: 4.9
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S.IV
+  conditions: {flux_Phi0: 0.504}
+  notes: Two-photon exchange J01 at the ZZ-free point.
+- device: D2
+  quantity: g_qq
+  value: 8.1
+  unit: MHz
+  statistic: reported
+  data_location: Supplement Table S.IV
+  conditions: {flux_Phi0: 0.504}
+  notes: Two-photon exchange J10 at the ZZ-free point.
+- device: D2
+  quantity: zz
+  value: 140
+  unit: kHz
+  statistic: max
+  data_location: Main text p. 2, Fig. 2
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Static ZZ between CSFQ and transmon from the JAZZ protocol, largest at the CSFQ sweet spot and zero near
+    0.496 and 0.504 Phi0.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Dry dilution refrigerator (model not stated)
+  shielding: [cryoperm, mu_metal, light_tight]
+  data_location: Supplement Fig. S2(b) and text
+  details: Base temperature below 10 mK. Wiring drawn for one qubit, the other is identical, so each line has count 2.
+    Readout is in reflection, the circulator at the mixing chamber and the low-pass filter inside the Cryoperm shield
+    are shared by the input and output paths and are listed on both. Stages read from the plate boxes of Fig. S2(b)
+    (800 mK as still, 100 mK as cold plate, below 10 mK as mixing chamber). The flux line has a pi filter at 3 K and an
+    Eccosorb filter at the mixing chamber before the bobbin coil.
+  lines:
+  - role: input
+    label: RF in
+    count: 2
+    parts:
+    - {stage: 50K, part: attenuator, dB: 3}
+    - {stage: 4K, part: attenuator, dB: 10}
+    - {stage: still, part: attenuator, dB: 6}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8, model: K&L DC-8 GHz}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: circulator, details: 4-8 GHz}
+    - {stage: sample, part: lowpass_filter, cutoff_GHz: 8, model: K&L DC-8 GHz}
+  - role: output
+    label: RF out
+    count: 2
+    parts:
+    - {stage: sample, part: lowpass_filter, cutoff_GHz: 8, model: K&L DC-8 GHz}
+    - {stage: mxc, part: circulator, details: 4-8 GHz}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8, model: K&L DC-8 GHz}
+    - {stage: mxc, part: switch, model: 6-channel radial MW switch}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8, model: K&L DC-8 GHz}
+    - {stage: mxc, part: isolator, count: 2, details: 4-8 GHz}
+    - {stage: 4K, part: hemt, model: Low Noise Factory 4-8 GHz}
+  - role: flux
+    label: flux bias
+    parts:
+    - {stage: 4K, part: lowpass_filter, details: pi filter}
+    - {stage: mxc, part: ir_filter, details: Eccosorb}
+pending_figures:
+- {figure: Fig. 2, what: Static ZZ versus CSFQ flux (JAZZ) with theory}
+- {figure: Fig. 4, what: Two-qubit RB error per gate versus flux for four gate lengths}
+- {figure: Fig. 3, what: Echoed cross-resonance rate versus drive amplitude at four flux points}
+- {figure: Fig. S11, what: "CSFQ T1, T2 Ramsey and T2 echo versus flux"}
+- {figure: Fig. S9(b), what: CSFQ pure dephasing rate versus flux slope}
+- {figure: Fig. S13, what: Transmon single-qubit RB and simultaneous RB error versus CSFQ flux}

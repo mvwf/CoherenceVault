@@ -1,0 +1,247 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: grunhaupt2018loss
+institution: Karlsruhe Institute of Technology
+key_variable: Loss and quasiparticle dynamics in high kinetic inductance granular aluminum resonators
+curation:
+  source_read: arXiv PDF v2 (sha256 ecae03f0), main text and supplementary material. The arXiv v2 title is
+    "Quasiparticle dynamics in granular aluminum close to the superconductor to insulator transition".
+  source_version: arXiv:1802.01858v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_stripline
+  architecture: 3D waveguide
+  base_metal: granular Al (GrAl)
+  substrate: c-plane sapphire
+  freq_GHz_min: 6.025
+  freq_GHz_max: 7.006
+  n_devices: 3
+  notes: Three 20 nm GrAl strip resonators (A 400 x 5.4 um, B 1000 x 40 um, C 600 x 10 um) on one sapphire chip in a
+    copper waveguide, film resistivity 4e3 uOhm cm (about a third of the superconductor to insulator transition), sheet
+    resistance 2 kOhm, kinetic inductance 2 nH per square from FEM, Tc 2.1 K. Fits of frequency versus temperature give
+    alpha = 1 and a gap of 288 +/- 4 ueV (282 +/- 4 ueV with alpha 0.92 +/- 0.06 free). Losses are attributed to
+    non-equilibrium quasiparticles. Quasiparticle bursts arrive every 19 s on average (Fig. S2 fit) and the steady-state
+    relaxation time is about 0.6 s at 300 photons and 1 to 7 s near one photon (Fig. 3c, 4a), with no quantity for
+    either. Resonator C shows a peak-to-dip change and has no Qi fit. Samples were stored in air two and four weeks
+    between the three cooldowns.
+  resonator:
+    kind: stripline
+    feedline_coupling: waveguide_mode
+    port: reflection
+    n_per_feedline: 3
+    details: Strips act as dipoles coupled to a copper 3D waveguide, the length setting Qc from 4e3 to 6e4. Fig. 2(c)
+      labels them microstrip.
+    data_location: Fig. 1, Table I, main text p. 2
+  sub_devices:
+  - {label: A, attributes: {geometry: 400 x 5.4 um strip, film_thickness_nm: 20}}
+  - {label: B, attributes: {geometry: 1000 x 40 um strip, film_thickness_nm: 20}}
+  - {label: C, attributes: {geometry: 600 x 10 um strip, film_thickness_nm: 20}}
+  fabrication:
+    data_location: Fig. 1 caption, main text p. 2, Acknowledgments
+    facility: KIT Nanostructure Service Laboratory (acknowledged)
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      details: 10 x 15 mm chip.
+    base_film:
+      material: granular Al
+      deposition: other
+      thickness_nm: 20
+      details: Pure Al deposited in an oxygen atmosphere near 1e-5 mbar, giving about 3 nm Al grains in an AlOx matrix,
+        resistivity 4e3 uOhm cm. Evaporation source not stated.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: E-beam liftoff on a PMMA/MMA bilayer.
+    packaging:
+      enclosure: Copper 3D waveguide sample holder
+      enclosure_material: cu
+      magnetic_shield: true
+      ir_shielding: true
+      details: Two waveguides in a closed copper/aluminum barrel inside a mu-metal shield (Fig. S1c).
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: granular Al (GrAl)
+  substrate: sapphire (not restated for these samples)
+  freq_GHz_min: 2.167
+  freq_GHz_max: 8.186
+  n_devices: 45
+  notes: Control samples for the participation-ratio study (Table S1), three quarter-wave GrAl CPW resonators with GrAl
+    ground planes (pMS 16.6e-3, 2.9e-3 and 1.3e-3) and two sets of 21 lumped-element GrAl resonators with interdigitated
+    capacitors and Al ground planes (pMS 1.0e-3, resistivity 3e3 and 0.9e3 uOhm cm), all 20 nm. Their single-photon Qi
+    appear only in Fig. 2(c). The CPW samples with pMS above 1e-3 follow a surface loss tangent of 2.4e-3, and the Al
+    ground plane raises Qi by a factor of two, which the authors link to phonon trapping. The figure legend also draws a
+    4.0e-2 loss tangent line, the value that would be needed if dielectric loss limited resonators A to C.
+  resonator:
+    kind: other
+    details: Mix of quarter-wave CPW (gap/strip 1.2/2.0, 4.8/8.0, 9.6/16.0 um) and lumped interdigitated-capacitor
+      resonators (12 um gap and strip). The device type is resonator_cpw although 42 of the 45 are lumped.
+    data_location: Supplement Table S1
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 1.0e+5
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Abstract, main text p. 3, Fig. 2(b)
+  conditions: {photon_number: 1}
+  notes: Stated as of order 1e5 near one photon. The summary says above 1e5.
+- device: D1
+  quantity: Qi_SP
+  value: 1.4e+5
+  unit: '1'
+  statistic: fit_parameter
+  labels: [A]
+  data_location: Fig. 4(b) inset
+  notes: Residual quality factor Q0 of the quasiparticle model of Eq. (1), which equals Qi at photon numbers well below
+    one. Other fit values are gamma 0.8, beta 6.4e-6, residual rate 0.4 1/s and Gamma0 3e-3 1/s.
+- device: D1
+  quantity: Qi_SP
+  value: 1.3e+5
+  unit: '1'
+  statistic: fit_parameter
+  labels: [B]
+  data_location: Fig. 4(b) inset
+  notes: Residual Q0 of Eq. (1) for resonator B, with gamma 0.4 and beta 3.6e-6.
+- device: D1
+  quantity: Qi
+  value: 6.0e+5
+  unit: '1'
+  statistic: max
+  labels: [A]
+  data_location: Main text p. 3, Fig. 2(b)
+  conditions: {photon_number: 100}
+  notes: Resonator A rises fourfold between one and 100 photons, reaching this value before it bifurcates. The photon
+    number is the stated upper end, not a precise operating point.
+- device: D1
+  quantity: x_qp
+  value: 5.0e-6
+  unit: '1'
+  statistic: reported
+  data_location: Main text p. 3, Fig. 2(c)
+  notes: Residual excess quasiparticle density that would explain the single-photon Qi near 1e5.
+- device: D2
+  quantity: tan_delta
+  value: 2.4e-3
+  unit: '1'
+  statistic: fit_parameter
+  data_location: Fig. 2(c) caption and legend
+  notes: Surface (metal-substrate) dielectric loss tangent limiting the GrAl CPW resonators with pMS above 1e-3.
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  columns: [label, value]
+  points:
+  - [A, 6.0e+4]
+  - [B, 4.0e+3]
+  - [C, 1.0e+4]
+  method: table
+  data_location: Table I
+  notes: Printed in units of 1e3.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 7.006]
+  - [B, 6.032]
+  - [C, 6.330]
+  method: table
+  data_location: Table I
+  notes: Cooldown run 1 (wet dilution refrigerator).
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 6.999]
+  - [B, 6.027]
+  - [C, 6.322]
+  method: table
+  data_location: Table I
+  notes: Cooldown run 2, after two weeks in air.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points:
+  - [A, 6.994]
+  - [B, 6.025]
+  - [C, 6.287]
+  method: table
+  data_location: Table I
+  notes: Cooldown run 3, after a further four weeks in air.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Commercial dilution refrigerator with a liquid helium bath (run 1)
+  base_temperature_mK: 25
+  shielding: [mu_metal, ir_shield]
+  data_location: Supplement Fig. S1(a) and text
+  details: Reflection with a VNA. The text gives 70 dB input attenuation in total and low-pass filtering above 8.2 GHz.
+    Parts drawn between the 1.6 K and 25 mK lines are put at stage not_stated, the 30 dB attenuator and HEMT at the
+    1.6 K line also at not_stated because no vocabulary stage is 1.6 K. Two circulators drawn at the mixing chamber.
+  lines:
+  - role: input
+    label: input
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: not_stated, part: attenuator, dB: 30, details: at the 1.6 K plate}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator}
+    - {stage: sample, part: lowpass_filter, cutoff_GHz: 8.2, details: shared with the output path}
+  - role: output
+    label: output
+    parts:
+    - {stage: sample, part: lowpass_filter, cutoff_GHz: 8.2, details: shared with the input path}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: circulator}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: hemt, gain_dB: 43, details: at the 1.6 K plate}
+- id: W2
+  devices: [D1]
+  fridge: Commercial dry dilution refrigerator (runs 2 and 3)
+  base_temperature_mK: 25
+  shielding: [mu_metal, ir_shield]
+  data_location: Supplement Fig. S1(b) and text
+  details: Plates drawn at 4 K, 700 mK (taken as still) and 25 mK (mixing chamber). The second element after the
+    output circulator is drawn as an isolator symbol.
+  lines:
+  - role: input
+    label: input
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: 4K, part: attenuator, dB: 30}
+    - {stage: still, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 8.2}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: 4K, part: hemt, gain_dB: 40}
+pending_figures:
+- {figure: Fig. 2(b), what: Qi versus mean photon number for resonators A and B with quasiparticle model fits}
+- {figure: Fig. 2(c), what: Single-photon Qi versus metal-substrate participation for GrAl striplines and CPW controls}
+- {figure: Fig. 4(a), what: Steady-state quasiparticle relaxation time versus photon number for A to C}
+- {figure: Fig. 2(a), what: Relative frequency shift versus temperature for A to C}

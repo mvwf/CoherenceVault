@@ -1,0 +1,128 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: valenti2018interplay
+institution: Karlsruhe Institute of Technology
+key_variable: Granular aluminum lumped-element MKIDs across film sheet resistance (kinetic inductance fraction)
+curation:
+  source_read: arXiv PDF v2 (sha256 76cc22c1), full text with Appendices A to G
+  source_version: arXiv:1810.12341v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 9)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: granular Al (GrAl) resonators, Al feedline and ground
+  substrate: sapphire
+  n_devices: 132
+  notes: Six 2 x 2 cm chips (samples A to F) of 22 lumped-element GrAl resonators each, coupled to an Al CPW feedline
+    and measured in transmission. Samples differ in GrAl sheet resistance, 20, 40, 80, 110, 450 and 800 Ohm per square
+    (resistivity 40 to 1600 uOhm cm), which sets the kinetic inductance fraction. Fits of frequency versus temperature
+    (Fig. 3c legend) give alpha 0.90, 0.95, 0.97, 0.98, 1.00, 1.00 and gaps 306, 320, 339, 344, 347, 337 ueV for A to F,
+    kept here because no quantity covers them. The paper's main results (responsivity, noise spectral density, NEP,
+    quasiparticle shift per absorbed power of about 1.2e-4 per pW, minimum NEP near 200 uOhm cm) are detector figures
+    without a vocabulary quantity and appear only in figures. Single-photon Qi is of order 1e5.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: capacitive
+    port: hanger
+    lumped_capacitor: interdigitated
+    lumped_inductor: other
+    n_per_feedline: 22
+    details: Hilbert-curve meander inductors (third degree, 2 um wide, for A to D, second degree, 12 um wide, for E and
+      F) with interdigitated capacitors whose finger length spreads the frequencies. The capacitor also provides the
+      coupling capacitance to the Al CPW feedline. Chips sit in an aluminum holder with a backside aperture for mm-wave
+      illumination.
+    data_location: Fig. 1, Sec. III, Appendix A, Appendix F (Fig. F.1)
+  sub_devices:
+  - {label: A, attributes: {geometry: Hilbert 3 inductor, film_thickness_nm: 20}, notes: 20 Ohm per square}
+  - {label: B, attributes: {geometry: Hilbert 3 inductor, film_thickness_nm: 20}, notes: 40 Ohm per square}
+  - {label: C, attributes: {geometry: Hilbert 3 inductor, film_thickness_nm: 20}, notes: 80 Ohm per square}
+  - {label: D, attributes: {geometry: Hilbert 3 inductor, film_thickness_nm: 20}, notes: 110 Ohm per square}
+  - {label: E, attributes: {geometry: Hilbert 2 inductor, film_thickness_nm: 20}, notes: 450 Ohm per square}
+  - {label: F, attributes: {geometry: Hilbert 2 inductor, film_thickness_nm: 20}, notes: 800 Ohm per square}
+  fabrication:
+    data_location: Fig. 1 caption, Sec. III, Acknowledgments
+    facility: KIT Nanostructure Service Laboratory (acknowledged)
+    substrate:
+      material: sapphire
+      details: 2 x 2 cm chips.
+    base_film:
+      material: granular Al
+      deposition: other
+      thickness_nm: 20
+      details: GrAl resonators 20 nm thick, sheet resistance per sample in the sub-device notes. The CPW feedline and
+        ground plane are 50 nm Al from a second layer. Deposition method not stated beyond GrAl being Al grains in an
+        oxide matrix.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: GrAl by e-beam liftoff, then the Al feedline and ground plane by optical liftoff.
+    packaging:
+      enclosure: Aluminum sample holder with a solid aluminum lid and a backside aperture, PCB with coaxial connectors
+      enclosure_material: al
+      wirebonded: true
+      ir_shielding: true
+      magnetic_shield: true
+      details: In the dark cryostat the aperture is covered with aluminum tape and the holder sits in successive infrared
+        and magnetic shields.
+measurements:
+- device: D1
+  quantity: Qi_SP
+  value: 1.7e+5
+  unit: '1'
+  statistic: single
+  labels: [A]
+  data_location: Fig. 3(a)
+  conditions: {photon_number: 1, freq_GHz: 4.59}
+  notes: Circle fit of one sample A resonator near one photon in the dark cryostat, printed as 170e3, with Qc 65e3.
+    The text calls Qi of order 1e5 in the single-photon regime.
+- device: D1
+  quantity: Qc
+  value: 6.5e+4
+  unit: '1'
+  statistic: single
+  labels: [A]
+  data_location: Fig. 3(a)
+  conditions: {freq_GHz: 4.59}
+- device: D1
+  quantity: Qi_SP
+  value: 1.0e+5
+  unit: '1'
+  statistic: typical
+  qualifier: '~'
+  data_location: Sec. III
+  conditions: {photon_number: 1}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Dilution refrigerator, the "dark" cryostat (model not stated)
+  base_temperature_mK: 25
+  shielding: [ir_shield, magnetic_shield]
+  data_location: Appendix G, Fig. G.1, Sec. III
+  details: Transmission with a VNA. Typical total input attenuation about 90 dB including room-temperature and cryogenic
+    attenuators. Plates drawn at 4 K, 500 mK (taken as still) and 25 mK, each part given the plate above it in the
+    drawing. The output runs on a superconducting line to the HEMT, followed by +40 dB at room temperature. The NEP was
+    measured in a second, optical cryostat at about 150 mK with an optical opening, not drawn.
+  lines:
+  - role: input
+    label: input
+    stated_attenuation_dB: 90
+    parts:
+    - {stage: room_temperature, part: attenuator}
+    - {stage: 4K, part: attenuator, dB: 30}
+    - {stage: still, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    label: output
+    parts:
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: 4K, part: hemt, gain_dB: 40}
+pending_figures:
+- {figure: Fig. 3(b), what: Qi versus mean photon number up to bifurcation for samples A to F}
+- {figure: Fig. 4(a), what: Measured kinetic inductance fraction and maximum photon number versus Rn/Tc}
+- {figure: Fig. 5, what: "Responsivity, quasiparticle shift, noise spectral density, NEP and gap versus resistivity"}
+- {figure: Fig. 3(c), what: Relative frequency shift versus temperature for samples A to F}

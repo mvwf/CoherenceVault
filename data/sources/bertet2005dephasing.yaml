@@ -1,0 +1,54 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: bertet2005dephasing
+institution: Delft University of Technology (with IBM T.J. Watson Research Center, University of Basel and NTT Basic Research Laboratories)
+key_variable: Qubit flux detuning and SQUID bias current, dephasing by thermal photon noise in the readout SQUID plasma mode
+curation:
+  source_read: arXiv v1 PDF (sha256 1c65097a, 5 pages), digest via scripts/paperkit.py plus a full-text grep and page 3 to 4 text
+  source_version: arXiv:cond-mat/0512428v1
+  tier: B
+  curated_by: Claude (intake important3 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  n_devices: 1
+  qubit: {tunability: flux_tunable, junction_config: multi_junction, readout: other, n_loop_junctions: 4, data_location: p1 and Fig. 1 caption,
+    details: Micron sized aluminum loop with four junctions (a fourth added to restore coupling symmetry) inductively coupled
+      to a switching DC SQUID detector (mutual inductance 6.5 pH from the fit) with an on-chip microwave antenna.}
+  fabrication:
+    data_location: p1
+    base_film: {material: Al}
+    junction: {stack: Al/AlOx/Al, method: other, deposition: ebeam_evaporation, details: electron beam lithography and shadow evaporation}
+  notes: Doubly optimal point reached by shifting the qubit bias with the measurement pulse. Spectroscopy fit gives the gap
+    Delta 5.5 GHz and persistent current Ip 240 nA (no vocabulary quantity). The qubit line is split into two peaks,
+    attributed to one strongly coupled fluctuator, and the gap drifted in time. Echo times well away from the decoupling
+    bias current are about 100 ns. The authors model the dephasing as thermal photon number fluctuations of the SQUID
+    plasma mode, using an assumed oscillator temperature of 70 mK and Q of 150 (not stored). Base temperature 30 mK.
+- id: D2
+  type: other
+  architecture: 2D
+  n_devices: 1
+  notes: Readout DC SQUID plasma mode (shunt capacitance 7.5 +/- 2 pF, inductance 100 +/- 20 pH) acting as a harmonic
+    oscillator coupled to D1. The SQUID junctions are about 4 percent asymmetric, so the qubit decouples from the
+    oscillator at a bias current of 180 +/- 20 nA. Its quality factor is set by the external impedances, which include on-chip
+    8 kOhm gold resistors and cold low pass filters.
+measurements:
+- {device: D1, quantity: T1, value: 4, unit: us, statistic: single, data_location: p3 and Fig. 3c caption, conditions: {temperature_mK: 30, flux_Phi0: sweet_spot},
+   notes: "At the optimal point with the SQUID at the decoupling bias current."}
+- {device: D1, quantity: T2E, value: 3.9, unit: us, statistic: single, data_location: p3, conditions: {temperature_mK: 30, flux_Phi0: sweet_spot},
+   notes: "Exponential fit of the echo amplitude at the optimal point and decoupling bias current, error 0.1 us. Abstract rounds to 4 us."}
+- {device: D1, quantity: T2E, value: 100, unit: ns, statistic: min, qualifier: '~', data_location: Abstract, conditions: {temperature_mK: 30},
+   notes: "Echo time before tuning the qubit and SQUID bias to suppress photon noise."}
+- {device: D1, quantity: T2, value: 50, unit: ns, statistic: min, data_location: p3, conditions: {temperature_mK: 30, flux_Phi0: sweet_spot},
+   notes: "Effective dephasing time t2 defined from the widths of the two Lorentzian line peaks, varied over time at the optimal point."}
+- {device: D1, quantity: T2, value: 200, unit: ns, statistic: max, data_location: p3, conditions: {temperature_mK: 30, flux_Phi0: sweet_spot},
+   notes: "Upper end of the spectroscopic t2 range at the optimal point."}
+- {device: D1, quantity: f01, value: 5.5, unit: GHz, statistic: fit_parameter, data_location: p2, conditions: {flux_Phi0: sweet_spot}, notes: "Gap Delta from the spectroscopy fit, drifts in time."}
+- {device: D2, quantity: f_res, value: 3.17, unit: GHz, statistic: max, data_location: p3, notes: "Maximum SQUID plasma frequency."}
+- {device: D2, quantity: Ql, value: 120, unit: '1', statistic: single, data_location: p3, notes: "Oscillator quality factor estimated from the plasma resonance peak width, error 30."}
+pending_figures:
+- {figure: Fig. 3, what: "Split qubit line shape, Rabi oscillations, T1 decay and echo curves at the optimal point"}
+- {figure: Fig. 4, what: "T1 against SQUID bias current, and Techo and t2 against flux detuning for two bias currents with the photon noise model"}

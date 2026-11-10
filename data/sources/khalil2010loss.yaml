@@ -1,0 +1,64 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: khalil2010loss
+institution: Laboratory for Physical Sciences and University of Maryland, College Park
+key_variable: Resonator geometry (quasi-lumped, coplanar strip, two hybrids) and drive power, internal loss of Al on sapphire
+curation:
+  source_read: arXiv v2 PDF (sha256 b04eb5fc, 5 pages), digest via scripts/paperkit.py plus greps and pdftotext of p1 and p4
+  source_version: arXiv:1008.2929v2
+  tier: B
+  curated_by: Claude (intake important3 batch 4)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: c-plane sapphire
+  n_devices: 4
+  notes: Four single-layer geometries inductively coupled to a CPW feedline, measured on two chips and two wafers. QL is a
+    quasi-lumped meander inductor (about 2 nH) with an interdigital capacitor (about 0.3 pF) at 5.46 GHz; CPS is a 4.5 mm
+    shorted quarter-wave coplanar strip at 6.44 GHz; the hybrids QLL-CPS (5.76 GHz) and QLC-CPS (6.01 GHz) mix the two.
+    Loss falls slowly with power, roughly as 1/V^0.1 to 1/V^0.2 at high power, and is flat between 30 and 200 mK. All four
+    stay within a factor of 2 of one another; ranking changes from wafer to wafer.
+  resonator:
+    kind: other
+    feedline_coupling: inductive
+    port: hanger
+    details: Quasi-lumped, coplanar strip quarter-wave and two hybrid geometries, all inductively coupled to a CPW.
+    data_location: Sec. II, Fig. 1 and 2
+  sub_devices:
+  - {label: QL, attributes: {resonator_kind: lumped_lc, mode_freq_GHz: 5.46}}
+  - {label: CPS, attributes: {resonator_kind: other, mode_freq_GHz: 6.44, geometry: shorted quarter-wave coplanar strip 4.5 mm}}
+  - {label: QLL-CPS, attributes: {resonator_kind: other, mode_freq_GHz: 5.76, geometry: quasi-lumped inductor with coplanar strip}}
+  - {label: QLC-CPS, attributes: {resonator_kind: other, mode_freq_GHz: 6.01, geometry: quasi-lumped capacitor with coplanar strip}}
+  fabrication:
+    data_location: Sec. II
+    substrate: {material: sapphire, orientation: c-plane}
+    base_film: {material: Al, deposition: sputter, thickness_nm: 100}
+measurements:
+- {device: D1, quantity: Qi_SP, value: 2.0e+5, unit: '1', statistic: best, labels: [CPS], data_location: Sec. V, conditions: {temperature_mK: 30,
+    photon_number: 1}}
+- {device: D1, quantity: Qi_HP, value: 1.1e+6, unit: '1', statistic: best, labels: [CPS], data_location: Sec. V, conditions: {temperature_mK: 30,
+    photon_number: 1.0e+6}}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 30
+  data_location: Sec. III
+  lines:
+  - role: input
+    label: Input
+    stated_attenuation_dB: 40
+    parts:
+    - {stage: still, part: attenuator, dB: 20, details: Stated as the 1 K stage}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: circulator, details: 18 dB isolation}
+    - {stage: still, part: circulator, details: '18 dB isolation, stated as the 1 K stage'}
+    - {stage: 4K, part: hemt, details: Caltech low-noise HEMT}
+pending_figures:
+- {figure: Fig. 4, what: 1/Qi against resonator voltage for CPS and QLL-CPS on two chips (raster)}
+- {figure: Fig. 5, what: 1/Qi against resonator voltage for all four resonators on two chips and two wafers}

@@ -1,0 +1,38 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: jurcevic2020demonstration
+institution: IBM Quantum, IBM T. J. Watson Research Center and IBM Research Tokyo
+key_variable: Compiler, dynamical decoupling, direct CX and readout improvements reaching quantum volume 64 on a 27-qubit processor
+curation:
+  source_read: arXiv v2 PDF (sha256 6e311785, 7 pages), digest via scripts/paperkit.py plus one paperkit grep
+  source_version: arXiv:2008.08571v2
+  tier: B
+  curated_by: Claude (intake important3 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: flip-chip
+  n_devices: 27
+  notes: ibmq montreal, a 27-qubit IBM Quantum Falcon processor in a heavy-hex lattice. Fixed-frequency transmons near
+    5 GHz with cross-resonance two-qubit gates. Qubit die bump-bonded to an interposer die that carries signal delivery
+    and readout. Materials and fabrication are not described. Averages from Sec. II also give error per single-qubit gate
+    3.8e-4 and error per two-qubit gate 6.4e-3 (randomized benchmarking errors, not stored as fidelities). Per-qubit
+    values are printed on the raster Fig. 1b. The paper reaches QV64 with heavy output probability 0.701.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    coupler: direct_capacitive
+    details: Cross-resonance gates with target rotary pulse; native gates CX, SX and phase.
+    data_location: Sec. II, Fig. 1
+measurements:
+- {device: D1, quantity: T1, value: 113, unit: us, statistic: mean, data_location: Sec. II (p2)}
+- {device: D1, quantity: T2, value: 122, unit: us, statistic: mean, data_location: Sec. II (p2),
+   notes: T2 type (echo or Ramsey) not stated.}
+- {device: D1, quantity: readout_error, value: 0.60, unit: percent, statistic: mean, data_location: Sec. II (p2),
+   notes: Printed as single-qubit readout assignment error 6.0e-3.}
+- {device: D1, quantity: f01, value: 5, unit: GHz, statistic: typical, qualifier: '~', data_location: Sec. II (p2)}
+pending_figures:
+- {figure: Fig. 1b, what: 'Per-qubit T1, T2, single-qubit gate error and readout error on the device map (raster)'}
+- {figure: Fig. 7b, what: Error per gate against gate width for ECR and direct CX (raster)}

@@ -1,0 +1,90 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: riste2014detecting
+institution: QuTech and Kavli Institute of Nanoscience, Delft University of Technology
+key_variable: Five-transmon processor with two bus resonators running repeated stabilizer (parity) measurements for bit-flip error detection
+curation:
+  source_read: arXiv v1 PDF (sha256 27bc9c97, 12 pages), digest via scripts/paperkit.py (Extended Data Table 1 p7, Methods p5)
+  source_version: arXiv:1411.5542v1
+  tier: B
+  curated_by: Claude (intake important3 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: c-plane sapphire
+  n_devices: 5
+  labels: [Dt, Dm, Db, At, Ab]
+  notes: Three data transmons and two ancilla transmons, each with its own readout resonator on a common feedline. Data
+    qubits couple to ancillas through the bus resonators Bt and Bb (device D2). Ancilla readout uses a JPA. Readout
+    linewidths are printed as kappa/pi (1.7, 2.1, 1.5, 0.9, 0.9 MHz) and are not stored as kappa. Average assignment
+    fidelities 89, 82, 95, 94 and 95 percent.
+  qubit:
+    tunability: flux_tunable
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    qubits_per_resonator: 1
+    coupler: bus_resonator
+    flux_bias: on_chip_line
+    data_location: Methods p5, Extended Data Table 1, Fig. 1a
+  fabrication:
+    data_location: Methods p5
+    substrate: {material: sapphire, orientation: c-plane}
+    base_film: {material: NbTiN, deposition: sputter, thickness_nm: 80, details: 'Reactive sputtering in 5 percent N2 in Ar
+        at 3 mTorr, Tc 15.5 K, normal-state resistivity 110 uOhm cm.'}
+    junction: {stack: Al/AlOx/Al, deposition: ebeam_evaporation, details: 'PMGI/PMMA e-beam resist, double-angle shadow
+        evaporation; the interdigitated shunt capacitors are made in the same step.'}
+    post_treatment:
+      details: Air bridges of Ti (5 nm) and Al (450 nm) over a reflowed 6 um PMGI layer, then dicing to 2 mm x 7 mm and
+        cleaning in NMP at 88 C for 30 min.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: c-plane sapphire
+  n_devices: 2
+  labels: [Bt, Bb]
+  notes: Two bus resonators on the same chip as D1, characterized like qubits (T1 and T2*) in Extended Data Table 1.
+  resonator: {kind: cpw_unspecified, data_location: Extended Data Table 1}
+measurements:
+- {device: D2, quantity: f_res, value: 4.80, unit: GHz, statistic: single, labels: [Bt], data_location: Extended Data Table 1}
+- {device: D2, quantity: f_res, value: 5.52, unit: GHz, statistic: single, labels: [Bb], data_location: Extended Data Table 1}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: table, data_location: Extended Data Table 1,
+   points: [[Dt, 7], [Dm, 13], [Db, 6], [At, 9], [Ab, 10]]}
+- {id: S2, device: D1, kind: per_device, quantity: T2R, unit: us, columns: [label, value], method: table, data_location: Extended Data Table 1,
+   notes: Printed as T2*., points: [[Dt, 3], [Dm, 2], [Db, 4], [At, 3], [Ab, 0.7]]}
+- {id: S3, device: D1, kind: per_device, quantity: T2E, unit: us, columns: [label, value], method: table, data_location: Extended Data Table 1,
+   points: [[Dt, 7], [Dm, 13], [Db, 5], [At, 4], [Ab, 3]]}
+- {id: S4, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table, data_location: Extended Data Table 1,
+   notes: 'Operating-point frequencies (maximum f01 is 5.755, 6.181, 6.788, 6.002, 6.452 GHz).', points: [[Dt, 5.755], [Dm, 6.065], [Db, 6.748], [At, 5.985], [Ab, 6.452]]}
+- {id: S5, device: D1, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], method: table, data_location: Extended Data Table 1,
+   points: [[Dt, 7.599], [Dm, 7.787], [Db, 7.998], [At, 7.095], [Ab, 7.086]]}
+- {id: S6, device: D1, kind: per_device, quantity: two_chi, unit: MHz, columns: [label, value], method: table, data_location: Extended Data Table 1,
+   notes: Printed as chi/pi., points: [[Dt, -0.6], [Dm, -0.3], [Db, -1.0], [At, -1.6], [Ab, -2.0]]}
+- {id: S7, device: D2, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: table, data_location: Extended Data Table 1,
+   points: [[Bt, 7], [Bb, 6]]}
+- {id: S8, device: D2, kind: per_device, quantity: T2R, unit: us, columns: [label, value], method: table, data_location: Extended Data Table 1,
+   notes: Printed as T2*., points: [[Bt, 13], [Bb, 11]]}
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 15
+  data_location: Methods p5, wiring schematic p12
+  details: Chip on the mixing chamber plate at 15 to 20 mK. Flux lines are broadband attenuated and limited to 1 GHz with
+    reactive and absorptive low-pass filters. Ancilla readout through a JPA covering both ancilla readout frequencies.
+  lines:
+  - role: flux
+    label: Flux bias
+    parts:
+    - {stage: not_stated, part: attenuator}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 1, details: Reactive and absorptive low-pass filters}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: not_stated, part: jpa}
+pending_figures:
+- {figure: Extended Data wiring figure p12, what: Wiring and room-temperature electronics schematic (raster)}

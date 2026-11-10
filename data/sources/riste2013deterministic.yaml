@@ -1,0 +1,78 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: riste2013deterministic
+institution: Kavli Institute of Nanoscience, Delft University of Technology, and JILA (NIST and University of Colorado)
+key_variable: Two-qubit parity measurement through a shared 3D cavity with matched dispersive shifts, plus feedback for deterministic entanglement
+curation:
+  source_read: arXiv v1 PDF (sha256 d3a7ff96, 14 pages), digest via scripts/paperkit.py plus Methods (p4), Fig. S2 caption
+    and 90 dpi crop, two paperkit greps
+  source_version: arXiv:1306.4002v1
+  tier: B
+  curated_by: Claude (intake important3 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  n_devices: 2
+  labels: [QA, QB]
+  notes: Two transmons in one 3D copper cavity (fundamental 6.55 GHz), QA a fixed single-junction transmon below the cavity
+    and QB a SQUID transmon above it, tuned so the two dispersive shifts nearly match for parity readout. Pure dephasing
+    times stated as 11 us (QA) and 8 us (QB) are not stored because the vocabulary has rates only. Minimum QB-cavity
+    splitting 167 MHz. QB dephasing follows 1/f flux noise with amplitude 1.9e-5 Phi0. Results are concurrence 77 percent
+    postselected and 66 percent Bell-state fidelity deterministic. Materials and fabrication are not described.
+  qubit:
+    tunability: mixed
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    readout_port: inline_transmission
+    drive_line: cavity_port
+    flux_bias: global_coil
+    qubits_per_resonator: 2
+    details: QA single junction, QB double junction (SQUID) tuned by an external coil. Readout and drive pulses share one
+      input line into the cavity; output coupling about 8 times the input coupling (room-temperature estimate).
+    data_location: Fig. 1a, Fig. S1, Methods
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Leiden Cryogenics CF-650 dilution refrigerator
+  base_temperature_mK: 15
+  data_location: Fig. S2 and caption
+  details: Stage placement read from the Fig. S2 schematic. Flux coils for the qubit and the JPA are driven from bias DACs.
+  lines:
+  - role: input
+    label: Readout and qubit drives
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20, model: XMA 2082-6418, details: Drawn at the 3 K stage}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, details: Terminated in 50 Ohm}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: pump
+    label: JPA pump
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 45}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: directional_coupler, dB: 20, model: Krytar 104020020}
+  - role: output
+    parts:
+    - {stage: mxc, part: circulator, count: 3, model: PAMTECH CTH0408KCS}
+    - {stage: mxc, part: jpa, details: Reflection JPA with its own flux coil}
+    - {stage: 4K, part: hemt, gain_dB: 30, model: Caltech Cryo1-12, details: At the 3 K stage}
+    - {stage: room_temperature, part: amplifier, count: 2, gain_dB: 30, model: Miteq AFS3-04000800-10-ULN}
+measurements:
+- {device: D1, quantity: T1, value: 22, unit: us, statistic: single, labels: [QA], data_location: Methods (p4), conditions: {freq_GHz: 5.52}}
+- {device: D1, quantity: T1, value: 7, unit: us, statistic: single, labels: [QB], data_location: Methods (p4), conditions: {freq_GHz: 7.80}}
+- {device: D1, quantity: f01, value: 5.52, unit: GHz, statistic: single, labels: [QA], data_location: Methods (p4)}
+- {device: D1, quantity: f01, value: 7.80, unit: GHz, statistic: single, labels: [QB], data_location: Methods (p4),
+   notes: Operating point and maximum frequency of QB (Fig. S1).}
+- {device: D1, quantity: two_chi, value: -4.03, unit: MHz, statistic: fit_parameter, labels: [QA], data_location: Methods (p4),
+   notes: Printed as chi_A over pi with the Hamiltonian written as omega_r minus chi sigma_z.}
+- {device: D1, quantity: two_chi, value: -4.21, unit: MHz, statistic: fit_parameter, labels: [QB], data_location: Methods (p4),
+   notes: Printed as chi_B over pi with the Hamiltonian written as omega_r minus chi sigma_z.}
+- {device: D1, quantity: kappa, value: 1.56, unit: MHz, statistic: fit_parameter, data_location: Methods (p4)}
+- {device: D1, quantity: f_readout, value: 6.55, unit: GHz, statistic: reported, data_location: Fig. S1 caption}
+- {device: D1, quantity: P_excited, value: 1, unit: percent, statistic: reported, labels: [QA], data_location: p4}
+- {device: D1, quantity: P_excited, value: 2, unit: percent, statistic: reported, labels: [QB], data_location: p4}
+pending_figures:
+- {figure: Fig. S8, what: T1 and pure dephasing time of QB against frequency with Purcell and flux-noise models (vector)}

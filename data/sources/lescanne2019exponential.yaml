@@ -1,0 +1,63 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: lescanne2019exponential
+institution: Laboratoire de Physique de l'Ecole Normale Superieure (ENS, PSL), INRIA Paris, ENS de Lyon, and Mines ParisTech
+key_variable: Cat size |alpha|^2 of a two-photon-dissipation cat qubit, bit-flip and phase-flip times
+curation:
+  source_read: arXiv v1 PDF (sha256 eac81a3e, 18 pages), digest via scripts/paperkit.py plus pdftotext of p7 and p11 (Tables S1, S2) and greps
+  source_version: arXiv:1907.11729v1
+  tier: B
+  curated_by: Claude (intake important3 batch 4)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: intrinsic Si, 280 um
+  notes: Cat-qubit storage resonator, coupled on one side to a lumped buffer resonator grounded through an asymmetrically
+    threaded SQUID (ATS, 5-junction array inductor) that is RF flux pumped at 11.2425 GHz to give two-photon exchange
+    (kappa2/2pi 40 kHz measured), and on the other side to a tomography transmon (D2). The pump shifts the resonator from
+    8.0389 to 8.03805 GHz. Buffer at 4.8336 GHz with kappa_b/2pi 13 MHz. Bit-flip time grows by about 4.2 per added photon
+    to about 0.8 ms at |alpha|^2 about 3.5 and saturates near 1 ms for |alpha|^2 of 5 or more, attributed to transmon
+    thermal population and its cross-Kerr. The pumped, driven resonator shows an effective T1 of 2.0 us.
+  resonator:
+    kind: cpw_unspecified
+    feedline_coupling: capacitive
+    details: Coupled capacitively to the buffer and the transmon; has its own weakly coupled cat-qubit port.
+    data_location: Fig. 2, Supplement p7, Fig. S1
+  fabrication:
+    data_location: Supplement p7
+    substrate: {material: si, thickness_um: 280, details: Intrinsic silicon}
+    base_film: {material: Nb, deposition: sputter, thickness_nm: 120}
+    patterning: {lithography: other, etch: other, details: 'Optical lithography then etch, method not given'}
+    junction: {stack: Al/AlOx/Al, method: dolan, deposition: ebeam_evaporation, details: 'PMMA/MAA mask in a separate e-beam step; three Dolan bridges form the 5-junction ATS array'}
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: intrinsic Si, 280 um
+  notes: Tomography transmon on the same chip as D1, with its own readout resonator and a quantum-limited parametric
+    amplifier; thermal population about 1 percent with pump and drive on. Self-Kerr chi_qq/2pi printed as 180 MHz in the
+    -chi/2 convention.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    qubits_per_resonator: 1
+    data_location: Fig. 2, Table S1, Supplement p7
+measurements:
+- {device: D1, quantity: T1, value: 3.0, unit: us, statistic: single, data_location: p3 and Table S1}
+- {device: D1, quantity: f_res, value: 8.0389, unit: GHz, statistic: single, data_location: Table S1, notes: Without pump}
+- {device: D1, quantity: kappa_int, value: 53, unit: kHz, statistic: single, data_location: Table S1, notes: Single-photon loss rate kappa_a/2pi}
+- {device: D2, quantity: T1, value: 5, unit: us, statistic: single, data_location: p4 and Table S1}
+- {device: D2, quantity: T2, value: 8, unit: us, statistic: single, data_location: Table S1, notes: Echo or Ramsey not stated}
+- {device: D2, quantity: f01, value: 4.4156, unit: GHz, statistic: single, data_location: Table S1}
+- {device: D2, quantity: f_readout, value: 6.4598, unit: GHz, statistic: single, data_location: Table S1}
+- {device: D2, quantity: kappa, value: 1.47, unit: MHz, statistic: single, data_location: Table S1, notes: Readout resonator linewidth}
+- {device: D2, quantity: chi, value: 720, unit: kHz, statistic: single, data_location: p4 and Table S1, notes: Cross-Kerr between the transmon and the cat-qubit resonator D1}
+- {device: D2, quantity: P_excited, value: 1, unit: percent, statistic: typical, qualifier: '~', data_location: p4 and Supplement p16, notes: With pump and drive on}
+pending_figures:
+- {figure: Fig. 3, what: Bit-flip time against cat size}
+- {figure: Fig. 4, what: Phase-flip rate against cat size}
+- {figure: Fig. S2, what: "Fridge RF and DC wiring diagram, not transcribed"}

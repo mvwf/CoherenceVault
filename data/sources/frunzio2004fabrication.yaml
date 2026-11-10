@@ -1,0 +1,44 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: frunzio2004fabrication
+institution: Yale University
+key_variable: Nb and Al CPW resonators for circuit QED, quality factor against coupling, temperature and magnetic field
+curation:
+  source_read: arXiv v1 PDF (sha256 9e45f49a, 4 pages), digest via scripts/paperkit.py plus pdftotext of the p2 fabrication section and greps
+  source_version: arXiv:cond-mat/0411708v1
+  tier: B
+  curated_by: Claude (intake important3 batch 4)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: thermally oxidised Si (100)
+  notes: 3 GHz meandered half-wave CPW resonators (10 um centre, 5 um gap, 50 Ohm), coupled to input and output lines by
+    finger or gap capacitors that set under- or overcoupling. One wafer carries 36 resonator designs. The undercoupled
+    resonator's loaded Q is taken to equal its internal Q. A Cooper pair box can be added on top, but no qubit data are
+    reported. Al resonators made on the same substrate appear only in the field-dependence figure.
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: inline_transmission
+    center_width_um: 10
+    gap_um: 5
+    length_mm: 24
+    details: Gap and interdigitated coupling capacitors of different size give undercoupled and overcoupled devices.
+    data_location: Sec. II and Fig. 1
+  fabrication:
+    data_location: Sec. III
+    substrate: {material: si, orientation: (100), thickness_um: 300, details: 'Boron-doped, above 1000 Ohm cm, with 470 nm wet thermal SiO2'}
+    base_film: {material: Nb, deposition: dc_sputter, thickness_nm: 200, details: 'Ar at 1.5 Pa, 1 nm/s, UHV base pressure 20 uPa'}
+    patterning: {lithography: contact_optical, etch: liftoff, details: 'UV photolithography with LOR5A and S1813 bilayer, lift-off in NMP with ultrasound. Al resonators instead are thermally evaporated (200 nm) and wet etched.'}
+measurements:
+- {device: D1, quantity: Ql, value: 5.5e+5, unit: '1', statistic: single, data_location: Sec. IV and Fig. 3, conditions: {temperature_mK: 30,
+    freq_GHz: 3.03694}, notes: Undercoupled resonator so the loaded Q approximates the internal Q; -60 dBm source power}
+- {device: D1, quantity: Ql, value: 1.0e+4, unit: '1', statistic: typical, qualifier: '~', data_location: Sec. VII, notes: "Overcoupled resonators, coupling-limited"}
+- {device: D1, quantity: f_res, value: 3.03694, unit: GHz, statistic: single, data_location: Sec. IV}
+pending_figures:
+- {figure: Fig. 4, what: Q against temperature for undercoupled and overcoupled Nb resonators at 6 GHz (raster)}
+- {figure: Fig. 5, what: Resonance frequency against temperature for a Nb resonator (raster)}
+- {figure: Fig. 6, what: Q against magnetic field at 300 mK for a Nb and an Al resonator (raster)}

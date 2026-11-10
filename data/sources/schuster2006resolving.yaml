@@ -1,0 +1,47 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+# Prefilled by scripts/intake_prep.py: check the version line, then fill devices and measurements from digest.md.
+citekey: schuster2006resolving
+institution: Yale University (with ETH Zurich and Universite de Sherbrooke)
+key_variable: Average cavity photon number (coherent and thermal drive) seen in the qubit spectrum, strong dispersive regime
+curation:
+  source_read: arXiv v1 PDF (sha256 cc4efdee, 6 pages), digest via scripts/paperkit.py plus a grep of the full text
+  source_version: arXiv:cond-mat/0608693v1
+  tier: B
+  curated_by: Claude (intake important3 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  n_devices: 1
+  notes: Cooper pair box with two large islands joined by a pair of Josephson junctions, placed at a voltage antinode of
+    the CPW cavity D2. Stored as type other because the vocabulary has no charge qubit type. The large island capacitance
+    to the resonator gives the small charging energy and the large coupling. Qubit relaxation and dephasing rates are
+    damping parameters of a master equation model fitted to the photon number resolved spectra, not separate time domain
+    measurements. The zero photon peak linewidth gamma0/2pi of 1.9 MHz has no vocabulary quantity and is not stored.
+    Measured at 20 mK.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  n_devices: 1
+  resonator: {kind: cpw_unspecified, data_location: Fig. 2 caption}
+  notes: On-chip coplanar waveguide cavity made of aluminum, measured in transmission.
+measurements:
+- {device: D1, quantity: Gamma1, value: 1.8, unit: 1/us, statistic: fit_parameter, data_location: p3, conditions: {temperature_mK: 20},
+   notes: "Printed as gamma1 over 2 pi of 1.8 MHz, an ordinary frequency stored in 1/us. Damping rate in the master equation fit to the Fig. 3 spectra."}
+- {device: D1, quantity: Gamma_phi, value: 1.0, unit: 1/us, statistic: fit_parameter, data_location: p3, conditions: {temperature_mK: 20},
+   notes: "Printed as gamma_phi over 2 pi of 1.0 MHz, an ordinary frequency stored in 1/us. Damping rate in the master equation fit."}
+- {device: D2, quantity: kappa, value: 250, unit: kHz, statistic: fit_parameter, data_location: p3, notes: "Cavity photon loss rate kappa/2pi used in the master equation fit and quoted as the cavity linewidth."}
+- {device: D2, quantity: f_res, value: 5.7, unit: GHz, statistic: single, data_location: Fig. 2 caption}
+- {device: D1, quantity: f01, value: 6.9, unit: GHz, statistic: single, qualifier: '~', data_location: p3}
+- {device: D1, quantity: EJ, value: 11.5, unit: GHz, statistic: reported, data_location: p3}
+- {device: D1, quantity: EC, value: 520, unit: MHz, statistic: reported, data_location: p3}
+- {device: D1, quantity: g_qr, value: 105, unit: MHz, statistic: reported, data_location: p3}
+- {device: D1, quantity: two_chi, value: -17, unit: MHz, statistic: reported, data_location: p3, notes: "Effective Stark shift per photon 2 chi_eff, negative because of the nearest higher CPB level. Qubit cavity detuning 1.2 GHz."}
+pending_figures:
+- {figure: Fig. 3, what: "Qubit spectra resolving cavity photon number peaks at several average occupations, with master equation fits"}
+- {figure: Fig. 4, what: "Qubit spectra for coherent against thermal cavity photon distributions"}
+# lab hint from the search: Schoelkopf

@@ -1,0 +1,44 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chow2012universal
+institution: IBM T.J. Watson Research Center
+key_variable: Process tomography of a complete universal gate set (single-qubit rotations and cross-resonance CNOT) on two fixed-frequency transmons
+curation:
+  source_read: arXiv v1 PDF (sha256 55953694, 13 pages with supplement), digest via scripts/paperkit.py (Table I p3, sample parameters p6, supplement p12)
+  source_version: arXiv:1202.5344v1
+  tier: B
+  curated_by: Claude (intake important3 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 2
+  labels: [Q1, Q2]
+  notes: Two single-junction (fixed-frequency) transmons with interdigitated shunt capacitors (10 um fingers and gaps)
+    coupled through a 7.325 GHz CPW resonator. The authors credit larger feature sizes and careful radiation shielding
+    for the improved coherence. Materials are not stated in this letter.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: interdigitated
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    qubits_per_resonator: 2
+    coupler: bus_resonator
+    data_location: p1 to p2, Fig. 1a
+measurements:
+- {device: D1, quantity: T1, value: 8.2, unit: us, statistic: single, labels: [Q1], data_location: p1 to p2 text and supplement p12}
+- {device: D1, quantity: T1, value: 9.7, unit: us, statistic: single, labels: [Q2], data_location: p2 text and supplement p12}
+- {device: D1, quantity: T2R, value: 7.1, unit: us, statistic: single, labels: [Q1], data_location: p2 text and supplement p12, notes: Ramsey-fringe coherence time.}
+- {device: D1, quantity: T2R, value: 10.3, unit: us, statistic: single, labels: [Q2], data_location: p2 text and supplement p12, notes: Ramsey-fringe coherence time.}
+- {device: D1, quantity: f01, value: 5.0554, unit: GHz, statistic: single, labels: [Q1], data_location: p1 text and supplement p6}
+- {device: D1, quantity: f01, value: 4.9895, unit: GHz, statistic: single, labels: [Q2], data_location: p1 text and supplement p6}
+- {device: D1, quantity: Ic, value: 28, unit: nA, statistic: single, data_location: Fig. 1 caption, notes: Junction critical current shown in the SEM inset.}
+- {device: D1, quantity: g_qq, value: 7.44, unit: MHz, statistic: single, labels: [Q1, Q2], data_location: Supplement p6, notes: Printed as J/2pi in the supplement but as J/pi in the main text (p2); the supplement form is stored.}
+- {device: D1, quantity: zz, value: 1.1, unit: MHz, statistic: single, labels: [Q1, Q2], data_location: Supplement p6, notes: Estimated from Ramsey fringes with and without the other qubit excited.}
+- {device: D1, quantity: F2Q, value: 95.07, unit: percent, statistic: single, labels: [Q1, Q2], data_location: Table I, notes: CNOT12 gate fidelity from process tomography printed as 0.9507 (statistical error 6.5e-4); purified fidelity 0.9968.}
+- {device: D1, quantity: F1Q, value: 96.18, unit: percent, statistic: single, labels: [Q1], data_location: Table I, notes: Process-tomography gate fidelity of an X pi rotation on Q1 printed as 0.9618 (other single-qubit gates in Table I span 0.9569 to 0.9691); not randomized benchmarking.}
+- {device: D1, quantity: F1Q, value: 96.29, unit: percent, statistic: single, labels: [Q2], data_location: Table I, notes: Process-tomography gate fidelity of an X pi rotation on Q2 printed as 0.9629; not randomized benchmarking.}
+pending_figures:
+- {figure: Fig. 4, what: Concurrence and state fidelity after N repeated CNOT applications}

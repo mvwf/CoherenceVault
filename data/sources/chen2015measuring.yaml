@@ -1,0 +1,41 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chen2015measuring
+institution: University of California, Santa Barbara, and Google
+key_variable: DRAG weighting and pulse detuning against leakage to the second excited state, measured by randomized benchmarking
+curation:
+  source_read: arXiv v2 PDF (sha256 846cf9f4, 10 pages), digest via scripts/paperkit.py plus paperkit greps and text of
+    p4 and p8 to p9
+  source_version: arXiv:1509.05470v2
+  tier: B
+  curated_by: Claude (intake important3 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 1
+  labels: [Q7]
+  notes: One Xmon transmon (Q7) of the group's nine-qubit chain, used as a single-qubit testbed; materials are not
+    restated here. Ramsey decay has an exponential part of 8 us and a Gaussian part of 1.8 us (dephasing times, not
+    stored). The second excited state has T1 18 us (13 us during the RB runs). Error per Clifford reaches 9.1e-4 on average (standard deviation 1e-4) with leakage per Clifford near 1e-5
+    once pulses are detuned; the 1 to 2 heating time is 2.2 ms. Bias tees and attenuators on the Z lines at the 20 mK stage
+    were removed and all lines clamped with copper anchors from 4 K to 20 mK to improve thermalization.
+  qubit:
+    tunability: flux_tunable
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    flux_bias: on_chip_line
+    data_location: p1, Supplement p7
+measurements:
+- {device: D1, quantity: T1, value: 22, unit: us, statistic: single, data_location: p2 and p4, conditions: {freq_GHz: 5.3},
+   notes: T1 of the first excited state at the operating point (about 5.3 GHz).}
+- {device: D1, quantity: T1, value: 39, unit: us, statistic: single, data_location: Supplement p8 to p9, conditions: {freq_GHz: 5.1},
+   notes: First excited state with the qubit biased to the former 1-2 transition frequency of about 5.1 GHz.}
+- {device: D1, quantity: f01, value: 5.3, unit: GHz, statistic: single, qualifier: '~', data_location: p2}
+- {device: D1, quantity: anharmonicity, value: -212, unit: MHz, statistic: reported, data_location: p2,
+   notes: Defined as omega21 minus omega10.}
+- {device: D1, quantity: P_excited, value: 0.8, unit: percent, statistic: reported, data_location: p4,
+   notes: Equilibrium first-excited-state population that the authors infer to be consistent with the heating and T1 rates.}
+pending_figures:
+- {figure: Fig. 4b, what: Three-level population dynamics after preparing the first excited state (vector)}

@@ -1,0 +1,50 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chow2011simple
+institution: IBM T.J. Watson Research Center and Raytheon BBN Technologies
+key_variable: All-microwave cross-resonance entangling gate between two fixed-frequency capacitively shunted flux qubits
+curation:
+  source_read: arXiv v1 PDF (sha256 e5b16a2b, 5 pages), digest via scripts/paperkit.py plus paperkit grep of p1 to p4
+  source_version: arXiv:1106.0553v1
+  tier: B
+  curated_by: Claude (intake important3 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  n_devices: 2
+  labels: [Q1, Q2]
+  notes: Two capacitively shunted flux qubits (CSFQs) at opposite ends of one CPW bus and readout resonator, each parked at
+    its flux sweet spot (5.854 and 5.528 GHz) and entangled with the cross-resonance gate. Materials and fabrication
+    are not described in this letter.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    qubits_per_resonator: 2
+    coupler: bus_resonator
+    details: Each qubit has its own on-chip flux-bias line that also serves as its microwave drive port; one resonator
+      at 9.72 GHz is both coupling bus and joint readout.
+    data_location: p1 to p2, Fig. 1
+measurements:
+- {device: D1, quantity: T1, value: 1.6, unit: us, statistic: single, labels: [Q1], data_location: p1 text, conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, quantity: T1, value: 1.5, unit: us, statistic: single, labels: [Q2], data_location: p1 text, conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, quantity: T2R, value: 1.6, unit: us, statistic: single, labels: [Q1], data_location: p1 text, notes: Printed as T2*., conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, quantity: T2R, value: 1.5, unit: us, statistic: single, labels: [Q2], data_location: p1 text, notes: Printed as T2*., conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, quantity: f01, value: 5.854, unit: GHz, statistic: single, labels: [Q1], data_location: p1 text}
+- {device: D1, quantity: f01, value: 5.528, unit: GHz, statistic: single, labels: [Q2], data_location: p1 text}
+- {device: D1, quantity: anharmonicity, value: 224, unit: MHz, statistic: single, labels: [Q1], data_location: p1 text, notes: Printed positive (omega12 minus omega01) for this CSFQ.}
+- {device: D1, quantity: anharmonicity, value: 255, unit: MHz, statistic: single, labels: [Q2], data_location: p1 text, notes: Printed positive (omega12 minus omega01) for this CSFQ.}
+- {device: D1, quantity: two_chi, value: 1.1, unit: MHz, statistic: single, labels: [Q1], data_location: p1 text, notes: Printed as chi/pi.}
+- {device: D1, quantity: two_chi, value: 0.6, unit: MHz, statistic: single, labels: [Q2], data_location: p1 text, notes: Printed as chi/pi.}
+- {device: D1, quantity: f_readout, value: 9.72, unit: GHz, statistic: single, data_location: p1 and p2 text}
+- {device: D1, quantity: kappa, value: 1, unit: MHz, statistic: single, data_location: p2 text, notes: Printed as kappa/2pi of the shared bus and readout resonator.}
+- {device: D1, quantity: zz, value: 200, unit: kHz, statistic: single, labels: [Q1, Q2], data_location: p4 text}
+- {device: D1, quantity: F2Q, value: 81, unit: percent, statistic: single, labels: [Q1, Q2], data_location: Abstract and Fig. 4, notes: Gate fidelity of the cross-resonance gate from quantum process tomography (CNOT-equivalent target).}
+pending_figures:
+- {figure: Fig. 2, what: Effective cross-resonance coupling strength against cross-drive amplitude}
+- {figure: Fig. 3, what: Concurrence oscillations against gate time for several drive amplitudes}

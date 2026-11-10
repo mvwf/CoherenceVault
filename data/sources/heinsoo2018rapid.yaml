@@ -1,0 +1,108 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: heinsoo2018rapid
+institution: ETH Zurich
+key_variable: Frequency-multiplexed readout of five transmons with individual Purcell filters and a TWPA in one 1.2 GHz channel
+curation:
+  source_read: arXiv v1 PDF (sha256 de502e22, 13 pages), digest via scripts/paperkit.py plus Appendix A and B text (p7 to p8),
+    Table III region of p9, paperkit greps
+  source_version: arXiv:1801.07904v1
+  tier: B
+  curated_by: Claude (intake important3 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: sapphire
+  n_devices: 5
+  labels: [Q2, Q3, Q5, Q6, Q7]
+  notes: Five measured transmons of a multi-qubit chip, each with its own readout resonator and Purcell filter on a shared
+    feedline. With 80 ns readout pulses the average correct assignment is 97 percent (Table II per qubit, 92.9 to 98.8
+    percent). Q5 was frequency-unstable and was moved for the dephasing study (Table III values in parentheses, not
+    stored). The dispersive shifts in Table I (-4.05, -1.11, -4.80, -2.66, -1.92 MHz) differ from Table III for Q3 and Q7;
+    Table III is stored. Purcell filter frequencies, linewidths and the filter coupling J are in Tables I and III but have
+    no vocabulary quantity. Measurement efficiency 42 to 52 percent.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: xmon
+    ground_connection: floating
+    readout: planar_resonator
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    readout_coupling: capacitive
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    qubits_per_resonator: 1
+    coupler: bus_resonator
+    details: Cross-shaped single-island qubits capacitively coupled to a readout resonator, coupling bus resonators and a
+      charge line, and inductively to a flux line. Readout resonators couple to individual Purcell filters, which are
+      galvanically tapped onto a feedline with a 40 fF input capacitor so about 98 percent of the signal goes to the output.
+    data_location: Fig. 2 caption, Sec. II, Appendix A
+  fabrication:
+    data_location: Appendix B (p8)
+    substrate:
+      material: sapphire
+    base_film:
+      material: Nb
+      thickness_nm: 150
+      details: Deposited by StarCryoelectronics on wafers cleaned ultrasonically in 50 C acetone and IPA.
+    patterning:
+      details: Optical lithography and dry etching for everything except the junctions.
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      deposition: ebeam_evaporation
+      details: Plassys evaporator, native Nb oxide removed by ion milling before and after defining the e-beam mask.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: 3He-4He dilution cryostat
+  base_temperature_mK: 12
+  data_location: Appendix A, Fig. 8
+  details: Fig. 1 caption puts the chip at about 20 mK. Room-temperature ULN and LN amplifiers, then down-conversion.
+  lines:
+  - role: readout_input
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: still, part: attenuator, dB: 20, details: 100 mK stage}
+    - {stage: mxc, part: attenuator, dB: 20, details: 12 mK stage}
+  - role: flux
+    parts:
+    - {stage: still, part: lowpass_filter, cutoff_GHz: 1, details: 100 mK stage}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 1}
+    - {stage: mxc, part: other, details: Eccosorb filter}
+  - role: output
+    parts:
+    - {stage: mxc, part: isolator, details: Wide-band isolators on both sides of the TWPA}
+    - {stage: mxc, part: directional_coupler, details: Adds the TWPA pump}
+    - {stage: mxc, part: twpa, gain_dB: 20, details: 1 dB compression at -100 dBm}
+    - {stage: mxc, part: bandpass_filter}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier, count: 2, details: ULN and LN}
+measurements:
+- {device: D1, quantity: T1, value: 5, unit: us, statistic: typical, qualifier: '~', data_location: Fig. 1b caption}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table, data_location: Table III,
+   points: [[Q2, 6.254], [Q3, 5.206], [Q5, 6.441], [Q6, 5.902], [Q7, 5.442]]}
+- {id: S2, device: D1, kind: per_device, quantity: anharmonicity, unit: MHz, columns: [label, value], method: table, data_location: Table III,
+   points: [[Q2, -226], [Q3, -246], [Q5, -198], [Q6, -234], [Q7, -238]]}
+- {id: S3, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: table, data_location: Table III,
+   points: [[Q2, 5.7], [Q3, 6.0], [Q5, 4.9], [Q6, 5.8], [Q7, 5.8]]}
+- {id: S4, device: D1, kind: per_device, quantity: T2R, unit: us, columns: [label, value], method: table, data_location: Table III,
+   points: [[Q2, 4.1], [Q3, 2.5], [Q5, 0.7], [Q6, 3.1], [Q7, 7.8]]}
+- {id: S5, device: D1, kind: per_device, quantity: P_excited, unit: percent, columns: [label, value], method: table, data_location: Table III,
+   points: [[Q2, 4.7], [Q3, 5.1], [Q5, 2.9], [Q6, 6.0], [Q7, 6.4]]}
+- {id: S6, device: D1, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], method: table, data_location: Table III,
+   points: [[Q2, 7.058], [Q3, 6.575], [Q5, 7.214], [Q6, 6.898], [Q7, 6.409]]}
+- {id: S7, device: D1, kind: per_device, quantity: kappa, unit: MHz, columns: [label, value], method: table, data_location: Table III,
+   points: [[Q2, 14.3], [Q3, 7.8], [Q5, 4.5], [Q6, 11.3], [Q7, 3.1]]}
+- {id: S8, device: D1, kind: per_device, quantity: g_qr, unit: MHz, columns: [label, value], method: table, data_location: Table III,
+   points: [[Q2, 122.3], [Q3, 123.4], [Q5, 134.0], [Q6, 115.9], [Q7, 108.2]]}
+- {id: S9, device: D1, kind: per_device, quantity: chi, unit: MHz, columns: [label, value], method: table, data_location: Table III,
+   points: [[Q2, -4.1], [Q3, -1.7], [Q5, -4.8], [Q6, -2.6], [Q7, -2.4]]}
+pending_figures:
+- {figure: Fig. 7b, what: Measurement-induced dephasing rates between qubit pairs (vector)}

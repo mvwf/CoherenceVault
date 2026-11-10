@@ -1,0 +1,88 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chow2013implementing
+institution: IBM T.J. Watson Research Center and Raytheon BBN Technologies
+key_variable: Three-transmon half-plaquette with two bus resonators, used for a surface-code parity check with JPA readout of the syndrome qubit
+curation:
+  source_read: arXiv v1 PDF (sha256 3c192a8a, 9 pages), digest via scripts/paperkit.py plus pdftotext of Methods (p4 to p6)
+  source_version: arXiv:1311.6330v1
+  tier: B
+  curated_by: Claude (intake important3 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: silicon, 720 um
+  n_devices: 3
+  labels: [Q1, Q2, Q3]
+  notes: Half-plaquette of three single-junction transmons (Q2 the syndrome) linked by two bus resonators (designed 8 and
+    8.5 GHz, unmeasured), each qubit with its own readout resonator and output line. Q2 is read through a JPA, Q1 and Q3
+    by high-power readout. Readout linewidths kappa/2pi are 443, 976 and 793 kHz; dispersive shifts are printed as
+    chi/pi of -2.0, -2.0 and -2.3 MHz. Single-qubit Clifford RB errors per gate are 3.06, 2.30 and 2.77 x 1e-3 alone and
+    3.8, 3.32, 2.89 x 1e-3 simultaneously (Table I p6); two-qubit Clifford errors 0.058 (Q1-Q2) and 0.065 (Q3-Q2).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    qubits_per_resonator: 1
+    coupler: bus_resonator
+    flux_bias: none
+    data_location: Methods p4 to p5, Fig. 2a
+  fabrication:
+    data_location: Methods summary p4
+    substrate: {material: si, thickness_um: 720}
+    base_film: {material: Nb, deposition: sputter, thickness_nm: 200}
+    patterning:
+      details: Resonators by optical lithography and subtractive reactive ion etching of the Nb film.
+    junction:
+      stack: Al/AlOx/Al
+      deposition: ebeam_evaporation
+      details: Electron-beam lithography, double-angle Al deposition with layers of 35 and 85 nm.
+measurements:
+- {device: D1, quantity: T1, value: 24, unit: us, statistic: single, labels: [Q1], data_location: Methods p5, conditions: {temperature_mK: 15}}
+- {device: D1, quantity: T1, value: 29, unit: us, statistic: single, labels: [Q2], data_location: Methods p5, conditions: {temperature_mK: 15}}
+- {device: D1, quantity: T1, value: 20, unit: us, statistic: single, labels: [Q3], data_location: Methods p5, conditions: {temperature_mK: 15}}
+- {device: D1, quantity: T2E, value: 32, unit: us, statistic: single, labels: [Q1], data_location: Methods p5, conditions: {temperature_mK: 15}}
+- {device: D1, quantity: T2E, value: 25, unit: us, statistic: single, labels: [Q2], data_location: Methods p5, conditions: {temperature_mK: 15}}
+- {device: D1, quantity: T2E, value: 18, unit: us, statistic: single, labels: [Q3], data_location: Methods p5, conditions: {temperature_mK: 15}}
+- {device: D1, quantity: f01, value: 5.0388, unit: GHz, statistic: single, labels: [Q1], data_location: Methods p5}
+- {device: D1, quantity: f01, value: 5.0080, unit: GHz, statistic: single, labels: [Q2], data_location: Methods p5}
+- {device: D1, quantity: f01, value: 5.2286, unit: GHz, statistic: single, labels: [Q3], data_location: Methods p5}
+- {device: D1, quantity: f_readout, value: 6.698, unit: GHz, statistic: single, labels: [Q1], data_location: Methods p5}
+- {device: D1, quantity: f_readout, value: 6.585, unit: GHz, statistic: single, labels: [Q2], data_location: Methods p5}
+- {device: D1, quantity: f_readout, value: 6.695, unit: GHz, statistic: single, labels: [Q3], data_location: Methods p5}
+- {device: D1, quantity: kappa, value: 443, unit: kHz, statistic: single, labels: [Q1], data_location: Methods p5}
+- {device: D1, quantity: kappa, value: 976, unit: kHz, statistic: single, labels: [Q2], data_location: Methods p5}
+- {device: D1, quantity: kappa, value: 793, unit: kHz, statistic: single, labels: [Q3], data_location: Methods p5}
+- {device: D1, quantity: two_chi, value: -2.0, unit: MHz, statistic: single, labels: [Q1], data_location: Methods p5, notes: Printed as chi/pi.}
+- {device: D1, quantity: two_chi, value: -2.0, unit: MHz, statistic: single, labels: [Q2], data_location: Methods p5, notes: Printed as chi/pi.}
+- {device: D1, quantity: two_chi, value: -2.3, unit: MHz, statistic: single, labels: [Q3], data_location: Methods p5, notes: Printed as chi/pi.}
+- {device: D1, quantity: anharmonicity, value: -340, unit: MHz, statistic: typical, labels: [Q1, Q2, Q3], data_location: Methods p5, notes: One value stated for all three qubits.}
+- {device: D1, quantity: F1Q, value: 99.7, unit: percent, statistic: bound, qualifier: '>', labels: [Q1, Q2, Q3], data_location: p3 text and Table I p6, notes: 'Average single-qubit gate fidelity from simultaneous randomized benchmarking, 40 ns gates.'}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Oxford Instruments Triton
+  base_temperature_mK: 15
+  data_location: Methods p5, Extended Data Fig. 1
+  details: Each qubit has a dedicated readout line with isolators and a Caltech HEMT (noise temperature about 6 K); the
+    Q2 readout is reflected off a JPA. Attenuator layout is only in Extended Data Fig. 1 (raster, not read).
+  lines:
+  - role: output
+    label: Q1 and Q3 readout outputs
+    count: 2
+    parts:
+    - {stage: not_stated, part: isolator}
+    - {stage: not_stated, part: hemt, details: 'Caltech HEMT, noise temperature about 6 K'}
+  - role: output
+    label: Q2 readout output
+    parts:
+    - {stage: not_stated, part: jpa}
+    - {stage: not_stated, part: isolator}
+    - {stage: not_stated, part: hemt, details: Caltech HEMT}
+pending_figures:
+- {figure: Extended Data Fig. 1, what: Full wiring schematic of the refrigerator lines}
+- {figure: Extended Data Fig. 2, what: Two-qubit randomized benchmarking decay curves}

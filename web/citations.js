@@ -27,6 +27,20 @@ function citeGraph() {
   return g;
 }
 
+// Total citations in the literature: the larger of the OpenAlex and Semantic Scholar counts, with both on hover.
+function citeTotal(key) {
+  const r = (QV.citeCounts || {})[key];
+  if (!r) return null;
+  const a = r.openalex === "" ? null : +r.openalex, b = r.semanticscholar === "" ? null : +r.semanticscholar;
+  const n = Math.max(a ?? -1, b ?? -1);
+  return n < 0 ? null : { n, a, b, date: r.date };
+}
+function citeTotalCell(key) {
+  const t = citeTotal(key);
+  if (!t) return h("span.muted", {}, "–");
+  return h("span", { title: `OpenAlex ${t.a ?? "n/a"}, Semantic Scholar ${t.b ?? "n/a"} (read ${t.date})` }, t.n.toLocaleString("en-US"));
+}
+
 const citeLink = key => h("a", { href: `#/paper/${encodeURIComponent(key)}` }, sourceLabel(key));
 
 // The block on each paper page: what this paper cites inside Q-Vault, and which Q-Vault papers cite it.
@@ -49,6 +63,7 @@ function citeSection(key) {
     h("h2", {}, "Citations within Q-Vault"),
     ...(ego && (v.cites.length + v.citedBy.length) ? [h("div.cite-ego-wrap", {}, ego)] : []),
     h("dl.facts", {},
+      ...(citeTotal(key) ? fact("Total citations", h("span", {}, citeTotalCell(key), h("small.muted", {}, ` in the literature (larger of OpenAlex and Semantic Scholar, read ${citeTotal(key).date}), ${v.citedBy.length} of them from papers in Q-Vault`))) : []),
       fact(`Cited by ${v.citedBy.length}`, list(v.citedBy)),
       fact(`Cites ${v.cites.length}`, list(v.cites))),
     h("p", {}, h("a", { href: `#/citations?focus=${encodeURIComponent(key)}` }, "Show it in the citation graph"),
@@ -126,7 +141,8 @@ route("citations", (main, _args, params) => {
     const p = g.pos[i];
     const c = svgEl("circle", { cx: p.x, cy: p.y, r: radius(v), fill: nodeColor(v), class: "cite-node", tabindex: 0,
       "aria-label": `${sourceLabel(v.key)}, cited by ${v.citedBy.length}, cites ${v.cites.length}` });
-    const t = svgEl("title", {}, `${sourceLabel(v.key)}\ncited by ${v.citedBy.length} Q-Vault papers, cites ${v.cites.length}`);
+    const tot = citeTotal(v.key);
+    const t = svgEl("title", {}, `${sourceLabel(v.key)}\ncited by ${v.citedBy.length} Q-Vault papers${tot ? ` (${tot.n.toLocaleString("en-US")} citations in total)` : ""}, cites ${v.cites.length}`);
     c.append(t);
     c.addEventListener("mouseenter", () => light(i));
     c.addEventListener("mouseleave", () => light(focus ? g.index.get(focus) : null));
@@ -190,12 +206,13 @@ route("citations", (main, _args, params) => {
   main.append(h("h2", {}, "Most cited within Q-Vault"),
     table(rank.map(r => ({ ...r, label: r.key })), [
       ["label", "Paper", r => h("a", { href: `#/citations?focus=${encodeURIComponent(r.key)}` }, sourceLabel(r.key))],
-      ["citedBy", "Cited by"], ["cites", "Cites"],
+      ["citedBy", "Cited by in Q-Vault"], ["total", "Total citations", r => citeTotalCell(r.key)], ["cites", "Cites in Q-Vault"],
       ["", "", r => h("a", { href: `#/paper/${encodeURIComponent(r.key)}` }, "Open the paper")]]),
     h("p", {}, h("small.muted", {}, "Reference lists from ",
       h("a", { href: "https://openalex.org", target: "_blank", rel: "noopener" }, "OpenAlex"), " and ",
       h("a", { href: "https://www.semanticscholar.org", target: "_blank", rel: "noopener" }, "Semantic Scholar"),
-      ". A link counts only when both papers are in Q-Vault. The table data/build/qvault_citations.csv says which index reported each link.")));
+      ". A link counts only when both papers are in Q-Vault. The table data/build/qvault_citations.csv says which index reported each link. ",
+      "Total citations is the larger of the two indexes' counts on the date shown on hover (data/build/qvault_citation_counts.csv).")));
   if (focus && g.index.has(focus)) select(focus, true);
 });
 

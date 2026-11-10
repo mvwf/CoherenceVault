@@ -1,0 +1,53 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: mcewen2021resolving
+institution: Google Quantum AI and University of California, Santa Barbara
+key_variable: Correlated qubit errors from cosmic-ray and gamma impacts, tracked by rapid repeated sampling of 26 qubits
+curation:
+  source_read: arXiv v1 PDF (sha256 23e18408, 13 pages), digest via scripts/paperkit.py plus pages 1, 2 and 5 text
+  source_version: arXiv:2104.05219v1
+  tier: B
+  curated_by: Claude (intake important batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: silicon, about 500 um thick, 10 mm x 10 mm qubit chip
+  n_devices: 26
+  notes: A 26-qubit subset of a Sycamore processor, operated between 6 and 7 GHz at frequencies chosen by an
+    optimizer. Each qubit is repeatedly prepared in the excited state, idled 1 us and measured every 100 us, and decays
+    are counted as errors. Impact events raise the error count chip-wide and decay back with a 25 to 30 ms time
+    constant. The supplement estimates quasiparticle densities from a model; those are calculations, not stored.
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    data_location: p. 2
+  fabrication:
+    data_location: Supplement p. 9
+    substrate: {material: si, thickness_um: 500, details: Stated as around 500 um.}
+    base_film: {material: Al, thickness_nm: 100, details: Aluminum ground plane and qubit layer.}
+    packaging:
+      details: Qubit chip carries significant indium volume in bump bonds (flip-chip to a carrier chip, Fig. 1a).
+measurements:
+- device: D1
+  quantity: T1
+  value: 15
+  unit: us
+  statistic: typical
+  qualifier: '~'
+  data_location: p. 2
+  notes: T1 at the chosen operating frequencies in normal (no event) conditions.
+- device: D1
+  quantity: T1
+  value: 1
+  unit: us
+  statistic: typical
+  qualifier: '<'
+  data_location: p. 5 and Fig. 4
+  notes: Effective chip-wide T1 at the peak of the largest impact events, inferred from peak error counts against
+    sampling time with a global T1 model. Transient, not the steady-state coherence.
+pending_figures:
+- {figure: Fig. 4c-d, what: Event peak heights against sampling time and the extracted chip-averaged T1 during events}
+- {figure: Fig. S2c, what: Distribution of fitted event decay times (25 to 30 ms)}

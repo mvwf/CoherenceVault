@@ -70,9 +70,8 @@ devices:
       enclosure_material: cu
 measurements:
 - {device: D1, quantity: T1, value: 100, unit: us, statistic: typical, qualifier: '~', data_location: Main text p. 2}
-- {device: D1, quantity: T1, value: 150, unit: us, statistic: max, data_location: Table I (cooldown 8, range 120 to 150)}
-- {device: D1, quantity: T2R, value: 80, unit: us, statistic: max, data_location: Table I (cooldown 6, 80 falling to
-    20)}
+- {device: D1, quantity: T1, value: 150, unit: us, statistic: max, data_location: "Table I (cooldown 8, range 120 to 150)"}
+- {device: D1, quantity: T2R, value: 80, unit: us, statistic: max, data_location: "Table I (cooldown 6, 80 falling to 20)"}
 - {device: D1, quantity: chi, value: 2, unit: MHz, statistic: typical, qualifier: '~', data_location: Main text p. 2}
 series:
 - {id: S1, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: text,

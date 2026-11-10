@@ -62,8 +62,7 @@ devices:
       deposition: sputter
       details: Same side-wall passivated trilayer process as the qubit junction.
 measurements:
-- {device: D1, quantity: T1, value: 400, unit: ns, statistic: single, qualifier: '~', data_location: Abstract, Section 3.2
-    and Fig. 3 lower inset, notes: Measured away from the avoided level crossings. The authors say overlap-junction qubits
+- {device: D1, quantity: T1, value: 400, unit: ns, statistic: single, qualifier: '~', data_location: "Abstract, Section 3.2 and Fig. 3 lower inset", notes: Measured away from the avoided level crossings. The authors say overlap-junction qubits
     of similar junction size give 300 to 500 ns.}
 - {device: D1, quantity: tan_delta, value: 6.6e-5, unit: '1', statistic: reported, qualifier: '~', data_location: Section
     5 and Table 1, notes: Effective qubit loss tangent computed by the authors as 1/(T1 omega10) from T1 400 ns at an
@@ -74,4 +73,4 @@ measurements:
     notes: Normal resistance from the low-temperature current-voltage curve.}
 pending_figures:
 - {figure: Fig. 2, what: Current-voltage curve at 100 mK and Ic against temperature of the reference trilayer junction}
-- {figure: Fig. 3, what: 2D qubit spectroscopy at 25 mK with two TLS avoided crossings, and the T1 decay trace (inset)}
+- {figure: Fig. 3, what: "2D qubit spectroscopy at 25 mK with two TLS avoided crossings, and the T1 decay trace (inset)"}

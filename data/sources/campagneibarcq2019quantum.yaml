@@ -106,7 +106,7 @@ measurements:
 - {device: D2, quantity: T1, value: 245, unit: us, statistic: reported, data_location: Main text Sec. I and Table S1, notes: Single-photon lifetime of the storage mode.}
 - {device: D2, quantity: f_res, value: 5.26, unit: GHz, statistic: reported, data_location: Table S1}
 - {device: D2, quantity: two_chi, value: 28, unit: kHz, statistic: reported, data_location: Table S1 and Supplementary Information (dispersive shift),
-   notes: Storage-transmon dispersive shift chi, which the paper defines with H = -(chi/2) a^dag a sigma_z, so it is the full g-e shift.}
+   notes: "Storage-transmon dispersive shift chi, which the paper defines with H = -(chi/2) a^dag a sigma_z, so it is the full g-e shift."}
 setups:
 - id: W1
   devices: [D1, D2]
@@ -156,4 +156,4 @@ pending_figures:
 - {figure: Fig. 3b-d, what: Decay of the logical Pauli operators with and without error correction in the square code}
 - {figure: Fig. 4, what: Decay of the logical Bloch vector in the hexagonal code}
 - {figure: Fig. S5, what: Storage coherent-state decay and dispersive shift calibration}
-- {figure: Table S2, what: Simulated logical lifetimes for each error channel (simulation, not measured)}
+- {figure: Table S2, what: "Simulated logical lifetimes for each error channel (simulation, not measured)"}

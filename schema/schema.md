@@ -275,6 +275,8 @@ go in their attributes instead.
   `notes`, a positive integer `cooldown`, and attributes of the right vocabulary type.
 * A measurement's optional `labels` must be device labels. The median and mean check then uses only
   those points of the series.
+* A value with a comma inside a one-line `{...}` entry must be quoted, because YAML ends a plain value at the comma and
+  reads the rest as extra keys. The validator rejects keys an entry does not allow.
 * Numbers in exponent form need a decimal point and a signed exponent (`6.57e+6`, `8.0e-4`), because
   PyYAML follows YAML 1.1 and reads `6.57e6` as text. The validator says so when it sees one.
 

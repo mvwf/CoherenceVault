@@ -220,7 +220,7 @@ measurements:
 - {device: D2, quantity: Q_TLS0, value: 3.69e+7, unit: '1', statistic: median, data_location: Extended Table 1 and Results,
    conditions: {temperature_mK: 10}, notes: Median over the UHR_10k LE70 resonators of the fitted QTLS.}
 - {device: D2, quantity: Q_TLS0, value: 6.66e+7, unit: '1', statistic: max, data_location: Extended Table 1,
-   conditions: {temperature_mK: 10}, notes: Largest fitted QTLS on UHR_10k, the abstract's maximum above 60 million.}
+   conditions: {temperature_mK: 10}, notes: "Largest fitted QTLS on UHR_10k, the abstract's maximum above 60 million."}
 - {device: D3, quantity: Q_TLS0, value: 2.01e+7, unit: '1', statistic: median, data_location: Extended Table 1 and Results,
    conditions: {temperature_mK: 10}, notes: Median over the UHR_11k LE70 resonators of the fitted QTLS.}
 - {device: D3, quantity: Q_TLS0, value: 3.55e+7, unit: '1', statistic: max, data_location: Extended Table 1,
@@ -243,14 +243,10 @@ measurements:
 - {device: D2, quantity: Qc, value: 1.78e+7, unit: '1', statistic: single, data_location: Fig. 1d (legend),
    notes: Coupling Q of the Fig. 1d resonator.}
 - {device: D2, quantity: Qi_SP, value: 4.8e+7, unit: '1', statistic: median, data_location: Fig. 1e caption and Results,
-   conditions: {temperature_mK: 10, photon_number: 1}, notes: Median over time of repeated single-photon Qi of the Fig. 1d
-     resonator over about 15 h, one resonator (not a median over devices). The frequency jitter of the same resonator has a
-     standard deviation of about 56 Hz.}
+   conditions: {temperature_mK: 10, photon_number: 1}, notes: "Median over time of repeated single-photon Qi of the Fig. 1d resonator over about 15 h, one resonator (not a median over devices). The frequency jitter of the same resonator has a standard deviation of about 56 Hz."}
 # Fig. 2b time dependence, representative resonators, best per-resonator median over time
 - {device: D2, quantity: Qi_SP, value: 4.89e+7, unit: '1', statistic: max, per_device_statistic: time_avg,
-   data_location: Results and Fig. 2b caption, conditions: {photon_number: 1}, notes: Highest per-resonator median over at
-     least 15 h of low-power Qi at about one photon on UHR_10k (box 2,6 in Fig. 2b). Paper writes QTLS in the text but the
-     plotted quantity is Qi at one photon. Per-resonator statistic is the median over time.}
+   data_location: Results and Fig. 2b caption, conditions: {photon_number: 1}, notes: "Highest per-resonator median over at least 15 h of low-power Qi at about one photon on UHR_10k (box 2,6 in Fig. 2b). Paper writes QTLS in the text but the plotted quantity is Qi at one photon. Per-resonator statistic is the median over time."}
 - {device: D3, quantity: Qi_SP, value: 2.68e+7, unit: '1', statistic: max, per_device_statistic: time_avg,
    data_location: Results and Fig. 2b caption, conditions: {photon_number: 1}, notes: Best per-resonator median over time on
      UHR_11k (Fig. 2b).}
@@ -259,36 +255,29 @@ measurements:
      REF_3k (Fig. 2b).}
 # Loss tangents, Extended Table 2 and Results (Fig. 3)
 - {device: D4, quantity: tan_delta, value: 2.02e-4, unit: '1', statistic: fit_parameter, uncertainty: 2.5e-5,
-   data_location: Extended Table 2 and Results, notes: Effective surface loss tangent projected onto the metal-substrate
-     participation, REF_3k, from the per-geometry median TLS loss (Fig. 3a, LE70 and CPW W1 to W60), 3 nm interfaces.}
+   data_location: Extended Table 2 and Results, notes: "Effective surface loss tangent projected onto the metal-substrate participation, REF_3k, from the per-geometry median TLS loss (Fig. 3a, LE70 and CPW W1 to W60), 3 nm interfaces."}
 - {device: D5, quantity: tan_delta, value: 2.02e-4, unit: '1', statistic: fit_parameter, uncertainty: 1.4e-5,
-   data_location: Extended Table 2 and Results, notes: Effective surface loss tangent, UHR_10k, per-geometry median analysis
-     (Fig. 3a).}
+   data_location: Extended Table 2 and Results, notes: "Effective surface loss tangent, UHR_10k, per-geometry median analysis (Fig. 3a)."}
 - {device: D4, quantity: tan_delta, value: 2.31e-8, unit: '1', statistic: fit_parameter, uncertainty: 7.6e-9,
-   data_location: Extended Table 2 and Results, notes: Effective bulk substrate (Si) loss tangent, REF_3k, median analysis
-     with p_Si about 0.92. Stated substrate loss fraction 0.54 +- 0.18 (no vocabulary entry).}
+   data_location: Extended Table 2 and Results, notes: "Effective bulk substrate (Si) loss tangent, REF_3k, median analysis with p_Si about 0.92. Stated substrate loss fraction 0.54 +- 0.18 (no vocabulary entry)."}
 - {device: D5, quantity: tan_delta, value: 6.4e-9, unit: '1', statistic: fit_parameter, uncertainty: 3.3e-9,
-   data_location: Extended Table 2 and Results, notes: Effective bulk substrate (Si) loss tangent, UHR_10k, median analysis.
-     Stated substrate loss fraction 0.25 +- 0.13.}
+   data_location: Extended Table 2 and Results, notes: "Effective bulk substrate (Si) loss tangent, UHR_10k, median analysis. Stated substrate loss fraction 0.25 +- 0.13."}
 - {device: D4, quantity: tan_delta, value: 3.1e-8, unit: '1', statistic: bound, qualifier: '<', data_location: Results
      and Discussion, notes: Conservative upper bound on the bulk substrate loss tangent of REF_3k.}
-- {device: D5, quantity: tan_delta, value: 1.0e-8, unit: '1', statistic: bound, qualifier: '<', data_location: Abstract,
-     Results and Discussion, notes: Conservative upper bound on the bulk substrate loss tangent of UHR_10k.}
+- {device: D5, quantity: tan_delta, value: 1.0e-8, unit: '1', statistic: bound, qualifier: '<', data_location: "Abstract, Results and Discussion", notes: Conservative upper bound on the bulk substrate loss tangent of UHR_10k.}
 - {device: D5, quantity: tan_delta, value: 1.81e-4, unit: '1', statistic: fit_parameter, uncertainty: 7.0e-6,
-   data_location: Results (Fig. 3b), notes: Effective surface loss tangent from the lower-envelope (minimum loss per
-     geometry) fit to the combined REF_3k and UHR_10k data, surface term only. Stored on D5, covers D4 too.}
+   data_location: Results (Fig. 3b), notes: "Effective surface loss tangent from the lower-envelope (minimum loss per geometry) fit to the combined REF_3k and UHR_10k data, surface term only. Stored on D5, covers D4 too."}
 - {device: D5, quantity: tan_delta, value: 2.3e-4, unit: '1', statistic: bound, qualifier: '<', data_location: Results,
-   notes: Approximate upper bound (the paper writes about 2.3e-4) on the metal-substrate interface loss tangent if all
-     surface loss sits at that interface, both substrates.}
+   notes: "Approximate upper bound (the paper writes about 2.3e-4) on the metal-substrate interface loss tangent if all surface loss sits at that interface, both substrates."}
 # Fig. S7, W24S12 CPW on REF_3k (approximate medians)
 - {device: D6, quantity: Q_TLS0, value: 2.0e+6, unit: '1', statistic: median, qualifier: '~', data_location: Supplementary
-     Information (Fig. S7 text), notes: RT Ta with Nb liner, no HF post-treatment, about 2 million.}
+     Information (Fig. S7 text), notes: "RT Ta with Nb liner, no HF post-treatment, about 2 million."}
 - {device: D7, quantity: Q_TLS0, value: 9.0e+6, unit: '1', statistic: median, qualifier: '~', data_location: Supplementary
-     Information (Fig. S7 text), notes: RT Ta with Nb liner after HF post-treatment, about 9 million.}
+     Information (Fig. S7 text), notes: "RT Ta with Nb liner after HF post-treatment, about 9 million."}
 - {device: D8, quantity: Q_TLS0, value: 2.0e+6, unit: '1', statistic: median, qualifier: '~', data_location: Supplementary
-     Information (Fig. S7 text), notes: Hot Ta without liner, no HF post-treatment, about 2 million.}
+     Information (Fig. S7 text), notes: "Hot Ta without liner, no HF post-treatment, about 2 million."}
 - {device: D9, quantity: Q_TLS0, value: 4.0e+6, unit: '1', statistic: median, qualifier: '~', data_location: Supplementary
-     Information (Fig. S7 text), notes: Hot Ta without liner after HF post-treatment, about 4 million.}
+     Information (Fig. S7 text), notes: "Hot Ta without liner after HF post-treatment, about 4 million."}
 setups:
 - id: W1
   devices: [D1, D2, D3, D4, D5]
@@ -310,8 +299,8 @@ pending_figures:
 - {figure: Fig. 1d, what: Qi against photon number for one UHR_10k LE70 resonator with TLS fit}
 - {figure: Fig. 1e and Extended Fig. 2a, what: Low-power Qi against time over about 16 h for the same resonator}
 - {figure: Fig. 1f and Extended Fig. 2a, what: Resonance frequency shift against time for the same resonator}
-- {figure: Fig. 2a, what: Fitted QTLS with error bars for every LE70 resonator on REF_3k, UHR_10k and UHR_11k, labelled by sample and resonator}
+- {figure: Fig. 2a, what: "Fitted QTLS with error bars for every LE70 resonator on REF_3k, UHR_10k and UHR_11k, labelled by sample and resonator"}
 - {figure: Fig. 2b, what: Box plots of time-dependent Qi at about one photon for representative resonators of each substrate}
-- {figure: Fig. 3a,b, what: TLS loss 1/QTLS against metal-substrate participation for every LE70 and CPW resonator on REF_3k and UHR_10k with median and minimum per geometry}
+- {figure: "Fig. 3a,b", what: TLS loss 1/QTLS against metal-substrate participation for every LE70 and CPW resonator on REF_3k and UHR_10k with median and minimum per geometry}
 - {figure: Fig. S7, what: QTLS of W24S12 CPW resonators for RT Ta and hot Ta with and without HF post-treatment}
 - {figure: Fig. S9, what: Anchor-analysis fits and fitted MS and MA loss tangents against anchor fraction}

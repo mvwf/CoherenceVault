@@ -154,7 +154,7 @@ devices:
       details: Union of D1 (Nb) and D2 (Ta), whose base films differ, see those entries.
 measurements:
 - {device: D3, quantity: T1, value: 30, unit: us, statistic: min, data_location: Appendix A Table II, conditions: {flux_Phi0: sweet_spot},
-   notes: Lower end of the measured T1 range over Nb and Ta qubits, with an infrared filter in the readout output line.}
+   notes: "Lower end of the measured T1 range over Nb and Ta qubits, with an infrared filter in the readout output line."}
 - {device: D3, quantity: T1, value: 80, unit: us, statistic: max, data_location: Appendix A Table II, conditions: {flux_Phi0: sweet_spot},
    notes: Upper end of the measured T1 range over Nb and Ta qubits.}
 - {device: D3, quantity: T2R, value: 5, unit: us, statistic: min, data_location: Appendix A Table II, conditions: {flux_Phi0: sweet_spot},
@@ -165,7 +165,7 @@ measurements:
 - {device: D3, quantity: f01, value: 5.55, unit: GHz, statistic: max, data_location: Appendix A Table II, conditions: {flux_Phi0: sweet_spot}}
 - {device: D3, quantity: f_readout, value: 7.44, unit: GHz, statistic: min, data_location: Appendix A Table II}
 - {device: D3, quantity: f_readout, value: 7.68, unit: GHz, statistic: max, data_location: Appendix A Table II}
-- {device: D3, quantity: anharmonicity, value: -471, unit: MHz, statistic: min, data_location: Appendix A Table II, notes: Table II lists minus alpha as 460 to 471 MHz, so alpha is negative.}
+- {device: D3, quantity: anharmonicity, value: -471, unit: MHz, statistic: min, data_location: Appendix A Table II, notes: "Table II lists minus alpha as 460 to 471 MHz, so alpha is negative."}
 - {device: D3, quantity: anharmonicity, value: -460, unit: MHz, statistic: max, data_location: Appendix A Table II}
 - {device: D3, quantity: EJ_EC, value: 20, unit: '1', statistic: typical, qualifier: '~', data_location: Main text Sec. I}
 setups:
@@ -225,9 +225,9 @@ setups:
     - {stage: 4K, part: hemt, model: LNF HEMT 4-8 GHz}
 pending_figures:
 - {figure: Table I, what: Mean quasiparticle tunneling rate per metal and filter configuration (no vocabulary quantity for a parity switching rate)}
-- {figure: Appendix E table, what: All 36 tunneling-rate datasets with device, qubit and days since cooldown (no vocabulary quantity)}
-- {figure: Fig. 2c, what: Tunneling rate against power in the Manganin wire for one Nb and one Ta qubit, with power-law exponents}
+- {figure: Appendix E table, what: "All 36 tunneling-rate datasets with device, qubit and days since cooldown (no vocabulary quantity)"}
+- {figure: Fig. 2c, what: "Tunneling rate against power in the Manganin wire for one Nb and one Ta qubit, with power-law exponents"}
 - {figure: Fig. 2e, what: Qubit relaxation rate against tunneling rate under infrared illumination}
 - {figure: Fig. 3b, what: Tunneling rates for six filter and foam configurations}
-- {figure: Fig. 4, what: Tunneling rate against days since cooldown for one Nb and one Ta device, with and without foam}
+- {figure: Fig. 4, what: "Tunneling rate against days since cooldown for one Nb and one Ta device, with and without foam"}
 - {figure: Fig. 7, what: Tunneling rates corrected to a common time of one day after cooldown}

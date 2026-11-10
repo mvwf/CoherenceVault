@@ -81,18 +81,18 @@ measurements:
 - {device: D1, quantity: anharmonicity, value: 4.48, unit: MHz, statistic: single, labels: [run2], data_location: Abstract and Fig. 3a,
    notes: From the first two multi-photon transitions. The paper gives the magnitude without a sign.}
 - {device: D1, quantity: T1, value: 2.8, unit: us, statistic: single, labels: [run2], data_location: Main text p. 4 and Fig. 4b,
-   notes: Total energy relaxation time including radiation into the waveguide, from a single exponential fit over 8 min of averaging.}
+   notes: "Total energy relaxation time including radiation into the waveguide, from a single exponential fit over 8 min of averaging."}
 - {device: D1, quantity: T2R, value: 4.7, unit: us, statistic: single, labels: [run2], data_location: Main text p. 4 and Fig. 4b}
 - {device: D1, quantity: T2E, value: 5.1, unit: us, statistic: single, labels: [run2], data_location: Main text p. 4 and Fig. 4b}
 - {device: D1, quantity: T1, value: 16, unit: us, statistic: reported, qualifier: '~', labels: [run2], data_location: Abstract and main text p. 3,
-   notes: Intrinsic lifetime corresponding to the internal linewidth from resonance fluorescence, excluding radiation into the waveguide.}
+   notes: "Intrinsic lifetime corresponding to the internal linewidth from resonance fluorescence, excluding radiation into the waveguide."}
 - {device: D1, quantity: T1, value: 20, unit: us, statistic: mean, data_location: Main text p. 4 and Fig. 4c,
    notes: Average intrinsic T1 inferred from repeated T1 over 15 h after removing the radiative limit; the paper gives asymmetric errors of plus 22 and minus 6 us.}
 - {device: D1, quantity: T1_purcell, value: 3.1, unit: us, statistic: reported, data_location: Main text p. 4 and Fig. 4c caption,
    notes: Limit from spontaneous emission into the waveguide used for the intrinsic T1. The text also quotes about 4 us from the fitted coupling rate.}
 - {device: D1, quantity: C_sigma, value: 137, unit: fF, statistic: reported, data_location: Main text p. 1 and Appendix B, notes: Shunt capacitance from finite-element simulation.}
 - {device: D1, quantity: L_J, value: 2.9, unit: nH, statistic: reported, data_location: Main text p. 2 and Appendix B,
-   notes: Kinetic inductance of the grAl volume, matched to the measured frequency in the simulation; geometric stray inductance is 0.45 nH.}
+   notes: "Kinetic inductance of the grAl volume, matched to the measured frequency in the simulation; geometric stray inductance is 0.45 nH."}
 - {device: D1, quantity: EC, value: 141, unit: MHz, statistic: reported, data_location: Main text p. 3, notes: Charging energy of the simulated shunt capacitance.}
 series:
 - id: S1
@@ -164,7 +164,7 @@ series:
 pending_figures:
 - {figure: Fig. 2, what: Reflection coefficient at increasing probe power and Rabi frequency squared against power}
 - {figure: Fig. 3a, what: Multi-photon transition frequencies and self-Kerr K(n) against level number}
-- {figure: Fig. 4c, what: T1 and qubit frequency over 15 h, with inferred intrinsic T1}
-- {figure: Fig. 5, what: Qubit frequency shift and internal Q against in-plane magnetic field, shielded and unshielded}
+- {figure: Fig. 4c, what: "T1 and qubit frequency over 15 h, with inferred intrinsic T1"}
+- {figure: Fig. 5, what: "Qubit frequency shift and internal Q against in-plane magnetic field, shielded and unshielded"}
 - {figure: Fig. 12, what: Internal Q against out-of-plane field during alignment}
 - {figure: Fig. 14, what: Qubit frequency against in-plane field in runs 5 and 6 and frequency jumps}

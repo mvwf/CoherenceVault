@@ -45,14 +45,12 @@ devices:
     notes: Al on sapphire with Al airbridges (Ref. 24). No further process given. Materials and chip mount are the same as for
       the group's Xmon qubits.
 measurements:
-- {device: D1, quantity: T_eff, value: 30, unit: mK, statistic: typical, qualifier: '~', data_location: p. 3 and Fig. 2d, notes: Effective
-    temperature from the stray excited population below the classical-quantum crossover, above the fridge temperature.}
-- {device: D1, quantity: C_sigma, value: 100, unit: fF, statistic: reported, qualifier: '~', data_location: p. 2, notes: Lumped
-    capacitance of the CPW loop (one third of its distributed capacitance), as designed.}
+- {device: D1, quantity: T_eff, value: 30, unit: mK, statistic: typical, qualifier: '~', data_location: p. 3 and Fig. 2d, notes: "Effective temperature from the stray excited population below the classical-quantum crossover, above the fridge temperature."}
+- {device: D1, quantity: C_sigma, value: 100, unit: fF, statistic: reported, qualifier: '~', data_location: p. 2, notes: "Lumped capacitance of the CPW loop (one third of its distributed capacitance), as designed."}
 pending_figures:
 - {figure: Fig. 2a, what: Fluxmon T1 against qubit frequency at zero tilt from swap spectroscopy}
-- {figure: Fig. 2b,d, what: Stray excited population and effective temperature against qubit frequency}
-- {figure: Fig. 2c,e, what: Symmetric and antisymmetric flux noise spectral densities against frequency}
+- {figure: "Fig. 2b,d", what: Stray excited population and effective temperature against qubit frequency}
+- {figure: "Fig. 2c,e", what: Symmetric and antisymmetric flux noise spectral densities against frequency}
 - {figure: Fig. 3, what: Antisymmetric flux noise at 500 MHz against effective temperature}
 - {figure: Fig. 4b, what: Macroscopic resonant tunneling rate against tilt bias}
 - {figure: Supplement Fig. 5, what: T1 after field cooling with induced vortices}

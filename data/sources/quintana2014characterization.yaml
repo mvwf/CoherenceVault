@@ -93,15 +93,14 @@ devices:
   resonator: {kind: cpw_quarter_wave, port: hanger, data_location: p. 4}
 measurements:
 - {device: D2, quantity: tan_delta, value: 1.0e-2, unit: '1', statistic: fit_parameter, qualifier: '~', labels: [strong_mill], data_location: p. 3,
-    notes: Intrinsic TLS loss tangent of the ion-mill-damaged sapphire layer from COMSOL, assuming permittivity 10.}
-- {device: D3, quantity: tan_delta, value: 1.6e-3, unit: '1', statistic: min, data_location: p. 3, notes: Net intrinsic TLS loss tangent of
-    the trapped resist contamination, range from the uncertainty in the native AlOx thickness, permittivity and loss.}
+    notes: "Intrinsic TLS loss tangent of the ion-mill-damaged sapphire layer from COMSOL, assuming permittivity 10."}
+- {device: D3, quantity: tan_delta, value: 1.6e-3, unit: '1', statistic: min, data_location: p. 3, notes: "Net intrinsic TLS loss tangent of the trapped resist contamination, range from the uncertainty in the native AlOx thickness, permittivity and loss."}
 - {device: D3, quantity: tan_delta, value: 3.6e-3, unit: '1', statistic: max, data_location: p. 3}
 - {device: D4, quantity: tan_delta, value: 5.1e-4, unit: '1', statistic: fit_parameter, uncertainty: 0.3e-4, labels: [unexposed], data_location: p. 4,
     notes: Intrinsic TLS loss tangent of bulk copolymer resist at low temperature and power.}
 - {device: D4, quantity: tan_delta, value: 7.7e-4, unit: '1', statistic: fit_parameter, uncertainty: 0.5e-4, labels: [duv_exposed], data_location: p. 4,
     notes: Bulk copolymer after deep-UV exposure.}
 pending_figures:
-- {figure: Fig. 1e, what: Qi against photon number for etched, lift-off without descum and lift-off with descum resonators}
+- {figure: Fig. 1e, what: "Qi against photon number for etched, lift-off without descum and lift-off with descum resonators"}
 - {figure: Fig. 2a, what: Qi against photon number for five weak-mill and five strong-mill resonators}
 - {figure: Fig. 4, what: Simulated T1 limit at 6 GHz from each CPW interface against residue permittivity}

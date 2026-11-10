@@ -49,17 +49,13 @@ devices:
         with an optimized capacitor have given over 40 us in earlier work.
 measurements:
 - {device: D1, quantity: T1, value: 7, unit: us, statistic: min, qualifier: '~', labels: [Q1], data_location: p. 2 and Supplement Fig. 2,
-    notes: T1 stated as about 7 to 10 us, independent of the coupling strength.}
+    notes: "T1 stated as about 7 to 10 us, independent of the coupling strength."}
 - {device: D1, quantity: T1, value: 10, unit: us, statistic: max, qualifier: '~', labels: [Q1], data_location: p. 2 and Supplement Fig. 2}
-- {device: D1, quantity: F1Q, value: 99.86, unit: percent, statistic: single, labels: [Q1], data_location: p. 3 and Fig. 3a, notes: Average
-    single-qubit gate fidelity from simplified randomized benchmarking with Pauli gates (the authors call it indicative), Q2 far
-    detuned. With both qubits on resonance at zero coupling it drops by less than 0.1 percent.}
+- {device: D1, quantity: F1Q, value: 99.86, unit: percent, statistic: single, labels: [Q1], data_location: p. 3 and Fig. 3a, notes: "Average single-qubit gate fidelity from simplified randomized benchmarking with Pauli gates (the authors call it indicative), Q2 far detuned. With both qubits on resonance at zero coupling it drops by less than 0.1 percent."}
 - {device: D1, quantity: F2Q, value: 99.07, unit: percent, statistic: single, data_location: p. 4 and Fig. 4c, notes: Adiabatic CZ gate
     of 30 ns from interleaved randomized benchmarking with Pauli gates.}
-- {device: D1, quantity: g_qq, value: 55, unit: MHz, statistic: max, data_location: p. 2-3 and Fig. 2, notes: Q1-Q2 coupling, half of
-    the largest 110 MHz splitting, at 5.67 GHz.}
-- {device: D1, quantity: g_qq, value: 50, unit: kHz, statistic: bound, qualifier: '<', data_location: p. 3 and Supplement Fig. 3b, notes: Residual
-    Q1-Q2 coupling at the off bias (about 0.32 Phi0 of coupler flux), from no swapping after 6 us.}
+- {device: D1, quantity: g_qq, value: 55, unit: MHz, statistic: max, data_location: p. 2-3 and Fig. 2, notes: "Q1-Q2 coupling, half of the largest 110 MHz splitting, at 5.67 GHz."}
+- {device: D1, quantity: g_qq, value: 50, unit: kHz, statistic: bound, qualifier: '<', data_location: p. 3 and Supplement Fig. 3b, notes: "Residual Q1-Q2 coupling at the off bias (about 0.32 Phi0 of coupler flux), from no swapping after 6 us."}
 - {device: D1, quantity: anharmonicity, value: 220, unit: MHz, statistic: reported, data_location: p. 4, notes: Qubit nonlinearity
     stated as a magnitude.}
 - {device: D1, quantity: L_J, value: 9.0, unit: nH, statistic: reported, data_location: p. 2, notes: SQUID inductance as stated.}

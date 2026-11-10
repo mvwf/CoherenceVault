@@ -70,14 +70,14 @@ devices:
       ir_shielding: true
       details: A pair of cryogenic mu-metal shields with aluminum layers, and a copper can coated with SiC and Stycast 2850.
 measurements:
-- {device: D1, quantity: T1, value: 15, unit: us, statistic: min, data_location: Abstract, main text (Qubit coherence) and Fig. 4a,b, labels: [Q1, Q2],
-   notes: Lower end of the T1 range over the whole coupler flux range, both qubits at their sweet spots.}
-- {device: D1, quantity: T1, value: 40, unit: us, statistic: max, data_location: Abstract, main text (Qubit coherence) and Fig. 4a,b, labels: [Q1, Q2],
+- {device: D1, quantity: T1, value: 15, unit: us, statistic: min, data_location: "Abstract, main text (Qubit coherence) and Fig. 4a,b", labels: [Q1, Q2],
+   notes: "Lower end of the T1 range over the whole coupler flux range, both qubits at their sweet spots."}
+- {device: D1, quantity: T1, value: 40, unit: us, statistic: max, data_location: "Abstract, main text (Qubit coherence) and Fig. 4a,b", labels: [Q1, Q2],
    notes: Upper end of the T1 range over the coupler flux range.}
-- {device: D1, quantity: T2E, value: 40, unit: us, statistic: max, data_location: Main text (Qubit coherence) and Fig. 4c,d, labels: [Q1, Q2],
-   notes: Spin-echo times reach up to this value, except where the qubits hybridise with the low-frequency sloshing mode.}
+- {device: D1, quantity: T2E, value: 40, unit: us, statistic: max, data_location: "Main text (Qubit coherence) and Fig. 4c,d", labels: [Q1, Q2],
+   notes: "Spin-echo times reach up to this value, except where the qubits hybridise with the low-frequency sloshing mode."}
 - {device: D1, quantity: T2R, value: 10, unit: us, statistic: min, data_location: Main text (Qubit coherence), labels: [Q1], conditions: {flux_Phi0: sweet_spot},
-   notes: From repeated long Ramsey traces at zero coupler flux, fitted with a two-frequency decay because of charge dispersion.}
+   notes: "From repeated long Ramsey traces at zero coupler flux, fitted with a two-frequency decay because of charge dispersion."}
 - {device: D1, quantity: T2R, value: 30, unit: us, statistic: max, data_location: Main text (Qubit coherence), labels: [Q1], conditions: {flux_Phi0: sweet_spot}}
 - {device: D1, quantity: T2R, value: 25, unit: us, statistic: min, data_location: Main text (Qubit coherence), labels: [Q2], conditions: {flux_Phi0: sweet_spot}}
 - {device: D1, quantity: T2R, value: 40, unit: us, statistic: max, data_location: Main text (Qubit coherence), labels: [Q2], conditions: {flux_Phi0: sweet_spot}}
@@ -86,7 +86,7 @@ measurements:
 - {device: D1, quantity: g_qq, value: 8, unit: MHz, statistic: min, qualifier: '~', data_location: Discussion, labels: [Q1, Q2],
    notes: Range of the tuneable hopping J between the two qubits available in this device.}
 - {device: D1, quantity: g_qq, value: 140, unit: MHz, statistic: max, qualifier: '~', data_location: Discussion and main text (Tuneable single-photon hopping), labels: [Q1, Q2],
-   notes: Largest hopping, measured with the qubits near 5.4 GHz (Supplementary Fig. S3).}
+   notes: "Largest hopping, measured with the qubits near 5.4 GHz (Supplementary Fig. S3)."}
 setups:
 - id: W1
   devices: [D1]

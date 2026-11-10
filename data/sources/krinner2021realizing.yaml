@@ -61,7 +61,7 @@ measurements:
 - {device: D1, quantity: F2Q, value: 98.5, unit: percent, statistic: mean, data_location: Fig. 5 caption,
    notes: Printed as mean two-qubit gate error 1.5(1.0) percent from interleaved randomized benchmarking.}
 - {device: D1, quantity: T2R, value: 74.8, unit: us, statistic: single, labels: [D7], data_location: Table I,
-   notes: Kept out of series S4 because it exceeds twice the printed T1 of 36.0 us; the source gives no explanation, presumably not measured simultaneously.}
+   notes: "Kept out of series S4 because it exceeds twice the printed T1 of 36.0 us; the source gives no explanation, presumably not measured simultaneously."}
 - {device: D1, quantity: T2R, value: 28.9, unit: us, statistic: single, labels: [X4], data_location: Table I,
    notes: Kept out of series S4 because it exceeds twice the printed T1 of 12.6 us; the source gives no explanation.}
 - {device: D1, quantity: T2E, value: 33.1, unit: us, statistic: single, labels: [X4], data_location: Table I,
@@ -195,7 +195,7 @@ setups:
     parts:
     - {stage: mxc, part: directional_coupler, dB: 20}
 pending_figures:
-- {figure: Fig. 9, what: Wiring with attenuation and filters per stage for flux, drive and readout lines}
+- {figure: Fig. 9, what: "Wiring with attenuation and filters per stage for flux, drive and readout lines"}
 - {figure: Fig. 6, what: Population loss against interaction frequency for each qubit (defect modes)}
 - {figure: Fig. 8, what: Ramsey times at idle and at two-qubit interaction frequencies}
 - {figure: Fig. 5, what: Single- and two-qubit gate errors per qubit and pair}

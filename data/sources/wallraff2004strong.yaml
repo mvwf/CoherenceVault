@@ -1,0 +1,51 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wallraff2004strong
+institution: Yale University
+key_variable: First circuit QED, a Cooper pair box strongly coupled to a niobium coplanar waveguide resonator (vacuum Rabi splitting)
+curation:
+  source_read: arXiv v1 PDF (sha256 0ec28195, 8 pages), digest via scripts/paperkit.py plus pages 4, 6 and 7 text
+  source_version: arXiv:cond-mat/0407325v1
+  tier: B
+  curated_by: Claude (intake important batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  n_devices: 1
+  notes: Cooper pair box (split junction, flux tunable via an external coil, gate charge tunable) placed in the gap at a
+    field antinode of the resonator D2. Stored as type other because the vocabulary has no charge qubit type. EJ,max and
+    EC come from a fit to the resonance condition in the dispersive phase map. The resonant vacuum Rabi spectrum is
+    reproduced with a single combined qubit decoherence rate gamma/2pi of 0.7 MHz (gamma = gamma1/2 + gamma_phi), which has
+    no vocabulary quantity and is not stored. Vacuum Rabi splitting about 11.6 MHz. Junction materials are not given in
+    this version.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: si
+  n_devices: 1
+  resonator: {kind: cpw_half_wave, feedline_coupling: capacitive, port: inline_transmission, center_width_um: 10, gap_um: 5,
+    length_mm: 24, data_location: Fig. 1 caption and p2}
+  notes: Meandered full-wave mode resonator coupled at each end by finger capacitors to input and output lines; loss is
+    dominated by the coupling ports. The paper states the internal loss is negligible with an internal Q of about 1e6,
+    without showing that measurement, so it is not stored.
+  fabrication:
+    data_location: Fig. 1 caption
+    substrate: {material: si, details: oxidized 10 x 3 mm2 chip}
+    base_film: {material: Nb}
+    patterning: {lithography: other, details: optical lithography (tool not stated)}
+measurements:
+- {device: D2, quantity: Ql, value: 1.0e+4, unit: '1', statistic: single, qualifier: '~', data_location: Fig. 2b caption,
+   notes: Lorentzian fit of the transmission power spectrum.}
+- {device: D2, quantity: kappa, value: 0.8, unit: MHz, statistic: fit_parameter, data_location: p6 and Fig. 4 caption,
+   conditions: {temperature_mK: 100}, notes: kappa/2pi from a Lorentzian at large detuning with about one photon; temperature
+     is the stated upper bound (below 100 mK).}
+- {device: D2, quantity: f_res, value: 6.044, unit: GHz, statistic: single, data_location: p6}
+- {device: D1, quantity: EJ, value: 8.0, unit: GHz, statistic: fit_parameter, data_location: p6, notes: EJ max at zero flux, error 0.1 GHz.}
+- {device: D1, quantity: EC, value: 5.2, unit: GHz, statistic: fit_parameter, data_location: p6, notes: error 0.1 GHz.}
+pending_figures:
+- {figure: Fig. 2, what: Resonator transmission power and phase spectra with Lorentzian fit; measurement wiring with stage temperatures}
+- {figure: Fig. 3, what: Dispersive phase shift against gate charge and flux}
+- {figure: Fig. 4, what: Vacuum Rabi splitting spectra and anticrossings against gate charge}

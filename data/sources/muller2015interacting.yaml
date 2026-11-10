@@ -1,0 +1,70 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: muller2015interacting
+institution: IBM T.J. Watson Research Center, Karlsruhe Institute of Technology, University of Queensland
+key_variable: Temporal fluctuations of transmon T1 explained by interacting TLS; spectral fluctuations at 30, 50 and 100 mK
+curation:
+  source_read: arXiv v2 PDF (sha256 4384b6df, 14 pages), digest via scripts/paperkit.py plus pages 1, 8 and 9 text
+  source_version: arXiv:1503.01637v2
+  tier: B
+  curated_by: Claude (intake important batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 1
+  notes: Single fixed-frequency 3D transmon whose T1 is tracked repeatedly over many hours; the relaxation rate
+    fluctuates around its mean, and the paper attributes this to high-frequency TLS whose energies wander through the
+    qubit resonance because of interactions with low-frequency thermal fluctuators. Readout cavity machined from 6061
+    aluminium, about 12 GHz, loaded Q 3e+4. A separate phase qubit (from the Martinis group) is used only to track
+    the energy of one junction TLS over time (TLS T1 about 590 ns, T2 about 500 ns); it is not stored as a device.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_rectangular
+    pad_length_um: 700
+    pad_width_um: 350
+    pad_gap_um: 50
+    details: Two 350 um x 700 um pads 50 um apart joined by a 1 um aluminium strip with a 0.1 um x 0.1 um junction.
+      Drive and readout share one coax line with 10 dB attenuation at each stage; 60 dB total output gain.
+    data_location: Appendix A, p. 8
+  fabrication:
+    data_location: Appendix A, p. 8
+    substrate: {material: sapphire}
+    base_film: {material: Al, deposition: ebeam_evaporation, thickness_nm: 120,
+      details: Double-angle aluminium evaporation; paddle thickness 120 nm taken from the Appendix E volume estimate.}
+    junction: {stack: Al/AlOx/Al, deposition: ebeam_evaporation, details: Double-angle evaporation.}
+    packaging:
+      details: Chip held in a rectangular aluminium 6061 cavity (18.6 x 15.5 x 4.2 mm) with small pieces of indium.
+measurements:
+- device: D1
+  quantity: T1
+  value: 80
+  unit: us
+  statistic: time_avg
+  qualifier: '~'
+  data_location: p. 2
+  notes: Average over the long repeated-T1 record that shows the fluctuations.
+- device: D1
+  quantity: f01
+  value: 3.5825
+  unit: GHz
+  statistic: single
+  data_location: Appendix A, p. 8
+- device: D1
+  quantity: anharmonicity
+  value: 171
+  unit: MHz
+  statistic: single
+  data_location: Appendix A, p. 8
+  notes: Printed as a positive magnitude, approximately EC.
+pending_figures:
+- {figure: Fig. 1, what: Relaxation rate of the 3D transmon against time with its mean}
+- {figure: Fig. A2, what: Relaxation-rate time series and spectra at 30 mK}
+- {figure: Fig. A3, what: Same at 50 mK}
+- {figure: Fig. A4, what: Same at 100 mK}

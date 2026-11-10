@@ -1,0 +1,63 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: geerlings2012demonstrating
+institution: Yale University and INRIA Paris-Rocquencourt
+key_variable: Double-drive reset of population (DDROP), driven qubit reset without feedback
+curation:
+  source_read: arXiv v2 PDF (sha256 fe6ed398, 5 pages), digest via scripts/paperkit.py plus page 2 text
+  source_version: arXiv:1211.0491v2
+  tier: B
+  curated_by: Claude (intake important batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  n_devices: 1
+  notes: One transmon in a three-dimensional cavity (cavity 9.1 GHz, qubit 5.0 GHz). Reset to the ground state in under
+    3 us from any initial state, a factor of 60 faster than waiting five T1. Materials and fabrication are not described
+    in the paper.
+  qubit:
+    tunability: fixed_frequency
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    data_location: p1 and p2
+measurements:
+- {device: D1, quantity: T1, value: 37, unit: us, statistic: single, data_location: p2 text,
+   conditions: {temperature_mK: 17}}
+- {device: D1, quantity: T2R, value: 20, unit: us, statistic: single, data_location: p2 text,
+   conditions: {temperature_mK: 17}}
+- {device: D1, quantity: T2E, value: 40, unit: us, statistic: single, data_location: p2 text,
+   conditions: {temperature_mK: 17}}
+- {device: D1, quantity: f01, value: 5.0, unit: GHz, statistic: single, data_location: p2 text}
+- {device: D1, quantity: f_readout, value: 9.1, unit: GHz, statistic: single, data_location: p2 text,
+   notes: Cavity frequency with the qubit in the ground state.}
+- {device: D1, quantity: kappa, value: 3, unit: MHz, statistic: single, data_location: p2 text}
+- {device: D1, quantity: chi, value: 7, unit: MHz, statistic: single, data_location: p2 text,
+   notes: Quoted as chi/2pi; the paper gives chi/kappa = 2.3.}
+- {device: D1, quantity: P_excited, value: 9, unit: percent, statistic: single, data_location: p2 text,
+   notes: Equilibrium excited-state population without reset; upward rate about 400 Hz.}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 17
+  shielding: [ir_shield]
+  data_location: p2 text
+  details: Cavity inside a copper shield coated on the inside with infrared-absorbing material. Only the filtering and the circulators are described.
+  lines:
+  - role: input
+    label: Input lines
+    parts:
+    - {stage: not_stated, part: ir_filter, details: High-frequency filter similar to an earlier reference}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+  - role: output
+    label: Output
+    parts:
+    - {stage: not_stated, part: ir_filter, details: High-frequency filter similar to an earlier reference}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: circulator, count: 2, details: 8-12 GHz}
+    - {stage: not_stated, part: hemt}
+pending_figures:
+- {figure: Fig. 2, what: Excited population against reset pulse duration for four initial states}
+- {figure: Fig. 3, what: Excited and ground population measurement oscillations with and without DDROP}
+- {figure: Fig. 4, what: Reset fidelity against drive amplitudes, simulated and measured}

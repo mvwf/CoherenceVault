@@ -1,0 +1,196 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kelly2014state
+institution: University of California, Santa Barbara; Google Inc.; University of Melbourne
+key_variable: Repetitive bit-flip error detection (repetition code) on a nine-qubit Xmon chain
+curation:
+  source_read: arXiv v1 PDF (sha256 0c63467f, 30 pages), digest via scripts/paperkit.py plus Supplement pages 18, 19, 21 text and Fig. S29 crops
+  source_version: arXiv:1411.7403v1
+  tier: B
+  curated_by: Claude (intake important batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 9
+  labels: [Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8]
+  notes: Linear chain of nine Xmon transmons, five data qubits (even labels) alternating with four measure qubits (odd
+    labels). Average physical T1 29 us; after eight rounds the repetition code lowers the logical error by 2.7 times for
+    five qubits and 8.5 times for nine. Ramsey 1/e times about 15 us near the flux-insensitive point and 2 to 5 us away
+    from it (Fig. S19); the Fig. S23 caption gives 2 to 3 us Ramsey and 20 to 30 us T1 for the measure qubits at their operating points.
+    Per-qubit simultaneous readout errors, single-qubit gate errors (0.06 to 0.1 percent) and the readout frequencies
+    are given for the measure qubits only.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    readout_coupling: capacitive
+    feedline_coupling: inductive
+    purcell_filter: true
+    purcell_filter_type: shared_half_wave
+    flux_bias: on_chip_line
+    drive_line: dedicated
+    coupler: direct_capacitive
+    qubits_per_resonator: 1
+    details: Individual readout resonators (about 30 MHz apart) coupled inductively to one half-wave bandpass filter of
+      about 220 MHz bandwidth, weakly coupled to the input (Q about 300) and strongly to the output (Q about 33). IMPA
+      first-stage amplifier, gain 15 to 18 dB. Xmon capacitor with 24 um gap and 24 um centre width.
+    data_location: Supplement p18-19 and Table S3
+  fabrication:
+    data_location: Supplement p18
+    substrate: {material: sapphire}
+    base_film:
+      material: Al
+      deposition: mbe
+    patterning:
+      details: BCl3/Cl2 reactive ion etch in two separate steps (wiring, then qubit capacitor and resonators). SiO2 (200
+        nm) crossover dielectric and 200 nm Al crossovers after in-situ Ar ion mill, e-beam evaporation and lift-off.
+    junction:
+      stack: Al/AlOx/Al
+      deposition: ebeam_evaporation
+      details: Electron-beam lithography, in-situ Ar ion mill, double-angle shadow evaporation.
+measurements:
+- {device: D1, quantity: T1, value: 29, unit: us, statistic: mean, data_location: p4 text,
+   notes: As stated in the main text; the nine idle-point values of Table S3 average lower (validator warning expected).}
+- {device: D1, quantity: T2R, value: 15, unit: us, statistic: typical, data_location: Supplement p18 text,
+   notes: Ramsey 1/e time near the flux-insensitive point; 2 to 5 us away from it.}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [[Q0, 26.3], [Q1, 24.7], [Q2, 39.2], [Q3, 21.3], [Q4, 41.1], [Q5, 19.1], [Q6, 22.0], [Q7, 28.1], [Q8, 18.6]]
+  method: table
+  data_location: Table S3
+  notes: At the idling point.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[Q0, 5.30], [Q1, 5.93], [Q2, 5.39], [Q3, 5.90], [Q4, 5.36], [Q5, 5.94], [Q6, 5.33], [Q7, 5.91], [Q8, 5.39]]
+  method: table
+  data_location: Table S3
+  notes: Maximum frequency.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[Q0, 4.3], [Q1, 5.18], [Q2, 4.43], [Q3, 5.28], [Q4, 4.49], [Q5, 5.40], [Q6, 4.60], [Q7, 5.46], [Q8, 4.7]]
+  method: table
+  data_location: Table S3
+  notes: Idle frequency, where the T1 of S1 applies.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: GHz
+  columns: [label, value]
+  points: [[Q0, -0.230], [Q1, -0.216], [Q2, -0.229], [Q3, -0.214], [Q4, -0.227], [Q5, -0.214], [Q6, -0.242], [Q7, -0.212], [Q8, -0.225]]
+  method: table
+  data_location: Table S3
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[Q0, 6.748], [Q1, 6.626], [Q2, 6.778], [Q3, 6.658], [Q4, 6.601], [Q5, 6.687], [Q6, 6.540], [Q7, 6.718], [Q8, 6.567]]
+  method: table
+  data_location: Table S3
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: GHz
+  columns: [label, value]
+  points: [[Q0, 0.110], [Q1, 0.128], [Q2, 0.111], [Q3, 0.109], [Q4, 0.110], [Q5, 0.110], [Q6, 0.098], [Q7, 0.111], [Q8, 0.104]]
+  method: table
+  data_location: Table S3
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: readout_error
+  unit: percent
+  columns: [label, value]
+  points: [[Q0, 1.5], [Q1, 0.4], [Q2, 6.7], [Q3, 0.7], [Q4, 4.8], [Q5, 1.3], [Q6, 1.7], [Q7, 1.1], [Q8, 1.8]]
+  method: table
+  data_location: Table S3
+  notes: Individual readout error, printed as a fraction. Simultaneous readout errors for the measure qubits are 0.4,
+    1.2, 2.2 and 1.3 percent.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  columns: [label, value]
+  points: [[Q0, 1.3], [Q1, 0.7], [Q2, 2.8], [Q3, 1.0], [Q4, 3.7], [Q5, 1.8], [Q6, 1.2], [Q7, 0.9], [Q8, 1.2]]
+  method: table
+  data_location: Table S3
+  notes: Thermal excited population, printed as a fraction.
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [magnetic_shield, ir_shield]
+  data_location: Fig. S29
+  details: Read from the wiring diagram. Processor in a magnetic shield with IR-black coating at the 20 mK stage. One XY
+    and one Z line per qubit. Room-temperature amplifiers (Miteq) after the HEMT.
+  lines:
+  - role: drive
+    label: XY
+    count: 9
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: ir_filter, details: Light-tight low-pass}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 7.5}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: flux
+    label: Z
+    count: 9
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.5, model: Mini Circuits VLFX-500}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Light-tight low-pass}
+    - {stage: mxc, part: bias_tee, details: DC joins through a 1.5 kOhm cold resistor at 4 K and a copper-powder filter at 20 mK}
+  - role: readout_input
+    label: Readout in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Light-tight low-pass}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 7.5}
+    - {stage: mxc, part: attenuator, dB: 20}
+  - role: pump
+    label: IMPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: bandpass_filter, model: Marki FB-1310}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: bias_tee, model: Sigatek SB11D2, details: Combines pump with IMPA flux bias (RC and copper-powder filtered)}
+  - role: output
+    label: Readout out
+    parts:
+    - {stage: mxc, part: ir_filter, details: Light-tight low-pass}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 7.5, model: Marki FLP-0750}
+    - {stage: mxc, part: isolator, count: 2, model: QuinStar CTH1392KS}
+    - {stage: mxc, part: circulator, details: Reflects the signal off the IMPA}
+    - {stage: mxc, part: jpa, details: IMPA}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNC4_8A}
+    - {stage: room_temperature, part: amplifier, count: 2, model: Miteq AFS3-00102000-22-10P-4}
+pending_figures:
+- {figure: Fig. S18, what: T1 against frequency per qubit}
+- {figure: Fig. S19, what: Ramsey times against frequency}
+- {figure: Fig. 4, what: Logical state preservation against number of cycles for five and nine qubits}

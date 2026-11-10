@@ -1,0 +1,216 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sage2010study
+institution: MIT Lincoln Laboratory
+pi_lab: Oliver and Welander
+key_variable: Metal (Nb, Al, Re, TiN), substrate and surface oxide, and CPW width against low-power TLS loss and high-power Qi of half-wave resonators
+curation:
+  source_read: arXiv v2 PDF (sha256 299ba8a2, 26 pages), digest via scripts/paperkit.py plus pages 3, 6 and 11 text
+  source_version: arXiv:1010.6063v2
+  tier: B
+  curated_by: Claude (intake important batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: si
+  n_devices: 2
+  labels: [W3, W10]
+  resonator: {kind: cpw_half_wave, feedline_coupling: capacitive, port: inline_transmission, data_location: Sec. II and Fig. 1,
+    details: "Meandered, fundamental 2 to 3 GHz, about 50 Ohm; W3 has W = 3 um and S = 2 um, W10 has W = 10 um and S = 5 um; gap or L-coupler to input and output feedlines"}
+  notes: Nb (poly) on wet thermal SiO2 on Si. Sub-devices W3 and W10 are the two center-strip widths compared in Fig. 2 and Table I.
+  fabrication:
+    data_location: Sec. III
+    substrate: {material: si, details: high-resistivity Si with 500 nm wet thermal SiO2 (diffusion furnace), wafer_diameter_mm: 150}
+    base_film: {material: Nb, deposition: sputter, deposition_temp_C: room_temperature, thickness_nm: 200, details: polycrystalline; 1.5 to 2 mTorr}
+    patterning: {lithography: other, etch: dry_fluorine, details: I-line SPR511 resist and fluorine RIE}
+    packaging: {enclosure: closed Au-plated OFHC copper package with K connectors and Ti/Au on alumina launch, enclosure_material: other, wirebonded: true}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: si
+  n_devices: 2
+  labels: [W3, W10]
+  resonator: {kind: cpw_half_wave, feedline_coupling: capacitive, port: inline_transmission, data_location: Sec. II and Fig. 1,
+    details: "Meandered, fundamental 2 to 3 GHz, about 50 Ohm; W3 has W = 3 um and S = 2 um, W10 has W = 10 um and S = 5 um; gap or L-coupler to input and output feedlines"}
+  notes: Nb (poly) on H-passivated Si. Sub-devices W3 and W10 are the two center-strip widths compared in Fig. 2 and Table I.
+  fabrication:
+    data_location: Sec. III
+    substrate: {material: si, preparation: [other], details: high-resistivity Si with native oxide removed and hydrogen passivated just before deposition}
+    base_film: {material: Nb, deposition: sputter, deposition_temp_C: room_temperature, thickness_nm: 200, details: polycrystalline; 1.5 to 2 mTorr}
+    patterning: {lithography: other, etch: dry_fluorine, details: I-line SPR511 resist and fluorine RIE}
+    packaging: {enclosure: closed Au-plated OFHC copper package with K connectors and Ti/Au on alumina launch, enclosure_material: other, wirebonded: true}
+- id: D3
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: sapphire
+  n_devices: 2
+  labels: [W3, W10]
+  resonator: {kind: cpw_half_wave, feedline_coupling: capacitive, port: inline_transmission, data_location: Sec. II and Fig. 1,
+    details: "Meandered, fundamental 2 to 3 GHz, about 50 Ohm; W3 has W = 3 um and S = 2 um, W10 has W = 10 um and S = 5 um; gap or L-coupler to input and output feedlines"}
+  notes: Nb (poly) on sapphire. Sub-devices W3 and W10 are the two center-strip widths compared in Fig. 2 and Table I.
+  fabrication:
+    data_location: Sec. III
+    substrate: {material: sapphire, preparation: [piranha, other], details: SC1 and piranha clean, wafer_diameter_mm: 50}
+    base_film: {material: Nb, deposition: sputter, thickness_nm: 200, details: polycrystalline; 10 mTorr}
+    patterning: {lithography: other, etch: dry_fluorine, details: EZ1450 resist and fluorine RIE}
+    packaging: {enclosure: closed Au-plated OFHC copper package with K connectors and Ti/Au on alumina launch, enclosure_material: other, wirebonded: true}
+- id: D4
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: si
+  n_devices: 2
+  labels: [W3, W10]
+  resonator: {kind: cpw_half_wave, feedline_coupling: capacitive, port: inline_transmission, data_location: Sec. II and Fig. 1,
+    details: "Meandered, fundamental 2 to 3 GHz, about 50 Ohm; W3 has W = 3 um and S = 2 um, W10 has W = 10 um and S = 5 um; gap or L-coupler to input and output feedlines"}
+  notes: Al (poly) on dry SiO2 on Si. Sub-devices W3 and W10 are the two center-strip widths compared in Fig. 2 and Table I.
+  fabrication:
+    data_location: Sec. III
+    substrate: {material: si, details: high-resistivity Si with dry thermal SiO2 (grown in dry oxygen)}
+    base_film: {material: Al, deposition: sputter, deposition_temp_C: room_temperature, thickness_nm: 300, details: polycrystalline; 1.5 to 2 mTorr}
+    patterning: {lithography: other, etch: dry_chlorine, details: I-line SPR511 resist and chlorine RIE}
+    packaging: {enclosure: closed Au-plated OFHC copper package with K connectors and Ti/Au on alumina launch, enclosure_material: other, wirebonded: true}
+- id: D5
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: si
+  n_devices: 2
+  labels: [W3, W10]
+  resonator: {kind: cpw_half_wave, feedline_coupling: capacitive, port: inline_transmission, data_location: Sec. II and Fig. 1,
+    details: "Meandered, fundamental 2 to 3 GHz, about 50 Ohm; W3 has W = 3 um and S = 2 um, W10 has W = 10 um and S = 5 um; gap or L-coupler to input and output feedlines"}
+  notes: Al (poly) on H-passivated Si. Sub-devices W3 and W10 are the two center-strip widths compared in Fig. 2 and Table I.
+  fabrication:
+    data_location: Sec. III
+    substrate: {material: si, preparation: [other], details: high-resistivity Si with native oxide removed and hydrogen passivated just before deposition}
+    base_film: {material: Al, deposition: sputter, deposition_temp_C: room_temperature, thickness_nm: 300, details: polycrystalline; 1.5 to 2 mTorr}
+    patterning: {lithography: other, etch: dry_chlorine, details: I-line SPR511 resist and chlorine RIE}
+    packaging: {enclosure: closed Au-plated OFHC copper package with K connectors and Ti/Au on alumina launch, enclosure_material: other, wirebonded: true}
+- id: D6
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 2
+  labels: [W3, W10]
+  resonator: {kind: cpw_half_wave, feedline_coupling: capacitive, port: inline_transmission, data_location: Sec. II and Fig. 1,
+    details: "Meandered, fundamental 2 to 3 GHz, about 50 Ohm; W3 has W = 3 um and S = 2 um, W10 has W = 10 um and S = 5 um; gap or L-coupler to input and output feedlines"}
+  notes: Al (poly) on sapphire. Sub-devices W3 and W10 are the two center-strip widths compared in Fig. 2 and Table I.
+  fabrication:
+    data_location: Sec. III
+    substrate: {material: sapphire, preparation: [piranha, other], details: SC1 and piranha clean}
+    base_film: {material: Al, deposition: sputter, thickness_nm: 300, details: polycrystalline; 6 mTorr}
+    patterning: {lithography: other, etch: wet, details: EZ1450 resist and wet etch}
+    packaging: {enclosure: closed Au-plated OFHC copper package with K connectors and Ti/Au on alumina launch, enclosure_material: other, wirebonded: true}
+- id: D7
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 2
+  labels: [W3, W10]
+  resonator: {kind: cpw_half_wave, feedline_coupling: capacitive, port: inline_transmission, data_location: Sec. II and Fig. 1,
+    details: "Meandered, fundamental 2 to 3 GHz, about 50 Ohm; W3 has W = 3 um and S = 2 um, W10 has W = 10 um and S = 5 um; gap or L-coupler to input and output feedlines"}
+  notes: Al (epi) on c-plane sapphire. Sub-devices W3 and W10 are the two center-strip widths compared in Fig. 2 and Table I.
+  fabrication:
+    data_location: Sec. III
+    substrate: {material: sapphire, orientation: c-plane, preparation: [piranha, other], details: SC1 and piranha clean}
+    base_film: {material: Al, phase: epitaxial (111), deposition: mbe, deposition_temp_C: 20, thickness_nm: 200}
+    patterning: {lithography: other, etch: wet, details: EZ1450 resist and wet etch}
+    packaging: {enclosure: closed Au-plated OFHC copper package with K connectors and Ti/Au on alumina launch, enclosure_material: other, wirebonded: true}
+- id: D8
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Re
+  substrate: sapphire
+  n_devices: 2
+  labels: [W3, W10]
+  resonator: {kind: cpw_half_wave, feedline_coupling: capacitive, port: inline_transmission, data_location: Sec. II and Fig. 1,
+    details: "Meandered, fundamental 2 to 3 GHz, about 50 Ohm; W3 has W = 3 um and S = 2 um, W10 has W = 10 um and S = 5 um; gap or L-coupler to input and output feedlines"}
+  notes: Re (epi) on c-plane sapphire. Sub-devices W3 and W10 are the two center-strip widths compared in Fig. 2 and Table I.
+  fabrication:
+    data_location: Sec. III
+    substrate: {material: sapphire, orientation: c-plane, preparation: [piranha, other], details: SC1 and piranha clean}
+    base_film: {material: Re, phase: epitaxial (001), deposition: mbe, deposition_temp_C: 850, thickness_nm: 150}
+    patterning: {lithography: other, etch: dry_fluorine, details: I-line SPR511 resist and fluorine RIE}
+    packaging: {enclosure: closed Au-plated OFHC copper package with K connectors and Ti/Au on alumina launch, enclosure_material: other, wirebonded: true}
+- id: D9
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: si
+  n_devices: 2
+  labels: [W3, W10]
+  resonator: {kind: cpw_half_wave, feedline_coupling: capacitive, port: inline_transmission, data_location: Sec. II and Fig. 1,
+    details: "Meandered, fundamental 2 to 3 GHz, about 50 Ohm; W3 has W = 3 um and S = 2 um, W10 has W = 10 um and S = 5 um; gap or L-coupler to input and output feedlines"}
+  notes: TiN (poly) on Si. Sub-devices W3 and W10 are the two center-strip widths compared in Fig. 2 and Table I.
+  fabrication:
+    data_location: Sec. III
+    substrate: {material: si, details: high-resistivity Si (surface preparation for TiN not stated)}
+    base_film: {material: TiN, deposition: sputter, details: polycrystalline; reactive sputtering of Ti in N2/Ar with 80 percent N2 partial pressure; thickness not stated}
+    patterning: {lithography: other, etch: dry_chlorine, details: I-line SPR511 resist and chlorine RIE}
+    packaging: {enclosure: closed Au-plated OFHC copper package with K connectors and Ti/Au on alumina launch, enclosure_material: other, wirebonded: true}
+measurements:
+- {device: D6, sub_device: W3, quantity: Qi_HP, value: 2.5e+6, unit: '1', statistic: best, data_location: Sec. IV (p13) and Abstract,
+   conditions: {temperature_mK: 10}, notes: Highest internal Q of the study at high power; the abstract states above 2e6. Temperature is the stated upper bound.}
+- {device: D9, sub_device: W10, quantity: Qi_SP, value: 6.5e+5, unit: '1', statistic: best, data_location: p9 and Abstract,
+   conditions: {temperature_mK: 10}, notes: Highest unsaturated (low power) internal Q, at a power comparable to one photon (abstract gives 6e5).}
+- {device: D9, sub_device: W10, quantity: tan_delta, value: 9.6e-7, unit: '1', statistic: best, data_location: Table I and p10,
+   notes: Lowest effective TLS loss tangent of all devices.}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+   data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits).,
+   points: [[W10, 2.4e-5], [W3, 5.7e-5]]}
+- {id: S2, device: D2, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+   data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits).,
+   points: [[W10, 1.5e-5], [W3, 3.7e-5]]}
+- {id: S3, device: D3, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+   data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits).,
+   points: [[W10, 1.8e-5], [W3, 2.3e-5]]}
+- {id: S4, device: D4, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+   data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits). W3 is NA in the table (fit error comparable to value).,
+   points: [[W10, 2.0e-5]]}
+- {id: S5, device: D5, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+   data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits). W3 is NA in the table (fit error comparable to value).,
+   points: [[W10, 1.5e-6]]}
+- {id: S6, device: D6, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+   data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits). W3 is NA in the table (fit error comparable to value).,
+   points: [[W10, 1.6e-6]]}
+- {id: S7, device: D7, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+   data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits).,
+   points: [[W10, 1.8e-6], [W3, 6.5e-6]]}
+- {id: S8, device: D8, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+   data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits).,
+   points: [[W10, 1.8e-6], [W3, 3.3e-6]]}
+- {id: S9, device: D9, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+   data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits).,
+   points: [[W10, 9.6e-7], [W3, 3.0e-6]]}
+setups:
+- id: W1
+  devices: [D1, D2, D3, D4, D5, D6, D7, D8, D9]
+  base_temperature_mK: 10
+  data_location: Sec. II
+  details: Dilution refrigerator below 10 mK for low-power data; temperature sweeps in a 3He refrigerator at 260 mK base with similar wiring. Weak resonator coupling (insertion loss at least 20 dB) shields the device from amplifier noise without isolators or circulators.
+  lines:
+  - role: input
+    label: VNA excitation
+    stated_attenuation_dB: 30
+    parts:
+    - {stage: not_stated, part: attenuator, dB: 30, details: About 30 dB of cold attenuation in total}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: switch, details: SP6T switch selecting one of six devices}
+    - {stage: not_stated, part: attenuator, dB: 3, details: About 3 dB to thermalize the lines}
+    - {stage: 4K, part: hemt, gain_dB: 30, details: 1 to 10 GHz bandwidth and about 25 K noise temperature}
+    - {stage: room_temperature, part: amplifier, gain_dB: 60, details: About 60 dB in total}
+pending_figures:
+- {figure: Fig. 2, what: Internal Q against circulating power and photon number for each metal and substrate at W = 3 and 10 um}
+- {figure: Fig. 3, what: Frequency shift against temperature and Qi against power for a Nb/SiO2/Si device with W = 3 to 25 um}
+- {figure: Fig. 4, what: High-power Qi against S+W for Re and Al devices (radiation loss fit)}
+- {figure: Fig. 5, what: Pump-probe Qi against probe power for the first four harmonics of a Nb/SiO2/Si resonator}

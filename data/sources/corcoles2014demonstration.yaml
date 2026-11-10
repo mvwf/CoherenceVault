@@ -1,0 +1,131 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: corcoles2014demonstration
+institution: IBM T.J. Watson Research Center
+key_variable: Detection of arbitrary single-qubit errors by stabilizer measurements on a four-qubit square lattice
+curation:
+  source_read: arXiv v1 PDF (sha256 14cf07bd, 12 pages), digest via scripts/paperkit.py plus pages 4 to 6 text
+  source_version: arXiv:1410.6419v1
+  tier: B
+  curated_by: Claude (intake important batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si, 720 um thick
+  freq_GHz_min: 5.101
+  freq_GHz_max: 5.415
+  n_devices: 4
+  labels: [Q1, Q2, Q3, Q4]
+  notes: Four fixed-frequency transmons on a square, each pair coupled by a bus resonator (designed 8 and 7.5 GHz,
+    not measured), two code qubits and two syndrome qubits, with echoed cross-resonance gates (tau 190 to 440 ns).
+    Anharmonicities around 330 MHz (sign not printed). Simultaneous single-qubit randomized benchmarking gives errors
+    per gate of 1.07e-3 to 2.22e-3 (Table I); readout assignment fidelities 94.2 to 96.5 percent (Table II).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    coupler: bus_resonator
+    qubits_per_resonator: 1
+    details: Individual CPW readout resonators near 6.5 and 6.7 GHz, each line read through a JPA followed by a HEMT.
+      Four bus resonators join neighbouring qubits around the square.
+    data_location: p4-5 Device parameters, Methods p6
+  fabrication:
+    data_location: p4 Device fabrication
+    substrate: {material: si, thickness_um: 720}
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 200
+      details: Resonators, qubit capacitors and coupling capacitors defined in one optical lithography step and reactive
+        ion etched.
+    junction:
+      stack: Al/AlOx/Al
+      deposition: ebeam_evaporation
+      details: Electron-beam lithography, double-angle Al deposition of 35 and 85 nm layers, lift-off.
+measurements:
+- {device: D1, quantity: anharmonicity, value: 330, unit: MHz, statistic: typical, qualifier: '~', data_location: p5 text,
+   notes: Magnitude as printed, no sign given.}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [[Q1, 33], [Q2, 36], [Q3, 31], [Q4, 29]]
+  method: text
+  data_location: p5 Device parameters
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value]
+  points: [[Q1, 17], [Q2, 16], [Q3, 18], [Q4, 22]]
+  method: text
+  data_location: p5 Device parameters
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[Q1, 5.303], [Q2, 5.101], [Q3, 5.291], [Q4, 5.415]]
+  method: text
+  data_location: p4 Device parameters
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[Q1, 6.494], [Q2, 6.695], [Q3, 6.491], [Q4, 6.693]]
+  method: text
+  data_location: p5 Device parameters
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: two_chi
+  unit: MHz
+  columns: [label, value]
+  points: [[Q1, -3.0], [Q2, -2.0], [Q3, -2.5], [Q4, -2.8]]
+  method: text
+  data_location: p5 Device parameters
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: kHz
+  columns: [label, value]
+  points: [[Q1, 615], [Q2, 440], [Q3, 287], [Q4, 1210]]
+  method: text
+  data_location: p5 Device parameters
+  notes: Readout resonator linewidths.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Oxford Triton
+  base_temperature_mK: 15
+  shielding: [cryoperm, ir_shield]
+  data_location: Methods p6
+  details: Cryoperm shield coated inside with CR-124 eccosorb. Control lines attenuated at several stages (values in
+    Extended Data Fig. 2, not read), home-made eccosorb filters at the coldest plate. JPA then HEMT on each readout line.
+  lines:
+  - role: drive
+    label: Qubit control
+    parts:
+    - {stage: mxc, part: ir_filter, details: Home-made eccosorb filter}
+  - role: output
+    label: Readout, one per qubit
+    count: 4
+    parts:
+    - {stage: mxc, part: jpa, details: Provided by UC Berkeley}
+    - {stage: not_stated, part: hemt}
+pending_figures:
+- {figure: Fig. 2, what: Syndrome single-shot histograms and code-qubit state tomography}
+- {figure: Fig. 4, what: Extracted error probabilities for applied X, Y, Z errors}
+- {figure: Extended Data Fig. 2, what: Full wiring schematic with attenuation per stage}

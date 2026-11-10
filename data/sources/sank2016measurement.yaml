@@ -1,0 +1,72 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sank2016measurement
+institution: Google Inc., University of California Santa Barbara, University of California Riverside
+key_variable: Readout resonator photon number (stimulation power) and qubit detuning driving measurement-induced transitions
+curation:
+  source_read: arXiv v2 PDF (sha256 bb3edf88, 10 pages), digest via scripts/paperkit.py plus paperkit grep
+  source_version: arXiv:1606.05721v2
+  tier: B
+  curated_by: Claude (intake important batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 1
+  notes: One flux-tunable transmon capacitively coupled to a quarter-wave CPW readout resonator, which couples
+    inductively to a bandpass Purcell filter (Q about 30). Strong resonator drive at a few tens of photons induces
+    transitions out of the computational space (up to the sixth transmon level), explained by level crossings beyond
+    the rotating-wave approximation. Resonator decay is stated as kappa about 1/(37 ns); not stored as a rate since the
+    unit conversion would be a computed value.
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    readout_coupling: capacitive
+    purcell_filter: true
+    purcell_filter_type: bandpass_other
+    data_location: p. 1 and Fig. 1 caption
+measurements:
+- device: D1
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: min
+  data_location: Ref. note [28], p. 6
+  notes: T1 range 20 to 40 us over the qubit frequencies used.
+- device: D1
+  quantity: T1
+  value: 40
+  unit: us
+  statistic: max
+  data_location: Ref. note [28], p. 6
+- device: D1
+  quantity: f01
+  value: 5.4
+  unit: GHz
+  statistic: max
+  data_location: p. 1
+  notes: Maximum frequency at zero flux bias.
+- device: D1
+  quantity: anharmonicity
+  value: -221
+  unit: MHz
+  statistic: single
+  data_location: p. 1
+- device: D1
+  quantity: f_readout
+  value: 6.78
+  unit: GHz
+  statistic: single
+  qualifier: '~'
+  data_location: p. 1
+- device: D1
+  quantity: g_qr
+  value: 87
+  unit: MHz
+  statistic: single
+  qualifier: '~'
+  data_location: p. 1
+pending_figures:
+- {figure: Fig. 2, what: Transition probabilities to higher transmon states against stimulation power and qubit frequency}

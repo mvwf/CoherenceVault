@@ -1,0 +1,55 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: acharya2022suppressing
+institution: Google Quantum AI
+key_variable: Surface code distance (3 against 5) on a 72-qubit Sycamore processor, logical error per cycle
+curation:
+  source_read: arXiv v2 PDF (sha256 38e1fc02, 44 pages), digest via scripts/paperkit.py plus paperkit grep and a 90 dpi
+    crop of Fig. 1; supplement not read in full
+  source_version: arXiv:2207.06431v2
+  tier: B
+  curated_by: Claude (intake important batch 3)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 72
+  notes: Expanded Sycamore processor with 72 frequency-tunable transmons and 121 tunable couplers on a square lattice,
+    dispersive readout. A 49-qubit distance-5 surface code (25 data, 24 measure qubits) is compared with four 17-qubit
+    distance-3 subgrids. Cycle 921 ns including 500 ns measurement and 160 ns reset. Logical error per cycle with the
+    tensor-network decoder is 2.914 percent for distance 5 against 3.028 percent averaged over distance 3 (belief
+    matching 3.056 against 3.118 percent); a distance-25 repetition code reaches 1.7e-6 per cycle. The ratio of these
+    is not stored since the experimental Lambda is not printed (the simulated Lambda_3/5 is 1.10). Base metal and
+    fabrication are not described in this paper.
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    coupler: tunable_coupler
+    data_location: p. 2 and Supplement p. 12
+measurements:
+- device: D1
+  quantity: T1
+  value: 20
+  unit: us
+  statistic: mean
+  data_location: p. 2
+- device: D1
+  quantity: T2CPMG
+  value: 30
+  unit: us
+  statistic: mean
+  data_location: p. 2
+- device: D1
+  quantity: readout_error
+  value: 1.96
+  unit: percent
+  statistic: mean
+  data_location: Supplement Table I
+  notes: Average readout error probability at the distance-5 operation point (printed as 1.96e-2). The same table gives
+    average single-qubit gate error 1.09e-3, CZ error 6.05e-3, reset 1.86e-3 and data-qubit idle error 2.46e-2.
+pending_figures:
+- {figure: Fig. 1c, what: Cumulative distributions of single-qubit, CZ, measurement and idle errors}
+- {figure: Fig. S7, what: Per-qubit heatmaps of f01, anharmonicity, maximum frequency, T1, T2 CPMG and gate errors}
+- {figure: Fig. S9, what: Per-resonator heatmaps of readout frequency, ringdown time and coupling}
+- {figure: Fig. S8, what: Per-pair heatmaps of CZ interaction frequency, coupling and CZ error}

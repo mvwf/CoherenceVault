@@ -1,0 +1,201 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: krinner2021realizing
+institution: ETH Zurich; Universite de Sherbrooke; RWTH Aachen and Forschungszentrum Julich
+key_variable: Repeated error correction in a 17-qubit distance-three surface code
+curation:
+  source_read: arXiv v1 PDF (sha256 d328de42, 28 pages), digest via scripts/paperkit.py plus Table I page 10 text and paperkit grep of Appendices A and D
+  source_version: arXiv:2112.03708v1
+  tier: B
+  curated_by: Claude (intake important batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity silicon
+  freq_GHz_min: 3.74
+  freq_GHz_max: 6.328
+  n_devices: 17
+  labels: [D1, D2, D3, D4, D5, D6, D7, D8, D9, X1, X2, X3, X4, Z1, Z2, Z3, Z4]
+  notes: Seventeen flux-tunable transmons, nine data qubits idling near 4 GHz at their lower sweet spot and eight
+    auxiliary qubits near 6 GHz at their upper sweet spot, with CZ gates by flux pulses. Mean single-qubit gate error
+    0.09 percent and mean two-qubit gate error 1.5 percent. Logical qubit lifetimes T1,L = 16.4 us and T2,L = 18.2 us
+    for a 1.1 us cycle (not stored as physical measurements). Most qubits show 0 to 3 narrow defect bands with large
+    population loss when flux-tuned (Fig. 6). Residual ZZ estimated below about 8 kHz from design.
+  qubit:
+    tunability: flux_tunable
+    junction_config: asymmetric_squid
+    readout: planar_resonator
+    readout_resonator: cpw_quarter_wave
+    purcell_filter: true
+    purcell_filter_type: individual_resonator
+    flux_bias: on_chip_line
+    drive_line: dedicated
+    coupler: direct_capacitive
+    qubits_per_resonator: 1
+    details: Each qubit has its own quarter-wave readout resonator and quarter-wave Purcell filter, strong qubit-resonator
+      coupling (about 169 MHz auxiliary, 252 MHz data) and kappa_eff about 10 MHz. Couplers are listed among the
+      patterned elements; coupling type not checked further.
+    data_location: Sec. Qubit-readout architecture and Appendix A
+  fabrication:
+    data_location: Appendix A
+    substrate: {material: si, details: High-resistivity silicon.}
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 150
+    patterning:
+      details: Photolithography and reactive ion etching; Al-Ti-Al trilayer airbridges made by two-layer resist
+        photolithography with reflow.
+    junction:
+      stack: Al/AlOx/Al
+      deposition: ebeam_evaporation
+      details: Electron-beam lithography and shadow evaporation, contact to the Nb film through Al bandages from a second
+        lithography and evaporation round.
+measurements:
+- {device: D1, quantity: T1, value: 32.5, unit: us, statistic: mean, data_location: Table I}
+- {device: D1, quantity: T2R, value: 37.5, unit: us, statistic: mean, data_location: Table I}
+- {device: D1, quantity: T2E, value: 47.0, unit: us, statistic: mean, data_location: Table I}
+- {device: D1, quantity: F2Q, value: 98.5, unit: percent, statistic: mean, data_location: Fig. 5 caption,
+   notes: Printed as mean two-qubit gate error 1.5(1.0) percent from interleaved randomized benchmarking.}
+- {device: D1, quantity: T2R, value: 74.8, unit: us, statistic: single, labels: [D7], data_location: Table I,
+   notes: Kept out of series S4 because it exceeds twice the printed T1 of 36.0 us; the source gives no explanation, presumably not measured simultaneously.}
+- {device: D1, quantity: T2R, value: 28.9, unit: us, statistic: single, labels: [X4], data_location: Table I,
+   notes: Kept out of series S4 because it exceeds twice the printed T1 of 12.6 us; the source gives no explanation.}
+- {device: D1, quantity: T2E, value: 33.1, unit: us, statistic: single, labels: [X4], data_location: Table I,
+   notes: Kept out of series S5 because it exceeds twice the printed T1 of 12.6 us; the source gives no explanation.}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[D1, 3.885], [D2, 3.994], [D3, 3.952], [D4, 3.878], [D5, 3.895], [D6, 3.74], [D7, 4.056], [D8, 3.993], [D9, 4.143], [X1, 6.097], [X2, 5.885], [X3, 6.022], [X4, 6.049], [Z1, 6.328], [Z2, 6.192], [Z3, 5.956], [Z4, 6.037]]
+  method: table
+  data_location: Table I
+  notes: Idle frequency (data qubits at the lower, auxiliary qubits at the upper sweet spot).
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points: [[D1, -184], [D2, -184], [D3, -183], [D4, -184], [D5, -186], [D6, -184], [D7, -181], [D8, -183], [D9, -181], [X1, -170], [X2, -174], [X3, -170], [X4, -170], [Z1, -163], [Z2, -168], [Z3, -171], [Z4, -170]]
+  method: table
+  data_location: Table I
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [[D1, 29.1], [D2, 33.0], [D3, 65.5], [D4, 59.3], [D5, 32.2], [D6, 60.2], [D7, 36.0], [D8, 33.1], [D9, 25.9], [X1, 12.4], [X2, 17.4], [X3, 18.5], [X4, 12.6], [Z1, 17.0], [Z2, 42.7], [Z3, 29.7], [Z4, 27.5]]
+  method: table
+  data_location: Table I
+  notes: Device mean 32.5 us.
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: T2R
+  unit: us
+  columns: [label, value]
+  points: [[D1, 35.0], [D2, 13.5], [D3, 33.9], [D4, 74.3], [D5, 46.1], [D6, 78.1], [D8, 41.4], [D9, 31.7], [X1, 5.6], [X2, 14.3], [X3, 20.7], [Z1, 29.3], [Z2, 33.1], [Z3, 48.0], [Z4, 28.9]]
+  method: table
+  data_location: Table I
+  notes: Ramsey T2*; device mean 37.5 us. D7 (74.8 us) and X4 (28.9 us) are stored as separate measurements because they exceed twice the T1 printed for the same qubit.
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: T2E
+  unit: us
+  columns: [label, value]
+  points: [[D1, 46.2], [D2, 52.2], [D3, 49.3], [D4, 75.5], [D5, 56.1], [D6, 89.3], [D7, 72.5], [D8, 59.1], [D9, 36.3], [X1, 15.8], [X2, 33.0], [X3, 16.1], [Z1, 31.5], [Z2, 26.0], [Z3, 53.6], [Z4, 53.6]]
+  method: table
+  data_location: Table I
+  notes: Device mean 47.0 us. X4 (33.1 us) is stored as a separate measurement because it exceeds twice the printed T1.
+- id: S6
+  device: D1
+  kind: per_device
+  quantity: f_readout
+  unit: GHz
+  columns: [label, value]
+  points: [[D1, 6.769], [D2, 6.979], [D3, 6.88], [D4, 7.12], [D5, 7.18], [D6, 7.032], [D7, 6.91], [D8, 7.075], [D9, 6.868], [X1, 7.372], [X2, 7.554], [X3, 7.258], [X4, 7.461], [Z1, 7.316], [Z2, 7.502], [Z3, 7.2], [Z4, 7.412]]
+  method: table
+  data_location: Table I
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: chi
+  unit: MHz
+  columns: [label, value]
+  points: [[D1, -2.0], [D2, -2.2], [D3, -1.9], [D4, -1.6], [D5, -1.5], [D6, -1.6], [D7, -2.3], [D8, -2.0], [D9, -2.4], [X1, -2.8], [X2, -1.9], [X3, -3.2], [X4, -2.6], [Z1, -4.7], [Z2, -2.9], [Z3, -3.2], [Z4, -2.8]]
+  method: table
+  data_location: Table I
+  notes: At the idle frequency, measured in a different cooldown (table footnote). Table I also lists chi at the readout frequency.
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: kappa
+  unit: MHz
+  columns: [label, value]
+  points: [[D1, 6.3], [D2, 7.2], [D3, 8.3], [D4, 8.7], [D5, 3.5], [D6, 9.0], [D7, 8.6], [D8, 8.2], [D9, 8.9], [X1, 15.1], [X2, 20.1], [X3, 13.0], [X4, 11.0], [Z1, 11.2], [Z2, 12.2], [Z3, 14.3], [Z4, 10.0]]
+  method: table
+  data_location: Table I
+  notes: Effective readout linewidth kappa_eff, measured in a different cooldown.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  columns: [label, value]
+  points: [[D1, 244], [D2, 269], [D3, 241], [D4, 241], [D5, 238], [D6, 244], [D7, 267], [D8, 265], [D9, 260], [X1, 167], [X2, 168], [X3, 167], [X4, 168], [Z1, 171], [Z2, 170], [Z3, 167], [Z4, 171]]
+  method: table
+  data_location: Table I
+  notes: Measured in a different cooldown.
+- id: S10
+  device: D1
+  kind: per_device
+  quantity: readout_error
+  unit: percent
+  columns: [label, value]
+  points: [[D1, 0.7], [D2, 0.5], [D3, 0.5], [D4, 0.6], [D5, 0.8], [D6, 0.5], [D7, 2.3], [D8, 1.3], [D9, 0.5], [X1, 2.7], [X2, 0.7], [X3, 0.8], [X4, 0.8], [Z1, 1.3], [Z2, 0.4], [Z3, 0.4], [Z4, 0.5]]
+  method: table
+  data_location: Table I
+  notes: Two-state readout error; three-state errors are also in Table I.
+- id: S11
+  device: D1
+  kind: per_device
+  quantity: P_excited
+  unit: percent
+  columns: [label, value]
+  points: [[D1, 2.1], [D2, 0.7], [D3, 1.5], [D4, 3.8], [D5, 2.7], [D6, 2.2], [D8, 0.8], [D9, 1.6], [X1, 0.2], [X2, 0.2], [X3, 0.5], [X4, 0.3], [Z1, 0.6], [Z2, 0.5], [Z3, 0.2], [Z4, 0.9]]
+  method: table
+  data_location: Table I
+  notes: Thermal population. D7 is printed as 0.0 percent and left out.
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [magnetic_shield]
+  data_location: Appendix D, Fig. 9
+  details: Device in a magnetically shielded sample holder on the base plate. Each readout port has a TWPA, a HEMT and
+    room-temperature amplifiers; the TWPA pump enters through a 20 dB directional coupler and is cancelled at room
+    temperature by interference. Per-stage attenuation is in Fig. 9 (not transcribed).
+  lines:
+  - role: output
+    label: Readout out
+    parts:
+    - {stage: mxc, part: twpa}
+    - {stage: 4K, part: hemt, model: LNF 4-8 GHz}
+    - {stage: room_temperature, part: amplifier}
+  - role: pump
+    label: TWPA pump
+    parts:
+    - {stage: mxc, part: directional_coupler, dB: 20}
+pending_figures:
+- {figure: Fig. 9, what: Wiring with attenuation and filters per stage for flux, drive and readout lines}
+- {figure: Fig. 6, what: Population loss against interaction frequency for each qubit (defect modes)}
+- {figure: Fig. 8, what: Ramsey times at idle and at two-qubit interaction frequencies}
+- {figure: Fig. 5, what: Single- and two-qubit gate errors per qubit and pair}

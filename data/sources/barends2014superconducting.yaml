@@ -1,0 +1,162 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: barends2014superconducting
+institution: University of California, Santa Barbara; University of California, Riverside; University of Melbourne
+key_variable: Five-qubit Xmon processor with single-qubit and CZ gates at the surface-code threshold
+curation:
+  source_read: arXiv v1 PDF (sha256 d9d6f549, 15 pages), digest via scripts/paperkit.py plus Supplement p6 text and Fig. S3 crops
+  source_version: arXiv:1402.4848v1
+  tier: B
+  curated_by: Claude (intake important batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  freq_GHz_min: 5.060
+  freq_GHz_max: 5.805
+  n_devices: 5
+  labels: [Q0, Q1, Q2, Q3, Q4]
+  notes: Linear chain of five Xmon transmons with nearest-neighbour capacitive coupling of about 30 MHz, idling
+    alternately near 5.5 and 4.7 GHz. Average single-qubit Clifford fidelity 99.92 percent, CZ fidelity up to 99.44
+    percent. T1 against frequency (4 to 6 GHz, Fig. S1) is generally 20 to 40 us; Q3 shows a dip at 4.36 GHz from a
+    coherently coupled junction defect. Ramsey on Q1 gives a fast (exponential) dephasing time of order 10 us,
+    attributed possibly to room-temperature electronics noise, and slow Gaussian dephasing consistent with 1/f flux
+    noise of 1.1 uPhi0 per root Hz at 1 Hz. Crossovers tying the ground planes together are credited with fewer T1
+    suppressions than in the group's earlier Xmons.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    flux_bias: on_chip_line
+    drive_line: dedicated
+    coupler: direct_capacitive
+    qubits_per_resonator: 1
+    details: Each qubit has XY drive and Z flux control lines; Z crosstalk 1 to 2 percent before compensation.
+      Next-nearest neighbour coupling about 1.3 MHz.
+    data_location: Fig. 1 caption, Supplement p6
+  fabrication:
+    data_location: Supplement p6
+    substrate: {material: sapphire}
+    base_film:
+      material: Al
+      deposition: mbe
+      details: MBE-grown Al for capacitors, ground plane, resonators and control wiring.
+    patterning:
+      details: BCl3/Cl2 reactive ion etch, wiring and qubit/resonator layers etched in separate steps so the capacitor
+        sees less processing. SiO2 (200 nm) crossover dielectric and 200 nm Al crossovers after in-situ Ar ion mill,
+        both by e-beam evaporation and lift-off.
+    junction:
+      stack: Al/AlOx/Al
+      deposition: ebeam_evaporation
+      details: Electron-beam lithography, in-situ Ar ion mill, double-angle shadow evaporation, lift-off.
+measurements:
+- {device: D1, quantity: T1, value: 20, unit: us, statistic: min, data_location: Supplement p6 text and Fig. S1 caption,
+   notes: Typical T1 between 20 and 40 us over 4 to 6 GHz; isolated dips go lower.}
+- {device: D1, quantity: T1, value: 40, unit: us, statistic: max, data_location: Supplement p6 text and Fig. S1 caption,
+   notes: Upper end of the typical range.}
+- {device: D1, quantity: F1Q, value: 99.92, unit: percent, statistic: mean, data_location: Table S2,
+   notes: Averaged over all gates and all qubits, Clifford randomized benchmarking.}
+- {device: D1, quantity: g_qq, value: 1.3, unit: MHz, statistic: typical, data_location: Table S1 caption,
+   notes: Next-nearest neighbour coupling.}
+- {device: D1, quantity: g_qq, value: 27.7, unit: MHz, statistic: single, labels: [Q0, Q1], data_location: Table S1,
+   notes: Measured near 4.22 GHz.}
+- {device: D1, quantity: g_qq, value: 30.8, unit: MHz, statistic: single, labels: [Q1, Q2], data_location: Table S1,
+   notes: Measured near 4.70 GHz.}
+- {device: D1, quantity: g_qq, value: 30.4, unit: MHz, statistic: single, labels: [Q2, Q3], data_location: Table S1,
+   notes: Measured near 4.66 GHz.}
+- {device: D1, quantity: g_qq, value: 30.9, unit: MHz, statistic: single, labels: [Q3, Q4], data_location: Table S1,
+   notes: Measured near 4.65 GHz.}
+- {device: D1, quantity: F2Q, value: 99.24, unit: percent, statistic: single, labels: [Q0, Q1], data_location: Table S4,
+   notes: CZ by interleaved randomized benchmarking, uncertainty 0.05 percent.}
+- {device: D1, quantity: F2Q, value: 99.36, unit: percent, statistic: single, labels: [Q1, Q2], data_location: Table S4,
+   notes: CZ by interleaved randomized benchmarking, uncertainty 0.04 percent.}
+- {device: D1, quantity: F2Q, value: 99.44, unit: percent, statistic: single, labels: [Q2, Q3], data_location: Table S4,
+   notes: CZ by interleaved randomized benchmarking, uncertainty 0.05 percent.}
+- {device: D1, quantity: F2Q, value: 99.00, unit: percent, statistic: single, labels: [Q3, Q4], data_location: Table S4,
+   notes: CZ by interleaved randomized benchmarking, uncertainty 0.06 percent.}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  columns: [label, value]
+  points: [[Q0, 5805], [Q1, 5238], [Q2, 5780], [Q3, 5060], [Q4, 5696]]
+  method: table
+  data_location: Table S1
+  notes: At zero flux bias (maximum frequency).
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  points: [[Q0, -217], [Q1, -226], [Q2, -214], [Q3, -212], [Q4, -223]]
+  method: table
+  data_location: Table S1
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: F1Q
+  unit: percent
+  columns: [label, value]
+  points: [[Q0, 99.92], [Q1, 99.92], [Q2, 99.94], [Q3, 99.91], [Q4, 99.92]]
+  method: table
+  data_location: Table S2
+  notes: Average over gates per qubit; standard deviation typically 0.005 percent.
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [magnetic_shield, ir_shield]
+  data_location: Fig. S3
+  details: Read from the wiring diagram. Sample inside a magnetic shield with IR-black coating at the 30 mK stage.
+    Room-temperature amplifiers (Miteq) after the HEMT. One set of XY and Z lines per qubit.
+  lines:
+  - role: drive
+    label: XY
+    count: 5
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter, details: Light-tight low-pass}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 7.5, model: Marki FLP-0750}
+    - {stage: mxc, part: attenuator, dB: 6}
+  - role: flux
+    label: Z
+    count: 5
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.5, model: Mini Circuits VLFX-500}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: attenuator, dB: 3}
+    - {stage: mxc, part: ir_filter, details: Light-tight low-pass}
+    - {stage: mxc, part: bias_tee, details: DC bias joins through a 1.5 kOhm cold resistor at 4 K and a copper-powder filter at 30 mK}
+  - role: readout_input
+    label: Readout in
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: ir_filter, details: Light-tight low-pass}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 7.5}
+  - role: output
+    label: Readout out
+    parts:
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 7.5, model: Marki FLP-0750}
+    - {stage: mxc, part: ir_filter, details: Light-tight low-pass}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: circulator, model: QuinStar CTH1392KS, details: Routes the signal to the paramp}
+    - {stage: mxc, part: jpa}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: hemt, model: Low Noise Factory LNC4_8A}
+    - {stage: room_temperature, part: amplifier, count: 2, model: Miteq AFS3-00102000-22-10P-4}
+pending_figures:
+- {figure: Fig. S1, what: T1 against frequency for all five qubits, 4 to 6 GHz}
+- {figure: Fig. S2, what: Slow and fast Ramsey dephasing times of Q1 against frequency}
+- {figure: Fig. 2, what: Single-qubit randomized benchmarking decays}
+- {figure: Fig. 3, what: CZ gate randomized benchmarking and leakage}

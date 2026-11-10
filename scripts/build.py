@@ -27,7 +27,7 @@ from qvlib import (BUILD_DIR, PARAM_COLS, parameter_rows, design_columns, design
                    sub_device_map, to_si)
 
 CITE_COLS = ["citing", "cited", "source"]   # source: which open index reported the link
-COUNT_COLS = ["citekey", "openalex", "semanticscholar", "date"]   # total citations of each paper, and when they were read
+COUNT_COLS = ["citekey", "openalex", "semanticscholar", "reference_count", "date"]   # total citations and references of each paper, and when they were read
 
 SRC_COLS = ["citekey", "first_author", "last_author", "pi_lab", "year", "title", "journal", "volume", "pages", "doi", "arxiv",
             "qv_status", "qv_extracted_from", "qv_vor_checked", "tier", "human_verified", "institution",
@@ -258,7 +258,7 @@ def main() -> None:
     if count_src.exists():
         keys = {r["citekey"] for r in src_rows}
         with open(count_src, newline="") as f:
-            count_rows = [r for r in csv.DictReader(f) if r["citekey"] in keys]
+            count_rows = [{c: r.get(c, "") for c in COUNT_COLS} for r in csv.DictReader(f) if r["citekey"] in keys]
     with open(BUILD_DIR / "qvault_citation_counts.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COUNT_COLS)
         w.writeheader()

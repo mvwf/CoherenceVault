@@ -184,6 +184,18 @@ def counts(bib, use_s2=True):
     return {k: (oa.get(k), s2.get(k)) for k in bib}
 
 
+def references(bib, oa, s2):
+    """Length of each paper's full reference list: {citekey: n}. OpenAlex may hold the preprint and the published
+    version as two works with different lists, so the longest list is used, and likewise against Semantic Scholar."""
+    out = {}
+    for k, b in bib.items():
+        lists = [(oa.get(d) or {}).get("refs") or [] for d in (b["doi"], f"10.48550/arxiv.{b['arxiv']}" if b["arxiv"] else "") if d]
+        x = s2.get(f"ARXIV:{b['arxiv']}") if b["arxiv"] else s2.get(f"DOI:{b['doi']}")
+        lists.append((x or {}).get("refs") or [])
+        out[k] = max(len(l) for l in lists)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bib", action="append")
@@ -212,20 +224,24 @@ def main():
         w.writerow(["citing", "cited", "source"])
         for (a, b), src in sorted(found.items()):
             w.writerow([a, b, "+".join(sorted(src))])
+    import datetime
+    today = datetime.date.today().isoformat()
+    cp = OUT / "counts.csv"
+    old_counts = {r["citekey"]: r for r in csv.DictReader(cp.open())} if cp.exists() else {}
     if not o.offline:
-        import datetime
-        today = datetime.date.today().isoformat()
-        cp = OUT / "counts.csv"
-        old_counts = {r["citekey"]: r for r in csv.DictReader(cp.open())} if cp.exists() else {}
         for k, (a, b) in counts(bib, use_s2=not o.no_s2).items():
             prev = old_counts.get(k, {})
             if b is None and prev.get("semanticscholar") not in (None, ""):
                 b = prev["semanticscholar"]           # Semantic Scholar not asked or throttled: keep its last count
-            old_counts[k] = {"citekey": k, "openalex": a if a is not None else "", "semanticscholar": b if b is not None else "", "date": today}
-        with cp.open("w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=["citekey", "openalex", "semanticscholar", "date"])
-            w.writeheader()
-            w.writerows(sorted(old_counts.values(), key=lambda r: r["citekey"]))
+            old_counts[k] = {**prev, "citekey": k, "openalex": a if a is not None else "", "semanticscholar": b if b is not None else "", "date": today}
+    # how many works each paper cites in total, from the cached reference lists (the larger of the two indexes)
+    for k, n in references(bib, oa, s2).items():
+        if k in old_counts and n:
+            old_counts[k]["reference_count"] = n
+    with cp.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["citekey", "openalex", "semanticscholar", "reference_count", "date"], extrasaction="ignore")
+        w.writeheader()
+        w.writerows(sorted(({"reference_count": "", **r} for r in old_counts.values()), key=lambda r: r["citekey"]))
     cov = sum(1 for k, b in bib.items() if any((oa.get(d) or {}).get("refs") for d in (b["doi"], f"10.48550/arxiv.{b['arxiv']}")) or
               ((s2.get(f"ARXIV:{b['arxiv']}") if b["arxiv"] else s2.get(f"DOI:{b['doi']}")) or {}).get("refs"))
     print(f"{len(bib)} papers, {cov} with a reference list, {len(found)} citation links inside Q-Vault -> {ep.relative_to(ROOT)}")

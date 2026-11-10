@@ -41,6 +41,13 @@ function citeTotalCell(key) {
   return h("span", { title: `OpenAlex ${t.a ?? "n/a"}, Semantic Scholar ${t.b ?? "n/a"} (read ${t.date})` }, t.n.toLocaleString("en-US"));
 }
 
+// How many works the paper cites in total (the longest reference list in OpenAlex or Semantic Scholar).
+function citeRefs(key) {
+  const r = (QV.citeCounts || {})[key];
+  return r && r.reference_count !== "" && r.reference_count != null ? +r.reference_count : null;
+}
+const citeRefsCell = key => citeRefs(key) == null ? h("span.muted", {}, "–") : h("span", {}, citeRefs(key).toLocaleString("en-US"));
+
 const citeLink = key => h("a", { href: `#/paper/${encodeURIComponent(key)}` }, sourceLabel(key));
 
 // The block on each paper page: what this paper cites inside Q-Vault, and which Q-Vault papers cite it.
@@ -63,9 +70,14 @@ function citeSection(key) {
     h("h2", {}, "Citations within Q-Vault"),
     ...(ego && (v.cites.length + v.citedBy.length) ? [h("div.cite-ego-wrap", {}, ego)] : []),
     h("dl.facts", {},
-      ...(citeTotal(key) ? fact("Total citations", h("span", {}, citeTotalCell(key), h("small.muted", {}, ` in the literature (larger of OpenAlex and Semantic Scholar, read ${citeTotal(key).date}), ${v.citedBy.length} of them from papers in Q-Vault`))) : []),
-      fact(`Cited by ${v.citedBy.length}`, list(v.citedBy)),
-      fact(`Cites ${v.cites.length}`, list(v.cites))),
+      fact("Cited by", h("span", {}, h("strong", {}, citeTotal(key) ? citeTotalCell(key) : "–"), " papers in total, ",
+        h("strong", {}, String(v.citedBy.length)), " of them in Q-Vault",
+        ...(citeTotal(key) ? [h("small.muted", {}, ` (larger of the OpenAlex and Semantic Scholar counts, read ${citeTotal(key).date})`)] : []))),
+      fact("Cites", h("span", {}, h("strong", {}, citeRefsCell(key)), " papers in total, ",
+        h("strong", {}, String(v.cites.length)), " of them in Q-Vault",
+        ...(citeRefs(key) != null ? [h("small.muted", {}, " (length of its reference list in OpenAlex or Semantic Scholar)")] : []))),
+      fact(`Cited by in Q-Vault`, list(v.citedBy)),
+      fact(`Cites in Q-Vault`, list(v.cites))),
     h("p", {}, h("a", { href: `#/citations?focus=${encodeURIComponent(key)}` }, "Show it in the citation graph"),
       h("small.muted", {}, " · links from OpenAlex and Semantic Scholar, only between papers in Q-Vault")),
   ];
@@ -142,7 +154,7 @@ route("citations", (main, _args, params) => {
     const c = svgEl("circle", { cx: p.x, cy: p.y, r: radius(v), fill: nodeColor(v), class: "cite-node", tabindex: 0,
       "aria-label": `${sourceLabel(v.key)}, cited by ${v.citedBy.length}, cites ${v.cites.length}` });
     const tot = citeTotal(v.key);
-    const t = svgEl("title", {}, `${sourceLabel(v.key)}\ncited by ${v.citedBy.length} Q-Vault papers${tot ? ` (${tot.n.toLocaleString("en-US")} citations in total)` : ""}, cites ${v.cites.length}`);
+    const t = svgEl("title", {}, `${sourceLabel(v.key)}\ncited by ${v.citedBy.length} Q-Vault papers${tot ? ` (${tot.n.toLocaleString("en-US")} citations in total)` : ""}, cites ${v.cites.length}${citeRefs(v.key) != null ? ` (${citeRefs(v.key)} references in total)` : ""}`);
     c.append(t);
     c.addEventListener("mouseenter", () => light(i));
     c.addEventListener("mouseleave", () => light(focus ? g.index.get(focus) : null));
@@ -206,13 +218,13 @@ route("citations", (main, _args, params) => {
   main.append(h("h2", {}, "Most cited within Q-Vault"),
     table(rank.map(r => ({ ...r, label: r.key })), [
       ["label", "Paper", r => h("a", { href: `#/citations?focus=${encodeURIComponent(r.key)}` }, sourceLabel(r.key))],
-      ["citedBy", "Cited by in Q-Vault"], ["total", "Total citations", r => citeTotalCell(r.key)], ["cites", "Cites in Q-Vault"],
+      ["citedBy", "Cited by in Q-Vault"], ["total", "Total citations", r => citeTotalCell(r.key)], ["cites", "Cites in Q-Vault"], ["refs", "Total references", r => citeRefsCell(r.key)],
       ["", "", r => h("a", { href: `#/paper/${encodeURIComponent(r.key)}` }, "Open the paper")]]),
     h("p", {}, h("small.muted", {}, "Reference lists from ",
       h("a", { href: "https://openalex.org", target: "_blank", rel: "noopener" }, "OpenAlex"), " and ",
       h("a", { href: "https://www.semanticscholar.org", target: "_blank", rel: "noopener" }, "Semantic Scholar"),
       ". A link counts only when both papers are in Q-Vault. The table data/build/qvault_citations.csv says which index reported each link. ",
-      "Total citations is the larger of the two indexes' counts on the date shown on hover (data/build/qvault_citation_counts.csv).")));
+      "Total citations is the larger of the two indexes' counts on the date shown on hover, and total references is the length of the paper's longest reference list in either index (data/build/qvault_citation_counts.csv).")));
   if (focus && g.index.has(focus)) select(focus, true);
 });
 
@@ -236,7 +248,7 @@ function citeMiniGraph({ width = 520, height = 300 } = {}) {
 }
 
 // The paper's own neighbourhood: papers citing it on the left, papers it cites on the right, newest at the top.
-function citeEgoGraph(key, { width = 760, rowH = 15, max = 18 } = {}) {
+function citeEgoGraph(key, { width = 760, rowH = 13, max = 10 } = {}) {
   const g = citeGraph();
   const i = g.index.get(key);
   if (i == null) return null;
@@ -265,9 +277,9 @@ function citeEgoGraph(key, { width = 760, rowH = 15, max = 18 } = {}) {
   col(R, width - 250, "start", 1);
   svg.append(svgEl("circle", { cx, cy, r: 7, class: "cite-ego-me" }));
   svg.append(svgEl("text", { x: cx, y: cy - 12, "text-anchor": "middle", class: "cite-ego-me-label" }, sourceLabel(key)));
-  svg.append(svgEl("text", { x: 250, y: 11, "text-anchor": "end", class: "cite-ego-head" }, `cited by ${left.length}`),
-    svgEl("text", { x: width - 250, y: 11, "text-anchor": "start", class: "cite-ego-head" }, `cites ${right.length}`));
+  svg.append(svgEl("text", { x: 250, y: 11, "text-anchor": "end", class: "cite-ego-head" }, `cited by ${left.length} in Q-Vault${citeTotal(key) ? `, ${citeTotal(key).n.toLocaleString("en-US")} in total` : ""}`),
+    svgEl("text", { x: width - 250, y: 11, "text-anchor": "start", class: "cite-ego-head" }, `cites ${right.length} in Q-Vault${citeRefs(key) != null ? `, ${citeRefs(key).toLocaleString("en-US")} in total` : ""}`));
   if (left.length > max || right.length > max)
-    svg.append(svgEl("text", { x: cx, y: height - 4, "text-anchor": "middle", class: "cite-ego-head" }, `newest ${max} on each side; all are listed below`));
+    svg.append(svgEl("text", { x: cx, y: height - 4, "text-anchor": "middle", class: "cite-ego-head" }, `newest ${max} on each side, all are listed below`));
   return svg;
 }

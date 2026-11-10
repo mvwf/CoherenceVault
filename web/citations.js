@@ -33,8 +33,10 @@ function citeSection(key) {
     return h("span", {}, ...join(keys.slice(0, 12)), " ",
       h("details", { style: "display:inline" }, h("summary", {}, `and ${keys.length - 12} more`), ...join(keys.slice(12))));
   };
+  const ego = citeEgoGraph(key);
   return [
     h("h2", {}, "Citations within Q-Vault"),
+    ...(ego && (v.cites.length + v.citedBy.length) ? [h("div.cite-ego-wrap", {}, ego)] : []),
     h("dl.facts", {},
       fact(`Cited by ${v.citedBy.length}`, list(v.citedBy)),
       fact(`Cites ${v.cites.length}`, list(v.cites))),
@@ -186,3 +188,60 @@ route("citations", (main, _args, params) => {
       ". A link counts only when both papers are in Q-Vault. The table data/build/qvault_citations.csv says which index reported each link.")));
   if (focus && g.index.has(focus)) select(focus, true);
 });
+
+// A small, non-interactive picture of the whole graph (home page). Clicking it opens #/citations.
+function citeMiniGraph({ width = 520, height = 300 } = {}) {
+  const g = citeGraph();
+  const labs = CitationEngine.topGroups(g.nodes, CITE_PALETTE.length);
+  const labColor = Object.fromEntries(labs.map((l, i) => [l, CITE_PALETTE[i]]));
+  const sx = width / 1000, sy = height / 760;
+  const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, class: "cite-mini", role: "img",
+    "aria-label": `Citation graph: ${g.edges.length} links among the papers in Q-Vault. Opens the Citations page.` });
+  for (const e of g.edges) {
+    const a = g.pos[e.a], b = g.pos[e.b];
+    svg.append(svgEl("line", { x1: a.x * sx, y1: a.y * sy, x2: b.x * sx, y2: b.y * sy, class: "cite-edge" }));
+  }
+  g.nodes.forEach((v, i) => {
+    if (!(v.cites.length + v.citedBy.length)) return;
+    const p = g.pos[i];
+    svg.append(svgEl("circle", { cx: p.x * sx, cy: p.y * sy, r: 1.2 + 0.6 * Math.sqrt(v.citedBy.length), fill: labColor[v.group] || CITE_OTHER, class: "cite-node" }));
+  });
+  return h("a.cite-mini-link", { href: "#/citations", "aria-label": "Open the citation graph" }, svg);
+}
+
+// The paper's own neighbourhood: papers citing it on the left, papers it cites on the right, newest at the top.
+function citeEgoGraph(key, { width = 760, rowH = 15, max = 18 } = {}) {
+  const g = citeGraph();
+  const i = g.index.get(key);
+  if (i == null) return null;
+  const v = g.nodes[i];
+  const byYear = ids => ids.map(j => g.nodes[j]).sort((a, b) => (b.year || 0) - (a.year || 0));
+  const left = byYear(v.citedBy), right = byYear(v.cites);
+  const L = left.slice(0, max), R = right.slice(0, max);
+  const rows = Math.max(L.length, R.length, 1);
+  const height = Math.max(70, rows * rowH + 30 + ((left.length > max || right.length > max) ? 14 : 0));
+  const cx = width / 2, cy = height / 2;
+  const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, class: "cite-ego", role: "img",
+    "aria-label": `${sourceLabel(key)} is cited by ${left.length} and cites ${right.length} papers in Q-Vault` });
+  const col = (list, x, anchor, dir) => list.forEach((u, n) => {
+    const y = 15 + (n + 0.5) * (height - 30 - ((left.length > max || right.length > max) ? 14 : 0)) / list.length;
+    svg.append(svgEl("path", { d: `M${dir < 0 ? x + 6 : cx + 8},${dir < 0 ? y : cy} C${cx + dir * 60},${dir < 0 ? y : cy} ${cx + dir * 60},${dir < 0 ? cy : y} ${dir < 0 ? cx - 8 : x - 6},${dir < 0 ? cy : y}`,
+      class: "cite-ego-edge", "marker-end": "url(#cite-ego-arrow)" }));
+    const a = svgEl("a", { href: `#/paper/${encodeURIComponent(u.key)}` });
+    a.append(svgEl("circle", { cx: x, cy: y, r: 3.5, class: "cite-ego-dot" }),
+      svgEl("text", { x: x + (anchor === "end" ? -8 : 8), y: y + 3.5, "text-anchor": anchor, class: "cite-ego-label" }, sourceLabel(u.key)));
+    svg.append(a);
+  });
+  const defs = svgEl("defs", {});
+  defs.innerHTML = `<marker id="cite-ego-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>`;
+  svg.append(defs);
+  col(L, 250, "end", -1);
+  col(R, width - 250, "start", 1);
+  svg.append(svgEl("circle", { cx, cy, r: 7, class: "cite-ego-me" }));
+  svg.append(svgEl("text", { x: cx, y: cy - 12, "text-anchor": "middle", class: "cite-ego-me-label" }, sourceLabel(key)));
+  svg.append(svgEl("text", { x: 250, y: 11, "text-anchor": "end", class: "cite-ego-head" }, `cited by ${left.length}`),
+    svgEl("text", { x: width - 250, y: 11, "text-anchor": "start", class: "cite-ego-head" }, `cites ${right.length}`));
+  if (left.length > max || right.length > max)
+    svg.append(svgEl("text", { x: cx, y: height - 4, "text-anchor": "middle", class: "cite-ego-head" }, `newest ${max} on each side; all are listed below`));
+  return svg;
+}

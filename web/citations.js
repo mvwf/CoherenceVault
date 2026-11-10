@@ -4,12 +4,12 @@
 
 const CITE_PALETTE = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00", "#8C6BB1", "#B8A000"];
 const CITE_OTHER = "var(--series-other, #999)";
-// Colour groups. Every paper with de Leon in its lab label (de Leon, Houck and de Leon, ...) shares the de Leon colour,
-// which is always shown, with Houck: de Leon is PI of the MARQUIS grant and the lab holds some of the longest T1s recorded.
-const CITE_PINNED = ["de Leon", "Houck"];
-const CITE_PINNED_COLOR = { "de Leon": "#FF3B6B" };   // a colour no other lab uses
-const citeGroup = s => { const lab = s.pi_lab || s.last_author || ""; return /\bde Leon\b/.test(lab) ? "de Leon" : lab; };
-const citeGroupName = gname => gname === "de Leon" ? "de Leon lab (with joint Houck and de Leon papers)" : `${gname} lab`;
+// Colour groups. Houck, de Leon and their joint papers share one colour that is always shown first: de Leon is PI of
+// the MARQUIS grant, and the two Princeton labs hold some of the longest transmon T1s recorded.
+const CITE_PINNED = ["Houck and de Leon"];
+const CITE_PINNED_COLOR = { "Houck and de Leon": "#FF3B6B" };   // a colour no other lab uses
+const citeGroup = s => { const lab = s.pi_lab || s.last_author || ""; return /\bde Leon\b|^Houck\b/.test(lab) ? "Houck and de Leon" : lab; };
+const citeGroupName = gname => gname === "Houck and de Leon" ? "Houck and de Leon labs" : `${gname} lab`;
 function citeLabColors(g) {
   const labs = CitationEngine.topGroups(g.nodes, CITE_PALETTE.length, CITE_PINNED);
   const free = [...CITE_PALETTE];

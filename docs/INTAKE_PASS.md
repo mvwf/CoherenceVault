@@ -24,6 +24,9 @@ Placeholders: `<repo>` is the working tree, `<python>` its Python, `<scratch>` t
 format and the allowed values), and two finished records of a similar kind as models, for example
 `data/sources/place2020new.yaml` (qubits) and `data/sources/crowley2023disentangling.yaml` (resonators).
 
+**Token-lean path:** `docs/INTAKE_QUICK.md`. The coordinator runs `scripts/intake_prep.py` on a batch first (fetch, digest,
+tables, figure list, prefilled skeleton and log command, triage), and workers read the digest instead of the full text.
+
 ## For each paper
 
 1. **The citekey.** The provisional key in `bib/candidates.bib` follows the rule in `CLAUDE.md` only if its year is

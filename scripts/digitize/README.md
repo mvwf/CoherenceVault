@@ -18,6 +18,11 @@ mutool trace crowley_vor.pdf 5 > p5.xml
 python -I scripts/digitize/crowley2023disentangling_fig3b.py p5.xml
 ```
 
+**General vector digitizer.** `vecplot.py paper.pdf PAGE --bbox x0,y0,x1,y1` finds every marker and calibrates both
+axes from the tick labels, with no image reading. It prints the calibration residual and the series, writes a CSV and an
+SVG overlay for review, and with `--emit` writes `data/series/<key>/S<n>.csv` plus the YAML to paste. Use the per-figure
+scripts below as models for awkward figures.
+
 **Check for vector graphics first.** When `pdfimages -list` shows no raster image for the plot, the
 markers are paths and their centres can be computed exactly from the drawing, as in the Fig. 3(b)
 script. Pixel digitizing is the fallback for raster figures.

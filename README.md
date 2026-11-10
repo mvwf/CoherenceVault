@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/logo.svg" alt="Q-Vault logo: a Q whose tail crosses its loop and forms a V" width="96">
+
 # MARQUIS Q-Vault
 
 **Coherence data for superconducting qubits and resonators, with the source of every number.**
@@ -17,7 +19,7 @@ No install and no login. The site is rebuilt from `main` after every merge.
 [SQL](https://mvwf.github.io/MARQUIS_Q_VAULT/#/sql) ·
 [Suggest a paper](https://mvwf.github.io/MARQUIS_Q_VAULT/#/suggest)
 
-<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/"><img src="docs/images/home.webp" alt="The Q-Vault home page: the best qubit T1 of each paper plotted against year, coloured by base metal, with guided tours below" width="900"></a>
+<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/"><img src="docs/images/home.webp" alt="The Q-Vault home page: the best qubit T1 of each paper plotted against year, coloured by base metal, with the citation graph below" width="900"></a>
 
 </div>
 

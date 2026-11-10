@@ -1,0 +1,41 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: lisenfeld2010measuring
+institution: Karlsruhe Institute of Technology
+key_variable: Temperature dependence of T1 and T2 of individual junction-barrier TLSs, driven directly and read out with a phase qubit
+curation:
+  source_read: arXiv v2 PDF (sha256 c29d81d5, 4 pages), digest via scripts/paperkit.py plus paperkit grep
+  source_version: arXiv:1008.0337v2
+  tier: B
+  curated_by: Claude (intake r5 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  n_devices: 1
+  notes: Flux-biased Josephson phase qubit with Al junctions, read out by a short flux pulse that lets a flux quantum
+    enter the loop. Used here only to read out the state of TLSs in its junction barrier. Chip held at 35 mK.
+- id: D2
+  type: other
+  n_devices: 2
+  labels: [TLS 1, TLS 2]
+  notes: Two individual two-level defects in the tunnel barrier of D1's junctions, driven directly with microwaves
+    and swapped into the qubit for readout. TLS 1 at about 7.735 GHz, coupled to the qubit with about 23 MHz. TLS
+    parameters changed after warming above the Al transition temperature.
+measurements:
+- {device: D1, quantity: T1, value: 110, unit: ns, statistic: single, qualifier: '~', data_location: p2}
+- {device: D1, quantity: T2, value: 95, unit: ns, statistic: single, qualifier: '~', data_location: p2}
+- {device: D2, quantity: T1, value: 410, unit: ns, statistic: mean, qualifier: '~', data_location: p3, notes: TLS 1 averaged over detuning,
+   conditions: {temperature_mK: 35}}
+- {device: D2, quantity: T2R, value: 810, unit: ns, statistic: mean, qualifier: '~', data_location: p3, notes: TLS 1 Ramsey averaged over detuning,
+   conditions: {temperature_mK: 35}}
+- {device: D2, quantity: T1, value: 380, unit: ns, statistic: single, qualifier: '~', data_location: p3, notes: TLS 2}
+- {device: D2, quantity: T2, value: 580, unit: ns, statistic: max, qualifier: '~', data_location: p3, notes: TLS 2}
+- {device: D2, quantity: T2R, value: 551, unit: ns, statistic: single, uncertainty: 41, data_location: Fig. 4 caption, notes: TLS 2 Ramsey fit}
+- {device: D2, quantity: T2E, value: 743, unit: ns, statistic: single, uncertainty: 62, data_location: Fig. 4 caption, notes: TLS 2 Hahn echo fit}
+pending_figures:
+- {figure: Fig. 2d, what: TLS 1 T1 against qubit-TLS detuning}
+- {figure: Fig. 2f, what: TLS 1 T2 against qubit-TLS detuning}
+- {figure: Fig. 5, what: T1 and T2 of TLS 1 and TLS 2 against temperature}

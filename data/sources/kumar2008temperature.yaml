@@ -1,0 +1,55 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kumar2008temperature
+institution: California Institute of Technology and Jet Propulsion Laboratory
+key_variable: Temperature (120 to 1200 mK) and readout power dependence of resonance frequency and frequency noise of a Nb CPW resonator
+curation:
+  source_read: arXiv v1 PDF (sha256 d3824426, 7 pages), digest via scripts/paperkit.py
+  source_version: arXiv:0802.4268v1
+  tier: B
+  curated_by: Claude (intake r5 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity crystalline Si
+  n_devices: 1
+  notes: One quarter-wave Nb CPW resonator (5 um centre strip, 1 um gaps, 5.8 mm long, 4.35 GHz) capacitively coupled
+    to a CPW feedline. The paper's resonator quality factor varies with temperature and power within the stated range,
+    which the authors say is hard to interpret because of TLS saturation; the main results are frequency shift and
+    frequency noise against temperature.
+  resonator:
+    kind: cpw_quarter_wave
+    feedline_coupling: capacitive
+    port: hanger
+    center_width_um: 5
+    gap_um: 1
+    length_mm: 5.8
+    data_location: p1, Fig. 1
+  fabrication:
+    data_location: p1
+    substrate: {material: si, resistivity_kohm_cm: 10, details: At least 10 kOhm cm}
+    base_film: {material: Nb, thickness_nm: 200}
+    patterning: {details: Photoresist mask and SF6 inductively coupled plasma etch}
+measurements:
+- {device: D1, quantity: f_res, value: 4.35, unit: GHz, statistic: single, data_location: p1}
+- {device: D1, quantity: Qc, value: 5.0e+5, unit: '1', statistic: single, data_location: p1}
+- {device: D1, quantity: Ql, value: 1.5e+5, unit: '1', statistic: min, data_location: p2, notes: Lower end of the stated range over temperature and power}
+- {device: D1, quantity: Ql, value: 4.5e+5, unit: '1', statistic: max, data_location: p2, notes: Upper end of the stated range over temperature and power}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: dilution refrigerator
+  data_location: p1, p4, Fig. 1
+  details: Temperature read with a calibrated RuO2 thermometer on the copper sample enclosure (5 mK accuracy). Output goes
+    to a cooled HEMT with about 4 K noise temperature, then a room-temperature amplifier and IQ mixer.
+  lines:
+  - role: output
+    label: Output
+    parts:
+    - {stage: 4K, part: hemt}
+pending_figures:
+- {figure: Fig. 2, what: Resonance frequency shift against temperature at -72 and -92 dBm}
+- {figure: Fig. 3, what: Fractional frequency noise against temperature at several readout powers}

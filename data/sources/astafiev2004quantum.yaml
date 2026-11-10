@@ -1,0 +1,40 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: astafiev2004quantum
+institution: RIKEN, Wako, and NEC Fundamental and Environmental Research Laboratories, Tsukuba
+key_variable: Relaxation and dephasing of a Cooper-pair box against gate charge and Josephson energy, read as a
+  quantum charge-noise spectrum
+curation:
+  source_read: arXiv v1 PDF (sha256 7220ee86, 4 pages), digest via scripts/paperkit.py plus a grep for stated values
+  source_version: arXiv:cond-mat/0411216v1
+  tier: B
+  curated_by: Claude (intake r5 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  n_devices: 2
+  labels: [I, II]
+  notes: Josephson charge qubit (Cooper-pair box, island 40 x 800 nm2) with a SQUID junction to a floating reservoir,
+    single-shot readout through a charge trap and SET, gates screened by a 100 nm Au ground plane under 400 nm Si3N4.
+    Two samples of identical geometry measured at 50 mK. Relaxation and dephasing rates appear only in Fig. 2 and 3;
+    no coherence time is given in the text. From the dephasing rate the paper
+    derives a 1/f charge-noise amplitude alpha of about (1.3e-3 e)^2 and finds a crossover from 1/f to a high-frequency
+    noise rising with frequency near 2.6 GHz; the relaxation is attributed to an intrinsic noise source rather than the
+    lead or SET impedance. EJ is tuned by flux through the SQUID junction.
+  fabrication:
+    data_location: p1
+    notes: Gates and readout islands over a 100 nm Au ground plane beneath 400 nm Si3N4; materials of the box not stated
+      in the text read.
+measurements:
+- {device: D1, quantity: EC, value: 32, unit: GHz, statistic: reported, data_location: p1, notes: Box charging energy
+    e^2/2Cb of 130 ueV}
+- {device: D1, quantity: EJ, value: 5.1, unit: GHz, statistic: single, labels: [I], data_location: Fig. 2a caption}
+- {device: D1, quantity: EJ, value: 3.9, unit: GHz, statistic: single, labels: [II], data_location: p2 and Fig. 2b caption}
+- {device: D1, quantity: EJ, value: 6.1, unit: GHz, statistic: single, labels: [II], data_location: p2 and Fig. 2b caption}
+- {device: D1, quantity: EJ, value: 8.3, unit: GHz, statistic: single, labels: [II], data_location: p2 and Fig. 2b caption}
+pending_figures:
+- {figure: Fig. 2, what: Gamma1 and Gamma2 against gate charge for sample I and Gamma1 for sample II at three EJ}
+- {figure: Fig. 3, what: Gamma1 against EJ at and off the degeneracy point}
+- {figure: Fig. 4, what: Charge noise spectral density derived from Gamma1 against frequency for both samples}

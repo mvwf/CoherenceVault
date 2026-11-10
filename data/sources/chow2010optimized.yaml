@@ -1,0 +1,44 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chow2010optimized
+institution: Yale University (with Institute for Quantum Computing, University of Waterloo)
+key_variable: DRAG derivative pulse shaping against Gaussian pulses, single-qubit error per gate by randomized
+  benchmarking
+curation:
+  source_read: arXiv v1 PDF (sha256 3485b5d1, 4 pages), digest via scripts/paperkit.py plus a grep for device details
+  source_version: arXiv:1005.1279v1
+  tier: B
+  curated_by: Claude (intake r5 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  freq_GHz_min: 8.21
+  freq_GHz_max: 9.645
+  n_devices: 2
+  labels: [L, R]
+  notes: Two transmons in a circuit QED sample sharing one coplanar waveguide resonator (6.902 GHz). Materials are not
+    given. Randomized benchmarking of qubit L gives a minimum average error per gate of 0.007 +- 0.005 with 4 ns DRAG
+    pulses, about 15 times lower than with plain Gaussian pulses and at the limit set by relaxation; this error per gate
+    is kept here because F1Q would be a converted value.
+  qubit:
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    qubits_per_resonator: 2
+    drive_line: through_readout_resonator
+    coupler: bus_resonator
+    data_location: p2
+measurements:
+- {device: D1, quantity: f_readout, value: 6.902, unit: GHz, statistic: single, data_location: p2}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: text, data_location: p2,
+   points: [[L, 1.2], [R, 0.9]]}
+- {id: S2, device: D1, kind: per_device, quantity: T2R, unit: us, columns: [label, value], method: text, data_location: p2,
+   points: [[L, 1.5], [R, 1.1]], notes: T2 star}
+- {id: S3, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: text, data_location: p2,
+   points: [[L, 8.210], [R, 9.645]]}
+- {id: S4, device: D1, kind: per_device, quantity: anharmonicity, unit: MHz, columns: [label, value], method: text,
+   data_location: p2, points: [[L, 330], [R, 300]]}
+pending_figures:
+- {figure: Fig. 3, what: Error per gate against gate length with and without DRAG for qubit L}

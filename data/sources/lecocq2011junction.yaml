@@ -1,0 +1,55 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: lecocq2011junction
+institution: Institut Neel, CNRS and Universite Joseph Fourier, Grenoble
+key_variable: Controlled-undercut e-beam lithography (no suspended bridge) for in-situ Al/AlOx/Al junctions, validated
+  with a Camelback dc-SQUID phase qubit
+curation:
+  source_read: arXiv v2 PDF (sha256 cfe283a6, 5 pages), digest via scripts/paperkit.py plus page 3 and 4 text
+  source_version: arXiv:1101.4576v2
+  tier: B
+  curated_by: Claude (intake r5 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  base_metal: Al
+  substrate: Si/SiO2
+  junction_stack: Al/AlOx/Al
+  junction_method: controlled undercut double-angle shadow evaporation (bridge free)
+  n_devices: 1
+  notes: Camelback phase qubit built from a dc SQUID (two junctions) whose junctions were made with the controlled
+    undercut technique, biased by current and flux, read by escape after a nanosecond flux pulse, decoupled by a large
+    on-chip inductance and capacitance and shunted by 20 kOhm. Operated at zero current bias where the potential is
+    quartic. Spectroscopy linewidth about 4 MHz; Rabi oscillations decay with about 170 ns (no vocabulary quantity for
+    the Rabi decay). The Ramsey coherence is stated to be about five times longer than in the group's earlier samples
+    made with other shadow techniques. TLS coupling strengths 10 to 40 MHz. The superconducting gap of 220 ueV is
+    from the IV characteristic; subgap resistance above 20 kOhm, retrapping current below 7 nA, junction critical
+    current asymmetry 3 nA.
+  fabrication:
+    data_location: Sec. II and III, Fig. 1
+    substrate: {material: si, details: Si wafer with 100 nm SiO2}
+    base_film: {material: Al, deposition: ebeam_evaporation, details: 15 nm first and 30 nm second Al layer}
+    junction:
+      stack: Al/AlOx/Al
+      method: bridge_free
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: 200 nm PMMA on 700 nm PMMA/MAA, 100 kV e-beam with a high-dose region that defines a one-sided undercut
+        up to more than 1 um deep (residual undercut below 50 nm). Evaporation at -45 degrees (15 nm Al), oxidation
+        10 min at 30 mbar O2, evaporation at +45 degrees (30 nm Al), lift-off. Junction areas from 0.01 um2 to above
+        10000 um2.
+measurements:
+- {device: D1, quantity: T1, value: 200, unit: ns, statistic: reported, qualifier: '~', data_location: Sec. III p4}
+- {device: D1, quantity: T2R, value: 100, unit: ns, statistic: reported, qualifier: '~', data_location: Sec. III p4,
+   notes: From Ramsey oscillations; consistent with the spectroscopic linewidth}
+- {device: D1, quantity: Rn, value: 246, unit: Ohm, statistic: single, data_location: Sec. III p3, notes: Normal resistance
+    of the two parallel SQUID junctions from the IV characteristic}
+- {device: D1, quantity: Ic, value: 1.426, unit: uA, statistic: single, data_location: Sec. III p3, notes: Total critical
+    current of both junctions at zero flux; Ambegaokar-Baratoff gives 1.405 uA}
+- {device: D1, quantity: TLS_density, value: 25, unit: 1/GHz, statistic: reported, qualifier: '~', data_location: Discussion
+    p4, notes: Visible TLS in spectroscopy}
+pending_figures:
+- {figure: Fig. 5, what: Spectroscopy against flux with Lorentzian line fit and Rabi oscillation}
+- {figure: Fig. 3, what: Obtained against designed undercut depth at 20 and 100 keV}

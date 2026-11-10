@@ -1,0 +1,50 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: leek2008using
+institution: ETH Zurich
+key_variable: Blue-sideband transitions through a shared resonator used to entangle two transmons (Bell states)
+curation:
+  source_read: arXiv v1 PDF (sha256 f4d39a84, 4 pages), digest via scripts/paperkit.py plus a grep of p2 and p3
+  source_version: arXiv:0812.2678v1
+  tier: B
+  curated_by: Claude (intake r5 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 2
+  labels: [A, B]
+  notes: Two near-identical transmons, one at each end of a Nb coplanar waveguide resonator (bare 6.44 GHz). The
+    qubit relaxation rate used in the simulations, gamma/2pi = 0.2 MHz, and kappa/2pi = 1.7 MHz come from separate
+    measurements not shown; the relaxation rate is not stored because the vocabulary has no rate in frequency units
+    with the 2pi convention. Bell state fidelities 74 and 76 percent, limited mainly by the photon lifetime.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    drive_line: dedicated
+    flux_bias: global_coil
+    qubits_per_resonator: 2
+    coupler: bus_resonator
+    details: Each qubit has its own small superconducting coil under the chip for flux and its own local microwave
+      drive line; readout is dispersive via resonator transmission.
+    data_location: p2, Fig. 2
+  fabrication:
+    data_location: Fig. 2 caption
+    substrate: {material: sapphire}
+    base_film: {material: Nb, details: Resonator in Nb; qubits in Al.}
+measurements:
+- {device: D1, quantity: EC, value: 232, unit: MHz, statistic: reported, data_location: p2, notes: Stated once for both near-identical qubits}
+- {device: D1, quantity: g_qr, value: 133, unit: MHz, statistic: reported, data_location: p2, notes: Stated once for both near-identical qubits}
+- {device: D1, quantity: f_readout, value: 6.44, unit: GHz, statistic: single, data_location: p2, notes: Bare fundamental frequency of the shared resonator}
+- {device: D1, quantity: kappa, value: 1.7, unit: MHz, statistic: single, data_location: p3, notes: kappa/2pi from a separate measurement}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: text,
+   data_location: p2, points: [[A, 4.50], [B, 4.85]]}
+pending_figures:
+- {figure: Fig. 3, what: Blue-sideband Rabi oscillations of qubit excited-state population against pulse length}
+- {figure: Fig. 5, what: Two-qubit density matrices for the Bell states}

@@ -1,0 +1,72 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: pop2011fabrication
+institution: Institut Neel, CNRS-UJF, Grenoble
+key_variable: Oxygen-plasma RIE cleaning of resist residues before evaporation, and its effect on junction aging,
+  spread and annealing response
+curation:
+  source_read: arXiv v1 PDF (sha256 a4e516c3, 4 pages), digest via scripts/paperkit.py plus page 2 and 3 text
+  source_version: arXiv:1105.6204v1
+  tier: B
+  curated_by: Claude (intake r5 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: josephson_junction
+  architecture: 2D
+  base_metal: Al
+  substrate: Si/SiO2
+  junction_stack: Al/AlOx/Al
+  junction_method: Dolan
+  n_devices: 4
+  labels: [A, B, C, D]
+  notes: Ensembles of about 100 sub-micron junctions per chip (areas 0.02 to 0.2 um2 depending on the sample), each
+    contacted and measured at room temperature, oxidized 5 min at the pressures of Table I. Chips A to C followed for
+    4 weeks after fabrication; a junction of group A measured at 50 mK after 2, 12 and 24 weeks showed no change in IV
+    or switching curves (error bar below 5 percent). Sample B showed no change after a 200 C vacuum anneal and a drop of
+    almost half after 400 C. Sample D, annealed at 200 C under a PMMA layer, dropped 26 percent, then relaxed upward
+    (3 percent in one week; 6 percent in 4 weeks after a second anneal). No coherence data; included as a junction
+    fabrication study.
+  fabrication:
+    data_location: Sec. II, Fig. 1, ref. 10
+    substrate: {material: si, details: Si/SiO2}
+    junction:
+      stack: Al/AlOx/Al
+      method: dolan
+      lithography: ebeam
+      details: PMMA/PMMA-MAA bilayer suspended mask; after development an isotropic oxygen-plasma RIE clean (0.3 mbar O2,
+        10 W, 15 s) removes resist residues; two shadow evaporations in UHV (base pressure 1e-9 mbar).
+measurements:
+- {device: D1, quantity: Rn_RSD, value: 3.5, unit: percent, statistic: fit_parameter, data_location: Sec. II p2 and
+    Fig. 2d, notes: Gaussian width of the room-temperature resistance histogram for 0.03 um2 junctions; other ensembles
+    similar within a few percent}
+- {device: D1, quantity: Jc, value: 1, unit: uA/um2, statistic: typical, qualifier: '~', data_location: Sec. II p2}
+- {device: D1, quantity: Rn_change, value: -26, unit: percent, statistic: single, labels: [D], data_location: Sec. III p3,
+   notes: After a 200 C anneal under a PMMA resist layer}
+- {device: D1, quantity: Rn_change, value: 0, unit: percent, statistic: single, labels: [B], data_location: Sec. III p3,
+   notes: After a 200 C vacuum anneal}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: RA
+  unit: Ohm um2
+  columns: [label, value]
+  points: [[A, 210], [B, 180], [C, 160]]
+  method: table
+  data_location: Table I
+  notes: Oxidation 5 min at 5e-2 (A), 4e-2 (B) and 5e-3 mbar (C)
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Rn_change
+  unit: percent
+  columns: [label, value]
+  points: [[A, 0], [B, 0], [C, 10]]
+  method: table
+  data_location: Table I
+  notes: Change of mean room-temperature resistance 4 weeks after fabrication; A stored in vacuum, B and C in air;
+    error bar about 1 percent
+pending_figures:
+- {figure: Fig. 2d, what: Histogram of room-temperature junction resistance with Gaussian fit}
+- {figure: Fig. 3, what: "IV and switching curves of one junction at 50 mK after 2, 12 and 24 weeks"}

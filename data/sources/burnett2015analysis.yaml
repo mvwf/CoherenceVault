@@ -1,0 +1,73 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: burnett2015analysis
+institution: National Physical Laboratory and London Centre for Nanotechnology (UCL), with LPTHE Paris and Rutgers
+key_variable: Temperature and photon-number dependence of 1/f frequency noise and loss in two Nb resonators, analysed
+  with an interacting TLS model
+curation:
+  source_read: arXiv v1 PDF (sha256 bdadfe62, 8 pages), digest via scripts/paperkit.py plus text of pages 1 and 3
+  source_version: arXiv:1512.02553v1
+  tier: B
+  curated_by: Claude (intake r5 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: sapphire
+  n_devices: 1
+  labels: [Nb]
+  resonator: {kind: other, details: Fractal half-wave resonator., data_location: "Sec. II, Fig. 1"}
+  notes: Sample labelled Nb. Table II gives a filling-factor-scaled loss term of 1.2e-5 and a field scale for this
+    device; the paper infers an intrinsic TLS loss tangent near 1e-3 and a simulated filling factor near 0.01.
+  fabrication:
+    data_location: Sec. II
+    substrate: {material: sapphire}
+    base_film: {material: Nb, deposition: sputter, thickness_nm: 200}
+    patterning: {details: Electron-beam lithography and SF6/Ar reactive ion etch.}
+- id: D2
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: sapphire
+  n_devices: 1
+  labels: [Nb+Pt]
+  resonator: {kind: lumped_lc, lumped_capacitor: interdigitated, data_location: "Sec. II, Fig. 1"}
+  notes: Sample labelled Nb+Pt, a lumped-element resonator with a 5 nm Pt cap on epitaxial Nb. Interdigitated
+    capacitor area about 100 x 200 um2 (Sec. IV). Filling factor stated below 0.01.
+  fabrication:
+    data_location: Sec. II
+    substrate: {material: sapphire}
+    base_film: {material: Nb, deposition: other, thickness_nm: 50, details: Epitaxially grown (method not stated) and capped with 5 nm Pt.}
+    patterning: {details: Photolithography and SF6/Ar reactive ion etch.}
+measurements:
+- {device: D1, quantity: f_res, value: 7.04, unit: GHz, statistic: single, data_location: Table I}
+- {device: D1, quantity: Ql, value: 24000, unit: '1', statistic: single, data_location: Table I, conditions: {photon_number: 100}}
+- {device: D1, quantity: Qi, value: 73000, unit: '1', statistic: single, data_location: Table I, conditions: {photon_number: 100},
+   notes: Uncoupled Q (Qu) at an average photon number of about 100}
+- {device: D2, quantity: f_res, value: 6.68, unit: GHz, statistic: single, data_location: Table I}
+- {device: D2, quantity: Ql, value: 78000, unit: '1', statistic: single, data_location: Table I, conditions: {photon_number: 100}}
+- {device: D2, quantity: Qi, value: 370000, unit: '1', statistic: single, data_location: Table I, conditions: {photon_number: 100},
+   notes: Uncoupled Q (Qu) at an average photon number of about 100}
+setups:
+- id: W1
+  devices: [D1, D2]
+  base_temperature_mK: 50
+  data_location: Sec. II
+  details: Brief description only; refers to earlier papers for the full setup.
+  lines:
+  - role: input
+    label: Input
+    stated_attenuation_dB: 50
+    parts:
+    - {stage: not_stated, part: attenuator, details: 50 dB total between room temperature and the mixing chamber}
+  - role: output
+    label: Output
+    parts:
+    - {stage: still, part: circulator, count: 2, details: 4 to 8 GHz circulators mounted at 700 mK}
+    - {stage: 4K, part: hemt, details: Noise temperature about 4 K}
+pending_figures:
+- {figure: Fig. 3, what: 1/Qu against average photon number with TLS fit}
+- {figure: Fig. 4, what: 1/f frequency noise PSD against temperature for several photon numbers}
+- {figure: Fig. 5, what: Temperature dependence of scaled 1/f noise amplitude for both resonators}

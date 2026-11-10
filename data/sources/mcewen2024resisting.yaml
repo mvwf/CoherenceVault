@@ -1,0 +1,82 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: mcewen2024resisting
+institution: Google Quantum AI, with Yale University
+key_variable: Junction-lead gap engineering (thin lead 30 nm against 15 nm) to suppress quasiparticle tunneling from impact events and optical illumination
+curation:
+  source_read: arXiv v2 PDF (sha256 5b6ad265, 14 pages), digest via scripts/paperkit.py plus supplement page 8 text and paperkit grep; supplement not read in full
+  source_version: arXiv:2402.15644v2
+  tier: B
+  curated_by: Claude (intake r5 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: flip_chip
+  base_metal: Al
+  substrate: high-resistivity Si (qubit chip 380 um, carrier chip 525 um)
+  n_devices: 6
+  labels: [R1C1, R1C3, R2C2, R2C4, R3C1, R3C3]
+  notes: Six weakly gap engineered frequency-tunable transmons (junction electrodes 30 nm and 100 nm, targeting a gap
+    difference near 5 GHz) on a 12-qubit bump-bonded chip; readout resonators, shared Purcell filters and combined
+    bias/drive lines sit on the carrier chip. Labels are row and column positions in the supplement's 3 x 4 tables
+    (assignment of style to position from Table S1).
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    purcell_filter: true
+    drive_line: dedicated
+    details: Shared Purcell filters and one combined bias and drive line per qubit on the carrier chip.
+    data_location: Sec. II, Supplement Fig. S1
+  fabrication:
+    data_location: Sec. II, Supplement p8
+    substrate: {material: si, details: High-resistivity Si for both chips}
+    base_film: {material: Al}
+    junction: {details: Lead thicknesses 30 nm and 100 nm; weak qubits and ground plane patterned in the first lithography step}
+    packaging: {details: Qubit chip bump bonded to a carrier chip with galvanically connected ground planes; aluminum sample box}
+- id: D2
+  type: transmon
+  architecture: flip_chip
+  base_metal: Al
+  substrate: high-resistivity Si (qubit chip 380 um, carrier chip 525 um)
+  n_devices: 6
+  labels: [R1C2, R1C4, R2C1, R2C3, R3C2, R3C4]
+  notes: Six strongly gap engineered transmons on the same chip as D1 (junction electrodes 15 nm and 100 nm, targeting
+    a gap difference near 12 GHz, above the maximum qubit frequency), patterned in a second lithography step.
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    purcell_filter: true
+    drive_line: dedicated
+    details: Shared Purcell filters and one combined bias and drive line per qubit on the carrier chip.
+    data_location: Sec. II, Supplement Fig. S1
+  fabrication:
+    data_location: Sec. II, Supplement p8
+    base_film: {material: Al}
+    junction: {details: Lead thicknesses 15 nm and 100 nm}
+measurements: []
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: table,
+   data_location: Supplement Table S5, notes: Idle frequency, points: [[R1C1, 53], [R1C3, 51], [R2C2, 49], [R2C4, 50], [R3C1, 62], [R3C3, 52]]}
+- {id: S2, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table,
+   data_location: Supplement Table S3, notes: Idle frequency, points: [[R1C1, 6.48], [R1C3, 6.37], [R2C2, 6.49], [R2C4, 6.45], [R3C1, 6.46], [R3C3, 6.42]]}
+- {id: S3, device: D1, kind: per_device, quantity: anharmonicity, unit: MHz, columns: [label, value], method: table,
+   data_location: Supplement Table S2, notes: Printed as positive values, points: [[R1C1, 198], [R1C3, 198], [R2C2, 197], [R2C4, 198], [R3C1, 198], [R3C3, 198]]}
+- {id: S4, device: D1, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], method: table,
+   data_location: Supplement Table S6, points: [[R1C1, 7.43], [R1C3, 7.34], [R2C2, 7.36], [R2C4, 7.31], [R3C1, 7.43], [R3C3, 7.34]]}
+- {id: S5, device: D1, kind: per_device, quantity: g_qr, unit: MHz, columns: [label, value], method: table,
+   data_location: Supplement Table S8, points: [[R1C1, 68], [R1C3, 69], [R2C2, 65], [R2C4, 60], [R3C1, 60], [R3C3, 58]]}
+- {id: S6, device: D2, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: table,
+   data_location: Supplement Table S5, notes: Idle frequency, points: [[R1C2, 23], [R1C4, 63], [R2C1, 82], [R2C3, 61], [R3C2, 55], [R3C4, 58]]}
+- {id: S7, device: D2, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table,
+   data_location: Supplement Table S3, notes: Idle frequency, points: [[R1C2, 6.32], [R1C4, 6.41], [R2C1, 6.51], [R2C3, 6.4], [R3C2, 6.385], [R3C4, 6.55]]}
+- {id: S8, device: D2, kind: per_device, quantity: anharmonicity, unit: MHz, columns: [label, value], method: table,
+   data_location: Supplement Table S2, notes: Printed as positive values, points: [[R1C2, 196], [R1C4, 200], [R2C1, 206], [R2C3, 199], [R3C2, 199], [R3C4, 199]]}
+- {id: S9, device: D2, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], method: table,
+   data_location: Supplement Table S6, points: [[R1C2, 7.38], [R1C4, 7.33], [R2C1, 7.41], [R2C3, 7.32], [R3C2, 7.38], [R3C4, 7.33]]}
+- {id: S10, device: D2, kind: per_device, quantity: g_qr, unit: MHz, columns: [label, value], method: table,
+   data_location: Supplement Table S8, points: [[R1C2, 59], [R1C4, 45], [R2C1, 61], [R2C3, 52], [R3C2, 73], [R3C4, 54]]}
+pending_figures:
+- {figure: Fig. 4b, what: T1 and T2 CPMG of all qubits against normalized optical power}
+- {figure: Fig. S4, what: 1/T1 spectra of a weakly gap engineered qubit at several optical powers}
+- {figure: Fig. S5, what: Inferred x_qp and quasiparticle temperature against optical power}

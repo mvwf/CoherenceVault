@@ -1,0 +1,76 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: rotzinger2014aluminium
+institution: Karlsruhe Institute of Technology (Physikalisches Institut), with Russian Quantum Center and TU Delft (Kavli Institute)
+key_variable: Sputtered granular AlOx films for high kinetic inductance, sheet resistance against growth and annealing, and CPW resonator loss against power
+curation:
+  source_read: arXiv v3 PDF (sha256 ecda4607, 16 pages), digest via scripts/paperkit.py plus pages 9 and 10 (text)
+  source_version: arXiv:1408.4347v3
+  tier: B
+  curated_by: Claude (intake r5 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: granular Al (AlOx)
+  substrate: intrinsic Si
+  n_devices: 1
+  notes: Quarter-wave CPW resonator of 20 nm sputtered granular AlOx with 1.5 kOhm sheet resistance, coupled to a
+    feedline with a designed Qc of about 1e5, measured at 4.04 GHz in a dry dilution refrigerator at about 20 mK. Qi
+    against power in Table 1.
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    details: Feedline coupled; Fig. 4 gives 10 um centre and 6 um gaps for the CPW geometry
+    data_location: Sec. 4, Fig. 4
+  fabrication:
+    data_location: Sec. 3 and 4.2
+    substrate: {material: si, details: Intrinsic Si or SiO2-passivated Si; resonators on intrinsic Si}
+    base_film: {material: AlOx, deposition: sputter, thickness_nm: 20, details: "Reactive DC magnetron sputtering of 6N Al in Ar and O2; grain size about 4 nm"}
+    patterning: {details: Optical lithography with AZ-5214E resist and Cl/Ar ICP/RIE etch}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: granular Al (AlOx)
+  substrate: intrinsic Si
+  n_devices: 1
+  notes: Over-coupled half-wave CPW resonator (8.96 mm long) of 20 nm AlOx with 0.5 kOhm nominal sheet resistance,
+    measured un-annealed at 20 mK and again after a 250 C anneal in a 3He cryostat at about 300 mK. Annealing raised
+    the fundamental from 0.78 to 1.12 GHz (Table 2). Qi is given only for the un-annealed state at one harmonic.
+  resonator:
+    kind: cpw_half_wave
+    port: inline_transmission
+    length_mm: 8.96
+    data_location: Sec. 4.3, Table 2
+measurements:
+- {device: D1, quantity: f_res, value: 4.04, unit: GHz, statistic: single, data_location: Table 1 caption}
+- {device: D1, quantity: Qi_LP, value: 1.26e+5, unit: '1', statistic: single, data_location: Table 1, conditions: {power_dBm: -130, temperature_mK: 20},
+   notes: Stated as the single-photon regime}
+- {device: D1, quantity: Qi, value: 6.74e+5, unit: '1', statistic: max, data_location: Table 1, conditions: {power_dBm: -100, temperature_mK: 20}}
+- {device: D2, quantity: Qi, value: 3.7e+4, unit: '1', statistic: single, qualifier: '~', data_location: Sec. 4.3 p10, conditions: {temperature_mK: 20},
+   notes: "Un-annealed, at the third harmonic"}
+- {device: D2, quantity: Ql, value: 2000, unit: '1', statistic: single, qualifier: '~', data_location: Sec. 4.3 p10, conditions: {temperature_mK: 20}}
+- {device: D2, quantity: f_res, value: 0.78, unit: GHz, statistic: single, data_location: Table 2, notes: Un-annealed fundamental from harmonic spacing}
+- {device: D2, quantity: f_res, value: 1.12, unit: GHz, statistic: single, data_location: Table 2, notes: Annealed fundamental from harmonic spacing}
+series:
+- {id: S1, device: D1, kind: sweep, quantity: Qi, unit: '1', columns: [x, value], method: table, x: {variable: power, unit: dBm},
+   data_location: Table 1, points: [[-80, 3.43e+5], [-90, 6.68e+5], [-100, 6.74e+5], [-115, 3.29e+5], [-130, 1.26e+5]]}
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: cryogen-free dilution refrigerator (20 mK) and 3He cryostat (300 mK)
+  data_location: Sec. 4.1, Fig. 4
+  details: Input attenuated by 70 dB in total in the dilution refrigerator and 40 dB in the 3He cryostat. Output
+    amplified 25 dB by a cryogenic HEMT and 36 dB at room temperature.
+  lines:
+  - role: input
+    label: VNA input (dilution refrigerator)
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: not_stated, part: attenuator, details: "Attenuation spread over temperature stages, not itemized"}
+  - role: output
+    label: Output
+    parts:
+    - {stage: not_stated, part: hemt, gain_dB: 25}
+pending_figures: []

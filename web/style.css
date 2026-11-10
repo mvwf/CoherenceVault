@@ -1131,3 +1131,17 @@ svg.schematic .sl.dip { fill: #e0a72e; font-size: 11px; }
 .cite-zoom button { padding: 2px 10px; }
 .cite-panel { margin-top: 12px; }
 .legend span { font-size: 1.1em; }
+.cite-home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; align-items: center; }
+.cite-home .button { margin-top: 4px; }
+.cite-mini-link { display: block; border-radius: 8px; background: var(--bg); }
+.cite-mini { display: block; width: 100%; height: auto; }
+.cite-mini .cite-edge { stroke-opacity: 0.06; }
+@media (max-width: 760px) { .cite-home { grid-template-columns: 1fr; } }
+.cite-ego-wrap { overflow-x: auto; margin-bottom: 8px; }
+.cite-ego { display: block; width: 100%; min-width: 560px; height: auto; color: var(--muted); }
+.cite-ego-edge { fill: none; stroke: var(--muted); stroke-opacity: 0.45; stroke-width: 0.8; }
+.cite-ego-dot { stroke: var(--surface); stroke-width: 0.6; }
+.cite-ego-me { fill: var(--series-1); stroke: var(--text); stroke-width: 1; }
+.cite-ego-label { font-size: 10px; fill: var(--text); }
+.cite-ego-me-label { font-size: 12px; font-weight: 700; fill: var(--text); }
+.cite-ego-head { font-size: 10px; fill: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }

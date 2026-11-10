@@ -18,6 +18,7 @@ check("cited-by counts", g.nodes[0].citedBy.length === 3 && g.nodes[2].citedBy.l
 check("cites counts", g.nodes[3].cites.length === 2, g.nodes[3].cites);
 check("ranking puts the most cited first", C.ranking(g, 2).map(r => r.key).join() === "a,c", C.ranking(g, 2));
 check("top groups by size, then name", C.topGroups(nodes, 2).join() === "X,Y", C.topGroups(nodes, 2));
+check("a pinned group comes first even when small", C.topGroups(nodes, 2, ["Z"]).join() === "Z,X", C.topGroups(nodes, 2, ["Z"]));
 
 const p1 = C.layout(g, { width: 400, height: 300 }), p2 = C.layout(g, { width: 400, height: 300 });
 check("layout is deterministic", JSON.stringify(p1) === JSON.stringify(p2), null);

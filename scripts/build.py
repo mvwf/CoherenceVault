@@ -26,6 +26,8 @@ import export_web
 from qvlib import (BUILD_DIR, PARAM_COLS, parameter_rows, design_columns, design_map, load_sources, load_vocab, read_bib, series_points,
                    sub_device_map, to_si)
 
+CITE_COLS = ["citing", "cited", "source"]   # source: which open index reported the link
+
 SRC_COLS = ["citekey", "first_author", "last_author", "pi_lab", "year", "title", "journal", "volume", "pages", "doi", "arxiv",
             "qv_status", "qv_extracted_from", "qv_vor_checked", "tier", "human_verified", "institution",
             "key_variable", "proposal_ref", "n_devices_records", "n_measurements", "n_series"]
@@ -238,13 +240,26 @@ def main() -> None:
         w.writeheader()
         w.writerows(summary_rows)
 
+    # Citation links between papers in Q-Vault (scripts/citations.py fetches them from OpenAlex and Semantic Scholar).
+    cite_rows = []
+    cite_src = BUILD_DIR.parent / "citations" / "edges.csv"
+    if cite_src.exists():
+        keys = {r["citekey"] for r in src_rows}
+        with open(cite_src, newline="") as f:
+            cite_rows = [r for r in csv.DictReader(f) if r["citing"] in keys and r["cited"] in keys]
+    with open(BUILD_DIR / "qvault_citations.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CITE_COLS)
+        w.writeheader()
+        w.writerows(cite_rows)
+
     db = BUILD_DIR / "qvault.sqlite"
     db.unlink(missing_ok=True)
     con = sqlite3.connect(db)
     for name, cols, rows in (("sources", SRC_COLS, src_rows), ("devices", DEV_COLS, dev_rows), ("measurements", MEAS_COLS, meas_rows),
                              ("series_points", POINT_COLS, point_rows), ("series_summary", SUMMARY_COLS, summary_rows),
                              ("sub_devices", SUBDEV_COLS, sub_rows), ("setup_parts", SETUP_COLS, setup_rows),
-                             ("resources", RESOURCE_COLS, res_rows), ("parameters", PARAM_COLS, param_rows)):
+                             ("resources", RESOURCE_COLS, res_rows), ("parameters", PARAM_COLS, param_rows),
+                             ("citations", CITE_COLS, cite_rows)):
         con.execute(f"CREATE TABLE {name} ({', '.join(cols)})")
         con.executemany(f"INSERT INTO {name} VALUES ({', '.join('?' for _ in cols)})",
                         [[None if r.get(c) is None else (r[c] if isinstance(r[c], (int, float)) else str(r[c])) for c in cols] for r in rows])

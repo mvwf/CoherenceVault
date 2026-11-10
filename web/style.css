@@ -1116,3 +1116,18 @@ svg.schematic .sl.ns { fill: var(--warn-border, #c98a00); font-size: 11px; font-
 svg.schematic .sw.dipole { stroke: #e0a72e; stroke-width: 1.4; stroke-dasharray: 4 3; }
 svg.schematic .dip-head { fill: #e0a72e; }
 svg.schematic .sl.dip { fill: #e0a72e; font-size: 11px; }
+
+/* Citations page (web/citations.js) */
+.cite-wrap { position: relative; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.cite-graph { display: block; width: 100%; height: auto; max-height: 78vh; touch-action: none; cursor: grab; color: var(--text); }
+.cite-edge { stroke: var(--text); stroke-opacity: 0.08; stroke-width: 0.5; }
+.cite-node { stroke: var(--surface); stroke-width: 0.6; cursor: pointer; }
+.cite-node:focus { outline: none; stroke: var(--text); stroke-width: 1.5; }
+.cite-graph.has-focus .cite-node:not(.near) { opacity: 0.18; }
+.cite-graph.has-focus .cite-edge { stroke-opacity: 0.03; }
+.cite-graph .cite-edge.on { stroke-opacity: 0.75; stroke-width: 0.9; }
+.cite-graph .cite-edge.on.out { stroke: var(--series-1); }
+.cite-zoom { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
+.cite-zoom button { padding: 2px 10px; }
+.cite-panel { margin-top: 12px; }
+.legend span { font-size: 1.1em; }

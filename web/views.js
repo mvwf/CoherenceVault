@@ -284,6 +284,7 @@ route("paper", (main, [key]) => {
       h("a.button.secondary", { href: `#/report?source=${encodeURIComponent(key)}` }, "Report a wrong number"),
       h("a.button.secondary", { href: `#/benchmark?paper=${encodeURIComponent(key)}` }, "See where it stands"),
       h("button.secondary", { onclick: async () => toast((await copyText(bib?.text || "")) ? "BibTeX copied" : "Copy failed, the entry is at the bottom of the page") }, "Copy BibTeX")),
+    ...(typeof citeSection === "function" ? citeSection(key) : []),
     h("h2", {}, "Devices"),
     table((rec.devices || []).map(d => ({ ...d, freq: d.freq_GHz_min != null ? `${d.freq_GHz_min}${d.freq_GHz_max !== d.freq_GHz_min ? "–" + d.freq_GHz_max : ""}` : "" })), [
       ["id", "ID"], ["type", "Type"], ["base_metal", "Base metal"], ["substrate", "Substrate"], ["junction_stack", "Junction"],

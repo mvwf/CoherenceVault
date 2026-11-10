@@ -1,0 +1,55 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: samkharadze2015high
+institution: QuTech and Kavli Institute of Nanoscience, Delft University of Technology, with JARA Institute for Quantum Information, RWTH Aachen
+key_variable: Internal Q of high-kinetic-inductance NbTiN nanowire resonators against power, temperature, nanowire width and in-plane or perpendicular magnetic field
+curation:
+  source_read: arXiv v1 PDF (sha256 40911c31, 10 pages), digest via scripts/paperkit.py plus paperkit grep of the design and fabrication passages
+  source_version: arXiv:1511.01760v1
+  tier: B
+  curated_by: Claude (intake important3 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: NbTiN
+  substrate: high-resistivity Si (100)
+  n_devices: 5
+  notes: High-impedance resonators made of an 8 nm thick NbTiN nanowire loop broken by a small gap, 4 or 5 per chip on a
+    common CPW feedline, ground planes kept about 100 um away. The full-wave mode is studied since
+    the half-wave mode couples very weakly. Widths range from 100 to 700 nm across the chips. Film Tc about 9.3 K,
+    room-temperature resistivity 200 uOhm cm, sheet kinetic inductance about 35 pH per square. Typed resonator_lumped
+    because no nanowire or distributed high-impedance type exists.
+  resonator: {kind: other, feedline_coupling: inductive, port: hanger, details: 'NbTiN nanowire loop with a small gap, full-wave
+      mode used, half-wave mode coupled inductively to the feedline.', data_location: 'p1 to p2, Fig. 1'}
+  fabrication:
+    data_location: p2
+    substrate: {material: si, orientation: (100), details: High resistivity.}
+    base_film: {material: NbTiN, deposition: sputter, thickness_nm: 8}
+    patterning: {details: 'Feedline and nanowire resonators in one electron-beam lithography step, then reactive ion etching
+        in SF6/He plasma.'}
+measurements:
+- {device: D1, quantity: Qi, value: 1.0e+5, unit: '1', statistic: bound, qualifier: '>', data_location: p2 text and Fig. 2c, notes: 'Nanowire width 100 nm, zero field, about 10 photons stated.',
+   conditions: {temperature_mK: 280, power_dBm: -130, photon_number: 10}}
+- {device: D1, quantity: Qi, value: 2.0e+5, unit: '1', statistic: bound, qualifier: '>', data_location: Abstract and Fig. 3, notes: In-plane magnetic field up to 6 T with nanowire width 100 nm.,
+   conditions: {temperature_mK: 280, power_dBm: -110}}
+- {device: D1, quantity: Qi, value: 3.0e+4, unit: '1', statistic: bound, qualifier: '>', data_location: Abstract and Fig. 4a, notes: Perpendicular magnetic field up to 350 mT for the narrowest nanowire (100 nm).}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: He-3 refrigerator
+  base_temperature_mK: 280
+  data_location: p2
+  details: 70 dB of cold attenuation between room temperature and the feedline input. Nothing else is stated.
+  lines:
+  - role: input
+    label: Feedline input
+    stated_attenuation_dB: 70
+    parts:
+    - {stage: not_stated, part: attenuator, details: 70 dB cold attenuation in total}
+pending_figures:
+- {figure: Fig. 2b, what: Qi against temperature for five resonators at -110 dBm}
+- {figure: Fig. 2c, what: Qi against input power for five resonators at 280 mK}
+- {figure: Fig. 3, what: Qi and fractional frequency shift against in-plane field}
+- {figure: Fig. 4, what: Qi against perpendicular field for widths 100 to 700 nm and against width}

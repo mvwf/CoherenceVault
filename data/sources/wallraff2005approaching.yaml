@@ -1,0 +1,41 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: wallraff2005approaching
+institution: Yale University
+key_variable: Rabi and Ramsey control of a Cooper pair box with time resolved dispersive readout, visibility of population oscillations
+curation:
+  source_read: arXiv v1 PDF (sha256 a89e4da4, 5 pages), digest via scripts/paperkit.py plus a full-text grep and page 4 text
+  source_version: arXiv:cond-mat/0502645v1
+  tier: B
+  curated_by: Claude (intake important3 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  n_devices: 1
+  notes: Split Cooper pair box, gate charge and flux tunable, capacitively coupled to the transmission line resonator D2.
+    Stored as type other because the vocabulary has no charge qubit type. Measured at the charge degeneracy point, detuned
+    by about -1.1 GHz from the resonator. The authors report a measurement contrast of about 85 percent and a Rabi
+    visibility above 95 percent (no vocabulary quantity), and a phase quality factor of about 6500 that follows from T2 and
+    is not stored. Materials and fabrication are not given in this version.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  n_devices: 1
+  resonator: {kind: cpw_unspecified, port: inline_transmission, data_location: p2}
+  notes: Transmission line resonator used for dispersive readout in transmission, with an input port also used to drive the qubit.
+measurements:
+- {device: D1, quantity: T1, value: 7.3, unit: us, statistic: single, qualifier: '~', data_location: p3 (Fig. 2a), notes: "From the decay of the measured phase shift after a pi pulse. Also quoted as about 7 us on p2."}
+- {device: D1, quantity: T2R, value: 500, unit: ns, statistic: single, qualifier: '~', data_location: p4 (Fig. 5a),
+   notes: "Ramsey at the charge degeneracy point with the measurement beam off during the sequence. The abstract states the coherence time is larger than 500 ns."}
+- {device: D1, quantity: f01, value: 4.3, unit: GHz, statistic: single, qualifier: '~', data_location: p1}
+- {device: D1, quantity: EJ, value: 4.3, unit: GHz, statistic: reported, qualifier: '~', data_location: p2, notes: "Maximum Josephson energy for this bias."}
+- {device: D1, quantity: g_qr, value: 17, unit: MHz, statistic: reported, data_location: p2}
+- {device: D2, quantity: f_res, value: 5.4, unit: GHz, statistic: single, qualifier: '~', data_location: p2}
+- {device: D2, quantity: kappa, value: 0.73, unit: MHz, statistic: single, data_location: p2}
+- {device: D2, quantity: Ql, value: 7.0e+3, unit: '1', statistic: single, qualifier: '~', data_location: p2, notes: "Printed as resonator quality factor of about 0.7e4 matching kappa."}
+pending_figures:
+- {figure: Fig. 2, what: "Time resolved measurement response after pi, 2pi and 3pi pulses, T1 decay"}
+- {figure: Fig. 4, what: "Rabi oscillations in excited state population and Rabi frequency against drive amplitude"}
+- {figure: Fig. 5, what: "Ramsey fringes with Gaussian envelope fit and Ramsey frequency against detuning"}

@@ -1,0 +1,37 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: mariantoni2011implementing
+institution: University of California, Santa Barbara, with NEC Green Innovation Research Laboratories and UC Riverside
+key_variable: Two phase qubits with a bus resonator, two memory resonators and two zeroing two-level systems, run as a quantum von Neumann architecture
+curation:
+  source_read: arXiv v1 PDF (sha256 ac2b3bea, 43 pages), digest via scripts/paperkit.py plus paperkit grep of p1 to p2 (supplement not read beyond the digest)
+  source_version: arXiv:1109.3743v1
+  tier: B
+  curated_by: Claude (intake important3 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  n_devices: 2
+  labels: [Q1, Q2]
+  notes: Two superconducting phase qubits (type other for lack of a phase qubit type) tunable by z-pulses between about
+    5.5 and 8 GHz, coupled to the bus B and to their memory resonators with splittings near 20 MHz. Two fixed two-level
+    systems Z1 (6.08 GHz) and Z2 (7.51 GHz), coupled at about 17 MHz, serve as zeroing registers. Materials and
+    fabrication are not described in the digested text.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  n_devices: 3
+  labels: [B, M1, M2]
+  notes: Bus resonator B and memory resonators M1 and M2 on the same chip as D1.
+  resonator: {kind: cpw_unspecified, data_location: p2 and Fig. 1}
+measurements:
+- {device: D1, quantity: T1, value: 400, unit: ns, statistic: typical, qualifier: '~', labels: [Q1, Q2], data_location: p2 text, notes: Energy relaxation time at the idle point.}
+- {device: D1, quantity: T2R, value: 200, unit: ns, statistic: typical, qualifier: '~', labels: [Q1, Q2], data_location: p2 text, notes: Dephasing time from a Ramsey experiment.}
+- {device: D2, quantity: T1, value: 4, unit: us, statistic: typical, qualifier: '~', labels: [B, M1, M2], data_location: p2 text, notes: One value stated for all resonators.}
+- {device: D2, quantity: f_res, value: 6.82, unit: GHz, statistic: single, labels: [B], data_location: p2 text}
+- {device: D2, quantity: f_res, value: 6.29, unit: GHz, statistic: single, labels: [M1], data_location: p2 text}
+- {device: D2, quantity: f_res, value: 6.34, unit: GHz, statistic: single, labels: [M2], data_location: p2 text}
+pending_figures:
+- {figure: Fig. 2, what: Fidelity decay of states stored in the qubits and in the memories against time}

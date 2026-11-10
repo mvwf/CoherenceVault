@@ -1,0 +1,43 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: burnett2013evidence
+institution: National Physical Laboratory and Royal Holloway University of London, with LPTHE Paris, Rutgers University and IMT RAS Chernogolovka
+key_variable: Temperature and power dependence of 1/f frequency noise in Pt-capped epitaxial Nb lumped-element resonators, interpreted with interacting TLS
+curation:
+  source_read: arXiv v1 PDF (sha256 5d094133, 7 pages), digest via scripts/paperkit.py plus pdftotext of p5 (Methods and Table I)
+  source_version: arXiv:1311.1655v1
+  tier: B
+  curated_by: Claude (intake important3 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Nb
+  substrate: r-plane sapphire
+  n_devices: 2
+  labels: [Res1, Res2]
+  notes: Lumped-element resonators (meander inductor of about 5 nH with an interdigital capacitor) inductively coupled to a
+    common CPW feedline on a 10 x 5 mm chip, measured with a Pound frequency-locked loop between about 60 and 500 mK. The
+    authors say uncapped epitaxial films gave Qi below about 1e5 and F tan delta above 2e-6, so the Pt cap raised Qi
+    about fivefold.
+  resonator: {kind: lumped_lc, feedline_coupling: inductive, port: hanger, lumped_capacitor: interdigitated, lumped_inductor: meander,
+    data_location: Methods p5 and Fig. 1a}
+  fabrication:
+    data_location: Methods p5
+    substrate: {material: sapphire, orientation: r-plane}
+    base_film: {material: Nb, thickness_nm: 50, details: 'Epitaxial single-crystal Nb(100) by pulsed laser ablation at 650 C
+        in ultra-high vacuum (base pressure 1e-9 Torr), capped in situ with 5 nm Pt, surface roughness 0.3 to 0.5 nm.'}
+    patterning: {details: Optical lithography and dry etching in a 2 to 1 SF6/Ar plasma.}
+measurements:
+- {device: D1, quantity: Qi, value: 250000, unit: '1', statistic: single, labels: [Res1], data_location: Table I}
+- {device: D1, quantity: Qi, value: 370000, unit: '1', statistic: single, labels: [Res2], data_location: Table I}
+- {device: D1, quantity: Ql, value: 70000, unit: '1', statistic: single, labels: [Res1], data_location: Table I}
+- {device: D1, quantity: Ql, value: 78000, unit: '1', statistic: single, labels: [Res2], data_location: Table I}
+- {device: D1, quantity: f_res, value: 5.55, unit: GHz, statistic: single, labels: [Res1], data_location: Table I}
+- {device: D1, quantity: f_res, value: 6.68, unit: GHz, statistic: single, labels: [Res2], data_location: Table I}
+- {device: D1, quantity: tan_delta, value: 1.4e-6, unit: '1', statistic: fit_parameter, labels: [Res1], data_location: Table I, notes: Printed as F tan delta (filling factor F of order 1) from a fit of resonance frequency against temperature.}
+- {device: D1, quantity: tan_delta, value: 1.1e-6, unit: '1', statistic: fit_parameter, labels: [Res2], data_location: Table I, notes: Printed as F tan delta (filling factor F of order 1) from a fit of resonance frequency against temperature.}
+pending_figures:
+- {figure: Fig. 2, what: 1/f noise level at 0.1 Hz against temperature for three photon numbers}
+- {figure: Fig. 3, what: Noise spectra at three temperatures and 1/f noise level against photon number}

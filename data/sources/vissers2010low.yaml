@@ -1,0 +1,93 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: vissers2010low
+institution: National Institute of Standards and Technology, Boulder, and IBM T. J. Watson Research Center
+key_variable: TiN film texture set by substrate, growth temperature and SiN buffer layer, against CPW resonator loss
+curation:
+  source_read: arXiv v1 PDF (sha256 a80aa28d, 13 pages), digest via scripts/paperkit.py plus pages 3 to 5 text
+  source_version: arXiv:1007.5096v1
+  tier: B
+  curated_by: Claude (intake important3 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: H-terminated intrinsic Si(100), no deposited buffer
+  notes: (200)-textured TiN grown at 500 C on HF-etched Si; a roughly 2 nm SiN layer forms during the pre-deposition
+    soak and is thought to seed the (200) growth. The paper's best resonators. Further samples on bare c-plane
+    sapphire, 35 nm SiN on sapphire, and 50 nm and 150 nm SiN on Si appear only as loss curves in Fig. 2 and are not
+    stored. The 150 nm SiN sample fits TLS theory with exponent 1.9 plus or minus 0.1. Measured Tc 4.2 to 4.6 K.
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: hanger
+    center_width_um: 3
+    gap_um: 2
+    details: Frequency-multiplexed half-wave CPW resonators capacitively coupled to a feedline, designed Qc 0.5 to 5 million.
+    data_location: p3 and p4
+  fabrication:
+    data_location: p3
+    substrate:
+      material: si
+      orientation: (100)
+      details: Intrinsic, above 15 kOhm cm, 10 to 1 water to HF dip to strip oxide and hydrogen-terminate, about 0.2 nm
+        oxide left on loading.
+    base_film:
+      material: TiN
+      deposition: sputter
+      thickness_nm: 40
+      details: Reactive DC sputtering at 500 C with -100 V substrate bias, 5 mTorr of 3 to 2 Ar to N2, 2 nm/min, about a
+        1 minute source soak before the shutter opens. RMS roughness under 1 nm.
+    patterning:
+      etch: dry_fluorine
+      details: Photolithography and SF6 RIE, which trenches the Si and leaves about 100 nm flat undercut under the TiN.
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: H-terminated intrinsic Si(100), room-temperature growth
+  notes: Same process but TiN grown at room temperature, giving (111) texture and much lower Qi. Losses stated as 2.5 to
+    4.5e-6, similar to TiN on bare sapphire.
+  resonator:
+    kind: cpw_half_wave
+    feedline_coupling: capacitive
+    port: hanger
+    center_width_um: 3
+    gap_um: 2
+    data_location: p3
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: adiabatic demagnetization refrigerator
+  base_temperature_mK: 100
+  shielding: [cryoperm, superconducting_shield]
+  data_location: p3 and p4
+  details: Measured below 100 mK. Outer cryoperm and inner superconducting shield around the sample box. Attenuation
+    values are not given.
+  lines:
+  - role: input
+    parts:
+    - {stage: room_temperature, part: attenuator}
+    - {stage: not_stated, part: attenuator, details: Cold attenuators}
+  - role: output
+    parts:
+    - {stage: not_stated, part: isolator}
+    - {stage: not_stated, part: hemt}
+measurements:
+- {device: D1, quantity: Qi_SP, value: 1.2e+6, unit: '1', statistic: reported, data_location: p5,
+   notes: Single-photon limit for (200) TiN without a deposited SiN buffer.}
+- {device: D1, quantity: Qi_SP, value: 8.0e+5, unit: '1', statistic: max, data_location: Abstract and p2 and p6,
+   notes: Stated as up to 8e5 in the single-photon regime for the thinnest SiN (only the native 2 nm layer); differs from the 1.2e6 on p5.}
+- {device: D1, quantity: Qi_HP, value: 1.0e+7, unit: '1', statistic: best, qualifier: '>', data_location: Abstract and p4,
+   notes: Best (200)-textured TiN resonators at high power.}
+- {device: D1, quantity: Qi_HP, value: 2.3e+6, unit: '1', statistic: single, data_location: Fig. 1,
+   conditions: {freq_GHz: 6.1536}, notes: Typical high-power resonance on H-terminated Si with Qc 4.0e6 and loaded Q 1.4e6 printed in the figure.}
+- {device: D1, quantity: Qc, value: 4.0e+6, unit: '1', statistic: single, data_location: Fig. 1, conditions: {freq_GHz: 6.1536}}
+- {device: D1, quantity: Ql, value: 1.4e+6, unit: '1', statistic: single, data_location: Fig. 1, conditions: {freq_GHz: 6.1536}}
+- {device: D2, quantity: Qi_HP, value: 4.0e+5, unit: '1', statistic: reported, data_location: p5}
+- {device: D2, quantity: Qi_SP, value: 2.25e+5, unit: '1', statistic: reported, data_location: p5,
+   notes: Called low power in the text.}
+pending_figures:
+- {figure: Fig. 2, what: Loss 1/Qi against electric field for TiN on sapphire and on Si with 0 to 150 nm SiN buffers (vector; field axis not photon number)}

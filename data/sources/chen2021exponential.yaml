@@ -1,0 +1,38 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chen2021exponential
+institution: Google Quantum AI
+key_variable: Repetition-code distance (5 to 21 qubits) on a Sycamore processor, showing exponential suppression of logical error
+curation:
+  source_read: arXiv v1 PDF (sha256 d2964369, 32 pages), digest via scripts/paperkit.py plus paperkit greps and main-text
+    search of p2 to p5; supplement not read beyond the digest tables
+  source_version: arXiv:2102.06132v1
+  tier: B
+  curated_by: Claude (intake important3 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  notes: Sycamore processor, a 2D array of transmons each tunably coupled to four neighbours, with a readout circuit
+    redesigned since the quantum-supremacy device (about half the readout error per qubit). Up to 21 qubits form the
+    repetition code (11 data, 10 measure) and 7 form a distance-2 surface code. Median CZ Pauli error from simultaneous
+    cross-entropy benchmarking is 0.62 percent (average error 0.50 percent); reset reaches the ground state in 280 ns
+    with typical error under 0.5 percent. Measurement and reset take 880 ns, and data-qubit decoherence during that
+    window (with dynamical decoupling) is the largest term in the error budget (Tables S3 and S4). Materials and
+    fabrication are not described.
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    coupler: tunable_coupler
+    data_location: p1 and p2
+measurements:
+- {device: D1, quantity: T1, value: 15, unit: us, statistic: typical, data_location: p2}
+- {device: D1, quantity: T2, value: 19, unit: us, statistic: typical, data_location: p2,
+   notes: T2 type not stated. The supplement (p21) uses an average T2 of about 16 us in an estimate.}
+- {device: D1, quantity: QEC_Lambda, value: 3.18, unit: '1', statistic: fit_parameter, data_location: Fig. 3 and p4,
+   notes: Phase-flip code (Lambda_X) plus or minus 0.08; Table S5 gives 2.79 to 3.18 by decoder weighting method.}
+- {device: D1, quantity: QEC_Lambda, value: 2.99, unit: '1', statistic: fit_parameter, data_location: Fig. 3 and p4,
+   notes: Bit-flip code (Lambda_Z) plus or minus 0.09; Table S5 gives 2.75 to 3.01 by decoder weighting method.}
+pending_figures:
+- {figure: Fig. 1b, what: Cumulative distributions of Pauli error rates for gates and identification error for measurement}

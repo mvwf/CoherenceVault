@@ -1,0 +1,47 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: houck2007generating
+institution: Yale University
+key_variable: Purcell-enhanced spontaneous emission of a transmon into an asymmetric cavity, used as a single-photon source
+curation:
+  source_read: arXiv v1 PDF (sha256 e613ee65, 6 pages), digest via scripts/paperkit.py plus a text search of pages 1 to 4
+  source_version: arXiv:cond-mat/0702648v1
+  tier: B
+  curated_by: Claude (intake important3 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 1
+  notes: One flux-tunable transmon in a half-wave CPW cavity made strongly asymmetric so that nearly all cavity decay
+    goes to the output port; at 4.68 GHz the qubit relaxation is dominated by Purcell emission into the cavity, which is
+    the photon source. Materials and fabrication are not given in this letter. The relaxation rate is the deliberately
+    Purcell-limited rate, not an intrinsic coherence figure. Source efficiency is stated as about 38 percent measured.
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    readout_resonator: cpw_half_wave
+    readout_coupling: capacitive
+    readout_port: inline_transmission
+    flux_bias: global_coil
+    details: Qubit at a voltage antinode of the half-wave cavity; input capacitor small (kappa_in about 200 kHz), output
+      capacitor large (kappa_out 44 MHz). Tuned by an applied magnetic field.
+    data_location: p2, Fig. 1
+measurements:
+- {device: D1, quantity: Gamma1, value: 1.8, unit: 1/us, statistic: single, data_location: p3, conditions: {freq_GHz: 4.68},
+   notes: Printed as gamma over 2 pi of 1.8 plus or minus 0.1 MHz (ordinary frequency). Mostly spontaneous emission into the cavity; predicted Purcell rate 1.9 MHz.}
+- {device: D1, quantity: Gamma1, value: 2, unit: 1/us, statistic: bound, qualifier: '<', data_location: p2,
+   notes: Non-radiative decay rate gamma_NR over 2 pi below 2 MHz for transition frequencies 4.3 to 7.3 GHz (ordinary frequency).}
+- {device: D1, quantity: Gamma_phi, value: 1, unit: 1/us, statistic: reported, data_location: p4, conditions: {freq_GHz: 4.68},
+   notes: Printed as a dephasing rate gamma_phi of 1 MHz; whether angular is not stated. Attributed partly to flux instability.}
+- {device: D1, quantity: f01, value: 4.68, unit: GHz, statistic: single, data_location: p2 and p3}
+- {device: D1, quantity: EJ, value: 20.2, unit: GHz, statistic: max, data_location: p2}
+- {device: D1, quantity: EC, value: 0.37, unit: GHz, statistic: reported, data_location: p2}
+- {device: D1, quantity: g_qr, value: 107, unit: MHz, statistic: reported, data_location: p2, conditions: {freq_GHz: 4.68}}
+- {device: D1, quantity: f_res, value: 5.19, unit: GHz, statistic: reported, data_location: p2}
+- {device: D1, quantity: kappa, value: 44, unit: MHz, statistic: reported, data_location: p2}
+- {device: D1, quantity: kappa_ext, value: 0.2, unit: MHz, statistic: reported, qualifier: '~', data_location: p2,
+   notes: Input-port rate; the output-port rate is 44 MHz and makes up essentially the whole linewidth.}
+pending_figures:
+- {figure: Fig. 2, what: Qubit and cavity linewidths extracted from transmission against flux with theory curves (raster)}

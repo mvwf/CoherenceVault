@@ -1,0 +1,45 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: chiorescu2003coherent
+institution: Delft University of Technology (with NEC Fundamental Research Laboratories)
+key_variable: Pulsed Rabi, Ramsey and spin echo control of a three-junction flux qubit read out by a switching DC SQUID
+curation:
+  source_read: arXiv v1 PDF (sha256 a117d6da, 5 pages), digest via scripts/paperkit.py plus a full-text grep and page 3 to 4 text
+  source_version: arXiv:cond-mat/0305461v1
+  tier: B
+  curated_by: Claude (intake important3 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  n_devices: 1
+  qubit: {tunability: flux_tunable, junction_config: multi_junction, readout: other, n_loop_junctions: 3, data_location: p1 and Fig. 1 caption,
+    details: "Three in-line junctions in a small loop; readout by a surrounding DC SQUID with two large junctions whose
+      switching current is probed with a bias current pulse. Mutual qubit SQUID inductance about 9 pH. The SQUID is shunted
+      by two capacitors of about 5 pF and biased through about 150 Ohm."}
+  fabrication:
+    data_location: p1 and Fig. 1 caption
+    base_film: {material: Al}
+    junction: {stack: Al/AlOx/Al, method: other, deposition: ebeam_evaporation, details: electron beam lithography and two angle shadow evaporation with oxidation in between}
+  notes: First sample of the paper. Could not be operated at the symmetry point, presumably because of a nearby SQUID
+    resonance, so all time domain data are at finite flux detuning, which the authors give as the likely reason for the
+    short dephasing time (flux noise). The level repulsion Delta of about 3.4 GHz comes from a fit to spectroscopy. The
+    energy diagram uses EJ/EC 35, EC 7.4 GHz and alpha 0.8. Rabi oscillations decay in about 150 ns at strong driving (no
+    vocabulary quantity). Switching probability contrast is about 60 percent. Sample in a gold plated copper box at 25 mK.
+    Junction critical currents in the Fig. 1 caption are not stored because the unit did not extract cleanly.
+measurements:
+- {device: D1, quantity: T1, value: 900, unit: ns, statistic: single, qualifier: '~', data_location: Abstract and p4, conditions: {temperature_mK: 25, freq_GHz: 5.71},
+   notes: "Relaxation time from the decay of the excited state after a pi pulse."}
+- {device: D1, quantity: T2R, value: 20, unit: ns, statistic: single, qualifier: '~', data_location: 'Abstract, p4 and Fig. 4a caption', conditions: {temperature_mK: 25, freq_GHz: 5.71},
+   notes: "Free induction (Ramsey) decay time, detuning 220 MHz, away from the symmetry point."}
+- {device: D1, quantity: T2E, value: 30, unit: ns, statistic: single, qualifier: '~', data_location: p4, conditions: {temperature_mK: 25, freq_GHz: 5.71},
+   notes: "Decay of the maximum spin echo signal fitted to a half Gaussian (data not shown)."}
+- {device: D1, quantity: f01, value: 5.71, unit: GHz, statistic: single, data_location: Fig. 4 caption, notes: "Qubit frequency at the bias used for the T1, Ramsey and echo data. Rabi data were taken at 6.6 GHz."}
+- {device: D1, quantity: EC, value: 7.4, unit: GHz, statistic: fit_parameter, data_location: Fig. 2 caption}
+- {device: D1, quantity: EJ_EC, value: 35, unit: '1', statistic: fit_parameter, data_location: Fig. 2 caption}
+pending_figures:
+- {figure: Fig. 2, what: "Spectroscopy peak positions against flux with numerical fit"}
+- {figure: Fig. 3, what: "Rabi oscillations at three drive powers and Rabi frequency against drive amplitude"}
+- {figure: Fig. 4, what: "Ramsey fringes and spin echo oscillations"}

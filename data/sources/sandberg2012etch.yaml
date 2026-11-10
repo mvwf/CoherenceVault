@@ -1,0 +1,116 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sandberg2012etch
+institution: National Institute of Standards and Technology, Boulder, and Saint Louis University
+key_variable: Etch used to pattern TiN CPW resonators on Si (fluorine RIE, chlorine RIE, argon ion mill)
+curation:
+  source_read: arXiv v1 PDF (sha256 26ecb2ad, 14 pages), digest via scripts/paperkit.py plus pages 1 to 6 text
+  source_version: arXiv:1205.3153v1
+  tier: B
+  curated_by: Claude (intake important3 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: TiN
+  substrate: high-resistivity intrinsic Si(100)
+  n_devices: 6
+  notes: Six quarter-wave TiN CPW resonators from chips of ten multiplexed resonators, patterned by three etches. The
+    text calls the fluorine-etched resonators F1 and F2, Table II calls them Fl1 and Fl2. Cl1 and Fl1 share one wafer,
+    Cl2 and Fl2 another. Internal loss against resonator voltage is shown only in the raster Fig. 1, so no Qi value is
+    stored; the stored losses are the power-independent background and the interface loss tangents from the
+    filling-factor analysis. A short extra fluorine etch cut the loss of a Cl-etched resonator by more than a factor of two.
+  resonator:
+    kind: cpw_quarter_wave
+    port: hanger
+    n_per_feedline: 10
+    details: Ten frequency-multiplexed quarter-wave CPW resonators per chip on a common feedline, designed Qc 0.5 to 5
+      million and 4 to 7 GHz. Gap about 2 um, center width 2.4 to 3 um (Table II).
+    data_location: p2, Table II
+  sub_devices:
+  - {label: IM, attributes: {geometry: 'argon ion mill, 650 nm trench, Si fences on the CPW edges'}}
+  - {label: Cl1, attributes: {base_metal_etch: dry_chlorine, geometry: 270 nm trench}}
+  - {label: Cl2, attributes: {base_metal_etch: dry_chlorine, geometry: 200 nm trench}}
+  - {label: Cl3, attributes: {base_metal_etch: dry_chlorine, geometry: '40 nm etch depth, no trench'}}
+  - {label: Fl1, attributes: {base_metal_etch: dry_fluorine, geometry: '1200 nm trench, 150 nm undercut'}}
+  - {label: Fl2, attributes: {base_metal_etch: dry_fluorine, geometry: '200 nm trench, 10 nm undercut'}}
+  fabrication:
+    data_location: p2, Table I
+    substrate:
+      material: si
+      orientation: (100)
+      details: Intrinsic high-resistivity 3 inch wafers, HF vapor etch to remove the native oxide and hydrogen-terminate
+        the surface, transferred to the sputter system within minutes.
+    base_film:
+      material: TiN
+      deposition: sputter
+      thickness_nm: 40
+      details: Reactive DC sputtering at 500 C, 250 W, 4 mT, Ar 15 sccm and N2 10 sccm, 100 V RF-induced substrate bias.
+    patterning:
+      details: Optical lithography, then one of three etches (Table I) - SF6 RIE, Cl2/BCl3 RIE, or an 8 inch Ar ion mill.
+    packaging:
+      wirebonded: true
+      details: Aluminium sample box with microwave launchers inside niobium and cryoperm shields.
+setups:
+- id: W1
+  devices: [D1]
+  fridge: adiabatic demagnetization refrigerator
+  base_temperature_mK: 50
+  shielding: [superconducting_shield, cryoperm]
+  data_location: p2 and p3
+  lines:
+  - role: input
+    stated_attenuation_dB: 80
+    parts:
+    - {stage: not_stated, part: attenuator, dB: 80, details: Total attenuation}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+  - role: output
+    parts:
+    - {stage: not_stated, part: highpass_filter, cutoff_GHz: 3.5}
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: isolator, details: 'Two-stage, about 40 dB isolation'}
+    - {stage: 4K, part: hemt, details: At the 3 K stage}
+measurements:
+- {device: D1, quantity: tan_delta, value: 4.0e-8, unit: '1', statistic: fit_parameter, labels: [Fl2], data_location: p4,
+   notes: Power-independent background loss added to the TLS fit; lowest of the set}
+- {device: D1, quantity: tan_delta, value: 1.8e-6, unit: '1', statistic: fit_parameter, labels: [Cl1], data_location: p4,
+   notes: Power-independent background loss added to the TLS fit; highest of the set}
+- {device: D1, quantity: tan_delta, value: 0.4e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Cl1, Fl1],
+   data_location: p5, notes: Conductor-substrate interface loss tangent from filling factors (first wafer)}
+- {device: D1, quantity: tan_delta, value: 0.9e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Fl1],
+   data_location: p5, notes: Substrate-vacuum interface loss tangent of the fluorine-etched trench (first wafer)}
+- {device: D1, quantity: tan_delta, value: 1.8e-3, unit: '1', statistic: bound, qualifier: '>', labels: [Cl1],
+   data_location: p5, notes: Lower bound on the substrate-vacuum loss tangent of the chlorine-etched trench (first wafer)}
+- {device: D1, quantity: tan_delta, value: 3.16e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Cl1],
+   data_location: p5, notes: Upper bound on the substrate-vacuum loss tangent of the chlorine-etched trench (first wafer)}
+- {device: D1, quantity: tan_delta, value: 1.8e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Fl2],
+   data_location: p5, notes: Substrate-vacuum interface loss tangent of the fluorine-etched trench (second wafer)}
+- {device: D1, quantity: tan_delta, value: 0.7e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Cl2, Fl2],
+   data_location: p5, notes: Conductor-substrate interface loss tangent (second wafer)}
+- {device: D1, quantity: tan_delta, value: 3.45e-3, unit: '1', statistic: bound, qualifier: '>', labels: [Cl2],
+   data_location: p5, notes: Lower bound on the substrate-vacuum loss tangent of the chlorine-etched trench (second wafer)}
+- {device: D1, quantity: tan_delta, value: 5.3e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Cl2],
+   data_location: p5, notes: Upper bound on the substrate-vacuum loss tangent of the chlorine-etched trench (second wafer)}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: f_res
+  unit: GHz
+  columns: [label, value]
+  points: [[IM, 6.612], [Cl1, 5.58], [Cl2, 6.02], [Cl3, 4.32], [Fl1, 6.29], [Fl2, 6.53]]
+  method: table
+  data_location: Table II
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: Qc
+  unit: '1'
+  columns: [label, value]
+  points: [[IM, 1.68e+5], [Cl1, 1.40e+5], [Cl2, 1.40e+5], [Cl3, 3.00e+5], [Fl1, 1.36e+6], [Fl2, 6.02e+5]]
+  method: table
+  data_location: Table II
+pending_figures:
+- {figure: Fig. 1, what: Internal loss 1/Qi against resonator voltage for all six resonators with TLS fits (raster)}
+- {figure: Fig. 3, what: Calculated interface filling factors per resonator (raster)}

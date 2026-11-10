@@ -1,0 +1,132 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: arute2019quantum
+institution: Google AI Quantum and collaborators
+key_variable: 53-qubit Sycamore processor with tunable couplers, random circuit sampling (supplementary information)
+curation:
+  source_read: arXiv v2 PDF (sha256 c9872c1e, 67 pages; this arXiv entry is the supplementary information), digest via scripts/paperkit.py plus pages 2-4 and 22 text and Fig. S3 crops
+  source_version: arXiv:1910.11333v2
+  tier: B
+  curated_by: Claude (intake important batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity silicon
+  n_devices: 53
+  notes: Sycamore, a diagonal array of 54 transmon qubits (53 working) with 88 transmons used as tunable couplers kept
+    in their ground state. Qubit and control-wiring layers are made on separate high-resistivity silicon wafers and
+    joined by indium bump bonding. Aggregates over 53 qubits and 86 pairs are in Table II; the per-qubit table is in
+    the separate supporting online materials, not in this PDF. Coupling about -20 MHz when on. Standard deviations
+    of Table II are 4.00 us for T1 and 0.114 GHz for the maximum frequency. Error rates in Table II (1Q RB 0.19
+    percent median, 2Q XEB cycle error 0.64 isolated / 0.89 simultaneous percent median) are not stored as fidelities.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    readout: planar_resonator
+    flux_bias: on_chip_line
+    drive_line: dedicated
+    coupler: tunable_coupler
+    details: DC SQUID transmons with an inductively coupled on-chip bias line each; nine frequency-multiplexed readout
+      lines, each with an IMPA on the mixing chamber and a HEMT. Qubits idle within a small (under 100 MHz) range.
+    data_location: Sec. I-II, Fig. S3, Table II
+  fabrication:
+    data_location: Sec. I (p3)
+    substrate: {material: si, details: High-resistivity silicon; qubit and wiring layers on separate wafers.}
+    base_film: {material: Al}
+    packaging:
+      details: Indium bump bonded flip-chip stack after die singulation; mu-metal shield with a superconducting
+        aluminium cap inside.
+measurements:
+- {device: D1, quantity: T1, value: 15.54, unit: us, statistic: median, data_location: Table II, notes: At the idle frequency.}
+- {device: D1, quantity: T1, value: 16.04, unit: us, statistic: mean, data_location: Table II, notes: At the idle frequency.}
+- {device: D1, quantity: f01, value: 6.924, unit: GHz, statistic: median, data_location: Table II, notes: Maximum frequency.}
+- {device: D1, quantity: f01, value: 6.661, unit: GHz, statistic: median, data_location: Table II, notes: Idle frequency.}
+- {device: D1, quantity: anharmonicity, value: -208.0, unit: MHz, statistic: median, data_location: Table II}
+- {device: D1, quantity: kappa, value: 0.64, unit: MHz, statistic: median, data_location: Table II}
+- {device: D1, quantity: g_qr, value: 72.3, unit: MHz, statistic: median, data_location: Table II}
+- {device: D1, quantity: f_readout, value: 4.618, unit: GHz, statistic: median, data_location: Table II,
+   notes: Readout drive frequency.}
+- {device: D1, quantity: readout_error, value: 2.83, unit: percent, statistic: median, data_location: Table II,
+   notes: Measurement error e_m, isolated readout.}
+- {device: D1, quantity: readout_error, value: 3.50, unit: percent, statistic: median, data_location: Table II,
+   notes: Measurement error e_m, simultaneous readout.}
+setups:
+- id: W1
+  devices: [D1]
+  shielding: [mu_metal, superconducting_shield]
+  data_location: Fig. S3
+  details: Read from the wiring figure. The 3 K stage is stored as 4K. The XY line joins the qubit flux line through a
+    bias tee at 10 mK. The readout input enters the output chain through a 20 dB element drawn as an attenuator.
+  lines:
+  - role: flux
+    label: Qubit flux (Z)
+    count: 54
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 16}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.5}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: bias_tee}
+  - role: drive
+    label: Qubit microwave (XY)
+    count: 54
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 3}
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 7.5}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: bias_tee}
+    - {stage: mxc, part: ir_filter, details: After the bias tee}
+  - role: flux
+    label: Coupler flux
+    count: 88
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 10}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.5}
+    - {stage: mxc, part: ir_filter}
+  - role: readout_input
+    label: Readout in
+    count: 9
+    parts:
+    - {stage: room_temperature, part: lowpass_filter, cutoff_GHz: 7.5}
+    - {stage: room_temperature, part: attenuator, dB: 10}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20, details: Joins the output chain}
+  - role: output
+    label: Readout out
+    count: 9
+    parts:
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: circulator, count: 5, details: Includes the circulator to the IMPA}
+    - {stage: mxc, part: jpa, details: IMPA}
+    - {stage: mxc, part: ir_filter}
+    - {stage: 4K, part: hemt, details: Low Noise Factory cryogenic HEMT}
+  - role: pump
+    label: IMPA pump
+    count: 9
+    parts:
+    - {stage: room_temperature, part: bandpass_filter}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: bias_tee}
+  - role: flux
+    label: IMPA flux
+    count: 9
+    parts:
+    - {stage: room_temperature, part: attenuator, dB: 10}
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 0.5}
+    - {stage: mxc, part: ir_filter}
+    - {stage: mxc, part: bias_tee}
+pending_figures:
+- {figure: Fig. S22, what: Distributions of single-qubit parameters including T1 over the processor}
+- {figure: Fig. S21, what: Readout error histograms per qubit}
+- {figure: Fig. S23, what: Single-qubit gate error distributions}

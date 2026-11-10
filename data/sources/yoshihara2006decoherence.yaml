@@ -1,0 +1,45 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: yoshihara2006decoherence
+institution: RIKEN and NEC
+pi_lab: Tsai and Nakamura
+key_variable: Flux-qubit relaxation and dephasing against qubit flux bias and SQUID bias current, separating 1/f flux noise from bias-current noise
+curation:
+  source_read: arXiv v2 PDF (sha256 3da0f8bc, 4 pages), digest via scripts/paperkit.py plus page 2 text and a 90 dpi crop of Fig. 2
+  source_version: arXiv:cond-mat/0606481v2
+  tier: B
+  curated_by: Claude (intake important batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  n_devices: 2
+  labels: [A, B]
+  qubit: {tunability: flux_tunable, junction_config: multi_junction, readout: other, n_loop_junctions: 4, small_junction_ratio: 0.56,
+    details: Four-junction loop sharing a branch with a capacitor-shunted DC SQUID read out by switching, data_location: p2 and Fig. 1}
+  notes: Five similar samples were studied and two (A and B) are reported. Persistent currents 0.16 uA (A) and 0.34 uA
+    (B); SQUID maximum critical currents about 3.6 and 7 uA. At the optimal point (flux and SQUID bias both decoupled) echo
+    decay is about half the relaxation rate, so it is relaxation limited; away from it the echo dephasing is Gaussian and
+    gives a 1/f flux noise amplitude of about (1e-6 Phi0)^2/Hz at 1 Hz. Bias-current fluctuations give exponential
+    dephasing.
+  fabrication:
+    data_location: p2
+    junction: {stack: Al/AlOx/Al, method: other, lithography: ebeam, deposition: ebeam_evaporation, details: Shadow evaporation of Al films.}
+measurements:
+- {device: D1, sub_device: A, quantity: T1, value: 1.9, unit: us, statistic: fit_parameter, data_location: Fig. 2a label,
+   conditions: {temperature_mK: 20, flux_Phi0: sweet_spot}, notes: Inverse of the fitted relaxation rate at the optimal bias point.}
+- {device: D1, sub_device: B, quantity: T1, value: 0.26, unit: us, statistic: fit_parameter, data_location: Fig. 2a label,
+   conditions: {temperature_mK: 20, flux_Phi0: sweet_spot}}
+- {device: D1, sub_device: A, quantity: T2E, value: 3.5, unit: us, statistic: fit_parameter, data_location: Fig. 2c label and Abstract,
+   conditions: {temperature_mK: 20, flux_Phi0: sweet_spot}, notes: Exponential echo decay at the optimal bias point.}
+- {device: D1, sub_device: B, quantity: T2E, value: 0.53, unit: us, statistic: fit_parameter, data_location: Fig. 2c label,
+   conditions: {temperature_mK: 20, flux_Phi0: sweet_spot}}
+- {device: D1, sub_device: A, quantity: f01, value: 5.445, unit: GHz, statistic: single, data_location: p2,
+   notes: Qubit gap Delta/h from spectroscopy, the transition frequency at the optimal flux point.}
+- {device: D1, sub_device: B, quantity: f01, value: 5.08, unit: GHz, statistic: single, data_location: p2}
+pending_figures:
+- {figure: Fig. 2b, what: Free-induction decay at the optimal point for samples A and B}
+- {figure: Fig. 3, what: Relaxation rate and FID and echo dephasing rates against SQUID bias current (sample A)}
+- {figure: Fig. 4, what: Echo dephasing shapes and dephasing rates against qubit flux bias}

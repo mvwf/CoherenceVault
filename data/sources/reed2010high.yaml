@@ -1,0 +1,85 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: reed2010high
+institution: Yale University
+key_variable: High-power Jaynes-Cummings ("bright state") cavity readout of transmons, single-shot and joint three-qubit fidelity
+curation:
+  source_read: arXiv v2 PDF (sha256 f1bd093f, 6 pages), digest via scripts/paperkit.py plus supplement page 5 text
+  source_version: arXiv:1004.4323v2
+  tier: B
+  curated_by: Claude (intake important batch 2)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: c-plane sapphire
+  n_devices: 4
+  labels: [Q1, Q2, Q3, Q4]
+  notes: Four transmons in one Nb CPW cavity (bare frequency 9.070 GHz, linewidth 2.4 MHz), operated at 6, 7, 8 and
+    12.271 GHz. The paper says the 8 GHz qubit (Q3) has the shortest T1 because of Purcell decay through the cavity.
+    Single-shot fidelity 87 percent for the 8 GHz qubit, at least 61 percent for joint three-qubit readout. Base
+    temperature 25 mK; the setup is described in a companion paper.
+  qubit:
+    tunability: flux_tunable
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_port: inline_transmission
+    qubits_per_resonator: 4
+    details: All four qubits share one transmission-line cavity defined by gap capacitors at each chip end; g/2pi about
+      220 MHz for each qubit. Maximum Josephson energies are quoted, implying tunable qubits.
+    data_location: p1 and Supplement p5
+  fabrication:
+    data_location: Supplement p5
+    substrate: {material: sapphire, orientation: c-plane}
+    base_film:
+      material: Nb
+      deposition: sputter
+      details: Resonator patterned by optical lithography and fluorine-based reactive ion etching.
+    junction:
+      stack: Al/AlOx/Al
+      deposition: ebeam_evaporation
+      details: Qubits patterned by electron-beam lithography, double-angle evaporation.
+measurements:
+- {device: D1, quantity: f_res, value: 9.070, unit: GHz, statistic: single, data_location: p1 and Supplement p5,
+   notes: Bare cavity frequency.}
+- {device: D1, quantity: kappa, value: 2.4, unit: MHz, statistic: single, data_location: Supplement p5}
+- {device: D1, quantity: EC, value: 330, unit: MHz, statistic: typical, qualifier: '~', data_location: Supplement p5,
+   notes: Approximately the same for each qubit.}
+- {device: D1, quantity: g_qr, value: 220, unit: MHz, statistic: typical, qualifier: '~', data_location: Supplement p5}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  columns: [label, value]
+  points: [[Q1, 1.2], [Q2, 1.0], [Q3, 0.6]]
+  method: text
+  data_location: p3 text
+  notes: Q3 is the 8 GHz qubit, Purcell limited per the paper.
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  points: [[Q1, 6.000], [Q2, 7.000], [Q3, 8.000], [Q4, 12.271]]
+  method: text
+  data_location: p1 text
+  notes: Operating frequencies, each within 2 MHz.
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  columns: [label, value]
+  points: [[Q1, 42], [Q2, 29], [Q3, 47], [Q4, 57]]
+  method: text
+  data_location: Supplement p5
+  notes: Maximum Josephson energies EJmax/h.
+pending_figures:
+- {figure: Fig. 1, what: Cavity transmission against drive power and frequency for ground and excited qubit}
+- {figure: Fig. 2, what: Single-shot transients, histograms and fidelity against integration time}
+- {figure: Fig. 3, what: Joint three-qubit readout histograms and S-curves}

@@ -1,0 +1,33 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: schuster2004ac
+institution: Yale University
+key_variable: Spectroscopy of a Cooper pair box dispersively coupled to a CPW resonator, ac-Stark shift and measurement-induced dephasing against intra-resonator photon number
+curation:
+  source_read: arXiv v1 PDF (sha256 73bba8bb, 4 pages), digest via scripts/paperkit.py plus page 3 text
+  source_version: arXiv:cond-mat/0408367v1
+  tier: B
+  curated_by: Claude (intake important batch 1)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: other
+  architecture: 2D
+  n_devices: 1
+  notes: Cooper pair box (split junction, flux and gate tunable) coupled to an on-chip superconducting CPW resonator near
+    6.0 GHz with loaded Q about 1e4, the same circuit QED platform as the vacuum Rabi experiment. Stored as type other
+    because the vocabulary has no charge qubit type. Flux bias set for about 100 MHz minimum qubit-resonator detuning at
+    charge degeneracy. The ac-Stark shift is about 0.6 MHz per photon at this detuning; an input power of -31 dBm gives one
+    photon, consistent with an intended input-line attenuation of about 105 dB. Lines broaden and turn Gaussian at higher
+    photon number (measurement-induced dephasing). The coupling g/2pi of about 5.8 MHz is quoted from the earlier vacuum
+    Rabi work and not stored here.
+measurements:
+- {device: D1, quantity: T2, value: 200, unit: ns, statistic: bound, qualifier: '>', data_location: p3 and Abstract,
+   notes: Inferred from the unbroadened spectroscopic HWHM of about 750 kHz in the low-power limit at charge degeneracy (ng = 1).}
+- {device: D1, quantity: f01, value: 6.15, unit: GHz, statistic: single, data_location: p3, notes: Bare qubit level separation at ng = 1 in the zero photon limit (includes the small Lamb shift).}
+- {device: D1, quantity: EJ, value: 6.2, unit: GHz, statistic: fit_parameter, data_location: p2, notes: EJ at the chosen flux bias from a fit of spectroscopic line positions against gate charge.}
+- {device: D1, quantity: EC, value: 4.8, unit: GHz, statistic: fit_parameter, data_location: p2}
+pending_figures:
+- {figure: Fig. 3, what: Spectroscopic lines at about 1 and 40 photons with Lorentzian and Gaussian fits}
+- {figure: Fig. 4, what: Qubit linewidth and excited-state population against spectroscopy power}
+- {figure: Fig. 5, what: Qubit level separation (ac-Stark shift) and linewidth against probe power}

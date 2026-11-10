@@ -147,7 +147,7 @@ def edges(bib, oa, s2):
     return found
 
 
-def counts(bib):
+def counts(bib, use_s2=True):
     """Total citation counts, which change over time, so they are fetched fresh: {citekey: (openalex, semanticscholar)}.
 
     OpenAlex lists a preprint and its published version as separate works, so the larger of the two counts is used
@@ -169,10 +169,14 @@ def counts(bib):
                 oa[k] = max(oa.get(k, 0), w.get("cited_by_count") or 0)
         time.sleep(1)
     s2 = {}
-    ids = [(k, f"ARXIV:{b['arxiv']}" if b["arxiv"] else f"DOI:{b['doi']}") for k, b in bib.items() if b["arxiv"] or b["doi"]]
+    ids = [(k, f"ARXIV:{b['arxiv']}" if b["arxiv"] else f"DOI:{b['doi']}") for k, b in bib.items() if b["arxiv"] or b["doi"]] if use_s2 else []
     for i in range(0, len(ids), 400):
         chunk = ids[i:i + 400]
-        res = get("https://api.semanticscholar.org/graph/v1/paper/batch?fields=citationCount", {"ids": [x for _, x in chunk]}) or []
+        try:
+            res = get("https://api.semanticscholar.org/graph/v1/paper/batch?fields=citationCount", {"ids": [x for _, x in chunk]}) or []
+        except urllib.error.HTTPError as e:      # throttled: keep the counts already on file for these papers
+            print(f"semanticscholar counts skipped ({e.code}); earlier counts are kept", flush=True)
+            break
         for (k, _), p in zip(chunk, res):
             if p:
                 s2[k] = p.get("citationCount")
@@ -213,7 +217,10 @@ def main():
         today = datetime.date.today().isoformat()
         cp = OUT / "counts.csv"
         old_counts = {r["citekey"]: r for r in csv.DictReader(cp.open())} if cp.exists() else {}
-        for k, (a, b) in counts(bib).items():
+        for k, (a, b) in counts(bib, use_s2=not o.no_s2).items():
+            prev = old_counts.get(k, {})
+            if b is None and prev.get("semanticscholar") not in (None, ""):
+                b = prev["semanticscholar"]           # Semantic Scholar not asked or throttled: keep its last count
             old_counts[k] = {"citekey": k, "openalex": a if a is not None else "", "semanticscholar": b if b is not None else "", "date": today}
         with cp.open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=["citekey", "openalex", "semanticscholar", "date"])

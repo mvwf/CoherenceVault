@@ -1,0 +1,177 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: benatre2025simultaneous
+institution: Karlsruhe Institute of Technology (IQMT and PHI) and University of Stuttgart
+key_variable: Loop-width asymmetry of gradiometric grAl fluxoniums with a trapped fluxon, setting how close the
+  zero-field flux lock lands to the half-flux sweet spot
+curation:
+  source_read: arXiv v2 PDF (sha256 1afd11b4, 10 pages), digest via scripts/paperkit.py plus paperkit grep, page 2 Table I
+    header, pages 4 to 5 text (Appendices A, B) and 110 dpi crops of Fig. 3 and Fig. 5
+  source_version: arXiv:2505.08769v2
+  tier: B
+  curated_by: Claude (intake labs2 batch 13)
+  curated_date: '2026-11-09'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 3D waveguide
+  base_metal: Al
+  substrate: c-plane sapphire, 330 um, double-side polished
+  n_devices: 8
+  notes: Eight gradiometric fluxoniums (samples a to h) with two grAl inductor loops sharing an Al outer ring; a fluxon
+    trapped in the ring locks the qubit near zero or half flux quantum at zero applied field. The loop-width asymmetry
+    was swept over -200 to 200 nm across samples. Mean parameters EJ/h 8.8 GHz, total capacitance 4.7 fF (about 2.5 fF
+    from the junction) and inductance 88 nH (grAl sheet inductance 0.22 nH per square). Samples a and b, pi-locked, have
+    Hahn-echo T2 of 20 and 44 us at their lock offsets (-3e-4 and -5e-4 flux quanta from the sweet spot), 15 and 32
+    percent below their maxima; T2E there is not T1 limited. T1 and T2E fluctuate together over hours (Fig. 9).
+  sub_devices:
+  - {label: a}
+  - {label: b}
+  - {label: c}
+  - {label: d}
+  - {label: e}
+  - {label: f}
+  - {label: g}
+  - {label: h}
+  qubit:
+    tunability: flux_tunable
+    junction_config: single_junction
+    superinductance: granular_al
+    readout: planar_resonator
+    readout_resonator: lumped_lc
+    readout_port: reflection
+    flux_bias: global_coil
+    qubits_per_resonator: 1
+    details: Gradiometric design, Al/AlOx/Al junction between two grAl inductors (40 nm, normal-state resistivity about
+      2e3 uOhm cm), Al pads coupling to an Al meandered LC readout resonator (6 to 8 GHz, one per sample), measured in
+      reflection in a waveguide. Coil for the external field.
+    data_location: Fig. 1a, Fig. 4, Fig. 5, Sec. II
+  fabrication:
+    data_location: Appendix A
+    substrate:
+      material: sapphire
+      orientation: c-plane
+      thickness_um: 330
+      details: Single double-side polished wafer for all samples.
+    base_film:
+      material: Al
+      deposition: ebeam_evaporation
+      details: Al pads, ring and resonator come from the junction evaporation; grAl inductors from a 0 degree Al
+        evaporation at 1 nm/s for 36 s under 5.0 sccm O2, all in one Plassys run after Ar milling for contact.
+    patterning:
+      lithography: ebeam
+      etch: liftoff
+      details: MMA/PMMA bilayer, 50 keV e-beam, IPA/H2O 3:1 develop; lift-off in hot acetone and hot NEP.
+    junction:
+      stack: Al/AlOx/Al
+      method: double_angle
+      lithography: ebeam
+      deposition: ebeam_evaporation
+      details: Plasma clean and Ti gettering, Al at -31 degrees (1 nm/s, 20 s), 6 min oxidation at 11.54 mbar, Al at +31
+        degrees (1 nm/s, 30 s), then the grAl layer at normal incidence in the same run.
+    packaging:
+      enclosure: Waveguide sample holder inside a Cu-Al and magnetic shield
+      magnetic_shield: true
+      details: Chips 15 mm x 3 mm with one or two working samples each.
+measurements:
+- {device: D1, quantity: EJ, value: 8.8, unit: GHz, statistic: mean, data_location: Sec. II p. 2}
+- {device: D1, quantity: C_sigma, value: 4.7, unit: fF, statistic: mean, data_location: Sec. II p. 2}
+- {device: D1, quantity: T2E, value: 20, unit: us, statistic: single, labels: [a], data_location: Sec. III p. 4 and
+    Fig. 3, notes: At the lock point 3e-4 flux quanta from the sweet spot}
+- {device: D1, quantity: T2E, value: 44, unit: us, statistic: single, labels: [b], data_location: Sec. III p. 4 and
+    Fig. 3, notes: At the lock point 5e-4 flux quanta from the sweet spot}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: EJ
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value, err]
+  method: table
+  data_location: Table I
+  points: [[a, 9.21, 0.16], [b, 9.19, 0.16], [c, 7.50, 0.13], [d, 8.87, 0.23], [e, 9.06, 0.15], [f, 8.45, 0.15],
+    [g, 8.90, 0.14], [h, 9.22, 0.15]]
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: EC
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value, err]
+  method: table
+  data_location: Table I
+  points: [[a, 3.97, 0.07], [b, 4.05, 0.04], [c, 4.48, 0.07], [d, 3.88, 0.03], [e, 4.09, 0.06], [f, 4.16, 0.05],
+    [g, 4.09, 0.08], [h, 3.97, 0.07]]
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: EL
+  unit: GHz
+  statistic: fit_parameter
+  columns: [label, value, err]
+  method: table
+  data_location: Table I
+  points: [[a, 1.95, 0.05], [b, 1.59, 0.04], [c, 1.96, 0.03], [d, 1.87, 0.03], [e, 1.84, 0.05], [f, 2.05, 0.05],
+    [g, 1.58, 0.04], [h, 2.01, 0.06]]
+- {id: S4, device: D1, kind: per_device, quantity: chi, unit: MHz, columns: [label, value], method: text,
+   data_location: Fig. 3 panel titles, points: [[a, 1.21], [b, 0.80]]}
+- {id: S5, device: D1, kind: per_device, quantity: kappa, unit: MHz, columns: [label, value], method: text,
+   data_location: Fig. 3 panel titles, points: [[a, 6.37], [b, 11.0]]}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Qinu Sionludi XL
+  base_temperature_mK: 20
+  shielding: [magnetic_shield, superconducting_shield]
+  data_location: Appendix B, Fig. 5
+  details: Base temperature 20 to 30 mK over several cooldowns; stages 4 K, 200 mK and 30 mK. Frequency-domain runs use
+    the black parts only (readout 60 dB, drive 30 dB, JPA off, no output bandpass); time-domain runs (QM OPX or Presto)
+    add the grey attenuators (readout 80 dB, drive 40 dB). Cu-Al and magnetic shield around the waveguide.
+  lines:
+  - role: drive
+    label: QB in
+    stated_attenuation_dB: 30
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 10, optional: true, details: Time-domain runs only}
+    - {stage: mxc, part: ir_filter}
+  - role: readout_input
+    label: RO in
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+    - {stage: cold_plate, part: attenuator, dB: 10, optional: true, details: Time-domain runs only}
+    - {stage: cold_plate, part: attenuator, dB: 10, optional: true, details: Time-domain runs only}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: ir_filter}
+  - role: pump
+    label: JPA pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 10}
+  - role: output
+    label: RO out
+    parts:
+    - {stage: mxc, part: circulator, details: Shared with the readout input}
+    - {stage: mxc, part: isolator}
+    - {stage: mxc, part: jpa}
+    - {stage: mxc, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: cold_plate, part: isolator}
+    - {stage: cold_plate, part: bandpass_filter, optional: true, details: '4 to 12 GHz, time-domain runs only'}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+  - role: flux
+    label: Coil
+    parts:
+    - {stage: room_temperature, part: other, details: DC current source for the coil}
+pending_figures:
+- {figure: Fig. 3, what: T1 and T2E against effective flux near zero field for samples a and b}
+- {figure: Fig. 9, what: Interleaved T1 and T2E over time at the sweet spot for samples a and b}
+- {figure: Fig. 1d, what: Lock offset from the sweet spot against loop-width asymmetry across samples}

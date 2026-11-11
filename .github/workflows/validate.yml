@@ -20,6 +20,8 @@ jobs:
         run: python scripts/validate.py
       - name: Limits of the suggestion bot
         run: python scripts/test_intake_limits.py
+      - name: Feedback digest ranking rules
+        run: python scripts/test_feedback_digest.py
       - name: Rebuild flat views and fail if the committed CSVs are stale
         run: |
           python scripts/build.py

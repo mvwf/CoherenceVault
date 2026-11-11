@@ -1171,3 +1171,10 @@ svg.schematic .sl.dip { fill: #e0a72e; font-size: 11px; }
 .qz-choices button.chip.qz-wrong { opacity: 1; border-color: var(--err-border); text-decoration: line-through; }
 .qz-from { margin-top: 6px; }
 @media (max-width: 480px) { .tl-item { grid-template-columns: 44px 1fr; gap: 8px; } }
+
+/* "Was this page useful?" strip at the end of every page (feedback.js) */
+.page-feedback-slot { max-width: 1232px; margin: 0 auto; padding: 0 16px; }
+.page-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 24px; padding: 12px 14px; border-top: 1px solid var(--border); color: var(--muted); }
+.page-feedback p { margin: 0; }
+.page-feedback .chip { cursor: pointer; margin: 0; }
+.page-feedback .pf-q { color: var(--text); }

@@ -35,6 +35,7 @@ route("privacy", main => {
       { k: "Page views", e: "“paper place2020new opened”, “analyze opened, tab groups”", c: "The page name and the database items it shows (a paper's citekey, a quantity, a field name), the day, and whether the device has a touch screen." },
       { k: "Use of controls", e: "“filtered to quantity T1”, “downloaded a CSV”, “ran the saved query best_t1”, “zoomed a chart”", c: "Only labels the database or the site defines, checked against a list. A saved query is named; your own SQL is counted as “custom” and never sent." },
       { k: "Predict-first questions", e: "“physics, loss: picked choice 2, right”", c: "Which choice, and whether it was right or skipped." },
+      { k: "Was this page useful?", e: "“paper: useful yes”, “analyze: a script error”", c: "Yes or No for the page, and that a page hit an error (never the message). A comment goes to GitHub or email only if you choose to write one." },
       { k: "End of a visit", e: "“left after 6 minutes, 4 pages”", c: "Active minutes and the number of pages seen, nothing else." },
     ], [["k", "Kind"], ["e", "Example"], ["c", "What it contains"]]),
     h("p", {}, "Records from one visit are not linked to each other or to you: there is no identifier to link them with, and every date is kept to the day."),

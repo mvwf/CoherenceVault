@@ -350,6 +350,8 @@ function render() {
     console.error(err);
     main.append(h("div.notice.error", {}, h("strong", {}, "This page failed to draw. "), String(err)));
   }
+  // The "Was this page useful?" strip (feedback.js).
+  if (typeof fbAfterRender === "function") { try { fbAfterRender(main, name); } catch (err) { console.error(err); } }
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }

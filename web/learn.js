@@ -198,7 +198,7 @@ function qzCard(q, i, seed, onAnswer) {
     const buttons = h("div.chips.qz-choices", { role: "group", "aria-label": `Answers to question ${i + 1}` }, q.choices.map((c, k) => h("button.chip", {
       type: "button", disabled: picked != null, "aria-pressed": String(picked === k),
       class: `chip${picked != null && k === q.answer ? " qz-right" : ""}${picked === k && k !== q.answer ? " qz-wrong" : ""}`,
-      onclick: () => { qzAnswers[id] = k; window.QVUsage?.event("quiz", "answer", { qkind: q.kind, right: k === q.answer, value: i + 1 }); draw(); onAnswer(); } }, q.show(c))));
+      onclick: () => { qzAnswers[id] = k; window.QVUsage?.event("quiz", "answer", { qkind: q.kind, right: k === q.answer, value: i + 1, outcome: `${q.kind}:${k === q.answer ? "right" : "wrong"}` }); draw(); onAnswer(); } }, q.show(c))));
     if (picked == null) { card.replaceChildren(head, buttons); return; }
     const right = picked === q.answer;
     card.replaceChildren(head, buttons,

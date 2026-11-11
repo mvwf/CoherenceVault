@@ -83,8 +83,8 @@ function phPredict(id, question, choices, answer, explain, body, page = "physics
     wrap.toggleAttribute("inert", picked == null);
     const head = h("p.ph-q", {}, h("b", {}, "Predict first. "), question);
     if (picked == null) {
-      card.replaceChildren(head, h("div.chips", {}, choices.map((c, i) => h("button.chip", { type: "button", onclick: () => { phAnswered[id] = i; window.QVUsage?.event(page, "predict", { section: id, right: i === answer, value: i }); draw(); } }, c)),
-        h("button.chip.ph-skip", { type: "button", onclick: () => { phAnswered[id] = -1; window.QVUsage?.event(page, "predict", { section: id, skipped: true }); draw(); } }, "Just show me")));
+      card.replaceChildren(head, h("div.chips", {}, choices.map((c, i) => h("button.chip", { type: "button", onclick: () => { phAnswered[id] = i; window.QVUsage?.event(page, "predict", { section: id, right: i === answer, value: i, outcome: `${id}:${i === answer ? "right" : "wrong"}` }); draw(); } }, c)),
+        h("button.chip.ph-skip", { type: "button", onclick: () => { phAnswered[id] = -1; window.QVUsage?.event(page, "predict", { section: id, skipped: true, outcome: `${id}:skip` }); draw(); } }, "Just show me")));
     } else {
       const right = picked === answer;
       card.replaceChildren(head, h("p.ph-result", {},

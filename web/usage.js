@@ -79,7 +79,12 @@
     kind: ["all", "qubits", "resonators", "transmon", "fluxonium", "t1", "ramsey", "echo", "s21"], weight: ["paper", "all"],
     src: ["best", "all", "median"], jj: ["dolan", "manhattan", "overlap"], flag: ["1"], action: ["zoom", "unzoom", "legend", "pick"],
     section: ["loss", "dephasing", "purcell", "tls", "fluct", "progress", "hunt", "tl_t1_transmon", "tl_t1_fluxonium", "tl_t2", "tl_qi", "tl_cavity", "tl_t1_transmon_peaks", "tl_t1_fluxonium_peaks", "tl_t2_peaks", "tl_qi_peaks", "tl_cavity_peaks"],
-    qkind: ["q_t1", "tphi", "loss", "effect", "group", "record"], file: ["csv", "json", "bib", "sqlite", "yaml", "ipynb", "py", "zip", "txt", "other"],
+    qkind: ["q_t1", "tphi", "loss", "effect", "group", "record"],
+    // "<section or question kind>:<right|wrong|skip>", one label per answer, so the summary's label counts give a
+    // right-answer rate per question without any change to the collector.
+    outcome: [...["loss", "dephasing", "purcell", "tls", "fluct", "progress", "hunt", "tl_t1_transmon", "tl_t1_fluxonium", "tl_t2", "tl_qi", "tl_cavity",
+      "tl_t1_transmon_peaks", "tl_t1_fluxonium_peaks", "tl_t2_peaks", "tl_qi_peaks", "tl_cavity_peaks"].flatMap(s => ["right", "wrong", "skip"].map(o => `${s}:${o}`)),
+      ...["q_t1", "tphi", "loss", "effect", "group", "record"].flatMap(k => [`${k}:right`, `${k}:wrong`])], file: ["csv", "json", "bib", "sqlite", "yaml", "ipynb", "py", "zip", "txt", "other"],
     result: ["paper", "device", "page", "part", "material", "person", "place", "other"], saved: [], lab: ["resonator", "qubit-simulator", "fridge-noise"],
   };
   // QV (core.js) and PARAM_LABELS (params.js) are top-level consts: shared by name between scripts, not on window.

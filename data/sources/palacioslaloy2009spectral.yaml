@@ -1,0 +1,67 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: palacioslaloy2009spectral
+institution: Quantronics group, SPEC, CEA Saclay
+key_variable: Cryostat temperature, thermal excited-state population and relaxation of a transmon from readout phase-noise spectra
+curation:
+  source_read: arXiv v1 PDF (sha256 c5dada96, 7 pages), digest via scripts/paperkit.py plus pages 1 to 3 text and Fig. 1 crop
+  source_version: arXiv:0912.1956v1
+  tier: B
+  curated_by: Claude (intake r7 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 1
+  notes: Transmon (Cooper-pair box of the transmon type) dispersively coupled to a CPW resonator read in reflection. The
+    Lorentzian phase-noise spectrum of the reflected readout tone gives the thermal excited-state population (amplitude)
+    and the relaxation rate (width) from 20 to 125 mK. The relaxation time grows with temperature, against the
+    thermal-radiation model, and the 226 ns at 20 mK is shorter than the 600 ns expected from the external impedance,
+    pointing to a non-radiative loss channel. Film and substrate are not given, the device was made at the SPEC
+    nanofabrication facility. The circuit drawing in Fig. 1 shows two junctions in a loop.
+  qubit:
+    junction_config: squid
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    readout_coupling: capacitive
+    readout_port: reflection
+    data_location: p. 2 to 3, Fig. 1
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  data_location: Fig. 1, p. 3 text
+  details: Readout tone switched on and off every 2.5 ms to subtract the background noise spectrum.
+  lines:
+  - role: input
+    label: Readout input
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: 4K, part: lowpass_filter, cutoff_GHz: 8}
+    - {stage: still, part: attenuator, dB: 30, details: Drawn at the 0.6 K stage}
+    - {stage: mxc, part: bandpass_filter, details: 1 to 20 GHz}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: circulator, details: Separates the reflected signal}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: circulator}
+    - {stage: mxc, part: bandpass_filter, details: 4 to 8 GHz}
+    - {stage: mxc, part: isolator}
+    - {stage: 4K, part: isolator}
+    - {stage: 4K, part: amplifier, gain_dB: 37, details: Cryogenic amplifier with 2.6 K noise temperature}
+measurements:
+- {device: D1, quantity: T1, value: 226, unit: ns, statistic: single, data_location: p. 6 and Fig. 2c caption,
+   conditions: {temperature_mK: 20}, notes: "Pulsed measurement, plus or minus 7 ns"}
+- {device: D1, quantity: f01, value: 5.304, unit: GHz, statistic: single, data_location: p. 2 text}
+- {device: D1, quantity: f_readout, value: 5.796, unit: GHz, statistic: single, data_location: p. 2 text}
+- {device: D1, quantity: g_qr, value: 45, unit: MHz, statistic: single, data_location: p. 2 text, notes: "g/2pi, plus or minus 2 MHz"}
+- {device: D1, quantity: kappa, value: 30.3, unit: MHz, statistic: single, data_location: p. 2 text, notes: Resonator bandwidth}
+- {device: D1, quantity: chi, value: 1.75, unit: MHz, statistic: single, data_location: p. 2 text,
+   notes: Resonator shifts by plus or minus chi/2pi with the qubit state}
+- {device: D1, quantity: P_excited, value: 1, unit: percent, statistic: single, data_location: p. 6 text,
+   notes: "Thermal excited-state population at the lowest cryostat temperature, plus or minus 0.5 percent"}
+- {device: D1, quantity: T_eff, value: 55, unit: mK, statistic: single, data_location: p. 6 text}
+pending_figures:
+- {figure: Fig. 2, what: Noise spectra per temperature with excited population and relaxation time against temperature}

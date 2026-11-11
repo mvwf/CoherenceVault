@@ -1,0 +1,93 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: moskalenko2022high
+institution: NUST MISIS and Russian Quantum Center, with MIPT, VNIIA and Bauman Moscow State Technical University
+key_variable: Two fluxonium qubits coupled through a tunable fluxonium-like coupler, fSim and CZ gates
+curation:
+  source_read: arXiv v2 PDF (sha256 12013842, 18 pages), digest via scripts/paperkit.py plus one grep and page 1 text
+  source_version: arXiv:2203.16302v2
+  tier: B
+  curated_by: Claude (intake r7 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: fluxonium
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity silicon (above 10 kOhm cm, 525 um)
+  n_devices: 3
+  labels: [QA, QB, QS]
+  notes: Two-mode fluxonium circuits. QA and QB are the computational qubits (688 and 665 MHz at half flux) coupled
+    through a fluxonium-like tunable coupler (harmonic mode near 2.0 GHz, not tabulated); QS is a separate single test
+    qubit on the upper part of the chip. Galvanically coupled flux lines carry dc bias (about 83 uA), drive and reset
+    pulses from one AWG channel per qubit. Static ZZ below about 1 kHz. Effective qubit temperature about 80 mK for QA
+    and QB and 25 mK for QS. Single-qubit Clifford fidelities 99.969 to 99.980 percent. The text gives T2* of QB as 46
+    us while Table I gives 76 us; the series stores the table value.
+  qubit:
+    tunability: flux_tunable
+    superinductance: junction_array
+    readout: planar_resonator
+    readout_coupling: capacitive
+    drive_line: dedicated_shared
+    flux_bias: on_chip_line
+    coupler: tunable_coupler
+    qubits_per_resonator: 1
+    data_location: Fig. 1 and Appendix A and B
+  fabrication:
+    data_location: Appendix A
+    substrate: {material: si, resistivity_kohm_cm: 10, thickness_um: 525, details: "Topsil high-resistivity wafer; Piranha at 80 C then 2 percent HF dip"}
+    base_film: {material: Al, deposition: ebeam_evaporation, thickness_nm: 100}
+    patterning: {details: Laser direct writing and BCl3/Cl2 inductively coupled plasma etch}
+    junction: {stack: Al/AlOx/Al, deposition: ebeam_evaporation, details: "Electron-beam lithography with MMA/PMMA bilayer and shadow evaporation; 25 nm first electrode; 300 nm Al bandage layer after in-situ Ar milling"}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: BlueFors LD-250
+  base_temperature_mK: 10
+  data_location: Appendix B, Fig. 9
+  details: No attenuators at the mixing chamber on the combined flux and drive lines because of the large dc current;
+    a lowpass and a powder filter are used instead. Capacitive control lines end in 50 Ohm terminators at 10 mK, used for
+    reset.
+  lines:
+  - role: flux
+    label: Qubit flux, drive and reset
+    parts:
+    - {stage: not_stated, part: lowpass_filter, model: Mini Circuits VLF-630+}
+    - {stage: not_stated, part: other, details: Powder filter with 15 dB attenuation near the qubit frequencies}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: 4K, part: hemt, model: LNF-LNC0.3_14A, details: At the 3 K PT2 stage}
+measurements:
+- {device: D1, quantity: F2Q, value: 99.55, unit: percent, statistic: single, data_location: Abstract and Sec. V,
+   notes: fSim-type gate by cross-entropy benchmarking}
+- {device: D1, quantity: F2Q, value: 99.23, unit: percent, statistic: single, data_location: Abstract,
+   notes: CZ gate by cross-entropy benchmarking; process tomography gives 99.4 percent}
+- {device: D1, quantity: T1, value: 172, unit: us, statistic: single, labels: [QS], data_location: Table I and Fig. 11}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: f01, unit: MHz, columns: [label, value], method: table,
+   data_location: Table I, points: [[QA, 688.224], [QB, 664.763], [QS, 750.123]]}
+- {id: S2, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: table,
+   data_location: Table I, points: [[QA, 87], [QB, 86], [QS, 172]]}
+- {id: S3, device: D1, kind: per_device, quantity: T2R, unit: us, columns: [label, value], method: table,
+   data_location: Table I, points: [[QA, 51], [QB, 76], [QS, 113]]}
+- {id: S4, device: D1, kind: per_device, quantity: T2E, unit: us, columns: [label, value], method: table,
+   data_location: Table I, points: [[QA, 107], [QB, 93], [QS, 146]]}
+- {id: S5, device: D1, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], method: table,
+   data_location: Table I, points: [[QA, 7.167], [QB, 7.383], [QS, 6.841]]}
+- {id: S6, device: D1, kind: per_device, quantity: kappa, unit: MHz, columns: [label, value], method: table,
+   data_location: Table I, points: [[QA, 7.6], [QB, 7.2], [QS, 7.4]]}
+- {id: S7, device: D1, kind: per_device, quantity: chi, unit: MHz, columns: [label, value], method: table,
+   data_location: Table I, points: [[QA, 0.257], [QB, 0.272], [QS, 0.495]]}
+- {id: S8, device: D1, kind: per_device, quantity: EJ, unit: GHz, columns: [label, value], method: table,
+   data_location: Table I, points: [[QA, 2.052], [QB, 2.061], [QS, 1.989]]}
+- {id: S9, device: D1, kind: per_device, quantity: EL, unit: GHz, columns: [label, value], method: table,
+   data_location: Table I, points: [[QA, 0.835], [QB, 0.835], [QS, 0.858]]}
+- {id: S10, device: D1, kind: per_device, quantity: EC, unit: GHz, columns: [label, value], method: table,
+   data_location: Table I, points: [[QA, 0.567], [QB, 0.567], [QS, 0.564]],
+   notes: Fluxonium-mode charging energy row ECf; the harmonic-mode row ECh is 0.562 0.562 0.568}
+pending_figures:
+- {figure: Fig. 15, what: T2* and T2E of qubit B against frequency offset from the degeneracy point}
+- {figure: Fig. 16, what: T1 of qubit B against frequency offset}
+- {figure: Fig. 3, what: Residual ZZ against coupler flux}
+- {figure: Fig. 4, what: Effective XX coupling against coupler flux}

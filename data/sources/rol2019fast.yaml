@@ -1,0 +1,49 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: rol2019fast
+institution: QuTech and Kavli Institute of Nanoscience, Delft University of Technology
+key_variable: Net-zero (bipolar) flux pulse shape for a fast, low-leakage CZ gate between flux-tunable transmons
+curation:
+  source_read: arXiv v1 PDF (sha256 f177d4ab, 18 pages), digest via scripts/paperkit.py plus pages 1 and 7 (Supplement
+    Table S1) and a grep for fidelity and device details
+  source_version: arXiv:1903.02492v1
+  tier: B
+  curated_by: Claude (intake r7 batch 5)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 3
+  labels: [qL, qM, qH]
+  qubit: {tunability: flux_tunable, capacitor_geometry: other, readout: planar_resonator, purcell_filter: true,
+    drive_line: dedicated, flux_bias: on_chip_line, coupler: bus_resonator, data_location: Supplement Sec. A,
+    details: Starmon-type transmons. Each qubit has its own Purcell-protected readout resonator on a shared feedline
+      read out by frequency multiplexing. The pairs qH-qM and qM-qL each share a separate bus resonator near 8.5 GHz.}
+  notes: The CZ gate is demonstrated on the pair qH-qM (similar results on qM-qL). qH is parked 40 MHz below its sweet
+    spot to avoid a TLS at the sweet spot, while qM stays at its sweet spot. A 40 ns net-zero CZ (28 ns two-qubit part
+    plus 12 ns single-qubit phase correction) reaches an average gate fidelity of 99.10 +- 0.16% with leakage of 0.10 +-
+    0.07% per gate from interleaved randomized benchmarking. Fabrication is not described.
+measurements:
+- {device: D1, quantity: F2Q, value: 99.10, unit: percent, statistic: single, labels: [qH, qM], data_location: Main text
+    p. 4 and Abstract, notes: Average CZ gate fidelity from interleaved randomized benchmarking with a 40 ns net-zero pulse.
+    Uncertainty +-0.16%.}
+- {device: D1, quantity: g_qq, value: 17.2, unit: MHz, statistic: single, labels: [qL, qM], data_location: Supplement
+    Table S1, notes: J1/2pi at the 01-10 avoided crossing of the qL-qM pair.}
+- {device: D1, quantity: g_qq, value: 14.3, unit: MHz, statistic: single, labels: [qM, qH], data_location: Supplement
+    Table S1, notes: J1/2pi at the 01-10 avoided crossing of the qM-qH pair.}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: table,
+   data_location: Supplement Table S1, points: [[qL, 31.8], [qM, 15.2], [qH, 19.2]]}
+- {id: S2, device: D1, kind: per_device, quantity: T2R, unit: us, columns: [label, value], method: table,
+   data_location: Supplement Table S1, points: [[qL, 14.0], [qM, 14.8], [qH, 3.2]], notes: T2* at the operating point.}
+- {id: S3, device: D1, kind: per_device, quantity: T2E, unit: us, columns: [label, value], method: table,
+   data_location: Supplement Table S1, points: [[qL, 33.8], [qM, 19.4], [qH, 14.7]], notes: Echo T2 at the operating point.}
+- {id: S4, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table,
+   data_location: Supplement Table S1, points: [[qL, 5.02], [qM, 5.79], [qH, 6.87]], notes: Operating-point frequency.
+     Sweet-spot frequencies are 5.02 and 5.79 and 6.91 GHz.}
+- {id: S5, device: D1, kind: per_device, quantity: anharmonicity, unit: MHz, columns: [label, value], method: table,
+   data_location: Supplement Table S1, points: [[qL, -300], [qM, -300], [qH, -331]]}
+pending_figures:
+- {figure: Fig. 5, what: Interleaved randomized benchmarking survival and leakage curves for the CZ gate}
+- {figure: Fig. S4, what: Ram-Z and Echo-Z dephasing during flux pulses}

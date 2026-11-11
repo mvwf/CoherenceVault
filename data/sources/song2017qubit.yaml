@@ -1,0 +1,59 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: song2017qubit
+institution: Zhejiang University and University of Science and Technology of China, with Institute of Physics CAS
+key_variable: Ten Xmon qubits coupled to one bus resonator, multiqubit GHZ entanglement and parallel gates
+curation:
+  source_read: arXiv v2 PDF (sha256 3f42643d, 16 pages), digest via scripts/paperkit.py plus page 8 (Table S1) text
+  source_version: arXiv:1703.10302v2
+  tier: B
+  curated_by: Claude (intake r7 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: not stated
+  n_devices: 10
+  labels: [Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10]
+  notes: Ten flux-tunable Xmons around a central half-wave CPW bus resonator at about 5.795 GHz (qubit-bus couplings
+    14.2 to 20.5 MHz), each with its own readout resonator on a common circumferential feedline, its own XY line and
+    Z line. Two-step aluminum deposition per an earlier reference. Coherence in Table S1 is measured at the
+    interaction frequency of about 5.655 GHz with the other qubits detuned; T2 values are Gaussian dephasing times.
+    Nearest-neighbor XX crosstalk 0.06 to 2.6 MHz (Table S2). Single-qubit X/2 fidelities 0.9964 to 0.9992 by RB.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: xmon
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    drive_line: dedicated
+    flux_bias: on_chip_line
+    qubits_per_resonator: 1
+    coupler: bus_resonator
+    data_location: Fig. 1a and Supplement Sec. I
+  fabrication:
+    data_location: Supplement Sec. I
+    base_film: {material: Al, details: Two aluminum deposition steps; process in an earlier reference}
+    packaging: {details: Aluminum wirebonds applied liberally to suppress slotline modes}
+measurements:
+- {device: D1, quantity: T1, value: 27.2, unit: us, statistic: max, data_location: Supplement Table S1}
+- {device: D1, quantity: T1, value: 10.9, unit: us, statistic: min, data_location: Supplement Table S1}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: table, data_location: Supplement Table S1,
+   points: [[Q1, 27.2], [Q2, 24.4], [Q3, 10.9], [Q4, 15.0], [Q5, 19.2], [Q6, 23.7], [Q7, 13.8], [Q8, 11.8], [Q9, 17.1], [Q10, 22.0]]}
+- {id: S2, device: D1, kind: per_device, quantity: T2R, unit: us, columns: [label, value], method: table, data_location: Supplement Table S1,
+   points: [[Q1, 2.9], [Q2, 2.8], [Q3, 2.8], [Q4, 2.2], [Q5, 2.6], [Q6, 1.8], [Q7, 1.1], [Q8, 2.1], [Q9, 1.7], [Q10, 4.4]]}
+- {id: S3, device: D1, kind: per_device, quantity: T2E, unit: us, columns: [label, value], method: table, data_location: Supplement Table S1,
+   points: [[Q1, 11.8], [Q2, 10.6], [Q3, 10.0], [Q4, 10.8], [Q5, 11.7], [Q6, 8.9], [Q7, 8.0], [Q8, 8.0], [Q9, 7.9], [Q10, 11.8]]}
+- {id: S4, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table, data_location: Supplement Table S1,
+   points: [[Q1, 5.782], [Q2, 5.831], [Q3, 5.828], [Q4, 5.780], [Q5, 5.760], [Q6, 5.863], [Q7, 5.780], [Q8, 6.004], [Q9, 5.893], [Q10, 5.930]]}
+- {id: S5, device: D1, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], method: table, data_location: Supplement Table S1,
+   points: [[Q1, 6.509], [Q2, 6.541], [Q3, 6.615], [Q4, 6.614], [Q5, 6.635], [Q6, 6.694], [Q7, 6.691], [Q8, 6.794], [Q9, 6.809], [Q10, 6.891]]}
+- {id: S6, device: D1, kind: per_device, quantity: g_qr, unit: MHz, columns: [label, value], method: table, data_location: Supplement Table S1,
+   points: [[Q1, 41.3], [Q2, 39.9], [Q3, 40.6], [Q4, 38.2], [Q5, 38.5], [Q6, 40.4], [Q7, 41.8], [Q8, 40.9], [Q9, 40.2], [Q10, 38.7]]}
+pending_figures:
+- {figure: Fig. S1, what: Wiring and filtering diagram of the setup}
+- {figure: Fig. S2, what: T1 and Ramsey decay traces for each qubit}
+- {figure: Fig. S3, what: Simultaneous single-qubit randomized benchmarking}

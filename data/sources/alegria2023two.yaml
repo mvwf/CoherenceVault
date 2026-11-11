@@ -1,0 +1,62 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: alegria2023two
+institution: Lawrence Livermore National Laboratory
+key_variable: Alpha-Ta growth with or without a 2 nm Nb nucleation layer on sapphire, grain size against TLS loss
+curation:
+  source_read: arXiv v2 PDF (sha256 8ed6c2f2, 14 pages), digest via scripts/paperkit.py plus pages 6 to 8 text
+  source_version: arXiv:2301.10306v2
+  tier: B
+  curated_by: Claude (intake r7 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: alpha-Ta
+  substrate: c-plane sapphire
+  freq_GHz_min: 6
+  freq_GHz_max: 8
+  notes: Sample 1, non-nucleated alpha-Ta grown commercially at 500 C. Three hanger resonator designs differing in gap
+    width, each with an interdigitated bias electrode for applying a kHz electric field (Landau-Zener TLS probe, Fig. 4).
+    Film has 70 nm grains, 0.18 degree (110) XRD width, 22 uOhm cm, Tc 4.3 K, RRR 7.8 (p. 5). Loss against photon
+    number per design is only in Fig. 3b.
+  resonator:
+    kind: cpw_unspecified
+    feedline_coupling: inductive
+    port: hanger
+    details: Design follows the group's earlier biased-resonator work, bias line isolated from the resonators by more
+      than 50 dB.
+    data_location: p. 6, Fig. 2
+  fabrication:
+    data_location: p. 4 to 5, Fig. 1
+    substrate: {material: sapphire, orientation: c-plane}
+    base_film: {material: alpha-Ta, thickness_nm: 200, details: Grown commercially at 500 C without a nucleation layer}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: alpha-Ta
+  substrate: c-plane sapphire
+  freq_GHz_min: 6
+  freq_GHz_max: 8
+  notes: Sample 2, alpha-Ta grown in house at room temperature on a 2 nm Nb nucleation layer, same three resonator
+    designs. Film has 30 nm grains, 0.27 degree (110) XRD width, 24 uOhm cm, Tc 4.1 K, RRR 2.6 (p. 5). Loss against
+    photon number only in Fig. 3d.
+  resonator:
+    kind: cpw_unspecified
+    feedline_coupling: inductive
+    port: hanger
+    data_location: p. 6, Fig. 2
+  fabrication:
+    data_location: p. 4 to 5, Fig. 1
+    substrate: {material: sapphire, orientation: c-plane}
+    base_film: {material: alpha-Ta, thickness_nm: 200, details: Room-temperature growth on a 2 nm Nb seed layer}
+measurements:
+- {device: D1, quantity: tan_delta, value: 5.0e-6, unit: '1', statistic: mean, data_location: p. 7 text and Abstract,
+   notes: "Low-power loss tangent (defined as 1/Qi) from TLS fits, averaged over the three designs, plus or minus 1e-6"}
+- {device: D2, quantity: tan_delta, value: 1.5e-5, unit: '1', statistic: mean, data_location: p. 7 text and Abstract,
+   notes: "Low-power loss tangent (defined as 1/Qi) from TLS fits, averaged over the three designs, plus or minus 0.1e-5"}
+pending_figures:
+- {figure: Fig. 3b, what: Loss tangent against photon number for the three non-nucleated designs}
+- {figure: Fig. 3d, what: Loss tangent against photon number for the three nucleated designs}
+- {figure: Fig. 4, what: Loss tangent against bias sweep rate (Landau-Zener)}

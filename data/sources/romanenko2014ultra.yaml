@@ -1,0 +1,40 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: romanenko2014ultra
+institution: Fermi National Accelerator Laboratory
+key_variable: Cooldown thermal gradient at Tc and ambient magnetic field, controlling flux expulsion in a niobium SRF cavity
+curation:
+  source_read: arXiv v1 PDF (sha256 fc44e9cb, 4 pages), digest via scripts/paperkit.py plus one grep
+  source_version: arXiv:1410.7877v1
+  tier: B
+  curated_by: Claude (intake r7 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: cavity_3d
+  architecture: 3D
+  base_metal: Nb
+  substrate: none (bulk niobium cavity)
+  n_devices: 1
+  notes: Single-cell 1.3 GHz TESLA-shape accelerator cavity, nitrogen doped. Measured at 2 K and 1.5 K at high
+    accelerating gradient (up to about 22 MV/m and beyond) after cooldowns in ambient fields from 2 to 190 mG. Far
+    from the single-photon regime of qubit work; values are intrinsic Q0 at accelerator fields.
+  resonator:
+    kind: elliptical_srf
+    details: Fine-grain niobium (about 50 um grains), single cell
+    data_location: p1
+  fabrication:
+    data_location: p1
+    base_film: {material: Nb, details: Bulk fine-grain niobium cavity}
+    post_treatment: {details: Nitrogen doping}
+measurements:
+- {device: D1, quantity: Q, value: 2.0e+11, unit: '1', statistic: best, qualifier: '>', data_location: Fig. 2 and Abstract,
+   conditions: {freq_GHz: 1.3}, notes: "Record Q0 up to 22 MV/m for three cooldowns in 2, 10 and 23 mG ambient field"}
+- {device: D1, quantity: Q, value: 2.9e+10, unit: '1', statistic: single, data_location: p2 text and Fig. 3,
+   conditions: {temperature_mK: 2000, freq_GHz: 1.3}, notes: At 16 MV/m after cooldown from 300 K in about 190 mG}
+pending_figures:
+- {figure: Fig. 2, what: Q0 against accelerating field for three cooldowns in different ambient fields}
+- {figure: Fig. 3, what: Q0 against accelerating field at 2 K and 1.5 K after cooldown in about 190 mG}
+- {figure: Fig. 4, what: Residual resistance at 1.5 K against temperature gradient at the transition front}
+- {figure: Fig. 5, what: Residual resistance at 1.5 K against cooling rate}
+- {figure: Fig. 6, what: Flux expulsion ratio against temperature difference}

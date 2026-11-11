@@ -1,0 +1,58 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: sundaresan2015beyond
+institution: Princeton University
+key_variable: Transmon coupled to a 0.68 m multimode CPW cavity (92 MHz fundamental), multimode strong coupling
+curation:
+  source_read: arXiv v2 PDF (sha256 5cc2414b, 14 pages), digest via scripts/paperkit.py plus Methods text (p4 to p5)
+  source_version: arXiv:1502.02660v2
+  tier: B
+  curated_by: Claude (intake r7 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: sapphire (25 mm x 25 mm)
+  n_devices: 1
+  notes: A 0.68 m CPW transmission line with identical end capacitors, fundamental 92 MHz, coupled near one end to a
+    flux-tunable Al transmon (two islands, SQUID). Coupling to the 75th mode exceeds 30 MHz; first-manifold fit gives g0
+    about 3.75 MHz. Mode linewidths are set mainly by the input and output capacitors. Qubit decay is dominated by the
+    multimode Purcell effect, of order 1.6 MHz (gamma/2pi). Fluorescence linewidth narrows to 65 kHz under a detuned
+    drive.
+  resonator:
+    kind: cpw_half_wave
+    port: inline_transmission
+    feedline_coupling: capacitive
+    details: Center pin to gap ratio 10 to 4.186
+    data_location: Fig. 1 and Methods
+  fabrication:
+    data_location: Methods
+    substrate: {material: sapphire}
+    base_film: {material: Nb, deposition: sputter, thickness_nm: 200, details: Cavity and large features etched}
+    junction: {stack: Al/AlOx/Al, method: dolan, details: Evaporated aluminum transmon}
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: sapphire
+  n_devices: 1
+  notes: The flux-tunable transmon of D1, decay of order 1.6 MHz from the multimode Purcell effect.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: double_pad
+    readout: planar_resonator
+    data_location: Methods
+measurements:
+- {device: D1, quantity: kappa, value: 0.5, unit: MHz, statistic: min, qualifier: '~', data_location: Fig. 1 caption and p2,
+   notes: Mode linewidths kappa_m/2pi span 0.5 to 3 MHz}
+- {device: D1, quantity: kappa, value: 3, unit: MHz, statistic: max, qualifier: '~', data_location: Fig. 1 caption and p2}
+- {device: D1, quantity: f_res, value: 92, unit: MHz, statistic: single, data_location: Fig. 1 caption, notes: Fundamental mode}
+- {device: D2, quantity: g_qr, value: 30, unit: MHz, statistic: single, qualifier: '>', data_location: p2,
+   notes: Coupling to the 75th cavity mode}
+pending_figures:
+- {figure: Fig. 2, what: Cavity transmission against flux showing vacuum Rabi crossings with many modes}
+- {figure: Fig. 4, what: Fluorescence linewidth against drive frequency (narrowing to 65 kHz)}
+- {figure: Fig. S1, what: Measurement setup with attenuators and filters}

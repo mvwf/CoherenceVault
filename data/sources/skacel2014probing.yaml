@@ -1,0 +1,81 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+# Prefilled by scripts/intake_prep.py: check the version line, then fill devices and measurements from digest.md.
+citekey: skacel2014probing
+institution: Karlsruhe Institute of Technology (Physikalisches Institut and IMS), with the Russian Quantum Center
+key_variable: Frequency dependence of TLS loss in amorphous SiO parallel-plate capacitors of multiplexed lumped-element resonators (TLS density of states)
+curation:
+  source_read: arXiv v1 PDF (sha256 b10a7341, 4 pages), digest via scripts/paperkit.py plus Table I and p2 device passage via pdftotext
+  source_version: arXiv:1407.0985v1
+  tier: B
+  curated_by: Claude (intake r7 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  substrate: not stated; 400 nm thermally evaporated a-SiO dielectric in the capacitors
+  n_devices: 3
+  labels: ['1.18 GHz', '2.35 GHz', '5.01 GHz']
+  notes: One chip with four lumped LC resonators in series on a feed line (1.1 to 8.2 GHz), each storing its electric energy
+    in a parallel-plate capacitor with 400 nm a-SiO (permittivity 5.7 from the resonance frequencies); the 8.2 GHz
+    resonator was damaged, and three were analysed. Loss is taken as 1/Q0 and fit to a TLS model with a saturated
+    non-resonant term tan_delta_sat and a resonant amplitude alpha. Superconductor and fabrication are given in an earlier
+    reference, not here.
+  resonator: {kind: lumped_lc, lumped_capacitor: parallel_plate, port: hanger, data_location: p2, details: Notch-type dips of resonators in series on one line}
+setups:
+- id: W1
+  devices: [D1]
+  data_location: p2, Fig. 2
+  details: Two nearly identical lines for cold calibration against a through path; a broadband power combiner replaces a circulator.
+  lines:
+  - role: input
+    parts:
+    - {stage: room_temperature, part: attenuator}
+    - {stage: 4K, part: attenuator}
+    - {stage: mxc, part: attenuator, details: At 100 mK}
+  - role: output
+    parts:
+    - {stage: not_stated, part: other, details: Broadband power combiner DC to 12 GHz}
+    - {stage: 4K, part: hemt, details: "Broadband 20 MHz to 12 GHz, IMS-built"}
+measurements: []
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  method: table
+  data_location: Table I
+  conditions: {power_dBm: -110}
+  notes: Resonant TLS loss amplitude alpha of the a-SiO from fits of loss versus temperature (Eq. 1), at -110 dBm.
+  points: [['1.18 GHz', 6.60e-5], ['2.35 GHz', 1.80e-4], ['5.01 GHz', 3.02e-4]]
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  method: table
+  data_location: Table I
+  conditions: {power_dBm: -95}
+  notes: Resonant TLS loss amplitude alpha from the same fits at -95 dBm.
+  points: [['1.18 GHz', 4.96e-5], ['2.35 GHz', 2.17e-4], ['5.01 GHz', 2.87e-4]]
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value]
+  method: table
+  data_location: Table I
+  notes: Saturated (non-resonant, high-power) loss tangent tan_delta_sat of the a-SiO, the same at both power levels.
+  points: [['1.18 GHz', 7.3e-5], ['2.35 GHz', 1.0e-4], ['5.01 GHz', 9.17e-5]]
+pending_figures:
+- {figure: Fig. 3, what: Loss versus temperature for each resonator at -110 dBm}
+- {figure: Fig. 4, what: Power dependence of the TLS loss at 106 mK}
+- {figure: Fig. 6, what: Loss at 106 mK versus frequency at several powers}

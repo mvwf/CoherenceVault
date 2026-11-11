@@ -1,0 +1,89 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+# Prefilled by scripts/intake_prep.py: check the version line, then fill devices and measurements from digest.md.
+citekey: goetz2015loss
+institution: Walther-Meissner-Institut and Technische Universitaet Muenchen, Garching
+key_variable: Substrate type, thickness and surface cleaning, and Nb/Al interfaces in Nb CPW resonators, separating TLS, quasiparticle and eddy-current losses
+curation:
+  source_read: arXiv v2 PDF (sha256 a97393b8, 9 pages), digest via scripts/paperkit.py plus Table I, p2 and p9 (Appendix A) text via paperkit grep and pdftotext
+  source_version: arXiv:1510.05957v2
+  tier: B
+  curated_by: Claude (intake r7 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si/SiO2, Si (HF-dipped) or sapphire, 200 to 525 um
+  n_devices: 8
+  notes: Half-wave Nb CPW resonators near 4 GHz (20 um centre, 12 um gaps), capacitively coupled, measured at 50 mK versus
+    circulating power in a gold-plated copper box. Samples VII and VIII have a 150 um Al strip replacing part of the
+    centre conductor (VII with Ar ion cleaning of the Nb before Al, VIII without); -1 is the fundamental, -2 the second
+    harmonic. Table I also gives the power-independent loss delta_c (x 1e-5, I to VIII-2 in label order 2.08, 1.04, 0.33,
+    3.03, 3.84, 0.99, 1.75, 1.60, 2.78, 1.69), the saturation exponent beta, the critical power Pc and the temperature
+    exponent alpha; no vocabulary quantity holds delta_c. The Nb/Al contact in VIII acts as a junction with stated Ic
+    about 19.2 uA and Jc about 0.96 A/cm2. Tc of the Nb about 9 K.
+  sub_devices:
+  - {label: I, attributes: {geometry: "Si/SiO2 250 um, optical lithography (reference process)"}}
+  - {label: II, attributes: {geometry: "Si/SiO2 525 um, optical lithography"}}
+  - {label: III, attributes: {geometry: "Si/SiO2 525 um, electron beam lithography"}}
+  - {label: IV, attributes: {geometry: "Si 250 um, SiO2 removed by HF dip"}}
+  - {label: V, attributes: {geometry: "Sapphire 200 um, in-situ Ar ion cleaning before Nb"}}
+  - {label: VI, attributes: {geometry: "Si/SiO2 525 um, gridded ground plane"}}
+  - {label: VII-1, attributes: {geometry: "Si/SiO2 250 um, Al bridge, Nb ion-gun cleaned, fundamental"}}
+  - {label: VII-2, attributes: {geometry: "Si/SiO2 250 um, Al bridge, Nb ion-gun cleaned, second harmonic"}}
+  - {label: VIII-1, attributes: {geometry: "Si/SiO2 250 um, Al bridge, no cleaning, fundamental"}}
+  - {label: VIII-2, attributes: {geometry: "Si/SiO2 250 um, Al bridge, no cleaning, second harmonic"}}
+  resonator: {kind: cpw_half_wave, feedline_coupling: capacitive, port: inline_transmission, center_width_um: 20, gap_um: 12,
+    data_location: p2}
+  fabrication:
+    data_location: p2, Appendix A
+    substrate: {material: si, details: "Undoped Si above 1 kOhm cm with 50 nm thermal SiO2 on both sides (most samples); 6 mm x 10 mm, solvent ultrasonic clean"}
+    base_film: {material: Nb, deposition: sputter, thickness_nm: 100, details: 0.33 nm/s at 275 ubar Ar}
+    patterning: {details: "Optical lithography (AZ5214E) or EBL (PMMA/MA), ICP plasma etch 70 s"}
+    packaging: {enclosure: Gold-plated copper box, details: Chip fixed with silver glue}
+- id: D2
+  type: other
+  architecture: 2D
+  base_metal: Nb
+  substrate: Si/SiO2, 250 um
+  n_devices: 1
+  labels: [IX]
+  notes: Sample IX, a Nb microstrip resonator (200 um conductor) with a 100 nm Nb ground layer on the substrate backside;
+    Table I delta_c 1.14e-5.
+setups:
+- id: W1
+  devices: [D1, D2]
+  data_location: p1-2
+  shielding: [other, cryoperm, mu_metal]
+  details: Dilution refrigerator stabilised between 50 and 600 mK. Radiation shield at 700 mK, cryoperm at 4.2 K, mu-metal at room temperature.
+  lines:
+  - role: output
+    parts:
+    - {stage: sample, part: circulator}
+    - {stage: still, part: circulator, details: On the 700 mK plate}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+measurements:
+- {device: D2, quantity: tan_delta, value: 25.12e-5, uncertainty: 1.11e-5, unit: '1', statistic: fit_parameter, labels: [IX],
+   data_location: Table I, conditions: {temperature_mK: 50}, notes: Low-power TLS loss delta_TLS^0 from the power-sweep fit.}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: tan_delta
+  unit: '1'
+  statistic: fit_parameter
+  columns: [label, value, err]
+  method: table
+  data_location: Table I
+  conditions: {temperature_mK: 50}
+  notes: Low-power TLS loss delta_TLS^0 (participation-weighted) from fitting Eq. 1 to each power sweep, printed in units of 1e-5.
+  points: [[I, 0.71e-5, 0.07e-5], [II, 0.89e-5, 0.17e-5], [III, 0.34e-5, 0.07e-5], [IV, 0.09e-5, 0.04e-5], [V, 0.16e-5, 0.06e-5],
+    [VI, 1.19e-5, 0.13e-5], [VII-1, 0.86e-5, 0.18e-5], [VII-2, 0.61e-5, 0.18e-5], [VIII-1, 19.02e-5, 0.67e-5], [VIII-2, 0.69e-5, 0.81e-5]]
+pending_figures:
+- {figure: Fig. 4, what: Internal loss versus circulating power for samples I to VIII at 50 mK}
+- {figure: Fig. 7, what: Internal loss versus power for both modes of sample VIII at 50 to 600 mK}
+- {figure: Fig. 8, what: Normalised delta_c of sample VIII versus temperature and over 100 min}
+- {figure: Fig. 9, what: delta_c versus substrate thickness}

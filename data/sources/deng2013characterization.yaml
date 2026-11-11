@@ -1,0 +1,63 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: deng2013characterization
+institution: Institute for Quantum Computing, University of Waterloo
+key_variable: Microwave TLS loss of 5 nm plasma-oxidized AlOx in overlap-capacitor lumped resonators against voltage and temperature
+curation:
+  source_read: arXiv v1 PDF (sha256 0eff48ea, 4 pages), digest via scripts/paperkit.py plus grep
+  source_version: arXiv:1312.7362v1
+  tier: B
+  curated_by: Claude (intake r7 batch 4)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: Al
+  substrate: oxidized high-resistivity Si
+  n_devices: 6
+  labels: [C1-LC1, C1-LC2, C1-LC3, C2-LC1, C2-LC2, C2-LC3]
+  notes: Lumped LC resonators whose capacitor is an Al/plasma-AlOx/Al overlap capacitor (5 nm oxide, 16 fF per square
+    micron, relative permittivity 9.0 deduced), on two chips with a few resonators each on a common CPW feedline. LC1
+    and LC2 use the overcoupled design A, LC3 the undercoupled design B. Reference resonators with interdigitated
+    capacitors reach Qi near 1e5. Loss saturates below about 0.1 photon.
+  resonator: {kind: lumped_lc, lumped_capacitor: parallel_plate, port: hanger, data_location: Sec. II and Fig. 1}
+  fabrication:
+    data_location: Sec. II
+    substrate: {material: si, details: Oxidized high-resistivity Si}
+    base_film: {material: Al, deposition: ebeam_evaporation, thickness_nm: 100, details: Bottom plate by optical lithography and lift-off; top electrode 125 nm by e-beam lithography and lift-off}
+    post_treatment: {details: Plasma oxidation of the bottom Al to form a 5 nm AlOx dielectric}
+measurements:
+- {device: D1, labels: [C1-LC1], quantity: tan_delta, value: 1.5e-3, unit: '1', statistic: fit_parameter, data_location: Sec. III p3 and Fig. 3a, notes: Intrinsic TLS loss tangent from the temperature dependence of low-power loss}
+- {device: D1, labels: [C1-LC1], quantity: tan_delta, value: 2.0e-3, unit: '1', statistic: fit_parameter, qualifier: '~', data_location: Sec. III p3 and Fig. 3b, notes: From the frequency shift fit (tan delta0 = pi p)}
+- {device: D1, quantity: tan_delta, value: 1.4e-3, unit: '1', statistic: min, data_location: Sec. III p2, notes: Low-voltage saturated loss tangent range lower end, conditions: {temperature_mK: 54}}
+- {device: D1, quantity: tan_delta, value: 1.8e-3, unit: '1', statistic: max, data_location: Sec. III p2, notes: Low-voltage saturated loss tangent range upper end, conditions: {temperature_mK: 54}}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: f_res, unit: GHz, columns: [label, value], method: table, data_location: Table I, conditions: {temperature_mK: 54},
+   points: [[C1-LC1, 4.91], [C1-LC2, 5.79], [C1-LC3, 6.16], [C2-LC1, 5.03], [C2-LC2, 5.75], [C2-LC3, 6.08]]}
+- {id: S2, device: D1, kind: per_device, quantity: Qc, unit: '1', columns: [label, value], method: table, data_location: Table I, notes: Printed as Qe, conditions: {temperature_mK: 54},
+   points: [[C1-LC1, 336], [C1-LC2, 380], [C1-LC3, 3886], [C2-LC1, 310], [C2-LC2, 369], [C2-LC3, 3939]]}
+- {id: S3, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table, data_location: Table I, notes: Sub-single-photon loss tangent from TLS fit, conditions: {temperature_mK: 54},
+   points: [[C1-LC1, 1.54e-3], [C1-LC2, 1.72e-3], [C1-LC3, 1.57e-3], [C2-LC1, 1.75e-3], [C2-LC2, 1.52e-3], [C2-LC3, 1.40e-3]]}
+- {id: S4, device: D1, kind: per_device, quantity: Q_other, unit: '1', columns: [label, value], method: table, data_location: Table I, notes: Qoffset - voltage-independent loss term of the TLS fit, conditions: {temperature_mK: 54},
+   points: [[C1-LC1, 19366], [C1-LC2, 16245], [C1-LC3, 79194], [C2-LC1, 38462], [C2-LC2, 35397], [C2-LC3, 16805]]}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 54
+  data_location: Sec. II p2
+  details: Input line with 50 dB attenuation spread over stages; output with two isolators and a HEMT (noise temperature 4 K).
+  lines:
+  - role: input
+    label: Input
+    stated_attenuation_dB: 50
+    parts:
+    - {stage: not_stated, part: attenuator, details: 50 dB total over several stages}
+  - role: output
+    label: Output
+    parts:
+    - {stage: not_stated, part: isolator, count: 2}
+    - {stage: not_stated, part: hemt}
+pending_figures:
+- {figure: Fig. 2, what: Loss tangent against capacitor voltage for chip C1 resonators with TLS fits}
+- {figure: Fig. 3, what: Low-power loss and frequency shift against temperature for C1-LC1}

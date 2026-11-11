@@ -1,0 +1,77 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: braumuller2015concentric
+institution: Karlsruhe Institute of Technology and NIST Boulder
+key_variable: Concentric tunable transmon geometry with gradiometric flux bias; loss budget and fast Z control
+curation:
+  source_read: arXiv v4 PDF (sha256 61153e70, 10 pages), digest via scripts/paperkit.py plus grep and p3, p4 text
+  source_version: arXiv:1509.08014v4
+  tier: B
+  curated_by: Claude (intake r7 batch 4)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: intrinsic Si with 50 nm Al on the back side
+  n_devices: 1
+  notes: Central island and outer ring joined by two opposite junctions, forming a large loop with about 10 percent
+    geometric inductance. Operated at 6.85 GHz, away from the 7.72 GHz sweet spot and 1.94 GHz below the readout
+    resonator. The paper's calculated loss budget (Table I) gives single-mode Purcell 47 us, flux-line inductive 32 us,
+    flux-line capacitive about 87 us, TLS about 26 us, radiation at least 100 us, reciprocal sum 8.9 us. T1 drops at
+    the sweet spot (Fig. 2b) and fluctuates over time.
+  qubit:
+    tunability: flux_tunable
+    junction_config: squid
+    capacitor_geometry: concentric
+    readout: planar_resonator
+    readout_resonator: microstrip
+    flux_bias: on_chip_line
+    details: Gradiometric on-chip flux bias line also used for fast Z pulses; microstrip readout resonator on a feedline.
+    data_location: Sec. II, Fig. 1
+  fabrication:
+    data_location: Sec. II
+    substrate: {material: si, details: Intrinsic Si with 50 nm Al back-side film}
+    base_film: {material: Al, deposition: other, thickness_nm: 50, details: Evaporated at about 3e-8 mbar and lift-off by optical lithography}
+    junction: {stack: Al/AlOx/Al, method: double_angle, deposition: other, details: Shadow-angle evaporation with 30 and 50 nm electrodes}
+    packaging: {enclosure: Aluminum box, enclosure_material: al}
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: TiN
+  notes: Fixed-frequency TiN variant of the concentric transmon with one junction and a gap in the outer ring; only
+    the best values are quoted in the text.
+  qubit: {tunability: fixed_frequency, junction_config: single_junction, capacitor_geometry: concentric, data_location: Sec. III p4}
+measurements:
+- {device: D1, quantity: T1, value: 9.1, unit: us, statistic: single, data_location: Fig. 2a and Sec. III, conditions: {freq_GHz: 6.85, temperature_mK: 20}}
+- {device: D1, quantity: T2E, value: 10, unit: us, statistic: single, data_location: Fig. 2a and Sec. III p4, conditions: {freq_GHz: 6.85, temperature_mK: 20}}
+- {device: D1, quantity: T2R, value: 2, unit: us, statistic: single, qualifier: '~', data_location: Sec. III p4, conditions: {freq_GHz: 6.85}}
+- {device: D1, quantity: T1, value: 2, unit: us, statistic: min, qualifier: '~', data_location: Sec. III p4, notes: Lowest value seen in continuous T1 monitoring}
+- {device: D1, quantity: T1_purcell, value: 16, unit: us, statistic: reported, data_location: Table I, notes: Calculated total Purcell limit from resonator and flux line}
+- {device: D1, quantity: f01, value: 6.85, unit: GHz, statistic: single, data_location: Sec. II, notes: Operating point}
+- {device: D1, quantity: EJ, value: 29, unit: GHz, statistic: fit_parameter, data_location: Sec. II and Table S1, notes: At the 6.85 GHz operating point}
+- {device: D1, quantity: EC, value: 0.24, unit: GHz, statistic: fit_parameter, data_location: Sec. II and Table S1}
+- {device: D1, quantity: EJ_EC, value: 120, unit: '1', statistic: reported, data_location: Sec. II}
+- {device: D1, quantity: C_sigma, value: 81, unit: fF, statistic: fit_parameter, data_location: Table S1}
+- {device: D1, quantity: Ic, value: 58, unit: nA, statistic: fit_parameter, data_location: Sec. II and Table S1, notes: Total of both junctions at the operating point}
+- {device: D1, quantity: g_qr, value: 55, unit: MHz, statistic: single, data_location: Sec. II}
+- {device: D1, quantity: f_readout, value: 8.79, unit: GHz, statistic: single, data_location: Sec. II}
+- {device: D1, quantity: Ql, value: 2.1e+3, unit: '1', statistic: single, data_location: Sec. II, notes: Readout resonator}
+- {device: D2, quantity: T1, value: 50, unit: us, statistic: max_single, qualifier: '~', data_location: Sec. III p4}
+- {device: D2, quantity: T2R, value: 60, unit: us, statistic: max_single, qualifier: '~', data_location: Sec. III p4}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 20
+  data_location: Supplement Sec. S1
+  details: Dilution refrigerator at about 20 mK, sample in an aluminum box. The DC flux line has RCR pi filters near 25 kHz at 4 K and a copper-powder RC element on the base plate.
+  lines:
+  - role: flux
+    label: DC flux bias
+    parts:
+    - {stage: 4K, part: lowpass_filter, details: RCR pi filter near 25 kHz}
+    - {stage: mxc, part: lowpass_filter, details: RC element in copper powder}
+pending_figures:
+- {figure: Fig. 2b, what: T1 decay at the 7.72 GHz sweet spot}
+- {figure: Fig. 2c, what: Ramsey T2* decay at the 7.72 GHz sweet spot}

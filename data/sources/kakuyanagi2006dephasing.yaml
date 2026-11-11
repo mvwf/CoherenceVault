@@ -1,0 +1,46 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kakuyanagi2006dephasing
+institution: NTT Basic Research Laboratories, with Walther-Meissner-Institut and Universitaet Karlsruhe
+key_variable: Flux bias away from the optimal point, flux-noise dephasing of a three-junction flux qubit
+curation:
+  source_read: arXiv v1 PDF (sha256 b4643ee7, 4 pages), digest via scripts/paperkit.py plus pages 1 to 3 text
+  source_version: arXiv:cond-mat/0609564v1
+  tier: B
+  curated_by: Claude (intake r7 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  n_devices: 1
+  notes: Three-junction flux qubit inside a separate dc SQUID loop (purely inductive coupling, mutual inductance about
+    13 pH), SQUID shunted by an on-chip capacitor. Persistent current 370 nA. Near the optimal point T2echo is about
+    2 T1, and the pure dephasing rate there is given as the inverse of 2.3 us (not stored, a rate written as an inverse
+    time). Away from the optimal point dephasing follows a 1/f flux noise model (Fig. 4). An LC resonance at 6.2 GHz
+    is seen in spectroscopy.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    readout: other
+    details: Switching-current readout with the surrounding dc SQUID. Microwave and an adiabatic dc shift pulse share one
+      on-chip MW line, the shift pulse moves the qubit off the optimal point for readout.
+    data_location: p. 1 to 2, Fig. 1
+  fabrication:
+    data_location: p. 2
+    junction:
+      stack: Al/AlOx/Al
+      method: other
+      deposition: ebeam_evaporation
+      details: Angled shadow evaporation (evaporation type not stated).
+measurements:
+- {device: D1, quantity: T2E, value: 250, unit: ns, statistic: single, data_location: p. 3 text, conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, quantity: T1, value: 140, unit: ns, statistic: mean, qualifier: '~', data_location: p. 3 text and Fig. 4 caption,
+   notes: "Average of scattered T1 values around the optimal point, spread given as plus or minus 30 ns"}
+- {device: D1, quantity: f01, value: 3.9, unit: GHz, statistic: single, data_location: p. 2 text, conditions: {flux_Phi0: sweet_spot},
+   notes: Qubit gap at the optimal point from spectroscopy}
+pending_figures:
+- {figure: Fig. 3, what: T1 and T2echo against flux bias}
+- {figure: Fig. 4, what: Pure dephasing rate against flux bias}
+- {figure: Fig. 2, what: Spectroscopy against flux}

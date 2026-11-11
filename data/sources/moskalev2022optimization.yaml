@@ -1,0 +1,93 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: moskalev2022optimization
+institution: Bauman Moscow State Technical University (FMN Laboratory) and Dukhov Automatics Research Institute (VNIIA)
+key_variable: Shadow evaporation angle and thickness of the bottom electrode and static against dynamic oxidation, Al/AlOx/Al junction reproducibility
+curation:
+  source_read: arXiv v1 PDF (sha256 29929aee, 7 pages), digest via scripts/paperkit.py plus grep and pages 4 to 5 text
+  source_version: arXiv:2212.06692v1
+  tier: B
+  curated_by: Claude (intake r7 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  n_devices: 18
+  labels: [C1Q1, C1Q2, C1Q3, C1Q4, C1Q5, C1Q6, C2Q1, C2Q2, C2Q3, C2Q4, C2Q5, C2Q6, C3Q1, C3Q2, C3Q3, C3Q4, C3Q5, C3Q6]
+  notes: Three 5 x 10 mm2 chips, each with six fixed-frequency transmons targeted at 4.3 GHz with neighbour detunings,
+    made one chip at a time with the optimised evaporation and dynamic oxidation. Labels C1Q1 to C3Q6 are chip and qubit
+    numbers of Table 1. T2 is the Ramsey T2*. The table also gives per-chip standard deviations of T1 (12.7, 15.7, 28.7
+    percent) and T2* (about 46 to 48 percent), which have no vocabulary entry.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    readout: planar_resonator
+    data_location: p. 4 to 5, Table 1
+  fabrication:
+    data_location: Experimental details p. 2 to 4
+    substrate: {material: si, details: "High resistivity, Piranha at 80 C then HF dip before the base layer"}
+    base_film: {material: Al, deposition: ebeam_evaporation, thickness_nm: 100, details: Ultra-high-vacuum e-beam evaporator}
+    junction:
+      stack: Al/AlOx/Al
+      method: other
+      deposition: ebeam_evaporation
+      details: Shadow evaporation through an EL9 copolymer (500 nm) and CSAR 62 (100 nm) resist bilayer. The paper favours a
+        thin bottom electrode at a small angle (15 nm at 0 degrees, top at 45 degrees) and dynamic oxidation.
+    packaging:
+      enclosure: Magnetically and infrared shielded copper sample holder
+      enclosure_material: cu
+- id: D2
+  type: josephson_junction
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  notes: Test junction arrays on 20 x 20 mm2 chips, Ic spread from room-temperature resistance. Bottom electrode 25 nm at
+    45 degrees gave 5.8 percent spread for 150 x 200 nm2 junctions, 15 nm at 0 degrees gave 4.7 percent (Fig. 2g,h).
+    Static oxidation below 0.1 mbar widened the spread, dynamic oxidation reduced it (Fig. 3).
+  fabrication:
+    data_location: p. 2 to 4
+    substrate: {material: si}
+    junction: {stack: Al/AlOx/Al, method: other, deposition: ebeam_evaporation, details: Shadow evaporation with static or dynamic oxidation}
+setups:
+- id: W1
+  devices: [D1]
+  data_location: p. 4
+  details: Base plate below 15 mK. Attenuators are mentioned without values.
+  lines:
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: jpa, details: Impedance-matched parametric amplifier (IMPA)}
+    - {stage: 4K, part: hemt}
+    - {stage: room_temperature, part: amplifier}
+measurements:
+- {device: D1, quantity: f01, value: 4.31, unit: GHz, statistic: mean, data_location: Table 1, notes: Average over all 18 qubits}
+- {device: D1, quantity: T1, value: 126.45, unit: us, statistic: mean, labels: [C1Q1, C1Q2, C1Q3, C1Q4, C1Q5, C1Q6], data_location: Table 1, notes: Chip 1 average}
+- {device: D1, quantity: T2R, value: 40.23, unit: us, statistic: mean, labels: [C1Q1, C1Q2, C1Q3, C1Q4, C1Q5, C1Q6], data_location: Table 1, notes: Chip 1 average}
+- {device: D1, quantity: freq_RSD, value: 1.28, unit: percent, statistic: reported, labels: [C1Q1, C1Q2, C1Q3, C1Q4, C1Q5, C1Q6], data_location: Table 1, notes: Chip 1 standard deviation of f01}
+- {device: D1, quantity: T1, value: 133.93, unit: us, statistic: mean, labels: [C2Q1, C2Q2, C2Q3, C2Q4, C2Q5, C2Q6], data_location: Table 1, notes: Chip 2 average}
+- {device: D1, quantity: T2R, value: 23.67, unit: us, statistic: mean, labels: [C2Q1, C2Q2, C2Q3, C2Q4, C2Q5, C2Q6], data_location: Table 1, notes: Chip 2 average}
+- {device: D1, quantity: freq_RSD, value: 1.51, unit: percent, statistic: reported, labels: [C2Q1, C2Q2, C2Q3, C2Q4, C2Q5, C2Q6], data_location: Table 1, notes: Chip 2 standard deviation of f01}
+- {device: D1, quantity: T1, value: 193.70, unit: us, statistic: mean, labels: [C3Q1, C3Q2, C3Q3, C3Q4, C3Q5, C3Q6], data_location: Table 1, notes: Chip 3 average}
+- {device: D1, quantity: T2R, value: 14.60, unit: us, statistic: mean, labels: [C3Q1, C3Q2, C3Q3, C3Q4, C3Q5, C3Q6], data_location: Table 1, notes: "Chip 3 average as printed. The six chip 3 values in Table 1 do not average to this, kept as printed"}
+- {device: D1, quantity: freq_RSD, value: 1.00, unit: percent, statistic: reported, labels: [C3Q1, C3Q2, C3Q3, C3Q4, C3Q5, C3Q6], data_location: Table 1, notes: Chip 3 standard deviation of f01}
+- {device: D1, quantity: T1, value: 151.36, unit: us, statistic: mean, data_location: Table 1, notes: Average over all 18 qubits}
+- {device: D1, quantity: T2R, value: 26.17, unit: us, statistic: mean, data_location: Table 1, notes: Average over all 18 qubits}
+- {device: D1, quantity: freq_RSD, value: 1.91, unit: percent, statistic: reported, data_location: Table 1, notes: Spread of f01 over all 18 qubits on three chips}
+- {device: D2, quantity: Ic_RSD, value: 3.9, unit: percent, statistic: reported, qualifier: '<', data_location: Abstract and Fig. 3b,
+   notes: "Junctions 150 x 200 to 150 x 600 nm2 over a 20 x 20 mm2 chip, dynamic oxidation, from room-temperature resistance"}
+- {device: D2, quantity: Ic_RSD, value: 7.7, unit: percent, statistic: reported, qualifier: '<', data_location: Abstract,
+   notes: "100 x 100 nm2 junctions over a 20 x 20 mm2 chip"}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: table, data_location: Table 1,
+   points: [[C1Q1, 4.43], [C1Q2, 4.41], [C1Q3, 4.37], [C1Q4, 4.29], [C1Q5, 4.33], [C1Q6, 4.45], [C2Q1, 4.30], [C2Q2, 4.24], [C2Q3, 4.29], [C2Q4, 4.16], [C2Q5, 4.13], [C2Q6, 4.26], [C3Q1, 4.29], [C3Q2, 4.28], [C3Q3, 4.35], [C3Q4, 4.23], [C3Q5, 4.33], [C3Q6, 4.35]]}
+- {id: S2, device: D1, kind: per_device, quantity: T1, unit: us, columns: [label, value], method: table, data_location: Table 1,
+   points: [[C1Q1, 143.6], [C1Q2, 148.0], [C1Q3, 116.1], [C1Q4, 132.3], [C1Q5, 103.3], [C1Q6, 115.4], [C2Q1, 120.9], [C2Q2, 138.8], [C2Q3, 172.9], [C2Q4, 117.5], [C2Q5, 143.6], [C2Q6, 109.9], [C3Q1, 275.7], [C3Q2, 250.9], [C3Q3, 210.3], [C3Q4, 152.2], [C3Q5, 134.9], [C3Q6, 138.2]]}
+- {id: S3, device: D1, kind: per_device, quantity: T2R, unit: us, columns: [label, value], method: table, data_location: Table 1,
+   points: [[C1Q1, 19.9], [C1Q2, 49.3], [C1Q3, 24.9], [C1Q4, 43.9], [C1Q5, 74.6], [C1Q6, 28.8], [C2Q1, 19.4], [C2Q2, 21.9], [C2Q3, 33.9], [C2Q4, 10.8], [C2Q5, 13.0], [C2Q6, 43.0], [C3Q1, 20.4], [C3Q2, 5.3], [C3Q3, 13.2], [C3Q4, 5.8], [C3Q5, 22.5], [C3Q6, 26.8]]}
+pending_figures:
+- {figure: Fig. 2, what: Bottom-electrode roughness and Ic spread against angle and thickness}
+- {figure: Fig. 3, what: Jc and Ic spread against oxygen pressure for static and dynamic oxidation}

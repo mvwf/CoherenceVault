@@ -1,0 +1,113 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: vandamme2023argon
+institution: Imec and KU Leuven
+key_variable: Argon milling rf power (none, 10, 50, 100 W) before oxidation, on Nb and Al lumped-element resonators
+curation:
+  source_read: arXiv v1 PDF (sha256 026a119b, 13 pages), digest via scripts/paperkit.py plus grep, page 3 and 9 to 10 text, Fig. 4 crop
+  source_version: arXiv:2302.03518v1
+  tier: B
+  curated_by: Claude (intake r7 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 3D waveguide
+  base_metal: Nb
+  substrate: high-resistivity Si, 7 mm x 4.3 mm chip
+  freq_GHz_min: 3.9
+  freq_GHz_max: 5.5
+  notes: Chips with six lumped-element resonator designs (Res 1 to 6) in 100 nm sputtered Nb, one chip per process
+    variant (reference with O2 plasma only; 10, 50 and 100 W argon milling for 15 min then O2 plasma; and the 100 W chip
+    afterwards dry-etched 10 s in SiCl4 and re-ashed). Internal loss against power for Res 2, 3 and 5 and the fitted
+    TLS and residual losses appear only in Fig. 1b,c, so no Qi is stored. The text says loss rises by about an order of
+    magnitude from the reference to the 100 W sample and recovers fully after the etch. Two-tone saturation gives
+    single-photon TLS Rabi frequencies (Table IV) and a roughly fifteen-fold larger dipole moment after 100 W milling;
+    no vocabulary entry. Transport bridges give Tc 9.04 K (reference) and 9.00 K (100 W) (Table III). Resonator to
+    cavity couplings g/2pi are 55, 30 and 25 MHz for Res 1 to 3 (Table II).
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: cavity_mode
+    port: inline_transmission
+    details: Six planar lumped-element designs per chip, coupled wirelessly to the TE101 mode (about 8 GHz) of an aluminum
+      cavity with adjustable input and output pins, under-coupled, measured in S21 with a VNA.
+    data_location: Appendix B, Fig. 5
+  fabrication:
+    data_location: Sec. II (p. 2), Table I
+    facility: Imec 300 mm foundry cleanroom
+    substrate:
+      material: si
+      details: High resistivity (above 3 kOhm cm), HF cleaned before metal sputtering.
+    base_film:
+      material: Nb
+      deposition: sputter
+      thickness_nm: 100
+    post_treatment:
+      details: Chip-wide argon rf plasma milling for 15 min (20 sccm, 4.6 mTorr) at 10, 50 or 100 W, then 2 min O2
+        plasma; reference only O2 plasma. Milling removes up to 20 nm of metal and deepens the Si step from about 50 to
+        100 nm.
+    packaging:
+      enclosure: Aluminum 3D cavity, TE101 mode near 8 GHz
+      enclosure_material: al
+- id: D2
+  type: resonator_lumped
+  architecture: 3D waveguide
+  base_metal: Al
+  substrate: high-resistivity Si, 7 mm x 4.3 mm chip
+  notes: Same designs in 100 nm sputtered Al, reference and 100 W argon milled chips. Loss data only in the Fig. 1b inset
+    and Fig. 1c; the text says aluminum is not significantly affected by the milling.
+  resonator:
+    kind: lumped_lc
+    feedline_coupling: cavity_mode
+    port: inline_transmission
+    data_location: Appendix B, Fig. 5
+  fabrication:
+    data_location: Sec. II (p. 2), Table I
+    facility: Imec 300 mm foundry cleanroom
+    substrate:
+      material: si
+    base_film:
+      material: Al
+      deposition: sputter
+      thickness_nm: 100
+    post_treatment:
+      details: Reference with 2 min O2 plasma only, or 100 W argon milling for 15 min then O2 plasma.
+setups:
+- id: W1
+  devices: [D1, D2]
+  fridge: Bluefors LD
+  base_temperature_mK: 10
+  data_location: Appendix A, Fig. 4 (stages 100 mK read as cold_plate, 1 K as still)
+  details: Keysight VNA probe and Keysight local oscillator for the pump tone. The VNA input line gain is estimated as -94
+    dB and the pump line as -44 dB, from qubit experiments in the same cryostat. Two Radiall SP6T switches at 10 mK
+    select one of six samples. Copper radiation shield inside cryoperm magnetic shielding.
+  shielding: [cryoperm, other]
+  lines:
+  - role: input
+    label: VNA probe
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: cold_plate, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 20}
+    - {stage: mxc, part: directional_coupler, model: Krytar, details: 20 dB coupler joining the pump line}
+    - {stage: mxc, part: switch, model: Radiall SP6T}
+  - role: pump
+    label: LO pump
+    parts:
+    - {stage: 4K, part: attenuator, dB: 20}
+    - {stage: mxc, part: attenuator, dB: 10}
+  - role: output
+    label: Output
+    parts:
+    - {stage: mxc, part: switch, model: Radiall SP6T}
+    - {stage: mxc, part: circulator, model: LNF CIC4_8A}
+    - {stage: cold_plate, part: bandpass_filter, model: Keenlion KBF 4/8 2S}
+    - {stage: still, part: circulator, model: LNF CIC4_8A, details: Drawn at the 1 K stage}
+    - {stage: 4K, part: hemt, model: LNF LNC4-8C}
+    - {stage: room_temperature, part: amplifier, details: Narda-Miteq low-noise amplifier}
+measurements: []
+pending_figures:
+- {figure: Fig. 1b, what: Internal loss 1/Qi against photon number for Res 2 3 5 on every Nb sample (Al in inset)}
+- {figure: Fig. 1c, what: Fitted TLS loss and residual loss per sample}
+- {figure: Fig. 3, what: Two-tone saturation frequency shifts against pump detuning and power}
+- {figure: Fig. 6b, what: Res 2 frequency shift against temperature with fitted TLS loss}

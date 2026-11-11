@@ -1,0 +1,72 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: foroozani2019development
+institution: Laboratory for Physical Sciences and University of Maryland, with SUNY Polytechnic Institute and SEMATECH
+key_variable: Transmon junctions patterned solely by 193 nm optical lithography on 300 mm silicon wafers
+curation:
+  source_read: arXiv v1 PDF (sha256 baf4e5e0, 7 pages), digest via scripts/paperkit.py
+  source_version: arXiv:1902.08501v1
+  tier: B
+  curated_by: Claude (intake r7 batch 3)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 3D
+  base_metal: TiN
+  substrate: silicon (300 mm wafer, 10 kOhm cm)
+  n_devices: 2
+  labels: [Q1, Q2]
+  notes: Two nominally identical transmons from sites 12.5 mm apart on the wafer, each on a 5 mm chip in its own 3D
+    aluminum cavity with two ports. TiN paddles, Al/AlOx/Al Dolan-bridge junctions with 220 nm finger width defined by
+    193 nm optical lithography. Room-temperature junction resistance spread 2.8 to 3.6 percent across completed chips.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: 3d_antenna
+    readout: 3d_cavity
+    readout_resonator: cavity_3d_unspecified
+    data_location: Sec. II and IV, Fig. 4a
+  fabrication:
+    data_location: Sec. II and III
+    facility: SUNY Polytechnic Institute 300 mm line
+    substrate: {material: si, resistivity_kohm_cm: 10, details: 300 mm wafers}
+    base_film: {material: TiN, deposition: sputter, thickness_nm: 40, details: TiN grown by physical vapor deposition}
+    patterning: {details: 193 nm optical lithography for paddles and junction layer}
+    junction: {stack: Al/AlOx/Al, method: dolan, deposition: ebeam_evaporation, details: "30 nm Al at 0 deg, oxidation in 20 percent O2 in Ar, 60 nm Al at 55 deg; PMGI-based resist; Ar sputter clean before deposition"}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 10
+  data_location: Sec. IV, Fig. 4c
+  details: Cryogen-free dilution refrigerator. Only the output chain is summarized in the text.
+  lines:
+  - role: output
+    label: Output
+    parts:
+    - {stage: not_stated, part: lowpass_filter, cutoff_GHz: 12}
+    - {stage: not_stated, part: isolator, count: 3}
+    - {stage: 4K, part: hemt, details: Stated as 3 K}
+measurements:
+- {device: D1, quantity: T1, value: 26.1, unit: us, statistic: single, labels: [Q1], data_location: Sec. IV p5}
+- {device: D1, quantity: T1, value: 26.7, unit: us, statistic: single, labels: [Q2], data_location: Sec. IV p5}
+- {device: D1, quantity: T2R, value: 4.4, unit: us, statistic: single, labels: [Q1], data_location: Sec. IV p5,
+   notes: Ramsey T2*; the authors expect thermal photons to limit it}
+- {device: D1, quantity: T2R, value: 4.9, unit: us, statistic: single, labels: [Q2], data_location: Sec. IV p5}
+- {device: D1, quantity: Rn_RSD, value: 2.8, unit: percent, statistic: min, data_location: Sec. III p3,
+   notes: Lower end of the 2.8 to 3.6 percent spread for 220 nm finger junctions over the runs}
+- {device: D1, quantity: Rn_RSD, value: 3.6, unit: percent, statistic: max, data_location: Sec. III p3}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: text,
+   data_location: Sec. IV p5, points: [[Q1, 4.7661], [Q2, 4.7027]]}
+- {id: S2, device: D1, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], method: text,
+   data_location: Sec. IV p4, points: [[Q1, 7.8291], [Q2, 7.7517]]}
+- {id: S3, device: D1, kind: per_device, quantity: chi, unit: MHz, columns: [label, value], method: text,
+   data_location: Sec. IV p4, points: [[Q1, -0.86], [Q2, -0.97]]}
+- {id: S4, device: D1, kind: per_device, quantity: kappa, unit: kHz, columns: [label, value], method: text,
+   data_location: Sec. IV p4, points: [[Q1, 340], [Q2, 370]]}
+- {id: S5, device: D1, kind: per_device, quantity: EC, unit: MHz, columns: [label, value], method: text,
+   data_location: Sec. IV p4, points: [[Q1, 290], [Q2, 280]]}
+pending_figures:
+- {figure: Fig. 3, what: Junction resistance spread against finger width for three wafers and mean resistance per site}
+- {figure: Fig. 4, what: Cavity spectroscopy and T1 and Ramsey decay traces for both qubits}

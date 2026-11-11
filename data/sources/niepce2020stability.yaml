@@ -1,0 +1,80 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: niepce2020stability
+institution: Chalmers University of Technology, with National Physical Laboratory and RMIT University
+key_variable: Resonator type (NbN nanowire, Al CPW, Al 3D cavity) and drive power, frequency fluctuations from TLS
+curation:
+  source_read: arXiv v1 PDF (sha256 cd6570ff, 11 pages), digest via scripts/paperkit.py plus pages 1 to 3 and 7 text
+  source_version: arXiv:2008.07038v1
+  tier: B
+  curated_by: Claude (intake r7 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_lumped
+  architecture: 2D
+  base_metal: NbN
+  substrate: Si
+  freq_GHz_min: 5.3
+  freq_GHz_max: 5.3
+  n_devices: 1
+  notes: Disordered NbN nanowire superinductor resonator (Tc 7.2 K, 20 nm thick), characteristic impedance 6.8e3 Ohm.
+    Design and fabrication are in the group's earlier paper. Frequency jitter tracked with a Pound frequency-locked
+    loop shows one dominant random-telegraph fluctuator whose amplitude saturates (A0 2.8e3 Hz) and whose switching time
+    follows a power law with exponent 1.1 (Table II); no vocabulary entry for these.
+  resonator:
+    kind: other
+    details: High-impedance NbN nanowire resonator, geometry described in the cited earlier work.
+    data_location: Methods, Table I
+  fabrication:
+    data_location: p. 1, Methods
+    substrate: {material: si}
+    base_film: {material: NbN, thickness_nm: 20}
+- id: D2
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Al
+  substrate: Si
+  freq_GHz_min: 4.3
+  freq_GHz_max: 4.3
+  n_devices: 1
+  notes: Al coplanar waveguide resonator (Tc 1.05 K, 150 nm thick), 50 Ohm. Dominant fluctuator amplitude saturates at
+    A0 1.6e2 Hz (Table II).
+  resonator:
+    kind: cpw_unspecified
+    data_location: Methods, Table I
+  fabrication:
+    data_location: p. 1, Methods
+    substrate: {material: si}
+    base_film: {material: Al, thickness_nm: 150}
+- id: D3
+  type: cavity_3d
+  architecture: 3D
+  base_metal: Al
+  freq_GHz_min: 6.0
+  freq_GHz_max: 6.0
+  n_devices: 1
+  notes: Stub-geometry 3D cavity machined from 4N aluminum (Tc 1.18 K), 58 Ohm. Dominant fluctuator amplitude saturates at
+    A0 2.5 Hz (Table II), the most stable of the three. A circulator at the cavity input makes it show a resonance dip.
+  resonator:
+    kind: other
+    details: Machined stub (coaxial-type) cavity.
+    data_location: Methods, Table I
+  fabrication:
+    data_location: Methods
+    base_film: {material: Al, details: Bulk 4N aluminum machined cavity}
+measurements:
+- {device: D1, quantity: Qi_SP, value: 2.5e+4, unit: '1', statistic: single, data_location: Table I, conditions: {photon_number: 1}}
+- {device: D1, quantity: Qc, value: 8.0e+4, unit: '1', statistic: single, data_location: Table I}
+- {device: D1, quantity: f_res, value: 5.3, unit: GHz, statistic: single, data_location: Table I}
+- {device: D2, quantity: Qi_SP, value: 5.4e+5, unit: '1', statistic: single, data_location: Table I, conditions: {photon_number: 1}}
+- {device: D2, quantity: Qc, value: 1.8e+5, unit: '1', statistic: single, data_location: Table I}
+- {device: D2, quantity: f_res, value: 4.3, unit: GHz, statistic: single, data_location: Table I}
+- {device: D3, quantity: Qi, value: 1.1e+7, unit: '1', statistic: single, data_location: Table I, conditions: {photon_number: 132},
+   notes: Lowest measured photon number for the cavity}
+- {device: D3, quantity: Qc, value: 8.2e+6, unit: '1', statistic: single, data_location: Table I}
+- {device: D3, quantity: f_res, value: 6.0, unit: GHz, statistic: single, data_location: Table I}
+pending_figures:
+- {figure: Fig. 1, what: Frequency jitter time trace and histograms per resonator}
+- {figure: Fig. 3, what: RTS amplitude and switching time against photon number for the three resonators}
+- {figure: Fig. S1, what: Frequency-noise PSD and Allan deviation against power}

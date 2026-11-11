@@ -1,0 +1,83 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kim2023evidence
+institution: IBM Quantum (T. J. Watson Research Center, Yorktown Heights, and IBM Research Cambridge), with UC Berkeley
+key_variable: Error-mitigated (ZNE) Trotterized Ising dynamics on a 127-qubit Eagle processor; device properties as context
+curation:
+  source_read: Nature published version PDF, CC-BY (sha256 029c3115, 8 pages), digest via scripts/paperkit.py plus Methods
+    p7; CC-BY Supplementary Information PDF downloaded from the nature.com article page, only Sec. I and Table S1 (p2)
+    and Fig. S1 caption read
+  source_version: VoR
+  tier: B
+  curated_by: Claude (intake r7 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 127
+  notes: IBM Eagle processor ibm_kyiv, 127 fixed-frequency transmons on a heavy-hex lattice coupled by echoed
+    cross-resonance CNOT gates; all main-text experiments ran here. Readout length 782 ns. Mean single-qubit error per
+    gate 6.75e-4 and two-qubit 1.15e-2 (SI Fig. S1 caption), not stored as fidelities. Fabrication not described.
+  qubit:
+    tunability: fixed_frequency
+    coupler: direct_capacitive
+    data_location: Main text p2, SI Sec. I
+    details: Heavy-hex connectivity, at most three neighbours per qubit; CNOTs in three parallel layers with a uniform
+      two-qubit gate length of 611.56 ns per layer.
+- id: D2
+  type: transmon
+  architecture: 2D
+  n_devices: 65
+  notes: IBM processor ibm_ithaca, 65 fixed-frequency transmons on a heavy-hex lattice, used to develop calibration and
+    data processing. Readout length 4.55 us; two-qubit layer length 512 ns.
+  qubit:
+    tunability: fixed_frequency
+    data_location: SI Sec. I
+measurements:
+- {device: D1, quantity: T1, value: 288, unit: us, statistic: median, n: 127, data_location: Main text p2}
+- {device: D1, quantity: T2, value: 127, unit: us, statistic: median, n: 127, data_location: Main text p2}
+- {device: D1, quantity: T1, value: 287.87, unit: us, statistic: median, n: 127, per_device_statistic: time_avg, data_location: SI Table S1,
+   notes: Each qubit value is the mean of daily measurements over 7 days.}
+- {device: D1, quantity: T1, value: 293.39, unit: us, statistic: mean, uncertainty: 84.78, n: 127, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D1, quantity: T1, value: 85.30, unit: us, statistic: min, n: 127, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D1, quantity: T1, value: 567.55, unit: us, statistic: max, n: 127, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D1, quantity: T2, value: 127.49, unit: us, statistic: median, n: 127, per_device_statistic: time_avg, data_location: SI Table S1,
+   notes: Echo or Ramsey type not stated.}
+- {device: D1, quantity: T2, value: 156.73, unit: us, statistic: mean, uncertainty: 109.47, n: 127, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D1, quantity: T2, value: 16.18, unit: us, statistic: min, n: 127, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D1, quantity: T2, value: 456.02, unit: us, statistic: max, n: 127, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D1, quantity: f01, value: 4.61, unit: GHz, statistic: median, n: 127, data_location: SI Table S1}
+- {device: D1, quantity: f01, value: 4.62, unit: GHz, statistic: mean, uncertainty: 0.11, n: 127, data_location: SI Table S1}
+- {device: D1, quantity: f01, value: 4.34, unit: GHz, statistic: min, n: 127, data_location: SI Table S1}
+- {device: D1, quantity: f01, value: 4.96, unit: GHz, statistic: max, n: 127, data_location: SI Table S1}
+- {device: D1, quantity: anharmonicity, value: 311.07, unit: MHz, statistic: median, n: 127, data_location: SI Table S1,
+   notes: Printed as f01 minus f12 (positive).}
+- {device: D1, quantity: anharmonicity, value: 310.77, unit: MHz, statistic: mean, uncertainty: 11.48, n: 127, data_location: SI Table S1,
+   notes: Printed as f01 minus f12 (positive).}
+- {device: D1, quantity: anharmonicity, value: 280.56, unit: MHz, statistic: min, n: 127, data_location: SI Table S1}
+- {device: D1, quantity: anharmonicity, value: 356.92, unit: MHz, statistic: max, n: 127, data_location: SI Table S1}
+- {device: D1, quantity: chi, value: 1.11, unit: MHz, statistic: mean, uncertainty: 0.20, data_location: SI Sec. I, notes: Stated as chi/2pi average.}
+- {device: D1, quantity: kappa, value: 3.80, unit: MHz, statistic: mean, uncertainty: 1.09, data_location: SI Sec. I, notes: Stated as kappa/2pi average.}
+- {device: D2, quantity: T1, value: 183.54, unit: us, statistic: median, n: 65, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D2, quantity: T1, value: 180.52, unit: us, statistic: mean, uncertainty: 43.44, n: 65, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D2, quantity: T1, value: 77.92, unit: us, statistic: min, n: 65, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D2, quantity: T1, value: 278.08, unit: us, statistic: max, n: 65, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D2, quantity: T2, value: 183.70, unit: us, statistic: median, n: 65, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D2, quantity: T2, value: 182.88, unit: us, statistic: mean, uncertainty: 91.05, n: 65, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D2, quantity: T2, value: 19.27, unit: us, statistic: min, n: 65, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D2, quantity: T2, value: 407.15, unit: us, statistic: max, n: 65, per_device_statistic: time_avg, data_location: SI Table S1}
+- {device: D2, quantity: f01, value: 4.73, unit: GHz, statistic: median, n: 65, data_location: SI Table S1}
+- {device: D2, quantity: f01, value: 4.74, unit: GHz, statistic: mean, uncertainty: 0.10, n: 65, data_location: SI Table S1}
+- {device: D2, quantity: f01, value: 4.54, unit: GHz, statistic: min, n: 65, data_location: SI Table S1}
+- {device: D2, quantity: f01, value: 4.93, unit: GHz, statistic: max, n: 65, data_location: SI Table S1}
+- {device: D2, quantity: anharmonicity, value: 333.36, unit: MHz, statistic: median, n: 65, data_location: SI Table S1,
+   notes: Printed as f01 minus f12 (positive).}
+- {device: D2, quantity: anharmonicity, value: 333.99, unit: MHz, statistic: mean, uncertainty: 5.61, n: 65, data_location: SI Table S1,
+   notes: Printed as f01 minus f12 (positive).}
+- {device: D2, quantity: anharmonicity, value: 316.04, unit: MHz, statistic: min, n: 65, data_location: SI Table S1}
+- {device: D2, quantity: anharmonicity, value: 355.56, unit: MHz, statistic: max, n: 65, data_location: SI Table S1}
+- {device: D2, quantity: chi, value: 1.46, unit: MHz, statistic: mean, uncertainty: 0.51, data_location: SI Sec. I, notes: Stated as chi/2pi average.}
+- {device: D2, quantity: kappa, value: 0.28, unit: MHz, statistic: mean, uncertainty: 0.04, data_location: SI Sec. I, notes: Stated as kappa/2pi average.}
+pending_figures:
+- {figure: SI Fig. S1c-f, what: Distributions of single and two-qubit error per gate and readout error on ibm_kyiv and ibm_ithaca}

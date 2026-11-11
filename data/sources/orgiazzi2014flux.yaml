@@ -1,0 +1,74 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: orgiazzi2014flux
+institution: Institute for Quantum Computing, University of Waterloo
+key_variable: Two Al flux qubits coupled to one CPW resonator; relaxation and dephasing against flux bias and their origin
+curation:
+  source_read: arXiv v1 PDF (sha256 fa4352b4, 8 pages), digest via scripts/paperkit.py plus grep and page 1 text
+  source_version: arXiv:1407.1346v1
+  tier: B
+  curated_by: Claude (intake r7 batch 4)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: flux_qubit
+  architecture: 2D
+  base_metal: Al
+  substrate: intrinsic Si
+  n_devices: 2
+  labels: [Q1, Q2]
+  notes: Two persistent-current flux qubits embedded in one Al CPW resonator (first mode 6.597 GHz), each with its own
+    flux bias and control line. Symmetry-point gaps 5.1317 and 3.6634 GHz from fits of the persistent-current model.
+    The paper also attributes the relaxation left after removing resonator and line contributions to non-equilibrium
+    quasiparticles (0.12 and 0.04 per cubic micron), and extracts flux noise of 2.6 and 2.7 micro-Phi0 per root Hz at 1 Hz.
+  qubit:
+    tunability: flux_tunable
+    junction_config: multi_junction
+    readout: planar_resonator
+    readout_resonator: cpw_unspecified
+    qubits_per_resonator: 2
+    flux_bias: global_coil
+    details: Qubits galvanically embedded in the resonator per the SEM image; dispersive homodyne readout with a maximum
+      contrast of 72 percent (Q1) and 60 percent (Q2).
+    data_location: Sec. II, Fig. 1
+  fabrication:
+    data_location: Sec. II
+    substrate: {material: si}
+    base_film: {material: Al, deposition: other, thickness_nm: 190, details: Optical lithography and liftoff for resonator and control lines}
+    junction: {stack: Al/AlOx/Al, method: double_angle, deposition: other, details: Two Al layers of 40 and 65 nm by shadow evaporation and liftoff}
+measurements:
+- {device: D1, labels: [Q1], quantity: T1, value: 5.3, unit: us, statistic: single, data_location: Sec. III p3, conditions: {flux_Phi0: sweet_spot, temperature_mK: 40}}
+- {device: D1, labels: [Q2], quantity: T1, value: 9.6, unit: us, statistic: single, data_location: Sec. III p3, conditions: {flux_Phi0: sweet_spot, temperature_mK: 40}}
+- {device: D1, labels: [Q1], quantity: T1, value: 7, unit: us, statistic: reported, data_location: Abstract and Sec. III p3, notes: Intrinsic T1 calculated by the authors after excluding resonator and control-line relaxation, conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, labels: [Q2], quantity: T1, value: 20, unit: us, statistic: reported, data_location: Abstract and Sec. III p3, notes: Intrinsic T1 calculated by the authors after excluding resonator and control-line relaxation, conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, labels: [Q1], quantity: Gamma_phi, value: 0.77, unit: 1/us, statistic: single, data_location: Sec. III p3, notes: "Ramsey pure dephasing rate, exponential decay", conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, labels: [Q2], quantity: Gamma_phi, value: 0.90, unit: 1/us, statistic: single, data_location: Sec. III p3, notes: "Ramsey pure dephasing rate, exponential decay", conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, labels: [Q1], quantity: Gamma_phi, value: 1.03, unit: 1/us, statistic: single, data_location: Sec. III p3, notes: Spin-echo pure dephasing rate as printed, conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, labels: [Q2], quantity: Gamma_phi, value: 1.85, unit: 1/us, statistic: single, data_location: Sec. III p3, notes: Spin-echo pure dephasing rate as printed, conditions: {flux_Phi0: sweet_spot}}
+- {device: D1, labels: [Q1], quantity: f01, value: 5.1317, unit: GHz, statistic: fit_parameter, data_location: Sec. II p2, notes: "Gap Delta at the symmetry point, persistent current 383 nA"}
+- {device: D1, labels: [Q2], quantity: f01, value: 3.6634, unit: GHz, statistic: fit_parameter, data_location: Sec. II p2, notes: "Gap Delta at the symmetry point, persistent current 352 nA"}
+- {device: D1, labels: [Q1], quantity: g_qr, value: 155.6, unit: MHz, statistic: fit_parameter, data_location: Sec. II p2}
+- {device: D1, labels: [Q2], quantity: g_qr, value: 295.4, unit: MHz, statistic: fit_parameter, data_location: Sec. II p2}
+- {device: D1, quantity: f_readout, value: 6.597, unit: GHz, statistic: single, data_location: Sec. II p2, notes: First resonator mode}
+- {device: D1, quantity: kappa, value: 882, unit: kHz, statistic: single, data_location: Sec. III p3, notes: First resonator mode decay rate}
+- {device: D1, quantity: g_qq, value: 37.8, unit: MHz, statistic: fit_parameter, data_location: Fig. 4 caption, notes: Qubit-qubit coupling mediated by the resonator}
+setups:
+- id: W1
+  devices: [D1]
+  base_temperature_mK: 40
+  data_location: Supplement, Fig. S1
+  details: Top-loading probe with the device copper box at the mixing chamber (40 mK). Only parts named in the text are listed.
+  lines:
+  - role: readout_input
+    label: Readout input
+    parts:
+    - {stage: not_stated, part: bandpass_filter, details: 6 to 10 GHz}
+  - role: output
+    label: Readout output
+    parts:
+    - {stage: mxc, part: isolator, count: 2}
+    - {stage: 4K, part: hemt}
+pending_figures:
+- {figure: Fig. 2, what: Relaxation rate against transition frequency for both qubits with resonator and line model}
+- {figure: Fig. 3, what: Relaxation and Ramsey and echo dephasing rates against flux for Q1 and Q2}
+- {figure: Fig. S3, what: CPMG coherence decays and frequency noise PSD for Q1}

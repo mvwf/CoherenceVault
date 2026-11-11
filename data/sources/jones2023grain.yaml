@@ -1,0 +1,44 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+# Prefilled by scripts/intake_prep.py: check the version line, then fill devices and measurements from digest.md.
+citekey: jones2023grain
+institution: University of Colorado Boulder, with Colorado School of Mines and Hong Kong University of Science and Technology
+key_variable: Ta grain size (deposition temperature 400 or 500 C) on c-axis sapphire versus resonator TLS loss
+curation:
+  source_read: arXiv v2 PDF (sha256 90792097, 7 pages), digest via scripts/paperkit.py plus Tables I and II and p1-p4 passages via paperkit grep
+  source_version: arXiv:2307.11667v2
+  tier: B
+  curated_by: Claude (intake r7 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: Ta
+  base_metal_phase: alpha
+  substrate: c-axis sapphire, 550 um
+  n_devices: 30
+  notes: Small-gap CPW resonators (design of Kopas et al., eight per chip with identical couplers) in 200 nm alpha-Ta
+    sputtered at 400 C (small grain size, chips SGS1 and SGS2) or 500 C (larger grain size, LGS1 and LGS2), about thirty
+    resonators in total, measured at about 10 mK on the mixing chamber of a JDry 250 dilution refrigerator with mu-metal shielding (wiring not stated in the text). Mean grain area 924 +- 51 nm2 against 1700 +- 29 nm2 (Table II); a
+    600 C film had grain area 1732 +- 92 nm2 and was not measured. XPS gives Ta5+ fractions of 65 and 62 atomic percent
+    (Table I), surface oxide near 2 nm. No statistical difference in TLS loss was found. Measured 1/Qc ranged from
+    1.18e-6 to 6.61e-6 (per-resonator values in a supplementary table not read).
+  sub_devices:
+  - {label: SGS, attributes: {geometry: "Ta sputtered at 400 C substrate temperature, grain area 924 nm2"}}
+  - {label: LGS, attributes: {geometry: "Ta sputtered at 500 C substrate temperature, grain area 1700 nm2"}}
+  resonator: {kind: cpw_unspecified, port: hanger, n_per_feedline: 8, data_location: "p3, Fig. 3"}
+  fabrication:
+    data_location: p1-3
+    substrate: {material: sapphire, orientation: c-plane, thickness_um: 550, details: "2 inch wafers, solvent ultrasonic clean before deposition"}
+    base_film: {material: Ta, deposition: sputter, thickness_nm: 200, details: "DC magnetron, 3 mTorr Ar, 150 W, 3.6 nm/min, base pressure at most 1e-7 Torr, substrate at 400 or 500 C"}
+    patterning: {details: "Optical lithography (AZ P4330-RS), single 4 min CF4/N2 ICP-RIE, resist stripped in AZ 300T at 80 C"}
+    packaging: {enclosure: Gold-plated OFHC copper sample box, enclosure_material: cu, wirebonded: true, details: Mu-metal shielding around all samples}
+measurements:
+- {device: D1, quantity: tan_delta, value: 2.19e-6, uncertainty: 0.07e-6, unit: '1', statistic: mean, labels: [SGS], data_location: Table II,
+   conditions: {temperature_mK: 10}, notes: Mean F delta_TLS^0 (filling factor times intrinsic TLS loss) of the small-grain resonators.}
+- {device: D1, quantity: tan_delta, value: 2.17e-6, uncertainty: 0.03e-6, unit: '1', statistic: mean, labels: [LGS], data_location: Table II,
+   conditions: {temperature_mK: 10}, notes: Mean F delta_TLS^0 of the larger-grain resonators.}
+pending_figures:
+- {figure: Fig. 2, what: TLS loss versus photon number for all resonators}
+- {figure: Fig. 4, what: Box plot and histogram of F delta_TLS for small and larger grain films}

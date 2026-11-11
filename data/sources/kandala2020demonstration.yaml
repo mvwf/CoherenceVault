@@ -1,0 +1,139 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+# Prefilled by scripts/intake_prep.py: check the version line, then fill devices and measurements from digest.md.
+citekey: kandala2020demonstration
+institution: IBM Quantum, IBM T.J. Watson Research Center
+key_variable: Multi-path (direct plus bus resonator) coupler suppressing static ZZ between fixed-frequency transmons for cross-resonance CNOT
+curation:
+  source_read: arXiv v1 PDF (sha256 595065fe, 10 pages), digest via scripts/paperkit.py plus p2 to p4 text via paperkit grep
+  source_version: arXiv:2011.07050v1
+  tier: B
+  curated_by: Claude (intake r7 batch 2)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  n_devices: 2
+  labels: [Q0, Q1]
+  notes: Device A, two fixed-frequency transmons coupled both by a short CPW direct coupler and by a quarter-wave bus
+    resonator above both qubits (5.9638 GHz, next mode near 18 GHz), giving effective J 3.5 MHz with static ZZ 26 kHz
+    (fitted direct coupling J0 6.2 MHz). Simultaneous 40 ns single-qubit gate errors 3.5e-4 (Q0) and 2.7e-4 (Q1).
+    Fabrication not described.
+  qubit:
+    tunability: fixed_frequency
+    coupler: direct_capacitive
+    details: Two coupling paths, a direct capacitive CPW section and a quarter-wave bus resonator.
+    data_location: p2, Fig. 1a
+- id: D2
+  type: transmon
+  architecture: 2D
+  n_devices: 2
+  labels: [Q0, Q1]
+  notes: Device B, a comparison pair with only a direct capacitive coupler (J 2.07 MHz, ZZ 58 kHz).
+  qubit:
+    tunability: fixed_frequency
+    coupler: direct_capacitive
+    data_location: p3
+measurements:
+- {device: D1, quantity: F2Q, value: 99.77, uncertainty: 0.02, unit: percent, statistic: reported, data_location: Abstract and Fig. 3,
+   notes: 180 ns single-pulse cross-resonance CNOT from interleaved randomized benchmarking.}
+- {device: D1, quantity: zz, value: 26, unit: kHz, statistic: reported, data_location: p2}
+- {device: D1, quantity: g_qq, value: 3.5, unit: MHz, statistic: reported, data_location: p1 and p3, notes: Effective J through both coupling paths.}
+- {device: D1, quantity: f_res, value: 5.9638, unit: GHz, statistic: single, data_location: p2, notes: Quarter-wave bus (coupler) resonator.}
+- {device: D2, quantity: zz, value: 58, unit: kHz, statistic: reported, data_location: p3}
+- {device: D2, quantity: g_qq, value: 2.07, unit: MHz, statistic: reported, data_location: p3}
+series:
+- id: S1
+  device: D1
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  method: text
+  data_location: p2
+  notes: Average over the course of the work.
+  points: [[Q0, 115, 11], [Q1, 117, 17]]
+- id: S2
+  device: D1
+  kind: per_device
+  quantity: T2
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  method: text
+  data_location: p2
+  notes: Average over the course of the work; T2 type not stated.
+  points: [[Q0, 129, 14], [Q1, 139, 32]]
+- id: S3
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  method: text
+  data_location: p2
+  points: [[Q0, 5.1518], [Q1, 5.0892]]
+- id: S4
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  method: text
+  data_location: p2
+  points: [[Q0, -302], [Q1, -302]]
+- id: S5
+  device: D1
+  kind: per_device
+  quantity: g_qr
+  unit: MHz
+  columns: [label, value]
+  method: text
+  data_location: p2
+  notes: Qubit-bus coupling estimated from photon number splitting.
+  points: [[Q0, 88.5], [Q1, 87.5]]
+- id: S6
+  device: D2
+  kind: per_device
+  quantity: T1
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  method: text
+  data_location: p3
+  notes: Average coherence.
+  points: [[Q0, 101, 2], [Q1, 121, 8]]
+- id: S7
+  device: D2
+  kind: per_device
+  quantity: T2
+  unit: us
+  statistic: time_avg
+  columns: [label, value, err]
+  method: text
+  data_location: p3
+  notes: Average coherence; T2 type not stated.
+  points: [[Q0, 90, 4], [Q1, 100, 4]]
+- id: S8
+  device: D2
+  kind: per_device
+  quantity: f01
+  unit: GHz
+  columns: [label, value]
+  method: text
+  data_location: p3
+  points: [[Q0, 5.133], [Q1, 5.0442]]
+- id: S9
+  device: D2
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  method: text
+  data_location: p3
+  points: [[Q0, -318], [Q1, -320]]
+pending_figures:
+- {figure: Fig. 3a, what: CNOT error per gate versus gate time with coherence-limited bound}
+- {figure: Fig. S3d, what: CNOT error per gate over two hours without recalibration}

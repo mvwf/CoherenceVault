@@ -1,0 +1,108 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: kurter2021quasiparticle
+institution: IBM Quantum, IBM T.J. Watson Research Center
+key_variable: Capacitor paddle material (Nb, Ta, Al, NbN) and geometry (Table I designs A to G), quasiparticle tunneling rate as a junction and capacitor probe
+curation:
+  source_read: arXiv v2 PDF (sha256 f4c61a94, 9 pages), digest via scripts/paperkit.py plus grep
+  source_version: arXiv:2106.11488v2
+  tier: B
+  curated_by: Claude (intake r7 batch 1)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: transmon
+  architecture: 2D
+  base_metal: Nb
+  substrate: high-resistivity Si
+  notes: Offset-charge-sensitive transmons with Nb capacitor paddles and Al/AlOx/Al junctions, used to count
+    quasiparticle tunneling events from charge-parity switching. QPT rates and Q = 2 pi f01 T1 are given only in
+    figures. Table I designs (gap um, paddle area um2) are A non-tapered 1.5, 300x60; B non-tapered 20, 480x60; C
+    non-tapered 20, 500x60; D tapered 70, 440x120; E non-tapered 70, 500x120; F tapered 250, 430x180; G non-tapered
+    250, 480x200. Parity switching times range from 1 ms to 1.5 s across designs, and the median relaxation rate is at
+    least a hundred times the median QPT rate (Fig. 1c, not stored). Fitted junction gap medians per design are 183 to
+    193 ueV and the secondary gap medians 5 to 30 ueV (Fig. 4c, histograms of 30 to 60 qubits each). Measured in a
+    light-tight enclosure in a cryogen-free dilution refrigerator at about 12 mK; no wiring is described.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: other
+    details: Readout hardware is not described in the paper.
+    data_location: p. 1 to 2, Table I, Methods
+  fabrication:
+    data_location: p. 1 and Methods (p. 5)
+    substrate: {material: si, details: High resistivity with native oxide removed in HF}
+    base_film: {material: Nb, thickness_nm: 200, deposition: sputter, details: 200 nm Nb sputtered at room temperature}
+    patterning: {details: Reactive ion etching of the paddles}
+    junction: {stack: Al/AlOx/Al}
+- id: D2
+  type: transmon
+  architecture: 2D
+  base_metal: Ta
+  substrate: high-resistivity Si
+  notes: Offset-charge-sensitive transmons with Ta capacitor paddles and Al/AlOx/Al junctions, used to count
+    quasiparticle tunneling events from charge-parity switching. QPT rates and Q = 2 pi f01 T1 are given only in
+    figures.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: other
+    details: Readout hardware is not described in the paper.
+    data_location: p. 1 to 2, Table I, Methods
+  fabrication:
+    data_location: p. 1 and Methods (p. 5)
+    substrate: {material: si, details: High resistivity with native oxide removed in HF}
+    base_film: {material: Ta, thickness_nm: 200, deposition: sputter, details: 200 nm Ta sputtered at room temperature}
+    patterning: {details: Reactive ion etching of the paddles}
+    junction: {stack: Al/AlOx/Al}
+- id: D3
+  type: transmon
+  architecture: 2D
+  base_metal: Al
+  substrate: high-resistivity Si
+  notes: Offset-charge-sensitive transmons with Al capacitor paddles and Al/AlOx/Al junctions, used to count
+    quasiparticle tunneling events from charge-parity switching. QPT rates and Q = 2 pi f01 T1 are given only in
+    figures.
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: other
+    details: Readout hardware is not described in the paper.
+    data_location: p. 1 to 2, Table I, Methods
+  fabrication:
+    data_location: p. 1 and Methods (p. 5)
+    substrate: {material: si, details: High resistivity with native oxide removed in HF}
+    base_film: {material: Al, thickness_nm: 200, details: 200 nm Al deposited at 300 C (method not stated)}
+    patterning: {details: Reactive ion etching of the paddles}
+    junction: {stack: Al/AlOx/Al}
+- id: D4
+  type: transmon
+  architecture: 2D
+  base_metal: NbN
+  substrate: high-resistivity Si
+  notes: Offset-charge-sensitive transmons with NbN capacitor paddles and Al/AlOx/Al junctions, used to count
+    quasiparticle tunneling events from charge-parity switching. QPT rates and Q = 2 pi f01 T1 are given only in
+    figures. Ten design-E qubits on one chiplet give the QPT rate against temperature (Fig. 4a).
+  qubit:
+    tunability: fixed_frequency
+    junction_config: single_junction
+    capacitor_geometry: double_pad
+    readout: other
+    details: Readout hardware is not described in the paper.
+    data_location: p. 1 to 2, Table I, Methods
+  fabrication:
+    data_location: p. 1 and Methods (p. 5)
+    substrate: {material: si, details: High resistivity with native oxide removed in HF}
+    base_film: {material: NbN, thickness_nm: 400, deposition: sputter, details: 400 nm NbN reactively sputtered in Ar and N2 at 550 C}
+    patterning: {details: Reactive ion etching of the paddles}
+    junction: {stack: Al/AlOx/Al}
+measurements: []
+pending_figures:
+- {figure: Fig. 1c, what: QPT and relaxation rates against design for Nb-paddle qubits with medians}
+- {figure: Fig. 2, what: QPT rate and Q against design for Nb Ta Al and NbN paddles}
+- {figure: Fig. 3a, what: QPT rate against design for NbN-paddle qubits}
+- {figure: Fig. 4a, what: QPT rate against temperature for ten NbN design-E qubits}
+- {figure: Fig. 4c, what: Histograms of fitted gap parameters per paddle material}

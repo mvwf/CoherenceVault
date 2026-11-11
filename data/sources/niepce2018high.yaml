@@ -1,0 +1,76 @@
+# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+citekey: niepce2018high
+institution: Chalmers University of Technology
+key_variable: 40 nm wide disordered NbN nanowire used as a high-impedance superinductor resonator, loss against power and
+  temperature
+curation:
+  source_read: arXiv v1 PDF (sha256 fee8c1cd, 12 pages), digest via scripts/paperkit.py plus pages 6 and 7 text, a grep
+    for impedance and Qi, Fig. 3 crop at 70 dpi
+  source_version: arXiv:1802.01723v1
+  tier: B
+  curated_by: Claude (intake r7 batch 5)
+  curated_date: '2026-11-10'
+  human_verified: false
+devices:
+- id: D1
+  type: resonator_cpw
+  architecture: 2D
+  base_metal: NbN
+  substrate: Si
+  n_devices: 5
+  labels: ['4420', '4562', '4685', '4837', '5285']
+  resonator: {kind: other, details: Half-wave resonator formed by a meandered NbN nanowire 40 nm wide and about 680 um
+      long coupled to an NbN feedline. Characteristic impedance about 6.8 kOhm. Labels are the resonance frequencies in
+      MHz from Table I., data_location: Main text p. 1-2 and Fig. 1}
+  notes: Kinetic-inductance nanowire superinductor. The sheet kinetic inductance is 82 pH per square and the normal-state
+    sheet resistance 503 Ohm per square (Supplement Table S1). The quoted impedance is 6.795 kOhm +- 35 Ohm. Qi of a
+    typical resonator falls only slightly from about 3e4 at 10 mK to about 2e4 at 1.4 K (Fig. 1d). TLS loss dominates
+    and is made worse by the poor filling factor of the narrow wire.
+  fabrication:
+    data_location: Supplement, Sample fabrication (p. 6)
+    substrate: {material: si, orientation: (100), resistivity_kohm_cm: 10, preparation: [hf_dip], details: High-resistivity
+        intrinsic Si (resistivity at least 10 kOhm cm) dipped 30 s in HF before loading.}
+    base_film: {material: NbN, deposition: dc_sputter, thickness_nm: 20, details: Reactive DC magnetron sputtering from an Nb
+        target in Ar/N2 within 5 min of the HF dip.}
+    patterning: {lithography: ebeam, etch: reactive_ion, details: Circuit defined by EBL in PMMA and reactive ion etching in an Ar/Cl2 plasma. Nanowires defined
+        in a second EBL step with an HSQ negative resist mask.}
+measurements:
+- {device: D1, quantity: Qi_SP, value: 2.5e+4, unit: '1', statistic: single, labels: ['4837'], data_location: Main text
+    p. 1 and Fig. 1c, conditions: {photon_number: 1, temperature_mK: 10, freq_GHz: 4.835}, notes: Single-photon Qi
+    of a typical resonator from the S21 fit (stated fr 4.835 GHz).}
+series:
+- {id: S1, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+   data_location: Table I, points: [['4420', 8.81e-5], ['4562', 7.51e-5], ['4685', 10.7e-5], ['4837', 8.24e-5],
+     ['5285', 10.8e-5]], notes: F delta_TLS^0 (filling factor times intrinsic TLS loss) from the power-dependence fit
+     (Eq. 4). Printed in units of 1e-5.}
+- {id: S2, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+   data_location: Table I, points: [['4420', 4.37e-5], ['4562', 3.84e-5], ['4685', 3.53e-5], ['4837', 4.40e-5],
+     ['5285', 4.12e-5]], notes: F delta_TLS^i from the temperature-dependent frequency shift fit (Eq. 5). Printed in
+     units of 1e-5.}
+- {id: S3, device: D1, kind: per_device, quantity: f_res, unit: MHz, columns: [label, value], method: table,
+   data_location: Table I, points: [['4420', 4420], ['4562', 4562], ['4685', 4685], ['4837', 4837], ['5285', 5285]]}
+setups:
+- id: W1
+  devices: [D1]
+  fridge: Bluefors LD250
+  base_temperature_mK: 10
+  data_location: Supplement p. 7, Fig. S2a
+  lines:
+  - role: input
+    label: Probe input
+    stated_attenuation_dB: 60
+    parts:
+    - {stage: not_stated, part: attenuator, details: Attenuators totalling 60 dB over the stages. Total with cables and
+        sample box is 70 dB.}
+  - role: output
+    label: Output
+    parts:
+    - {stage: not_stated, part: circulator, count: 2, model: Raditek RADI-4.0-8.0-Cryo-4-77K-1WR}
+    - {stage: not_stated, part: bandpass_filter, details: 4 to 8 GHz}
+    - {stage: 4K, part: hemt, gain_dB: 45, model: LNF LNC4 8A, details: Mounted on the 2.8 K stage}
+    - {stage: room_temperature, part: amplifier}
+pending_figures:
+- {figure: Fig. 3b, what: Qi against average photon number for a typical resonator (vector but axis labels are outlines
+    so vecplot could not calibrate)}
+- {figure: Fig. 4b, what: Qi against average photon number for all five resonators}
+- {figure: Fig. 1d, what: Qi against temperature from 10 mK to 1.4 K}

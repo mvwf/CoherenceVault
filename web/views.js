@@ -115,6 +115,8 @@ route("home", main => {
       card("chip", "Fab Lab: how chips and junctions are made", "Walk through a chip's fabrication step by step from a real paper, shadow-evaporate a junction, and turn its room-temperature resistance into EJ and a qubit frequency.", "#/fablab"),
       card("wave", "Qubit energy levels", "Explore transmon and fluxonium spectra from EJ, EC and EL with the scqubits Hamiltonians, and compare the model with stored devices.", "#/levels"),
       card("wave", "Physics of the data: what limits qubit lifetime", "Predict what the data show, then see it: loss tangents, dephasing, Purcell limits, TLS saturation, T1 fluctuations and how fast coherence improves. Hunt for your own patterns.", "#/physics"),
+      card("wave", "Timeline of coherence records", "Guess when each record fell, then see the papers that moved it and what they changed: transmon and fluxonium T1, qubit T2, resonator Qi and 3D cavities.", "#/timeline"),
+      card("bulb", "Test yourself", "Short question sets built from real devices and comparisons in Q-Vault, each answer linked to the paper. Share a set with a class by its link.", "#/quiz"),
       card("fridge", "Measurement setups", "Every recorded cryostat wiring drawn the same way: attenuation, filters, isolators and amplifiers per line.", "#/setups"),
       card("wave", "Simulate an experiment", "Turn a stored T1, T2 or Q into a synthetic decay, Ramsey trace or resonator sweep, and fit it.", "#/simulate"),
       card("sql", "Ask in SQL", "Run the saved queries or your own SQL against the whole database, right in the browser.", "#/sql"),

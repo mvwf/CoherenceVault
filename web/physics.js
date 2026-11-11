@@ -72,8 +72,9 @@ function phColorPick(value, onPick) {
 }
 
 // A predict-first card. The chart below it stays blurred until the reader picks an answer (or skips). The right
-// answer is computed from the data by the caller, so it follows the database as it grows.
-function phPredict(id, question, choices, answer, explain, body) {
+// answer is computed from the data by the caller, so it follows the database as it grows. `page` names the page in the
+// usage counts (the Timeline uses these cards too).
+function phPredict(id, question, choices, answer, explain, body, page = "physics") {
   const wrap = h("div.ph-reveal");
   const card = h("div.ph-predict.panel");
   const draw = () => {
@@ -82,8 +83,8 @@ function phPredict(id, question, choices, answer, explain, body) {
     wrap.toggleAttribute("inert", picked == null);
     const head = h("p.ph-q", {}, h("b", {}, "Predict first. "), question);
     if (picked == null) {
-      card.replaceChildren(head, h("div.chips", {}, choices.map((c, i) => h("button.chip", { type: "button", onclick: () => { phAnswered[id] = i; window.QVUsage?.event("physics", "predict", { section: id, right: i === answer, value: i }); draw(); } }, c)),
-        h("button.chip.ph-skip", { type: "button", onclick: () => { phAnswered[id] = -1; window.QVUsage?.event("physics", "predict", { section: id, skipped: true }); draw(); } }, "Just show me")));
+      card.replaceChildren(head, h("div.chips", {}, choices.map((c, i) => h("button.chip", { type: "button", onclick: () => { phAnswered[id] = i; window.QVUsage?.event(page, "predict", { section: id, right: i === answer, value: i }); draw(); } }, c)),
+        h("button.chip.ph-skip", { type: "button", onclick: () => { phAnswered[id] = -1; window.QVUsage?.event(page, "predict", { section: id, skipped: true }); draw(); } }, "Just show me")));
     } else {
       const right = picked === answer;
       card.replaceChildren(head, h("p.ph-result", {},

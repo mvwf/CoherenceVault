@@ -4,5 +4,5 @@ window.QV_CONFIG = {
   // without a GitHub account. Leave empty to hide the button.
   googleFormURL: "",
   // Where scripts read the CSV tables when this site is opened from disk (a served copy reads its own data/csv/).
-  dataURL: "https://mvwf.github.io/MARQUIS_Q_VAULT/data/csv/",
+  dataURL: "https://mvwf.github.io/CoherenceVault/data/csv/",
 };

@@ -11,7 +11,7 @@ same loop for Qublitz, so one weekly routine covers both sites.
 Every page ends with a small strip that asks "Was this page useful?" (`web/feedback.js`).
 
 * **Yes or No** is an anonymous usage count for that page (`helpful_yes`, `helpful_no`), sent like every other count
-  and listed on the [privacy page](https://mvwf.github.io/MARQUIS_Q_VAULT/#/privacy). Nothing typed is sent.
+  and listed on the [privacy page](https://mvwf.github.io/CoherenceVault/#/privacy). Nothing typed is sent.
 * **Suggest a change** opens the public Feedback issue form with the page's own link (its filters and selection), the
   site's commit and the screen size already filled in. As a result a report says exactly what the visitor saw.
 * **Email** is offered beside it, for people without a GitHub account and for private feedback.

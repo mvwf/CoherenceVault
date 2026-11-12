@@ -42,6 +42,6 @@ The full format is in [`schema/schema.md`](../schema/schema.md), and the allowed
 
 `cvault.sqlite` holds the same tables as a database for the query website. It is rebuilt locally and not stored in git.
 
-The published website also serves these tables as plain files at `https://mvwf.github.io/MARQUIS_Q_VAULT/data/csv/<name>.csv`, so a script can read them without a copy of the repository. Its Python page has ready-made notebooks.
+The published website also serves these tables as plain files at `https://mvwf.github.io/CoherenceVault/data/csv/<name>.csv`, so a script can read them without a copy of the repository. Its Python page has ready-made notebooks.
 
 Values are stored in the unit the paper used. The column `value_si` converts them to SI units, so that numbers from different papers can be sorted together.

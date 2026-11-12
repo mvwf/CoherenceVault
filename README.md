@@ -6,20 +6,20 @@
 
 **Coherence data for superconducting qubits and resonators, with the source of every number.**
 
-### [Open the Coherence Vault website →](https://mvwf.github.io/MARQUIS_Q_VAULT/)
+### [Open the Coherence Vault website →](https://mvwf.github.io/CoherenceVault/)
 
 No install and no login. The site is rebuilt from `main` after every merge.
 
-[Explore](https://mvwf.github.io/MARQUIS_Q_VAULT/#/explore) ·
-[Compare](https://mvwf.github.io/MARQUIS_Q_VAULT/#/compare) ·
-[Analyze](https://mvwf.github.io/MARQUIS_Q_VAULT/#/analyze) ·
-[Fab Lab](https://mvwf.github.io/MARQUIS_Q_VAULT/#/fablab) ·
-[Levels](https://mvwf.github.io/MARQUIS_Q_VAULT/#/levels) ·
-[Python](https://mvwf.github.io/MARQUIS_Q_VAULT/#/python) ·
-[SQL](https://mvwf.github.io/MARQUIS_Q_VAULT/#/sql) ·
-[Suggest a paper](https://mvwf.github.io/MARQUIS_Q_VAULT/#/suggest)
+[Explore](https://mvwf.github.io/CoherenceVault/#/explore) ·
+[Compare](https://mvwf.github.io/CoherenceVault/#/compare) ·
+[Analyze](https://mvwf.github.io/CoherenceVault/#/analyze) ·
+[Fab Lab](https://mvwf.github.io/CoherenceVault/#/fablab) ·
+[Levels](https://mvwf.github.io/CoherenceVault/#/levels) ·
+[Python](https://mvwf.github.io/CoherenceVault/#/python) ·
+[SQL](https://mvwf.github.io/CoherenceVault/#/sql) ·
+[Suggest a paper](https://mvwf.github.io/CoherenceVault/#/suggest)
 
-<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/"><img src="docs/images/home.webp" alt="The Coherence Vault home page: the best qubit T1 of each paper plotted against year, coloured by base metal, with the citation graph below" width="900"></a>
+<a href="https://mvwf.github.io/CoherenceVault/"><img src="docs/images/home.webp" alt="The Coherence Vault home page: the best qubit T1 of each paper plotted against year, coloured by base metal, with the citation graph below" width="900"></a>
 
 </div>
 
@@ -33,7 +33,7 @@ Coherence Vault is part of the NSF **MARQUIS** Quantum Leap Challenge Institute 
 
 ### Feedback
 
-Comments, ideas, problems: **[send feedback](https://mvwf.github.io/MARQUIS_Q_VAULT/#/feedback)** ([open a feedback issue](https://github.com/mvwf/MARQUIS_Q_VAULT/issues/new?template=feedback.yml), or email [mattias.w.fitzpatrick@dartmouth.edu](mailto:mattias.w.fitzpatrick@dartmouth.edu?subject=Coherence Vault%20feedback) for private feedback). A wrong number: [report it](https://mvwf.github.io/MARQUIS_Q_VAULT/#/report). A missing paper: [suggest it](https://mvwf.github.io/MARQUIS_Q_VAULT/#/suggest).
+Comments, ideas, problems: **[send feedback](https://mvwf.github.io/CoherenceVault/#/feedback)** ([open a feedback issue](https://github.com/mvwf/CoherenceVault/issues/new?template=feedback.yml), or email [mattias.w.fitzpatrick@dartmouth.edu](mailto:mattias.w.fitzpatrick@dartmouth.edu?subject=Coherence Vault%20feedback) for private feedback). A wrong number: [report it](https://mvwf.github.io/CoherenceVault/#/report). A missing paper: [suggest it](https://mvwf.github.io/CoherenceVault/#/suggest).
 
 ## What is in it
 
@@ -59,7 +59,7 @@ Every value is the number the paper printed. Anything the site computes, such as
 ### Compare devices across papers
 Pin devices from any paper and see their values on one axis, against every other paper's tables. Their circuit parameters, fabrication and measurement setups sit side by side.
 
-<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/#/compare?pins=bal2023systematic~D1,place2020new~D1,deng2022titanium~D1&q=T1&scope=all"><img src="docs/images/compare.webp" alt="Compare page: T1 of three pinned devices next to every paper's per-device tables"></a>
+<a href="https://mvwf.github.io/CoherenceVault/#/compare?pins=bal2023systematic~D1,place2020new~D1,deng2022titanium~D1&q=T1&scope=all"><img src="docs/images/compare.webp" alt="Compare page: T1 of three pinned devices next to every paper's per-device tables"></a>
 
 </td>
 <td width="50%" valign="top">
@@ -67,7 +67,7 @@ Pin devices from any paper and see their values on one axis, against every other
 ### Ask what a change did
 **Analyze** finds the devices inside one paper that differ in one recorded way, such as an etch, a clean, the base-film thickness or an enclosure. It then compares them, with a 95 % bootstrap interval, a Mann–Whitney test, and a flag when another variable changed at the same time.
 
-<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/#/analyze?v=film_thickness_nm"><img src="docs/images/analyze-forest.webp" alt="Forest plot of every within-paper comparison of base-film thickness, with 95 % intervals"></a>
+<a href="https://mvwf.github.io/CoherenceVault/#/analyze?v=film_thickness_nm"><img src="docs/images/analyze-forest.webp" alt="Forest plot of every within-paper comparison of base-film thickness, with 95 % intervals"></a>
 
 </td>
 </tr>
@@ -77,7 +77,7 @@ Pin devices from any paper and see their values on one axis, against every other
 ### See how the chip was made
 The **Fab Lab** turns a paper's fabrication record into a 3D model you can rotate: the chip in its sample box, the qubit, and the Josephson junction. A cross-section and a step-by-step view follow each layer from bare substrate to packaged chip.
 
-<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/#/fablab?key=place2020new&dev=D1"><img src="docs/images/fablab-3d.webp" alt="3D model of a chip wirebonded in its sample box, with the list of parts and the fabrication step of each"></a>
+<a href="https://mvwf.github.io/CoherenceVault/#/fablab?key=place2020new&dev=D1"><img src="docs/images/fablab-3d.webp" alt="3D model of a chip wirebonded in its sample box, with the list of parts and the fabrication step of each"></a>
 
 </td>
 <td width="50%" valign="top">
@@ -85,7 +85,7 @@ The **Fab Lab** turns a paper's fabrication record into a 3D model you can rotat
 ### Look inside the layers
 Zoom from the package to the qubit, cut through it, or build it step by step. The page says which thicknesses the paper states and which are typical values.
 
-<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/#/fablab?key=place2020new&dev=D1"><img src="docs/images/fablab-qubit.webp" alt="3D model of a double-pad transmon with its readout resonator, and the list of layers with their thicknesses"></a>
+<a href="https://mvwf.github.io/CoherenceVault/#/fablab?key=place2020new&dev=D1"><img src="docs/images/fablab-qubit.webp" alt="3D model of a double-pad transmon with its readout resonator, and the list of layers with their thicknesses"></a>
 
 </td>
 </tr>
@@ -95,7 +95,7 @@ Zoom from the package to the qubit, cut through it, or build it step by step. Th
 ### Learn the physics with real numbers
 **Levels** solves transmon and fluxonium spectra in the browser (checked against [scqubits](https://scqubits.readthedocs.io)) from the EJ, EC and EL that papers report. **Simulate** makes realistic T1, Ramsey and resonator traces seeded with stored values and fits them back.
 
-<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/#/levels?kind=fluxonium&EJ=3&EC=0.84&EL=1&flux=0.5&src=nguyen2018high|D1|A"><img src="docs/images/levels.webp" alt="Fluxonium transition energies against external flux, and the wavefunction levels in its potential"></a>
+<a href="https://mvwf.github.io/CoherenceVault/#/levels?kind=fluxonium&EJ=3&EC=0.84&EL=1&flux=0.5&src=nguyen2018high|D1|A"><img src="docs/images/levels.webp" alt="Fluxonium transition energies against external flux, and the wavefunction levels in its potential"></a>
 
 </td>
 </tr>
@@ -120,13 +120,13 @@ Every table is published as a plain CSV file, so pandas can read it straight fro
 ```python
 import pandas as pd
 
-BASE = "https://mvwf.github.io/MARQUIS_Q_VAULT/data/csv/"
+BASE = "https://mvwf.github.io/CoherenceVault/data/csv/"
 m = pd.read_csv(BASE + "cvault_measurements.csv", dtype=str, keep_default_na=False)
 m = m[m.status == "current"]
 m[(m.quantity == "T1") & (m.type == "transmon")][["citekey", "base_metal", "value", "unit", "statistic", "data_location"]]
 ```
 
-The **[Python page](https://mvwf.github.io/MARQUIS_Q_VAULT/#/python)** lists every table and has ready-made notebooks. Each comparison, curve and grouping on Analyze also has a **Python** button that downloads a Jupyter notebook or script redoing exactly that analysis. Those notebooks reproduce the website's numbers exactly, and CI checks that on every change.
+The **[Python page](https://mvwf.github.io/CoherenceVault/#/python)** lists every table and has ready-made notebooks. Each comparison, curve and grouping on Analyze also has a **Python** button that downloads a Jupyter notebook or script redoing exactly that analysis. Those notebooks reproduce the website's numbers exactly, and CI checks that on every change.
 
 The [student labs](labs/) go further: loading and filtering the data, fitting T1 and resonator Q, and building qubit spectra in scqubits.
 
@@ -163,7 +163,7 @@ Nothing reaches the database without a pull request that a person approves.
 
 ## How to help
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md) describes four ways to help, taking from one minute to an afternoon. The quickest is to **[suggest a paper](https://mvwf.github.io/MARQUIS_Q_VAULT/#/suggest)**. Every Monday a bot also posts a digest of new arXiv papers that may hold coherence data, and each can be suggested with one click. To fix or add a number, open the paper on the website, edit its record, and press **Send for review**.
+[`CONTRIBUTING.md`](CONTRIBUTING.md) describes four ways to help, taking from one minute to an afternoon. The quickest is to **[suggest a paper](https://mvwf.github.io/CoherenceVault/#/suggest)**. Every Monday a bot also posts a digest of new arXiv papers that may hold coherence data, and each can be suggested with one click. To fix or add a number, open the paper on the website, edit its record, and press **Send for review**.
 
 ## Where things are
 

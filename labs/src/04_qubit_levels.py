@@ -185,6 +185,6 @@ plt.tight_layout()
 # %% [markdown]
 # ## Going further
 #
-# The [Coherence Vault website](https://mvwf.github.io/MARQUIS_Q_VAULT/#/levels) has an interactive version of Parts A to C
+# The [Coherence Vault website](https://mvwf.github.io/CoherenceVault/#/levels) has an interactive version of Parts A to C
 # that runs in the browser. It solves the same Hamiltonians and is tested against scqubits. Try loading other devices
 # there, then come back and check a surprising one here.

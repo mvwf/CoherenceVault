@@ -62,7 +62,7 @@ def export() -> dict:
         "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "commit": git("rev-parse", "--short", "HEAD"),
         "branch": git("rev-parse", "--abbrev-ref", "HEAD"),
-        "repo": repo or "mvwf/MARQUIS_Q_VAULT",
+        "repo": repo or "mvwf/CoherenceVault",
         "files": files,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

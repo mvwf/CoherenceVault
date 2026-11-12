@@ -48,7 +48,7 @@ KINDS = ["vor", "vor_supplement", "aam", "arxiv", "arxiv_supplement", "other"]
 ARXIV_STAMP = re.compile(r"arXiv:(\d{4}\.\d{4,5})(v\d+)")
 DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s\"<>]+)", re.I)
 SUPP_RE = re.compile(r"supplementary|supplemental|supporting information|supplement\b", re.I)
-UA = "Coherence Vault library tool (https://github.com/mvwf/MARQUIS_Q_VAULT)"
+UA = "Coherence Vault library tool (https://github.com/mvwf/CoherenceVault)"
 
 
 def norm_doi(d: str) -> str:

@@ -180,7 +180,7 @@ def pr_link(branch: str, title: str, body: str = "") -> str:
     """
     import os
     import urllib.parse
-    repo = os.environ.get("GITHUB_REPOSITORY", "mvwf/MARQUIS_Q_VAULT")
+    repo = os.environ.get("GITHUB_REPOSITORY", "mvwf/CoherenceVault")
     base = f"https://github.com/{repo}/compare/main...{urllib.parse.quote(branch)}?"
     url = base + urllib.parse.urlencode({"expand": "1", "title": title, "body": body})
     return url if len(url) <= 7500 else base + urllib.parse.urlencode({"expand": "1", "title": title})

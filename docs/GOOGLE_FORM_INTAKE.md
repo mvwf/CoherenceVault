@@ -55,13 +55,13 @@ A brake of 25 issues per day limits spam. Submissions past that limit wait in th
 ## Setup (about ten minutes, once)
 
 1. **Token.** On GitHub go to Settings → Developer settings → Fine-grained tokens and generate a new token.
-   - Repository access: only `mvwf/MARQUIS_Q_VAULT`.
+   - Repository access: only `mvwf/CoherenceVault`.
    - Permissions: Issues "Read and write". Nothing else.
    - Expiry: at most one year. Put the renewal date in the lab calendar, because once the token expires the form stops opening issues. Submissions are not lost, since they stay in the sheet with an HTTP 401 result.
 2. **Script.** At script.google.com create a new project named "Coherence Vault form intake" and paste in `scripts/google_form/Code.gs`.
 3. **Secret.** In Project Settings → Script properties, add `GITHUB_TOKEN` with the token as its value.
 4. **Build.** Run `setup()` and accept the permission prompts (Forms, Sheets, external requests). The log prints three links: the form to share, the form editor and the response sheet.
-5. **Labels.** The `paper-suggestion` and `via-form` labels must exist. The first manual run of `watch-arxiv` creates `paper-suggestion`. Create `via-form` once with `gh label create via-form -R mvwf/MARQUIS_Q_VAULT`.
+5. **Labels.** The `paper-suggestion` and `via-form` labels must exist. The first manual run of `watch-arxiv` creates `paper-suggestion`. Create `via-form` once with `gh label create via-form -R mvwf/CoherenceVault`.
 6. **Test.** Submit the form once with a known DOI. Check the issue, the intake batch pull request and the `issues` tab of the sheet.
 
 The form is owned by whoever runs `setup()`. Therefore run it from an account that will outlive any one student, such as the PI's account or a lab account.

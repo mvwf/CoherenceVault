@@ -112,7 +112,7 @@ source, and to the place in that source where it appears.**
 
 ## 9. Repository, redundancy and handoff
 
-The canonical copy is the git repository `github.com/mvwf/MARQUIS_Q_VAULT`. Git gives redundancy because
+The canonical copy is the git repository `github.com/mvwf/CoherenceVault`. Git gives redundancy because
 every clone is a full copy with history. The plan is three copies with different jobs: the GitHub remote
 (canonical), the lab-server clone where Claude Code works, and DOI-archived releases (Zenodo GitHub
 integration or Dartmouth eCommons) for long-term preservation. A nightly `git bundle` can also be

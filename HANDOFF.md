@@ -134,11 +134,11 @@ pages, plus a `qv_publication_hint` where a journal was suspected but not confir
 
 ```bash
 # 1. Get the repo (the GitHub repo already exists and may contain an initial README)
-git clone https://github.com/mvwf/MARQUIS_Q_VAULT.git ~/MARQUIS_Q_VAULT
-cd ~/MARQUIS_Q_VAULT
+git clone https://github.com/mvwf/CoherenceVault.git ~/CoherenceVault
+cd ~/CoherenceVault
 git switch -c seed/initial-49
 # copy every file from this handoff folder into the clone (keep hidden folders .github and .claude)
-rsync -a --exclude '.DS_Store' "/path/to/handoff/MARQUIS_Q_VAULT/" ./
+rsync -a --exclude '.DS_Store' "/path/to/handoff/CoherenceVault/" ./
 
 # 2. Environment
 python3 -m venv .venv && source .venv/bin/activate

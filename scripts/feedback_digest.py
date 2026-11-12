@@ -22,8 +22,8 @@ import argparse, datetime as dt, json, os, re, shutil, subprocess, sys, urllib.r
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = os.environ.get("GITHUB_REPOSITORY", "mvwf/MARQUIS_Q_VAULT")
-SITE = "https://mvwf.github.io/MARQUIS_Q_VAULT/"
+REPO = os.environ.get("GITHUB_REPOSITORY", "mvwf/CoherenceVault")
+SITE = "https://mvwf.github.io/CoherenceVault/"
 
 RULES = {
     # A page people mark "not useful": at least 40 % No, given at least 5 votes.

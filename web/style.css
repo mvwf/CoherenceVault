@@ -1151,3 +1151,23 @@ svg.schematic .sl.dip { fill: #e0a72e; font-size: 11px; }
 .oa-badge { color: var(--muted); }
 .oa-badge.open { color: var(--text); }
 .oa-badge.open::before { content: "\25CF  "; color: var(--series-3, #2ca02c); }
+
+/* Timeline (#/timeline) and Test yourself (#/quiz), learn.js */
+.tl-list { list-style: none; padding: 0; margin: 8px 0 24px; }
+.tl-item { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.tl-year { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tl-body p { margin: 2px 0; }
+.tl-what { overflow-wrap: anywhere; }
+.qz-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 8px 0 16px; }
+.qz-score { margin: 0; }
+.qz-card { margin: 14px 0; border-left: 4px solid var(--accent); }
+.qz-card h3.qz-q { font-family: inherit; font-size: 1.02rem; line-height: 1.45; letter-spacing: normal; text-transform: none; text-shadow: none; color: var(--text); margin: 0 0 4px; font-weight: 500; }
+.qz-n { font-weight: 700; color: var(--accent); }
+.qz-choices { margin: 8px 0 4px; }
+.qz-choices button.chip { cursor: pointer; }
+.qz-choices button.chip:disabled { cursor: default; opacity: .7; }
+.qz-choices button.chip[aria-pressed="true"] { background: var(--surface); color: var(--text); }
+.qz-choices button.chip.qz-right { opacity: 1; border-color: var(--ok-border); box-shadow: inset 0 0 0 1px var(--ok-border); }
+.qz-choices button.chip.qz-wrong { opacity: 1; border-color: var(--err-border); text-decoration: line-through; }
+.qz-from { margin-top: 6px; }
+@media (max-width: 480px) { .tl-item { grid-template-columns: 44px 1fr; gap: 8px; } }

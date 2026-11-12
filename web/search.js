@@ -21,6 +21,8 @@ const SEARCH_PAGES = [
   ["setups", "Setups", "Cryostat wiring of every paper, drawn the same way", "fridge wiring cryostat attenuation"],
   ["levels", "Levels", "Transmon and fluxonium energy levels from EJ, EC and EL", "scqubits spectrum anharmonicity charge dispersion"],
   ["physics", "Physics of the data", "Loss tangent, dephasing, Purcell, TLS saturation, fluctuations and progress, with predict-first questions", "physics lifetime relaxation decoherence what limits T1 coherence loss tangent quality factor T2 2T1 dephasing Tphi purcell readout TLS two-level systems photon number fluctuations doubling pattern correlation"],
+  ["timeline", "Timeline of coherence records", "Which papers set each T1, T2, resonator Qi and cavity record, and what they changed", "timeline history milestones record progress over time best T1 ever first millisecond transmon fluxonium cavity resonator Qi"],
+  ["quiz", "Test yourself", "Questions built from stored values: Q from T1, pure dephasing, loss tangent, within-paper effects", "quiz test yourself questions practice exercise homework class students check understanding"],
   ["about", "About Q-Vault", "Why it exists, license, how to cite, NSF support", "about license cite citation nsf funding open source mit cc by"],
   ["feedback", "Feedback", "Send comments, ideas or private feedback", "feedback contact email comment idea help"],
   ["privacy", "Privacy", "What the anonymous usage counts contain, and how to opt out", "privacy usage counts tracking opt out cookies data collection"],

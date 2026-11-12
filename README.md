@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/images/logo.svg" alt="Q-Vault logo: a Q whose tail crosses its loop and forms a V" width="96">
+<img src="docs/images/logo.svg" alt="Coherence Vault logo: a C crossed by the stroke of a V" width="96">
 
-# MARQUIS Q-Vault
+# MARQUIS Coherence Vault
 
 **Coherence data for superconducting qubits and resonators, with the source of every number.**
 
-### [Open the Q-Vault website →](https://mvwf.github.io/MARQUIS_Q_VAULT/)
+### [Open the Coherence Vault website →](https://mvwf.github.io/MARQUIS_Q_VAULT/)
 
 No install and no login. The site is rebuilt from `main` after every merge.
 
@@ -19,21 +19,21 @@ No install and no login. The site is rebuilt from `main` after every merge.
 [SQL](https://mvwf.github.io/MARQUIS_Q_VAULT/#/sql) ·
 [Suggest a paper](https://mvwf.github.io/MARQUIS_Q_VAULT/#/suggest)
 
-<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/"><img src="docs/images/home.webp" alt="The Q-Vault home page: the best qubit T1 of each paper plotted against year, coloured by base metal, with the citation graph below" width="900"></a>
+<a href="https://mvwf.github.io/MARQUIS_Q_VAULT/"><img src="docs/images/home.webp" alt="The Coherence Vault home page: the best qubit T1 of each paper plotted against year, coloured by base metal, with the citation graph below" width="900"></a>
 
 </div>
 
 ---
 
-Q-Vault collects T1, T2, quality factors and loss tangents from the superconducting-qubit literature. Each number comes with how the device was made, how it was measured, and **the exact page, table or figure it came from**. That context is what lets results from different labs, materials and years be compared fairly, and lets anyone check a number against its source.
+Coherence Vault collects T1, T2, quality factors and loss tangents from the superconducting-qubit literature. Each number comes with how the device was made, how it was measured, and **the exact page, table or figure it came from**. That context is what lets results from different labs, materials and years be compared fairly, and lets anyone check a number against its source.
 
-**Why it exists.** Q-Vault's goal is to encourage open-source, transparent scientific research. Every number names the paper version, table or figure it came from; every record, script and page of the website is in this repository; and the code and data are free to reuse (see [License](#license)). Anyone can check a value, reuse it, or propose a correction.
+**Why it exists.** Coherence Vault's goal is to encourage open-source, transparent scientific research. Every number names the paper version, table or figure it came from; every record, script and page of the website is in this repository; and the code and data are free to reuse (see [License](#license)). Anyone can check a value, reuse it, or propose a correction.
 
-Q-Vault is part of the NSF **MARQUIS** Quantum Leap Challenge Institute (Manufacturable and Resilient Superconducting Quantum Information Systems, [NSF award 2553633](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2553633)), and is developed at Dartmouth. This is the Year-1 version, built from published papers. Data from MARQUIS testbeds and groups will enter the same way later.
+Coherence Vault is part of the NSF **MARQUIS** Quantum Leap Challenge Institute (Manufacturable and Resilient Superconducting Quantum Information Systems, [NSF award 2553633](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2553633)), and is developed at Dartmouth. This is the Year-1 version, built from published papers. Data from MARQUIS testbeds and groups will enter the same way later.
 
 ### Feedback
 
-Comments, ideas, problems: **[send feedback](https://mvwf.github.io/MARQUIS_Q_VAULT/#/feedback)** ([open a feedback issue](https://github.com/mvwf/MARQUIS_Q_VAULT/issues/new?template=feedback.yml), or email [mattias.w.fitzpatrick@dartmouth.edu](mailto:mattias.w.fitzpatrick@dartmouth.edu?subject=Q-Vault%20feedback) for private feedback). A wrong number: [report it](https://mvwf.github.io/MARQUIS_Q_VAULT/#/report). A missing paper: [suggest it](https://mvwf.github.io/MARQUIS_Q_VAULT/#/suggest).
+Comments, ideas, problems: **[send feedback](https://mvwf.github.io/MARQUIS_Q_VAULT/#/feedback)** ([open a feedback issue](https://github.com/mvwf/MARQUIS_Q_VAULT/issues/new?template=feedback.yml), or email [mattias.w.fitzpatrick@dartmouth.edu](mailto:mattias.w.fitzpatrick@dartmouth.edu?subject=Coherence Vault%20feedback) for private feedback). A wrong number: [report it](https://mvwf.github.io/MARQUIS_Q_VAULT/#/report). A missing paper: [suggest it](https://mvwf.github.io/MARQUIS_Q_VAULT/#/suggest).
 
 ## What is in it
 
@@ -121,7 +121,7 @@ Every table is published as a plain CSV file, so pandas can read it straight fro
 import pandas as pd
 
 BASE = "https://mvwf.github.io/MARQUIS_Q_VAULT/data/csv/"
-m = pd.read_csv(BASE + "qvault_measurements.csv", dtype=str, keep_default_na=False)
+m = pd.read_csv(BASE + "cvault_measurements.csv", dtype=str, keep_default_na=False)
 m = m[m.status == "current"]
 m[(m.quantity == "T1") & (m.type == "transmon")][["citekey", "base_metal", "value", "unit", "statistic", "data_location"]]
 ```
@@ -135,11 +135,11 @@ The [student labs](labs/) go further: loading and filtering the data, fitting T1
 Each number carries four labels that answer this.
 
 - **Tier** says how it was read: A means raw data from the authors, B the full text, C a value digitized from a figure, D the abstract only.
-- **Source version** says which version of the paper it came from: the published journal version (`VoR`) or a specific arXiv version such as `arXiv:2003.00024v2`. Numbers sometimes change between versions, and Q-Vault keeps both.
+- **Source version** says which version of the paper it came from: the published journal version (`VoR`) or a specific arXiv version such as `arXiv:2003.00024v2`. Numbers sometimes change between versions, and Coherence Vault keeps both.
 - **Data location** says where in that version it appears, for example "Table I" or "Fig. 3(b)".
 - **Human verified** says whether a person has checked it against the source. Today this is false everywhere.
 
-Numbers are never overwritten. When a later version of a paper changes a value, the old one is marked superseded and the change is logged in [`logs/version_log.csv`](logs/version_log.csv). Q-Vault stores numbers and where they are, never the text of a paper.
+Numbers are never overwritten. When a later version of a paper changes a value, the old one is marked superseded and the change is logged in [`logs/version_log.csv`](logs/version_log.csv). Coherence Vault stores numbers and where they are, never the text of a paper.
 
 > **Use unverified and tier D values as leads, not as inputs to quantitative fits.**
 
@@ -184,10 +184,10 @@ Nothing reaches the database without a pull request that a person approves.
 ## License
 
 - **Code** (scripts, website, notebooks): [MIT](LICENSE).
-- **Data and documentation** (the records in `data/`, the generated tables, `bib/`, `logs/`, `schema/`, `docs/`): [CC BY 4.0](LICENSE-DATA.md). Reuse them freely with attribution to Q-Vault, and cite the original paper of each value you use.
-- How to cite Q-Vault: [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it).
+- **Data and documentation** (the records in `data/`, the generated tables, `bib/`, `logs/`, `schema/`, `docs/`): [CC BY 4.0](LICENSE-DATA.md). Reuse them freely with attribution to Coherence Vault, and cite the original paper of each value you use.
+- How to cite Coherence Vault: [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it).
 
-Q-Vault stores facts read from papers (numbers, process steps and where they appear), never the papers themselves or text copied from them.
+Coherence Vault stores facts read from papers (numbers, process steps and where they appear), never the papers themselves or text copied from them.
 
 ## Acknowledgement
 
@@ -207,7 +207,7 @@ python scripts/validate.py     # schema, vocabulary, bibliography and physics ch
 python scripts/build.py        # data/build/*.csv, the SQLite database and the website's data
 python scripts/vor_queue.py    # logs/vor_queue.csv, the to-do list
 python scripts/sync_bib.py     # needs internet: checks citations against doi.org and arXiv
-python scripts/citations.py    # needs internet: which Q-Vault papers cite each other (OpenAlex, Semantic Scholar), then build.py
+python scripts/citations.py    # needs internet: which Coherence Vault papers cite each other (OpenAlex, Semantic Scholar), then build.py
 ```
 
 Work on a branch, run the three offline checks, commit the regenerated `data/build/*.csv` and open a pull request. The rules are in [`CLAUDE.md`](CLAUDE.md).
@@ -239,7 +239,7 @@ ORDER BY value_si DESC;
 ### Add papers from a Zotero library
 
 ```bash
-export QVAULT_ZOTERO_BIB=/path/to/zotero_export.bib
+export CVAULT_ZOTERO_BIB=/path/to/zotero_export.bib
 python scripts/import_zotero.py triage      # then mark include = y / n in logs/zotero_candidates.csv
 python scripts/import_zotero.py import
 python scripts/sync_bib.py --bib bib/candidates.bib

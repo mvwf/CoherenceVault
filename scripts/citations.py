@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Find which Q-Vault papers cite which, from open citation indexes, and write data/citations/edges.csv.
+"""Find which Coherence Vault papers cite which, from open citation indexes, and write data/citations/edges.csv.
 
 For every entry in the bibliography this looks up the paper's reference list by its DOI and its arXiv ID in
 OpenAlex (open, CC0 metadata) and, as a second source for preprints that OpenAlex lists without references, in the
-Semantic Scholar Graph API. An edge citing -> cited is kept only when both papers are in Q-Vault. Each edge records
+Semantic Scholar Graph API. An edge citing -> cited is kept only when both papers are in Coherence Vault. Each edge records
 which index reported it (openalex, semanticscholar or both), so a reviewer can see how solid it is.
 
-    python scripts/citations.py                      # bib/qvault.bib, writes data/citations/edges.csv
+    python scripts/citations.py                      # bib/cvault.bib, writes data/citations/edges.csv
     python scripts/citations.py --bib a.bib --bib b.bib   # several bibliographies (union of their entries)
     python scripts/citations.py --offline            # rebuild edges from the cached API answers only
 
 The raw API answers are cached in data/citations/cache/ (one JSON file per index), so a rerun only asks about new
 papers and the edges can be rebuilt without the network. No contact details are sent with the requests.
 It also writes data/citations/counts.csv, each paper's total citation count in OpenAlex and in Semantic Scholar (with
-the date, because counts grow). build.py turns both into data/build/qvault_citations.csv and qvault_citation_counts.csv.
+the date, because counts grow). build.py turns both into data/build/cvault_citations.csv and cvault_citation_counts.csv.
 """
 from __future__ import annotations
 
@@ -202,7 +202,7 @@ def main():
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--no-s2", action="store_true", help="skip Semantic Scholar")
     o = ap.parse_args()
-    bib = read_bib(o.bib or [ROOT / "bib" / "qvault.bib"])
+    bib = read_bib(o.bib or [ROOT / "bib" / "cvault.bib"])
     (OUT / "cache").mkdir(parents=True, exist_ok=True)
     oa_p, s2_p = OUT / "cache" / "openalex.json", OUT / "cache" / "semanticscholar.json"
     oa = json.loads(oa_p.read_text()) if oa_p.exists() else {}
@@ -244,7 +244,7 @@ def main():
         w.writerows(sorted(({"reference_count": "", **r} for r in old_counts.values()), key=lambda r: r["citekey"]))
     cov = sum(1 for k, b in bib.items() if any((oa.get(d) or {}).get("refs") for d in (b["doi"], f"10.48550/arxiv.{b['arxiv']}")) or
               ((s2.get(f"ARXIV:{b['arxiv']}") if b["arxiv"] else s2.get(f"DOI:{b['doi']}")) or {}).get("refs"))
-    print(f"{len(bib)} papers, {cov} with a reference list, {len(found)} citation links inside Q-Vault -> {ep.relative_to(ROOT)}")
+    print(f"{len(bib)} papers, {cov} with a reference list, {len(found)} citation links inside Coherence Vault -> {ep.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

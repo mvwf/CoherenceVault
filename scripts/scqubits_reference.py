@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Reference spectra from scqubits for the website's qubit levels solver (web/levels-engine.js).
 
-    pip install scqubits            # not needed for anything else in Q-Vault
+    pip install scqubits            # not needed for anything else in Coherence Vault
     python scripts/scqubits_reference.py
 
 The website cannot run scqubits (it needs QuTiP, which the in-browser Python does not have), so it solves the same
 Hamiltonians itself. This script writes web/tests/levels_reference.json with the lowest energies scqubits gives for a
-grid of transmon and fluxonium parameters, including the fluxonium parameters stored in Q-Vault, and
+grid of transmon and fluxonium parameters, including the fluxonium parameters stored in Coherence Vault, and
 web/tests/levels.test.js checks the website's solver against them. Run it again whenever levels-engine.js changes.
 The reference values are model outputs for testing, never stored as data.
 """
@@ -35,7 +35,7 @@ def main() -> int:
                 q = scq.Transmon(EJ=ratio * ec, EC=ec, ng=ng, ncut=30)
                 cases.append({"kind": "transmon", "EJ": ratio * ec, "EC": ec, "ng": ng,
                               "evals": [float(x) for x in q.eigenvals(evals_count=6)]})
-    # Fluxonium: generic values and the fits stored in Q-Vault (nguyen2018high, ding2023high, somoroff2021millisecond).
+    # Fluxonium: generic values and the fits stored in Coherence Vault (nguyen2018high, ding2023high, somoroff2021millisecond).
     flux_sets = [(8.9, 2.5, 0.5, "generic"), (3.0, 0.84, 1.0, "nguyen2018high A"), (4.86, 0.84, 1.14, "nguyen2018high B"),
                  (1.65, 1.14, 0.19, "nguyen2018high G"), (6.27, 1.41, 0.80, "ding2023high A F1"),
                  (5.57, 1.08, 0.64, "somoroff2021millisecond")]

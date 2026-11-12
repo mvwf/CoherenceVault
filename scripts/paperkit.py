@@ -2,7 +2,7 @@
 """Token-lean reading of a paper PDF for intake workers.
 
 Reading a whole paper as text costs 30k-60k tokens and every rendered page image costs more. Most of that is
-prose a record never uses. This tool prints only what a Q-Vault record is built from, each line tagged with its
+prose a record never uses. This tool prints only what a Coherence Vault record is built from, each line tagged with its
 page, so a worker opens the full text or a page image only to confirm something specific.
 
   paperkit.py fetch 2409.04967 [--dir DIR]       newest arXiv PDF into DIR (cached), prints path and SHA-256

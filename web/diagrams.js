@@ -1,4 +1,4 @@
-// Q-Vault website, drawn diagrams: the cryostat wiring of a setup, a sketch of a qubit design and a sketch of a
+// Coherence Vault website, drawn diagrams: the cryostat wiring of a setup, a sketch of a qubit design and a sketch of a
 // junction style. Everything is drawn from the record's fields, nothing is copied from a paper. Sketches are not to
 // scale, and a field the record does not have is drawn as a dashed placeholder, never guessed. Hovering, tapping or
 // tabbing to a part of a diagram explains what it is, with the model or part number the paper gives.

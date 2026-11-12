@@ -1,4 +1,4 @@
-// Q-Vault website, #/physics: the physics behind the stored numbers. Each section pairs a short explanation and a
+// Coherence Vault website, #/physics: the physics behind the stored numbers. Each section pairs a short explanation and a
 // model the reader can drive (physics-engine.js, tested by web/tests/physics.test.js) with the stored data, asks the
 // reader to predict what the data show before revealing it, and ends with a pattern computed from the data. Every
 // model curve and every derived number on this page is computed in the browser and labelled as such. Nothing is stored.
@@ -165,7 +165,7 @@ function phLoss(by) {
       "1/Q = Σ pᵢ tan δᵢ. A surface oxide with tan δ ~ 10⁻³ holding 0.1 % of the energy costs as much as a bulk with tan δ ~ 10⁻⁶ holding all of it. So if every qubit had the same effective loss, ",
       "T1 would fall as 1/f: the dots would follow one of the sloping lines. Move the line to see how much of the data a single loss tangent explains, ",
       "and switch the axis to Q to take the frequency out."),
-    phPredict("loss", "What is the median quality factor Q = 2πf01·T1 of the qubits in Q-Vault?",
+    phPredict("loss", "What is the median quality factor Q = 2πf01·T1 of the qubits in Coherence Vault?",
       ["below 10⁵", "10⁵ to 10⁶", "10⁶ to 10⁷", "above 10⁷"], P.bucketOf(medQ, buckets),
       () => `The median is ${phSci(medQ)} over ${qs.length} qubits, an effective loss tangent of ${phSci(1 / medQ)}. This 1/Q lumps every loss channel together: dielectric loss at surfaces and interfaces, which is likely the largest for most transmons (the bulk substrates are far better than this number, a few 10⁻⁸ for sapphire and around 10⁻⁷ for high-resistivity silicon at low power, so the loss sits in thin surfaces and interfaces that hold a small part of the field), but also Purcell decay, quasiparticles and radiation.`,
       h("div", {}, controls, chartBox, stats,
@@ -372,7 +372,7 @@ function phTLS() {
       xlabel: "temperature (mK)", ylabel: `internal Q at n = ${phN(st.nfix, 3)} (model)`, logx: true, logy: true, height: 320, ydomain: [yl, yh], selectHint: false,
         readout: T => `model Qi ${phSci(P.tlsQi(st.nfix, { ...m, T_mK: T }))}, tanh(hf/2kT) = ${phN(P.tlsThermal(st.f, T), 3)}` }),
       phNote(`Only the thermal factor tanh(hf / 2kB T) changes along this curve: cold TLS sit in their ground state and absorb, warm ones are as likely to emit as to absorb, so their loss fades once kB T passes h f (${phN(Tf, 3)} mK at ${phN(st.f, 4)} GHz). ` +
-        "Therefore Qi can only rise with temperature in this model. Real resonators turn over above a few hundred mK, because thermal quasiparticles in the superconductor add a loss that grows as exp(−Δ/kB T), which this model leaves out. No stored sweep is drawn here: the points in Q-Vault are against photon number, each at one stored temperature."));
+        "Therefore Qi can only rise with temperature in this model. Real resonators turn over above a few hundred mK, because thermal quasiparticles in the superconductor add a loss that grows as exp(−Δ/kB T), which this model leaves out. No stored sweep is drawn here: the points in Coherence Vault are against photon number, each at one stored temperature."));
       return;
     }
     const lo = Math.min(1e-3, ...ns) / 3, hi = Math.max(1e7, ...ns) * 3;
@@ -549,7 +549,7 @@ function phProgress(by) {
         points: [{ x: Math.max(yMin, st.from), y: d.at(Math.max(yMin, st.from)) }, { x: yMax, y: d.at(yMax) }] }] : [])],
     xlabel: "publication year", ylabel: "best qubit T1 in the paper (µs)", logy: true, height: 340, xdomain: [yMin - 0.5, yMax + 0.5], ydomain: ydom,
       readout: (yr, t1) => (d ? `fit gives ${phN(d.at(yr), 3)} µs in ${Math.round(yr)}` : "") }),
-    phNote(`One dot per paper: the largest T1 it reports for a ${st.types === "transmon" ? "transmon" : "qubit of any type"}, as stored. ${st.types === "transmon" ? "Switch to every type to add fluxonium and other qubits: at a lower frequency the same loss gives a longer T1 = Q/2πf, so they lead the record for a different reason than materials." : "Fluxonium qubits sit at much lower frequencies, where the same loss gives a longer T1 = Q/2πf, so their records are not a like-for-like gain over transmons."} Drag the year back to stand in the past: the fit only sees papers up to then, and its dashed forecast runs on to today, so you can check it against what came later. Papers in Q-Vault are a curated set, so read the fit as a trend in this collection.`));
+    phNote(`One dot per paper: the largest T1 it reports for a ${st.types === "transmon" ? "transmon" : "qubit of any type"}, as stored. ${st.types === "transmon" ? "Switch to every type to add fluxonium and other qubits: at a lower frequency the same loss gives a longer T1 = Q/2πf, so they lead the record for a different reason than materials." : "Fluxonium qubits sit at much lower frequencies, where the same loss gives a longer T1 = Q/2πf, so their records are not a like-for-like gain over transmons."} Drag the year back to stand in the past: the fit only sees papers up to then, and its dashed forecast runs on to today, so you can check it against what came later. Papers in Coherence Vault are a curated set, so read the fit as a trend in this collection.`));
     const recNow = frAll.at(-1);
     stats.replaceChildren(phStats([fr.length ? [`${phN(fr.at(-1).y, 3)} µs`, `record up to ${st.until} (${sourceLabel(fr.at(-1).r.citekey)}, ${fr.at(-1).x})`] : null,
       d ? [`${phN(d.years, 2)} years`, `doubling time of the ${st.fitTo === "frontier" ? "record" : "per-paper best"}, ${st.from} to ${st.until}`] : null,
@@ -652,7 +652,7 @@ function phHunt(by, params) {
   const hiSl = phLinSlider("to year", yMin, yMax, 1, st.yHi, v => String(v), v => { st.yHi = Math.max(v, st.yLo); if (v < st.yLo) hiSl.set(st.yHi); draw(); });
   draw();
   box.append(
-    h("p", {}, "Pick any two quantities of the qubits in Q-Vault, stored or computed from stored values, and look for a pattern. ",
+    h("p", {}, "Pick any two quantities of the qubits in Coherence Vault, stored or computed from stored values, and look for a pattern. ",
       "The page reports the trend over all papers together and inside each paper, because a trend across labs can come from how each lab works rather than from the physics. ",
       (QV_TOUCH ? "Tap a dot for its paper, turn on each paper's own trend line, narrow the years, or use Zoom to look closer." : "Hover a dot to join it to the other qubits of its paper, turn on each paper's own trend line, narrow the years, or drag a box with Zoom on to look closer.")),
     h("div.chips", {}, h("span.muted", {}, "Ideas: "), IDEAS.map(([a, b, t]) => h("button.chip", { type: "button", onclick: () => { st.x = a; st.y = b; draw(); } }, t))),
@@ -673,7 +673,7 @@ route("physics", (main, _args, params) => {
   const parts = { loss: () => phLoss(by), dephasing: () => phDephasing(by), purcell: phPurcell, tls: phTLS, fluctuations: phFluct, progress: () => phProgress(by), hunt: () => phHunt(by, params) };
   main.append(
     h("h1", {}, "Physics of the data"),
-    h("p.lede", {}, "What sets the coherence of a superconducting qubit, shown with the numbers in Q-Vault. Each section explains one piece of physics, lets you drive its model, ",
+    h("p.lede", {}, "What sets the coherence of a superconducting qubit, shown with the numbers in Coherence Vault. Each section explains one piece of physics, lets you drive its model, ",
       "asks you to predict what the data show, then reveals the data and the pattern in it. Model curves and derived numbers are computed in your browser and are never stored."),
     ...PH_SECTIONS.map(([id, t]) => {
       try { return section(id, t, parts[id]()); } catch (err) { console.error(err); return section(id, t, h("div.notice.error", {}, "This section failed to draw: ", String(err))); }

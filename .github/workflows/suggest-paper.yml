@@ -32,7 +32,7 @@ jobs:
       RECHECK: >-
         ${{ ((github.event.action == 'edited' && github.event.changes.body) || github.event.action == 'reopened')
             && github.event.issue.number || '' }}
-      QVAULT_MAILTO: ${{ vars.QVAULT_MAILTO }}
+      CVAULT_MAILTO: ${{ vars.CVAULT_MAILTO || vars.QVAULT_MAILTO }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4

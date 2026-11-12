@@ -1,6 +1,6 @@
 ---
 name: curate
-description: Add or update one paper in Q-Vault from a DOI, arXiv ID or citekey. Extracts coherence data with provenance, writes the YAML record and BibTeX entry, validates, and prepares a pull request.
+description: Add or update one paper in Coherence Vault from a DOI, arXiv ID or citekey. Extracts coherence data with provenance, writes the YAML record and BibTeX entry, validates, and prepares a pull request.
 ---
 
 # /curate <doi | arXiv ID | citekey>
@@ -14,9 +14,9 @@ batch), in which every number can be traced to a location in a specific version 
   `logs/vor_queue.csv` tasks for that key.
 * If the citekey is in `bib/candidates.bib` (task `new_source`), this is a new record. Resolve any
   `qv_arxiv_candidate` first, confirm the earliest public version, and rename the provisional key if
-  its year is wrong. Then move the entry into `bib/qvault.bib`, adding `qv_extracted_from`,
+  its year is wrong. Then move the entry into `bib/cvault.bib`, adding `qv_extracted_from`,
   `qv_extracted_read`, `qv_tier`, `qv_vor_checked` and `qv_curated`, and keeping the other `qv_*` fields.
-* Otherwise, resolve the DOI or arXiv ID. Search `bib/qvault.bib` and `bib/candidates.bib` for the DOI
+* Otherwise, resolve the DOI or arXiv ID. Search `bib/cvault.bib` and `bib/candidates.bib` for the DOI
   and the `eprint` first so that you never create a duplicate. A preprint and its published version are
   one entry.
 * Choose the citekey with the rule in `CLAUDE.md` (earliest public version year).
@@ -95,7 +95,7 @@ After the headline values, go through every table and figure in the paper and th
 * More than 200 points go in `data/series/<citekey>/<series id>.csv` with `points_file`.
 
 Never store a value derived from a series (for example a median you computed) as a measurement.
-`build.py` writes those to `qvault_series_summary.csv`.
+`build.py` writes those to `cvault_series_summary.csv`.
 
 ## 5. If the record already exists
 

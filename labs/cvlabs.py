@@ -1,4 +1,4 @@
-"""Helpers for the Q-Vault student labs.
+"""Helpers for the Coherence Vault student labs.
 
 Two kinds of helpers live here.
 
@@ -6,8 +6,8 @@ Two kinds of helpers live here.
   DataFrames with the same columns as the CSV files, so anything you learn here also works on the CSVs
   directly.
 * Simulators produce SYNTHETIC measurement data (T1 decays, Ramsey fringes, resonator S21 sweeps) with
-  realistic noise. Q-Vault does not yet hold raw traces, so the labs seed the simulators with real
-  Q-Vault values and ask you to recover them. Synthetic data is for practice only and never enters the
+  realistic noise. Coherence Vault does not yet hold raw traces, so the labs seed the simulators with real
+  Coherence Vault values and ask you to recover them. Synthetic data is for practice only and never enters the
   database.
 
 The fitting itself is left to you in the notebooks.
@@ -24,11 +24,11 @@ import pandas as pd
 # ---------------------------------------------------------------- loading the database
 
 def repo_root() -> Path:
-    """Return the Q-Vault checkout that contains this file."""
+    """Return the Coherence Vault checkout that contains this file."""
     for parent in Path(__file__).resolve().parents:
-        if (parent / "data" / "build" / "qvault_measurements.csv").exists():
+        if (parent / "data" / "build" / "cvault_measurements.csv").exists():
             return parent
-    raise FileNotFoundError("Could not find data/build/ above labs/. Run the labs from a Q-Vault clone.")
+    raise FileNotFoundError("Could not find data/build/ above labs/. Run the labs from a Coherence Vault clone.")
 
 
 def _build_dir() -> Path:
@@ -40,7 +40,7 @@ def load_measurements(current_only: bool = True) -> pd.DataFrame:
 
     `current_only` drops values that a later version of the paper superseded.
     """
-    df = pd.read_csv(_build_dir() / "qvault_measurements.csv")
+    df = pd.read_csv(_build_dir() / "cvault_measurements.csv")
     if current_only:
         df = df[df["status"] == "current"].reset_index(drop=True)
     return df
@@ -49,7 +49,7 @@ def load_measurements(current_only: bool = True) -> pd.DataFrame:
 def load_series(citekey: str | None = None, series_id: str | None = None,
                 current_only: bool = True) -> pd.DataFrame:
     """One row per point of a per-device table or a curve (for example Qi vs photon number)."""
-    df = pd.read_csv(_build_dir() / "qvault_series_points.csv")
+    df = pd.read_csv(_build_dir() / "cvault_series_points.csv")
     if current_only:
         df = df[df["status"] == "current"]
     if citekey is not None:
@@ -65,22 +65,22 @@ def load_parameters() -> pd.DataFrame:
     Columns carry their unit in the name (f01_GHz, anharmonicity_MHz, EJ_GHz, EC_MHz, EL_GHz, EJ_EC_x, ...). Only
     values a paper printed are here, and the `sources` column says where each row's numbers are.
     """
-    return pd.read_csv(_build_dir() / "qvault_parameters.csv")
+    return pd.read_csv(_build_dir() / "cvault_parameters.csv")
 
 
 def load_sources() -> pd.DataFrame:
     """One row per paper, with its tier, version and whether a person has verified it."""
-    return pd.read_csv(_build_dir() / "qvault_sources.csv")
+    return pd.read_csv(_build_dir() / "cvault_sources.csv")
 
 
 def load_sub_devices() -> pd.DataFrame:
     """One row per chip, cooldown or table row that a paper reports separately."""
-    return pd.read_csv(_build_dir() / "qvault_sub_devices.csv")
+    return pd.read_csv(_build_dir() / "cvault_sub_devices.csv")
 
 
 def connect() -> sqlite3.Connection:
     """Open the SQLite build of the database (tables plus the views measurements_flat and series_points_flat)."""
-    path = _build_dir() / "qvault.sqlite"
+    path = _build_dir() / "cvault.sqlite"
     if not path.exists():
         raise FileNotFoundError(f"{path} is not built yet. From the repository root run: python scripts/build.py")
     con = sqlite3.connect(path)

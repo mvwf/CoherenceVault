@@ -1,4 +1,4 @@
-// Q-Vault website, links into Qublitz (https://mvwf.github.io/qublitz/), the lab's teaching site. A stored qubit,
+// Coherence Vault website, links into Qublitz (https://mvwf.github.io/qublitz/), the lab's teaching site. A stored qubit,
 // resonator or cryostat setup can be opened in the matching Qublitz lab with its own numbers loaded: the Resonator Lab
 // (f, Qi, Qc), the Virtual Qubit Lab (f01, T1, T2), the Readout Lab (chi, kappa, T1) and the Fridge Noise Explorer (the
 // attenuators of a drive line).
@@ -56,7 +56,7 @@ function qublitzSetupLink(citekey, w) {
   const lines = w.lines || [], ok = l => (l.parts || []).some(p => p.part === "attenuator" && Number(p.dB) > 0);   // a modelled line needs a stated dB
   const idx = ["input", "readout_input", "drive", "flux"].map(role => lines.findIndex(l => l.role === role && ok(l))).find(i => i >= 0);
   if (idx == null) return null;
-  // line is the 1-based line number, the `line` column of qvault_setup_parts.csv
+  // line is the 1-based line number, the `line` column of cvault_setup_parts.csv
   const q = new URLSearchParams({ qv: qbId(citekey, w.id), line: String(idx + 1) });
   return h("a.chip.qb-link", { href: `${QUBLITZ_BASE}fridge-noise.html?${q}`, target: "_blank", rel: "noopener",
     title: "Open this wiring in the Qublitz Fridge Noise Explorer and see the thermal photons it lets through",

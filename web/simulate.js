@@ -1,6 +1,6 @@
-// Q-Vault website, the Simulate page. It makes SYNTHETIC measurement traces from a stored T1, T2 or Q:
+// Coherence Vault website, the Simulate page. It makes SYNTHETIC measurement traces from a stored T1, T2 or Q:
 // a T1 decay, a Ramsey or echo trace, or a resonator's S21. Then it fits the trace and compares the fit
-// with the number it started from. The models are the ones in labs/qvlabs.py. Nothing made here is a
+// with the number it started from. The models are the ones in labs/cvlabs.py. Nothing made here is a
 // measurement, and every download says SYNTHETIC in its first line.
 "use strict";
 
@@ -26,7 +26,7 @@ function rngFrom(seed) {
   return { uni, normal, binomial };
 }
 
-// ------------------------------------------------------------------ the experiments (same models as labs/qvlabs.py)
+// ------------------------------------------------------------------ the experiments (same models as labs/cvlabs.py)
 
 const SIM = {
   readout(pE, fg, fe) { return fe * pE + (1 - fg) * (1 - pE); },
@@ -244,7 +244,7 @@ route("simulate", (main, _args, params) => {
   };
   main.append(
     h("h1", {}, "Simulate"),
-    h("p.lede", {}, "Make a synthetic measurement from a value in Q-Vault, then fit it the way a lab would. This page is for learning and for planning experiments. The traces are made up, from the stored number and a noise model."),
+    h("p.lede", {}, "Make a synthetic measurement from a value in Coherence Vault, then fit it the way a lab would. This page is for learning and for planning experiments. The traces are made up, from the stored number and a noise model."),
     h("div.sim-layout", {}, h("div.panel", {}, picker, form), out));
   drawForm();
   run();
@@ -261,13 +261,13 @@ function buildPicker(st) {
     h("optgroup", { label: `${sourceLabel(key)}  (${key})` }, list.map(([r, i]) =>
       h("option", { value: i }, `${r.device_id} ${r.quantity} = ${r.qualifier || ""}${fmt(r.value)} ${r.unit === "1" ? "" : r.unit}, ${r.statistic}`)))));
   return h("div", {},
-    h("label", {}, "Start from a value in Q-Vault", sel),
+    h("label", {}, "Start from a value in Coherence Vault", sel),
     st.src ? h("div.from", {}, h("span.muted", {}, "Started from "), h("a", { href: `#/paper/${encodeURIComponent(st.src)}` }, sourceLabel(st.src)), ` ${st.from}`,
       st.loc ? h("span.muted", {}, `, ${st.loc}`) : null, st.note ? h("div.small.muted", {}, st.note) : null) : null);
 }
 
 function synthBanner() {
-  return h("div.synthetic", { role: "note" }, h("b", {}, "SYNTHETIC"), " Made in your browser from the number above and a noise model. Not a measurement, and never stored in Q-Vault.");
+  return h("div.synthetic", { role: "note" }, h("b", {}, "SYNTHETIC"), " Made in your browser from the number above and a noise model. Not a measurement, and never stored in Coherence Vault.");
 }
 
 function runQubit(st) {
@@ -304,7 +304,7 @@ function runQubit(st) {
     h("p.small.muted", {}, `${n} delays from 0 to ${fmt(span)} us, ${o.shots} single shots each, pi pulse fidelity 0.99, readout fidelities ${o.fg} and ${o.fe}. `,
       st.kind === "ramsey" ? `Drive detuned by ${fmt(det)} MHz. ` : "", "Error bars are the shot noise at p = 1/2."),
     h("div.actions", {},
-      h("button", { onclick: () => download(`qvault_SYNTHETIC_${st.kind}_${st.src || "custom"}.csv`, synthCSV(st, ["delay_us", "p_excited"], t.map((x, i) => [x, y[i]]))) }, "Download the trace (CSV)"),
+      h("button", { onclick: () => download(`cvault_SYNTHETIC_${st.kind}_${st.src || "custom"}.csv`, synthCSV(st, ["delay_us", "p_excited"], t.map((x, i) => [x, y[i]]))) }, "Download the trace (CSV)"),
       h("a.button.secondary", { href: "https://github.com/" + QV.repo + "/tree/main/labs", target: "_blank", rel: "noopener" }, "Fit it yourself in the student labs")),
   ];
 }
@@ -346,7 +346,7 @@ function runS21(st) {
       })),
     h("p.small.muted", {}, `${n} frequencies across ±${fmt(half / 1e6)} MHz. Qc = ${fmt(Qc)}, impedance mismatch φ = ${phi} rad, line gain ${a} and phase ${alpha} rad, complex noise ${st.noise} of the baseline. No cable delay, which the student lab 3 adds and calibrates.`),
     h("div.actions", {},
-      h("button", { onclick: () => download(`qvault_SYNTHETIC_s21_${st.src || "custom"}.csv`, synthCSV(st, ["freq_Hz", "re_S21", "im_S21"], f.map((x, i) => [x, I[i], Q[i]]))) }, "Download the trace (CSV)"),
+      h("button", { onclick: () => download(`cvault_SYNTHETIC_s21_${st.src || "custom"}.csv`, synthCSV(st, ["freq_Hz", "re_S21", "im_S21"], f.map((x, i) => [x, I[i], Q[i]]))) }, "Download the trace (CSV)"),
       h("a.button.secondary", { href: "https://github.com/" + QV.repo + "/tree/main/labs", target: "_blank", rel: "noopener" }, "Fit it yourself in the student labs")),
   ];
 }
@@ -357,7 +357,7 @@ function stat(label, value, sub) {
 
 function synthCSV(st, cols, rows) {
   const head = [
-    "# SYNTHETIC DATA made by the Q-Vault website Simulate page. Not a measurement.",
+    "# SYNTHETIC DATA made by the Coherence Vault website Simulate page. Not a measurement.",
     `# experiment: ${SIM_KINDS[st.kind].title}; parameter: ${st.value}; seed: ${st.seed}`,
     st.src ? `# started from: ${st.src} ${st.from} (${st.loc})` : "# started from: a value typed in by hand",
     `# page: ${location.href}`,

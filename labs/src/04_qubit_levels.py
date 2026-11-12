@@ -5,29 +5,29 @@
 # fluxonium, a large inductor). Three energies set everything: the Josephson energy EJ, the charging energy
 # EC = e²/2C and, for a fluxonium, the inductive energy EL. In this lab you compute qubit spectra with
 # [scqubits](https://scqubits.readthedocs.io) (Groszkowski and Koch, [Quantum 5, 583 (2021)](https://doi.org/10.22331/q-2021-11-17-583)),
-# using the EJ, EC and EL that papers in Q-Vault state, and compare the model with the frequencies the same papers
+# using the EJ, EC and EL that papers in Coherence Vault state, and compare the model with the frequencies the same papers
 # measured.
 #
 # You will see why a transmon needs a large EJ/EC, what it pays for it in anharmonicity, and why a fluxonium at half
 # a flux quantum has a qubit frequency of a few hundred MHz.
 #
-# **Model values you compute here are analysis. Q-Vault stores only what a paper printed.**
+# **Model values you compute here are analysis. Coherence Vault stores only what a paper printed.**
 
 # %%
 import sys
 from pathlib import Path
 
 here = Path.cwd()
-sys.path.insert(0, str(here if (here / "qvlabs.py").exists() else here.parent))
+sys.path.insert(0, str(here if (here / "cvlabs.py").exists() else here.parent))
 
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import scqubits as scq
-import qvlabs as qv
+import cvlabs as cv
 
 scq.settings.PROGRESSBAR_DISABLED = True
-params = qv.load_parameters()
+params = cv.load_parameters()
 print(f"{len(params)} qubits and resonators in the parameter sheet, from {params.citekey.nunique()} papers")
 
 # %% [markdown]
@@ -103,7 +103,7 @@ plt.ylabel("charge dispersion of f01 (MHz)")
 
 # %% [markdown]
 # **Exercise B2.** The price of a large EJ/EC is a small anharmonicity, which limits how fast a gate can be without
-# leaking to level 2. Plot α/EC against EJ/EC, and add every transmon in Q-Vault that states α, EC and EJ/EC (or EJ).
+# leaking to level 2. Plot α/EC against EJ/EC, and add every transmon in Coherence Vault that states α, EC and EJ/EC (or EJ).
 # Many papers print |α|, so plot −|α|/EC for the data.
 
 # %%
@@ -118,7 +118,7 @@ tmons = params[params.type.isin(["transmon", "xmon", "merged_element_transmon"])
 tmons["ratio"] = tmons.EJ_EC_x.fillna(tmons.EJ_GHz / (tmons.EC_MHz / 1e3))
 plt.figure(figsize=(5, 3.4))
 plt.semilogx(ratios, alpha_over_ec, label="scqubits")
-plt.scatter(tmons.ratio, -tmons.anharmonicity_MHz.abs() / tmons.EC_MHz, c="C1", label="Q-Vault", zorder=3)
+plt.scatter(tmons.ratio, -tmons.anharmonicity_MHz.abs() / tmons.EC_MHz, c="C1", label="Coherence Vault", zorder=3)
 plt.xlabel("EJ / EC")
 plt.ylabel("α / EC")
 plt.legend()
@@ -128,7 +128,7 @@ print(tmons[["citekey", "device_id", "label", "ratio", "EC_MHz", "anharmonicity_
 # %% [markdown] answer
 # Deep in the transmon regime α/EC approaches −1 (slightly below it at finite EJ/EC), so a transmon with
 # EC = 250 MHz has |α| of about 250 to 300 MHz. Below EJ/EC of about 10 the bands bend with ng and the anharmonicity
-# is no longer set by EC alone. Three Q-Vault transmons qualify so far (burnett2019decoherence D1 and D2,
+# is no longer set by EC alone. Three Coherence Vault transmons qualify so far (burnett2019decoherence D1 and D2,
 # weides2011coherence), and all three sit close to the curve. Joshi et al. state EC but estimate it from |α|, so
 # their qubits would land at −1 by construction: read how a parameter was obtained before comparing it.
 
@@ -185,6 +185,6 @@ plt.tight_layout()
 # %% [markdown]
 # ## Going further
 #
-# The [Q-Vault website](https://mvwf.github.io/MARQUIS_Q_VAULT/#/levels) has an interactive version of Parts A to C
+# The [Coherence Vault website](https://mvwf.github.io/MARQUIS_Q_VAULT/#/levels) has an interactive version of Parts A to C
 # that runs in the browser. It solves the same Hamiltonians and is tested against scqubits. Try loading other devices
 # there, then come back and check a surprising one here.

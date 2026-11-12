@@ -200,7 +200,7 @@ def main():
     ap.add_argument("pdf"); ap.add_argument("page", type=int)
     ap.add_argument("--bbox"); ap.add_argument("--out")
     ap.add_argument("--lines", action="store_true", help="also output long stroked polylines (curves), downsampled")
-    ap.add_argument("--emit", help="write Q-Vault series files: 'S1=T1:us,S3=T2R:us' maps detected series to quantity:unit")
+    ap.add_argument("--emit", help="write Coherence Vault series files: 'S1=T1:us,S3=T2R:us' maps detected series to quantity:unit")
     ap.add_argument("--key", help="citekey, for --emit (files go to data/series/<key>/)")
     ap.add_argument("--fig", help="figure label for --emit, e.g. 'Fig. 5b'")
     ap.add_argument("--xvar", help="x variable and unit for --emit, e.g. freq:GHz (schema/vocab.yaml x_variables)")

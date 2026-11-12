@@ -1,5 +1,5 @@
-// Citations page (#/citations): which Q-Vault papers cite which, drawn as a graph, plus the most-cited list.
-// Links come from data/build/qvault_citations.csv (scripts/citations.py, from OpenAlex and Semantic Scholar).
+// Citations page (#/citations): which Coherence Vault papers cite which, drawn as a graph, plus the most-cited list.
+// Links come from data/build/cvault_citations.csv (scripts/citations.py, from OpenAlex and Semantic Scholar).
 "use strict";
 
 const CITE_PALETTE = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00", "#8C6BB1", "#B8A000"];
@@ -50,7 +50,7 @@ const citeRefsCell = key => citeRefs(key) == null ? h("span.muted", {}, "–") :
 
 const citeLink = key => h("a", { href: `#/paper/${encodeURIComponent(key)}` }, sourceLabel(key));
 
-// The block on each paper page: what this paper cites inside Q-Vault, and which Q-Vault papers cite it.
+// The block on each paper page: what this paper cites inside Coherence Vault, and which Coherence Vault papers cite it.
 function citeSection(key) {
   if (!(QV.citations || []).length) return [];
   const g = citeGraph();
@@ -59,7 +59,7 @@ function citeSection(key) {
   const v = g.nodes[i];
   const join = keys => keys.flatMap((k, n) => (n ? [", ", citeLink(k)] : [citeLink(k)]));
   const list = ids => {
-    if (!ids.length) return h("span.muted", {}, "none in Q-Vault");
+    if (!ids.length) return h("span.muted", {}, "none in Coherence Vault");
     const keys = ids.map(j => g.nodes[j].key).sort((a, b) => (QV.sourceMap[b]?.year || 0) - (QV.sourceMap[a]?.year || 0));
     if (keys.length <= 12) return h("span", {}, ...join(keys));
     return h("span", {}, ...join(keys.slice(0, 12)), " ",
@@ -67,19 +67,19 @@ function citeSection(key) {
   };
   const ego = citeEgoGraph(key);
   return [
-    h("h2", {}, "Citations within Q-Vault"),
+    h("h2", {}, "Citations within Coherence Vault"),
     ...(ego && (v.cites.length + v.citedBy.length) ? [h("div.cite-ego-wrap", {}, ego)] : []),
     h("dl.facts", {},
       fact("Cited by", h("span", {}, h("strong", {}, citeTotal(key) ? citeTotalCell(key) : "–"), " papers in total, ",
-        h("strong", {}, String(v.citedBy.length)), " of them in Q-Vault",
+        h("strong", {}, String(v.citedBy.length)), " of them in Coherence Vault",
         ...(citeTotal(key) ? [h("small.muted", {}, ` (larger of the OpenAlex and Semantic Scholar counts, read ${citeTotal(key).date})`)] : []))),
       fact("Cites", h("span", {}, h("strong", {}, citeRefsCell(key)), " papers in total, ",
-        h("strong", {}, String(v.cites.length)), " of them in Q-Vault",
+        h("strong", {}, String(v.cites.length)), " of them in Coherence Vault",
         ...(citeRefs(key) != null ? [h("small.muted", {}, " (length of its reference list in OpenAlex or Semantic Scholar)")] : []))),
-      fact(`Cited by in Q-Vault`, list(v.citedBy)),
-      fact(`Cites in Q-Vault`, list(v.cites))),
+      fact(`Cited by in Coherence Vault`, list(v.citedBy)),
+      fact(`Cites in Coherence Vault`, list(v.cites))),
     h("p", {}, h("a", { href: `#/citations?focus=${encodeURIComponent(key)}` }, "Show it in the citation graph"),
-      h("small.muted", {}, " · links from OpenAlex and Semantic Scholar, only between papers in Q-Vault")),
+      h("small.muted", {}, " · links from OpenAlex and Semantic Scholar, only between papers in Coherence Vault")),
   ];
 }
 
@@ -98,8 +98,8 @@ route("citations", (main, _args, params) => {
 
   main.append(
     h("h1", {}, "Citations"),
-    h("p.lede", {}, `Which papers in Q-Vault cite each other: ${g.edges.length} links among ${linkedCount} of ${g.nodes.length} papers. `,
-      "An arrow runs from the citing paper to the cited one. Bigger dots are cited more often by other Q-Vault papers. ",
+    h("p.lede", {}, `Which papers in Coherence Vault cite each other: ${g.edges.length} links among ${linkedCount} of ${g.nodes.length} papers. `,
+      "An arrow runs from the citing paper to the cited one. Bigger dots are cited more often by other Coherence Vault papers. ",
       "Hover a dot to light up its links, click it to see them listed."),
   );
   if (!g.edges.length) {
@@ -154,7 +154,7 @@ route("citations", (main, _args, params) => {
     const c = svgEl("circle", { cx: p.x, cy: p.y, r: radius(v), fill: nodeColor(v), class: "cite-node", tabindex: 0,
       "aria-label": `${sourceLabel(v.key)}, cited by ${v.citedBy.length}, cites ${v.cites.length}` });
     const tot = citeTotal(v.key);
-    const t = svgEl("title", {}, `${sourceLabel(v.key)}\ncited by ${v.citedBy.length} Q-Vault papers${tot ? ` (${tot.n.toLocaleString("en-US")} citations in total)` : ""}, cites ${v.cites.length}${citeRefs(v.key) != null ? ` (${citeRefs(v.key)} references in total)` : ""}`);
+    const t = svgEl("title", {}, `${sourceLabel(v.key)}\ncited by ${v.citedBy.length} Coherence Vault papers${tot ? ` (${tot.n.toLocaleString("en-US")} citations in total)` : ""}, cites ${v.cites.length}${citeRefs(v.key) != null ? ` (${citeRefs(v.key)} references in total)` : ""}`);
     c.append(t);
     c.addEventListener("mouseenter", () => light(i));
     c.addEventListener("mouseleave", () => light(focus ? g.index.get(focus) : null));
@@ -215,16 +215,16 @@ route("citations", (main, _args, params) => {
 
   // the most-cited list, also the text alternative to the picture
   const rank = CitationEngine.ranking(g, 15);
-  main.append(h("h2", {}, "Most cited within Q-Vault"),
+  main.append(h("h2", {}, "Most cited within Coherence Vault"),
     table(rank.map(r => ({ ...r, label: r.key })), [
       ["label", "Paper", r => h("a", { href: `#/citations?focus=${encodeURIComponent(r.key)}` }, sourceLabel(r.key))],
-      ["citedBy", "Cited by in Q-Vault"], ["total", "Total citations", r => citeTotalCell(r.key)], ["cites", "Cites in Q-Vault"], ["refs", "Total references", r => citeRefsCell(r.key)],
+      ["citedBy", "Cited by in Coherence Vault"], ["total", "Total citations", r => citeTotalCell(r.key)], ["cites", "Cites in Coherence Vault"], ["refs", "Total references", r => citeRefsCell(r.key)],
       ["", "", r => h("a", { href: `#/paper/${encodeURIComponent(r.key)}` }, "Open the paper")]]),
     h("p", {}, h("small.muted", {}, "Reference lists from ",
       h("a", { href: "https://openalex.org", target: "_blank", rel: "noopener" }, "OpenAlex"), " and ",
       h("a", { href: "https://www.semanticscholar.org", target: "_blank", rel: "noopener" }, "Semantic Scholar"),
-      ". A link counts only when both papers are in Q-Vault. The table data/build/qvault_citations.csv says which index reported each link. ",
-      "Total citations is the larger of the two indexes' counts on the date shown on hover, and total references is the length of the paper's longest reference list in either index (data/build/qvault_citation_counts.csv).")));
+      ". A link counts only when both papers are in Coherence Vault. The table data/build/cvault_citations.csv says which index reported each link. ",
+      "Total citations is the larger of the two indexes' counts on the date shown on hover, and total references is the length of the paper's longest reference list in either index (data/build/cvault_citation_counts.csv).")));
   if (focus && g.index.has(focus)) select(focus, true);
 });
 
@@ -234,7 +234,7 @@ function citeMiniGraph({ width = 520, height = 300 } = {}) {
   const { labs, color: labColor } = citeLabColors(g);
   const sx = width / 1000, sy = height / 760;
   const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, class: "cite-mini", role: "img",
-    "aria-label": `Citation graph: ${g.edges.length} links among the papers in Q-Vault. Opens the Citations page.` });
+    "aria-label": `Citation graph: ${g.edges.length} links among the papers in Coherence Vault. Opens the Citations page.` });
   for (const e of g.edges) {
     const a = g.pos[e.a], b = g.pos[e.b];
     svg.append(svgEl("line", { x1: a.x * sx, y1: a.y * sy, x2: b.x * sx, y2: b.y * sy, class: "cite-edge" }));
@@ -260,7 +260,7 @@ function citeEgoGraph(key, { width = 760, rowH = 13, max = 10 } = {}) {
   const height = Math.max(70, rows * rowH + 30 + ((left.length > max || right.length > max) ? 14 : 0));
   const cx = width / 2, cy = height / 2;
   const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, class: "cite-ego", role: "img",
-    "aria-label": `${sourceLabel(key)} is cited by ${left.length} and cites ${right.length} papers in Q-Vault` });
+    "aria-label": `${sourceLabel(key)} is cited by ${left.length} and cites ${right.length} papers in Coherence Vault` });
   const col = (list, x, anchor, dir) => list.forEach((u, n) => {
     const y = 15 + (n + 0.5) * (height - 30 - ((left.length > max || right.length > max) ? 14 : 0)) / list.length;
     svg.append(svgEl("path", { d: `M${dir < 0 ? x + 6 : cx + 8},${dir < 0 ? y : cy} C${cx + dir * 60},${dir < 0 ? y : cy} ${cx + dir * 60},${dir < 0 ? cy : y} ${dir < 0 ? cx - 8 : x - 6},${dir < 0 ? cy : y}`,
@@ -277,8 +277,8 @@ function citeEgoGraph(key, { width = 760, rowH = 13, max = 10 } = {}) {
   col(R, width - 250, "start", 1);
   svg.append(svgEl("circle", { cx, cy, r: 7, class: "cite-ego-me" }));
   svg.append(svgEl("text", { x: cx, y: cy - 12, "text-anchor": "middle", class: "cite-ego-me-label" }, sourceLabel(key)));
-  svg.append(svgEl("text", { x: 250, y: 11, "text-anchor": "end", class: "cite-ego-head" }, `cited by ${left.length} in Q-Vault${citeTotal(key) ? `, ${citeTotal(key).n.toLocaleString("en-US")} in total` : ""}`),
-    svgEl("text", { x: width - 250, y: 11, "text-anchor": "start", class: "cite-ego-head" }, `cites ${right.length} in Q-Vault${citeRefs(key) != null ? `, ${citeRefs(key).toLocaleString("en-US")} in total` : ""}`));
+  svg.append(svgEl("text", { x: 250, y: 11, "text-anchor": "end", class: "cite-ego-head" }, `cited by ${left.length} in Coherence Vault${citeTotal(key) ? `, ${citeTotal(key).n.toLocaleString("en-US")} in total` : ""}`),
+    svgEl("text", { x: width - 250, y: 11, "text-anchor": "start", class: "cite-ego-head" }, `cites ${right.length} in Coherence Vault${citeRefs(key) != null ? `, ${citeRefs(key).toLocaleString("en-US")} in total` : ""}`));
   if (left.length > max || right.length > max)
     svg.append(svgEl("text", { x: cx, y: height - 4, "text-anchor": "middle", class: "cite-ego-head" }, `newest ${max} on each side, all are listed below`));
   return svg;

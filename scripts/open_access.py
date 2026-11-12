@@ -7,10 +7,10 @@ a work with its version and license. A published version counts as open only whe
 `publishedVersion` carries a Creative Commons license. Free-to-read without a license ("bronze") is recorded but does
 not count, because rule 7 needs a license.
 
-    python scripts/open_access.py          # all of bib/qvault.bib, rewrites data/open_access.csv
+    python scripts/open_access.py          # all of bib/cvault.bib, rewrites data/open_access.csv
     python scripts/open_access.py KEY ...  # only these papers, other rows kept
 
-build.py turns the file into data/build/qvault_open_access.csv, and vor_queue.py uses it to say which
+build.py turns the file into data/build/cvault_open_access.csv, and vor_queue.py uses it to say which
 check_vor tasks can be done from open sources.
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ COLS = ["citekey", "published_open", "license", "url", "oa_status", "date"]
 
 def dois() -> dict:
     out = {}
-    for b in re.split(r"\n(?=@)", (ROOT / "bib" / "qvault.bib").read_text(encoding="utf-8")):
+    for b in re.split(r"\n(?=@)", (ROOT / "bib" / "cvault.bib").read_text(encoding="utf-8")):
         m = re.match(r"@\w+\{([^,]+),", b)
         d = re.search(r"^\s*doi\s*=\s*\{([^}]+)\}", b, re.M)
         if m and d and not d.group(1).lower().startswith("10.48550/"):

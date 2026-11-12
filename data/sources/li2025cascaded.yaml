@@ -1,4 +1,4 @@
-# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+# Coherence Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
 citekey: li2025cascaded
 institution: Stanford University
 key_variable: Multimode Al flute cavity memory (buffer, storage and dump modes) with an RF-flux-modulated SQUID coupler and an on-chip flux filter
@@ -23,7 +23,7 @@ devices:
   notes: The processor transmon (Q) of the random access quantum memory. It sits inside the multimode flute cavity and is
     dispersively coupled to the readout mode and to the two buffer modes, which are modes of the same aluminum block (device
     D3). All gates and readouts of the memory go through this transmon. Single-shot readout fidelity 98.02 percent (main
-    text) with assignment fidelities 99.68 percent for g and 98.34 percent for e (Table 4), not stored because Q-Vault has
+    text) with assignment fidelities 99.68 percent for g and 98.34 percent for e (Table 4), not stored because Coherence Vault has
     only readout_error, which would need a conversion. The transmon chip was made at the Pritzker Nanofabrication Facility (Acknowledgement).
   qubit:
     tunability: fixed_frequency
@@ -156,7 +156,7 @@ devices:
     pin, where 6 of 7 storage modes exceed 1 ms, comparable to a bare aluminum flute cavity. S7 is lower because it sits
     near the on-chip flux filter's stopband edge. The sub-devices with suffix cd2 are the Table 2 rows (same physical
     modes, later cooldown, not numbered by the paper). Table 3 lists self-Kerrs and cross-Kerrs of all modes (buffer-storage
-    cross-Kerr below 3.5 kHz, storage-storage at the hundred-Hz level), not stored because Q-Vault has no Kerr
+    cross-Kerr below 3.5 kHz, storage-storage at the hundred-Hz level), not stored because Coherence Vault has no Kerr
     quantities. The paper also reports an average storage Ramsey dephasing rate of 2.105 kHz, a spectator-access
     dephasing rate of 2.772 kHz and a many-body dephasing increase of 0.223 kHz (Sec. V), not stored (kHz is not a
     vocabulary rate unit and the quantity is ambiguous). Appendix F (point 4) quotes cavity thermal populations below 0.05 percent, while Table 5 lists 0.05 to 0.20 percent

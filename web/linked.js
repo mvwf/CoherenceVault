@@ -1,4 +1,4 @@
-// Q-Vault website, the selection bar of the linked views (the selection itself is QVSel in charts.js).
+// Coherence Vault website, the selection bar of the linked views (the selection itself is QVSel in charts.js).
 // Devices selected in any chart, by dragging a box, shift-clicking a point or clicking a group's name, light up in
 // every chart and table of the site. While a selection exists, this bar says what it holds and what can be done
 // with it: list it, compare it, see its parameters, query it in SQL or download it.
@@ -15,8 +15,8 @@ function selectionSQL() {
 function selectionCSV() {
   const keys = new Set(QVSel.keys());
   const params = QV.params.filter(r => keys.has(selKey(r.citekey, r.device_id)));
-  if (params.length) download("qvault_selection_parameters.csv", toCSV(params));
-  else download("qvault_selection_devices.csv", toCSV(QV.devices.filter(d => keys.has(selKey(d.citekey, d.device_id)))));
+  if (params.length) download("cvault_selection_parameters.csv", toCSV(params));
+  else download("cvault_selection_devices.csv", toCSV(QV.devices.filter(d => keys.has(selKey(d.citekey, d.device_id)))));
 }
 
 let selListOpen = false;

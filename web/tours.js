@@ -1,4 +1,4 @@
-// Q-Vault website, guided tours and "how to read this page" notes.
+// Coherence Vault website, guided tours and "how to read this page" notes.
 // A tour is a short sequence of real pages, each opened in a prepared state with one part of it outlined and a few
 // sentences on how to read it. Tours start from the home page ("Start with a question") or from #/tour/<id>. A panel
 // in the corner holds the text and the Back and Next buttons, and the reader can wander off and come back.
@@ -68,7 +68,7 @@ const TOURS = [
     ] },
 ];
 
-const TOUR_KEY = "qvault-tour";
+const TOUR_KEY = "qvault-tour";   // old qvault- name kept so finished tours stay finished
 const tourState = () => { try { return JSON.parse(sessionStorage.getItem(TOUR_KEY) || "null"); } catch { return null; } };
 const saveTour = st => { try { st ? sessionStorage.setItem(TOUR_KEY, JSON.stringify(st)) : sessionStorage.removeItem(TOUR_KEY); } catch { /* the tour lasts for this page */ } };
 

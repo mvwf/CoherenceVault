@@ -1,7 +1,7 @@
-"""Shared helpers for Q-Vault scripts: paths, YAML records, a small BibTeX reader/writer.
+"""Shared helpers for Coherence Vault scripts: paths, YAML records, a small BibTeX reader/writer.
 
 The BibTeX handling is intentionally minimal (no third-party parser) so that the repository
-runs anywhere with Python 3.9+ and PyYAML. It understands the format written by Q-Vault itself:
+runs anywhere with Python 3.9+ and PyYAML. It understands the format written by Coherence Vault itself:
 one `field = {value},` per line with balanced braces.
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES_DIR = ROOT / "data" / "sources"
 BUILD_DIR = ROOT / "data" / "build"
-BIB_PATH = ROOT / "bib" / "qvault.bib"
+BIB_PATH = ROOT / "bib" / "cvault.bib"
 CANDIDATES_PATH = ROOT / "bib" / "candidates.bib"   # accepted papers not yet curated
 VOCAB_PATH = ROOT / "schema" / "vocab.yaml"
 LOG_DIR = ROOT / "logs"

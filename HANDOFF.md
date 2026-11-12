@@ -16,13 +16,13 @@ stehli RA unit, which chip the urade 0.69e6 belongs to, the altoe input attenuat
 and table columns not yet stored (barends, paik, wang2021hexagonal, wang2021transmon EJ).
 
 **Audit, circuit parameters and design files.** Added on 2026-11-05 (branch `data/integrity-params`).
-`scripts/audit.py` runs with every build and writes `data/build/qvault_audit.csv`. It compares stored numbers with
+`scripts/audit.py` runs with every build and writes `data/build/cvault_audit.csv`. It compares stored numbers with
 each other and with the physics that links them (Q and 2 pi f T1, Qi against the TLS fit values and a refit of every
 Qi versus photon number sweep, f01 against EJ and EC, chi against g, detuning and alpha, T1 against a stated Purcell
 limit). A curator either fixes a record or explains the finding in `logs/audit_reviewed.csv`. The schema gained the
 circuit parameter quantities (f01, anharmonicity, EJ, EC, EL, f_readout, kappa, kappa_ext, kappa_int, chi, two_chi,
 g_qr, g_qq, zz, T1_purcell, T_eff, P_excited and more), a `resources` list for layout files, code and data links,
-and the measurement keys `n` and `per_device_statistic`. `data/build/qvault_parameters.csv` shows every qubit's and
+and the measurement keys `n` and `per_device_statistic`. `data/build/cvault_parameters.csv` shows every qubit's and
 resonator's parameters and coherence side by side, and the website has a Parameters page.
 
 The parameter pass (`docs/PARAMS_PASS.md`, log `logs/params_pass.csv`) read all 51 records. What is left:
@@ -88,10 +88,10 @@ variability, critical-current noise, junction TLS) into `bib/candidates.bib`, an
 * **49 literature sources** in `data/sources/*.yaml`, with 60 device entries and 147 measurements,
   covering transmons, fluxonium, flux qubits, a gatemon, CPW and stripline resonators, and 3D cavities
   from 2011 to 2025. 28 of them are references in the MARQUIS project description (`qv_proposal_ref`).
-* **`bib/qvault.bib`** with one entry per source and the `qv_*` provenance fields described in `CLAUDE.md`.
+* **`bib/cvault.bib`** with one entry per source and the `qv_*` provenance fields described in `CLAUDE.md`.
 * **Scripts** for validation, building flat CSV and SQLite views, syncing citations against doi.org and
   arXiv, and generating the curation to-do list.
-* **`docs/QVAULT_DESIGN.md`**, the design (goals, entities, two data streams, incentives, querying,
+* **`docs/CVAULT_DESIGN.md`**, the design (goals, entities, two data streams, incentives, querying,
   versioning, redundancy, roadmap).
 * **`.claude/skills/curate/SKILL.md`**, the `/curate <doi|arXiv|citekey>` procedure.
 * **CI** in `.github/workflows/validate.yml`.
@@ -150,7 +150,7 @@ git add -A && git commit -m "seed: 49 literature sources, schema, scripts, CLAUD
 git push -u origin seed/initial-49   # then open a pull request and merge it
 
 # 4. Verify citations (needs internet)
-export QVAULT_MAILTO=mattias.w.fitzpatrick@dartmouth.edu
+export CVAULT_MAILTO=mattias.w.fitzpatrick@dartmouth.edu
 git switch -c curate/sync-bib-1
 python scripts/sync_bib.py --dry-run     # review the proposed changes
 python scripts/sync_bib.py
@@ -189,5 +189,5 @@ These came up during the session or are cited in the proposal. Each should go th
 
 Every clone is a full backup. Keep the GitHub remote as canonical, the lab-server clone as the working
 copy, and tagged releases archived with a DOI. If a copy in Google Drive is wanted, copy a `git bundle`
-there (`git bundle create qvault.bundle --all`) rather than keeping a live repository inside a Drive
+there (`git bundle create cvault.bundle --all`) rather than keeping a live repository inside a Drive
 sync folder, which can corrupt `.git`.

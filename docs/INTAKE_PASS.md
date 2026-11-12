@@ -1,6 +1,6 @@
 # The intake pass
 
-Turns the papers queued in `bib/candidates.bib` (the `new_source` tasks of `logs/vor_queue.csv`) into full Q-Vault
+Turns the papers queued in `bib/candidates.bib` (the `new_source` tasks of `logs/vor_queue.csv`) into full Coherence Vault
 records. Each paper is read once, in full, from an open copy, and gets a complete record: devices, headline values,
 every per-device table, design and fabrication, setups, circuit parameters and pending figures, exactly as the
 `/curate` skill (`.claude/skills/curate/SKILL.md`) describes.
@@ -11,7 +11,7 @@ candidates without a row are still to do. Workers run in parallel, so the work i
 * **A worker** reads one paper and writes only `data/sources/<citekey>.yaml` (and `data/series/<citekey>/*.csv` for
   long series), then logs one row. It never edits `bib/`, `schema/`, `logs/` by hand, `data/build/`, `HANDOFF.md`, or
   another paper's files, and never runs git.
-* **The coordinator** moves each finished paper's entry from `bib/candidates.bib` to `bib/qvault.bib` with its `qv_*`
+* **The coordinator** moves each finished paper's entry from `bib/candidates.bib` to `bib/cvault.bib` with its `qv_*`
   provenance, adds any vocabulary a worker proposed, appends `logs/curation_log.csv`, runs `validate.py`, `build.py`
   and `vor_queue.py`, and commits each batch.
 
@@ -55,7 +55,7 @@ tables, figure list, prefilled skeleton and log command, triage), and workers re
      `--flags` ("vocab: add attribute X because ...").
 4. **Check.** `<python> scripts/validate.py 2>&1 | grep -E "<citekey>|errors"`. Fix every error of your record
    except these two, which the coordinator clears when it moves the bib entry:
-   `no matching entry in bib/qvault.bib` and `has a data/sources record, so move its entry ...`. Read the physics
+   `no matching entry in bib/cvault.bib` and `has a data/sources record, so move its entry ...`. Read the physics
    warnings (T2 > 2T1, Q vs 2 pi f T1, stated median vs table) and either fix a misreading or explain the source in
    `notes`.
 5. **Log** (one row per paper, after the record is complete):
@@ -73,7 +73,7 @@ version read is an openly licensed published version (`vor.pdf`). `--checked` is
 
 ## Coordinator
 
-After each batch: move the finished entries into `bib/qvault.bib` (renaming keys the workers renamed, adding
+After each batch: move the finished entries into `bib/cvault.bib` (renaming keys the workers renamed, adding
 `qv_extracted_from`, `qv_extracted_read`, `qv_tier`, `qv_vor_checked`, `qv_curated`), run
 `scripts/sync_bib.py --only <keys>`, add proposed vocabulary that is sound, append `logs/curation_log.csv`, run
 `validate.py` (must exit 0), `build.py` and `vor_queue.py`, review the diff against the logs, and commit

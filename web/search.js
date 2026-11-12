@@ -1,4 +1,4 @@
-// Q-Vault website, site search: the box in the top bar (press / to focus it) and the #/search page.
+// Coherence Vault website, site search: the box in the top bar (press / to focus it) and the #/search page.
 // It finds pages, papers (title, every author, citekey, DOI, arXiv ID, journal, institution), devices (type, metals,
 // substrate, junction, process choices and qubit labels), named setup components and quantities. Matching and
 // ranking are in search-engine.js.
@@ -23,7 +23,7 @@ const SEARCH_PAGES = [
   ["physics", "Physics of the data", "Loss tangent, dephasing, Purcell, TLS saturation, fluctuations and progress, with predict-first questions", "physics lifetime relaxation decoherence what limits T1 coherence loss tangent quality factor T2 2T1 dephasing Tphi purcell readout TLS two-level systems photon number fluctuations doubling pattern correlation"],
   ["timeline", "Timeline of coherence records", "Which papers set each T1, T2, resonator Qi and cavity record, and what they changed", "timeline history milestones record progress over time best T1 ever first millisecond transmon fluxonium cavity resonator Qi"],
   ["quiz", "Test yourself", "Questions built from stored values: Q from T1, pure dephasing, loss tangent, within-paper effects", "quiz test yourself questions practice exercise homework class students check understanding"],
-  ["about", "About Q-Vault", "Why it exists, license, how to cite, NSF support", "about license cite citation nsf funding open source mit cc by"],
+  ["about", "About Coherence Vault", "Why it exists, license, how to cite, NSF support", "about license cite citation nsf funding open source mit cc by"],
   ["feedback", "Feedback", "Send comments, ideas or private feedback", "feedback contact email comment idea help"],
   ["privacy", "Privacy", "What the anonymous usage counts contain, and how to opt out", "privacy usage counts tracking opt out cookies data collection"],
   ["report", "Report a wrong number", "Tell the curators a stored value looks wrong", "report error wrong number correction mistake"],
@@ -32,7 +32,7 @@ const SEARCH_PAGES = [
   ["suggest", "Suggest a paper", "Propose a paper by DOI or arXiv ID", "doi arxiv propose"],
   ["tasks", "To-do", "Papers to read, numbers to confirm, figures to digitize", "queue curation intake"],
   ["tools", "Tools", "Command-line and notebook tools", "scripts notebooks labs"],
-  ["help", "Help", "How Q-Vault works, the vocabulary and the units", "vocabulary units schema how"],
+  ["help", "Help", "How Coherence Vault works, the vocabulary and the units", "vocabulary units schema how"],
 ];
 
 let searchIndex = null;
@@ -136,7 +136,7 @@ function groupedResults(q, perKind = Infinity) {
 
 route("search", (main, _args, params) => {
   const q = params.get("q") || "";
-  const box = h("input.search-page-input", { type: "search", value: q, placeholder: "Search papers, devices, parts, quantities", "aria-label": "Search Q-Vault",
+  const box = h("input.search-page-input", { type: "search", value: q, placeholder: "Search papers, devices, parts, quantities", "aria-label": "Search Coherence Vault",
     onkeydown: e => { if (e.key === "Enter") go("search", { q: e.target.value.trim() }); } });
   const out = h("div");
   main.append(h("h1", {}, "Search"), box, out);

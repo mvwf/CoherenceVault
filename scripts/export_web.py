@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write web/data/bundle.js, the one data file of the Q-Vault website (web/index.html).
+"""Write web/data/bundle.js, the one data file of the Coherence Vault website (web/index.html).
 
 The bundle holds the text of the files the command-line tools read, unchanged: the built tables, the
 records, the bibliography, the schema, the to-do list and logs, the saved queries, and the scripts that
@@ -29,7 +29,7 @@ PATTERNS = [
     "data/build/*.csv",
     "data/sources/*.yaml",
     "data/series/**/*.csv",
-    "bib/qvault.bib",
+    "bib/cvault.bib",
     "bib/candidates.bib",
     "schema/vocab.yaml",
     "schema/schema.md",
@@ -66,13 +66,17 @@ def export() -> dict:
         "files": files,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("window.QVAULT_BUNDLE = " + json.dumps(bundle, ensure_ascii=False, separators=(",", ":")) + ";\n",
+    OUT.write_text("window.CVAULT_BUNDLE = " + json.dumps(bundle, ensure_ascii=False, separators=(",", ":")) + ";\n",
                    encoding="utf-8")
     # The tables as plain files, for Python and notebooks. Replaced as a whole, so a dropped table does not linger.
     shutil.rmtree(CSV_OUT, ignore_errors=True)
     CSV_OUT.mkdir(parents=True)
     for p in sorted((ROOT / "data" / "build").glob("*.csv")):
         shutil.copyfile(p, CSV_OUT / p.name)
+        # The project was called Q-Vault until November 2026. Qublitz and scripts saved before the rename read the
+        # tables as qvault_*.csv, so the site serves a copy under that name as well.
+        if p.name.startswith("cvault_"):
+            shutil.copyfile(p, CSV_OUT / ("qvault_" + p.name[len("cvault_"):]))
     return bundle
 
 

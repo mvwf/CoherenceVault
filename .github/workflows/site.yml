@@ -1,9 +1,9 @@
 name: site
 
-# Builds the Q-Vault website (web/) with its data file, tests it, and keeps a downloadable copy.
-# Every run uploads the finished site as the artifact "qvault-website", a zip that works when unpacked
+# Builds the Coherence Vault website (web/) with its data file, tests it, and keeps a downloadable copy.
+# Every run uploads the finished site as the artifact "cvault-website", a zip that works when unpacked
 # and opened, with no server. Tagged releases also get the zip attached.
-# While the repository variable QVAULT_PAGES is "true", pushes to main also publish the site to
+# While the repository variable CVAULT_PAGES is "true", pushes to main also publish the site to
 # GitHub Pages at https://mvwf.github.io/MARQUIS_Q_VAULT/. The Pages site is public.
 on:
   push:
@@ -58,19 +58,19 @@ jobs:
         run: node web/tests/learn.test.js
       - name: Smoke-test every page in a headless browser
         env:
-          PY_EXPORT_DIR: ${{ runner.temp }}/qvault-py
+          PY_EXPORT_DIR: ${{ runner.temp }}/cvault-py
         run: |
           cd web/tests && npm install --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
           node smoke.js
       - name: Python exports run and reproduce the Analyze page
         env:
-          QVAULT_DATA: data/build
+          CVAULT_DATA: data/build
         run: |
           pip install pandas scipy matplotlib
-          python web/tests/pyexport_check.py "${{ runner.temp }}/qvault-py"
+          python web/tests/pyexport_check.py "${{ runner.temp }}/cvault-py"
       - uses: actions/upload-artifact@v4
         with:
-          name: qvault-website
+          name: cvault-website
           path: |
             web
             !web/tests
@@ -80,16 +80,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          (cd web && zip -qr ../qvault-website.zip . -x 'tests/*')
-          gh release upload "$GITHUB_REF_NAME" qvault-website.zip --clobber || gh release create "$GITHUB_REF_NAME" qvault-website.zip --generate-notes
+          (cd web && zip -qr ../cvault-website.zip . -x 'tests/*')
+          gh release upload "$GITHUB_REF_NAME" cvault-website.zip --clobber || gh release create "$GITHUB_REF_NAME" cvault-website.zip --generate-notes
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && vars.QVAULT_PAGES == 'true'
+        if: github.ref == 'refs/heads/main' && (vars.CVAULT_PAGES || vars.QVAULT_PAGES) == 'true'
         with:
           path: web
 
   pages:
     needs: build
-    if: github.ref == 'refs/heads/main' && vars.QVAULT_PAGES == 'true'
+    if: github.ref == 'refs/heads/main' && (vars.CVAULT_PAGES || vars.QVAULT_PAGES) == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

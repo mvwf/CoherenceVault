@@ -130,7 +130,7 @@ const routes = ["#/", "#/citations", "#/citations?focus=place2020new&color=year"
   await page.evaluate(() => { QV.tray = []; saveTray(); QVSel.clear(); });
   for (const r of ["#/parameters", "#/analyze?tab=groups&weight=all", "#/compare?pins=place2020new~D1&q=T1"]) {
     await page.goto(base + r);
-    // Wait for the chart to draw (it takes longer as Q-Vault grows), then for the menu, instead of a fixed pause.
+    // Wait for the chart to draw (it takes longer as Coherence Vault grows), then for the menu, instead of a fixed pause.
     const dot = r.includes("analyze") ? ".hstrip-dot >> nth=3" : ".chart circle.dot.link >> nth=2";
     await page.waitForSelector(dot, { state: "attached", timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(300);
@@ -160,7 +160,7 @@ const routes = ["#/", "#/citations", "#/citations?focus=place2020new&color=year"
   else console.log("ok Add to Compare from a point, and a shared link restores its selection");
   await page.evaluate(() => { QVSel.clear(); QV.tray = []; saveTray(); });
 
-  // Benchmark: typing a value ranks it and draws it, and nothing typed leaves the browser. A paper already in Q-Vault is
+  // Benchmark: typing a value ranks it and draws it, and nothing typed leaves the browser. A paper already in Coherence Vault is
   // recognised without any lookup and is not compared with itself, the T2 check fires, and the log survives a reload.
   const outgoing = [];
   const onRequest = req => { if (!req.url().startsWith("file:") && !req.url().startsWith("data:") && !req.url().startsWith("blob:")) outgoing.push(req.url()); };
@@ -197,13 +197,13 @@ const routes = ["#/", "#/citations", "#/citations?focus=place2020new&color=year"
   page.off("request", onRequest);
   const known = await page.evaluate(() => ({ text: document.querySelector(".bm-paper").innerText, t1: document.querySelector('.bm-field[data-field="T1"] input').value, hash: location.hash,
     self: [...document.querySelectorAll(".bm-results a")].some(a => a.getAttribute("href") === "#/paper/place2020new" && a.closest("table")) }));
-  if (outgoing.length || !/Already in Q-Vault/.test(known.text) || !(+known.t1 > 0) || !known.hash.includes("paper=place2020new") || known.self) errors.push(`benchmark duplicate: ${JSON.stringify(known)}, requests ${outgoing}`);
-  else console.log(`ok Benchmark recognises a paper already in Q-Vault with no lookup (T1 ${known.t1} µs loaded), and leaves it out of its own field`);
+  if (outgoing.length || !/Already in Coherence Vault/.test(known.text) || !(+known.t1 > 0) || !known.hash.includes("paper=place2020new") || known.self) errors.push(`benchmark duplicate: ${JSON.stringify(known)}, requests ${outgoing}`);
+  else console.log(`ok Benchmark recognises a paper already in Coherence Vault with no lookup (T1 ${known.t1} µs loaded), and leaves it out of its own field`);
   await page.goto(base + "#/benchmark?T1=85&T2E=500");
   await page.waitForTimeout(400);
   if (!await page.evaluate(() => /above 2 T1/.test(document.querySelector(".bm-verdict .bm-bad")?.innerText || ""))) errors.push("benchmark: T2 above 2 T1 not flagged");
   else console.log("ok Benchmark flags T2 above 2 T1");
-  // A paper not in Q-Vault, with the lookup service stubbed so that this needs no network: the abstract fills the form and
+  // A paper not in Coherence Vault, with the lookup service stubbed so that this needs no network: the abstract fills the form and
   // the paper can be suggested. An off-topic paper cannot be suggested until the visitor confirms it is in scope.
   const datacite = "https://api.datacite.org/**";
   const stub = (title, description) => route => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" },
@@ -229,7 +229,7 @@ const routes = ["#/", "#/citations", "#/citations?focus=place2020new&color=year"
   await page.check(".bm-confirm input");
   const ungated = await suggestShown();
   await page.unroute(datacite);
-  if (fresh.t1 !== "412" || !/412 µs/.test(fresh.head) || !/Not in Q-Vault yet/.test(fresh.box) || !freshSuggest || gated || !ungated) errors.push(`benchmark lookup: ${JSON.stringify(fresh)}, suggest ${freshSuggest}, off-topic ${gated} then ${ungated}`);
+  if (fresh.t1 !== "412" || !/412 µs/.test(fresh.head) || !/Not in Coherence Vault yet/.test(fresh.box) || !freshSuggest || gated || !ungated) errors.push(`benchmark lookup: ${JSON.stringify(fresh)}, suggest ${freshSuggest}, off-topic ${gated} then ${ungated}`);
   else console.log("ok Benchmark reads a new paper's abstract, offers Suggest, and gates an off-topic paper");
 
   // Fab Lab 3D: the model draws (or says why it cannot), the cross-section through the junction shows both electrodes and
@@ -318,7 +318,7 @@ const routes = ["#/", "#/citations", "#/citations?focus=place2020new&color=year"
   let nbOk = false;
   try { const nb = JSON.parse(nbText); nbOk = nb.nbformat === 4 && nb.cells.some(c => c.cell_type === "code" && c.source.join("").includes("def effect(")); } catch { /* reported below */ }
   const [pyName, pyText] = await fileOf(".effect-detail .py-export button:has-text('Script')", outDir && path.join(outDir, "effect.py"));
-  if (ev || !nbOk || !nbName.endsWith(".ipynb") || !pyName.endsWith(".py") || !pyText.includes("qvault_series_points") || !/data\/csv\//.test(pyText))
+  if (ev || !nbOk || !nbName.endsWith(".ipynb") || !pyName.endsWith(".py") || !pyText.includes("cvault_series_points") || !/data\/csv\//.test(pyText))
     errors.push(`python export: ${ev} comparisons without evidence, notebook ${nbName} ok=${nbOk}, script ${pyName}`);
   else console.log(`ok Python export of a comparison (${nbName}, ${pyName})`);
   await page.goto(base + "#/python");

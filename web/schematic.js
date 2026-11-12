@@ -1,4 +1,4 @@
-// Q-Vault website, circuit schematics of devices. The topology comes from schematic-engine.js (only recorded fields);
+// Coherence Vault website, circuit schematics of devices. The topology comes from schematic-engine.js (only recorded fields);
 // this file draws it with the symbols the papers use: a cross for a Josephson junction, two crosses in a loop for a
 // SQUID, a chain of crosses for a junction array, plates for capacitors, a coil for an inductor, a thick bar for a
 // transmission-line resonator, a rounded box for a 3D cavity, port boxes with ground. Signal runs left to right:

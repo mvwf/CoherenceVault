@@ -37,7 +37,7 @@ The extension serves four questions the summary values cannot answer.
 
 The existing `measurements` list keeps its role. It holds the headline values a paper states, such as
 best and median, exactly as written. A series never replaces those values. When a paper gives both a
-median and the table it came from, Q-Vault stores both, and `build.py` can check that they agree.
+median and the table it came from, Coherence Vault stores both, and `build.py` can check that they agree.
 
 ## 3. Conditions
 
@@ -114,7 +114,7 @@ digitized.**
 ## 5. Fits
 
 A fit groups the parameters of one model, so that parameters fitted together are not read separately.
-It may point at a Q-Vault series. When the paper reports a fit without showing the data, it has no
+It may point at a Coherence Vault series. When the paper reports a fit without showing the data, it has no
 series and the parameters stand alone.
 
 ```yaml
@@ -123,7 +123,7 @@ fits:
     device: D2
     model: tls_power                 # schema/vocab.yaml fit_models
     series: [S1]                     # optional, the data the paper fitted
-    fitted_by: source                # source (the paper's fit) or qvault (refit, Tier A only)
+    fitted_by: source                # source (the paper's fit) or cvault (refit, Tier A only)
     params:                          # illustrative values, not data
       F_tan_delta_TLS: {value: 7.0e-7, err: 0.5e-7, unit: '1'}
       n_c: {value: 40, unit: '1'}
@@ -145,8 +145,8 @@ The first fit models, with their required and optional parameters, are proposed 
 | `qp_tunneling` | parity switching or T1 with qp density | x_qp, Gamma_parity |
 
 **Keeping only what the paper fitted, and refitting only when raw data exists, keeps Tier B honest.**
-A Q-Vault refit is Tier A, needs the raw data as an asset (see `docs/DATABASE_PLAN.md`), and sets
-`fitted_by: qvault`.
+A Coherence Vault refit is Tier A, needs the raw data as an asset (see `docs/DATABASE_PLAN.md`), and sets
+`fitted_by: cvault`.
 
 ## 6. Design parameters
 
@@ -204,7 +204,7 @@ come with sections 5 and 6.
 * When a record has both a stated median and the `per_device` series it came from, a disagreement over
   5% is a warning, because rounding and excluded devices are common.
 
-`build.py` adds these tables to `qvault.sqlite` and the CSV views. The first two are implemented.
+`build.py` adds these tables to `cvault.sqlite` and the CSV views. The first two are implemented.
 
 | Table | One row per | Main columns |
 | --- | --- | --- |

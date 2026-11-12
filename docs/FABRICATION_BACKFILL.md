@@ -1,11 +1,11 @@
 # Fabrication backfill: procedure for one batch of records
 
 This is the brief given to each worker (a curator or a Claude agent) that fills in the `qubit` and
-`fabrication` blocks of existing Q-Vault records. The coordinator gives each worker a batch of citekeys, a
+`fabrication` blocks of existing Coherence Vault records. The coordinator gives each worker a batch of citekeys, a
 scratch folder, the repo working tree and an arXiv lock file, and commits the results. Records still to do are
 the `fabrication` tasks of `logs/vor_queue.csv`, and finished ones are in `logs/fabrication_backfill.csv`.
 
-You are filling in the `qubit` and `fabrication` blocks of a few existing Q-Vault records. Q-Vault is a
+You are filling in the `qubit` and `fabrication` blocks of a few existing Coherence Vault records. Coherence Vault is a
 curated database of superconducting-qubit coherence data in which every fact must be traceable to a place in a
 specific version of a paper. The schema for these blocks was just merged, and four records were done by hand as
 the pilot. Your batch of citekeys is in your task prompt.
@@ -24,7 +24,7 @@ the pilot. Your batch of citekeys is in your task prompt.
 
 ## What to do for each citekey
 
-1. Open `data/sources/<citekey>.yaml` and the entry in `bib/qvault.bib` (DOI, arXiv ID, which version the record was read from).
+1. Open `data/sources/<citekey>.yaml` and the entry in `bib/cvault.bib` (DOI, arXiv ID, which version the record was read from).
 2. Get the full text, methods and supplement. Look in the lab paper library first:
    `<python> scripts/library.py path <citekey>` lists its PDFs with their checked version, and the `vor` file is
    the published version. Read them where they are, and never copy them into the repo. Otherwise prefer the published version when it is open access (Nature

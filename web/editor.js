@@ -1,8 +1,8 @@
-// Q-Vault website, the record editor. It does on the website what a curator does with a text editor,
+// Coherence Vault website, the record editor. It does on the website what a curator does with a text editor,
 // validate.py and a pull request: write data/sources/<citekey>.yaml, check it, and send it for review.
 "use strict";
 
-const DRAFT_PREFIX = "qvault-draft:";
+const DRAFT_PREFIX = "qvault-draft:";   // old qvault- prefix kept so unsent drafts survive the rename
 const draftGet = k => { try { return localStorage.getItem(DRAFT_PREFIX + k); } catch { return null; } };
 const draftSet = (k, v) => { try { localStorage.setItem(DRAFT_PREFIX + k, v); } catch { /* storage blocked, drafts are a convenience */ } };
 const draftDrop = k => { try { localStorage.removeItem(DRAFT_PREFIX + k); } catch { /* ignore */ } };
@@ -10,7 +10,7 @@ const draftDrop = k => { try { localStorage.removeItem(DRAFT_PREFIX + k); } catc
 function skeleton(key, entry) {
   const f = entry?.fields || {};
   const today = new Date().toISOString().slice(0, 10);
-  return `# Q-Vault source record. Format: schema/schema.md. Allowed words: schema/vocab.yaml.
+  return `# Coherence Vault source record. Format: schema/schema.md. Allowed words: schema/vocab.yaml.
 citekey: ${key || "''           # lowercase family name + year of the first version + first title word, e.g. place2020new"}
 institution: ''
 key_variable: ''
@@ -53,7 +53,7 @@ route("edit", (main, [key], params) => {
   let parsed = null, lastQuick = [], lastCheck = null;   // the preview's own findings, and the last validate.py result
 
   const currentKey = () => (parsed && typeof parsed.citekey === "string" ? parsed.citekey : "");
-  const bibStatus = k => QV.bib.some(e => e.key === k) ? "qvault" : QV.candidates.some(e => e.key === k) ? "candidates" : "none";
+  const bibStatus = k => QV.bib.some(e => e.key === k) ? "cvault" : QV.candidates.some(e => e.key === k) ? "candidates" : "none";
 
   const update = () => {
     text = ta.value;
@@ -79,8 +79,8 @@ route("edit", (main, [key], params) => {
       meas.length ? table(meas.map(m => ({ ...m, v: `${m.qualifier || ""}${m.value} ${m.unit ?? ""}` })), [["device", "Device"], ["quantity", "Quantity"], ["v", "Value"], ["statistic", "Statistic"], ["data_location", "Where"]], { limit: 12 }) : "");
     const st = bibStatus(k);
     bibBox.replaceChildren(
-      st === "qvault" ? h("p.muted", {}, `Bibliography: ${k} is in bib/qvault.bib. Its qv_tier and qv_extracted_from will follow the record.`)
-        : st === "candidates" ? h("p.muted", {}, `Bibliography: ${k} is in the intake queue and moves into bib/qvault.bib with this record.`)
+      st === "cvault" ? h("p.muted", {}, `Bibliography: ${k} is in bib/cvault.bib. Its qv_tier and qv_extracted_from will follow the record.`)
+        : st === "candidates" ? h("p.muted", {}, `Bibliography: ${k} is in the intake queue and moves into bib/cvault.bib with this record.`)
           : h("div", {}, h("p", {}, h("b", {}, "This paper is not in the bibliography yet. "), "Paste its BibTeX entry with the key ", h("code", {}, k || "familyYEARword"), ", or ", h("a", { href: "#/suggest" }, "suggest it"), " first so the bot fetches the entry from doi.org."), bibTa));
   };
 
@@ -102,7 +102,7 @@ route("edit", (main, [key], params) => {
           h("p", {}, h("b", {}, res.code ? `${errs.length} error${errs.length === 1 ? "" : "s"}. ` : changed ? "validate.py passed, but a stored number changed. " : "validate.py passed. "),
             res.code ? "Fix these before sending. GitHub runs the same check." : changed ? "See below before sending." : `${warns.length + extra.length} warning${warns.length + extra.length === 1 ? "" : "s"} for this record. You can send it for review.`),
           extra.length ? h("ul.small", {}, extra.map(q => h("li", {}, `Also: ${q}`))) : null,
-          changed ? h("div", {}, h("p", {}, h("b", {}, "Values removed or changed. "), "Q-Vault never overwrites a number. Keep the old entry with ", h("code", {}, "status: superseded"), " and add the new one below it, with the version you read:"),
+          changed ? h("div", {}, h("p", {}, h("b", {}, "Values removed or changed. "), "Coherence Vault never overwrites a number. Keep the old entry with ", h("code", {}, "status: superseded"), " and add the new one below it, with the version you read:"),
             h("pre.code", {}, "- device: D1\n  quantity: T1\n  value: 958          # the old value, unchanged\n  unit: us\n  status: superseded\n  ...\n- device: D1\n  quantity: T1\n  value: 985          # the corrected value\n  unit: us\n  source_version: arXiv:XXXX.XXXXXvN\n  data_location: Fig. 1e\n  ..."), h("ul", {}, res.summary.changes.map(c => h("li", {}, c)))) : null,
           h("pre.code", {}, (errs.length ? errs : mine).concat(warns.filter(w => !mine.includes(w))).join("\n") || res.out)));
     } catch (err) {
@@ -129,7 +129,7 @@ route("edit", (main, [key], params) => {
     // What happens next stays on the page (a new tab can be blocked, and a toast disappears).
     checkOut.prepend(h("div.notice", {}, h("p", {}, h("b", {}, "A GitHub issue opened in a new tab. "),
       "Sign in, check that the Record field is filled (if it is empty, paste: the record is on your clipboard, or use Download YAML), then press Submit. A bot checks the record and opens a pull request, and a curator replies on the issue."),
-      h("p.small", {}, "No GitHub account? ", h("a", { href: mailtoURL(`Q-Vault record: ${k}`, { Record: ta.value, BibTeX: bibTa.value }) }, "Email the record instead"), " (long records may need the downloaded file attached).")));
+      h("p.small", {}, "No GitHub account? ", h("a", { href: mailtoURL(`Coherence Vault record: ${k}`, { Record: ta.value, BibTeX: bibTa.value }) }, "Email the record instead"), " (long records may need the downloaded file attached).")));
   };
 
   ta.addEventListener("input", () => { clearTimeout(ta._t); ta._t = setTimeout(update, 250); });

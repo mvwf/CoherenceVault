@@ -1,4 +1,4 @@
-// Q-Vault website, the pages. Each route(name, fn) draws one page into <main>.
+// Coherence Vault website, the pages. Each route(name, fn) draws one page into <main>.
 "use strict";
 
 const TIER_TEXT = { A: "raw data refit", B: "full text", C: "digitized figure", D: "abstract only" };
@@ -83,7 +83,7 @@ route("home", main => {
       h("div.hero-text", {},
         h("p.eyebrow", {}, "MARQUIS Quantum Leap Challenge Institute · NSF award 2553633"),
         h("h1", {}, "Coherence data for superconducting qubits, with the source of every number"),
-        h("p.lede", {}, "Q-Vault collects T1, T2, quality factors and loss tangents from the literature. Each value records how the device was made, how it was measured, and the exact table or figure it came from."),
+        h("p.lede", {}, "Coherence Vault collects T1, T2, quality factors and loss tangents from the literature. Each value records how the device was made, how it was measured, and the exact table or figure it came from."),
         h("form.hero-search", { onsubmit: e => { e.preventDefault(); go("search", { q: e.target.q.value }); } },
           h("label.visually-hidden", { for: "home-q" }, "Search"),
           h("input", { id: "home-q", name: "q", type: "search", placeholder: "Search papers, devices, parts" }),
@@ -95,33 +95,33 @@ route("home", main => {
     ...((QV.citations || []).length && typeof citeMiniGraph === "function" ? [h("section.cite-home.panel", {},
       h("div", {},
         h("h2", {}, "How the papers connect"),
-        h("p", {}, `Q-Vault links its papers by who cites whom: ${QV.citations.length} citations among ${new Set(QV.citations.flatMap(r => [r.citing, r.cited])).size} papers, coloured by lab. See which results the field builds on, follow a line of work from paper to paper, and find the groups that read each other.`),
+        h("p", {}, `Coherence Vault links its papers by who cites whom: ${QV.citations.length} citations among ${new Set(QV.citations.flatMap(r => [r.citing, r.cited])).size} papers, coloured by lab. See which results the field builds on, follow a line of work from paper to paper, and find the groups that read each other.`),
         h("p", {}, "Most cited here: ", ...CitationEngine.ranking(citeGraph(), 3).flatMap((r, n) => [n ? ", " : "", h("a", { href: `#/citations?focus=${encodeURIComponent(r.key)}` }, sourceLabel(r.key))]), "."),
         h("a.button", { href: "#/citations" }, "Open the citation graph")),
       citeMiniGraph())] : []),
     h("section.mission.panel", {},
       h("div", {}, h("h2", {}, "Open, transparent science"),
-        h("p", {}, "Q-Vault exists to encourage open-source, transparent research on superconducting devices. Every number names the paper version, table or figure it came from, every record and script is public, and the code (MIT) and data (CC BY 4.0) are free to reuse. If a number is wrong, or something is hard to use, please tell us.")),
-      h("div.mission-actions", {}, h("a.button", { href: "#/feedback" }, "Send feedback"), h("a.button.secondary", { href: "#/report" }, "Report a wrong number"), h("a.button.secondary", { href: "#/about" }, "About Q-Vault"))),
+        h("p", {}, "Coherence Vault exists to encourage open-source, transparent research on superconducting devices. Every number names the paper version, table or figure it came from, every record and script is public, and the code (MIT) and data (CC BY 4.0) are free to reuse. If a number is wrong, or something is hard to use, please tell us.")),
+      h("div.mission-actions", {}, h("a.button", { href: "#/feedback" }, "Send feedback"), h("a.button.secondary", { href: "#/report" }, "Report a wrong number"), h("a.button.secondary", { href: "#/about" }, "About Coherence Vault"))),
     tourCards(),
     h("section.cards", {},
-      card("explore", "Citation graph", "Which papers in Q-Vault cite each other, drawn as a network you can search, zoom and follow from paper to paper.", "#/citations"),
+      card("explore", "Citation graph", "Which papers in Coherence Vault cite each other, drawn as a network you can search, zoom and follow from paper to paper.", "#/citations"),
       card("explore", "Benchmark your device or paper", "Type what you just measured or paste an arXiv link, and see where it stands by material and by year. Your numbers stay in your browser.", "#/benchmark"),
       card("explore", "Explore the data", "Filter every value by quantity, device, material and tier, plot it, and download what you see.", "#/explore"),
       card("explore", "Compare devices side by side", "Pin devices from any paper and overlay their T1, Q or other values on one axis, then compare their parameters, fabrication and wiring field by field.", "#/compare"),
       card("explore", "Analyze fabrication, devices and setups", "What an etch, a clean or an enclosure did inside one paper, a quantity across papers grouped by how devices were made, and every fridge's wiring and components.", "#/analyze"),
-      card("figure", "See the figures", "Every table and curve Q-Vault holds, replotted, with a link to where it appears in the paper.", "#/figures"),
+      card("figure", "See the figures", "Every table and curve Coherence Vault holds, replotted, with a link to where it appears in the paper.", "#/figures"),
       card("chip", "Qubits and fabrication", "Which qubits people measure, what they are made of, and every recorded process step from substrate to package.", "#/fabrication"),
       card("chip", "Fab Lab: how chips and junctions are made", "Walk through a chip's fabrication step by step from a real paper, shadow-evaporate a junction, and turn its room-temperature resistance into EJ and a qubit frequency.", "#/fablab"),
       card("wave", "Qubit energy levels", "Explore transmon and fluxonium spectra from EJ, EC and EL with the scqubits Hamiltonians, and compare the model with stored devices.", "#/levels"),
       card("wave", "Physics of the data: what limits qubit lifetime", "Predict what the data show, then see it: loss tangents, dephasing, Purcell limits, TLS saturation, T1 fluctuations and how fast coherence improves. Hunt for your own patterns.", "#/physics"),
       card("wave", "Timeline of coherence records", "Guess when each record fell, then see the papers that moved it and what they changed: transmon and fluxonium T1, qubit T2, resonator Qi and 3D cavities.", "#/timeline"),
-      card("bulb", "Test yourself", "Short question sets built from real devices and comparisons in Q-Vault, each answer linked to the paper. Share a set with a class by its link.", "#/quiz"),
+      card("bulb", "Test yourself", "Short question sets built from real devices and comparisons in Coherence Vault, each answer linked to the paper. Share a set with a class by its link.", "#/quiz"),
       card("fridge", "Measurement setups", "Every recorded cryostat wiring drawn the same way: attenuation, filters, isolators and amplifiers per line.", "#/setups"),
       card("wave", "Simulate an experiment", "Turn a stored T1, T2 or Q into a synthetic decay, Ramsey trace or resonator sweep, and fit it.", "#/simulate"),
       card("sql", "Ask in SQL", "Run the saved queries or your own SQL against the whole database, right in the browser.", "#/sql"),
       card("plus", "Add or correct numbers", "Write a record in the editor, check it with the same validator the command line uses, and send it for review.", "#/edit"),
-      card("bulb", "Suggest a paper", "Paste a DOI or arXiv ID. The site checks whether Q-Vault has it already and files the suggestion.", "#/suggest"),
+      card("bulb", "Suggest a paper", "Paste a DOI or arXiv ID. The site checks whether Coherence Vault has it already and files the suggestion.", "#/suggest"),
       card("list", "Curation to-do list", "Papers waiting to be read, numbers to confirm against the published version, figures to digitize.", "#/tasks"),
       card("download", "Download", "Tables as CSV, the SQLite database, the bibliography and every record.", "#/download")),
     h("section.trust", {},
@@ -245,7 +245,7 @@ route("explore", (main, _args, params) => {
     out.replaceChildren(
       h("div.row", {}, h("p", {}, h("b", {}, rows.length), " values from ", h("b", {}, new Set(rows.map(r => r.citekey)).size), " papers"),
         h("div.actions", {},
-          h("button", { onclick: () => download("qvault_measurements_filtered.csv", toCSV(rows)) }, "Download these rows (CSV)"),
+          h("button", { onclick: () => download("cvault_measurements_filtered.csv", toCSV(rows)) }, "Download these rows (CSV)"),
           h("button.secondary", { onclick: () => go("sql", { q: exploreSQL(state) }) }, "Open as SQL"))),
       plot,
       table(rows, [
@@ -334,7 +334,7 @@ route("paper", (main, [key]) => {
   const series = rec.series || [];
   if (series.length) {
     main.append(h("div.section-head", {}, h("h2", {}, "Figures and tables"),
-      h("p.muted", {}, "Replotted from the numbers Q-Vault holds, not copied from the paper. Each card says where the numbers are, so you can compare with the original.")));
+      h("p.muted", {}, "Replotted from the numbers Coherence Vault holds, not copied from the paper. Each card says where the numbers are, so you can compare with the original.")));
     main.append(h("div.fig-grid", {}, series.map(sr => figureCard(key, sr))));
   }
   if ((rec.pending_figures || []).length)
@@ -419,7 +419,7 @@ route("figures", (main, _args, params) => {
   all.forEach(({ sr }) => { counts[sr.quantity] = (counts[sr.quantity] || 0) + 1; });
   const shown = all.filter(f => !q || f.sr.quantity === q).sort((a, b) => b.year - a.year);
   main.append(h("h1", {}, "Figures"),
-    h("p.lede", {}, "Every table and curve in Q-Vault, replotted from the stored numbers. The original figures stay with their publishers, so each card links to the exact place in the paper the numbers came from."),
+    h("p.lede", {}, "Every table and curve in Coherence Vault, replotted from the stored numbers. The original figures stay with their publishers, so each card links to the exact place in the paper the numbers came from."),
     h("div.chips", { role: "group", "aria-label": "Quantity" },
       h("a.chip", { href: "#/figures", "aria-current": q ? "false" : "true" }, `All (${all.length})`),
       Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(k => h("a.chip", { href: `#/figures?quantity=${encodeURIComponent(k)}`, "aria-current": k === q ? "true" : "false" }, `${k} (${counts[k]})`))),
@@ -507,7 +507,7 @@ route("sql", (main, _args, params) => {
       window.QVUsage?.event("sql", "run", { saved: (saved.find(([, q]) => q.sql.trim() === ta.value.trim()) || ["custom"])[0], value: QVUsage.bucket(rows.length) });
       out.replaceChildren(
         h("div.row", {}, h("p", {}, h("b", {}, rows.length), " rows"),
-          h("button", { onclick: () => download("qvault_query.csv", toCSV(rows, columns)) }, "Download (CSV)")),
+          h("button", { onclick: () => download("cvault_query.csv", toCSV(rows, columns)) }, "Download (CSV)")),
         table(rows, columns.map(c => [c, c, r => (c === "citekey" && QV.sourceMap[r[c]] ? paperLink(r[c]) : typeof r[c] === "number" ? fmt(r[c], 4) : r[c])])));
     } catch (err) {
       out.replaceChildren(h("div.notice.error", {}, String(err.message || err)));
@@ -554,8 +554,8 @@ route("suggest", (main, _args, params) => {
     const [kind, id] = parseIdentifier(fd.identifier);
     if (!kind) { result.replaceChildren(h("div.notice.error", {}, "That does not look like a DOI, an arXiv ID or a link containing one.")); return; }
     const hit = findWork(kind, id);
-    if (hit?.where === "qvault") {
-      result.replaceChildren(h("div.notice", {}, "Q-Vault already has this paper: ", h("a", { href: `#/paper/${encodeURIComponent(hit.entry.key)}` }, h("b", {}, plainBib(hit.entry.fields?.title || "") || hit.entry.key)), ` (${sourceLabel(hit.entry.key)}). To correct or add numbers, `, h("a", { href: `#/edit/${hit.entry.key}` }, "edit its record"), " or ", h("a", { href: `#/report?source=${encodeURIComponent(hit.entry.key)}` }, "report a wrong number"), "."));
+    if (hit?.where === "cvault") {
+      result.replaceChildren(h("div.notice", {}, "Coherence Vault already has this paper: ", h("a", { href: `#/paper/${encodeURIComponent(hit.entry.key)}` }, h("b", {}, plainBib(hit.entry.fields?.title || "") || hit.entry.key)), ` (${sourceLabel(hit.entry.key)}). To correct or add numbers, `, h("a", { href: `#/edit/${hit.entry.key}` }, "edit its record"), " or ", h("a", { href: `#/report?source=${encodeURIComponent(hit.entry.key)}` }, "report a wrong number"), "."));
       return;
     }
     if (hit?.where === "candidates") {
@@ -565,19 +565,19 @@ route("suggest", (main, _args, params) => {
     const url = issueURL("suggest-paper.yml", { identifier: fd.identifier.trim(), data: fd.data, dataset: fd.dataset, author: fd.author, notes: fd.notes }, `Suggest: ${kind === "doi" ? "doi:" : "arXiv:"}${id}`);
     const cli = `python scripts/suggest.py ${id} --note "${(fd.data || "").replace(/"/g, "'")}"`;
     result.replaceChildren(h("div.notice.ok", {},
-      h("p", {}, h("b", {}, `${kind === "doi" ? "DOI" : "arXiv"} ${id}`), " is not in Q-Vault or the intake queue yet."),
+      h("p", {}, h("b", {}, `${kind === "doi" ? "DOI" : "arXiv"} ${id}`), " is not in Coherence Vault or the intake queue yet."),
       h("p", {}, "Send it on GitHub or by email. A curator adds it to the reading queue, reads the paper from an open copy and replies; on GitHub you can follow progress on the issue."),
-      h("p.small.muted", {}, "Q-Vault reads only open versions: arXiv, or a published version under a Creative Commons license. If your paper is paywalled, an arXiv version lets us include it."),
+      h("p.small.muted", {}, "Coherence Vault reads only open versions: arXiv, or a published version under a Creative Commons license. If your paper is paywalled, an arXiv version lets us include it."),
       h("div.actions", {},
         h("a.button", { href: url, target: "_blank", rel: "noopener" }, "Submit on GitHub"),
-        h("a.button.secondary", { href: mailtoURL(`Q-Vault paper suggestion: ${id}`, { Paper: fd.identifier.trim(), "Data it reports": fd.data, "Raw data or dataset": fd.dataset, "Author?": fd.author, Notes: fd.notes }) }, "Email the suggestion instead"),
+        h("a.button.secondary", { href: mailtoURL(`Coherence Vault paper suggestion: ${id}`, { Paper: fd.identifier.trim(), "Data it reports": fd.data, "Raw data or dataset": fd.dataset, "Author?": fd.author, Notes: fd.notes }) }, "Email the suggestion instead"),
         QV_CONFIG.googleFormURL ? h("a.button.secondary", { href: QV_CONFIG.googleFormURL, target: "_blank", rel: "noopener" }, "Use the Google Form") : null,
         h("a.button.secondary", { href: `#/benchmark?id=${encodeURIComponent(fd.identifier.trim())}` }, "See where it stands")),
       githubNote(),
       h("details", {}, h("summary", {}, "For contributors with a local clone"), h("pre.code", {}, cli))));
   };
   main.append(h("h1", {}, "Suggest a paper"),
-    h("p.muted", {}, "Point Q-Vault at a paper with superconducting qubit or resonator coherence or loss data. The check below runs on your computer against the current bibliography and intake queue."),
+    h("p.muted", {}, "Point Coherence Vault at a paper with superconducting qubit or resonator coherence or loss data. The check below runs on your computer against the current bibliography and intake queue."),
     form, result);
   if (params.get("id")) check();
 });
@@ -589,7 +589,7 @@ function mailtoURL(subject, fields) {
   const body = Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n\n");
   return `mailto:${QV_FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
-const githubNote = () => h("p.small.muted.gh-note", {}, "The GitHub button needs a free GitHub account. No account, or rather not post publicly? Use the email button: it opens your email with the same text, addressed to the Q-Vault lead.");
+const githubNote = () => h("p.small.muted.gh-note", {}, "The GitHub button needs a free GitHub account. No account, or rather not post publicly? Use the email button: it opens your email with the same text, addressed to the Coherence Vault lead.");
 
 route("report", (main, _args, params) => {
   const src = params.get("source") || "";
@@ -598,13 +598,13 @@ route("report", (main, _args, params) => {
     const fd = Object.fromEntries(new FormData(form));
     window.open(issueURL("report-data-problem.yml", fd, `Data: ${fd.source}`), "_blank", "noopener");
   } },
-  h("label", {}, "Paper (required): its Q-Vault key, DOI or arXiv ID", h("input", { name: "source", required: true, value: src, list: "citekeys", placeholder: "for example place2020new, as shown on the paper's page" })),
+  h("label", {}, "Paper (required): its Coherence Vault key, DOI or arXiv ID", h("input", { name: "source", required: true, value: src, list: "citekeys", placeholder: "for example place2020new, as shown on the paper's page" })),
   h("datalist", { id: "citekeys" }, QV.sources.map(s => h("option", { value: s.citekey }))),
   h("label", {}, "Which value, and what is wrong? (required)", h("textarea", { name: "value", rows: 3, required: true, placeholder: "Quantity, device and the stored value, and what the paper says instead" }, params.get("value") || "")),
   h("label", {}, "Where in the paper (required)", h("input", { name: "location", required: true, value: params.get("location") || "", placeholder: "Table I of the published version, or Fig. 2b of arXiv v2" })),
   h("div.actions", {}, h("button", { type: "submit" }, "Open the report on GitHub"),
     h("button.secondary", { type: "button", onclick: () => { if (!form.reportValidity()) return; const fd = Object.fromEntries(new FormData(form));
-      location.href = mailtoURL(`Q-Vault data report: ${fd.source}`, { Paper: fd.source, "Value and problem": fd.value, "Where in the paper": fd.location }); } }, "Email the report instead")),
+      location.href = mailtoURL(`Coherence Vault data report: ${fd.source}`, { Paper: fd.source, "Value and problem": fd.value, "Where in the paper": fd.location }); } }, "Email the report instead")),
   githubNote());
   main.append(h("h1", {}, "Report a wrong number"),
     h("p.muted", {}, "A curator checks the report against the paper. If the paper supports it, the old value is marked superseded and the corrected one is added, so the history stays visible. To fix it yourself, ",
@@ -653,13 +653,13 @@ route("download", main => {
     h("p.muted", {}, `Built from commit ${QV.bundle.commit || "unknown"} of ${QV.repo} on ${QV.bundle.built}. Every file is the exact file in the repository.`),
     group("Tables", files.filter(p => p.startsWith("data/build/")), "One row per value or point, joined with device and paper. Open in any spreadsheet."),
     h("section", {}, h("h2", {}, "SQLite database"), h("p.muted", {}, "The same tables as the SQL page, in one file for Python, R or DB Browser for SQLite."),
-      h("button", { onclick: async () => download("qvault.sqlite", (await getSQL()).export(), "application/x-sqlite3") }, "Download qvault.sqlite")),
+      h("button", { onclick: async () => download("cvault.sqlite", (await getSQL()).export(), "application/x-sqlite3") }, "Download cvault.sqlite")),
     group("Bibliography", files.filter(p => p.startsWith("bib/"))),
     h("section", {}, h("h2", {}, "Every record"), h("p.muted", {}, "All YAML records in one file, separated by YAML document markers."),
-      h("button", { onclick: () => download("qvault_records.yaml", QV.recordPaths.map(p => `# ${p}\n---\n${QV.files[p]}`).join("\n"), "text/yaml") }, "Download all records")),
+      h("button", { onclick: () => download("cvault_records.yaml", QV.recordPaths.map(p => `# ${p}\n---\n${QV.files[p]}`).join("\n"), "text/yaml") }, "Download all records")),
     group("Logs and schema", files.filter(p => p.startsWith("logs/") || p.startsWith("schema/"))),
     h("section.notice", {}, h("h2", {}, "Use the data in code"),
-      h("pre.code", {}, `import pandas as pd\nm = pd.read_csv("qvault_measurements.csv")\nm = m[m.status == "current"]\nm[(m.quantity == "T1") & (m.type == "transmon")].sort_values("value_si")`),
+      h("pre.code", {}, `import pandas as pd\nm = pd.read_csv("cvault_measurements.csv")\nm = m[m.status == "current"]\nm[(m.quantity == "T1") & (m.type == "transmon")].sort_values("value_si")`),
       h("p", {}, "The ", h("a", { href: "#/python" }, "Python page"), " has ready-made scripts and notebooks that read these tables straight from this site, and every comparison on the ",
         h("a", { href: "#/analyze" }, "Analyze page"), " exports as a notebook. The student labs in ", h("a", { href: ghURL("tree/main/labs"), target: "_blank", rel: "noopener" }, "labs/"), " walk through fitting T1 and resonator Q.")));
 });
@@ -686,10 +686,10 @@ route("tools", main => {
 route("help", main => {
   const rows = [
     ["Browse the tables", "open data/build/*.csv", "#/explore", "Explore"],
-    ["Plot a paper's tables and curves", "matplotlib on data/build/qvault_series_points.csv", "#/figures", "Figures"],
-    ["Compare qubit designs and fabrication", "open data/build/qvault_devices.csv", "#/fabrication", "Fabrication"],
-    ["Compare cryostat wiring", "open data/build/qvault_setup_parts.csv", "#/setups", "Setups"],
-    ["Make and fit synthetic T1, T2 or S21 data", "labs/qvlabs.py simulate_t1, simulate_ramsey, simulate_s21_notch", "#/simulate", "Simulate"],
+    ["Plot a paper's tables and curves", "matplotlib on data/build/cvault_series_points.csv", "#/figures", "Figures"],
+    ["Compare qubit designs and fabrication", "open data/build/cvault_devices.csv", "#/fabrication", "Fabrication"],
+    ["Compare cryostat wiring", "open data/build/cvault_setup_parts.csv", "#/setups", "Setups"],
+    ["Make and fit synthetic T1, T2 or S21 data", "labs/cvlabs.py simulate_t1, simulate_ramsey, simulate_s21_notch", "#/simulate", "Simulate"],
     ["Run a saved or custom query", "scripts/serve.sh (Datasette) or sqlite3", "#/sql", "SQL"],
     ["See where a number came from", "open data/sources/<citekey>.yaml", "#/explore", "a paper's page"],
     ["Suggest a paper", "python scripts/suggest.py <doi|arXiv>", "#/suggest", "Suggest"],

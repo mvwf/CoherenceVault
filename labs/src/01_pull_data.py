@@ -1,7 +1,7 @@
 # %% [markdown]
-# # Lab 1. Pulling coherence data from Q-Vault
+# # Lab 1. Pulling coherence data from Coherence Vault
 #
-# Q-Vault stores T1, T2, quality factors and loss tangents from the literature, together with how each
+# Coherence Vault stores T1, T2, quality factors and loss tangents from the literature, together with how each
 # device was made and where each number appears in its paper. In this lab you load the database, filter
 # it fairly, and check one paper's numbers against the relation Q = 2 pi f T1.
 #
@@ -16,14 +16,14 @@ import sys
 from pathlib import Path
 
 here = Path.cwd()
-sys.path.insert(0, str(here if (here / "qvlabs.py").exists() else here.parent))
+sys.path.insert(0, str(here if (here / "cvlabs.py").exists() else here.parent))
 
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import qvlabs as qv
+import cvlabs as cv
 
-m = qv.load_measurements()
+m = cv.load_measurements()
 print(m.shape)
 m[["citekey", "device_id", "quantity", "value", "unit", "statistic", "tier", "data_location", "source_version"]].head(10)
 
@@ -85,7 +85,7 @@ ax.legend(fontsize=7)
 
 # %%
 try:
-    con = qv.connect()
+    con = cv.connect()
     sql = """SELECT citekey, base_metal, value, unit, statistic, tier
              FROM measurements_flat
              WHERE quantity = 'T1' AND type = 'transmon' AND status = 'current'
@@ -102,8 +102,8 @@ except FileNotFoundError as err:
 # factor (series S3) of 26 tantalum transmons, one row per qubit label.
 
 # %%
-place_T1 = qv.load_series("place2020new", "S1").set_index("label")
-place_Q = qv.load_series("place2020new", "S3").set_index("label")
+place_T1 = cv.load_series("place2020new", "S1").set_index("label")
+place_Q = cv.load_series("place2020new", "S3").set_index("label")
 place_T1[["value", "unit", "err", "tier", "data_location"]].head()
 
 # %% [markdown]
@@ -131,6 +131,6 @@ assert f_implied.between(3.0, 5.6).all()
 # %% [markdown]
 # ## Ground rules
 #
-# Numbers you compute here are analysis, not database entries. Q-Vault stores only values read from a
+# Numbers you compute here are analysis, not database entries. Coherence Vault stores only values read from a
 # source, with their location. If you find a value that looks wrong, open an issue on the repository
 # and name the citekey, the quantity and the place in the paper you checked.

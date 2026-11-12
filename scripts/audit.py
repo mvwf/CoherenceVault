@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit the database for internal consistency, beyond the schema rules that validate.py enforces.
 
-    python scripts/audit.py              # print the findings, write data/build/qvault_audit.csv
+    python scripts/audit.py              # print the findings, write data/build/cvault_audit.csv
     python scripts/audit.py --only KEY   # one record
 
 validate.py decides whether a record may enter the database. This script asks a different question:
@@ -54,7 +54,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from qvlib import BUILD_DIR, LOG_DIR, load_sources, parameter_rows, series_points, sub_device_map, to_si, T2_QUANTITIES  # noqa: E402
 
-OUT = BUILD_DIR / "qvault_audit.csv"
+OUT = BUILD_DIR / "cvault_audit.csv"
 REVIEWED = LOG_DIR / "audit_reviewed.csv"   # findings a curator looked at: citekey,check,device,match,resolution,reviewed_by,date
 QUBIT_TYPES = {"transmon", "fluxonium", "flux_qubit", "gatemon", "xmon", "merged_element_transmon", "qubit"}
 LOW_POWER = ("Qi_SP", "Qi_LP")
@@ -537,7 +537,7 @@ SEVERITY_ORDER = {"error": 0, "warn": 1, "info": 2, "reviewed": 3}
 
 
 def write(F: Findings, marked: bool = False) -> int:
-    """Write the findings, marked against logs/audit_reviewed.csv, to data/build/qvault_audit.csv."""
+    """Write the findings, marked against logs/audit_reviewed.csv, to data/build/cvault_audit.csv."""
     if not marked:
         mark_reviewed(F, quiet=True)
     F.rows.sort(key=lambda r: (SEVERITY_ORDER[r["severity"]], r["check"], r["citekey"]))

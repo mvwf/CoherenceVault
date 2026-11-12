@@ -1,4 +1,4 @@
-/* Code.gs: the Q-Vault usage collector, a Google Apps Script web app bound to a Google Sheet the lab owns.
+/* Code.gs: the Coherence Vault usage collector, a Google Apps Script web app bound to a Google Sheet the lab owns.
  * Modelled on Qublitz's tools/outreach-collector/Code.gs.
  *
  *   POST (from web/usage.js)  { v: 1, events: [{ page, ev, day, dev, value?, dur_s?, x? }, ...] }

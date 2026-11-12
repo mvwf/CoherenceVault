@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bring bib/qvault.bib up to date with the published record. Needs internet access.
+"""Bring bib/cvault.bib up to date with the published record. Needs internet access.
 
 For every entry:
   1. arXiv API (export.arxiv.org) -> latest arXiv version, journal_ref, and DOI if the
@@ -20,7 +20,7 @@ Usage:
 Entries without an eprint are searched on arXiv by title and first author. An exact title match fills
 eprint (and with it the earliest-version year that citekeys use). A close match, typical when a
 preprint was retitled, goes to qv_arxiv_candidate for a curator to confirm and move to eprint.
-Set QVAULT_MAILTO=you@dartmouth.edu so Crossref can contact you (polite-pool etiquette).
+Set CVAULT_MAILTO=you@dartmouth.edu so Crossref can contact you (polite-pool etiquette).
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ from pathlib import Path
 from qvlib import BIB_PATH, LOG_DIR, _split_fields, read_bib, write_bib
 
 TODAY = dt.date.today().isoformat()
-UA = f"Q-Vault/0.1 (MARQUIS; mailto:{os.environ.get('QVAULT_MAILTO', 'unset')})"
+UA = f"Coherence Vault/0.1 (MARQUIS; mailto:{os.environ.get('CVAULT_MAILTO') or os.environ.get('QVAULT_MAILTO', 'unset')})"
 STANDARD = ["author", "title", "journal", "booktitle", "publisher", "volume", "number", "pages", "year", "month", "doi"]
 ATOM = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
 
@@ -147,7 +147,7 @@ def main() -> int:
     ap.add_argument("--only")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--sleep", type=float, default=3.0, help="seconds between API calls (arXiv asks for >=3)")
-    ap.add_argument("--bib", type=Path, default=BIB_PATH, help="bibliography to sync (default bib/qvault.bib)")
+    ap.add_argument("--bib", type=Path, default=BIB_PATH, help="bibliography to sync (default bib/cvault.bib)")
     args = ap.parse_args()
 
     header, entries = read_bib(args.bib)

@@ -7,41 +7,41 @@
 # the choice of delays sets your precision, check that your error bars are honest, and then look at
 # how a real T1 fluctuates over hours.
 #
-# Q-Vault does not yet hold raw decay traces. Therefore Parts A and B use a **synthetic** instrument
-# (`qv.simulate_t1`) seeded with a real T1 from the database, and Part C uses real published values.
+# Coherence Vault does not yet hold raw decay traces. Therefore Parts A and B use a **synthetic** instrument
+# (`cv.simulate_t1`) seeded with a real T1 from the database, and Part C uses real published values.
 #
-# **Synthetic data is for practice only and never enters Q-Vault.**
+# **Synthetic data is for practice only and never enters Coherence Vault.**
 
 # %%
 import sys
 from pathlib import Path
 
 here = Path.cwd()
-sys.path.insert(0, str(here if (here / "qvlabs.py").exists() else here.parent))
+sys.path.insert(0, str(here if (here / "cvlabs.py").exists() else here.parent))
 
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
-import qvlabs as qv
+import cvlabs as cv
 
 rng = np.random.default_rng(2026)
 
 # %% [markdown]
 # ## Part A. One T1 experiment
 #
-# We take the 12 h average T1 of the fluxonium of Somoroff et al. (2023) from Q-Vault and use it as the
+# We take the 12 h average T1 of the fluxonium of Somoroff et al. (2023) from Coherence Vault and use it as the
 # "true" T1 of our synthetic qubit. Note that we read it from the database rather than typing it in.
 
 # %%
-m = qv.load_measurements()
+m = cv.load_measurements()
 ref = m[(m.citekey == "somoroff2021millisecond") & (m.quantity == "T1") & (m.statistic == "time_avg")].iloc[0]
 print(ref[["value", "unit", "uncertainty", "statistic", "tier", "data_location", "source_version"]])
 
 T1_true = ref.value_si * 1e6          # in us
 delays = np.linspace(0, 4 * T1_true, 41)
 n_shots = 500
-p = qv.simulate_t1(T1_true, delays, n_shots=n_shots, rng=rng)
+p = cv.simulate_t1(T1_true, delays, n_shots=n_shots, rng=rng)
 
 plt.plot(delays, p, "o")
 plt.xlabel("delay (us)")
@@ -133,7 +133,7 @@ for k in max_delays:
     t = np.linspace(0, k * T1_true, 41)
     fits = []
     for _ in range(50):
-        y = qv.simulate_t1(T1_true, t, n_shots=n_shots, rng=rng)
+        y = cv.simulate_t1(T1_true, t, n_shots=n_shots, rng=rng)
         try:
             popt_k, _ = curve_fit(decay, t, y, p0=[0.9, T1_true, 0.1],
                                   sigma=shot_sigma(y, n_shots), absolute_sigma=True, maxfev=5000)
@@ -165,7 +165,7 @@ pulls = None
 # BEGIN SOLUTION
 pulls = []
 for _ in range(300):
-    y = qv.simulate_t1(T1_true, delays, n_shots=n_shots, rng=rng)
+    y = cv.simulate_t1(T1_true, delays, n_shots=n_shots, rng=rng)
     popt_i, pcov_i = curve_fit(decay, delays, y, p0=[0.9, T1_true, 0.1],
                                sigma=shot_sigma(y, n_shots), absolute_sigma=True)
     pulls.append((popt_i[1] - T1_true) / np.sqrt(pcov_i[1, 1]))
@@ -185,8 +185,8 @@ print(f"pull mean {np.mean(pulls):.2f}, standard deviation {np.std(pulls):.2f}")
 #
 # ### Exercise 2.5
 #
-# Simulate a Ramsey experiment with `qv.simulate_ramsey`, using the 12 h average T2R of the same
-# Somoroff fluxonium (read it from Q-Vault) and a detuning of 5 kHz (0.005 MHz, since times are in us).
+# Simulate a Ramsey experiment with `cv.simulate_ramsey`, using the 12 h average T2R of the same
+# Somoroff fluxonium (read it from Coherence Vault) and a detuning of 5 kHz (0.005 MHz, since times are in us).
 # Fit it, store the result in `T2_fit`, and check the physical bound T2 <= 2 T1 against `T1_true`.
 
 # %%
@@ -196,7 +196,7 @@ T2_true = m[(m.citekey == "somoroff2021millisecond") & (m.quantity == "T2R")
             & (m.statistic == "time_avg")].iloc[0].value_si * 1e6
 detuning = 0.005
 t_r = np.linspace(0, 3 * T2_true, 301)
-y = qv.simulate_ramsey(T2_true, detuning, t_r, n_shots=n_shots, rng=rng)
+y = cv.simulate_ramsey(T2_true, detuning, t_r, n_shots=n_shots, rng=rng)
 
 
 def ramsey(t, A, T2, f, phi, B):
@@ -218,14 +218,14 @@ print(f"T2 = {T2_fit:.0f} us, 2 T1 = {2 * T1_true:.0f} us, bound satisfied: {T2_
 #
 # ## Part C. Real T1 fluctuates
 #
-# Somoroff et al. measured T1 and T2R 48 times over 12 hours (Fig. 2(a)). Q-Vault holds those points,
+# Somoroff et al. measured T1 and T2R 48 times over 12 hours (Fig. 2(a)). Coherence Vault holds those points,
 # digitized from the figure (tier C). A fit gives one T1 with a small error bar, yet the T1 of a real
 # qubit drifts from hour to hour, mostly because two-level-system defects wander in and out of
 # resonance with it.
 
 # %%
-s1 = qv.load_series("somoroff2021millisecond", "S1")
-s2 = qv.load_series("somoroff2021millisecond", "S2")
+s1 = cv.load_series("somoroff2021millisecond", "S1")
+s2 = cv.load_series("somoroff2021millisecond", "S2")
 s1[["x", "value", "unit", "method", "tier", "data_location"]].head()
 
 # %% [markdown]
@@ -268,7 +268,7 @@ Q_flux = None
 # BEGIN SOLUTION
 f_flux = m[(m.citekey == "somoroff2021millisecond")].iloc[0].freq_GHz_min * 1e9
 Q_flux = 2 * np.pi * f_flux * ref.value_si
-Q_place = qv.load_series("place2020new", "S3").value
+Q_place = cv.load_series("place2020new", "S3").value
 print(f"Place transmons: Q from {Q_place.min():.2e} to {Q_place.max():.2e}")
 # END SOLUTION
 print(f"fluxonium Q = {Q_flux:.2e}")

@@ -1,4 +1,4 @@
-// Q-Vault website, shared code: the data bundle, parsers, routing, and helpers.
+// Coherence Vault website, shared code: the data bundle, parsers, routing, and helpers.
 // Plain scripts with no build step, so the site also works when web/index.html is opened from disk.
 "use strict";
 
@@ -147,35 +147,35 @@ function bibIds(f) {
 // ------------------------------------------------------------------ the data bundle
 
 function loadBundle() {
-  const B = window.QVAULT_BUNDLE;
+  const B = window.CVAULT_BUNDLE;
   if (!B) return false;
   const F = B.files;
   QV.bundle = B;
   QV.repo = B.repo;
   QV.files = F;
   QV.csv = name => (F[name] ? parseCSV(F[name]) : []);
-  QV.measAll = QV.csv("data/build/qvault_measurements.csv");
+  QV.measAll = QV.csv("data/build/cvault_measurements.csv");
   QV.meas = QV.measAll.filter(r => r.status === "current");
-  QV.points = QV.csv("data/build/qvault_series_points.csv");
-  QV.sources = QV.csv("data/build/qvault_sources.csv");
+  QV.points = QV.csv("data/build/cvault_series_points.csv");
+  QV.sources = QV.csv("data/build/cvault_sources.csv");
   QV.sourceMap = Object.fromEntries(QV.sources.map(s => [s.citekey, s]));
-  QV.subDevices = QV.csv("data/build/qvault_sub_devices.csv");
-  QV.devices = QV.csv("data/build/qvault_devices.csv");
-  QV.setupParts = QV.csv("data/build/qvault_setup_parts.csv");
-  QV.params = QV.csv("data/build/qvault_parameters.csv");
-  QV.resources = QV.csv("data/build/qvault_resources.csv");
-  QV.citations = QV.csv("data/build/qvault_citations.csv");
-  QV.openAccess = Object.fromEntries(QV.csv("data/build/qvault_open_access.csv").map(r => [r.citekey, r]));
-  QV.citeCounts = Object.fromEntries(QV.csv("data/build/qvault_citation_counts.csv").map(r => [r.citekey, r]));
-  QV.audit = QV.csv("data/build/qvault_audit.csv");
+  QV.subDevices = QV.csv("data/build/cvault_sub_devices.csv");
+  QV.devices = QV.csv("data/build/cvault_devices.csv");
+  QV.setupParts = QV.csv("data/build/cvault_setup_parts.csv");
+  QV.params = QV.csv("data/build/cvault_parameters.csv");
+  QV.resources = QV.csv("data/build/cvault_resources.csv");
+  QV.citations = QV.csv("data/build/cvault_citations.csv");
+  QV.openAccess = Object.fromEntries(QV.csv("data/build/cvault_open_access.csv").map(r => [r.citekey, r]));
+  QV.citeCounts = Object.fromEntries(QV.csv("data/build/cvault_citation_counts.csv").map(r => [r.citekey, r]));
+  QV.audit = QV.csv("data/build/cvault_audit.csv");
   QV.tasks = QV.csv("logs/vor_queue.csv");
   QV.curationLog = QV.csv("logs/curation_log.csv");
   QV.versionLog = QV.csv("logs/version_log.csv");
-  QV.bib = parseBib(F["bib/qvault.bib"] || "");
+  QV.bib = parseBib(F["bib/cvault.bib"] || "");
   QV.candidates = parseBib(F["bib/candidates.bib"] || "");
   QV.vocab = jsyaml.load(F["schema/vocab.yaml"] || "{}") || {};
   const meta = jsyaml.load(F["ui/metadata.yml"] || "{}") || {};
-  QV.queries = (meta.databases?.qvault?.queries) || {};
+  QV.queries = (meta.databases?.cvault?.queries) || {};
   QV.recordPaths = Object.keys(F).filter(p => p.startsWith("data/sources/") && p.endsWith(".yaml"));
   return true;
 }
@@ -183,10 +183,10 @@ function loadBundle() {
 QV.recordText = key => QV.files[`data/sources/${key}.yaml`];
 QV.record = key => { try { return jsyaml.load(QV.recordText(key) || ""); } catch { return null; } };
 
-// Where a citekey, DOI or arXiv ID already lives: in Q-Vault, in the intake queue, or nowhere.
+// Where a citekey, DOI or arXiv ID already lives: in Coherence Vault, in the intake queue, or nowhere.
 function findWork(kind, id) {
   id = (id || "").toLowerCase();
-  for (const [where, list] of [["qvault", QV.bib], ["candidates", QV.candidates]]) {
+  for (const [where, list] of [["cvault", QV.bib], ["candidates", QV.candidates]]) {
     for (const e of list) {
       const ids = bibIds(e.fields);
       if ((kind === "doi" && ids.doi === id) || (kind === "arxiv" && ids.aid.toLowerCase() === id) || (kind === "key" && e.key === id))
@@ -219,19 +219,19 @@ async function getSQL() {
   const db = new SQL.Database();
   // The tables carry the names of the Datasette views, so the saved queries of ui/metadata.yml run unchanged.
   const tables = {
-    measurements_flat: "data/build/qvault_measurements.csv",
-    series_points_flat: "data/build/qvault_series_points.csv",
-    sources: "data/build/qvault_sources.csv",
-    sub_devices: "data/build/qvault_sub_devices.csv",
-    setup_parts: "data/build/qvault_setup_parts.csv",
-    devices: "data/build/qvault_devices.csv",
-    series_summary: "data/build/qvault_series_summary.csv",
-    parameters: "data/build/qvault_parameters.csv",
-    resources: "data/build/qvault_resources.csv",
-    citations: "data/build/qvault_citations.csv",
-    citation_counts: "data/build/qvault_citation_counts.csv",
-    open_access: "data/build/qvault_open_access.csv",
-    audit: "data/build/qvault_audit.csv",
+    measurements_flat: "data/build/cvault_measurements.csv",
+    series_points_flat: "data/build/cvault_series_points.csv",
+    sources: "data/build/cvault_sources.csv",
+    sub_devices: "data/build/cvault_sub_devices.csv",
+    setup_parts: "data/build/cvault_setup_parts.csv",
+    devices: "data/build/cvault_devices.csv",
+    series_summary: "data/build/cvault_series_summary.csv",
+    parameters: "data/build/cvault_parameters.csv",
+    resources: "data/build/cvault_resources.csv",
+    citations: "data/build/cvault_citations.csv",
+    citation_counts: "data/build/cvault_citation_counts.csv",
+    open_access: "data/build/cvault_open_access.csv",
+    audit: "data/build/cvault_audit.csv",
     vor_queue: "logs/vor_queue.csv",
     curation_log: "logs/curation_log.csv",
     version_log: "logs/version_log.csv",

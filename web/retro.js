@@ -1,14 +1,14 @@
-/* retro.js: the QuBlitz Arena's retro look for the Q-Vault website, adapted from web/shared/retro.js of mvwf/qublitz
+/* retro.js: the QuBlitz Arena's retro look for the Coherence Vault website, adapted from web/shared/retro.js of mvwf/qublitz
  * (same theme names and palettes, same fonts from vendor/retro-fonts.js, copied unchanged from Qublitz).
  *
- * Load it in <head> right after vendor/retro-fonts.js, so the theme is set before the first paint. Q-Vault's
+ * Load it in <head> right after vendor/retro-fonts.js, so the theme is set before the first paint. Coherence Vault's
  * stylesheet is built on colour tokens, so a theme is one token set in style.css (:root[data-theme="arena"] and so
  * on) rather than the CSS rewriting that the Qublitz pages need.
  *
  * Themes: arena (default, as in Qublitz), synthwave, phosphor, and the classic light and dark looks. Choose with
  * ?theme=<name> in the link (index.html?theme=phosphor#/explore), or with the ◐ switch in the top bar, which cycles
- * through them. The choice is remembered in this browser only. Qublitz and Q-Vault share the mvwf.github.io origin,
- * so a theme picked in Qublitz is used here until a Q-Vault theme is picked.
+ * through them. The choice is remembered in this browser only. Qublitz and Coherence Vault share the mvwf.github.io origin,
+ * so a theme picked in Qublitz is used here until a Coherence Vault theme is picked.
  */
 (function (root) {
   "use strict";
@@ -17,7 +17,7 @@
   const RETRO = ["arena", "synthwave", "phosphor"];
   const LABEL = { arena: "Arena", synthwave: "Synthwave", phosphor: "Phosphor", light: "Classic light", dark: "Classic dark" };
   const BG = { arena: "#070a16", synthwave: "#12051f", phosphor: "#030a05", light: "#f6f6f3", dark: "#121211" };
-  const KEY = "qvault-theme", QUBLITZ_KEY = "qublitz_theme";
+  const KEY = "qvault-theme", QUBLITZ_KEY = "qublitz_theme";   // qvault-theme is shared with Qublitz, keep the name
   const read = k => { try { return root.localStorage.getItem(k); } catch (e) { return null; } };
 
   let theme = "arena";

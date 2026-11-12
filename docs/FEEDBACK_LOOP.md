@@ -1,6 +1,6 @@
 # The feedback loop: from what visitors say to a merged change, and back
 
-Q-Vault improves fastest when every piece of feedback reaches the people who can act on it, with enough context to
+Coherence Vault improves fastest when every piece of feedback reaches the people who can act on it, with enough context to
 act, and when each change is checked against the numbers that prompted it. This page describes that loop. It is the
 same loop for Qublitz, so one weekly routine covers both sites.
 
@@ -48,7 +48,7 @@ per week.
 
 ## 3. Act, in small pull requests
 
-In Claude Code, `/improve` reads this week's digests for Q-Vault and Qublitz, proposes the few changes most likely to
+In Claude Code, `/improve` reads this week's digests for Coherence Vault and Qublitz, proposes the few changes most likely to
 help, and after a yes makes each one as its own branch and pull request. Each pull request body starts with
 `Feedback:` and the issue or flag it answers, and adds one entry to the improvements log. The PI reviews and merges as
 usual. Without Claude Code the same steps work by hand.

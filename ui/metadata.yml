@@ -1,5 +1,5 @@
-# Datasette configuration for browsing Q-Vault. Start it with scripts/serve.sh.
-title: MARQUIS Q-Vault
+# Datasette configuration for browsing Coherence Vault. Start it with scripts/serve.sh.
+title: MARQUIS Coherence Vault
 description_html: >-
   Superconducting-circuit coherence data from the literature. Every number links to its source, the
   exact version read and its location in that source. Tier D and human_verified = false values are
@@ -7,7 +7,7 @@ description_html: >-
 source: github.com/mvwf/MARQUIS_Q_VAULT
 source_url: https://github.com/mvwf/MARQUIS_Q_VAULT
 databases:
-  qvault:
+  cvault:
     tables:
       measurements_flat:
         description: One row per headline value (best, median, mean...) with its device and citation.

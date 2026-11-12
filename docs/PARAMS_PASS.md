@@ -1,7 +1,7 @@
 # Circuit parameter pass
 
 This pass reads every record's paper once more, for its circuit parameters, its readout and its design files.
-The coherence numbers are already in Q-Vault. What was missing are the numbers that tell a reader what kind of
+The coherence numbers are already in Coherence Vault. What was missing are the numbers that tell a reader what kind of
 circuit produced them: the qubit frequency, anharmonicity, EJ and EC, the readout resonator frequency,
 linewidth, dispersive shift and coupling, the Purcell limit and the thermal population, plus links to layout
 files, code and raw data. Before this pass most of those sat in free-text notes, where no query can reach them.

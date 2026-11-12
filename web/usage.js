@@ -1,4 +1,4 @@
-/* usage.js: anonymous usage counts for the Q-Vault website, modelled on Qublitz's web/shared/outreach.js.
+/* usage.js: anonymous usage counts for the Coherence Vault website, modelled on Qublitz's web/shared/outreach.js.
  *
  * WHAT IS SENT, AND WHEN. Nothing at all unless QV_USAGE.endpoint is set (usage-config.js), the page is served over
  * http(s) (not a downloaded copy opened from disk), the host is not a test host (localhost, an automated browser),
@@ -176,7 +176,7 @@
     if (!el) { el = document.createElement("span"); el.className = "usage-note"; foot.append(el); }
     const off = optedOut() || dnt();
     el.innerHTML = "";
-    el.append(off ? "Anonymous usage counts are off in this browser. " : "Anonymous usage counts help us improve Q-Vault. ");
+    el.append(off ? "Anonymous usage counts are off in this browser. " : "Anonymous usage counts help us improve Coherence Vault. ");
     const a = document.createElement("a"); a.href = "#/privacy"; a.textContent = "Privacy"; el.append(a);
     if (!dnt()) {
       el.append(" · ");

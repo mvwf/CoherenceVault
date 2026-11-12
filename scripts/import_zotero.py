@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bring papers from a Zotero BibTeX export into the Q-Vault intake queue (bib/candidates.bib).
+"""Bring papers from a Zotero BibTeX export into the Coherence Vault intake queue (bib/candidates.bib).
 
 Zotero is used to *find* papers and their identifiers, not as the source of bibliographic truth.
 Zotero exports carry stale or malformed fields, so imported entries keep only author, title, year,
@@ -8,7 +8,7 @@ standard fields from doi.org and the arXiv API.
 
 Three steps:
   triage   Score every Zotero entry for "superconducting circuit + coherence data", merge Zotero
-           duplicates, match against bib/qvault.bib and bib/candidates.bib, and write
+           duplicates, match against bib/cvault.bib and bib/candidates.bib, and write
            logs/zotero_candidates.csv. Mark the `include` column y or n by hand. Marks survive a
            re-run. The score only orders the list. It is not a decision. A `possible_match` (same
            first author within a year) is often the preprint of the same work under another title.
@@ -16,12 +16,12 @@ Three steps:
            When it is the same work, mark n and add the DOI to the existing entry instead.
   import   Add every row marked y (and any --keys) to bib/candidates.bib as a skeleton entry with a
            proposed citekey. Candidate keys are provisional until /curate moves the entry into
-           bib/qvault.bib, because the earliest public version may not be known yet.
+           bib/cvault.bib, because the earliest public version may not be known yet.
   pdf      Print the local PDF attachments (main text and supplements, all Zotero copies) for a
            citekey, DOI, arXiv ID or Zotero key, so /curate can read the full text.
 
 Usage:
-  export QVAULT_ZOTERO_BIB=/path/to/Zotero_export.bib     # or pass --zotero
+  export CVAULT_ZOTERO_BIB=/path/to/Zotero_export.bib     # or pass --zotero
   python scripts/import_zotero.py triage [--min-score 2]
   python scripts/import_zotero.py import [--keys zkey1,zkey2] [--dry-run]
   python scripts/import_zotero.py pdf place2020new
@@ -41,10 +41,10 @@ from qvlib import BIB_PATH, CANDIDATES_PATH, LOG_DIR, _split_fields, read_bib, w
 
 TODAY = dt.date.today().isoformat()
 TRIAGE_CSV = LOG_DIR / "zotero_candidates.csv"
-CANDIDATES_HEADER = """% Q-Vault intake queue. Papers accepted for Q-Vault whose numbers have not been extracted yet.
+CANDIDATES_HEADER = """% Coherence Vault intake queue. Papers accepted for Coherence Vault whose numbers have not been extracted yet.
 % Written by scripts/import_zotero.py and scripts/suggest.py, verified by scripts/sync_bib.py --bib bib/candidates.bib.
 % Keys here are PROVISIONAL. /curate confirms the earliest public version, fixes the key if needed,
-% and moves the entry into bib/qvault.bib together with data/sources/<citekey>.yaml.
+% and moves the entry into bib/cvault.bib together with data/sources/<citekey>.yaml.
 %   qv_zotero_key   key of the entry in the Zotero library it was imported from
 %   qv_imported     date of import
 %   qv_suggested, qv_suggested_by, qv_suggestion_issue, qv_suggestion_note, qv_relevance_score
@@ -207,12 +207,12 @@ def representative(group: list[dict]) -> dict:
                                      bool(e["f"].get("abstract")), len(e["f"])))
 
 
-# ---------------------------------------------------------------- Q-Vault side
+# ---------------------------------------------------------------- Coherence Vault side
 
 def load_qv() -> list[dict]:
-    """Entries of bib/qvault.bib and bib/candidates.bib with their identifiers."""
+    """Entries of bib/cvault.bib and bib/candidates.bib with their identifiers."""
     out = []
-    for path, where in ((BIB_PATH, "qvault"), (CANDIDATES_PATH, "candidate")):
+    for path, where in ((BIB_PATH, "cvault"), (CANDIDATES_PATH, "candidate")):
         if not path.exists():
             continue
         for e in read_bib(path)[1]:
@@ -297,7 +297,7 @@ def cmd_triage(args, zot: list[dict]) -> int:
         w.writerows(rows)
     new = [r for r in rows if not r["match"]]
     print(f"{len(zot)} Zotero entries, {len(rows)} works with score >= {args.min_score} or a mark")
-    print(f"  already in Q-Vault or candidates: {len(rows) - len(new)}")
+    print(f"  already in Coherence Vault or candidates: {len(rows) - len(new)}")
     print(f"  new: {len(new)} ({sum(1 for r in new if r['possible_match'])} with a possible match to check, "
           f"{sum(1 for r in new if r['has_pdf'])} with a local PDF)")
     print(f"  marked include: {sum(1 for r in rows if r['include'].lower() in YES | {'new'})}")
@@ -400,8 +400,8 @@ def cmd_pdf(args, zot: list[dict]) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--zotero", default=os.environ.get("QVAULT_ZOTERO_BIB"),
-                    help="Zotero BibTeX export (default: $QVAULT_ZOTERO_BIB)")
+    ap.add_argument("--zotero", default=os.environ.get("CVAULT_ZOTERO_BIB") or os.environ.get("QVAULT_ZOTERO_BIB"),
+                    help="Zotero BibTeX export (default: $CVAULT_ZOTERO_BIB)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("triage")
     t.add_argument("--min-score", type=int, default=2)
@@ -412,7 +412,7 @@ def main() -> int:
     p.add_argument("target", help="citekey, DOI, arXiv ID or Zotero key")
     args = ap.parse_args()
     if not args.zotero or not Path(args.zotero).exists():
-        ap.error("pass --zotero /path/to/export.bib or set QVAULT_ZOTERO_BIB")
+        ap.error("pass --zotero /path/to/export.bib or set CVAULT_ZOTERO_BIB")
     zot = read_zotero(Path(args.zotero))
     return {"triage": cmd_triage, "import": cmd_import, "pdf": cmd_pdf}[args.cmd](args, zot)
 

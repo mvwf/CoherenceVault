@@ -1,4 +1,4 @@
-/* levels-engine.js: energy levels of superconducting qubits for the Q-Vault website, from the same Hamiltonians and
+/* levels-engine.js: energy levels of superconducting qubits for the Coherence Vault website, from the same Hamiltonians and
  * conventions as scqubits (https://scqubits.readthedocs.io), so the numbers can be checked against it.
  *
  *   Transmon / Cooper-pair box:  H = 4 EC (n - ng)^2 - EJ cos(phi), in the charge basis n = -ncut..ncut
@@ -8,7 +8,7 @@
  *                                Richardson-extrapolated from two grid spacings (error of order h^4).
  *
  * Both are real symmetric tridiagonal matrices, so the lowest eigenvalues come from Sturm-sequence bisection, which is
- * robust and needs no library. Energies are in the units of EJ, EC and EL (GHz for E/h in Q-Vault).
+ * robust and needs no library. Energies are in the units of EJ, EC and EL (GHz for E/h in Coherence Vault).
  * web/tests/levels.test.js compares this file with scqubits reference spectra (scripts/scqubits_reference.py).
  *
  * Everything here is computed from parameters, so it is shown as a model value on the website and never stored.

@@ -96,7 +96,7 @@ const CitationEngine = (() => {
     return P.map(p => ({ x: p.x, y: p.y }));
   }
 
-  // Papers ranked by how often other Q-Vault papers cite them.
+  // Papers ranked by how often other Coherence Vault papers cite them.
   function ranking(g, top = 20) {
     return g.nodes.map((v, i) => ({ i, key: v.key, citedBy: v.citedBy.length, cites: v.cites.length }))
       .sort((a, b) => b.citedBy - a.citedBy || a.key.localeCompare(b.key)).slice(0, top);

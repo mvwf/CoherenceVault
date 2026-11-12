@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def bib_entries():
     out = {}
-    for fn in ("bib/candidates.bib", "bib/qvault.bib"):
+    for fn in ("bib/candidates.bib", "bib/cvault.bib"):
         for e in re.split(r"\n(?=@)", open(os.path.join(ROOT, fn), encoding="utf-8").read()):
             m = re.match(r"@\w+\{([^,]+),", e)
             if not m:
@@ -49,7 +49,7 @@ def skeleton(key, version, sha, pages, worker, figs, lab, note):
     fig_lines = "\n".join(f"# - {{figure: {lab_}, what: <data shown, or delete this line>}}   # p{p} {kind}"
                           for lab_, p, kind in figs) or "# (no figure captions found)"
     pi = f"\n# pi_lab: {note}" if note else ""
-    return f"""# Q-Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
+    return f"""# Coherence Vault source record. Written in the intake pass (docs/INTAKE_PASS.md). See schema/schema.md.
 # Prefilled by scripts/intake_prep.py: check the version line, then fill devices and measurements from digest.md.
 citekey: {key}
 institution: <from the affiliations in digest.md "Opening">{pi}

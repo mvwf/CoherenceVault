@@ -1,4 +1,4 @@
-// Q-Vault website, the compare tray and the Compare page.
+// Coherence Vault website, the compare tray and the Compare page.
 // Any device of any paper can be pinned (the "+ Compare" buttons on paper, parameter and figure pages, or a click on a
 // point in an overlay). The Compare page puts the pinned devices side by side: their per-device values overlaid on
 // shared axes, their circuit parameters and headline values, how they were designed and made, and how they were
@@ -8,7 +8,7 @@
 
 const CMP_COLORS = [1, 2, 3, 4, 5, 6].map(i => `var(--series-${i})`);
 const CMP_MAX = 6;
-const TRAY_KEY = "qvault-compare";   // the pins of this viewer, kept in this browser only
+const TRAY_KEY = "qvault-compare";   // the pins of this viewer (old qvault- key kept across the rename), kept in this browser only
 
 QV.tray = (() => {
   try { return QVCompare.parsePins((JSON.parse(localStorage.getItem(TRAY_KEY) || "[]") || []).join(",")).slice(0, CMP_MAX); }

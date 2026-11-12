@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Build the flat views of Q-Vault from data/sources + bib/qvault.bib.
+"""Build the flat views of Coherence Vault from data/sources + bib/cvault.bib.
 
 Outputs (never edit these by hand):
-  data/build/qvault_measurements.csv   one row per measurement, joined with device and citation
-  data/build/qvault_sources.csv        one row per source
-  data/build/qvault_series_points.csv  one row per series point, joined with device and citation
-  data/build/qvault_series_summary.csv derived count, min, median, mean, max of each per_device series
-  data/build/qvault_sub_devices.csv    one row per sub-device with its attributes
-  data/build/qvault_devices.csv        one row per device entry with its qubit design and fabrication
-  data/build/qvault_setup_parts.csv    one row per part of each cryostat wiring line, in signal order
-  data/build/qvault_resources.csv      one row per design file, code or data link a source makes available
-  data/build/qvault_parameters.csv     one row per qubit or resonator: its stored circuit parameters and coherence side by side
-  data/build/qvault.sqlite             tables: sources, devices, measurements, series_points,
+  data/build/cvault_measurements.csv   one row per measurement, joined with device and citation
+  data/build/cvault_sources.csv        one row per source
+  data/build/cvault_series_points.csv  one row per series point, joined with device and citation
+  data/build/cvault_series_summary.csv derived count, min, median, mean, max of each per_device series
+  data/build/cvault_sub_devices.csv    one row per sub-device with its attributes
+  data/build/cvault_devices.csv        one row per device entry with its qubit design and fabrication
+  data/build/cvault_setup_parts.csv    one row per part of each cryostat wiring line, in signal order
+  data/build/cvault_resources.csv      one row per design file, code or data link a source makes available
+  data/build/cvault_parameters.csv     one row per qubit or resonator: its stored circuit parameters and coherence side by side
+  data/build/cvault.sqlite             tables: sources, devices, measurements, series_points,
                                        series_summary, sub_devices, setup_parts (gitignored)
 """
 from __future__ import annotations
@@ -198,7 +198,7 @@ def main() -> None:
         ["first_author", "year", "journal", "doi", "arxiv", "qv_status"]
     devkey = {(r["citekey"], r["device_id"]): r for r in dev_rows}
     srckey = {r["citekey"]: r for r in src_rows}
-    with open(BUILD_DIR / "qvault_measurements.csv", "w", newline="") as f:
+    with open(BUILD_DIR / "cvault_measurements.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=flat_cols)
         w.writeheader()
         for m in meas_rows:
@@ -206,13 +206,13 @@ def main() -> None:
             row.update({c: devkey.get((m["citekey"], m["device_id"]), {}).get(c) for c in DEV_COLS if c not in ("citekey", "device_id")})
             row.update({c: srckey[m["citekey"]].get(c) for c in ["first_author", "year", "journal", "doi", "arxiv", "qv_status"]})
             w.writerow(row)
-    with open(BUILD_DIR / "qvault_sources.csv", "w", newline="") as f:
+    with open(BUILD_DIR / "cvault_sources.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SRC_COLS)
         w.writeheader()
         w.writerows(src_rows)
     point_flat = POINT_COLS + [c for c in DEV_COLS if c not in ("citekey", "device_id")] + \
         ["first_author", "year", "journal", "doi", "arxiv"]
-    with open(BUILD_DIR / "qvault_series_points.csv", "w", newline="") as f:
+    with open(BUILD_DIR / "cvault_series_points.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=point_flat)
         w.writeheader()
         for p in point_rows:
@@ -220,36 +220,36 @@ def main() -> None:
             row.update({c: devkey.get((p["citekey"], p["device_id"]), {}).get(c) for c in DEV_COLS if c not in ("citekey", "device_id")})
             row.update({c: srckey[p["citekey"]].get(c) for c in ["first_author", "year", "journal", "doi", "arxiv"]})
             w.writerow(row)
-    with open(BUILD_DIR / "qvault_devices.csv", "w", newline="") as f:
+    with open(BUILD_DIR / "cvault_devices.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=DEV_COLS)
         w.writeheader()
         w.writerows(dev_rows)
-    with open(BUILD_DIR / "qvault_sub_devices.csv", "w", newline="") as f:
+    with open(BUILD_DIR / "cvault_sub_devices.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SUBDEV_COLS)
         w.writeheader()
         w.writerows(sub_rows)
-    with open(BUILD_DIR / "qvault_setup_parts.csv", "w", newline="") as f:
+    with open(BUILD_DIR / "cvault_setup_parts.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SETUP_COLS)
         w.writeheader()
         w.writerows(setup_rows)
-    for fname, cols, rows in (("qvault_resources.csv", RESOURCE_COLS, res_rows), ("qvault_parameters.csv", PARAM_COLS, param_rows)):
+    for fname, cols, rows in (("cvault_resources.csv", RESOURCE_COLS, res_rows), ("cvault_parameters.csv", PARAM_COLS, param_rows)):
         with open(BUILD_DIR / fname, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=cols)
             w.writeheader()
             w.writerows(rows)
-    with open(BUILD_DIR / "qvault_series_summary.csv", "w", newline="") as f:
+    with open(BUILD_DIR / "cvault_series_summary.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SUMMARY_COLS)
         w.writeheader()
         w.writerows(summary_rows)
 
-    # Citation links between papers in Q-Vault (scripts/citations.py fetches them from OpenAlex and Semantic Scholar).
+    # Citation links between papers in Coherence Vault (scripts/citations.py fetches them from OpenAlex and Semantic Scholar).
     cite_rows = []
     cite_src = BUILD_DIR.parent / "citations" / "edges.csv"
     if cite_src.exists():
         keys = {r["citekey"] for r in src_rows}
         with open(cite_src, newline="") as f:
             cite_rows = [r for r in csv.DictReader(f) if r["citing"] in keys and r["cited"] in keys]
-    with open(BUILD_DIR / "qvault_citations.csv", "w", newline="") as f:
+    with open(BUILD_DIR / "cvault_citations.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=CITE_COLS)
         w.writeheader()
         w.writerows(cite_rows)
@@ -260,7 +260,7 @@ def main() -> None:
         keys = {r["citekey"] for r in src_rows}
         with open(count_src, newline="") as f:
             count_rows = [{c: r.get(c, "") for c in COUNT_COLS} for r in csv.DictReader(f) if r["citekey"] in keys]
-    with open(BUILD_DIR / "qvault_citation_counts.csv", "w", newline="") as f:
+    with open(BUILD_DIR / "cvault_citation_counts.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COUNT_COLS)
         w.writeheader()
         w.writerows(count_rows)
@@ -271,12 +271,12 @@ def main() -> None:
         keys = {r["citekey"] for r in src_rows}
         with open(oa_src, newline="") as f:
             oa_rows = [{c: r.get(c, "") for c in OA_COLS} for r in csv.DictReader(f) if r["citekey"] in keys]
-    with open(BUILD_DIR / "qvault_open_access.csv", "w", newline="") as f:
+    with open(BUILD_DIR / "cvault_open_access.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=OA_COLS)
         w.writeheader()
         w.writerows(oa_rows)
 
-    db = BUILD_DIR / "qvault.sqlite"
+    db = BUILD_DIR / "cvault.sqlite"
     db.unlink(missing_ok=True)
     con = sqlite3.connect(db)
     for name, cols, rows in (("sources", SRC_COLS, src_rows), ("devices", DEV_COLS, dev_rows), ("measurements", MEAS_COLS, meas_rows),
@@ -306,7 +306,7 @@ def main() -> None:
     con.close()
     print(f"built {len(src_rows)} sources, {len(dev_rows)} devices, {len(meas_rows)} measurements, "
           f"{len(point_rows)} series points -> {BUILD_DIR}")
-    findings = audit.write(audit.audit())             # data/build/qvault_audit.csv, consistency leads for curators
+    findings = audit.write(audit.audit())             # data/build/cvault_audit.csv, consistency leads for curators
     print(f"audit: {findings} findings -> {audit.OUT.relative_to(audit.OUT.parents[2])}")
     export_web.export()                               # web/data/bundle.js for the website
 

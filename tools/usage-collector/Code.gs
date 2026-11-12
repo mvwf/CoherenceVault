@@ -38,7 +38,7 @@ function doPost(e) {
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (!p.summary) return text_('q-vault usage collector: ok');
+  if (!p.summary) return text_('Coherence Vault usage collector: ok');
   var days = Math.max(1, Math.min(730, parseInt(p.days || '90', 10) || 90));
   var cache = CacheService.getScriptCache(), key = 'summary' + days + ':' + (cache.get('ver') || '0'), hit = cache.get(key);
   if (hit) return json_(hit);

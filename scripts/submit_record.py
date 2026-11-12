@@ -175,7 +175,9 @@ def from_issue(n: int) -> int:
         return 0
     form = issue_fields(issue["body"])
     record = strip_fence(form.get("record (yaml)", ""))
-    bib = form.get("bibtex entry (only for a paper not yet in q-vault)", "")
+    # The label said "Q-Vault" before the rename to Coherence Vault (2026-11-12), and older issues still use it.
+    bib = (form.get("bibtex entry (only for a paper not yet in coherence vault)")
+           or form.get("bibtex entry (only for a paper not yet in q-vault)", ""))
     note = form.get("what changed and why", "")
     who = f"@{issue['author']['login']}"
     today = dt.date.today().isoformat()

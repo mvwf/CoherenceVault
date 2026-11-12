@@ -1,6 +1,6 @@
 # web
 
-This folder is the Coherence Vault website, live at **https://mvwf.github.io/MARQUIS_Q_VAULT/**. It lets people do everything the command line does, from browsing and querying the data to suggesting papers, writing records and sending them for review, without installing anything.
+This folder is the Coherence Vault website, live at **https://mvwf.github.io/CoherenceVault/**. It lets people do everything the command line does, from browsing and querying the data to suggesting papers, writing records and sending them for review, without installing anything.
 
 **The website reads the same files and runs the same validator as the command line, so the two never disagree.**
 
@@ -45,7 +45,7 @@ The site is a folder of static files with no server and no database behind it. A
 
 1. **From a clone.** Run `python scripts/build.py`, then open `web/index.html` in a browser. It works from disk, with no server, because the data and the SQLite engine are loaded as plain scripts.
 2. **From a zip.** Every push to `main` builds the site with its data and keeps it for 90 days as the artifact `cvault-website` of the [site workflow](../.github/workflows/site.yml). Each tagged release gets the zip attached permanently.
-3. **From any web host.** Copy the folder to GitHub Pages, Dartmouth web space or a lab server. The site workflow publishes it to GitHub Pages at https://mvwf.github.io/MARQUIS_Q_VAULT/ on every push to `main`, while the repository variable `CVAULT_PAGES` is `true`. Setting it to anything else stops publishing.
+3. **From any web host.** Copy the folder to GitHub Pages, Dartmouth web space or a lab server. The site workflow publishes it to GitHub Pages at https://mvwf.github.io/CoherenceVault/ on every push to `main`, while the repository variable `CVAULT_PAGES` is `true`. Setting it to anything else stops publishing.
 4. **The Datasette site** (`scripts/serve.sh`) still runs beside it, with the same saved queries.
 
 Only the Check button needs the internet, to fetch Python once per visit. If it cannot, the record is still checked by the bot on GitHub.

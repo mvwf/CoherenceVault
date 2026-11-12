@@ -11,7 +11,7 @@
 const QVPy = (() => {
   // Where the CSV files are. A copy served over the web reads its own; a copy opened from disk reads the public site.
   const dataURL = () => (/^https?:$/.test(location.protocol) ? new URL("data/csv/", location.href.split("#")[0]).href
-    : (window.QV_CONFIG?.dataURL || "https://mvwf.github.io/MARQUIS_Q_VAULT/data/csv/"));
+    : (window.QV_CONFIG?.dataURL || "https://mvwf.github.io/CoherenceVault/data/csv/"));
 
   const sig3 = v => String(+Number(v).toPrecision(3));
   // A Python literal of a JS value (strings, numbers, booleans, null, arrays, plain objects).

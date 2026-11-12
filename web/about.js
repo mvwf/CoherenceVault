@@ -4,7 +4,7 @@
 
 const QV_FEEDBACK_EMAIL = "mattias.w.fitzpatrick@dartmouth.edu";
 const QV_AWARD_URL = "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2553633";
-const qvRepoURL = path => `https://github.com/${QV.repo || "mvwf/MARQUIS_Q_VAULT"}${path || ""}`;
+const qvRepoURL = path => `https://github.com/${QV.repo || "mvwf/CoherenceVault"}${path || ""}`;
 
 route("feedback", main => {
   const issue = (template, title) => qvRepoURL(`/issues/new?template=${template}${title ? "&title=" + encodeURIComponent(title) : ""}`);
@@ -43,8 +43,8 @@ route("about", main => {
       "Please cite Coherence Vault as below, and cite the original paper of each value you use (its BibTeX is on the paper's page)."),
     (() => {
       const yr = String(QV.bundle?.built || "").slice(0, 4) || "2026";
-      const text = `M. Fitzpatrick and the Coherence Vault contributors, "MARQUIS Coherence Vault: a curated database of superconducting qubit and resonator coherence data" (${yr}), https://mvwf.github.io/MARQUIS_Q_VAULT/`;
-      const bib = `@misc{cvault${yr},\n  author = {Fitzpatrick, Mattias and {Coherence Vault contributors}},\n  title = {{MARQUIS Coherence Vault}: a curated database of superconducting qubit and resonator coherence data},\n  year = {${yr}},\n  howpublished = {\\url{https://mvwf.github.io/MARQUIS_Q_VAULT/}},\n  note = {Supported by NSF award 2553633}\n}`;
+      const text = `M. Fitzpatrick and the Coherence Vault contributors, "MARQUIS Coherence Vault: a curated database of superconducting qubit and resonator coherence data" (${yr}), https://mvwf.github.io/CoherenceVault/`;
+      const bib = `@misc{cvault${yr},\n  author = {Fitzpatrick, Mattias and {Coherence Vault contributors}},\n  title = {{MARQUIS Coherence Vault}: a curated database of superconducting qubit and resonator coherence data},\n  year = {${yr}},\n  howpublished = {\\url{https://mvwf.github.io/CoherenceVault/}},\n  note = {Supported by NSF award 2553633}\n}`;
       const copy = (t, what) => navigator.clipboard?.writeText(t).then(() => toast(`${what} copied`), () => toast("Copy failed: select the text instead"));
       return h("div.panel.cite-box", {}, h("p", {}, text),
         h("div.actions", {}, h("button.secondary", { type: "button", onclick: () => copy(text, "Citation") }, "Copy citation"),

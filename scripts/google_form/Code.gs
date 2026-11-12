@@ -8,14 +8,14 @@
  * Setup, once (see docs/GOOGLE_FORM_INTAKE.md):
  *   1. New Apps Script project at script.google.com, paste this file.
  *   2. Project Settings > Script properties: GITHUB_TOKEN = a fine-grained token with Issues read/write on
- *      mvwf/MARQUIS_Q_VAULT only.
+ *      mvwf/CoherenceVault only.
  *   3. Run setup(). It creates the form, its response sheet and the submit trigger, and logs the form link.
  *
  * The submitter's email stays in the response sheet. It is never written to GitHub, because the
  * repository will become public.
  */
 
-const REPO = 'mvwf/MARQUIS_Q_VAULT';
+const REPO = 'mvwf/CoherenceVault';
 const MAX_ISSUES_PER_DAY = 25;           // spam brake, later submissions wait in the sheet
 
 // The first five titles must match the labels in .github/ISSUE_TEMPLATE/suggest-paper.yml, because

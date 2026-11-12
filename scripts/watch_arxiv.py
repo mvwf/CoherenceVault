@@ -24,7 +24,7 @@ import xml.etree.ElementTree as ET
 from import_zotero import PLATFORM, load_qv, match, norm_title, score
 from sync_bib import SSL_CTX, UA
 
-REPO = "mvwf/MARQUIS_Q_VAULT"
+REPO = "mvwf/CoherenceVault"
 FORM = f"https://github.com/{REPO}/issues/new?template=suggest-paper.yml&labels=paper-suggestion"
 OAI = "https://oaipmh.arxiv.org/oai"
 NS = {"o": "http://www.openarchives.org/OAI/2.0/", "ax": "http://arxiv.org/OAI/arXiv/"}

@@ -42,7 +42,7 @@ everything again and drops identifier-like keys, IP-like or long-number values a
 3. **Deploy → New deployment → Web app.** Execute as: *Me*. Who has access: *Anyone*. Deploy, authorise, and copy the
    **Web app URL** (it ends in `/exec`).
 4. Paste the URL into `web/usage-config.js` as `endpoint`, commit, and let Pages deploy.
-5. Open `https://mvwf.github.io/MARQUIS_Q_VAULT/#/usage`. It reads `?summary=1` from the same URL. `#/usage?demo=1`
+5. Open `https://mvwf.github.io/CoherenceVault/#/usage`. It reads `?summary=1` from the same URL. `#/usage?demo=1`
    shows synthetic data, labelled as such, before any real data exists.
 
 To change the script later use **Deploy → Manage deployments → Edit → New version**, so the URL stays the same.

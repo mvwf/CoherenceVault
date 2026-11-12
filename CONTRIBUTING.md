@@ -6,7 +6,7 @@ pull request before it is merged, whoever added it.**
 
 ## 1. Suggest a paper (one minute, no setup)
 
-Open [Suggest a paper](https://github.com/mvwf/MARQUIS_Q_VAULT/issues/new?template=suggest-paper.yml)
+Open [Suggest a paper](https://github.com/mvwf/CoherenceVault/issues/new?template=suggest-paper.yml)
 and paste a DOI, an arXiv ID or a link. A bot looks the paper up on doi.org and arXiv, checks it is not
 already in Coherence Vault, and adds it to the **intake batch**, one pull request that collects every pending
 suggestion. It replies on the issue with what it did. If the paper is already present, it says under which
@@ -49,14 +49,14 @@ python scripts/suggest.py 10.1103/PhysRevX.13.041005 --by "Your Name" --note "pe
 
 ## 2. Report a wrong number
 
-Open [Report a data problem](https://github.com/mvwf/MARQUIS_Q_VAULT/issues/new?template=report-data-problem.yml)
+Open [Report a data problem](https://github.com/mvwf/CoherenceVault/issues/new?template=report-data-problem.yml)
 with the citekey, the value, and where in the paper the correct value is. A curator checks it and, if
 the paper supports it, marks the old value `superseded` and adds the corrected one. Values are never
 overwritten, so the history stays visible.
 
 ## 3. Add the numbers for a paper
 
-**On the [website](https://mvwf.github.io/MARQUIS_Q_VAULT/)** (no setup). Open [**Add data**](https://mvwf.github.io/MARQUIS_Q_VAULT/#/edit), start from a paper in the intake queue or from an
+**On the [website](https://mvwf.github.io/CoherenceVault/)** (no setup). Open [**Add data**](https://mvwf.github.io/CoherenceVault/#/edit), start from a paper in the intake queue or from an
 existing record, and press **Check**, which runs the repository's own `validate.py` in your browser.
 Then press **Send for review**. A bot applies the record on a branch, rebuilds the tables, and opens a
 pull request, or replies with what to fix. Editing the submission issue updates the pull request.
@@ -78,7 +78,7 @@ against the paper quickly.
 
 ## 4. Query the data
 
-The [website](https://mvwf.github.io/MARQUIS_Q_VAULT/)'s [**Explore**](https://mvwf.github.io/MARQUIS_Q_VAULT/#/explore) and [**SQL**](https://mvwf.github.io/MARQUIS_Q_VAULT/#/sql) pages need no setup and run the same saved queries as Datasette.
+The [website](https://mvwf.github.io/CoherenceVault/)'s [**Explore**](https://mvwf.github.io/CoherenceVault/#/explore) and [**SQL**](https://mvwf.github.io/CoherenceVault/#/sql) pages need no setup and run the same saved queries as Datasette.
 The flat files in `data/build/` (CSV) open in any spreadsheet. For a browsable view with filters,
 saved queries, SQL and a JSON API, run Datasette locally.
 

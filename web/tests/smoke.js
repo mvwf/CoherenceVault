@@ -29,12 +29,23 @@ const routes = ["#/", "#/citations", "#/citations?focus=place2020new&color=year"
 
 (async () => {
   const browser = await chromium.launch();
-  const page = await browser.newPage();
-  // Every visit reloads the full data bundle (tens of MB), which can take over 30 s on a busy CI runner.
-  page.setDefaultNavigationTimeout(120000);
+  // One context, so storage carries over between tabs as it did with one tab.
+  const context = await browser.newContext();
   const errors = [];
-  page.on("pageerror", e => errors.push(`${page.url()}: ${e.message}`));
+  // Every visit reloads the full data bundle (tens of MB), which can take over 30 s on a busy CI runner. A tab that has
+  // done that a hundred times grows slow enough on a CI runner to miss the later timeouts, so the test opens a fresh
+  // tab every few dozen visits and before the last checks.
+  let page;
+  const freshTab = async () => {
+    if (page) await page.close();
+    page = await context.newPage();
+    page.setDefaultNavigationTimeout(120000);
+    page.on("pageerror", e => errors.push(`${page.url()}: ${e.message}`));
+  };
+  await freshTab();
+  let visits = 0;
   for (const r of routes) {
+    if (++visits % 30 === 0) await freshTab();
     await page.goto(base + r);
     await page.waitForTimeout(r === "#/sql" ? 2500 : 300);
     const failed = await page.evaluate(() => document.querySelector("main .notice.error")?.innerText);
@@ -276,6 +287,7 @@ const routes = ["#/", "#/citations", "#/citations?focus=place2020new&color=year"
     errors.push(`fab lab package: ${JSON.stringify(pcbView)} ${JSON.stringify(coaxView)}`);
   else console.log(`ok Fab Lab package view: ${pcbView.parts.length} parts in the PCB box section, coaxial cavity for reagor2015quantum`);
 
+  await freshTab();
   // The theme switch: Arena is the default, the button cycles all five themes, and ?theme= picks one.
   await page.goto(base + "#/");
   await page.waitForTimeout(300);

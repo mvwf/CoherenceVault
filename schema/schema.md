@@ -1,14 +1,14 @@
-# Q-Vault record schema
+# Coherence Vault record schema
 
-A Q-Vault record is one YAML file per source in `data/sources/<citekey>.yaml`. The bibliographic
-facts about the source live only in `bib/qvault.bib` under the same citekey. Keeping them apart
+A Coherence Vault record is one YAML file per source in `data/sources/<citekey>.yaml`. The bibliographic
+facts about the source live only in `bib/cvault.bib` under the same citekey. Keeping them apart
 means the citation can be corrected (for example when a preprint is published) without touching
 any extracted numbers, and the numbers can be corrected without touching the citation.
 
 ## Source file
 
 ```yaml
-citekey: place2020new            # must equal the file name and a key in bib/qvault.bib
+citekey: place2020new            # must equal the file name and a key in bib/cvault.bib
 institution: Princeton University
 pi_lab: Houck                    # optional: whose lab the paper is from, shown as "Place et al. (Houck lab)".
                                  # Defaults to the last author's family name; set it when the last author is not
@@ -136,7 +136,7 @@ that tells the sub-devices apart. It cannot give both. Attributes come only from
 `sub_device_attributes` in `schema/vocab.yaml`, each with a type (boolean, number, text, or enum). Leave
 an attribute out when the source does not state it, and set a boolean to `false` only when the source
 says so, for example a blank cell in a table of process flags. `build.py` writes every sub-device to
-`qvault_sub_devices.csv` and joins its attributes onto each of its series points, so a query can
+`cvault_sub_devices.csv` and joins its attributes onto each of its series points, so a query can
 compare, for example, T1 with and without a piranha clean.
 
 ## Qubit design and fabrication
@@ -176,7 +176,7 @@ devices:
 Every section also takes `details`, free text in the paper's words for recipes, tools and settings.
 `deposition_temp_C` takes a number or `room_temperature`. A `list` field takes several values in order.
 `build.py` writes each field as a column (`qubit_tunability`, `fab_base_film_deposition`, ...) of
-`qvault_devices.csv`, `measurements_flat` and `series_points_flat`. `vor_queue.py` lists a `fabrication`
+`cvault_devices.csv`, `measurements_flat` and `series_points_flat`. `vor_queue.py` lists a `fabrication`
 task for every record that has a device without a fabrication block or a qubit without a qubit block.
 
 ### Circuit fields and the resonator block
@@ -238,7 +238,7 @@ row, `optional: true` when it is used in only some measurements, and `gain_dB` f
 Isolation of an isolator goes in `details`, so that `dB` on a line is always attenuation or coupling.
 When a figure draws parts between plate lines, say in `details` how you assigned them to stages. Sums such
 as the total of the listed attenuators are drawn by the website and never stored. `build.py` writes one row
-per part to `qvault_setup_parts.csv` (table `setup_parts`), and `vor_queue.py` lists a `setup` task for
+per part to `cvault_setup_parts.csv` (table `setup_parts`), and `vor_queue.py` lists a `setup` task for
 every record with a measured device that is in no setup.
 
 The `qubit` block also takes stated design dimensions (`pad_length_um`, `pad_width_um`, `pad_gap_um`,
@@ -298,7 +298,7 @@ or per_device series (a table with one row per qubit), exactly like T1. The quan
 * A value the paper computes (a Purcell limit, a simulated EC) is stored as the paper states it, with
   `statistic: reported` and a note saying it is simulated or designed. A value you would have to compute is not.
 
-`build.py` pivots every stored parameter and coherence value into `data/build/qvault_parameters.csv` (SQL table
+`build.py` pivots every stored parameter and coherence value into `data/build/cvault_parameters.csv` (SQL table
 `parameters`), one row per qubit or resonator. Only stored values appear there, together with the sub-device
 `mode_freq_GHz` and `ej_ec` attributes, and its `sources` column says where each row's numbers are.
 
@@ -321,7 +321,7 @@ resources:
 
 An open resource needs an https `url`, and a link points to a repository or landing page, not to a PDF.
 "Available from the authors on request" is `availability: on_request` with no url. `build.py` writes
-`data/build/qvault_resources.csv`.
+`data/build/cvault_resources.csv`.
 
 ## The audit
 
@@ -329,7 +329,7 @@ An open resource needs an https `url`, and a link points to a repository or land
 physics that links them, which the validator does not. It compares Q with 2 pi f T1 label by label, orders a
 resonator's low-power and high-power Qi against its fitted Q_TLS0 and Q_other, refits every Qi versus photon
 number sweep with the TLS model, checks stated medians and means against their tables, and flags implausible
-values, ambiguous duplicates and unversioned `source_version` entries. It writes `data/build/qvault_audit.csv`.
+values, ambiguous duplicates and unversioned `source_version` entries. It writes `data/build/cvault_audit.csv`.
 A finding is a lead, so a curator opens the paper, then fixes the record or adds a row to
 `logs/audit_reviewed.csv` that says why the finding is expected. Values the audit computes appear only in its
 findings, never in the database.

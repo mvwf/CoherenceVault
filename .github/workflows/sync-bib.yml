@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
-      QVAULT_MAILTO: ${{ vars.QVAULT_MAILTO }}
+      CVAULT_MAILTO: ${{ vars.CVAULT_MAILTO || vars.QVAULT_MAILTO }}
       ONLY: ${{ inputs.only }}
     steps:
       - uses: actions/checkout@v4

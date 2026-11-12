@@ -58,7 +58,7 @@ A brake of 25 issues per day limits spam. Submissions past that limit wait in th
    - Repository access: only `mvwf/MARQUIS_Q_VAULT`.
    - Permissions: Issues "Read and write". Nothing else.
    - Expiry: at most one year. Put the renewal date in the lab calendar, because once the token expires the form stops opening issues. Submissions are not lost, since they stay in the sheet with an HTTP 401 result.
-2. **Script.** At script.google.com create a new project named "Q-Vault form intake" and paste in `scripts/google_form/Code.gs`.
+2. **Script.** At script.google.com create a new project named "Coherence Vault form intake" and paste in `scripts/google_form/Code.gs`.
 3. **Secret.** In Project Settings → Script properties, add `GITHUB_TOKEN` with the token as its value.
 4. **Build.** Run `setup()` and accept the permission prompts (Forms, Sheets, external requests). The log prints three links: the form to share, the form editor and the response sheet.
 5. **Labels.** The `paper-suggestion` and `via-form` labels must exist. The first manual run of `watch-arxiv` creates `paper-suggestion`. Create `via-form` once with `gh label create via-form -R mvwf/MARQUIS_Q_VAULT`.
@@ -72,5 +72,5 @@ The submitter sees a thank-you message, but cannot see the private issue or the 
 
 ## Open choices
 
-- **Duplicates.** A paper that is already in Q-Vault still opens an issue, and the workflow replies "already present". These issues could be closed automatically. For now a curator closes them, which is also a cheap way to see what people are reading.
+- **Duplicates.** A paper that is already in Coherence Vault still opens an issue, and the workflow replies "already present". These issues could be closed automatically. For now a curator closes them, which is also a cheap way to see what people are reading.
 - **Google sign-in.** Requiring sign-in would stop anonymous spam but turns away people without a Google account. It is off, and the daily brake should be enough at first.

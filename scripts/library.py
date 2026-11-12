@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The Q-Vault paper library: open copies of the papers curators read, kept outside git, and a manifest of them.
+"""The Coherence Vault paper library: open copies of the papers curators read, kept outside git, and a manifest of them.
 
-The PDFs live in the lab folder (default /mnt/jumbo/fitzlab/papers/qvault, or $QVAULT_LIBRARY), one folder
+The PDFs live in the lab folder (default /mnt/jumbo/fitzlab/papers/qvault, or $CVAULT_LIBRARY), one folder
 per citekey. They are never committed and never published on the website (docs/PAPER_LIBRARY.md says why).
 What the repo keeps is logs/library_manifest.csv: for every file its citekey, kind, version, SHA-256, page
 count, the DOI or arXiv stamp found inside it, its license and where it came from. A curator who reads a
@@ -16,7 +16,7 @@ Commands:
                         email address is sent anywhere.
   add <citekey> <pdf>   Add one open PDF by hand (for example an openly licensed supplement), with --kind,
                         --version and, for a published file, --license (cc-by, ...).
-  check                 Re-hash every file and re-check the DOI inside it against bib/qvault.bib.
+  check                 Re-hash every file and re-check the DOI inside it against bib/cvault.bib.
   status                One line per record: what the library holds and whether the version of record is there.
   path <citekey>        Print the library files of a record, for a curator or an agent to read.
 """
@@ -39,7 +39,7 @@ from pathlib import Path
 
 from qvlib import BIB_PATH, CANDIDATES_PATH, LOG_DIR, read_bib
 
-LIBRARY = Path(os.environ.get("QVAULT_LIBRARY", "/mnt/jumbo/fitzlab/papers/qvault"))
+LIBRARY = Path(os.environ.get("CVAULT_LIBRARY") or os.environ.get("QVAULT_LIBRARY", "/mnt/jumbo/fitzlab/papers/qvault"))
 MANIFEST = LOG_DIR / "library_manifest.csv"
 COLS = ["citekey", "file", "kind", "version", "sha256", "bytes", "pages", "doi_in_pdf", "arxiv_in_pdf",
         "check", "license", "origin", "added"]
@@ -48,7 +48,7 @@ KINDS = ["vor", "vor_supplement", "aam", "arxiv", "arxiv_supplement", "other"]
 ARXIV_STAMP = re.compile(r"arXiv:(\d{4}\.\d{4,5})(v\d+)")
 DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s\"<>]+)", re.I)
 SUPP_RE = re.compile(r"supplementary|supplemental|supporting information|supplement\b", re.I)
-UA = "Q-Vault library tool (https://github.com/mvwf/MARQUIS_Q_VAULT)"
+UA = "Coherence Vault library tool (https://github.com/mvwf/MARQUIS_Q_VAULT)"
 
 
 def norm_doi(d: str) -> str:
@@ -122,7 +122,7 @@ def write_manifest(rows: list[dict]) -> None:
 
 
 def bib_entries(candidates: bool = False) -> list[dict]:
-    """Entries of bib/qvault.bib, plus bib/candidates.bib with candidates=True (papers queued for curation)."""
+    """Entries of bib/cvault.bib, plus bib/candidates.bib with candidates=True (papers queued for curation)."""
     out = list(read_bib(BIB_PATH)[1])
     if candidates and CANDIDATES_PATH.exists():
         have = {e["key"] for e in out}
@@ -173,7 +173,7 @@ def add_file(rows: list[dict], citekey: str, src: Path, info: dict, origin: str,
 def cmd_add(a) -> int:
     rows, dois = read_manifest(), bib_dois()
     if a.citekey not in dois:
-        sys.exit(f"{a.citekey} is not in bib/qvault.bib")
+        sys.exit(f"{a.citekey} is not in bib/cvault.bib")
     info = classify(Path(a.pdf), dois[a.citekey])
     if (a.kind or info["kind"]) in ("vor", "vor_supplement", "aam") and not str(a.license or "").lower().startswith("cc"):
         sys.exit(f"{a.citekey}: a published or accepted version goes in only with an open license, pass --license cc-...")

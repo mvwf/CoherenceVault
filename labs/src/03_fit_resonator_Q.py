@@ -8,23 +8,23 @@
 # dependence that two-level-system (TLS) defects cause, and finally extract a surface loss tangent from
 # a published set of 112 resonators.
 #
-# Part A uses a **synthetic** vector network analyzer (`qv.simulate_s21_notch`) seeded with a real Qi.
+# Part A uses a **synthetic** vector network analyzer (`cv.simulate_s21_notch`) seeded with a real Qi.
 # Parts B and C use real published curves.
 #
-# **Synthetic data is for practice only and never enters Q-Vault.**
+# **Synthetic data is for practice only and never enters Coherence Vault.**
 
 # %%
 import sys
 from pathlib import Path
 
 here = Path.cwd()
-sys.path.insert(0, str(here if (here / "qvlabs.py").exists() else here.parent))
+sys.path.insert(0, str(here if (here / "cvlabs.py").exists() else here.parent))
 
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit, least_squares
-import qvlabs as qv
+import cvlabs as cv
 
 rng = np.random.default_rng(2026)
 
@@ -43,10 +43,10 @@ rng = np.random.default_rng(2026)
 # with 1/Qi = 1/Ql - cos(phi)/|Qc|.
 #
 # We seed the synthetic resonator with the lowest-power Qi of the tantalum resonator in Fig. 1(d) of
-# Crowley et al. (2023), taken from Q-Vault.
+# Crowley et al. (2023), taken from Coherence Vault.
 
 # %%
-qi_curve = qv.load_series("crowley2023disentangling", "S1").sort_values("x")
+qi_curve = cv.load_series("crowley2023disentangling", "S1").sort_values("x")
 Qi_true = qi_curve.value.iloc[0]
 print(f"Qi at n = {qi_curve.x.iloc[0]:.3g} photons: {Qi_true:.3g} "
       f"({qi_curve.tier.iloc[0]}, {qi_curve.data_location.iloc[0]})")
@@ -55,7 +55,7 @@ fr, Qc_true, phi_true = 6.0e9, Qi_true, 0.2      # critically coupled, mild asym
 true = dict(fr=fr, Qi=Qi_true, Qc=Qc_true, phi=phi_true, a=0.7, alpha=1.3, tau=60e-9)
 Ql_true = 1 / (1 / Qi_true + np.cos(phi_true) / Qc_true)
 f = fr + np.linspace(-5, 5, 801) * fr / Ql_true
-s21 = qv.simulate_s21_notch(f, **true, noise=0.01, rng=rng)
+s21 = cv.simulate_s21_notch(f, **true, noise=0.01, rng=rng)
 
 fig, ax = plt.subplots(1, 3, figsize=(12, 3.5))
 ax[0].plot((f - fr) / 1e3, 20 * np.log10(abs(s21)))
@@ -77,7 +77,7 @@ fig.tight_layout()
 
 # %%
 f_wide = np.linspace(fr - 150e6, fr - 50e6, 201)
-s21_wide = qv.simulate_s21_notch(f_wide, **true, noise=0.01, rng=rng)
+s21_wide = cv.simulate_s21_notch(f_wide, **true, noise=0.01, rng=rng)
 tau = -np.polyfit(f_wide, np.unwrap(np.angle(s21_wide)), 1)[0] / (2 * np.pi)
 print(f"calibrated delay {tau * 1e9:.2f} ns (true {true['tau'] * 1e9:.0f} ns)")
 
@@ -165,7 +165,7 @@ for r in ratios:
     p = dict(true, Qc=r * Qi_true)
     Ql = 1 / (1 / Qi_true + np.cos(phi_true) / p["Qc"])
     ff = fr + np.linspace(-5, 5, 801) * fr / Ql
-    fits = [qi_from(*fit_s21(ff, qv.simulate_s21_notch(ff, **p, noise=0.01, rng=rng), tau)[1:4]) for _ in range(20)]
+    fits = [qi_from(*fit_s21(ff, cv.simulate_s21_notch(ff, **p, noise=0.01, rng=rng), tau)[1:4]) for _ in range(20)]
     qi_spread.append(np.std(fits) / Qi_true)
 qi_spread = np.array(qi_spread)
 print(dict(zip(ratios.round(3), qi_spread.round(4))))
@@ -193,7 +193,7 @@ Qi_free = Qi_phi0 = None
 p = dict(true, phi=0.4)
 Ql = 1 / (1 / Qi_true + np.cos(0.4) / p["Qc"])
 ff = fr + np.linspace(-5, 5, 801) * fr / Ql
-y = qv.simulate_s21_notch(ff, **p, noise=0.005, rng=rng)
+y = cv.simulate_s21_notch(ff, **p, noise=0.005, rng=rng)
 Qi_free = qi_from(*fit_s21(ff, y, tau)[1:4])
 Qi_phi0 = qi_from(*fit_s21(ff, y, tau, fix_phi=0.0)[1:4])
 # END SOLUTION
@@ -272,10 +272,10 @@ plt.loglog(nn, 10 ** log_qi(nn, popt5[0], popt5[1], 0.5, popt5[2]), "-")
 # A resonator with narrow gaps puts more field on the metal-substrate surface (larger p_MS). Therefore
 # plotting 1/Q_TLS0 against p_MS for many resonators gives the surface loss tangent as the slope.
 # Crowley et al. did exactly this for 112 resonators in Fig. 3(b), with four surface treatments.
-# Q-Vault holds those points (series S2) with p_MS and the treatment of each resonator.
+# Coherence Vault holds those points (series S2) with p_MS and the treatment of each resonator.
 
 # %%
-tls = qv.load_series("crowley2023disentangling", "S2")
+tls = cv.load_series("crowley2023disentangling", "S2")
 tls[["label", "value", "p_MS", "surface_treatment", "tier", "data_location"]].head()
 
 # %% [markdown]
@@ -300,7 +300,7 @@ for treatment, g in tls.groupby("surface_treatment"):
 ax.set(xlabel="p_MS", ylabel="1 / Q_TLS0")
 ax.legend()
 
-m = qv.load_measurements()
+m = cv.load_measurements()
 table1 = m[(m.citekey == "crowley2023disentangling") & (m.quantity == "tan_delta")
            & (m.data_location == "Table I (middle column)")]
 print(table1[["value", "uncertainty", "notes"]].to_string())
@@ -321,4 +321,4 @@ print({k: f"{v:.2e}" for k, v in slopes.items()})
 # ## Ground rules
 #
 # Your fitted Q_TLS0 and loss tangents are analysis of tier C data. They are useful for learning and for
-# spotting mistakes, but they are never stored in Q-Vault, which keeps only what the authors printed.
+# spotting mistakes, but they are never stored in Coherence Vault, which keeps only what the authors printed.

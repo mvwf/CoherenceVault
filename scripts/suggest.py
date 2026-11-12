@@ -11,7 +11,7 @@ On GitHub, scripts/intake_batch.py calls suggest() for each new suggestion issue
 papers in one pull request.
 
 The paper is looked up on doi.org (Crossref or DataCite) and the arXiv API, checked against
-bib/qvault.bib and bib/candidates.bib so that nothing is added twice, scored for relevance with the
+bib/cvault.bib and bib/candidates.bib so that nothing is added twice, scored for relevance with the
 same rules as the Zotero triage, and added with a provisional citekey. A person still decides whether
 it is curated. Exit code 0 means added or already present, 2 means the identifier could not be resolved.
 """
@@ -140,9 +140,9 @@ def suggest(text: str, by: str, note: str, issue: str, dry_run: bool) -> dict:
     exact, possible = match([cand], qv)
     if exact:
         where = next(q["where"] for q in qv if q["key"] == exact)
-        state = "has a record in data/sources" if where == "qvault" else "is already in the intake queue"
+        state = "has a record in data/sources" if where == "cvault" else "is already in the intake queue"
         return {"status": "present", "key": exact, "where": where,
-                "message": f"already in Q-Vault: {exact} {state}", "title": f.get("title", "")}
+                "message": f"already in Coherence Vault: {exact} {state}", "title": f.get("title", "")}
     key = propose_key({"f": f, "arxiv": aid}, {q["key"] for q in qv})
     if not key:
         return {"status": "unresolved", "message": "could not form a citekey (author, year or title missing)"}
@@ -178,7 +178,7 @@ def suggest(text: str, by: str, note: str, issue: str, dry_run: bool) -> dict:
 def reply(res: dict) -> str:
     """Markdown comment for the suggestion issue."""
     if res["status"] == "present":
-        state = ("already has a Q-Vault record" if res.get("where") == "qvault"
+        state = ("already has a Coherence Vault record" if res.get("where") == "cvault"
                  else "is already in the intake queue (bib/candidates.bib)")
         return (f"Thanks! This paper {state} as `{res['key']}`, so nothing was added. "
                 "If you meant a different paper, edit the identifier above and the check runs again.")

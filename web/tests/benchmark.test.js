@@ -154,7 +154,7 @@ const e = (citekey, value, o = {}) => ({ citekey, device: "D1", year: 2020, type
   check("identical titles are similarity 1", B.titleSimilarity("Long lived transmon qubits", "Long-lived transmon qubits") === 1);
   check("unrelated titles are near 0", B.titleSimilarity("Long lived transmon qubits", "Kinetic inductance of NbN films") < 0.1);
 
-  const known = [{ key: "place2020new", where: "qvault", arxiv: "2003.00024", doi: "10.1038/s41467-021-22030-5", title: "New material platform for superconducting transmon qubits", firstAuthor: "Place, Alex and Rodgers, Lila", year: 2021 },
+  const known = [{ key: "place2020new", where: "cvault", arxiv: "2003.00024", doi: "10.1038/s41467-021-22030-5", title: "New material platform for superconducting transmon qubits", firstAuthor: "Place, Alex and Rodgers, Lila", year: 2021 },
     { key: "smith2025queued", where: "candidates", arxiv: "2501.00001", doi: "", title: "A queued study of resonators", firstAuthor: "Smith, Jo", year: 2025 }];
   const dc = w => B.duplicateCheck(w, known);
   check("the same arXiv ID", dc({ arxiv: "2003.00024" }).status === "exact");

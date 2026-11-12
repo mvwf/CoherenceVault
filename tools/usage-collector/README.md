@@ -1,4 +1,4 @@
-# Q-Vault usage collector
+# Coherence Vault usage collector
 
 Counting is **off** until `endpoint` is set in [`web/usage-config.js`](../../web/usage-config.js).
 
@@ -37,7 +37,7 @@ everything again and drops identifier-like keys, IP-like or long-number values a
 
 ## Set it up (about 10 minutes)
 
-1. Create a Google Sheet in a Dartmouth account, for example *Q-Vault usage*. Share it with no one who does not need it.
+1. Create a Google Sheet in a Dartmouth account, for example *Coherence Vault usage*. Share it with no one who does not need it.
 2. **Extensions → Apps Script.** Replace `Code.gs` with this folder's [`Code.gs`](Code.gs). Save.
 3. **Deploy → New deployment → Web app.** Execute as: *Me*. Who has access: *Anyone*. Deploy, authorise, and copy the
    **Web app URL** (it ends in `/exec`).

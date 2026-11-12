@@ -1,9 +1,9 @@
-# CLAUDE.md, instructions for Claude Code working in Q-Vault
+# CLAUDE.md, instructions for Claude Code working in Coherence Vault
 
-Q-Vault is the open, curated database of superconducting-circuit coherence data for the NSF MARQUIS
-institute (NSF award 2553633; Q-Vault is led by Mattias Fitzpatrick, Dartmouth). It links how a device was made to how it
+Coherence Vault is the open, curated database of superconducting-circuit coherence data for the NSF MARQUIS
+institute (NSF award 2553633; Coherence Vault is led by Mattias Fitzpatrick, Dartmouth). It links how a device was made to how it
 performed and how that performance was measured. Read `HANDOFF.md` first for the current state,
-then `docs/QVAULT_DESIGN.md` for the full design. The schema is in `schema/schema.md` and
+then `docs/CVAULT_DESIGN.md` for the full design. The schema is in `schema/schema.md` and
 `schema/vocab.yaml`.
 
 ## Non-negotiable rules
@@ -37,7 +37,7 @@ journal), then the first significant word of the title, for example `place2020ne
 `bland2025transmons`. The year comes from the earliest version so that the key does not change when a
 preprint is published. Add a suffix letter (`a`, `b`) only if a key collides.
 
-## The bibliography (`bib/qvault.bib`)
+## The bibliography (`bib/cvault.bib`)
 
 * One entry per source record, same key as `data/sources/<citekey>.yaml`.
 * Standard fields describe the published version when one exists. `eprint` + `archivePrefix` always
@@ -62,11 +62,11 @@ preprint is published. Add a suffix letter (`a`, `b`) only if a key collides.
 
 ## Intake from Zotero (`bib/candidates.bib`)
 
-New papers enter through a queue, not straight into `bib/qvault.bib`. Zotero supplies identifiers and
+New papers enter through a queue, not straight into `bib/cvault.bib`. Zotero supplies identifiers and
 local PDFs. It is never the source of bibliographic fields.
 
 ```bash
-export QVAULT_ZOTERO_BIB=/path/to/zotero_export.bib
+export CVAULT_ZOTERO_BIB=/path/to/zotero_export.bib
 python scripts/import_zotero.py triage     # writes logs/zotero_candidates.csv, keeps earlier marks
 # a person marks include = y / n (or `new` for a possible_match that is a distinct work)
 python scripts/import_zotero.py import     # adds skeleton entries to bib/candidates.bib
@@ -75,11 +75,11 @@ python scripts/import_zotero.py pdf <citekey>   # lists local PDFs; read only op
 ```
 
 * Candidate keys are **provisional**. They become permanent only when `/curate` moves the entry into
-  `bib/qvault.bib`. Before that, confirm the earliest public version and rename the key if
+  `bib/cvault.bib`. Before that, confirm the earliest public version and rename the key if
   `validate.py` warns that its year is later than the arXiv version.
 * `qv_arxiv_candidate` is a likely retitled arXiv version found by title search. Confirm it is the same
   work, then move it to `eprint` (and `archivePrefix = {arXiv}`) and delete the candidate field.
-* `possible_match` in the triage file usually means the preprint of a work already in Q-Vault under
+* `possible_match` in the triage file usually means the preprint of a work already in Coherence Vault under
   another title. In that case add the DOI to the existing entry rather than importing a second one.
 * The Zotero export itself is never committed. It holds the whole library with abstracts and local paths.
 
@@ -131,5 +131,5 @@ paragraphs with a bolded one-sentence takeaway. Cite real sources with links.
 ## Network notes
 
 `sync_bib.py` needs outbound HTTPS to `export.arxiv.org` and `doi.org` (which redirects to
-`api.crossref.org` or `data.datacite.org`). Set `QVAULT_MAILTO` to a Dartmouth address. Respect
+`api.crossref.org` or `data.datacite.org`). Set `CVAULT_MAILTO` to a Dartmouth address. Respect
 arXiv's rate limit (the script sleeps 3 s between calls).

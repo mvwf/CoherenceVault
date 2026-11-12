@@ -105,7 +105,7 @@
 
   // Oxidation dose. The barrier grows with the oxygen exposure, pressure x time, and the resistance-area product follows
   // it roughly as a power law, RA = RA0 (dose/dose0)^gamma. This is an empirical teaching model with the reference point
-  // (RA0 at dose0) and the exponent as inputs; it does not come from any Q-Vault record and nothing it gives is stored.
+  // (RA0 at dose0) and the exponent as inputs; it does not come from any Coherence Vault record and nothing it gives is stored.
   const raFromDose = (dose, { RA0, dose0, gamma }) => RA0 * Math.pow(dose / dose0, gamma);
   const doseFromRA = (RA, { RA0, dose0, gamma }) => dose0 * Math.pow(RA / RA0, 1 / gamma);
   // Pressure units to mbar (1 Torr = 101325/760 Pa = 1.33322 mbar) and times to minutes.

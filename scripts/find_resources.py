@@ -57,7 +57,7 @@ STATEMENT = re.compile(r"(data|code) availability", re.I)
 
 def bib() -> dict:
     out = {}
-    for b in re.split(r"\n(?=@)", (ROOT / "bib" / "qvault.bib").read_text(encoding="utf-8")):
+    for b in re.split(r"\n(?=@)", (ROOT / "bib" / "cvault.bib").read_text(encoding="utf-8")):
         m = re.match(r"@\w+\{([^,]+),", b)
         if m:
             f = lambda k: (re.search(rf"^\s*{k}\s*=\s*\{{(.*?)\}},?\s*$", b, re.M | re.I) or [None, ""])[1].strip()

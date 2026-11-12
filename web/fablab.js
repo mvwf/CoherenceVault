@@ -1,9 +1,9 @@
-// Q-Vault website, #/fablab: how superconducting qubit chips and Josephson junctions are made, for students.
+// Coherence Vault website, #/fablab: how superconducting qubit chips and Josephson junctions are made, for students.
 //   1. A template process, drawn as a cross-section that builds up step by step, filled in with what one paper
-//      recorded at each step and how common each choice is across Q-Vault.
+//      recorded at each step and how common each choice is across Coherence Vault.
 //   2. Shadow-evaporated junctions (Dolan bridge, Manhattan) and overlap junctions, with the evaporation geometry live.
 //   3. From the room-temperature resistance of a junction to EJ, EC and the qubit frequency (fab-engine.js and
-//      levels-engine.js), with the junction values, spreads and aging that Q-Vault papers report.
+//      levels-engine.js), with the junction values, spreads and aging that Coherence Vault papers report.
 // The drawings are schematic and not to scale. Computed values are shown as model values and never stored.
 "use strict";
 
@@ -425,7 +425,7 @@ route("fablab", (main, _args, params) => {
       const enough = pointDevices.size >= 3;
       const layers = [{ type: "line", color: "var(--series-1)", label: "model RA(dose)", points: curve },
         { type: "dots", color: "var(--rx-gold, #f5b73c)", r: 6, label: "your dose", points: [{ x: inUnit(dose), y: RA, tip: `model: dose ${f3(inUnit(dose))} ${doseUnit()}, RA ${f3(RA)} Ω·µm²` }] }];
-      if (enough) layers.push({ type: "dots", color: "var(--series-2, #e0a72e)", r: 5, label: "Q-Vault records (stored RA or Jc, stored recipe)", points: dataPoints.map(p => ({ ...p, x: inUnit(p.x) })) });
+      if (enough) layers.push({ type: "dots", color: "var(--series-2, #e0a72e)", r: 5, label: "Coherence Vault records (stored RA or Jc, stored recipe)", points: dataPoints.map(p => ({ ...p, x: inUnit(p.x) })) });
       const sendRA = () => { cst.RA = +RA.toPrecision(4); chainControls.querySelectorAll('input[aria-label="Barrier RA"]').forEach(i => { i.value = cst.RA; }); drawChain();
         document.getElementById("resistance")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
       out.replaceChildren(
@@ -436,8 +436,8 @@ route("fablab", (main, _args, params) => {
         h("p.small", {}, h("button.secondary", { type: "button", onclick: sendRA }, "Use this RA in the calculator below"), " ",
           h("span.muted", {}, "so the dose runs through Rn, EJ and f01.")),
         h("figure.panel.lv-chart", {}, h("figcaption", {}, h("b", {}, "RA against oxidation dose (model)"), h("br"),
-          h("small.muted", {}, enough ? `The line is the empirical power law with your settings. Points are Q-Vault devices that store both a recipe with pressure and time and an RA or Jc (${pointDevices.size} devices).`
-            : `The line is the empirical power law with your settings. Only ${pointDevices.size} device${pointDevices.size === 1 ? "" : "s"} in Q-Vault store${pointDevices.size === 1 ? "s" : ""} both a recipe with pressure and time and an RA or Jc${pointDevices.size ? ` (${[...pointDevices].join(", ")})` : ""}, too few to plot against the model, so the curve stands alone.`)),
+          h("small.muted", {}, enough ? `The line is the empirical power law with your settings. Points are Coherence Vault devices that store both a recipe with pressure and time and an RA or Jc (${pointDevices.size} devices).`
+            : `The line is the empirical power law with your settings. Only ${pointDevices.size} device${pointDevices.size === 1 ? "" : "s"} in Coherence Vault store${pointDevices.size === 1 ? "s" : ""} both a recipe with pressure and time and an RA or Jc${pointDevices.size ? ` (${[...pointDevices].join(", ")})` : ""}, too few to plot against the model, so the curve stands alone.`)),
           plot({ xlabel: `oxidation dose (${doseUnit()})`, ylabel: "RA (Ω·µm²)", logx: true, logy: true, height: 280, aspect: 600, legend: enough, zoom: false, layers })),
         h("details", { style: "margin-top:6px" }, h("summary.small", {}, `Stored recipes with a pressure and a time (${parsedRows.length} of ${recipeRows.length} recorded oxidation recipes)`),
           h("p.small.muted", {}, "The dose is pressure × time of the barrier oxidation as the paper states it (capping oxidations left out). It is computed for display from the stored text and is not stored. RA or Jc is listed only when the same device stores one."),
@@ -483,7 +483,7 @@ route("fablab", (main, _args, params) => {
           h("p", {}, s.text),
           h("h4", {}, cur ? `In ${sourceLabel(cur.key)}, ${cur.d.id}` : "In this paper"),
           ...recordLines(s),
-          counts.length ? h("div", {}, h("h4", {}, "Across Q-Vault"), h("div.chips", {}, counts.map(([k, n]) => h("span.chip", {}, `${words(k)} · ${n}`)))) : null)),
+          counts.length ? h("div", {}, h("h4", {}, "Across Coherence Vault"), h("div.chips", {}, counts.map(([k, n]) => h("span.chip", {}, `${words(k)} · ${n}`)))) : null)),
       s.id === "oxid" ? doseModel() : null,
       h("p.small.muted", {}, "Schematic cross-section, not to scale. Colours of the film and substrate follow the record. Steps the paper does not describe still show the generic step."));
   }
@@ -518,7 +518,7 @@ route("fablab", (main, _args, params) => {
           ? [jjSlider("h", "Resist height h", 0.2, 1.5, 0.01, "µm"), jjSlider("theta", "Evaporation angle θ", 0, 70, 0.5, "°"), jjSlider("w1", "Trench 1 width", 0.05, 0.6, 0.005, "µm"), jjSlider("w2", "Trench 2 width", 0.05, 0.6, 0.005, "µm")]
           : [jjSlider("w1", "Bottom electrode width", 0.1, 2, 0.01, "µm"), jjSlider("w2", "Top electrode width", 0.1, 2, 0.01, "µm")])),
       geoOut,
-      h("p.small.muted", {}, `Q-Vault papers that use this method (${users.length}): `, ...users.slice(0, 18).flatMap((k, i) => [i ? ", " : "", h("a", { href: `#/paper/${encodeURIComponent(k)}`, title: k }, sourceLabel(k))]), users.length > 18 ? " and more" : ""));
+      h("p.small.muted", {}, `Coherence Vault papers that use this method (${users.length}): `, ...users.slice(0, 18).flatMap((k, i) => [i ? ", " : "", h("a", { href: `#/paper/${encodeURIComponent(k)}`, title: k }, sourceLabel(k))]), users.length > 18 ? " and more" : ""));
     drawGeo();
   }
   function drawGeo() {
@@ -592,7 +592,7 @@ route("fablab", (main, _args, params) => {
             { type: "dots", color: "var(--rx-gold, #f5b73c)", r: 6, points: [{ x: RnRT / 1e3, y: s.f01, tip: `Rn ${f3(RnRT / 1e3, 4)} kΩ, f01 ${f3(s.f01, 4)} GHz` }] }] }))));
   }
 
-  // Q-Vault junction values: resistance, spreads (with the predicted frequency spread) and aging.
+  // Coherence Vault junction values: resistance, spreads (with the predicted frequency spread) and aging.
   const JQ = ["Rn", "RA", "Ic", "Jc", "Rn_RSD", "Ic_RSD", "RA_RSD", "freq_RSD", "Rn_change"];
   const jm = QV.meas.filter(m => JQ.includes(m.quantity));
   // A paper often stores the junction spread on its junction device and the frequency spread on its qubit device, so
@@ -605,7 +605,7 @@ route("fablab", (main, _args, params) => {
 
   main.append(
     h("h1", {}, "Fab Lab"),
-    h("p.lede", {}, "How a superconducting qubit chip is made, how a Josephson junction is shadow-evaporated, and how the resistance measured at room temperature sets the qubit frequency. Every step is filled in from what the papers in Q-Vault record."),
+    h("p.lede", {}, "How a superconducting qubit chip is made, how a Josephson junction is shadow-evaporated, and how the resistance measured at room temperature sets the qubit frequency. Every step is filled in from what the papers in Coherence Vault record."),
     h("h2", { id: "process" }, "How a chip is made"),
     procBox,
     h("h2", { id: "chip3d" }, "The chip in 3D and in cross-section"),
@@ -618,13 +618,13 @@ route("fablab", (main, _args, params) => {
     h("p", {}, "After fabrication, every junction's resistance is measured at room temperature with a probe station. Because the critical current follows from the normal-state resistance (Ambegaokar and Baratoff), this one number predicts EJ, and with the capacitance, the qubit frequency, before the chip is ever cooled down."),
     chainControls, chainOut,
     h("h3", {}, "Spread: Rn scatter becomes frequency scatter"),
-    h("p.small", {}, "Since f01 ∝ √EJ ∝ 1/√Rn, a relative spread s in Rn or Ic gives about s/2 in f01. Papers in Q-Vault that report junction spreads, with the predicted frequency spread and, where stated, the measured one:"),
+    h("p.small", {}, "Since f01 ∝ √EJ ∝ 1/√Rn, a relative spread s in Rn or Ic gives about s/2 in f01. Papers in Coherence Vault that report junction spreads, with the predicted frequency spread and, where stated, the measured one:"),
     spreadRows.length ? table(spreadRows, [["citekey", "Paper", r => paperLink(r.citekey)], ["device_id", "Device"], ["q", "Quantity"],
       ["v", "Spread (%)", r => f3(r.v)], ["pred", "Predicted f01 spread (%)", r => f3(r.pred)],
       ["stated", "f01 spreads the paper states (%)", r => r.stated.length ? h("ul.fl-stated", {}, r.stated.map(f => h("li", {}, h("b", {}, f3(f.value)), " ", h("small.muted", {}, `${f.device_id}: ${(f.notes || f.data_location || "").slice(0, 90)}`))))
         : h("span.muted", {}, "not stated")],
       ["notes", "Notes", r => h("small", {}, r.notes)]], { limit: 20 }) : h("p.muted", {}, "No junction spreads recorded yet."),
-    h("h3", {}, "Every junction value in Q-Vault"),
+    h("h3", {}, "Every junction value in Coherence Vault"),
     table(jm.map(m => ({ ...m, method: (QV.devices.find(d => d.citekey === m.citekey && d.device_id === m.device_id) || {}).fab_junction_method || "" })), [
       ["citekey", "Paper", r => paperLink(r.citekey)], ["device_id", "Device"], ["quantity", "Quantity"],
       ["value_si", "Value", r => `${r.qualifier || ""}${f3(r.value)} ${r.unit === "1" ? "" : r.unit}`],

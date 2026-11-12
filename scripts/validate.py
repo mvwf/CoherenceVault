@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate every Q-Vault record against schema/vocab.yaml, the bibliography, and basic physics.
+"""Validate every Coherence Vault record against schema/vocab.yaml, the bibliography, and basic physics.
 
 Usage:  python scripts/validate.py          (exit code 1 if any error)
         python scripts/validate.py --strict (warnings also fail)
@@ -462,7 +462,7 @@ def main() -> int:
             E(stem, f"citekey '{s.get('citekey')}' does not match file name")
         b = bibmap.get(stem)
         if b is None:
-            E(stem, "no matching entry in bib/qvault.bib")
+            E(stem, "no matching entry in bib/cvault.bib")
         cur = s.get("curation") or {}
         tier = cur.get("tier")
         if tier not in vocab["tiers"]:
@@ -598,10 +598,10 @@ def main() -> int:
         for e in cands:
             k, f = e["key"], e["fields"]
             if k in bibmap or k in seen:
-                E(k, "candidate key already used in bib/qvault.bib or twice in bib/candidates.bib")
+                E(k, "candidate key already used in bib/cvault.bib or twice in bib/candidates.bib")
             seen.add(k)
             if k in sources:
-                E(k, "has a data/sources record, so move its entry from bib/candidates.bib to bib/qvault.bib")
+                E(k, "has a data/sources record, so move its entry from bib/candidates.bib to bib/cvault.bib")
             if f.get("qv_status") not in vocab["source_statuses"]:
                 E(k, f"qv_status '{f.get('qv_status')}' not in vocab")
             doi, aid = real_doi(f), arxiv_id(f)

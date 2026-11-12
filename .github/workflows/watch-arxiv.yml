@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 30
     env:
       DAYS: ${{ inputs.days || '7' }}
-      QVAULT_MAILTO: ${{ vars.QVAULT_MAILTO }}
+      CVAULT_MAILTO: ${{ vars.CVAULT_MAILTO || vars.QVAULT_MAILTO }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +31,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Make sure the labels exist
         run: |
-          gh label create paper-suggestion --color 1D76DB --description "Paper suggested for Q-Vault" --force
+          gh label create paper-suggestion --color 1D76DB --description "Paper suggested for Coherence Vault" --force
           gh label create watch-digest --color 5319E7 --description "Weekly arXiv digest" --force
           gh label create data-correction --color D93F0B --description "A stored value may be wrong" --force
       - name: Build the digest

@@ -1,10 +1,10 @@
-// Q-Vault website, the Benchmark page (#/benchmark): where a measured device or a paper stands against the stored values,
+// Coherence Vault website, the Benchmark page (#/benchmark): where a measured device or a paper stands against the stored values,
 // by group and by year. The arithmetic is in benchmark-engine.js.
 //
 // What a visitor types stays in this browser: it is kept in the part of the address after #, which browsers do not send
 // to a server, and web/usage.js has no benchmark parameter on its allow-list. The only outgoing request is a lookup of a
 // paper's public identifier at DataCite or Crossref, and only after the visitor presses Look up. Nothing here writes to
-// the database. A paper reaches Q-Vault through the same reviewed suggestion issue as the Suggest page.
+// the database. A paper reaches Coherence Vault through the same reviewed suggestion issue as the Suggest page.
 "use strict";
 
 const BM_RESONATOR_TYPES = ["resonator_cpw", "resonator_lumped", "resonator_stripline", "cavity_3d"];
@@ -21,7 +21,7 @@ const BM_MODES = {
   each: { label: "Every device", field: "every stored device", short: "every device" },
 };
 const BM_ERAS = [["Every year", -Infinity, Infinity], ["Up to 2018", -Infinity, 2018], ["2019 on", 2019, Infinity]];
-const BM_LOG_KEY = "qvault-benchmark-log", BM_LIMIT_KEY = "qvault-benchmark-limits", BM_LOG_MAX = 200;
+const BM_LOG_KEY = "qvault-benchmark-log", BM_LIMIT_KEY = "qvault-benchmark-limits", BM_LOG_MAX = 200;   // keys keep the old qvault- name so saved logs survive the rename
 const BM_LAW_URL = "https://en.wikipedia.org/wiki/Quantum_computing_scaling_laws";
 
 const bmStore = {
@@ -50,9 +50,9 @@ const bmValueText = (v, M) => `${M.unit ? phN(v, 3) : phSci(v)}${M.unit ? " " + 
 const bmDecimalYear = iso => { const d = new Date(iso), y = d.getFullYear(); return y + (d - new Date(y, 0, 1)) / (new Date(y + 1, 0, 1) - new Date(y, 0, 1)); };
 const bmRetry = ms => (ms < 90e3 ? `${Math.ceil(ms / 1000)} seconds` : ms < 5400e3 ? `${Math.ceil(ms / 60e3)} minutes` : `${Math.ceil(ms / 3600e3)} hours`);
 
-// Every known work, in Q-Vault or the intake queue, for the duplicate check.
+// Every known work, in Coherence Vault or the intake queue, for the duplicate check.
 function bmKnown() {
-  return [["qvault", QV.bib], ["candidates", QV.candidates]].flatMap(([where, list]) => list.map(e => {
+  return [["cvault", QV.bib], ["candidates", QV.candidates]].flatMap(([where, list]) => list.map(e => {
     const ids = bibIds(e.fields);
     return { key: e.key, where, arxiv: ids.aid, doi: ids.doi, title: plainBib(e.fields.title), firstAuthor: e.fields.author || "", year: Number(e.fields.year) || null };
   }));
@@ -174,7 +174,7 @@ route("benchmark", (main, _args, params) => {
   const announce = h("p.visually-hidden", { role: "status" });     // for screen readers, because the results are redrawn on every change
   main.append(
     h("h1", {}, "Benchmark"),
-    h("p.lede", {}, "Paste a paper or type what you just measured, and see where it stands against every device in Q-Vault, by material and by year."),
+    h("p.lede", {}, "Paste a paper or type what you just measured, and see where it stands against every device in Coherence Vault, by material and by year."),
     form, announce, res);
 
   function fill(values) {
@@ -192,7 +192,7 @@ route("benchmark", (main, _args, params) => {
     drawSegs();
   }
 
-  // -------------------------------------------------------------- a paper already in Q-Vault, loaded from its stored values
+  // -------------------------------------------------------------- a paper already in Coherence Vault, loaded from its stored values
   function loadPaper(key) {
     const src = QV.sourceMap[key];
     if (!src) return false;
@@ -235,7 +235,7 @@ route("benchmark", (main, _args, params) => {
     if (kind === "arxiv" && !B.arxivPlausible(id)) { paperBox.replaceChildren(notice(".error", `arXiv:${id} cannot exist, because arXiv IDs start with the year and month of a past submission.`)); return; }
     st.id = raw;
     const hit = findWork(kind, id);
-    if (hit?.where === "qvault") { showKnown(hit.entry.key); update(); return; }
+    if (hit?.where === "cvault") { showKnown(hit.entry.key); update(); return; }
     const gate = B.allow("lookup", limitOf("lookup"), Date.now());
     if (!gate.ok && gate.retryMs <= B.LIMITS.lookup.minGapMs) {   // a short pause between lookups needs no action from the visitor
       paperBox.replaceChildren(notice("", "One moment, pausing between lookups to be polite to the lookup services..."));
@@ -254,7 +254,7 @@ route("benchmark", (main, _args, params) => {
     else {
       const dup = B.duplicateCheck({ arxiv: kind === "arxiv" ? id : meta?.arxiv, doi: kind === "doi" ? id : meta?.doi, title: meta?.title, firstAuthor: meta?.firstAuthor, year: meta?.year }, bmKnown());
       const first = dup.matches[0];
-      if (dup.status === "exact" && first.where === "qvault") { showKnown(first.key); update(); return; }
+      if (dup.status === "exact" && first.where === "cvault") { showKnown(first.key); update(); return; }
       paper = { kind, id, meta, failed, status: dup.status === "exact" ? "queue" : dup.status, key: first?.key, matches: dup.matches };
     }
     if (meta) applyMeta(meta);
@@ -288,7 +288,7 @@ route("benchmark", (main, _args, params) => {
     paper = { status: "in", key };
     const loaded = loadPaper(key);
     paperBox.replaceChildren(notice(".ok",
-      h("p", {}, h("b", {}, "Already in Q-Vault: "), h("a", { href: `#/paper/${encodeURIComponent(key)}` }, plainBib(QV.bib.find(e => e.key === key)?.fields.title) || key), ` (${sourceLabel(key)}).`),
+      h("p", {}, h("b", {}, "Already in Coherence Vault: "), h("a", { href: `#/paper/${encodeURIComponent(key)}` }, plainBib(QV.bib.find(e => e.key === key)?.fields.title) || key), ` (${sourceLabel(key)}).`),
       h("p.small", {}, loaded ? "Its stored values are loaded below, and the paper is left out of the field so that it is not compared with itself. A number looks wrong? " : "It has no usable value to rank yet. A number is missing? ",
         h("a", { href: `#/report?source=${encodeURIComponent(key)}` }, "Report it"), ".")));
   }
@@ -297,12 +297,12 @@ route("benchmark", (main, _args, params) => {
     if (!paper) return;
     const { meta, kind, id, status } = paper, boxes = [];
     if (meta?.title) boxes.push(h("p", {}, h("b", {}, meta.title), meta.authors?.length ? h("span.small.muted", {}, ` ${meta.authors[0].replace(/,.*/, "")}${meta.authors.length > 1 ? " et al." : ""}${meta.year ? `, ${meta.year}` : ""}`) : null));
-    if (paper.failed || !meta) boxes.push(h("p.small", {}, paper.failed ? "The lookup service could not be reached, so only Q-Vault's own lists were checked. " : "The lookup service does not know this identifier yet. Check it, or type the values below. "));
+    if (paper.failed || !meta) boxes.push(h("p.small", {}, paper.failed ? "The lookup service could not be reached, so only Coherence Vault's own lists were checked. " : "The lookup service does not know this identifier yet. Check it, or type the values below. "));
     if (status === "queue") boxes.push(h("p", {}, "Already in the intake queue as ", h("code", {}, paper.key), ". It is waiting for a curator, so there is no need to suggest it again. ", h("a", { href: "#/tasks?tab=intake" }, "See the queue"), "."));
     if (status === "likely" || status === "possible") {
       const m = paper.matches[0];
-      boxes.push(h("p", {}, h("b", {}, status === "likely" ? "This is probably already in Q-Vault: " : "Please check it is not this one: "),
-        m.where === "qvault" ? h("a", { href: `#/paper/${encodeURIComponent(m.key)}` }, m.title || m.key) : `${m.title || m.key} (in the intake queue)`, status === "possible" ? " (same first author within a year)." : "."));
+      boxes.push(h("p", {}, h("b", {}, status === "likely" ? "This is probably already in Coherence Vault: " : "Please check it is not this one: "),
+        m.where === "cvault" ? h("a", { href: `#/paper/${encodeURIComponent(m.key)}` }, m.title || m.key) : `${m.title || m.key} (in the intake queue)`, status === "possible" ? " (same first author within a year)." : "."));
     }
     if (paper.cands?.length) {
       const filled = new Set(paper.filled || []);
@@ -328,8 +328,8 @@ route("benchmark", (main, _args, params) => {
       // A probable duplicate or an off-topic paper takes one extra, deliberate step before it can be suggested.
       const offTopic = watch?.listed === "no", mustConfirm = status !== "new" || offTopic;
       const confirmBox = mustConfirm ? h("label.small.bm-confirm", {}, h("input", { type: "checkbox", onchange: e => { actions.hidden = !e.target.checked; } }), status !== "new" ? " I checked, and this is a different paper" : " This paper does report superconducting circuit data") : null;
-      const actions = h("div.actions", { hidden: mustConfirm }, go, h("a.button.secondary", { href: mailtoURL(`Q-Vault paper suggestion: ${id}`, { Paper: ui.id.value.trim(), "Data it reports": fieldData }) }, "Email it instead"));
-      boxes.push(status === "new" ? h("p.small", {}, h("b", {}, "Not in Q-Vault yet. "), "Suggesting it opens a pre-filled GitHub issue for you to review. A curator reads the paper before any number enters the database.") : null, confirmBox, actions);
+      const actions = h("div.actions", { hidden: mustConfirm }, go, h("a.button.secondary", { href: mailtoURL(`Coherence Vault paper suggestion: ${id}`, { Paper: ui.id.value.trim(), "Data it reports": fieldData }) }, "Email it instead"));
+      boxes.push(status === "new" ? h("p.small", {}, h("b", {}, "Not in Coherence Vault yet. "), "Suggesting it opens a pre-filled GitHub issue for you to review. A curator reads the paper before any number enters the database.") : null, confirmBox, actions);
     }
     paperBox.replaceChildren(notice(status === "new" ? ".ok" : "", ...boxes.filter(Boolean)));
   }
@@ -377,11 +377,11 @@ route("benchmark", (main, _args, params) => {
   function verdict(I, metric, M, value, groups, s0, D) {
     const sum = I[metric].sum;
     const line = () => {
-      if (!s0.enough) return `Q-Vault holds only ${s0.n} ${D.noun} ${s0.n === 1 ? "paper" : "papers"} with this quantity, too few to rank against.`;
+      if (!s0.enough) return `Coherence Vault holds only ${s0.n} ${D.noun} ${s0.n === 1 ? "paper" : "papers"} with this quantity, too few to rank against.`;
       return `Better than ${B.percentText(s0.better, s0.above, s0.below)} % of ${s0.n} ${st.mode === "each" ? `stored ${D.noun}s` : `${D.noun} papers`}`;
     };
     const rec = B.recordUntil(value, groups[0].list);
-    const recText = !rec ? "" : rec.kind === "above" ? `Above every value stored for this group. The largest is ${bmValueText(rec.top.value, M)} (${sourceLabel(rec.top.citekey)}). Q-Vault holds ${QV.sources.length} papers, not the whole literature, so check before calling it a record.`
+    const recText = !rec ? "" : rec.kind === "above" ? `Above every value stored for this group. The largest is ${bmValueText(rec.top.value, M)} (${sourceLabel(rec.top.citekey)}). Coherence Vault holds ${QV.sources.length} papers, not the whole literature, so check before calling it a record.`
       : rec.kind === "tie" ? `Equal to the largest stored value (${sourceLabel(rec.top.citekey)}).`
         : rec.kind === "until" ? `It would have led this group until ${rec.year}, when ${sourceLabel(rec.by.citekey)} reached ${bmValueText(rec.by.value, M)}.`
           : "Even the earliest stored value in this group is higher.";
@@ -406,7 +406,7 @@ route("benchmark", (main, _args, params) => {
       const lines = [`${M.long}: ${bmValueText(value, M)} (${BM_MODES[st.mode].short}, ${D.noun}${st.metal ? ", " + st.metal : ""}${st.sub ? " on " + st.sub : ""}, ${st.year})`];
       groups.forEach(g => { const s = B.standing(value, g.list); if (s.enough) lines.push(`${g.label}: better than ${B.percentText(s.better, s.above, s.below)} % of ${s.n} (rank ${s.rank} of ${s.n + 1}), median ${bmValueText(s.median, M)}`); });
       if (recText) lines.push(recText);
-      lines.push(`Q-Vault benchmark, data commit ${QV.bundle.commit || "unknown"}, built ${QV.bundle.built}. ${modeNote()} Stored values are curated from papers and not yet all verified by a person.`, viewLink());
+      lines.push(`Coherence Vault benchmark, data commit ${QV.bundle.commit || "unknown"}, built ${QV.bundle.built}. ${modeNote()} Stored values are curated from papers and not yet all verified by a person.`, viewLink());
       return lines.join("\n");
     };
     const verified = QV.sources.filter(s => s.human_verified === "True").length;
@@ -492,10 +492,10 @@ route("benchmark", (main, _args, params) => {
         metric !== "Q" && metric !== "Qi_SP" ? h("button.secondary", { type: "button", "aria-pressed": showLaw ? "true" : "false", onclick: () => { showLaw = !showLaw; draw(); } }, showLaw ? "Hide Schoelkopf's law" : "Show Schoelkopf's law") : null,
         h("button.secondary", { type: "button", onclick: e => {
           const svg = e.target.closest(".actions").previousElementSibling.querySelector("svg"), commit = QV.bundle.commit || "unknown";
-          bmSavePNG(svg, `qvault-benchmark-${metric}.png`, svg.viewBox.baseVal.width < 700 ? `Q-Vault benchmark, data commit ${commit}`
-            : `Q-Vault benchmark. Dots: ${BM_MODES[trendMode].field}. Solid: record so far. Dashed: trend.${canLaw ? " Dotted: Schoelkopf's law." : ""}${value ? " Large dot: this device." : ""} Data commit ${commit}.`);
+          bmSavePNG(svg, `cvault-benchmark-${metric}.png`, svg.viewBox.baseVal.width < 700 ? `Coherence Vault benchmark, data commit ${commit}`
+            : `Coherence Vault benchmark. Dots: ${BM_MODES[trendMode].field}. Solid: record so far. Dashed: trend.${canLaw ? " Dotted: Schoelkopf's law." : ""}${value ? " Large dot: this device." : ""} Data commit ${commit}.`);
         } }, "Save chart as image"),
-        h("button.secondary", { type: "button", onclick: () => download(`qvault-benchmark-${metric}-by-year.csv`, toCSV(rows.map(r => ({ year: r.year, papers: r.n, median: r.median, best: r.best, record_so_far: r.record, you_over_record: r.ratio ?? "" })))) }, "Download table")),
+        h("button.secondary", { type: "button", onclick: () => download(`cvault-benchmark-${metric}-by-year.csv`, toCSV(rows.map(r => ({ year: r.year, papers: r.n, median: r.median, best: r.best, record_so_far: r.record, you_over_record: r.ratio ?? "" })))) }, "Download table")),
       h("div.table-wrap.bm-years", {}, h("table", {}, h("thead", {}, h("tr", {}, ["Year", "Papers", "Median", "Best", "Record so far", ...(value ? ["You against the record"] : [])].map(c => h("th", { scope: "col" }, c)))),
         h("tbody", {}, rows.map(r => h("tr", {}, h("th", { scope: "row" }, r.year), h("td", {}, r.n), h("td", {}, bmValueText(r.median, M)), h("td", {}, bmValueText(r.best, M)), h("td", {}, bmValueText(r.record, M)), value ? h("td", {}, `${phN(r.ratio, 2)}×`) : null)))))];
   }
@@ -506,14 +506,14 @@ route("benchmark", (main, _args, params) => {
     if (!all) return [];
     const v = B.lawVerdict(all);
     const yrs = x => (Number.isFinite(x) ? phN(x, 2) : "no growth");
-    const lead = `In Q-Vault the ${D.noun} ${M.label} record has grown tenfold every ${yrs(all.tenfold)} years from ${all.from} to ${all.to}.`;
+    const lead = `In Coherence Vault the ${D.noun} ${M.label} record has grown tenfold every ${yrs(all.tenfold)} years from ${all.from} to ${all.to}.`;
     const tail = v === "slower" ? ` Its 95 % interval, ${yrs(all.tenfoldCI[0])} to ${yrs(all.tenfoldCI[1])} years, excludes the law's three.` : v === "consistent" ? ` Its 95 % interval, ${yrs(all.tenfoldCI[0])} to ${yrs(all.tenfoldCI[1])} years, includes the law's three.` : v === "faster" ? ` That is faster than the law.` : "";
     const word = { slower: "slower than the law", consistent: "consistent with the law", faster: "faster than the law" };
     return [h("h2", {}, "Is Schoelkopf's law holding?"),
       h("p", {}, h("a", { href: BM_LAW_URL, target: "_blank", rel: "noopener" }, "Schoelkopf's law"), ` is the rule of thumb that decoherence times improve tenfold about every three years, which is a doubling every ${phN(Math.log10(2) * B.LAW_TENFOLD_YEARS, 2)} years. `, h("b", {}, lead + tail)),
       h("div.table-wrap", {}, h("table.bm-law", {}, h("thead", {}, h("tr", {}, ["Period", "Fitted to", "Points", "Doubles every (years)", "Tenfold every (years)", "95 % interval", "Against the law"].map(c => h("th", { scope: "col" }, c)))),
         h("tbody", {}, rows.filter(r => r.fit).map(r => h("tr", {}, h("th", { scope: "row" }, r.era), h("td", {}, r.kind === "Record path" ? "The record path" : `Every paper's ${trendMode === "typical" ? "median" : "best"}`), h("td", {}, r.fit.n), h("td", {}, yrs(r.fit.years)), h("td", {}, yrs(r.fit.tenfold)), h("td", {}, r.fit.tenfoldCI ? `${yrs(r.fit.tenfoldCI[0])} to ${yrs(r.fit.tenfoldCI[1])}` : ""), h("td", {}, word[B.lawVerdict(r.fit)] || "")))))),
-      phNote("Slopes are Theil-Sen fits of log(value) against publication year, and the intervals come from 200 bootstrap resamples of the papers, with a fixed seed. Q-Vault starts in 2011, after the earliest and fastest gains, and it is a curated set of papers. Therefore read this as the trend in this collection and not as a measurement of the whole field. The fits are computed on this page and never stored.")];
+      phNote("Slopes are Theil-Sen fits of log(value) against publication year, and the intervals come from 200 bootstrap resamples of the papers, with a fixed seed. Coherence Vault starts in 2011, after the earliest and fastest gains, and it is a curated set of papers. Therefore read this as the trend in this collection and not as a measurement of the whole field. The fits are computed on this page and never stored.")];
   }
 
   // -------------------------------------------------------------- my log (this browser only)
@@ -548,7 +548,7 @@ route("benchmark", (main, _args, params) => {
       table(rowsFor, [["when", "Saved"], ["label", "Label"], ["device", "Device"], ["what", "Value"], ["standing", "Standing today"],
         ["", "", r => h("span.bm-rowbtns", {}, h("button.link", { type: "button", onclick: () => load(r) }, "Load"), h("button.link", { type: "button", "aria-label": `Delete ${r.label || r.when}`, onclick: () => remove(r.at) }, "Delete"))]], { limit: 20 }),
       h("div.actions", {},
-        h("button.secondary", { type: "button", onclick: () => download("qvault-benchmark-log.csv", toCSV(rowsFor.map(({ at, label, device, mode, metal, sub, unit, T1, T2E, T2R, f, Qi, year }) => ({ saved: at, label, device, compared_as: mode, metal, substrate: sub, time_unit: unit, T1, T2_echo: T2E, T2_Ramsey: T2R, f01_GHz: f, Qi, year })))) }, "Download my log"),
+        h("button.secondary", { type: "button", onclick: () => download("cvault-benchmark-log.csv", toCSV(rowsFor.map(({ at, label, device, mode, metal, sub, unit, T1, T2E, T2R, f, Qi, year }) => ({ saved: at, label, device, compared_as: mode, metal, substrate: sub, time_unit: unit, T1, T2_echo: T2E, T2_Ramsey: T2R, f01_GHz: f, Qi, year })))) }, "Download my log"),
         h("button.link", { type: "button", onclick: () => { if (confirm("Delete every saved measurement in this browser?")) { bmStore.set(BM_LOG_KEY, []); draw(); } } }, "Delete all"))];
   }
 
@@ -572,9 +572,9 @@ route("benchmark", (main, _args, params) => {
   if (!seededPaper && st.id) {
     const [kind, id] = parseIdentifier(st.id);
     const hit = kind ? findWork(kind, id) : null;
-    if (hit?.where === "qvault") showKnown(hit.entry.key);
+    if (hit?.where === "cvault") showKnown(hit.entry.key);
     else if (hit?.where === "candidates") paperBox.replaceChildren(notice("", "Already in the intake queue as ", h("code", {}, hit.entry.key), ". ", h("a", { href: "#/tasks?tab=intake" }, "See the queue"), "."));
-    else if (kind) paperBox.replaceChildren(notice("", `Not in Q-Vault's lists. Press Look up to fetch ${kind === "arxiv" ? "arXiv:" : "doi:"}${id} and read its abstract.`));
+    else if (kind) paperBox.replaceChildren(notice("", `Not in Coherence Vault's lists. Press Look up to fetch ${kind === "arxiv" ? "arXiv:" : "doi:"}${id} and read its abstract.`));
   }
   draw();
 });

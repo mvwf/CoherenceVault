@@ -1,7 +1,7 @@
 # Lab search, round 2 (2026-11-09)
 
 The second round of lab searches after PR #76. Each file lists one lab's experimental papers with the PI as last
-author that report measured coherence or loss of a described device, checked against what Q-Vault already holds.
+author that report measured coherence or loss of a described device, checked against what Coherence Vault already holds.
 A search agent wrote each table from the arXiv API record (last author confirmed) and the abstract. No full text was
 read at this stage, so "medium" rows and every borderline call are checked at intake.
 

@@ -1,4 +1,4 @@
-// Q-Vault website, qubit design and fabrication: the cards on a paper page and the #/fabrication overview.
+// Coherence Vault website, qubit design and fabrication: the cards on a paper page and the #/fabrication overview.
 "use strict";
 
 const FAB_SECTIONS = [["substrate", "Substrate"], ["base_film", "Base film"], ["patterning", "Patterning"],

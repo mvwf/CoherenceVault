@@ -1,12 +1,12 @@
 # The paper library
 
-Q-Vault reads the real papers, preferably the published version, and stores only facts from them: numbers,
+Coherence Vault reads the real papers, preferably the published version, and stores only facts from them: numbers,
 process steps and where in the paper each one is. The PDFs themselves are kept in a lab folder outside git.
 This page says how the library works and which rules keep it on the right side of copyright.
 
 ## Where things are
 
-* **The PDFs** are in `/mnt/jumbo/fitzlab/papers/qvault/<citekey>/` (change it with `$QVAULT_LIBRARY`). Only the
+* **The PDFs** are in `/mnt/jumbo/fitzlab/papers/qvault/<citekey>/` (change it with `$CVAULT_LIBRARY`). Only the
   lab group can read the folder. The files are named by kind: `vor.pdf` (published version of record),
   `vor_supplement.pdf`, `aam.pdf` (accepted manuscript), `arxiv_v2.pdf`, `arxiv_v2_supplement.pdf`.
 * **The manifest** is `logs/library_manifest.csv`, and it is committed. It lists every file with its kind,
@@ -42,11 +42,11 @@ same file can confirm it is the same one by its hash.
 
 ## Copyright rules
 
-These rules keep Q-Vault to open material. They are not legal advice. For anything outside them, ask the
+These rules keep Coherence Vault to open material. They are not legal advice. For anything outside them, ask the
 Dartmouth Library's copyright and scholarly communication staff.
 
 1. **Open sources only.** Content comes from arXiv versions and Creative Commons published versions. A
-   published version without an open license is not read, so its facts never enter Q-Vault. Such a record
+   published version without an open license is not read, so its facts never enter Coherence Vault. Such a record
    keeps `qv_vor_checked = {no}`, and the to-do list says it cannot be checked from open sources.
 2. **Never commit a PDF, figure image or page render to the repository.** The website is public.
    `.gitignore` excludes PDFs, and CI fails if one is ever committed.

@@ -1,4 +1,4 @@
-// Q-Vault website, two Learn pages built on the stored numbers.
+// Coherence Vault website, two Learn pages built on the stored numbers.
 //   #/timeline  How coherence records moved: one dot per paper, the record so far, and each paper that set a new record
 //               (a milestone) with what that paper changed, in its record's own words. A predict-first question opens it.
 //   #/quiz      Test yourself: a seeded set of questions drawn from stored values (Q from T1, pure dephasing, loss
@@ -96,7 +96,7 @@ route("timeline", (main, _args, params) => {
       [m.ms.length, "papers that set a new record"], [m.pts.length, "papers with a value"]]),
     phNote(`One dot per paper: the largest ${t.what} it reports, from its headline values and its per-device tables. Stated bounds ("> x") are left out. `,
       peaks ? "Single best shots are included: the highest single measurement while the value fluctuated, which can sit well above the typical value. " : "Single best shots (the highest single measurement while the value fluctuated) are left out, because they sit above what the device typically does. Include them to see how far a lucky moment reaches. ",
-      "Hover a dot for the value, the table it came from and the device. Q-Vault is a curated collection, so a record here is the record among these papers, not necessarily the record in the field. ",
+      "Hover a dot for the value, the table it came from and the device. Coherence Vault is a curated collection, so a record here is the record among these papers, not necessarily the record in the field. ",
       track.startsWith("t1") ? h("span", {}, "To fit the doubling time and check whether the past predicted the future, see ", h("a", { href: "#/physics" }, "How fast coherence improves"), ".") : ""),
     h("h2", { id: "milestones" }, "Milestones"),
     h("p", {}, "Each paper that beat every earlier one, oldest first. The line under each says what that paper set out to change, from its record. Open a paper to see every device, value and process step."),
@@ -224,7 +224,7 @@ route("quiz", (main, _args, params) => {
   tally();
   main.append(
     h("h1", {}, "Test yourself"),
-    h("p.lede", {}, "Questions built from the numbers in Q-Vault: real qubits and resonators, real comparisons from inside papers, and the records over time. ",
+    h("p.lede", {}, "Questions built from the numbers in Coherence Vault: real qubits and resonators, real comparisons from inside papers, and the records over time. ",
       "Pick an answer to see the working and the paper it came from. Numbers worked out here are computed in your browser and never stored."),
     h("div.qz-bar", {}, score,
       h("button.secondary", { type: "button", onclick: () => go("quiz", { seed: 1 + Math.floor(Math.random() * 99999) }) }, "New set"),

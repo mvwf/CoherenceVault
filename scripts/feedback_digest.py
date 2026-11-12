@@ -45,7 +45,7 @@ ISSUE_KINDS = [  # (label, kind, base priority, what to do)
 
 
 def http_json(url, headers=None, timeout=60):
-    req = urllib.request.Request(url, headers={"User-Agent": "qvault-feedback-digest", **(headers or {})})
+    req = urllib.request.Request(url, headers={"User-Agent": "cvault-feedback-digest", **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8"))
 
@@ -172,9 +172,9 @@ def improvements(since):
 def markdown(days, S, note_s, iss, note_i, flags, imps):
     today = dt.date.today().isoformat()
     since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
-    L = [f"# Q-Vault feedback digest, {since} to {today}", "",
+    L = [f"# Coherence Vault feedback digest, {since} to {today}", "",
          "What visitors told us and what the anonymous counts show, ranked by what to fix first. Written by "
-         "`scripts/feedback_digest.py`; rerun it any time. To act on it with Claude Code, run `/improve qvault`.", ""]
+         "`scripts/feedback_digest.py`; rerun it any time. To act on it with Claude Code, run `/improve cvault`.", ""]
     if S:
         L += [f"**{S.get('views', 0)} page views, {S.get('visits', 0)} visits** in the last {days} days.", ""]
     for note in (note_s, note_i):
@@ -223,7 +223,7 @@ def main():
     else:
         sys.stdout.write(md)
     if a.json:
-        Path(a.json).write_text(json.dumps({"site": "qvault", "repo": REPO, "days": a.days, "flags": flags}, indent=1), encoding="utf-8")
+        Path(a.json).write_text(json.dumps({"site": "cvault", "repo": REPO, "days": a.days, "flags": flags}, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MARQUIS Q-Vault</title>
+  <title>MARQUIS Coherence Vault</title>
   <meta name="description" content="Curated coherence data for superconducting qubits and resonators, with the source of every number.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Ccircle cx='13.64' cy='13.21' r='7' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%23fff' stroke-width='2.3'/%3E%3Cpath d='M14.75 15.4 20.63 26.94' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%232a78d6' stroke-width='3.9'/%3E%3Cpath d='M14.75 15.4 20.63 26.94 26.51 15.4' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%23fff' stroke-width='2.3'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Cpath d='M18.59 8.26A7 7 0 1 0 19.70 16.71' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%23fff' stroke-width='2.3'/%3E%3Cpath d='M14.75 15.4 20.63 26.94' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%232a78d6' stroke-width='3.9'/%3E%3Cpath d='M14.75 15.4 20.63 26.94 26.51 15.4' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke='%23fff' stroke-width='2.3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="vendor/retro-fonts.js"></script>
   <script src="retro.js"></script>
@@ -13,9 +13,9 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <a class="brand" href="#/" aria-label="Q-Vault home">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><circle cx="13.64" cy="13.21" r="7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="2.3"/><path d="M14.75 15.4 20.63 26.94" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--accent)" stroke-width="3.9"/><path d="M14.75 15.4 20.63 26.94 26.51 15.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="2.3"/></svg>
-      <span>Q-Vault</span>
+    <a class="brand" href="#/" aria-label="Coherence Vault home">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M18.59 8.26A7 7 0 1 0 19.70 16.71" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="2.3"/><path d="M14.75 15.4 20.63 26.94" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--accent)" stroke-width="3.9"/><path d="M14.75 15.4 20.63 26.94 26.51 15.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="2.3"/></svg>
+      <span>Coherence Vault</span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menu</span></button>
     <nav aria-label="Main" id="main-nav">
@@ -76,7 +76,7 @@
     </nav>
     <div class="search" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input id="search-input" type="search" placeholder="Search papers, devices, parts" aria-label="Search Q-Vault" autocomplete="off" spellcheck="false"
+      <input id="search-input" type="search" placeholder="Search papers, devices, parts" aria-label="Search Coherence Vault" autocomplete="off" spellcheck="false"
         role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
       <kbd class="search-key" aria-hidden="true">/</kbd>
       <div class="search-results" id="search-results" role="listbox" hidden></div>
@@ -84,7 +84,7 @@
     <button class="share" type="button" aria-label="Copy a link to this view" title="Copy a link to this view, with its filters and selection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button class="theme" type="button" aria-label="Switch theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="theme-name">Arena</span></button>
   </header>
-  <main id="main" tabindex="-1"><p class="muted">Loading Q-Vault...</p></main>
+  <main id="main" tabindex="-1"><p class="muted">Loading Coherence Vault...</p></main>
   <div id="page-feedback" class="page-feedback-slot"></div>
   <footer class="foot">
     <div class="foot-main">
@@ -93,7 +93,7 @@
       <div>
         <p><b>MARQUIS Quantum Leap Challenge Institute.</b> Supported by the U.S. National Science Foundation under award No.
           <a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2553633" target="_blank" rel="noopener">2553633</a>.</p>
-        <p>Q-Vault exists to encourage open, transparent scientific research: every number links to where it came from, and the
+        <p>Coherence Vault exists to encourage open, transparent scientific research: every number links to where it came from, and the
           code (MIT) and data (CC BY 4.0) are free to reuse. <a href="#/feedback"><b>Send feedback</b></a> · <a href="#/about">About</a> · <a href="#/privacy">Privacy</a></p>
         <p>Learn the physics behind these numbers in <a href="https://mvwf.github.io/qublitz/course.html" target="_blank" rel="noopener">Qublitz</a>, the
           interactive crash course in quantum engineering: thermal noise in the <a href="https://mvwf.github.io/qublitz/qublitz/fridge-noise.html" target="_blank" rel="noopener">Fridge Noise Explorer</a>,

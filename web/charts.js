@@ -1,4 +1,4 @@
-// Q-Vault website, charts. One SVG plotter for every chart on the site: the Explore scatter, the
+// Coherence Vault website, charts. One SVG plotter for every chart on the site: the Explore scatter, the
 // paper figures and the synthetic-data plots. Dots and error bars have hover tooltips, lines do not.
 "use strict";
 
@@ -59,7 +59,7 @@ function superscript(n) { return String(n).replace(/[-0-9]/g, c => "⁻⁰¹²³
 // site. Any element with data-sel takes part: it lights up when its device is selected, fades when other devices are,
 // and is outlined while the same device is hovered anywhere on the page. Kept in this browser tab only.
 const QVSel = (() => {
-  const KEY = "qvault-selection";
+  const KEY = "qvault-selection";   // old qvault- name kept so saved selections survive the rename
   let set = new Set(), hover = null;
   try { set = new Set(JSON.parse(sessionStorage.getItem(KEY) || "[]")); } catch { /* storage blocked: the selection lasts for this page */ }
   const listeners = [];

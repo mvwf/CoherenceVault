@@ -7,7 +7,7 @@ git ignores.
 ## The steps
 
 ```bash
-python scripts/intake_round.py rank r6          # works Q-Vault papers cite most that Q-Vault lacks, with a fit score
+python scripts/intake_round.py rank r6          # works Coherence Vault papers cite most that Coherence Vault lacks, with a fit score
 python scripts/intake_round.py pick r6 -n 60    # writes .intake/r6/wave.txt from the ranking
 #   edit wave.txt: delete theory, reviews, other platforms and papers with no coherence or loss data of their own
 python scripts/intake_round.py queue r6         # adds the wave to bib/candidates.bib, records the deleted lines as declined
@@ -16,7 +16,7 @@ python scripts/intake_round.py brief r6 1       # the prompt for the reader of b
 python scripts/intake_round.py status r6        # done, skipped and waiting per batch
 python scripts/intake_round.py skip r6 KEY "No open version (rule 7)"   # a paper nobody can read
 python scripts/intake_round.py rename OLD NEW   # a provisional key whose year is later than its arXiv version
-python scripts/intake_round.py move r6          # finished entries into bib/qvault.bib, with qv_* fields and log rows
+python scripts/intake_round.py move r6          # finished entries into bib/cvault.bib, with qv_* fields and log rows
 python scripts/intake_round.py finish           # repair, validate, citations, build, VoR queue, website data, unit tests
 ```
 

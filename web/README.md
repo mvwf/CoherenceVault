@@ -1,6 +1,6 @@
 # web
 
-This folder is the Q-Vault website, live at **https://mvwf.github.io/MARQUIS_Q_VAULT/**. It lets people do everything the command line does, from browsing and querying the data to suggesting papers, writing records and sending them for review, without installing anything.
+This folder is the Coherence Vault website, live at **https://mvwf.github.io/MARQUIS_Q_VAULT/**. It lets people do everything the command line does, from browsing and querying the data to suggesting papers, writing records and sending them for review, without installing anything.
 
 **The website reads the same files and runs the same validator as the command line, so the two never disagree.**
 
@@ -10,11 +10,11 @@ This folder is the Q-Vault website, live at **https://mvwf.github.io/MARQUIS_Q_V
 |---|---|---|
 | Explore | Filter every value by quantity, device, material and tier, plot it, download the rows, share the view as a link | open `data/build/*.csv` |
 | Paper pages | See every device, value, table and curve of one paper, with tier, version and location | open `data/sources/<citekey>.yaml` |
-| Figures | Every table and curve replotted from the stored numbers, each linked to the exact table or figure (and paper version) it came from | plot `data/build/qvault_series_points.csv` |
-| Simulate | Turn a stored T1, T2 or Q into a SYNTHETIC T1 decay, Ramsey or echo trace, or resonator S21, fit it, and download the trace | `labs/qvlabs.py` simulators |
+| Figures | Every table and curve replotted from the stored numbers, each linked to the exact table or figure (and paper version) it came from | plot `data/build/cvault_series_points.csv` |
+| Simulate | Turn a stored T1, T2 or Q into a SYNTHETIC T1 decay, Ramsey or echo trace, or resonator S21, fit it, and download the trace | `labs/cvlabs.py` simulators |
 | SQL | Run the saved Datasette queries or any SQL, download the result | `scripts/serve.sh` or `sqlite3` |
 | Benchmark | Type what you measured or paste a paper, and see where it stands by material and by year, with the T1 trend against Schoelkopf's law. Duplicates are caught before anything is suggested | no equivalent |
-| Suggest | Paste a DOI or arXiv ID, see at once whether Q-Vault has it, file the suggestion | `scripts/suggest.py` |
+| Suggest | Paste a DOI or arXiv ID, see at once whether Coherence Vault has it, file the suggestion | `scripts/suggest.py` |
 | Report | Report a wrong number, pre-filled from the paper page | the issue form |
 | Add data | Write or edit a record, check it with `validate.py`, send it for review | edit the YAML, `validate.py`, `build.py`, `vor_queue.py`, pull request |
 | To-do | The curation to-do list, the intake queue, the curation and version logs | `logs/*.csv` |
@@ -25,9 +25,9 @@ Only `scripts/import_zotero.py` stays on the command line, because it reads a pr
 
 ## Figures and synthetic data
 
-The Figures page and each paper's page redraw Q-Vault's own numbers. They never show the publishers' images, which are copyrighted and could not be republished on a public site. Each card names the table or figure the numbers came from and links to the exact version of the paper that was read, either the arXiv version or the published one through its DOI.
+The Figures page and each paper's page redraw Coherence Vault's own numbers. They never show the publishers' images, which are copyrighted and could not be republished on a public site. Each card names the table or figure the numbers came from and links to the exact version of the paper that was read, either the arXiv version or the published one through its DOI.
 
-The Simulate page makes traces from a stored value with the models of the student labs. Every trace is marked SYNTHETIC on the page and in the first line of its CSV, and nothing it makes is stored in Q-Vault. The smoke test checks that each fit recovers its starting value. Over 200 seeds the fit errors are honest, with a pull spread between 0.9 and 1.15 for all four experiments.
+The Simulate page makes traces from a stored value with the models of the student labs. Every trace is marked SYNTHETIC on the page and in the first line of its CSV, and nothing it makes is stored in Coherence Vault. The smoke test checks that each fit recovers its starting value. Over 200 seeds the fit errors are honest, with a pull spread between 0.9 and 1.15 for all four experiments.
 
 **A figure on this site is a replot of stored numbers, and a simulated trace is never data.**
 
@@ -44,8 +44,8 @@ Nothing on the website needs a password or a token. Every write goes through Git
 The site is a folder of static files with no server and no database behind it. As a result, the same folder works in four places, and losing any one of them loses nothing.
 
 1. **From a clone.** Run `python scripts/build.py`, then open `web/index.html` in a browser. It works from disk, with no server, because the data and the SQLite engine are loaded as plain scripts.
-2. **From a zip.** Every push to `main` builds the site with its data and keeps it for 90 days as the artifact `qvault-website` of the [site workflow](../.github/workflows/site.yml). Each tagged release gets the zip attached permanently.
-3. **From any web host.** Copy the folder to GitHub Pages, Dartmouth web space or a lab server. The site workflow publishes it to GitHub Pages at https://mvwf.github.io/MARQUIS_Q_VAULT/ on every push to `main`, while the repository variable `QVAULT_PAGES` is `true`. Setting it to anything else stops publishing.
+2. **From a zip.** Every push to `main` builds the site with its data and keeps it for 90 days as the artifact `cvault-website` of the [site workflow](../.github/workflows/site.yml). Each tagged release gets the zip attached permanently.
+3. **From any web host.** Copy the folder to GitHub Pages, Dartmouth web space or a lab server. The site workflow publishes it to GitHub Pages at https://mvwf.github.io/MARQUIS_Q_VAULT/ on every push to `main`, while the repository variable `CVAULT_PAGES` is `true`. Setting it to anything else stops publishing.
 4. **The Datasette site** (`scripts/serve.sh`) still runs beside it, with the same saved queries.
 
 Only the Check button needs the internet, to fetch Python once per visit. If it cannot, the record is still checked by the bot on GitHub.
@@ -60,13 +60,13 @@ The site is plain HTML, CSS and JavaScript with no build step.
 | `core.js` | Loading the bundle, CSV and BibTeX parsing, SQL in the browser, Python in the browser, routing |
 | `charts.js` | The SVG plotter behind every chart |
 | `views.js` | Every page except the editor and Simulate |
-| `simulate.js` | The Simulate page: seeded synthetic traces, the same models as `labs/qvlabs.py`, and least-squares fits |
+| `simulate.js` | The Simulate page: seeded synthetic traces, the same models as `labs/cvlabs.py`, and least-squares fits |
 | `editor.js` | The record editor |
 | `fab.js` | Qubit design and fabrication cards and the Fabrication page |
 | `diagrams.js` | The cryostat wiring diagrams and the chip and junction sketches, drawn from the records. Every part, plate and line explains itself on hover, tap or keyboard focus, with the model or part number the paper gives. Sketches are drawn like optical micrographs, with colours from the recorded film and substrate and an SEM-style zoom on the junction. The panels follow the active retro palette, and keep the Arena palette in the classic themes |
 | `levels-engine.js`, `levels.js` | The Levels page: transmon and fluxonium energy levels from EJ, EC and EL, with the Hamiltonians of scqubits, solved in the browser and checked against scqubits by `tests/levels.test.js` (reference spectra from `scripts/scqubits_reference.py`). A device from the parameter sheet can be loaded to compare the model with the paper |
 | `physics-engine.js`, `physics.js` | The Physics of the data page: loss tangent and frequency, T1/T2 and pure dephasing, the Purcell limit with a readout designer, TLS saturation with a model fit, T1 fluctuations and headline against typical values, the doubling time of the record T1, and a pattern hunt over stored and derived quantities (pooled and within-paper Spearman). Each section asks a predict-first question whose answer is computed from the data. Models tested by `tests/physics.test.js`; nothing computed is stored |
-| `fab-engine.js`, `fablab.js` | The Fab Lab page: a template chip process drawn as a cross-section and filled in from one paper's fabrication record, shadow-evaporated (Dolan, Manhattan) and overlap junctions with live evaporation geometry, and the chain from room-temperature junction resistance to EJ (Ambegaokar-Baratoff), EC and f01, with the junction values, spreads and aging Q-Vault holds. `tests/fab.test.js` checks the physics against CODATA values |
+| `fab-engine.js`, `fablab.js` | The Fab Lab page: a template chip process drawn as a cross-section and filled in from one paper's fabrication record, shadow-evaporated (Dolan, Manhattan) and overlap junctions with live evaporation geometry, and the chain from room-temperature junction resistance to EJ (Ambegaokar-Baratoff), EC and f01, with the junction values, spreads and aging Coherence Vault holds. `tests/fab.test.js` checks the physics against CODATA values |
 | `fab3d-engine.js`, `fab3d.js` | The Fab Lab's 3D chip and cross-section: the region around one qubit (ground plane, feedline, readout resonator, pads, junction) built as conformal layer boxes from the chosen device's record, drawn with three.js (`vendor/three-0.159.0.min.js`, loaded only on this page). A "Chip in its package" view (the default) at true scale: the whole die (size from the record's text when stated) with the feedline out to bond pads, inside a sample box with a PCB, wirebonds and connectors, a rectangular 3D cavity in two halves, or a coaxial λ/4 cavity, chosen from the packaging and readout fields, with a table of what the record states. Views of the whole region, the qubit and the junction, a height slider, pulled-apart layers, cuts with solid cut faces, layers that can be hidden, and "Build it step by step", which follows the process steps with resists and lift-off. Stated thicknesses are used, others are labelled illustrative. `tests/fab3d.test.js` checks the model |
 | `compare-engine.js`, `compare.js` | The compare tray and the Compare page. "+ Compare" buttons on paper, parameter and figure pages pin up to six devices (kept in this browser, shared through the page link). The page overlays their per-device values as strips or cumulative curves, alone or over every paper in grey, with an optional Q ↔ T1 conversion that uses each qubit's stated frequency. It also puts their circuit parameters, headline values, design, fabrication and wiring side by side, with the rows that differ highlighted. `tests/compare.test.js` checks the arithmetic |
 | `analyze-engine.js`, `analyze.js` | The Analyze page. **Within-paper effects**: every recorded change inside one paper (etch, clean, film thickness, enclosure, geometry, cooldown) compared by the median of a stored table, flagged as the only change, matched (devices that agree on every other recorded variable) or confounded, with a 95 % bootstrap interval (cluster bootstrap for matched groups), a Mann-Whitney test, an evidence label (clear, unresolved, too few, confounded), a forest plot and a plain definition of every variable, plus quantities against p_MS, EJ/EC, base-film thickness or junction area with Spearman's ρ and a Theil-Sen line. **By fabrication choice**: one quantity across papers grouped by any device, fabrication or packaging field, per value or one per paper. **Setups and components**: parts by stage, a catalogue of every named model, attenuation budgets of every input line, wiring against T_eff, P(e) and coherence, and first amplifiers. `tests/analyze.test.js` checks the arithmetic |

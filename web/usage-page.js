@@ -1,4 +1,4 @@
-// Q-Vault website, #/privacy (what the anonymous usage counts contain) and #/usage (aggregate counts from the
+// Coherence Vault website, #/privacy (what the anonymous usage counts contain) and #/usage (aggregate counts from the
 // collector, tools/usage-collector/Code.gs). #/usage is not linked from the menus; it shows totals only.
 "use strict";
 
@@ -20,7 +20,7 @@ route("privacy", main => {
     U.optedOut() ? "Opt back in" : "Opt out in this browser"));
   main.append(
     h("h1", {}, "Privacy"),
-    h("p.lede", {}, "How the Q-Vault website counts its use, in plain language."),
+    h("p.lede", {}, "How the Coherence Vault website counts its use, in plain language."),
     status,
     h("h2", {}, "The short version"),
     h("ul", {},
@@ -76,7 +76,7 @@ route("usage", (main, _args, params) => {
   const days = [7, 30, 90, 365].includes(+params.get("days")) ? +params.get("days") : 90;
   const out = h("div");
   main.append(h("h1", {}, "Usage"),
-    h("p.lede", {}, "How people use Q-Vault: anonymous totals from the usage collector. No visitor can be identified from anything here; see ", h("a", { href: "#/privacy" }, "Privacy"), "."),
+    h("p.lede", {}, "How people use Coherence Vault: anonymous totals from the usage collector. No visitor can be identified from anything here; see ", h("a", { href: "#/privacy" }, "Privacy"), "."),
     h("div.chips", {}, [7, 30, 90, 365].map(d => h("a.chip", { href: `#/usage?days=${d}${demo ? "&demo=1" : ""}`, "aria-current": String(d === days) }, `${d} days`)),
       h("a.chip", { href: demo ? "#/usage" : "#/usage?demo=1", "aria-current": String(demo) }, demo ? "Demo data: on" : "Show demo data")),
     out);

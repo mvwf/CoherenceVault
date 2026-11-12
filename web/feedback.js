@@ -1,4 +1,4 @@
-// Q-Vault website, feedback where it happens. Every page ends with a small "Was this page useful?" strip:
+// Coherence Vault website, feedback where it happens. Every page ends with a small "Was this page useful?" strip:
 //   Yes / No  is counted as an anonymous usage event (helpful_yes, helpful_no) for that page, like any other count
 //             (web/usage.js, #/privacy). Nothing typed is sent.
 //   Tell us   opens the public Feedback issue form with the page's link (its filters and selection) and the site's
@@ -22,7 +22,7 @@ function fbIssueURL(page, extra) {
 
 function fbStrip(page, failed) {
   const box = h("aside.page-feedback", { "aria-label": "Feedback on this page" });
-  const mail = h("a", { href: `mailto:${QV_FEEDBACK_EMAIL}?subject=${encodeURIComponent(`Q-Vault feedback: ${page}`)}&body=${encodeURIComponent(`Page: ${location.href}\n\n`)}` }, "email");
+  const mail = h("a", { href: `mailto:${QV_FEEDBACK_EMAIL}?subject=${encodeURIComponent(`Coherence Vault feedback: ${page}`)}&body=${encodeURIComponent(`Page: ${location.href}\n\n`)}` }, "email");
   const draw = () => {
     const a = fbAnswered[page];
     if (failed) {

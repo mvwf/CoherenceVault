@@ -37,7 +37,7 @@ from suggest import from_issue_form, reply, suggest
 
 BRANCH = "intake/queue"
 SUGGESTION, CHECKED, REJECT, RATE_LIMITED = "paper-suggestion", "intake-checked", "reject", "rate-limited"
-LABELS = {SUGGESTION: ("1D76DB", "Paper suggested for Q-Vault"),
+LABELS = {SUGGESTION: ("1D76DB", "Paper suggested for Coherence Vault"),
           CHECKED: ("C2E0C6", "The suggestion bot has looked this paper up"),
           REJECT: ("B60205", "Curator: drop this paper from the intake batch"),
           RATE_LIMITED: ("FBCA04", "Over the daily suggestion allowance, waits for a later run")}

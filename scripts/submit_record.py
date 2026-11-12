@@ -2,10 +2,10 @@
 """Apply a record written on the website (or by hand) to the repository, and turn web submissions into pull requests.
 
 A record arrives as the text of data/sources/<citekey>.yaml, plus a BibTeX entry when the paper is in
-neither bib/qvault.bib nor bib/candidates.bib. `apply` makes the same changes a curator makes by hand:
+neither bib/cvault.bib nor bib/candidates.bib. `apply` makes the same changes a curator makes by hand:
 
   1. writes data/sources/<citekey>.yaml,
-  2. moves the paper's entry from bib/candidates.bib into bib/qvault.bib (or adds the given entry), and
+  2. moves the paper's entry from bib/candidates.bib into bib/cvault.bib (or adds the given entry), and
      sets qv_tier, qv_extracted_from, qv_extracted_read and qv_curated from the record's `curation` block,
   3. appends a row to logs/curation_log.csv.
 
@@ -63,7 +63,7 @@ def _measurements(rec: dict) -> dict:
 
 
 def value_changes(old: dict | None, new: dict) -> list[str]:
-    """Headline values that a submission removed or changed. Q-Vault never overwrites a number, so each
+    """Headline values that a submission removed or changed. Coherence Vault never overwrites a number, so each
     one needs a reason in the pull request (normally: mark the old one superseded and add the new one)."""
     if not old:
         return []
@@ -114,7 +114,7 @@ def prepare(record_text: str, bib_text: str = "", curator: str = "", date: str =
             entry["fields"].setdefault("qv_status", "published" if entry["fields"].get("doi") else "preprint")
             entry["fields"].setdefault("qv_bib_status", "submitted_from_website")
         else:
-            raise RecordError(f"{key} is in neither bib/qvault.bib nor bib/candidates.bib. Add its BibTeX entry, "
+            raise RecordError(f"{key} is in neither bib/cvault.bib nor bib/candidates.bib. Add its BibTeX entry, "
                               "or suggest the paper first so the bot fetches the entry from doi.org.")
         entries.append(entry)
     f = entry["fields"]
@@ -218,7 +218,7 @@ def from_issue(n: int) -> int:
             f"* {'New record' if res['new'] else 'Edited record'}, {res['n_measurements']} headline values, "
             f"{res['n_series']} series. Bibliography entry {res['bib']}.\n"
             "* `validate.py` passed, and `build.py` and `vor_queue.py` were run by the bot.\n\n"
-            + (f"### Values removed or changed\n\nQ-Vault never overwrites a number. Each line below needs either a "
+            + (f"### Values removed or changed\n\nCoherence Vault never overwrites a number. Each line below needs either a "
                f"superseded entry with a row in `logs/version_log.csv`, or a reason.\n\n{changes}\n\n" if changes else "")
             + (f"### Warnings for this record\n\n```\n{warnings}\n```\n\n" if warnings else "")
             + "### Reviewer\n\n- [ ] Every new or changed number matches its `data_location` in the stated version\n"

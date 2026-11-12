@@ -1,4 +1,4 @@
-/* usage-config.js: where Q-Vault's anonymous usage counts go.
+/* usage-config.js: where Coherence Vault's anonymous usage counts go.
  *
  * Leave `endpoint` empty and nothing is ever sent. To switch counting on, deploy tools/usage-collector/Code.gs as a
  * Google Apps Script web app bound to a lab-owned Google Sheet (tools/usage-collector/README.md) and paste its /exec

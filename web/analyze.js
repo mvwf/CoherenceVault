@@ -1,4 +1,4 @@
-// Q-Vault website, the Analyze page: three ways to read across the database.
+// Coherence Vault website, the Analyze page: three ways to read across the database.
 //   Effects   what a recorded change did inside one paper (an etch, a clean, an enclosure, a film thickness),
 //             with the confounding and matched-group checks of analyze-engine.js, and design variables as curves
 //   Groups    one quantity across papers, grouped by a fabrication, design or packaging choice
@@ -394,7 +394,7 @@ function effectDetail(e) {
       "Boxes span the middle half of each level, the tick is its median (computed here, not stored). Hover over or tap a dot for the device. ",
       bounds.length ? `${bounds.length} stated bound${bounds.length === 1 ? "" : "s"} (arrows) ${bounds.length === 1 ? "is" : "are"} drawn but used in no statistic. ` : "",
       "The interval comes from resampling the devices of each level 2000 times (for matched groups, the groups and then the devices inside them)."),
-    QVPy.panel(`qvault_${e.key}_${e.sid}_${variable}`, QVPy.effectCells(e, label), { note: "A notebook that loads these devices from the site's CSV files and redoes this comparison, interval and test included." }));
+    QVPy.panel(`cvault_${e.key}_${e.sid}_${variable}`, QVPy.effectCells(e, label), { note: "A notebook that loads these devices from the site's CSV files and redoes this comparison, interval and test included." }));
 }
 
 function effectsTab(box, state, redraw) {
@@ -473,7 +473,7 @@ function effectsTab(box, state, redraw) {
     { limit: 40, onRow: pickEffect }),
     h("p.small.muted", {}, `${shown.length} of ${all.length} comparisons from ${new Set(all.map(e => e.key)).size} papers. Click a row to see its devices. Medians, ratios, intervals and tests are computed here from the stored per-device values.`,
       " Stated bounds (\"> x\", \"< x\") are drawn as arrows in a comparison's strip but take part in no statistic."),
-    state.v ? QVPy.panel(`qvault_every_${state.v}`, QVPy.everyEffectCells(state.v, EFFECT_VARS[state.v][0], VAR_INFO[state.v] || ""),
+    state.v ? QVPy.panel(`cvault_every_${state.v}`, QVPy.everyEffectCells(state.v, EFFECT_VARS[state.v][0], VAR_INFO[state.v] || ""),
       { note: `A notebook that redoes every comparison of ${EFFECT_VARS[state.v][0].toLowerCase()} from the site's CSV files.` }) : null);
 
   // Design variables as curves: a quantity against p_MS, EJ/EC, film thickness or junction area, inside each paper.
@@ -525,7 +525,7 @@ function effectsTab(box, state, redraw) {
       ["factor", `${cq} across the range`, f => `×${sig(f.factor, 2)} from ${fmt(f.range[0], 3)} to ${fmt(f.range[1], 3)}${VAR_UNIT[cv] ? " " + VAR_UNIT[cv] : ""}`]], { limit: 30 }) : null,
     fits.length ? h("p.small.muted", {}, "ρ near +1 or −1: the quantity rises or falls steadily with the variable. The p value is Spearman's (two-sided). ",
       "Devices of one paper often differ in more than this one number, so a trend here is a lead, not a cause.") : null,
-    fits.length ? QVPy.panel(`qvault_${cq}_vs_${cv}`, QVPy.curveCells({ quantity: cq, variable: cv, label: CONTINUOUS_VARS[cv], logx, tables: fits.map(f => [f.key, f.sid]) }),
+    fits.length ? QVPy.panel(`cvault_${cq}_vs_${cv}`, QVPy.curveCells({ quantity: cq, variable: cv, label: CONTINUOUS_VARS[cv], logx, tables: fits.map(f => [f.key, f.sid]) }),
       { note: "A notebook that loads these tables from the site's CSV files and redoes the plot, the correlations and the lines." }) : null);
 }
 
@@ -629,7 +629,7 @@ function groupsTab(box, state, redraw) {
       ["min", "Range", g => `${fmt(g.min, 3)} – ${fmt(g.max, 3)}`],
       ["best", lower ? "Lowest from" : "Highest from", g => (g.best ? paperLink(g.best) : "")],
       ["list", "Papers in the group", g => h("small", {}, g.list.map(k => sourceLabel(k)).join(", "))]], { limit: 30 }),
-    src === "qubits" && GROUP_COLUMN[by] ? QVPy.panel(`qvault_${q}_by_${GROUP_COLUMN[by]}`, QVPy.groupCells(q, GROUP_COLUMN[by], GROUP_BY[by][0].toLowerCase()),
+    src === "qubits" && GROUP_COLUMN[by] ? QVPy.panel(`cvault_${q}_by_${GROUP_COLUMN[by]}`, QVPy.groupCells(q, GROUP_COLUMN[by], GROUP_BY[by][0].toLowerCase()),
       { note: `A notebook that groups every per-device ${q} by the column ${GROUP_COLUMN[by]} of the site's CSV files, with one median per paper.` }) : null);
 }
 

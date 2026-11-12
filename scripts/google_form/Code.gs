@@ -1,5 +1,5 @@
 /**
- * Q-Vault "Suggest a paper" Google Form, for people without access to the GitHub repository.
+ * Coherence Vault "Suggest a paper" Google Form, for people without access to the GitHub repository.
  *
  * Each submission becomes a GitHub issue in the same "### Label" layout as
  * .github/ISSUE_TEMPLATE/suggest-paper.yml, so the existing suggest-paper workflow handles it unchanged:
@@ -36,13 +36,13 @@ const CREDIT_YES = 'List my name and affiliation as the person who suggested thi
 const ID_PATTERN = '[\\s\\S]*(10\\.\\d{4,9}/\\S+|\\d{4}\\.\\d{4,5}|[aA][rR][xX][iI][vV]\\.org/\\S+|[a-zA-Z-]+/\\d{7})[\\s\\S]*';
 
 function setup() {
-  const form = FormApp.create('Suggest a paper to MARQUIS Q-Vault');
+  const form = FormApp.create('Suggest a paper to MARQUIS Coherence Vault');
   form.setDescription(
-    'MARQUIS Q-Vault is an open, curated database of superconducting qubit and resonator coherence data. ' +
+    'MARQUIS Coherence Vault is an open, curated database of superconducting qubit and resonator coherence data. ' +
     'Point us at a paper or dataset that reports T1, T2, quality factors or loss tangents. A bot checks ' +
     'whether we already have it, and a curator then extracts its numbers.');
   form.setConfirmationMessage(
-    'Thank you. The paper is now in the Q-Vault intake queue. If you left an email, a curator may contact ' +
+    'Thank you. The paper is now in the Coherence Vault intake queue. If you left an email, a curator may contact ' +
     'you about raw data.');
   form.setCollectEmail(false);
   form.setAllowResponseEdits(false);
@@ -68,7 +68,7 @@ function setup() {
     .setValidation(FormApp.createTextValidation().requireTextIsEmail().build());
   form.addCheckboxItem().setTitle(Q.credit).setChoiceValues([CREDIT_YES]);
 
-  const ss = SpreadsheetApp.create('Q-Vault paper suggestions (responses)');
+  const ss = SpreadsheetApp.create('Coherence Vault paper suggestions (responses)');
   form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
   ss.insertSheet('issues').appendRow(['timestamp', 'response_id', 'identifier', 'issue_url', 'result']);
 

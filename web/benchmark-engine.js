@@ -1,7 +1,7 @@
 /* benchmark-engine.js: the logic behind the Benchmark page (benchmark.js). Pure functions, tested by
  * web/tests/benchmark.test.js.
  *
- * The page ranks a value a visitor types, or reads from an abstract, against the stored values of Q-Vault. Nothing here
+ * The page ranks a value a visitor types, or reads from an abstract, against the stored values of Coherence Vault. Nothing here
  * writes to the database. A rank, a median, a fit or a value read from an abstract is analysis, and is never stored.
  *
  * What counts as a fair comparison, in one place:

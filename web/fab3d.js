@@ -1,4 +1,4 @@
-// Q-Vault website, the Fab Lab's 3D chip and its cross-section.
+// Coherence Vault website, the Fab Lab's 3D chip and its cross-section.
 // The model is fab3d-engine.js: a region around one qubit as stacked layers, built from the record of the chosen
 // paper and device. It is drawn with three.js (web/vendor, loaded only on this page). Drag to turn it, scroll or pinch
 // to zoom, shift-drag to pan. Each layer can be hidden, the stack can be pulled apart, a cut opens the chip, and the

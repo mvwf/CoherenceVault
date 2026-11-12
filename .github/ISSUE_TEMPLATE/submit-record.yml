@@ -1,12 +1,12 @@
 name: Submit a record
-description: Send a new or edited Q-Vault record for review. The website's editor fills this in for you.
+description: Send a new or edited Coherence Vault record for review. The website's editor fills this in for you.
 title: "Record: "
 labels: [record-submission]
 body:
   - type: markdown
     attributes:
       value: >-
-        The easiest way to fill this in is the **Add data** editor on the Q-Vault website, which checks the record
+        The easiest way to fill this in is the **Add data** editor on the Coherence Vault website, which checks the record
         with validate.py first. A bot applies the record, runs validate.py, build.py and vor_queue.py, and opens a pull
         request. A curator checks every number against the paper before merging. Editing this issue updates the pull
         request.
@@ -20,8 +20,8 @@ body:
   - type: textarea
     id: bibtex
     attributes:
-      label: BibTeX entry (only for a paper not yet in Q-Vault)
-      description: Leave empty when the paper is already in Q-Vault or in the intake queue.
+      label: BibTeX entry (only for a paper not yet in Coherence Vault)
+      description: Leave empty when the paper is already in Coherence Vault or in the intake queue.
   - type: textarea
     id: changes
     attributes:

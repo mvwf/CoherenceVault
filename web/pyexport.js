@@ -1,4 +1,4 @@
-// Q-Vault website: Python scripts and Jupyter notebooks made from the site, and the "Python and notebooks" page.
+// Coherence Vault website: Python scripts and Jupyter notebooks made from the site, and the "Python and notebooks" page.
 //
 // The published site serves every built table as a plain CSV file (data/csv/, written by scripts/export_web.py), so a
 // script can read the data straight from the web with pandas: no account, no clone, nothing but pandas, scipy and
@@ -28,8 +28,8 @@ const QVPy = (() => {
   const displayDict = () => lit(Object.fromEntries(Object.entries(QVCompare.DISPLAY).map(([q, [u, f]]) => [q, [u, f]])));
 
   // ---------------------------------------------------------------- the cells every notebook starts with
-  const setupCell = () => String.raw`# Q-Vault data, read straight from the website. Every value is the number a paper printed.
-# To read local copies instead (for example data/build in a clone of the repository), set QVAULT_DATA to that folder.
+  const setupCell = () => String.raw`# Coherence Vault data, read straight from the website. Every value is the number a paper printed.
+# To read local copies instead (for example data/build in a clone of the repository), set CVAULT_DATA to that folder.
 import os
 import re
 import numpy as np
@@ -37,12 +37,12 @@ import pandas as pd
 from scipy import stats
 import matplotlib.pyplot as plt
 
-QVAULT_DATA = os.environ.get("QVAULT_DATA", ${lit(dataURL())})
+CVAULT_DATA = os.environ.get("CVAULT_DATA", ${lit(dataURL())})
 
 
-def qvault_table(name):
-    """One Q-Vault table. Every column is text and a blank is "" (not stated), as on the website."""
-    base = QVAULT_DATA if QVAULT_DATA.endswith("/") else QVAULT_DATA + "/"
+def cvault_table(name):
+    """One Coherence Vault table. Every column is text and a blank is "" (not stated), as on the website."""
+    base = CVAULT_DATA if CVAULT_DATA.endswith("/") else CVAULT_DATA + "/"
     return pd.read_csv(base + name + ".csv", dtype=str, keep_default_na=False)
 
 
@@ -207,9 +207,9 @@ def against(t, x, logx=False):
   }
 
   // ---------------------------------------------------------------- recipes
-  const intro = title => ["md", `# ${title}\n\nMade by the Q-Vault website (${location.href.split("#")[0].replace(/[^/]*$/, "")}). ` +
+  const intro = title => ["md", `# ${title}\n\nMade by the Coherence Vault website (${location.href.split("#")[0].replace(/[^/]*$/, "")}). ` +
     "Every value comes from a published paper, with its table or figure in `data_location`. Medians, ratios, intervals and tests " +
-    "computed below are analysis, not values Q-Vault stores.\n\nNeeds `pandas`, `numpy`, `scipy` and `matplotlib` " +
+    "computed below are analysis, not values Coherence Vault stores.\n\nNeeds `pandas`, `numpy`, `scipy` and `matplotlib` " +
     "(`pip install pandas scipy matplotlib`)."];
 
   // One within-paper comparison of the Analyze page. e: an entry of allEffects() with its strength.
@@ -224,7 +224,7 @@ def against(t, x, logx=False):
       ["code", setupCell()],
       ["code", helpersCell()],
       ["md", `## The devices\n\nThe per-device ${e.quantity} values of table \`${e.sid}\` in \`${e.key}\` (${e.where}), with the recorded variables.`],
-      ["code", `CITEKEY, SERIES, VARIABLE = ${lit(e.key)}, ${lit(e.sid)}, ${lit(e.variable)}\n\npts = qvault_table("qvault_series_points")\n` +
+      ["code", `CITEKEY, SERIES, VARIABLE = ${lit(e.key)}, ${lit(e.sid)}, ${lit(e.variable)}\n\npts = cvault_table("cvault_series_points")\n` +
         `t = per_device(pts, CITEKEY, SERIES)\nshown = ["device_id", "label", VARIABLE] + [c for c in RECORDED if c != VARIABLE and t[c].nunique() > 1] + ["value", "data_location"]\n` +
         `print(f"{len(t)} values of {t.quantity.iloc[0]} in {t.shown_unit.iloc[0] or 'plain numbers'}")\nt[shown]`],
       ["md", `## The comparison\n\nEach level of \`${e.variable}\` against the baseline \`${ef.baseline}\`. \`ratio\` is the median of the changed devices over the median of the baseline ` +
@@ -260,7 +260,7 @@ plt.show()`],
       ["code", setupCell()],
       ["code", helpersCell()],
       ["code", `QUANTITY, X, LOGX = ${lit(quantity)}, ${lit(variable)}, ${lit(!!logx)}\nTABLES = ${lit(tables)}  # (citekey, series_id)\n\n` +
-        String.raw`pts = qvault_table("qvault_series_points")
+        String.raw`pts = cvault_table("cvault_series_points")
 rows = []
 fig, ax = plt.subplots(figsize=(7.5, 4.5))
 for citekey, series in TABLES:
@@ -292,7 +292,7 @@ pd.DataFrame(rows)`],
         "the way the website's Analyze page does it. Then the comparisons are drawn as one forest plot."],
       ["code", setupCell()],
       ["code", helpersCell()],
-      ["code", `VARIABLE = ${lit(variable)}\nOUTCOMES = ${lit(typeof OUTCOMES !== "undefined" ? OUTCOMES : [])}\n\n` + String.raw`pts = qvault_table("qvault_series_points")
+      ["code", `VARIABLE = ${lit(variable)}\nOUTCOMES = ${lit(typeof OUTCOMES !== "undefined" ? OUTCOMES : [])}\n\n` + String.raw`pts = cvault_table("cvault_series_points")
 pd_pts = pts[(pts.kind == "per_device") & (pts.status == "current") & pts.quantity.isin(OUTCOMES) & (pts.value_si != "")]
 results = []
 for (citekey, series), g in pd_pts.groupby(["citekey", "series_id"]):
@@ -335,7 +335,7 @@ if len(res):
       ["md", `Every current per-device ${quantity} in the tables, grouped by the column \`${column}\` (the website tidies some of these names, for example ` +
         "base metals, so its groups can be coarser). Each paper also gets one value per group, the median of its devices, so that a paper with many devices does not outweigh the others."],
       ["code", setupCell()],
-      ["code", `QUANTITY, COLUMN = ${lit(quantity)}, ${lit(column)}\nunit, factor = ${lit(QVCompare.displayUnit(quantity))}, ${lit(QVCompare.toDisplay(quantity, 1))}\n\n` + String.raw`pts = qvault_table("qvault_series_points")
+      ["code", `QUANTITY, COLUMN = ${lit(quantity)}, ${lit(column)}\nunit, factor = ${lit(QVCompare.displayUnit(quantity))}, ${lit(QVCompare.toDisplay(quantity, 1))}\n\n` + String.raw`pts = cvault_table("cvault_series_points")
 t = pts[(pts.kind == "per_device") & (pts.status == "current") & (pts.quantity == QUANTITY) & (pts.value_si != "") & ~pts.qualifier.isin([">", "<"])].copy()  # bounds are not values
 t["value"] = num(t.value_si) * factor
 t = t[t.value > 0]
@@ -359,21 +359,21 @@ plt.show()`],
 
   function starterCells() {
     return [
-      intro("Q-Vault starter"),
+      intro("Coherence Vault starter"),
       ["code", setupCell()],
-      ["md", "## The tables\n\nEach row of `qvault_measurements` is one headline number of a paper, each row of `qvault_series_points` one point of a stored table or curve (for example T1 of each of 20 qubits). Both repeat the device and paper columns, so a table can be filtered on its own."],
-      ["code", String.raw`names = ["qvault_measurements", "qvault_series_points", "qvault_devices", "qvault_sub_devices", "qvault_sources",
-         "qvault_parameters", "qvault_setup_parts", "qvault_series_summary", "qvault_resources"]
-tables = {name: qvault_table(name) for name in names}
+      ["md", "## The tables\n\nEach row of `cvault_measurements` is one headline number of a paper, each row of `cvault_series_points` one point of a stored table or curve (for example T1 of each of 20 qubits). Both repeat the device and paper columns, so a table can be filtered on its own."],
+      ["code", String.raw`names = ["cvault_measurements", "cvault_series_points", "cvault_devices", "cvault_sub_devices", "cvault_sources",
+         "cvault_parameters", "cvault_setup_parts", "cvault_series_summary", "cvault_resources"]
+tables = {name: cvault_table(name) for name in names}
 pd.DataFrame({"rows": {n: len(d) for n, d in tables.items()}, "columns": {n: d.shape[1] for n, d in tables.items()}})`],
       ["md", "## Headline values\n\n`value` and `unit` are what the paper printed, `value_si` the same in SI units. Always look at `statistic`: a best T1 and a median T1 are different claims."],
-      ["code", String.raw`m = tables["qvault_measurements"]
+      ["code", String.raw`m = tables["cvault_measurements"]
 m = m[m.status == "current"].copy()
 m["T1_us"] = num(m.value_si) * 1e6
 t1 = m[(m.quantity == "T1") & (m.type == "transmon")]
 t1.sort_values("T1_us", ascending=False)[["citekey", "device_id", "base_metal", "substrate", "T1_us", "statistic", "tier", "data_location"]].head(15)`],
       ["md", "## Per-device tables\n\nThe columns from `geometry` to `ej_ec` are what a paper changed or stated for each device (etch, surface treatment, film thickness, p_MS and so on)."],
-      ["code", String.raw`p = tables["qvault_series_points"]
+      ["code", String.raw`p = tables["cvault_series_points"]
 per = p[(p.kind == "per_device") & (p.status == "current")]
 per.groupby(["citekey", "series_id", "quantity"]).size().sort_values(ascending=False).head(15)`],
     ];
@@ -388,16 +388,16 @@ per.groupby(["citekey", "series_id", "quantity"]).size().sort_values(ascending=F
 route("python", main => {
   const files = Object.keys(QV.files).filter(p => p.startsWith("data/build/") && p.endsWith(".csv")).map(p => p.split("/").pop());
   const ONE_ROW = {
-    "qvault_measurements.csv": "headline number of a paper (best, median, mean T1 and so on)",
-    "qvault_series_points.csv": "point of a stored table or curve, joined with the device's recorded variables and fabrication",
-    "qvault_series_summary.csv": "stored table or curve, with its count, minimum, median, mean and maximum",
-    "qvault_devices.csv": "device entry of a paper: type, materials, qubit design, fabrication and packaging",
-    "qvault_sub_devices.csv": "individual chip, qubit or cooldown, with the variables the paper changed",
-    "qvault_sources.csv": "paper, with its version, tier and curation state",
-    "qvault_parameters.csv": "circuit parameter (EJ, EC, chi, kappa and so on)",
-    "qvault_setup_parts.csv": "part of a cryostat wiring line",
-    "qvault_resources.csv": "link to code, data or a design file a paper published",
-    "qvault_audit.csv": "finding of the consistency audit (scripts/audit.py)",
+    "cvault_measurements.csv": "headline number of a paper (best, median, mean T1 and so on)",
+    "cvault_series_points.csv": "point of a stored table or curve, joined with the device's recorded variables and fabrication",
+    "cvault_series_summary.csv": "stored table or curve, with its count, minimum, median, mean and maximum",
+    "cvault_devices.csv": "device entry of a paper: type, materials, qubit design, fabrication and packaging",
+    "cvault_sub_devices.csv": "individual chip, qubit or cooldown, with the variables the paper changed",
+    "cvault_sources.csv": "paper, with its version, tier and curation state",
+    "cvault_parameters.csv": "circuit parameter (EJ, EC, chi, kappa and so on)",
+    "cvault_setup_parts.csv": "part of a cryostat wiring line",
+    "cvault_resources.csv": "link to code, data or a design file a paper published",
+    "cvault_audit.csv": "finding of the consistency audit (scripts/audit.py)",
   };
   const rowsOf = f => { try { return QV.csv(`data/build/${f}`).length; } catch { return null; } };
   const base = QVPy.dataURL();
@@ -414,23 +414,23 @@ route("python", main => {
     recipeBox.replaceChildren(
       h("article.panel.py-recipe", {}, h("h3", {}, "Start here: load the tables"),
         h("p", {}, "Loads every table, shows the best transmon T1 values with where each was printed, and lists the largest per-device tables."),
-        QVPy.panel("qvault_starter", QVPy.starterCells())),
+        QVPy.panel("cvault_starter", QVPy.starterCells())),
       h("article.panel.py-recipe", {}, h("h3", {}, "Every within-paper comparison of one variable"),
         h("p", {}, "The comparisons of the Analyze page for one variable, over every paper, with the ratio, its bootstrap interval, the Mann-Whitney test, the control and the evidence, and a forest plot."),
         h("div.compare-controls", {}, pick("v", vars.map(k => [k, EFFECT_VARS[k][0]]), "Variable")),
         h("p.small.muted", {}, VAR_INFO[state.v] || ""),
-        QVPy.panel(`qvault_every_${state.v}`, QVPy.everyEffectCells(state.v, EFFECT_VARS[state.v][0], VAR_INFO[state.v] || ""))),
+        QVPy.panel(`cvault_every_${state.v}`, QVPy.everyEffectCells(state.v, EFFECT_VARS[state.v][0], VAR_INFO[state.v] || ""))),
       h("article.panel.py-recipe", {}, h("h3", {}, "One quantity across papers, grouped by a column"),
         h("p", {}, "Like the Groups tab of the Analyze page: every per-device value, one median per paper in each group."),
         h("div.compare-controls", {}, pick("q", qs.map(k => [k, k]), "Quantity"), pick("col", cols, "Group by")),
-        QVPy.panel(`qvault_${state.q}_by_${state.col}`, QVPy.groupCells(state.q, state.col, (cols.find(c => c[0] === state.col) || [, state.col])[1].toLowerCase()))));
+        QVPy.panel(`cvault_${state.q}_by_${state.col}`, QVPy.groupCells(state.q, state.col, (cols.find(c => c[0] === state.col) || [, state.col])[1].toLowerCase()))));
   };
   drawRecipes();
   main.append(h("h1", {}, "Python and notebooks"),
     h("p.lede", {}, "Every table of this site is also a plain CSV file at a fixed web address, so a script or a Jupyter notebook can read the data straight from here. ",
       "You need pandas, scipy and matplotlib, and nothing else: no account and no copy of the repository."),
     h("section", {}, h("h2", {}, "Read a table"),
-      h("pre.code", {}, `import pandas as pd\n\nBASE = "${base}"\nm = pd.read_csv(BASE + "qvault_measurements.csv", dtype=str, keep_default_na=False)\nm = m[m.status == "current"]\nm[(m.quantity == "T1") & (m.type == "transmon")]`),
+      h("pre.code", {}, `import pandas as pd\n\nBASE = "${base}"\nm = pd.read_csv(BASE + "cvault_measurements.csv", dtype=str, keep_default_na=False)\nm = m[m.status == "current"]\nm[(m.quantity == "T1") & (m.type == "transmon")]`),
       h("p.small.muted", {}, "Reading every column as text keeps a blank as \"\", which means the paper does not state it, and keeps labels such as 0 and 1 as they are stored. Convert the columns you compute with, ",
         "for example ", h("code", {}, "pd.to_numeric(m.value_si)"), ". ", h("code", {}, "value_si"), " is in SI units: seconds for times, plain numbers for quality factors and loss tangents.")),
     h("section", {}, h("h2", {}, "The tables"),

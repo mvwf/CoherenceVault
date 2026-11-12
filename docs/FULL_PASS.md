@@ -17,7 +17,7 @@ is the working tree, `<python>` its Python, `<scratch>` the worker's own scratch
 
 ## Get the paper (open sources only)
 
-Q-Vault uses open sources only (`CLAUDE.md` rule 7): arXiv versions, and published versions under a Creative
+Coherence Vault uses open sources only (`CLAUDE.md` rule 7): arXiv versions, and published versions under a Creative
 Commons license. The paper library holds exactly those.
 
 * `<python> scripts/library.py path <citekey>` lists the library's files. When `vor.pdf` is there, it is openly

@@ -3,12 +3,12 @@
 smoke.js, run with PY_EXPORT_DIR set, saves into that folder the script of one Analyze comparison (effect.py), the
 ready-made scripts of the Python page (recipe*.py) and every within-paper comparison as the page computed it
 (site_effects.json). This script then
-  1. runs each saved script from start to finish against the built tables (QVAULT_DATA), and
+  1. runs each saved script from start to finish against the built tables (CVAULT_DATA), and
   2. recomputes every comparison with the helper functions the exported scripts define, and checks the control, the
      counts, the ratio, the bootstrap interval, the Mann-Whitney p and the evidence against the page.
 
     PY_EXPORT_DIR=/tmp/qv node smoke.js
-    QVAULT_DATA=data/build python web/tests/pyexport_check.py /tmp/qv
+    CVAULT_DATA=data/build python web/tests/pyexport_check.py /tmp/qv
 """
 import json
 import os
@@ -31,7 +31,7 @@ for script in sorted(out.glob("*.py")):
 # The helpers are everything above the first cell that names a variable.
 ns = {}
 exec((out / "effect.py").read_text().split("\nCITEKEY, SERIES, VARIABLE = ")[0], ns)
-pts = ns["qvault_table"]("qvault_series_points")
+pts = ns["cvault_table"]("cvault_series_points")
 site = json.loads((out / "site_effects.json").read_text())
 cache, worst, bad = {}, {"ratio": 0.0, "ci": 0.0, "p": 0.0}, []
 for s in site:

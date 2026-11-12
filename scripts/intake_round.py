@@ -4,7 +4,7 @@
 A round is a named batch of new papers, for example `r5`. Its working files live in `.intake/<round>/` (never
 committed): the ranking, the wave of chosen identifiers, the batch task files, and the prepared paper folders.
 
-    python scripts/intake_round.py rank r5            # papers Q-Vault cites most that it lacks, scored for fit
+    python scripts/intake_round.py rank r5            # papers Coherence Vault cites most that it lacks, scored for fit
     python scripts/intake_round.py pick r5 --min-score 2   # write the wave from the ranking (edit it by hand after)
     python scripts/intake_round.py queue r5           # add the wave to bib/candidates.bib (OpenAlex first, fast)
     python scripts/intake_round.py prep r5            # batch files + paper folders, code only (intake_prep.py)
@@ -12,7 +12,7 @@ committed): the ranking, the wave of chosen identifiers, the batch task files, a
     python scripts/intake_round.py status r5          # done, skipped, waiting, per batch
     python scripts/intake_round.py skip r5 KEY "reason"   # log a paper the round cannot read (no open copy)
     python scripts/intake_round.py rename OLD NEW     # fix a provisional key everywhere before the move
-    python scripts/intake_round.py move r5            # move finished entries into bib/qvault.bib, log them
+    python scripts/intake_round.py move r5            # move finished entries into bib/cvault.bib, log them
     python scripts/intake_round.py finish             # repair, validate, citations, build, export, unit tests
 
 Readers follow docs/INTAKE_QUICK.md. They write data/sources/<key>.yaml and one log row each, and never touch bib/,
@@ -98,19 +98,19 @@ def norm(t: str) -> str:
 
 
 def cmd_rank(a):
-    """Rank works cited by Q-Vault papers that are not in Q-Vault (from the OpenAlex cache of scripts/citations.py)."""
+    """Rank works cited by Coherence Vault papers that are not in Coherence Vault (from the OpenAlex cache of scripts/citations.py)."""
     cache = ROOT / "data" / "citations" / "cache" / "openalex.json"
     if not cache.exists():
         sys.exit("no OpenAlex cache: run scripts/citations.py --no-s2 first")
     oa = json.loads(cache.read_text())
-    known = {**bib("bib/qvault.bib"), **bib("bib/candidates.bib")}
+    known = {**bib("bib/cvault.bib"), **bib("bib/candidates.bib")}
     mine = set()
     for b in known.values():
         for d in (b["doi"], f"10.48550/arxiv.{b['eprint'].lower()}" if b["eprint"] else ""):
             if d and oa.get(d):
                 mine.add(oa[d]["id"])
     cnt = collections.Counter()
-    for k, b in bib("bib/qvault.bib").items():
+    for k, b in bib("bib/cvault.bib").items():
         refs = set()
         for d in (b["doi"], f"10.48550/arxiv.{b['eprint'].lower()}" if b["eprint"] else ""):
             if d and oa.get(d):
@@ -120,7 +120,7 @@ def cmd_rank(a):
     works = openalex.works_by_ids(top, "id,doi,title,publication_year,authorships,type,abstract_inverted_index")
     dois = {b["doi"] for b in known.values() if b["doi"]} | declined()
     titles = {norm(t) for t in re.findall(r"^\s*title\s*=\s*\{(.*?)\},?\s*$",
-                                          (ROOT / "bib/qvault.bib").read_text() + (ROOT / "bib/candidates.bib").read_text(), re.M)}
+                                          (ROOT / "bib/cvault.bib").read_text() + (ROOT / "bib/candidates.bib").read_text(), re.M)}
     rows = []
     for w in works:
         doi = (w.get("doi") or "").replace("https://doi.org/", "").lower()
@@ -129,15 +129,15 @@ def cmd_rank(a):
             continue
         au = w.get("authorships") or []
         last = au[-1]["author"]["display_name"] if au else ""
-        rows.append({"cited_by_qvault": cnt[w["id"].rsplit("/", 1)[-1]], "fit": fit_score(w.get("title") or "", openalex.abstract(w)),
+        rows.append({"cited_by_cvault": cnt[w["id"].rsplit("/", 1)[-1]], "fit": fit_score(w.get("title") or "", openalex.abstract(w)),
                      "year": w.get("publication_year"), "doi": doi, "last_author": last, "title": (w.get("title") or "")[:140]})
-    rows.sort(key=lambda r: (-r["cited_by_qvault"], -r["fit"]))
+    rows.sort(key=lambda r: (-r["cited_by_cvault"], -r["fit"]))
     out = rdir(a.round) / "rank.tsv"
     with out.open("w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter="\t")
         wr.writeheader()
         wr.writerows(rows)
-    print(f"{len(rows)} works not in Q-Vault, cited at least {a.min_cites} times -> {out.relative_to(ROOT)}")
+    print(f"{len(rows)} works not in Coherence Vault, cited at least {a.min_cites} times -> {out.relative_to(ROOT)}")
     print("fit >= 2 (likely experimental coherence or loss):", sum(r["fit"] >= 2 for r in rows))
 
 
@@ -178,7 +178,7 @@ def cmd_queue(a):
                 w.writerow([d, t, a.reason, a.round, TODAY])
         print(f"{len(gone)} declined -> {DECLINED.relative_to(ROOT)}")
     for ident, lab in wave(a.round):
-        r = suggest.suggest(ident, a.by, f"Intake round {a.round} (most cited by Q-Vault): {lab}", "", False)
+        r = suggest.suggest(ident, a.by, f"Intake round {a.round} (most cited by Coherence Vault): {lab}", "", False)
         print(ident, r["status"], r.get("message", "")[:120], flush=True)
 
 
@@ -215,7 +215,7 @@ def cmd_prep(a):
     print(f"{len(keys)} papers in {(len(keys) + a.size - 1) // a.size} batches under .intake/{a.round}/")
 
 
-BRIEF = """You are a lean intake worker for Q-Vault. Work in {root}. Python: {py}.
+BRIEF = """You are a lean intake worker for Coherence Vault. Work in {root}. Python: {py}.
 
 Read, in this order and nothing else up front: the "Non-negotiable rules" section of CLAUDE.md, then docs/INTAKE_QUICK.md
 and docs/VOCAB_QUICK.md, then your task file {batch}.
@@ -254,8 +254,8 @@ def cmd_skip(a):
 
 def cmd_rename(a):
     """Rename a provisional (not yet moved) key in its record, series folder, candidates.bib and the intake log."""
-    if a.old in bib("bib/qvault.bib"):
-        sys.exit(f"{a.old} is already in bib/qvault.bib: keys there are permanent (CLAUDE.md rule 4)")
+    if a.old in bib("bib/cvault.bib"):
+        sys.exit(f"{a.old} is already in bib/cvault.bib: keys there are permanent (CLAUDE.md rule 4)")
     src, dst = ROOT / "data/sources" / f"{a.old}.yaml", ROOT / "data/sources" / f"{a.new}.yaml"
     if src.exists():
         dst.write_text(re.sub(rf"\b{a.old}\b", a.new, src.read_text()))
@@ -277,12 +277,12 @@ def field(block: str, name: str, value) -> str:
 
 
 def cmd_move(a):
-    """Move every done or partial entry of the round from bib/candidates.bib to bib/qvault.bib, with qv_* provenance."""
+    """Move every done or partial entry of the round from bib/candidates.bib to bib/cvault.bib, with qv_* provenance."""
     text = (ROOT / "bib/candidates.bib").read_text(encoding="utf-8")
     parts = re.split(r"\n(?=@)", text)
     head = parts[0] if not parts[0].startswith("@") else ""
     blocks = [p.rstrip() for p in parts if p.startswith("@")]
-    qv_keys = set(bib("bib/qvault.bib"))
+    qv_keys = set(bib("bib/cvault.bib"))
     log = {r["citekey"]: r for r in log_rows() if (r.get("worker") or "").startswith(f"intake {a.round} batch")}
     moved, keep = [], []
     for b in blocks:
@@ -302,7 +302,7 @@ def cmd_move(a):
     print(f"move {len(moved)}, keep {len(keep)} in candidates.bib")
     if a.dry_run or not moved:
         return
-    qv = ROOT / "bib/qvault.bib"
+    qv = ROOT / "bib/cvault.bib"
     qv.write_text(qv.read_text(encoding="utf-8").rstrip() + "\n\n" + "\n\n".join(b for _, b, _ in moved) + "\n", encoding="utf-8")
     (ROOT / "bib/candidates.bib").write_text((head.rstrip() + "\n\n" if head else "") + "\n\n".join(keep) + "\n", encoding="utf-8")
     out = io.StringIO()

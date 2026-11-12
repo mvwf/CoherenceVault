@@ -1,4 +1,4 @@
-// Q-Vault website, #/levels: energy levels of transmon and fluxonium qubits, computed in the browser by levels-engine.js
+// Coherence Vault website, #/levels: energy levels of transmon and fluxonium qubits, computed in the browser by levels-engine.js
 // with the Hamiltonians and conventions of scqubits (and checked against it by web/tests/levels.test.js). A device from
 // the parameter sheet can be loaded, so the model can be compared with the values the paper states. Everything this
 // page computes is a model value, labelled as such, and never stored.
@@ -55,8 +55,8 @@ route("levels", (main, _args, params) => {
     return h("label.lv-slider", { title: help }, h("span", {}, `${label}${unit ? " (" + unit + ")" : ""}`), rng, num, help ? h("small.lv-help", {}, help) : null);
   };
   const drawControls = () => {
-    const pick = h("select", { "aria-label": "Load a device from Q-Vault" },
-      h("option", { value: "" }, sources.length ? `Load one of ${sources.length} devices from Q-Vault` : "No device has enough parameters yet"),
+    const pick = h("select", { "aria-label": "Load a device from Coherence Vault" },
+      h("option", { value: "" }, sources.length ? `Load one of ${sources.length} devices from Coherence Vault` : "No device has enough parameters yet"),
       sources.map(s => h("option", { value: `${s.r.citekey}|${s.r.device_id}|${s.r.label}`, selected: source === s }, `${s.kind === "fluxonium" ? "Fluxonium" : "Transmon"}: ${s.text}`)));
     pick.addEventListener("change", () => {
       source = sources.find(s => `${s.r.citekey}|${s.r.device_id}|${s.r.label}` === pick.value) || null;
@@ -183,7 +183,7 @@ route("levels", (main, _args, params) => {
         layers: [bars(0, 0.38), bars(1, 0.24), tops(0), tops(1)] }));
   }
 
-  // Anharmonicity against EJ/EC for the chosen EC, with the Q-Vault transmons that store EJ/EC (or EJ and EC) and alpha.
+  // Anharmonicity against EJ/EC for the chosen EC, with the Coherence Vault transmons that store EJ/EC (or EJ and EC) and alpha.
   function regimeChart() {
     const xs = Array.from({ length: 80 }, (_, i) => Math.pow(10, Math.log10(5) + i * (Math.log10(1000) - Math.log10(5)) / 79));
     const curve = xs.map(x => { const E = QVLevels.transmonLevels(x * st.EC, st.EC, 0.5, 3); return { x, y: ((E[2] - E[1]) - (E[1] - E[0])) / st.EC }; });
@@ -194,15 +194,15 @@ route("levels", (main, _args, params) => {
     const data = (QV.params || []).filter(r => LV_TRANSMON_TYPES.includes(r.type) && r.anharmonicity_MHz !== "" && r.EC_MHz !== "" && (r.EJ_EC_x !== "" || r.EJ_GHz !== ""))
       .map(r => {
         const ec = +r.EC_MHz / 1e3, x = r.EJ_EC_x !== "" ? +r.EJ_EC_x : +r.EJ_GHz / ec;
-        return { x, y: -Math.abs(+r.anharmonicity_MHz / 1e3) / ec, group: "Q-Vault", onclick: () => go(`paper/${r.citekey}`), sel: selKey(r.citekey, r.device_id),
+        return { x, y: -Math.abs(+r.anharmonicity_MHz / 1e3) / ec, group: "Coherence Vault", onclick: () => go(`paper/${r.citekey}`), sel: selKey(r.citekey, r.device_id),
           tip: `<b>${esc(sourceLabel(r.citekey))} ${esc(r.device_id)} ${esc(r.label)}</b><br>EJ/EC ${esc(fmt(x))}, EC ${esc(fmt(ec * 1e3))} MHz<br>|α| ${esc(fmt(Math.abs(+r.anharmonicity_MHz)))} MHz, α/EC ${esc(fmt(-Math.abs(+r.anharmonicity_MHz / 1e3) / ec))}<br><span class="muted">Click for options</span>` };
       });
     const fig = h("figure.panel.lv-chart", {}, h("figcaption", {}, h("b", {}, "Anharmonicity against EJ/EC"), h("br"),
-      h("small.muted", {}, `From EJ/EC = 5 up, α/EC (at the sweet spot) tends to −1 deep in the transmon regime; the panel below shows the charge dispersion falling exponentially, on a log scale. Dots are Q-Vault transmons that store α, EC and EJ/EC (${data.length} so far). The gold dot is your choice.`)),
+      h("small.muted", {}, `From EJ/EC = 5 up, α/EC (at the sweet spot) tends to −1 deep in the transmon regime; the panel below shows the charge dispersion falling exponentially, on a log scale. Dots are Coherence Vault transmons that store α, EC and EJ/EC (${data.length} so far). The gold dot is your choice.`)),
       plot({ xlabel: "EJ / EC", ylabel: "α / EC   ·   dispersion / EC", logx: true, height: 300, aspect: 600, legend: true,
         layers: [{ type: "line", color: "var(--series-1)", label: "α / EC", points: curve },
 
-          { type: "dots", color: "var(--series-3)", label: "Q-Vault transmons", r: 5, points: data },
+          { type: "dots", color: "var(--series-3)", label: "Coherence Vault transmons", r: 5, points: data },
           { type: "dots", color: "var(--rx-gold, #f5b73c)", label: "your EJ/EC", r: 6, points: [{ x: st.EJ / st.EC, y: (() => { const E = QVLevels.transmonLevels(st.EJ, st.EC, 0.5, 3); return ((E[2] - E[1]) - (E[1] - E[0])) / st.EC; })(), tip: `EJ/EC ${fmt(st.EJ / st.EC)}` }] }] }));
     // The charge dispersion on its own log axis: it falls as exp(−√(8EJ/EC)), so it bends downward on log-log axes.
     fig.append(plot({ xlabel: "EJ / EC", ylabel: "charge dispersion / EC", logx: true, logy: true, height: 220, aspect: 600, legend: false, ydomain: [1e-10, 10],

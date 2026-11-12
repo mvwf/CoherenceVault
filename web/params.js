@@ -1,9 +1,9 @@
-// Q-Vault website, the circuit parameter sheet, design files and the consistency audit.
+// Coherence Vault website, the circuit parameter sheet, design files and the consistency audit.
 // Every cell on these pages is a value stored in a record. Nothing is computed here, except the audit's
 // own comparisons, which scripts/audit.py makes and which are shown as findings, never as data.
 "use strict";
 
-// Column of data/build/qvault_parameters.csv -> [short label, unit shown, long meaning].
+// Column of data/build/cvault_parameters.csv -> [short label, unit shown, long meaning].
 const PARAM_LABELS = {
   f01_GHz: ["f01", "GHz", "Qubit 0-1 frequency"],
   anharmonicity_MHz: ["α", "MHz", "Anharmonicity α/2π"],
@@ -159,7 +159,7 @@ route("parameters", (main, _args, params) => {
       h("p", {}, h("b", {}, rows.length), " qubits and resonators from ", h("b", {}, papers), ` of ${QV.sources.length} papers have at least one circuit parameter.`),
       h("div.chips", {}, cols.filter(c => filled[c]).map(c => h("span.chip", { title: PARAM_LABELS[c][2] }, `${PARAM_LABELS[c][0]} · ${filled[c]}`))),
       h("p.small", {}, "Parameters live in each record as measurements and per-device tables (quantities f01, anharmonicity, EJ, EC, f_readout, kappa, chi, g_qr and more, see the ",
-        h("a", { href: "#/help" }, "help page"), "). The sheet is ", h("code", {}, "data/build/qvault_parameters.csv"), " and the SQL table ", h("code", {}, "parameters"), ".")),
+        h("a", { href: "#/help" }, "help page"), "). The sheet is ", h("code", {}, "data/build/cvault_parameters.csv"), " and the SQL table ", h("code", {}, "parameters"), ".")),
     h("h2", {}, "Compare two parameters"),
     numeric.length >= 2 ? h("div.filters", {}, h("label", {}, "x ", pick(xs, v => { xs = v; })), h("label", {}, "y ", pick(ys, v => { ys = v; }))) : "",
     chartBox,
@@ -169,10 +169,10 @@ route("parameters", (main, _args, params) => {
       QVSel.size() ? h("a.chip", { href: onlySel ? `#/parameters?kind=${kind}` : `#/parameters?kind=${kind}&sel=1`, "aria-current": onlySel ? "true" : "false",
         title: "Only the devices selected in a chart" }, `Only the selection (${QVSel.size()} devices)`) : null),
     paramTable(shown),
-    h("button.secondary", { onclick: () => download("qvault_parameters.csv", toCSV(shown)) }, "Download these rows (CSV)"),
+    h("button.secondary", { onclick: () => download("cvault_parameters.csv", toCSV(shown)) }, "Download these rows (CSV)"),
 
     h("h2", { id: "resources" }, "Design files, code and data"),
-    h("p.muted", {}, "Layouts, design scripts, simulations and raw data that papers make available, with the access the paper states. Q-Vault stores the link, never the files."),
+    h("p.muted", {}, "Layouts, design scripts, simulations and raw data that papers make available, with the access the paper states. Coherence Vault stores the link, never the files."),
     resourceTable(QV.resources),
 
     h("h2", { id: "audit" }, "Consistency checks"),

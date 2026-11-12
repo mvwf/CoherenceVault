@@ -6,7 +6,7 @@ Usage:
   python scripts/watch_arxiv.py --days 7 --out digest.md      # the weekly workflow posts this as an issue
 
 Harvests every new quant-ph and cond-mat.supr-con submission through arXiv's OAI-PMH interface, scores
-title and abstract with the same rules as the Zotero triage, and drops papers already in bib/qvault.bib or bib/candidates.bib. Nothing is
+title and abstract with the same rules as the Zotero triage, and drops papers already in bib/cvault.bib or bib/candidates.bib. Nothing is
 added to the bibliography. Each listed paper links to the suggestion form with its arXiv ID filled in,
 so accepting it is one click and a submit, which then runs scripts/suggest.py through the workflow.
 """
@@ -121,7 +121,7 @@ def digest(papers: list[dict], days: int, min_score: int) -> tuple[str, int]:
     suggest = lambda aid: FORM + "&" + urllib.parse.urlencode({"title": f"Suggest arXiv:{aid}",
                                                                 "identifier": f"arXiv:{aid}"})
     lines = [f"New arXiv submissions in quant-ph and cond-mat.supr-con for the {days} days up to {today}: "
-             f"{len(papers)} in total, {len(rows) + len(rest)} about superconducting circuits and not in Q-Vault yet. "
+             f"{len(papers)} in total, {len(rows) + len(rest)} about superconducting circuits and not in Coherence Vault yet. "
              f"{len(rows)} mention coherence or loss and are listed first.", "",
              "Click **suggest** to open the suggestion form with the arXiv ID filled in. Submitting it adds the "
              "paper to the intake queue through a pull request. The bold number is a keyword score that only "

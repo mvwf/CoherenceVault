@@ -1,4 +1,4 @@
-// Q-Vault website, getting around: the grouped menus of the top bar, the phone menu, and on long pages a sticky
+// Coherence Vault website, getting around: the grouped menus of the top bar, the phone menu, and on long pages a sticky
 // "on this page" bar with collapsible sections.
 "use strict";
 

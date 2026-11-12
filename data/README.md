@@ -34,13 +34,13 @@ The full format is in [`schema/schema.md`](../schema/schema.md), and the allowed
 
 | File | One row per |
 |---|---|
-| [`qvault_measurements.csv`](build/qvault_measurements.csv) | headline number |
-| [`qvault_sources.csv`](build/qvault_sources.csv) | paper |
-| [`qvault_sub_devices.csv`](build/qvault_sub_devices.csv) | individual chip or cooldown |
-| [`qvault_series_points.csv`](build/qvault_series_points.csv) | point in a series |
-| [`qvault_series_summary.csv`](build/qvault_series_summary.csv) | series, with its count, minimum, median, mean and maximum |
+| [`cvault_measurements.csv`](build/cvault_measurements.csv) | headline number |
+| [`cvault_sources.csv`](build/cvault_sources.csv) | paper |
+| [`cvault_sub_devices.csv`](build/cvault_sub_devices.csv) | individual chip or cooldown |
+| [`cvault_series_points.csv`](build/cvault_series_points.csv) | point in a series |
+| [`cvault_series_summary.csv`](build/cvault_series_summary.csv) | series, with its count, minimum, median, mean and maximum |
 
-`qvault.sqlite` holds the same tables as a database for the query website. It is rebuilt locally and not stored in git.
+`cvault.sqlite` holds the same tables as a database for the query website. It is rebuilt locally and not stored in git.
 
 The published website also serves these tables as plain files at `https://mvwf.github.io/MARQUIS_Q_VAULT/data/csv/<name>.csv`, so a script can read them without a copy of the repository. Its Python page has ready-made notebooks.
 

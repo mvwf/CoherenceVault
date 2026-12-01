@@ -72,4 +72,35 @@ yes("every element has a name, a what and a coherence sentence", allCards.every(
 yes("card text has no em dashes or semicolons", allCards.every(([, c]) => !/[—;]/.test(c.what + c.why + c.name)));
 yes("the readout card names the Purcell effect", /Purcell/.test(S.partInfo("resonator", xmon).why));
 yes("a SQUID card talks about flux noise", /flux noise/i.test(S.partInfo("junction", squid).why));
+// Loss budget: coherence limits from stored values (model values). Inputs are real records, the hand checks in comments.
+const near = (a, b, tol = 1e-3) => Math.abs(a / b - 1) < tol;
+// riste2012millisecond D1: g 66 MHz, kappa 0.72 MHz, f01 4.387 GHz, f_r 6.551 GHz. Delta = -2164 MHz,
+// T1 = Delta^2 / (2 pi kappa g^2) = 4682896 / (2 pi 0.72 4356) = 237.6 us (the paper states 240 us).
+const riste = S.lossBudget({ type: "transmon", f01_GHz: "4.387", f_readout_GHz: "6.551", kappa_MHz: "0.72", g_qr_MHz: "66", T1_us: "140", T1_purcell_us: "240" });
+yes("Purcell from g: riste2012millisecond 237.6 us", near(riste.channels[0].T1_us, 237.637) && riste.channels[0].via === "g");
+yes("the paper's own Purcell limit is carried as stored", riste.statedPurcell_us === 240);
+yes("Purcell limits riste's qubit (238 us against 140 us measured), 59 % of the decay", riste.answer === "purcell" && near(riste.limiting.share, 140 / 237.637));
+// sung2020multi D1: chi 0.115 MHz, alpha -207.3 MHz, f01 3.5435, f_r 7.249 GHz, kappa 4.18 MHz.
+// g^2 = chi |Delta (Delta + alpha) / alpha| = 0.115 * 3705.5 * 3912.8 / 207.3 = 8043, g = 89.68 MHz, T1 = 65.0 us.
+const sung = S.lossBudget({ type: "transmon", f01_GHz: 3.5435, f_readout_GHz: 7.249, kappa_MHz: 4.18, chi_MHz: 0.115, anharmonicity_MHz: -207.3, T1_us: 58 });
+yes("g from chi for a transmon: sung2020multi g 89.7 MHz, T1 65.0 us", sung.channels[0].via === "chi" && near(sung.channels[0].inputs.g_MHz, 89.68, 1e-3) && near(sung.channels[0].T1_us, 65.0, 1e-3));
+yes("two_chi is halved, and a positive alpha is read as -|alpha|", near(S.lossBudget({ type: "transmon", f01_GHz: 3.5435, f_readout_GHz: 7.249, kappa_MHz: 4.18, two_chi_MHz: 0.23, anharmonicity_MHz: 207.3 }).channels[0].T1_us, 65.0, 1e-3));
+yes("inside the straddling regime chi does not give g", S.lossBudget({ type: "transmon", f01_GHz: 5, f_readout_GHz: 4.9, kappa_MHz: 1, chi_MHz: 1, anharmonicity_MHz: -200 }).channels[0].T1_us === null);
+// daum2025parasitic D1 AA: p_MS 3.63e-4, tan 0.0078 (normalised to MS), f01 4.785 GHz. T1 = 1/(2 pi 4785 MHz 3.63e-4 0.0078) = 11.75 us.
+const daum = S.lossBudget({ type: "transmon", f01_GHz: 4.785, f_readout_GHz: 7.397, kappa_MHz: 2.439, g_qr_MHz: 63, T1_us: 13,
+  participation: { value: 3.63e-4, kind: "p_MS" }, tanSurface: { value: 0.0078, statistic: "fit_parameter" } });
+yes("dielectric limit from participation: daum2025parasitic AA 11.75 us", near(daum.channels[1].T1_us, 11.7473));
+yes("dielectric limits daum's AA, within the 20 % scatter of its 13 us T1", daum.answer === "dielectric" && daum.channels[1].consistent);
+const miss = S.lossBudget({ type: "transmon", f01_GHz: 5, T1_us: 50 });
+yes("missing inputs are named, nothing is guessed", miss.computed.length === 0 && miss.channels[0].missing.some(m => /f_r/.test(m)) && miss.channels[0].missing.some(m => /κ/.test(m)) && miss.answer === null);
+yes("a stated Purcell filter stops the single-mode formula", S.lossBudget({ type: "transmon", f01_GHz: 5, f_readout_GHz: 7, kappa_MHz: 1, g_qr_MHz: 100, purcellFilter: true }).channels[0].T1_us === null);
+yes("no transmon formula for a fluxonium", S.lossBudget({ type: "fluxonium", f01_GHz: 0.163, f_readout_GHz: 7.54, kappa_MHz: 20.2, g_qr_MHz: 40 }).channels[0].T1_us === null);
+// mencia2025raising D1 A: the leading-order formula gives 8.9 us against a measured 150 us, so it does not hold there.
+const bad = S.lossBudget({ type: "transmon", f01_GHz: 6.85, f_readout_GHz: 20.93, kappa_MHz: 11.46, g_qr_MHz: 556, T1_us: 150 });
+yes("a limit far below the measured T1 is marked and left out of the answer", !bad.channels[0].consistent && bad.limiting === null && bad.answer === null && bad.rest === 1);
+yes("a far limit leaves the decay to something not modelled", S.lossBudget({ type: "transmon", f01_GHz: 4.9692, f_readout_GHz: 10.9754, kappa_MHz: 0.1, g_qr_MHz: 164.5, T1_us: 84 }).answer === "other");
+yes("flux-line channel only with an on-chip flux line, with its missing inputs", S.lossBudget({ fluxLine: true }).channels.some(c => c.key === "flux" && c.missing.length) && !S.lossBudget({}).channels.some(c => c.key === "flux"));
+yes("surface loss tangent: fitted MS value before a bound, never the junction or bulk", S.pickSurfaceTan([
+  { value: "0.00089", statistic: "bound", notes: "Substrate-metal interface" }, { value: "0.0035", statistic: "fit_parameter", notes: "interface loss tangent of the Josephson junction region" },
+  { value: "0.00083", statistic: "fit_parameter", notes: "Substrate-metal interface loss tangent from the alternative fit" }, { value: "5e-7", statistic: "reported", notes: "Bulk Si dielectric loss tangent" }]).value === "0.00083");
 process.exit(fails ? 1 : 0);

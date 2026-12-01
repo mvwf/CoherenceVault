@@ -226,7 +226,125 @@
     }
   }
 
-  const api = { topology, completeness, qubitCore, parts, partInfo, MISSING_PART, envelope, envelopeAt, envelopeEnds, couplesTo, QUBIT_TYPES, RESONATOR_TYPES };
+  // ---------------- loss budget: coherence limits from stored values, by the standard models
+  // physics-engine.js has the Purcell formula and Q <-> T1. Loaded lazily: in the browser it is a later script.
+  const phys = () => (typeof module !== "undefined" && module.exports ? require("./physics-engine.js") : root.QVPhysics);
+  const num = v => (v === "" || v == null || !Number.isFinite(Number(v)) ? null : Number(v));
+  const TRANSMON_LIKE = ["transmon", "gatemon"];
+
+  // Purcell limit through the readout resonator. Leading-order Purcell rate gamma = kappa (g / Delta)^2 (Houck et al.,
+  // PRL 101, 080502 (2008), Koch et al., PRA 76, 042319 (2007) Sec. V), with Delta = f01 - f_readout, all frequencies
+  // divided by 2 pi, so T1 = 1 / (2 pi kappa (g/Delta)^2) (QVPhysics.purcellT1).
+  // When g is not stored, it follows from the dispersive shift of a transmon, chi = g^2 alpha / (Delta (Delta + alpha))
+  // (Koch et al. 2007, Eq. 3.12 with alpha = -EC), so g^2 = |chi Delta (Delta + alpha) / alpha|. chi is half the g-e
+  // shift (two_chi / 2). The transmon's alpha is negative, and papers often print |alpha|, so -|alpha| is used.
+  function purcell(r) {
+    const out = { key: "purcell", part: "resonator", name: "Purcell decay through the readout resonator", T1_us: null, missing: [], notes: [], inputs: {} };
+    const f = num(r.f01_GHz), fr = num(r.f_readout_GHz), k = num(r.kappa_MHz), g = num(r.g_qr_MHz);
+    const chi = num(r.chi_MHz) != null ? Math.abs(num(r.chi_MHz)) : num(r.two_chi_MHz) != null ? Math.abs(num(r.two_chi_MHz)) / 2 : null;
+    const a = num(r.anharmonicity_MHz);
+    if (f == null) out.missing.push("qubit frequency f01");
+    if (fr == null) out.missing.push("readout frequency f_r");
+    if (!(k > 0)) out.missing.push("readout linewidth κ");
+    // The formula with a stored g holds for a transmon, whose g is the 0-1 coupling. For a fluxonium or flux qubit the
+    // stored g is usually a bare coupling, and the rate needs the transition's matrix element, which is not recorded.
+    if (!TRANSMON_LIKE.includes(r.type)) out.missing.push(`the 0-1 transition matrix element (this model is for a transmon, not a ${String(r.type || "qubit").replace(/_/g, " ")})`);
+    else if (!(g > 0)) {
+      if (!(chi > 0)) out.missing.push("coupling g or dispersive shift χ");
+      else if (a == null || a === 0) out.missing.push("anharmonicity α (needed to get g from χ)");
+    }
+    // A Purcell filter changes the line's impedance at the qubit frequency, which this single-mode formula cannot know.
+    if (r.purcellFilter) out.missing.push("the Purcell filter's response (the record states a filter, which the single-mode formula leaves out)");
+    if (out.missing.length) return out;
+    const delta = (f - fr) * 1e3;   // MHz
+    if (delta === 0) { out.missing.push("a qubit detuned from its resonator (f01 equals f_r)"); return out; }
+    out.inputs = { f01_GHz: f, f_readout_GHz: fr, kappa_MHz: k, delta_MHz: delta };
+    let gg = g;
+    if (g > 0) { out.via = "g"; out.inputs.g_MHz = g; }
+    else {
+      const al = -Math.abs(a);
+      if (delta * (delta + al) <= 0) { out.missing.push("a qubit outside the straddling regime (f_r lies between f12 and f01, where χ does not give g)"); return out; }
+      gg = Math.sqrt(chi * Math.abs(delta * (delta + al) / al));
+      out.via = "chi"; Object.assign(out.inputs, { chi_MHz: chi, alpha_MHz: al, g_MHz: gg });
+    }
+    out.T1_us = phys().purcellT1(gg, delta, k);
+    const ratio = gg / Math.abs(delta);
+    out.inputs.g_over_delta = ratio;
+    if (ratio > 0.2) out.notes.push(`g/Δ = ${ratio.toFixed(2)}, near the edge of the dispersive regime, so the leading-order formula is rough.`);
+    return out;
+  }
+
+  // Dielectric loss of the surfaces: 1/Q = p tan(delta) for the interface the paper's participation refers to (the
+  // participation model, Wenner et al., APL 99, 113513 (2011), Wang et al., APL 107, 162601 (2015)), so
+  // T1 = Q / (2 pi f01) (QVPhysics.t1FromQ). p is the stored participation of this qubit (p_MS, or the total surface
+  // participation spr), tan(delta) a stored loss tangent of the same device that the record ties to that interface.
+  function dielectric(r) {
+    const out = { key: "dielectric", part: "shunt", name: "Dielectric loss at the surfaces", T1_us: null, missing: [], notes: [], inputs: {} };
+    const f = num(r.f01_GHz), p = r.participation, tan = r.tanSurface;
+    if (f == null) out.missing.push("qubit frequency f01");
+    if (!p || !(p.value > 0)) out.missing.push("surface participation p of this qubit");
+    if (!tan || !(tan.value > 0)) out.missing.push("a surface loss tangent tan δ");
+    if (out.missing.length) return out;
+    const q = 1 / (p.value * tan.value);
+    out.T1_us = phys().t1FromQ(q, f);
+    out.inputs = { f01_GHz: f, p: p.value, p_kind: p.kind, tan_delta: tan.value, Q: q };
+    if (tan.statistic === "bound") out.notes.push("The paper gives this loss tangent as an upper bound, so the limit is a lower bound on T1.");
+    return out;
+  }
+
+  // Channels the record does not have the inputs for, with what is missing. Not computed, only named.
+  function notModelled(r) {
+    const out = [];
+    if (r.fluxLine) out.push({ key: "flux", part: "flux", name: "Decay into the flux line", T1_us: null, notes: [],
+      missing: ["mutual inductance M between the flux line and the loop", "the line's impedance"] });
+    out.push({ key: "junction", part: "junction", name: "Quasiparticles and defects in the junction", T1_us: null, notes: [],
+      missing: ["quasiparticle density x_qp with the gap of the junction film, or a junction loss tangent with its participation"] });
+    return out;
+  }
+
+  // The loss budget of one qubit (a parameter-sheet row, numbers or strings, plus purcellFilter, fluxLine, participation
+  // {value, kind} and tanSurface {value, statistic}). Every limit is a model value computed from stored inputs, never
+  // stored. Rates add: 1/T1 = sum of 1/T1_i, so share_i = (1/T1_i) / (1/T1 measured) is the fraction of the measured
+  // decay rate the channel explains (null without a measured T1, at most 1), and rest is what the modelled channels
+  // leave over.
+  function lossBudget(r) {
+    const channels = [purcell(r), dielectric(r)];
+    const computed = channels.filter(c => c.T1_us > 0);
+    const t1 = num(r.T1_us);
+    const modelRate = computed.reduce((s, c) => s + 1 / c.T1_us, 0);
+    // A limit well below the measured T1 (by more than a typical 20 % scatter of T1) cannot hold: the model does not
+    // apply to this qubit. Such a channel is still shown, marked, and left out of the shares, the tint and the answer.
+    computed.forEach(c => {
+      c.consistent = !(t1 > 0 && c.T1_us < 0.8 * t1);
+      c.share = t1 > 0 ? Math.min(1, t1 / c.T1_us) : null;
+      if (!c.consistent) c.notes.push(c.key === "purcell"
+        ? "This limit is shorter than the measured T1, so the leading-order formula does not hold for this qubit. Far from the resonator the coupling and the line's response change with frequency, which the formula leaves out (Houck et al. 2008)."
+        : "This limit is shorter than the measured T1, so an input is pessimistic for this qubit (for example a loss tangent given as an upper bound or fitted across many qubits).");
+    });
+    const good = computed.filter(c => c.consistent);
+    const limiting = good.length ? good.reduce((a, b) => (b.T1_us < a.T1_us ? b : a)) : null;
+    return {
+      T1_us: t1, statedPurcell_us: num(r.T1_purcell_us),
+      channels: [...channels, ...notModelled(r)], computed, limiting,
+      combined_us: modelRate > 0 ? 1 / modelRate : null,
+      rest: t1 > 0 ? Math.max(0, 1 - good.reduce((s, c) => s + c.share, 0)) : null,
+      // The predict-first answer: a modelled channel limits T1 when it alone explains at least half the measured decay
+      // rate. Otherwise the decay mostly comes from something the record does not let us model.
+      answer: limiting && t1 > 0 && limiting.T1_us <= 2 * t1 ? limiting.key : t1 > 0 && good.length ? "other" : null,
+    };
+  }
+
+  // A stored loss tangent that the record ties to the surface the participation refers to: its notes name the
+  // metal-substrate interface (MS, SM) or an effective surface loss tangent, and not the junction or the bulk. Fitted
+  // values come before bounds. Rows: [{value, statistic, notes, data_location}].
+  function pickSurfaceTan(rows) {
+    const ok = rows.filter(m => num(m.value) > 0 && /metal[- ]substrate|substrate[- ]metal|\bMS\b|\bSM\b|p_MS|effective surface/i.test(m.notes || "")
+      && !/junction|bulk/i.test(m.notes || ""));
+    const rank = m => ({ fit_parameter: 0, reported: 1, single: 1, bound: 2 }[m.statistic] ?? 3);
+    return ok.sort((a, b) => rank(a) - rank(b))[0] || null;
+  }
+
+  const api = { topology, completeness, qubitCore, parts, partInfo, MISSING_PART, lossBudget, pickSurfaceTan, envelope, envelopeAt, envelopeEnds, couplesTo, QUBIT_TYPES, RESONATOR_TYPES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QVSchematic = api;
 })(typeof window !== "undefined" ? window : globalThis);

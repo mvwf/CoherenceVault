@@ -7,6 +7,9 @@
 // drawing always counts the unstated parts. Stored circuit parameters are written next to their element.
 // Every element is a group <g class="sch-el" data-part=key> (keys from QVSchematic.parts) that explains itself on
 // hover, tap or keyboard focus, with the tooltip of the drawn diagrams (attachTip in diagrams.js).
+// Under a qubit's drawing, a loss budget (lossPanel): the coherence limits the standard models give from stored inputs
+// (QVSchematic.lossBudget), always labelled as model values, against the measured T1 on a log axis, with the element
+// each channel belongs to tinted on the drawing. Missing inputs are named, never guessed.
 "use strict";
 
 const SCH = { W: 760, H: 300, rail: 262 };
@@ -426,7 +429,7 @@ function schematicFigure(d, key) {
   const scroll = h("div.sch-scroll", {});
   const host = h("div.sch-host", {}, scroll);
   const bind = attachTip(host);
-  let svg = null;
+  let svg = null, budget = null;
   const render = () => {
     const next = circuitSchematic(d, { key, envelope: env });
     next.classList.toggle("show-ns", showNS);
@@ -441,8 +444,11 @@ function schematicFigure(d, key) {
     if (svg) scroll.replaceChild(next, svg); else scroll.append(next);
     svg = next;
     addHitAreas(svg);
+    tintSchematic(svg, budget);
   };
   render();
+  // The loss budget of a qubit (model values), with the elements its channels belong to tinted on the drawing.
+  const loss = t.kind === "qubit" && key ? lossPanel(d, key, b => { budget = b; tintSchematic(svg, b); }) : null;
 
   const envBtn = which => h("button.chip", { type: "button", "aria-pressed": String(env === which), "data-env": which,
     title: which === "V" ? "Where the voltage is largest a capacitor couples best" : "Where the current is largest a coil (mutual inductance) couples best",
@@ -458,7 +464,7 @@ function schematicFigure(d, key) {
       `faint and dashed, not stated in the record (${c.missing.length} of ${c.total} parts: ${c.missing.join(", ")})`) : h("span.sch-key", {}, `All ${c.total} parts are stated`),
     nsBtn,
     h("span.muted.sch-hint", {}, "Hover over, tap or Tab to any part to see what it is."));
-  fig.append(...[host, legend, toggle,
+  fig.append(...[host, legend, toggle, loss,
     svg.notes?.length ? h("ul.schematic-notes.small", {}, svg.notes.map(n => h("li", {}, n))) : null,
     h("figcaption.small.muted", {}, `Circuit schematic drawn from the record, signal running left to right. Values next to elements are stored parameters, ranges span the device's ${t.kind === "qubit" ? "qubits" : "resonators"}.`,
       hasEnv ? ` The faint curve along the resonator is the standing-wave envelope of the stated resonator kind (${rkind === "cpw_quarter_wave" ? "λ/4, open end on the left, short on the right" : "λ/2, open at both ends"}), a textbook mode shape, not a stored value.` : "")].filter(Boolean));
@@ -486,4 +492,151 @@ function addHitAreas(svg, tries = 0) {
   });
   const first = svg.querySelector(":scope > g");
   svg.insertBefore(layer, first);
+}
+
+// ---------------- loss budget under the schematic (model values from stored inputs, never stored)
+// Each modelled channel has a colour (the site's categorical series tokens) and the schematic element it belongs to.
+const LOSS_COLOR = { purcell: "var(--series-2)", dielectric: "var(--series-4)" };
+const LOSS_SHORT = { purcell: "Purcell (readout resonator)", dielectric: "Dielectric (surfaces)", flux: "Flux line", junction: "Junction" };
+const cvMode = () => (window.CV && CV.mode ? CV.mode() : "research");
+
+// The loss-budget inputs of each qubit of a device: its parameter-sheet row, whether the record states a Purcell filter
+// (on the device or the sub-device), whether it has an on-chip flux line, its stored surface participation, and the
+// stored surface loss tangent of the device (QVSchematic.pickSurfaceTan).
+function lossInputs(d, key) {
+  const q = d.qubit || {};
+  const sub = Object.fromEntries((QV.subDevices || []).filter(s => s.citekey === key && s.device_id === d.id).map(s => [s.label, s]));
+  const tanRows = (QV.meas || []).filter(m => m.citekey === key && m.device_id === d.id && m.quantity === "tan_delta");
+  const tan = QVSchematic.pickSurfaceTan(tanRows);
+  const yes = v => v === true || v === "1" || v === "True" || v === "true";
+  return QV.params.filter(r => r.citekey === key && r.device_id === d.id).map(r => {
+    const s = sub[r.label] || {};
+    const p = Number(s.p_MS) > 0 ? { value: Number(s.p_MS), kind: "p_MS" } : Number(s.spr) > 0 ? { value: Number(s.spr), kind: "spr" } : null;
+    return { ...r, purcellFilter: yes(q.purcell_filter) || !!q.purcell_filter_type || yes(s.purcell_filter),
+      fluxLine: q.flux_bias === "on_chip_line" || q.flux_bias === "line_and_coil", participation: p,
+      tanSurface: tan ? { value: Number(tan.value), statistic: tan.statistic, where: tan.data_location, notes: tan.notes } : null };
+  });
+}
+
+// Wait for layout (a bounding box needs it), then run fn.
+function afterLayout(el, fn, tries = 0) {
+  if (el.isConnected) fn(); else if (tries < 120) requestAnimationFrame(() => afterLayout(el, fn, tries + 1));
+}
+
+// Tint the schematic element of each modelled channel, stronger for a larger share of the measured decay rate.
+function tintSchematic(svg, budget) {
+  afterLayout(svg, () => {
+    svg.querySelectorAll(".sch-tint").forEach(e => e.remove());
+    if (!budget) return;
+    for (const c of budget.computed) {
+      if (!c.consistent) continue;
+      const grp = svg.querySelector(`.sch-el[data-part="${c.part}"]`);
+      if (!grp) continue;
+      // The box of the element's drawn geometry, without its labels, so the tint sits on the element itself.
+      const boxes = [...grp.children].filter(e => e.tagName !== "text" && !e.classList.contains("sch-tint")).map(e => { try { return e.getBBox(); } catch { return null; } }).filter(x => x && (x.width || x.height));
+      if (!boxes.length) continue;
+      const x0 = Math.min(...boxes.map(q => q.x)), y0 = Math.min(...boxes.map(q => q.y));
+      const b = { x: x0, y: y0, width: Math.max(...boxes.map(q => q.x + q.width)) - x0, height: Math.max(...boxes.map(q => q.y + q.height)) - y0 };
+      const a = 0.08 + 0.3 * (c.share ?? 0.3);
+      grp.insertBefore(svgEl("rect", { x: b.x - 8, y: b.y - 8, width: b.width + 16, height: b.height + 16, rx: 8, class: "sch-tint",
+        style: `fill: ${LOSS_COLOR[c.key]}; fill-opacity: ${a.toFixed(2)}; stroke: ${LOSS_COLOR[c.key]}; stroke-opacity: 0.8` }), grp.firstChild);
+    }
+  });
+}
+
+// The loss panel of a device: a qubit picker when it has several, the dot plot of measured T1 against each modelled limit
+// on a log axis, what is not modelled and why, the "How this is computed" fold (Research) and, in Learn mode, a plain
+// explanation and a prediction to make before the plot shows. onBudget(budget) tints the schematic.
+function lossPanel(d, key, onBudget) {
+  const rows = lossInputs(d, key).map(r => ({ r, b: QVSchematic.lossBudget(r) }));
+  const useful = rows.filter(x => x.b.computed.length);
+  if (!rows.length) return null;
+  const box = h("section.sch-loss", { "aria-label": "Loss budget" });
+  const answered = new Set();
+  let pick = useful.length ? rows.indexOf(useful[0]) : 0;
+  const label = x => x.r.label || d.id;
+  const where = q => schematicWhere(key, d.id, q).slice(0, 2).join("; ");
+  // Three significant figures, times in µs up to 1000 and in ms or s above.
+  const v = (x, u) => (u === "µs" && x >= 1e6 ? `${fmt(x / 1e6, 1)} s` : u === "µs" && x >= 1e3 ? `${fmt(x / 1e3, 1)} ms` : `${fmt(x, 1)}${u ? " " + u : ""}`);
+
+  const render = () => {
+    const { r, b } = rows[pick];
+    const learnWait = cvMode() === "learn" && b.answer && !answered.has(pick);
+    onBudget(learnWait ? null : b);
+    const head = h("div.sch-loss-head", {}, h("h4", {}, "Where the energy goes"),
+      h("span.sch-model-tag", {}, "model values from stored inputs"),
+      rows.length > 1 ? h("label.small", {}, "Qubit ", h("select", { onchange: e => { pick = Number(e.target.value); render(); } },
+        rows.map((x, i) => h("option", { value: i, selected: i === pick }, `${label(x)}${x.b.computed.length ? "" : " (no model inputs)"}`)))) : null);
+    const lead = h("p.small.cv-learn", {}, "A qubit loses energy through several channels at once, and their decay rates add up (1/T1 is the sum of 1/T1 of every channel). ",
+      "Each limit below is the T1 one channel alone would allow. A limit close to the measured T1 is the channel that dominates. A measured T1 far below every modelled limit means most of the loss comes from something the record does not let us model.");
+    // Predict first (Learn): which channel limits T1?
+    let predict = null;
+    if (b.answer) {
+      const opts = [...b.computed.filter(c => c.consistent).map(c => [c.key, LOSS_SHORT[c.key]]), ["other", "Something not modelled here"]];
+      const fb = h("p.small.sch-feedback", { "aria-live": "polite" });
+      const verdict = () => {
+        const lim = b.limiting;
+        return b.answer === "other"
+          ? `None of the modelled channels comes close. Measured T1 is ${v(b.T1_us, "µs")}, the shortest modelled limit is ${v(lim ? lim.T1_us : b.computed[0].T1_us, "µs")}, so most of the decay (${Math.round(100 * b.rest)} %) comes from loss not modelled here, such as surface defects or quasiparticles.`
+          : `${LOSS_SHORT[b.answer]}. Its modelled limit, ${v(lim.T1_us, "µs")}, alone explains ${Math.round(100 * lim.share)} % of the measured decay rate (T1 ${v(b.T1_us, "µs")}).`;
+      };
+      if (answered.has(pick)) fb.textContent = verdict();
+      predict = h("div.sch-predict.cv-learn", {}, h("p.small", {}, h("b", {}, "Predict first. "), `Which channel do you think limits the T1 of ${label(rows[pick])}?`),
+        h("div.chips", { role: "group", "aria-label": "Your prediction" }, opts.map(([k, name]) => h("button.chip", { type: "button",
+          onclick: () => { answered.add(pick); render(); box.querySelector(".sch-feedback").textContent = (k === b.answer ? "Yes. " : "Not quite. ") + verdict(); } }, name))),
+        fb);
+    }
+    // The dot plot: measured T1, each computed limit, and the limit the paper states (stored), on one log axis.
+    const marks = [
+      ...(b.T1_us > 0 ? [{ name: "Measured T1", val: b.T1_us, cls: "meas", note: "stored" }] : []),
+      ...b.computed.map(c => ({ name: `${LOSS_SHORT[c.key]} limit`, val: c.T1_us, cls: c.key, note: c.consistent ? "model" : "model, does not hold here", color: LOSS_COLOR[c.key] })),
+      ...(b.statedPurcell_us > 0 ? [{ name: "Purcell limit stated by the paper", val: b.statedPurcell_us, cls: "stated", note: "stored" }] : []),
+    ];
+    let plot = null;
+    if (marks.length) {
+      const lv = marks.map(m => Math.log10(m.val));
+      const lo = Math.floor(Math.min(...lv) - 0.15), hi = Math.ceil(Math.max(...lv) + 0.15);
+      const pos = x => `${(100 * (Math.log10(x) - lo) / (hi - lo)).toFixed(2)}%`;
+      const ticks = []; for (let e = lo; e <= hi; e++) ticks.push(10 ** e);
+      const tickTxt = x => (x >= 1e6 ? `${x / 1e6} s` : x >= 1e3 ? `${x / 1e3} ms` : `${x} µs`);
+      const tLine = b.T1_us > 0 ? h("i.sch-t1-line", { style: `left:${pos(b.T1_us)}`, "aria-hidden": "true" }) : null;
+      plot = h("div.sch-loss-bar", { role: "img", "aria-label": marks.map(m => `${m.name} ${v(m.val, "µs")} (${m.note})`).join(", ") },
+        marks.map(m => h("div.sch-row", { title: `${m.name}: ${v(m.val, "µs")} (${m.note})` },
+          h("span.sch-row-name", {}, m.color ? h("i.sch-dot-key", { style: `background:${m.color}` }) : null, m.name, h("small.muted", {}, ` ${m.note}`)),
+          h("span.sch-track", {}, tLine && m.cls !== "meas" ? tLine.cloneNode() : null,
+            h("i.sch-dot", { class: `sch-dot ${m.cls}`, style: `left:${pos(m.val)}${m.color ? `;background:${m.color}` : ""}` })),
+          h("span.sch-row-val", {}, v(m.val, "µs")))),
+        h("div.sch-row.sch-axis", { "aria-hidden": "true" }, h("span.sch-row-name.small.muted", {}, "log scale"),
+          h("span.sch-track", {}, ticks.map(x => h("span.sch-tick", { style: `left:${pos(x)}` }, tickTxt(x)))), h("span", {})));
+    }
+    const tintKey = b.computed.some(c => c.consistent) ? h("p.small.sch-tint-key", {}, "Tint on the schematic shows where the modelled loss goes. ",
+      b.computed.filter(c => c.consistent).map(c => h("span.sch-key", {}, h("i.sch-dot-key", { style: `background:${LOSS_COLOR[c.key]}` }),
+        `${LOSS_SHORT[c.key]}, ${Math.round(100 * c.share)} % of the measured decay rate`)), " Stronger tint means a larger share.") : null;
+    const missing = b.channels.filter(c => !(c.T1_us > 0));
+    const notModelled = missing.length ? h("p.small.muted", {}, h("b", {}, "Not modelled for this qubit. "),
+      missing.map(c => `${LOSS_SHORT[c.key]} needs ${c.missing.join(" and ")}.`).join(" ")) : null;
+    const notes = b.computed.flatMap(c => c.notes.map(n => h("li", {}, `${LOSS_SHORT[c.key]}. ${n}`)));
+    // How it is computed (Research): formulas, inputs with their locations, references.
+    const how = b.computed.map(c => {
+      const I = c.inputs;
+      if (c.key === "purcell") return h("li", {}, h("b", {}, "Purcell. "),
+        "T1 = Δ² / (2π κ g²), the leading-order rate κ (g/Δ)² with Δ = f01 − f_r, all frequencies over 2π (Houck et al., PRL 101, 080502 (2008), Koch et al., PRA 76, 042319 (2007)). ",
+        `Inputs f01 ${v(I.f01_GHz, "GHz")} (${where("f01")}), f_r ${v(I.f_readout_GHz, "GHz")} (${where("f_readout")}), κ ${v(I.kappa_MHz, "MHz")} (${where("kappa")}), `,
+        c.via === "g" ? `g ${v(I.g_MHz, "MHz")} (${where("g_qr")}). ` : `g ${v(I.g_MHz, "MHz")} computed from the transmon dispersive shift χ = g²α / (Δ(Δ + α)) with χ ${v(I.chi_MHz, "MHz")} (${where(r.chi_MHz ? "chi" : "two_chi")}) and α ${v(I.alpha_MHz, "MHz")} (${where("anharmonicity")}). `,
+        `Δ = ${v(I.delta_MHz, "MHz")}, g/Δ = ${fmt(I.g_over_delta)}, so T1 = ${v(c.T1_us, "µs")}.`);
+      return h("li", {}, h("b", {}, "Dielectric. "),
+        "T1 = 1 / (2π f01 p tanδ), the participation model 1/Q = p tanδ (Wenner et al., APL 99, 113513 (2011), Wang et al., APL 107, 162601 (2015)). ",
+        `Inputs f01 ${v(I.f01_GHz, "GHz")}, ${I.p_kind === "p_MS" ? "metal-substrate participation p_MS" : "surface participation"} ${fmt(I.p)} (sub-device ${r.label}), tanδ ${fmt(I.tan_delta)} (${r.tanSurface.where}, ${r.tanSurface.statistic.replace(/_/g, " ")}: ${r.tanSurface.notes}). `,
+        `So Q = ${fmt(I.Q)} and T1 = ${v(c.T1_us, "µs")}.`);
+    });
+    const fold = how.length ? h("details.sch-how.cv-research", {}, h("summary", {}, "How this is computed"), h("ul.small", {}, how),
+      h("p.small.muted", {}, "Model values are computed in your browser from the stored inputs and are never stored. A limit more than 20 % below the measured T1 cannot hold, so it is shown but left out of the tint and the shares.")) : null;
+    box.replaceChildren(...[head, lead, predict,
+      b.computed.length ? null : h("p.small.muted", {}, "The record does not have the inputs for any modelled channel of this qubit."),
+      learnWait ? h("p.small.muted.cv-learn", {}, "Make your prediction to see the limits.") : plot,
+      learnWait ? null : tintKey, notes.length && !learnWait ? h("ul.small.sch-loss-notes", {}, notes) : null, notModelled, fold].filter(Boolean));
+  };
+  render();
+  if (window.CV && CV.onMode) CV.onMode(render);
+  return box;
 }

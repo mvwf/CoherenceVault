@@ -17,7 +17,10 @@ issue for you, so the paper takes the same path. Setup notes are in `docs/GOOGLE
 
 Every Monday a second bot posts an **arXiv watch** issue listing new quant-ph and cond-mat.supr-con
 submissions about superconducting circuits. Each listed paper has a **suggest** link that opens the
-same form with the arXiv ID filled in. Therefore triaging the week's papers is a matter of clicking.
+same form with the arXiv ID filled in. Papers whose abstract names a superconducting-circuit device and
+measured coherence, loss or materials work come first under **Likely in scope**, each with the evidence found.
+Every other superconducting-circuit paper is in a folded **Probably not** list with its reason, so nothing is
+dropped. Therefore triaging the week's papers is a matter of clicking.
 
 ### Accepting suggestions (curators)
 

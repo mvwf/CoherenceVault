@@ -502,18 +502,21 @@ route("benchmark", (main, _args, params) => {
 
   function lawSection(metric, D, trendMode) {
     const M = B.METRICS[metric], rows = bmFits(metric, st.dev, trendMode, st.paper).rows;
-    const all = rows.find(r => r.era === "Every year" && r.record)?.fit;
+    // The record path's slope is quoted alone. The interval and the verdict come from the every-paper fit, whose
+    // bootstrap interval has its nominal coverage (a bootstrap of the record path does not, see fitGrowth).
+    const all = rows.find(r => r.era === "Every year" && r.record)?.fit, every = rows.find(r => r.era === "Every year" && !r.record)?.fit;
     if (!all) return [];
-    const v = B.lawVerdict(all);
+    const v = B.lawVerdict(every);
     const yrs = x => (Number.isFinite(x) ? phN(x, 2) : "no growth");
     const lead = `In Coherence Vault the ${D.noun} ${M.label} record has grown tenfold every ${yrs(all.tenfold)} years from ${all.from} to ${all.to}.`;
-    const tail = v === "slower" ? ` Its 95 % interval, ${yrs(all.tenfoldCI[0])} to ${yrs(all.tenfoldCI[1])} years, excludes the law's three.` : v === "consistent" ? ` Its 95 % interval, ${yrs(all.tenfoldCI[0])} to ${yrs(all.tenfoldCI[1])} years, includes the law's three.` : v === "faster" ? ` That is faster than the law.` : "";
+    const fieldName = trendMode === "typical" ? "every paper's median" : "every paper's best value";
+    const tail = every && v ? ` The trend of ${fieldName} is tenfold every ${yrs(every.tenfold)} years, with a 95 % interval of ${yrs(every.tenfoldCI[0])} to ${yrs(every.tenfoldCI[1])} years, which ${v === "consistent" ? "includes" : "excludes"} the law's three${v === "faster" ? " (faster than the law)" : ""}.` : "";
     const word = { slower: "slower than the law", consistent: "consistent with the law", faster: "faster than the law" };
     return [h("h2", {}, "Is Schoelkopf's law holding?"),
       h("p", {}, h("a", { href: BM_LAW_URL, target: "_blank", rel: "noopener" }, "Schoelkopf's law"), ` is the rule of thumb that decoherence times improve tenfold about every three years, which is a doubling every ${phN(Math.log10(2) * B.LAW_TENFOLD_YEARS, 2)} years. `, h("b", {}, lead + tail)),
       h("div.table-wrap", {}, h("table.bm-law", {}, h("thead", {}, h("tr", {}, ["Period", "Fitted to", "Points", "Doubles every (years)", "Tenfold every (years)", "95 % interval", "Against the law"].map(c => h("th", { scope: "col" }, c)))),
-        h("tbody", {}, rows.filter(r => r.fit).map(r => h("tr", {}, h("th", { scope: "row" }, r.era), h("td", {}, r.kind === "Record path" ? "The record path" : `Every paper's ${trendMode === "typical" ? "median" : "best"}`), h("td", {}, r.fit.n), h("td", {}, yrs(r.fit.years)), h("td", {}, yrs(r.fit.tenfold)), h("td", {}, r.fit.tenfoldCI ? `${yrs(r.fit.tenfoldCI[0])} to ${yrs(r.fit.tenfoldCI[1])}` : ""), h("td", {}, word[B.lawVerdict(r.fit)] || "")))))),
-      phNote("Slopes are Theil-Sen fits of log(value) against publication year, and the intervals come from 200 bootstrap resamples of the papers, with a fixed seed. Coherence Vault starts in 2011, after the earliest and fastest gains, and it is a curated set of papers. Therefore read this as the trend in this collection and not as a measurement of the whole field. The fits are computed on this page and never stored.")];
+        h("tbody", {}, rows.filter(r => r.fit).map(r => h("tr", {}, h("th", { scope: "row" }, r.era), h("td", {}, r.kind === "Record path" ? "The record path" : `Every paper's ${trendMode === "typical" ? "median" : "best"}`), h("td", {}, r.fit.n), h("td", {}, yrs(r.fit.years)), h("td", {}, yrs(r.fit.tenfold)), h("td", {}, r.fit.tenfoldCI ? `${yrs(r.fit.tenfoldCI[0])} to ${yrs(r.fit.tenfoldCI[1])}` : r.record ? "not quoted" : ""), h("td", {}, word[B.lawVerdict(r.fit)] || (r.record ? "see the every-paper row" : ""))))))),
+      phNote("Slopes are Theil-Sen fits of log(value) against publication year, and the intervals come from 200 bootstrap resamples of the papers, with a fixed seed. The record path gets no interval: almost every resample has the same few record papers on its path, so such an interval comes out far too narrow (on simulated fields it held the true rate only about a third of the time, against 95 % for the every-paper interval). Coherence Vault starts in 2011, after the earliest and fastest gains, and it is a curated set of papers. Therefore read this as the trend in this collection and not as a measurement of the whole field. The fits are computed on this page and never stored.")];
   }
 
   // -------------------------------------------------------------- my log (this browser only)

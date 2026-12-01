@@ -126,6 +126,10 @@ const e = (citekey, value, o = {}) => ({ citekey, device: "D1", year: 2020, type
   const late = B.fitGrowth(law, { record: true, from: 2020 });
   check("a period starts from real records", late.from === 2020 && late.n === 6, [late.from, late.n]);
   check("no interval, no verdict", B.lawVerdict(null) === null);
+  // Physics audit 2026-12-01: a bootstrap of the record path covered the true slope a third of the time, so the record
+  // path is quoted without an interval and gives no verdict. The every-paper fit keeps its interval.
+  check("the record path has no interval and no verdict", rec.slopeCI === null && rec.tenfoldCI === null && B.lawVerdict(rec) === null);
+  check("the every-paper fit keeps its interval", Array.isArray(B.fitGrowth(noisy, {}).slopeCI));
 }
 
 // ---- sanity checks

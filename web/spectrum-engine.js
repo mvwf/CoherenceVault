@@ -11,6 +11,11 @@
  * Sweet spots (df01/dPhi = 0): the SQUID transmon at Phi = 0, and at Phi0/2 when d > 0 (for d = 0, EJ ~ |cos| has a cusp
  * there, not a zero slope); the fluxonium at 0 and Phi0/2, where its potential is symmetric (V(phi, Phi) = V(-phi, -Phi)).
  *
+ * Charge-sensitive transmons: below EJ/EC of about 20 the transmon levels depend visibly on the offset charge ng, which
+ * drifts in time (Koch et al. 2007, Sec. III, charge dispersion falling as exp(-sqrt(8 EJ/EC))). There a single line at
+ * ng = 1/2 misrepresents the qubit, so f01 is given as the spread over ng from 0 to 1/2 (the spectrum is periodic in ng
+ * with period 1 and even about 0 and 1/2, so [0, 1/2] covers every ng) and a stated f01 is compared with that spread.
+ *
  * Every number here is a MODEL value computed from stored inputs. It is shown labelled as a model and never stored.
  */
 (function (root) {
@@ -19,6 +24,7 @@
 
   const TRANSMON_TYPES = ["transmon", "xmon", "merged_element_transmon", "gatemon"];
   const SQUID_CONFIGS = ["squid", "symmetric_squid", "asymmetric_squid"];
+  const CHARGE_EJEC = 20;      // below this EJ/EC the f01 spread over ng is drawn (Koch et al. 2007, Sec. III)
   const FLUX_N = 401;          // phase-grid points for the fluxonium sweep; agrees with the default 1201 to ~1e-6 (tested)
   const num = v => (v === "" || v == null || !Number.isFinite(Number(v)) ? null : Number(v));
 
@@ -87,22 +93,36 @@
     return { kind: tune, EJ, EC: x.EC, fromRatio: !x.EJ };
   }
 
-  // Levels E0..E2 (relative to E0) at one flux.
-  function levelsAt(model, flux) {
+  // EJ of a transmon at a flux (the SQUID formula for a tunable one), and EJ/EC there. null for a fluxonium.
+  const ejAt = (model, flux) => (model.kind === "fluxonium" ? null : model.kind === "squid" ? squidEJ(model.EJmax, model.d, flux) : model.EJ);
+  const ejecAt = (model, flux) => (model.kind === "fluxonium" ? null : ejAt(model, flux) / model.EC);
+  const chargeSensitive = (model, flux) => model.kind !== "fluxonium" && ejecAt(model, flux) < CHARGE_EJEC;
+
+  // Levels E0..E2 (relative to E0) at one flux, a transmon at offset charge ng (default 1/2, as on #/levels).
+  function levelsAt(model, flux, ng = 0.5) {
     let E;
     if (model.kind === "fluxonium") E = L.fluxoniumLevels(model.EJ, model.EC, model.EL, flux, 3, FLUX_N);
-    else E = L.transmonLevels(model.kind === "squid" ? squidEJ(model.EJmax, model.d, flux) : model.EJ, model.EC, 0.5, 3);
+    else E = L.transmonLevels(ejAt(model, flux), model.EC, ng, 3);
     return { f01: E[1] - E[0], f12: E[2] - E[1], alpha: (E[2] - E[1]) - (E[1] - E[0]) };
+  }
+
+  // The range of the transmon f01 over offset charge ng in [0, 1/2] at one flux, sampled at 11 values of ng (the extremes
+  // sit at ng = 0 and 1/2 for the 0-1 transition, the samples between are a safeguard). {lo, hi} in GHz.
+  function chargeSpread(model, flux) {
+    const f = Array.from({ length: 11 }, (_, i) => levelsAt(model, flux, 0.05 * i).f01);
+    return { lo: Math.min(...f), hi: Math.max(...f) };
   }
 
   // f01 and f12 over one flux period [0, 1]. Both spectra are even about 0 and about 1/2 (see the header), so only
   // [0, 1/2] is solved and mirrored. A fixed transmon is the same at every flux.
   function sweep(model, n = 40) {
+    // Each point carries f01lo and f01hi, the spread over ng where the transmon is charge sensitive (equal to f01 elsewhere).
+    const at = flux => { const s = levelsAt(model, flux), c = chargeSensitive(model, flux) ? chargeSpread(model, flux) : { lo: s.f01, hi: s.f01 }; return { ...s, f01lo: c.lo, f01hi: c.hi }; };
     if (model.kind !== "fluxonium" && model.kind !== "squid") {
-      const s = levelsAt(model, 0);
+      const s = at(0);
       return [0, 1].map(flux => ({ flux, ...s }));
     }
-    const half = Array.from({ length: n + 1 }, (_, i) => ({ flux: 0.5 * i / n, ...levelsAt(model, 0.5 * i / n) }));
+    const half = Array.from({ length: n + 1 }, (_, i) => ({ flux: 0.5 * i / n, ...at(0.5 * i / n) }));
     return half.concat(half.slice(0, -1).reverse().map(p => ({ ...p, flux: 1 - p.flux })));
   }
 
@@ -159,7 +179,17 @@
   // Phi mapped into the plotted period [0, 1).
   const wrap = f => ((f % 1) + 1) % 1;
 
-  const api = { squidEJ, labelMatch, recordInputs, buildModel, levelsAt, sweep, sweetSpots, fluxForF01, operatingPoint, statedBand, awayDirection, wrap, FLUX_N };
+  // A stated f01 against the model at one flux: the signed % difference from the ng = 1/2 line, or, where the transmon is
+  // charge sensitive, from the nearest edge of the spread over ng (0 when the stated value lies inside it).
+  function compareStated(model, flux, fStated) {
+    const line = levelsAt(model, flux).f01;
+    if (!chargeSensitive(model, flux)) return { charge: false, model: line, pct: (line / fStated - 1) * 100 };
+    const c = chargeSpread(model, flux);
+    const pct = fStated < c.lo ? (c.lo / fStated - 1) * 100 : fStated > c.hi ? (c.hi / fStated - 1) * 100 : 0;
+    return { charge: true, model: line, lo: c.lo, hi: c.hi, pct };
+  }
+
+  const api = { CHARGE_EJEC, ejecAt, chargeSensitive, chargeSpread, compareStated, squidEJ, labelMatch, recordInputs, buildModel, levelsAt, sweep, sweetSpots, fluxForF01, operatingPoint, statedBand, awayDirection, wrap, FLUX_N };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QVSpectrum = api;
 })(typeof window !== "undefined" ? window : globalThis);

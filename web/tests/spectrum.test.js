@@ -85,5 +85,20 @@ check(S.operatingPoint(S.buildModel(ss), ss).flux === 0.5, "sweet_spot resolves 
 check(S.labelMatch({ labels: "QB1; QB2" }, "QB2", false) && !S.labelMatch({ labels: "" }, "QB2", false) && S.labelMatch({ labels: "" }, "QB2", true), "labelMatch");
 close(S.wrap(-0.03373), 0.96627, 1e-12, "wrap into one period");
 
+// Charge-sensitive transmons (EJ/EC below about 20): f01 is a spread over ng in [0, 1/2], with its ends at ng = 0 and
+// 1/2, and a stated f01 is compared with the spread. pan2022engineering S1-Q1 (EJ 4.67, EC 1.4, EJ/EC 3.3) states
+// 6.833 GHz, inside the spread. A deep transmon (EJ/EC 50) is not charge sensitive and keeps the plain comparison.
+const cpb = { kind: "fixed", EJ: 4.67, EC: 1.4 };
+check(S.chargeSensitive(cpb, 0) && !S.chargeSensitive({ kind: "fixed", EJ: 10, EC: 0.2 }, 0) && !S.chargeSensitive(flx, 0), "charge-sensitive threshold");
+const cs = S.chargeSpread(cpb, 0), e0 = L.transmonLevels(4.67, 1.4, 0, 2), e5 = L.transmonLevels(4.67, 1.4, 0.5, 2);
+close(cs.hi, Math.max(e0[1] - e0[0], e5[1] - e5[0]), 1e-12, "spread top at an end of [0, 1/2]");
+close(cs.lo, Math.min(e0[1] - e0[0], e5[1] - e5[0]), 1e-12, "spread bottom at an end of [0, 1/2]");
+const c1 = S.compareStated(cpb, 0, 6.833);
+check(c1.charge && c1.pct === 0, `stated inside the spread ${JSON.stringify(c1)}`);
+close(S.compareStated(cpb, 0, 8).pct, (cs.hi / 8 - 1) * 100, 1e-9, "stated above the spread: % from the top edge");
+close(S.compareStated({ kind: "fixed", EJ: 10, EC: 0.2 }, 0, 4).pct, (S.levelsAt({ kind: "fixed", EJ: 10, EC: 0.2 }, 0).f01 / 4 - 1) * 100, 1e-9, "deep transmon: plain comparison");
+const swc = S.sweep(sq, 20);
+check(swc[0].f01lo === swc[0].f01hi && swc[20].f01hi > swc[20].f01lo, "SQUID spread appears only where EJ/EC is small (near half flux)");
+
 console.log(`${n} spectrum checks, ${fails} failures`);
 process.exit(fails ? 1 : 0);

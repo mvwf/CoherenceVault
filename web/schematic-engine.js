@@ -263,7 +263,7 @@
     if (g > 0) { out.via = "g"; out.inputs.g_MHz = g; }
     else {
       const al = -Math.abs(a);
-      if (delta * (delta + al) <= 0) { out.missing.push("a qubit outside the straddling regime (f_r lies between f12 and f01, where χ does not give g)"); return out; }
+      if (delta * (delta + al) <= 0) { out.missing.push("a qubit outside the straddling regime (f_r lies between f12 and f01. χ still gives g there, with the opposite sign, but the formula is unreliable near the edges of that regime, so g from χ is not used)"); return out; }
       gg = Math.sqrt(chi * Math.abs(delta * (delta + al) / al));
       out.via = "chi"; Object.assign(out.inputs, { chi_MHz: chi, alpha_MHz: al, g_MHz: gg });
     }
@@ -323,14 +323,16 @@
     });
     const good = computed.filter(c => c.consistent);
     const limiting = good.length ? good.reduce((a, b) => (b.T1_us < a.T1_us ? b : a)) : null;
+    // The unmodelled share is 1 minus the sum of the modelled shares (at least 0).
+    const rest = t1 > 0 ? Math.max(0, 1 - good.reduce((s, c) => s + c.share, 0)) : null;
     return {
       T1_us: t1, statedPurcell_us: num(r.T1_purcell_us),
       channels: [...channels, ...notModelled(r)], computed, limiting,
       combined_us: modelRate > 0 ? 1 / modelRate : null,
-      rest: t1 > 0 ? Math.max(0, 1 - good.reduce((s, c) => s + c.share, 0)) : null,
-      // The predict-first answer: a modelled channel limits T1 when it alone explains at least half the measured decay
-      // rate. Otherwise the decay mostly comes from something the record does not let us model.
-      answer: limiting && t1 > 0 && limiting.T1_us <= 2 * t1 ? limiting.key : t1 > 0 && good.length ? "other" : null,
+      rest,
+      // The predict-first answer is the largest share of the measured decay rate. The limiting channel has the largest
+      // modelled share, so "other" wins only when the leftover rest exceeds every modelled channel.
+      answer: !(t1 > 0) || !limiting ? null : rest > limiting.share ? "other" : limiting.key,
     };
   }
 

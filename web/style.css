@@ -1093,9 +1093,17 @@ a.chip[aria-current="true"]:hover { color: var(--accent-text); }   /* an active 
 .demo-tag { color: var(--warn-border, #c98a00); font-weight: 600; font-size: .85em; }
 .ph-stats.is-demo div span::after { content: " (demo)"; color: var(--warn-border, #c98a00); }
 
-/* circuit schematics (schematic.js) */
+/* circuit schematics (schematic.js): drawn at the card's full width, panned sideways on a phone */
 .schematic-fig { background: var(--surface); }
+.sketches .schematic-fig { width: 100%; flex: 1 1 100%; min-width: 0; }
+.sch-host { position: relative; min-width: 0; }
+.fab-cards > .fab-card { min-width: 0; }   /* a grid item may shrink below the wide drawing, which then pans inside it */
+.sch-scroll { overflow-x: auto; }
 svg.schematic { width: 100%; height: auto; display: block; }
+@media (max-width: 700px) {
+  .sch-scroll svg.schematic { min-width: 720px; }
+  .sch-host::before { content: "Swipe sideways to see the whole circuit"; display: block; font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+}
 svg.schematic .sw { stroke: var(--text); stroke-width: 1.6; fill: none; stroke-linecap: round; }
 svg.schematic .sw.dash { stroke: var(--muted); stroke-dasharray: 4 3; }
 svg.schematic .sw.fill { fill: var(--text); }
@@ -1103,12 +1111,56 @@ svg.schematic .sw.tl { fill: color-mix(in srgb, var(--accent) 25%, transparent);
 svg.schematic .sw.cavity { stroke: var(--muted); stroke-width: 2; }
 svg.schematic .sw.filter { stroke: var(--accent); }
 svg.schematic .sw.port { fill: var(--surface); }
-svg.schematic .sl { fill: var(--text); font-size: 12px; }
-svg.schematic .sl.small { font-size: 11px; fill: var(--muted); }
-svg.schematic .sl.sym { font-style: italic; font-size: 13px; }
-svg.schematic .sl.title { font-weight: 700; font-size: 13px; }
-svg.schematic .sl.val { fill: var(--accent); font-size: 11.5px; font-variant-numeric: tabular-nums; }
-svg.schematic .sl.ns { fill: var(--warn-border, #c98a00); font-size: 11px; font-style: italic; }
+svg.schematic .sl { fill: var(--text); font-size: 13px; }
+svg.schematic .sl.small { font-size: 12px; fill: var(--muted); }
+svg.schematic .sl.sym { font-style: italic; font-size: 14px; }
+svg.schematic .sl.title { font-weight: 700; font-size: 14px; }
+svg.schematic .sl.val { fill: var(--accent); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+svg.schematic .sl.ns { fill: var(--warn-border, #c98a00); font-size: 12px; font-style: italic; display: none; }
+svg.schematic.show-ns .sl.ns { display: inline; }
+/* parts the record does not state: faint, and a little stronger while their labels are shown */
+svg.schematic .ns-part { opacity: 0.4; }
+svg.schematic.show-ns .ns-part { opacity: 0.8; }
+svg.schematic .hit-only, svg.schematic .sch-hit { fill: transparent; stroke: none; pointer-events: all; }
+svg.schematic .sch-el.hot { cursor: pointer; outline: none; }
+svg.schematic .sch-el.hot:is(:hover, :focus-visible, .active) { opacity: 1; }
+svg.schematic .sch-el.hot:is(:hover, :focus-visible, .active) .sw:not(.dipole) { stroke: var(--accent); }
+svg.schematic .sch-el.hot:is(:hover, :focus-visible, .active) .sl { fill: var(--accent); }
+svg.schematic .sch-el.hot:focus-visible .sw { stroke-width: 2.6; }
+.sch-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 6px 0 2px; }
+.sch-key { display: inline-flex; align-items: center; gap: 6px; }
+.sch-sw { display: inline-block; width: 26px; height: 0; border-top: 2px solid var(--text); }
+.sch-sw.faint { border-top: 2px dashed var(--muted); opacity: 0.6; }
+.sch-legend .chip[aria-pressed="true"] { border-color: var(--accent); }
+.sch-env-toggle { margin: 4px 0 0; align-items: center; }
+.tooltip.diagram-tip .sch-row { display: block; margin-top: 4px; }
+.tooltip.diagram-tip .sch-k { font-weight: 700; color: var(--rx-gold); }
+.tooltip.diagram-tip .sch-ns { color: var(--warn-border, #c98a00); }
+/* loss budget under the schematic: model values on a log axis, one row per value */
+.sch-loss { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 8px; }
+.sch-loss-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.sch-loss-head h4 { margin: 0; }
+.sch-model-tag { font-size: 11.5px; color: var(--warn-border, #c98a00); border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; }
+.sch-loss-bar { display: grid; gap: 4px; margin: 8px 0 4px; max-width: 920px; }
+.sch-loss-bar .sch-row { display: grid; grid-template-columns: minmax(120px, 34%) 1fr 84px; align-items: center; gap: 10px; font-size: 13px; }
+.sch-row-name { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sch-row-val { font-variant-numeric: tabular-nums; text-align: right; }
+.sch-track { position: relative; height: 16px; border-bottom: 1px solid var(--grid); }
+.sch-dot { position: absolute; top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 2px var(--surface); }
+.sch-dot.stated { background: var(--surface); border: 2px solid var(--muted); box-sizing: border-box; }
+.sch-t1-line { position: absolute; top: -4px; bottom: -4px; border-left: 1px dashed var(--muted); }
+.sch-dot-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.sch-axis .sch-track { border: 0; height: 14px; }
+.sch-tick { position: absolute; transform: translateX(-50%); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.sch-tick:first-child { transform: none; }
+.sch-tick:last-child { transform: translateX(-100%); }
+.sch-tint-key { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.sch-predict .chips { margin: 4px 0; }
+.sch-feedback:empty { display: none; }
+.sch-how summary { cursor: pointer; font-size: 13px; }
+.sch-how li { margin: 4px 0; }
+.sch-loss-notes { margin: 4px 0; padding-left: 18px; }
+@media (max-width: 560px) { .sch-loss-bar .sch-row { grid-template-columns: 1fr 70px; } .sch-loss-bar .sch-row-name { grid-column: 1 / -1; } .sch-loss-bar .sch-track { grid-column: 1; } }
 .schematic-notes { margin: 4px 0 2px; padding-left: 18px; color: var(--text); }
 /* the qubit's dipole axis and its drive line in the layout sketch */
 .sk-dipole { stroke: #ffd36b; stroke-width: 2; stroke-dasharray: 5 3; }
@@ -1116,7 +1168,7 @@ svg.schematic .sl.ns { fill: var(--warn-border, #c98a00); font-size: 11px; font-
 .sk-line.drive { stroke: #7fd3ff; stroke-width: 5; fill: none; stroke-linecap: butt; }
 svg.schematic .sw.dipole { stroke: #e0a72e; stroke-width: 1.4; stroke-dasharray: 4 3; }
 svg.schematic .dip-head { fill: #e0a72e; }
-svg.schematic .sl.dip { fill: #e0a72e; font-size: 11px; }
+svg.schematic .sl.dip { fill: #e0a72e; font-size: 12px; }
 
 /* Citations page (web/citations.js) */
 .cite-wrap { position: relative; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); overflow: hidden; }

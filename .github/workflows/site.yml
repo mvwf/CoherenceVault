@@ -56,6 +56,8 @@ jobs:
         run: node web/tests/schematic.test.js
       - name: Usage counts send nothing private
         run: node web/tests/usage.test.js
+      - name: Learn and Research mode resolution
+        run: node web/tests/mode.test.js
       - name: Timeline and Test yourself arithmetic
         run: node web/tests/learn.test.js
       - name: Smoke-test every page in a headless browser

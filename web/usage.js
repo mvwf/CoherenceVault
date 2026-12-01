@@ -9,6 +9,7 @@
  *   ev     the event name, lower_snake (view, filter, download, predict, leave...)
  *   day    the date only, never the time
  *   dev    "touch" or "desktop"
+ *   mode   inside x, the site mode the page was seen in, "learn" or "research" (mode.js), one word on every event
  *   x      up to 10 extra labels. Keys are lower_snake and never identifier-like (no id, user, name, email, ip,
  *          session...). Values are numbers, true/false, or a single word of at most 40 characters that is on an
  *          allow-list for that key: a citekey, quantity, field or file the database itself holds, a page or tab
@@ -86,6 +87,7 @@
       "tl_t1_transmon_peaks", "tl_t1_fluxonium_peaks", "tl_t2_peaks", "tl_qi_peaks", "tl_cavity_peaks"].flatMap(s => ["right", "wrong", "skip"].map(o => `${s}:${o}`)),
       ...["q_t1", "tphi", "loss", "effect", "group", "record"].flatMap(k => [`${k}:right`, `${k}:wrong`])], file: ["csv", "json", "bib", "sqlite", "yaml", "ipynb", "py", "zip", "txt", "other"],
     result: ["paper", "device", "page", "part", "material", "person", "place", "other"], saved: [], lab: ["resonator", "qubit-simulator", "fridge-noise"],
+    mode: ["learn", "research"],
   };
   // QV (core.js) and PARAM_LABELS (params.js) are top-level consts: shared by name between scripts, not on window.
   const gQV = () => (typeof QV !== "undefined" ? QV : {});
@@ -149,7 +151,9 @@
   function event(page, ev, data) {
     if (ev === "view") { pagesSeen++; lastPage = page; }
     if (!enabled() || sent >= MAX_EVENTS) return;
-    const e = cleanEvent(page, ev, data, { day: day(), dev: dev() }, allow);
+    // The site mode (mode.js) as one word, added last so a page's own labels are never pushed out by it.
+    const m = root.CV?.mode?.();
+    const e = cleanEvent(page, ev, m ? { ...(data || {}), mode: m } : data, { day: day(), dev: dev() }, allow);
     if (!e) return;
     queue.push(e); sent++;
     if (queue.length >= 20) flush(false);

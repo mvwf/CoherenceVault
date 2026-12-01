@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="vendor/retro-fonts.js"></script>
   <script src="retro.js"></script>
+  <script src="mode.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -80,6 +81,10 @@
         role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
       <kbd class="search-key" aria-hidden="true">/</kbd>
       <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <div class="mode-switch" role="group" aria-label="Site mode">
+      <button type="button" data-mode="research" aria-pressed="true" title="Research: the compact view with every table, chart and tool">Research</button>
+      <button type="button" data-mode="learn" aria-pressed="false" title="Learn: adds plain-language guides, starting points and what each part shows">Learn</button>
     </div>
     <button class="share" type="button" aria-label="Copy a link to this view" title="Copy a link to this view, with its filters and selection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button class="theme" type="button" aria-label="Switch theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="theme-name">Arena</span></button>

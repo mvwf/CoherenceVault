@@ -54,4 +54,22 @@ yes("envelope sampling: n + 1 points from x = 0 to 1, values in [0, 1]", samp.le
 yes("no envelope for a lumped or 3D resonator", S.envelope("lumped_lc", "V") === null && S.envelopeAt("cavity_3d_rectangular", "I", 0.5) === null && S.envelopeEnds("lumped_lc") === null);
 yes("end labels: open/short for lambda/4, open/open for lambda/2", S.envelopeEnds("cpw_quarter_wave").join("-") === "open-short" && S.envelopeEnds("cpw_half_wave").join("-") === "open-open");
 yes("a coil couples to the current, a capacitor to the voltage", S.couplesTo("inductive") === "I" && S.couplesTo("mixed") === "I" && S.couplesTo("capacitive") === "V" && S.couplesTo(null) === "V");
+// The elements a drawing explains, and their plain-language cards
+const keys = t => S.parts(t).map(p => p.key);
+yes("xmon: elements in signal order, every one stated", keys(xmon).join(" ") === "qubit drive junction shunt ground dipole qcoupling resonator fcoupling port"
+  && S.parts(xmon).every(p => p.stated));
+yes("a fixed-frequency qubit gets no flux element", !keys(xmon).includes("flux"));
+yes("a tunable qubit with no flux_bias gets an unstated flux element", S.parts(bare).find(p => p.key === "flux").stated === false);
+yes("fluxonium has a superinductance element", keys(flx).includes("superL"));
+yes("unstated parts follow the topology", ["junction", "shunt", "qcoupling", "fcoupling", "port", "drive", "resonator"].every(k => S.parts(bare).find(p => p.key === k).stated === false));
+yes("every missing item of completeness maps to a drawn element", [bare, cav, fq, S.topology({ type: "resonator_lumped" })].every(t =>
+  S.completeness(t).missing.every(m => keys(t).includes(S.MISSING_PART[m]))));
+yes("stored values sit on their element", S.parts(xmon).find(p => p.key === "qcoupling").values.includes("g_qr_MHz")
+  && S.parts(xmon).find(p => p.key === "resonator").values.includes("kappa_MHz") && S.parts(res).find(p => p.key === "resonator").values.includes("f_res_GHz"));
+yes("resonator-only device: resonator, coupling, port", keys(res).join(" ") === "resonator coupling port");
+const allCards = [xmon, bare, squid, flx, cav, fq, res].flatMap(t => S.parts(t).map(p => [p.key, S.partInfo(p.key, t)]));
+yes("every element has a name, a what and a coherence sentence", allCards.every(([, c]) => c && c.name && c.what && c.why));
+yes("card text has no em dashes or semicolons", allCards.every(([, c]) => !/[—;]/.test(c.what + c.why + c.name)));
+yes("the readout card names the Purcell effect", /Purcell/.test(S.partInfo("resonator", xmon).why));
+yes("a SQUID card talks about flux noise", /flux noise/i.test(S.partInfo("junction", squid).why));
 process.exit(fails ? 1 : 0);

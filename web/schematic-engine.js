@@ -115,7 +115,118 @@
   // Which envelope a coupling element rides on: a capacitor the voltage, a coil (mutual inductance) the current.
   const couplesTo = couplingKind => (couplingKind === "inductive" || couplingKind === "mixed" ? "I" : "V");
 
-  const api = { topology, completeness, qubitCore, envelope, envelopeAt, envelopeEnds, couplesTo, QUBIT_TYPES, RESONATOR_TYPES };
+  // The elements a schematic draws, each a hover target, in signal order: key, whether the record states it, and the
+  // stored quantities that belong to it (parameter-sheet columns, quantity_unit). The drawing groups each element's
+  // strokes under its key, and the explain card reads its text from partInfo.
+  const QUBIT_VALUES = {
+    qubit: ["f01_GHz", "anharmonicity_MHz", "T1_us", "T2R_us", "T2E_us"],
+    junction: ["EJ_GHz", "EJ_EC_x"], shunt: ["EC_MHz", "C_sigma_fF"], superL: ["EL_GHz"],
+    qcoupling: ["g_qr_MHz", "chi_MHz", "two_chi_MHz"], resonator: ["f_readout_GHz", "kappa_MHz", "T1_purcell_us"],
+    fcoupling: ["kappa_ext_MHz"], filter: ["T1_purcell_us"],
+  };
+  const RES_VALUES = { resonator: ["f_res_GHz", "Qi_SP_x", "Q_x"], coupling: ["Qc_x"] };
+  function parts(t) {
+    if (!t) return [];
+    const P = (key, stated, values = []) => ({ key, stated: !!stated, values });
+    if (t.kind === "resonator")
+      return [P("resonator", t.resonator.stated, RES_VALUES.resonator), P("coupling", t.coupling.stated, RES_VALUES.coupling), P("port", t.port.stated)];
+    const V = QUBIT_VALUES, ro = t.readout;
+    return [
+      P("qubit", t.recorded, V.qubit),
+      P("drive", t.drive.stated),
+      ...(t.flux.kind === "none" ? [] : [P("flux", t.flux.stated)]),
+      P("junction", t.core.element.stated, V.junction),
+      P("shunt", t.core.shunt.stated, V.shunt),
+      ...(t.core.superL ? [P("superL", t.core.superL.stated, V.superL)] : []),
+      P("ground", t.core.groundStated),
+      ...(t.core.dipole ? [P("dipole", t.core.groundStated)] : []),
+      P("qcoupling", ro.qubitCoupling.stated, V.qcoupling),
+      P("resonator", ro.resonator.stated, V.resonator),
+      P("fcoupling", ro.feedCoupling.stated, V.fcoupling),
+      ...(ro.filter && ro.filter.kind !== "feedline_filter" ? [P("filter", true, V.filter)] : []),
+      P("port", ro.port.stated),
+    ];
+  }
+  // Which drawn element each item of completeness() belongs to, so an unstated item fades the right element.
+  const MISSING_PART = { "junctions": "junction", "shunt capacitor": "shunt", "readout element": "resonator", "qubit-readout coupling": "qcoupling",
+    "readout coupling to the line": "fcoupling", "measurement port": "port", "drive line": "drive", "flux bias": "flux",
+    "resonator kind": "resonator", "coupling": "coupling", "port": "port" };
+
+  // Plain-language text of each element for its explain card: its name, what it is and does (one sentence), and how it
+  // affects coherence (one sentence). Physics in the usual textbook terms (Koch et al. 2007 for the transmon and the
+  // Purcell effect, Manucharyan et al. 2009 for fluxonium, Krantz et al. 2019 for readout and lines).
+  function partInfo(key, t) {
+    const q = t && t.kind === "qubit", el = q ? t.core.element.kind : null;
+    switch (key) {
+      case "qubit": return { name: t.type === "fluxonium" ? "Fluxonium qubit" : t.type === "flux_qubit" ? "Flux qubit" : t.type === "gatemon" ? "Gatemon qubit" : "Transmon qubit",
+        what: "A superconducting circuit whose two lowest energy levels store one bit of quantum information.",
+        why: "Its T1 and T2 are set by every loss channel drawn here together, so the weakest one limits the qubit." };
+      case "junction":
+        if (el === "squid") return { name: "SQUID (two junctions in a loop)",
+          what: "Two Josephson junctions in a loop act as one junction whose strength the magnetic flux through the loop tunes, so the qubit frequency can be changed.",
+          why: "Flux noise in the loop jitters the frequency and dephases the qubit, least at the sweet spot where the frequency does not change with flux." };
+        if (el === "loop") return { name: "Junction loop",
+          what: "Three or more junctions in a superconducting loop, where the flux through the loop sets which way a persistent current circulates.",
+          why: "Away from its symmetry point the qubit is sensitive to flux noise, which dephases it, and defects in the junctions add energy loss." };
+        if (el === "nanowire") return { name: "Gate-tuned nanowire junction",
+          what: "A semiconductor nanowire between superconducting leads acts as a junction whose strength a gate voltage tunes.",
+          why: "Charge noise on the gate shifts the junction and dephases the qubit, and loss in the semiconductor limits T1." };
+        return { name: "Josephson junction",
+          what: "Two superconductors separated by a thin oxide barrier act as a nonlinear inductor, which spaces the energy levels unevenly so two of them can be the qubit.",
+          why: "Defects in the oxide barrier (two-level systems) and quasiparticles tunnelling through it absorb the qubit's energy and shorten T1." };
+      case "shunt": return { name: "Shunt capacitor CΣ",
+        what: "The large capacitor across the junction sets the charging energy EC and makes the qubit insensitive to stray charge.",
+        why: "Most of the qubit's electric field lives in this capacitor, so lossy oxides on its surfaces and the substrate under it (dielectric loss) often set T1." };
+      case "superL": return { name: "Superinductance",
+        what: "A very large inductance, usually a long chain of junctions, in parallel with the small junction, which gives fluxonium its low transition frequency.",
+        why: "At a low frequency the same dielectric loss removes energy more slowly, which is why fluxonium T1 can reach milliseconds, while phase slips in the array can still limit it." };
+      case "ground": return t.core.ground === "floating"
+        ? { name: "Second island", what: "The qubit floats, with two islands and neither tied to ground, and the second island reaches ground only through its stray capacitance.",
+          why: "Where the qubit's field meets the ground plane and the substrate it picks up surface and substrate loss." }
+        : t.core.ground === "grounded"
+          ? { name: "Ground connection", what: "One side of the junction is tied to the ground plane, so the qubit has a single island.",
+            why: "Where the qubit's field meets the ground plane and the substrate it picks up surface and substrate loss." }
+          : { name: "Grounded or floating", what: "A qubit is either grounded on one side or floating with two islands, and the record does not say which.",
+            why: "Where the qubit's field meets the ground plane and the substrate it picks up surface and substrate loss." };
+      case "dipole": return { name: "Charge dipole",
+        what: "The axis along which the qubit's charge oscillates, and every capacitive line reaches the qubit through it.",
+        why: "Every line that couples to this dipole is also a path by which the qubit's energy can leave." };
+      case "flux": {
+        const k = q ? t.flux.kind : null;
+        return { name: "Flux bias",
+          what: k === "global_coil" ? "A coil outside the chip applies a magnetic field that sets the flux through the loop and so the qubit frequency."
+            : k === "on_chip_line" || k === "line_and_coil" ? "A current in this on-chip line threads magnetic flux through the loop to tune the qubit frequency."
+              : "Something sets the flux through the loop, and the record does not say whether it is an on-chip line or a coil.",
+          why: "Noise in the bias current dephases a tunable qubit, and an on-chip line's mutual inductance also lets the qubit decay into it." };
+      }
+      case "drive": return { name: "Drive line",
+        what: "Microwave pulses arrive through this line to rotate the qubit state.",
+        why: "The drive line is also a way out, so a weaker coupling means less decay into it but needs stronger pulses." };
+      case "qcoupling": return { name: "Qubit to readout coupling",
+        what: "Couples the qubit to its readout resonator with strength g, so the resonator frequency shifts with the qubit state (the dispersive shift χ).",
+        why: "A stronger coupling reads the qubit faster but lets more of its energy leak out through the resonator (Purcell decay)." };
+      case "resonator": return q
+        ? { name: "Readout resonator", what: "A resonator whose frequency depends on the qubit state, so a tone sent through it reads the qubit without driving it.",
+          why: "The readout resonator lets the qubit leak photons into the line, which limits T1 (the Purcell effect), and stray photons left in it dephase the qubit." }
+        : { name: "Resonator", what: "A superconducting resonator measured on its own, a standard way to study the loss of a material or process.",
+          why: "Its internal quality factor Qi measures the same surface and dielectric loss that limits qubit T1." };
+      case "fcoupling": return { name: "Resonator to line coupling",
+        what: "Couples the readout resonator to the measurement line, which sets how fast photons leave it (its linewidth κ).",
+        why: "A larger κ empties the resonator faster for quick readout but also speeds the qubit's Purcell decay." };
+      case "coupling": return { name: "Coupling to the line",
+        what: "Couples the resonator to the measurement line and sets its coupling quality factor Qc.",
+        why: "The internal loss Qi is measured most accurately when Qc is not far from Qi." };
+      case "filter": return { name: "Purcell filter",
+        what: "A filter between the readout resonator and the line that passes the readout tone and blocks the qubit frequency.",
+        why: "By blocking the qubit frequency it lets a fast readout coexist with a long T1." };
+      case "port": return { name: q && t.readout.port.kind === "hanger" || !q && t.port.kind === "hanger" ? "Feedline and ports" : "Measurement port",
+        what: "Where the readout signal enters and leaves the chip, through cables to the amplifiers.",
+        why: "Thermal photons arriving from warmer stages along this line dephase the qubit, which is why the lines are attenuated and filtered." };
+      default: return null;
+    }
+  }
+
+  const api = { topology, completeness, qubitCore, parts, partInfo, MISSING_PART, envelope, envelopeAt, envelopeEnds, couplesTo, QUBIT_TYPES, RESONATOR_TYPES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QVSchematic = api;
 })(typeof window !== "undefined" ? window : globalThis);

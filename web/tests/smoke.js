@@ -52,6 +52,12 @@ const routes = ["#/", "#/citations", "#/citations?focus=place2020new&color=year"
     if (failed) errors.push(`${r}: ${failed}`);
     console.log(`ok ${r}`);
   }
+  // Device-card spectrum: an2025zz has two fixed and two SQUID transmons and two fluxonium couplers with stored EJ, EC (EL).
+  await page.goto(base + "#/paper/an2025zz");
+  await page.waitForSelector(".spec-fig svg");
+  const spec = await page.evaluate(() => ({ n: document.querySelectorAll(".spec-fig").length, label: /model from stored EJ, EC/.test(document.querySelector(".spec-fig").innerText) }));
+  if (spec.n !== 4 || !spec.label) errors.push(`spectrum on an2025zz: ${JSON.stringify(spec)}`);
+  else console.log("ok spectrum against flux on the an2025zz device cards");
   // The compare tray: a pin on a paper page shows the tray button, and the Compare page draws the pinned device.
   await page.goto(base + "#/compare?pins=");
   await page.evaluate(() => { QV.tray = []; saveTray(); });

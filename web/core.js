@@ -26,12 +26,18 @@ function h(tag, attrs, ...kids) {
   return node;
 }
 
+// A number as text with at most digits + 2 significant figures (trailing zeros dropped), in scientific form outside
+// 1e-3 to 1e5. Both forms give the same precision, so fmt(v, 1) is three significant figures, "3.16e5" or "316".
 function fmt(v, digits = 3) {
   if (v === "" || v == null) return "";
   const x = Number(v);
   if (!Number.isFinite(x)) return String(v);
-  if (x !== 0 && (Math.abs(x) >= 1e5 || Math.abs(x) < 1e-3)) return x.toExponential(digits - 1).replace("e+", "e");
-  return String(+x.toPrecision(digits + 2));
+  const r = +x.toPrecision(digits + 2);   // rounded first, so 99999 at three figures reads 1e5 and not 100000
+  if (r !== 0 && (Math.abs(r) >= 1e5 || Math.abs(r) < 1e-3)) {
+    const [m, e] = x.toExponential(digits + 1).split("e");
+    return `${+m}e${e.replace("+", "")}`;
+  }
+  return String(r);
 }
 
 function download(name, text, type = "text/csv") {

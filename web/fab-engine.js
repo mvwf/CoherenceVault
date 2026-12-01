@@ -133,10 +133,19 @@
   // A stated critical current density (A/cm^2) as a resistance-area product (Ohm um^2) through Ambegaokar-Baratoff:
   // RA = (Ic Rn) / Jc, with Ic Rn = pi Delta / 2e. A model conversion, labelled as such wherever it is shown.
   const raFromJc = (JcAcm2, TcK = 1.2) => icRnProduct_uV(TcK) * 1e-6 / (JcAcm2 * 1e-8);
+  // RA (Ohm um^2) of a stored RA or Jc measurement, from its SI value so that the stored unit does not matter: RA in
+  // Ohm m^2 (x 1e12), Jc in A/m^2 (x 1e-4 to A/cm^2, so 1 uA/um^2 = 1e6 A/m^2 = 100 A/cm^2). Null for anything else.
+  function raFromMeasurement(m, TcK = 1.2) {
+    const si = Number(m.value_si);
+    if (!(si > 0)) return null;
+    if (m.quantity === "RA") return si * 1e12;
+    if (m.quantity === "Jc") return raFromJc(si * 1e-4, TcK);
+    return null;
+  }
 
   const api = { e, hPl, hbar, kB, Phi0, gapFromTc, gap_ueV, icFromRn, ejGHzFromIc, ejGHzFromRn, rnFromEjGHz, ecGHzFromC, cFromEcGHz,
     icRnProduct_uV, rnFromRA, freqSpreadFromRnSpread, freqShiftFromRnChange, shadowShift, dolanOverlap, manhattan, lineOfSight,
-    raFromDose, doseFromRA, doseMbarMin, parseOxidation, raFromJc, MBAR_PER_TORR: MBAR.torr };
+    raFromDose, doseFromRA, doseMbarMin, parseOxidation, raFromJc, raFromMeasurement, MBAR_PER_TORR: MBAR.torr };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QVFab = api;
 })(typeof window !== "undefined" ? window : globalThis);

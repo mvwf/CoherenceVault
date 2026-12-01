@@ -339,7 +339,7 @@ route("paper", (main, [key]) => {
     h("h2", {}, "Headline values"),
     // Q = ω · (energy stored) / (power lost) (Pozar, Microwave Engineering, 4th ed., Sec. 6.1), so the stored energy
     // decays as exp(-ω t / Q), its 1/e time is τ = Q/ω, and the number of cycles in it is f τ = Q/2π.
-    learnLead("The coherence table. T1 is how long a qubit keeps its energy, T2 how long it keeps its phase, and Q is how many oscillations a resonator rings before its energy fades (about Q/2π of them). Larger is better."),
+    learnLead("The coherence table. T1 is how long a qubit keeps its energy, T2 how long it keeps its phase, and Q sets how long a resonator rings: its energy fades to 1/e in about Q/2π oscillations. Larger is better."),
     meas.length ? table(meas, [
       ["device_id", "Device"], ["quantity", "Quantity"],
       ["value_si", "Value", r => valueText(r)],
@@ -472,9 +472,13 @@ function paperSummary(key, rec, s) {
     const best = lower ? Math.min(...vs) : Math.max(...vs);
     // Plain words for the quantity, the statistic behind the "highest" value, and units on the median.
     const NAME = { T1: "T1 (energy relaxation)", T2E: "echo T2", T2R: "Ramsey T2", Q: "qubit Q", Qi_SP: "single-photon internal Q", tan_delta: "loss tangent" };
-    const src = [...pts.filter(p => p.quantity === q), ...meas.filter(m => m.quantity === q)].find(r => QVCompare.toDisplay(q, Number(r.value_si)) === best);
+    // Of the rows at the best value, one with a qualifier first (a table point can repeat a value stated as a bound).
+    const atBest = [...pts.filter(p => p.quantity === q), ...meas.filter(m => m.quantity === q)].filter(r => QVCompare.toDisplay(q, Number(r.value_si)) === best);
+    const src = atBest.find(r => [">", "<"].includes(r.qualifier)) || atBest.find(r => r.qualifier === "~") || atBest[0];
     const how = src?.statistic && !["single", "reported"].includes(src.statistic) ? ` (${words(src.statistic)})` : src?.kind === "per_device" ? " (one qubit in a table)" : "";
-    return h("div.glance-stat", {}, h("b", {}, `${fmt(best, 1)}${unit ? " " + unit : ""}`),
+    // Keep the stored qualifier, so a lower bound (">") or an upper bound ("<") does not read as a measured value.
+    const qual = { ">": "> ", "<": "< ", "~": "~ " }[src?.qualifier] || "";
+    return h("div.glance-stat", {}, h("b", {}, `${qual}${fmt(best, 1)}${unit ? " " + unit : ""}`),
       h("span", {}, `${lower ? "lowest" : "highest"} ${NAME[q] || q}${how}`),
       perQubit.length >= 3 ? h("small.muted", { title: "Median of the stored per-device values, computed here" }, `median ${fmt(QVCompare.median(perQubit), 1)}${unit ? " " + unit : ""} over ${perQubit.length} qubits or resonators`) : null);
   };

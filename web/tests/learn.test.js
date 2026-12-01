@@ -50,6 +50,9 @@ near("Tphi from T1 and T2", t.value, 200);
 near("the marked choice is the right Tphi", t.choices[t.answer], 200);
 near("T2 as a fraction of 2T1", t.ratio, 0.5);
 yes("no Tphi question at the 2T1 limit", L.tphiQuestion({ T1_us: 100, T2_us: 200 }, L.rng(5)) === null);
+// Physics audit 2026-12-01: wang2021transmon Ta-2-Q3 (T1 102.7 us shown as 103, T2E 205 us) sits at 99.5 % of 2T1,
+// where Tphi swings from 1.05e5 to 4.22e4 us with the last digit, so it gives no question. 95 % of 2T1 still does.
+yes("no Tphi question above 95 % of 2T1", L.tphiQuestion({ T1_us: 103, T2_us: 205 }, L.rng(5)) === null && L.tphiQuestion({ T1_us: 100, T2_us: 190 }, L.rng(5)) !== null);
 // Loss bound: Qi = 1e6 gives F tan delta <= 1e-6.
 const lq = L.lossQuestion({ Qi: 1e6 }, L.rng(9));
 near("loss tangent bound is 1/Qi", lq.choices[lq.answer], 1e-6);

@@ -134,12 +134,13 @@ function qzPools() {
   });
   // Pure dephasing: qubit rows with T1 and an echo (or else Ramsey) T2 below 2 T1.
   pools.tphi = qubitRows().filter(r => +r.T1_us > 0 && (+r.T2E_us > 0 || +r.T2R_us > 0)).map(r => R => {
-    const echo = +r.T2E_us > 0, t2 = echo ? +r.T2E_us : +r.T2R_us, name = echo ? "T2E (echo)" : "T2* (Ramsey)";
-    const q = L.tphiQuestion({ T1_us: +r.T1_us, T2_us: t2 }, R);
+    // The answer is computed from T1 and T2 rounded as the prompt shows them (three significant figures).
+    const echo = +r.T2E_us > 0, t2 = +(echo ? +r.T2E_us : +r.T2R_us).toPrecision(3), t1 = +(+r.T1_us).toPrecision(3), name = echo ? "T2E (echo)" : "T2* (Ramsey)";
+    const q = L.tphiQuestion({ T1_us: t1, T2_us: t2 }, R);
     return q && { ...q, key: r.citekey, where: r.sources,
-      prompt: `${cap(words(r.type))} ${r.label || r.device_id} in ${sourceLabelShort(r.citekey)} has T1 = ${phN(+r.T1_us, 3)} µs and ${name} = ${phN(t2, 3)} µs. What is its pure-dephasing time Tφ?`,
+      prompt: `${cap(words(r.type))} ${r.label || r.device_id} in ${sourceLabelShort(r.citekey)} has T1 = ${phN(t1, 3)} µs and ${name} = ${phN(t2, 3)} µs. What is its pure-dephasing time Tφ?`,
       show: v => `${phN(v, 3)} µs`,
-      explain: () => `1/T2 = 1/(2T1) + 1/Tφ, so 1/Tφ = 1/${phN(t2, 3)} − 1/${phN(2 * +r.T1_us, 3)} µs⁻¹ and Tφ = ${phN(q.value, 3)} µs. ` +
+      explain: () => `1/T2 = 1/(2T1) + 1/Tφ, so 1/Tφ = 1/${phN(t2, 3)} − 1/${phN(2 * t1, 4)} µs⁻¹ and Tφ = ${phN(q.value, 3)} µs. ` +
         `T2 is ${Math.round(q.ratio * 100)} % of its 2T1 limit, so ${q.ratio > 0.8 ? "energy decay sets most of T2 and extra dephasing is small" : q.ratio > 0.4 ? "energy decay and pure dephasing both matter" : "pure dephasing (flux or charge noise, photons in the readout resonator) limits T2, not energy decay"}. ` +
         "A common slip is dropping the factor 2 on T1." };
   });

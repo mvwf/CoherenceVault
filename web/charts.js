@@ -191,7 +191,9 @@ function pointClick(el, key) {
 }
 
 // plot({layers, xlabel, ylabel, logx, logy, height, legend, xticks, ...})
-//   layer: {type: "dots" | "line", points: [{x, y, err?, tip?, onclick?, sel?, link?}], color, label, dash, hollow, r}
+//   layer: {type: "dots" | "line" | "band", points: [{x, y, err?, tip?, onclick?, sel?, link?}], color, label, dash, hollow, r}
+//     A band is a shaded rectangle spanning the x and y extent of its points (for example a stated range), opacity
+//     `opacity` (default 0.2), drawn at least 2 px tall so a single value still shows.
 //   xticks: optional [[x, text], ...] for a categorical axis.
 //   Interaction, all optional:
 //     zoom      (default true when a layer has dots) drag a box in zoom mode to zoom in, double-click or Reset to zoom out
@@ -208,7 +210,7 @@ function plot(opts) {
   const layers = opts.layers.map(l => ({ ...l, points: l.points.filter(p => Number.isFinite(p.x) && Number.isFinite(p.y) && (!logx || p.x > 0) && (!logy || p.y > 0)) }));
   const all = layers.flatMap(l => l.points);
   if (!all.length) { box.append(h("p.muted", {}, "No points to plot.")); return box; }
-  const hasDots = layers.some(l => l.type !== "line" && l.points.length);
+  const hasDots = layers.some(l => l.type !== "line" && l.type !== "band" && l.points.length);
   const zoomable = opts.zoom ?? (hasDots && !xticks);
   // On a phone the chart is drawn in a narrower coordinate box, so its text is not shrunk to a few pixels.
   const narrow = typeof innerWidth === "number" && innerWidth < 640;
@@ -278,6 +280,12 @@ function plot(opts) {
       plotArea.append(g);
       if (st.hidden.has(li)) return;
       const color = l.color || "var(--series-1)";
+      if (l.type === "band") {
+        if (!l.points.length) return;
+        const bx = l.points.map(p => X(p.x)), by = l.points.map(p => Y(p.y)), y0b = Math.min(...by), hb = Math.max(...by) - y0b;
+        g.append(svgEl("rect", { x: Math.min(...bx), y: hb < 2 ? y0b - 1 : y0b, width: Math.max(...bx) - Math.min(...bx), height: Math.max(hb, 2), fill: color, class: "band", style: `opacity:${l.opacity ?? 0.2}` }));
+        return;
+      }
       if (l.type === "line") {
         const d = l.points.map((p, i) => `${i ? "L" : "M"}${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join("");
         g.append(svgEl("path", { d, class: "line", stroke: color, "stroke-dasharray": l.dash || null, style: l.width || l.opacity ? `stroke-width:${l.width || 2};opacity:${l.opacity ?? 1}` : null }));
@@ -365,9 +373,10 @@ function plot(opts) {
   const named = layers.map((l, i) => ({ l, i })).filter(({ l }) => l.label);
   if (legend && named.length > 1)
     box.append(h("div.legend", {}, named.map(({ l, i }) => {
-      const toggles = l.type !== "line";
+      const toggles = l.type !== "line" && l.type !== "band";
       const el = h(toggles ? "button.legend-item" : "span.legend-item", toggles ? { type: "button", title: "Click to hide or show. Hover to highlight.", "aria-pressed": "true" } : {},
-        l.type === "line" ? h(`i.swatch-line${l.dash ? ".dashed" : ""}`, { style: `border-color:${l.color}` }) : h(`i${l.hollow ? ".hollow" : ""}`, { style: l.hollow ? `border-color:${l.color}` : `background:${l.color}` }),
+        l.type === "line" ? h(`i.swatch-line${l.dash ? ".dashed" : ""}`, { style: `border-color:${l.color}` }) :
+          l.type === "band" ? h("i.swatch-band", { style: `background:${l.color};opacity:${Math.min(1, 2 * (l.opacity ?? 0.2))}` }) : h(`i${l.hollow ? ".hollow" : ""}`, { style: l.hollow ? `border-color:${l.color}` : `background:${l.color}` }),
         l.label);
       el.addEventListener("mouseenter", () => { box.classList.add("dim-layers"); box.querySelector(`g.layer[data-layer="${i}"]`)?.classList.add("layer-hl"); });
       el.addEventListener("mouseleave", () => { box.classList.remove("dim-layers"); box.querySelectorAll("g.layer-hl").forEach(g => g.classList.remove("layer-hl")); });

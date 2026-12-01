@@ -34,6 +34,8 @@ jobs:
         run: for f in web/*.js; do node --check "$f"; done
       - name: Qubit levels solver agrees with scqubits
         run: node web/tests/levels.test.js
+      - name: Device-card spectrum against flux
+        run: node web/tests/spectrum.test.js
       - name: Fab Lab physics against CODATA values
         run: node web/tests/fab.test.js
       - name: Fab Lab 3D chip model

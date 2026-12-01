@@ -311,6 +311,7 @@ tbody tr:hover td { background: color-mix(in srgb, var(--panel) 60%, transparent
 .legend i.hollow { border: 2px solid var(--muted); background: transparent; }
 .legend i.swatch-line { width: 18px; height: 0; border-radius: 0; border-top: 2px solid; vertical-align: 3px; }
 .legend i.swatch-line.dashed { border-top-style: dashed; }
+.legend i.swatch-band { width: 18px; height: 10px; border-radius: 2px; }
 .tooltip { position: absolute; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 9px; padding: 7px 10px; font-size: 12px; line-height: 1.45; pointer-events: none; max-width: 270px; box-shadow: var(--shadow); transform: translateY(-100%); z-index: 3; }
 
 /* ---------------------------------------------------------------- paper page and figures */
@@ -1178,3 +1179,13 @@ svg.schematic .sl.dip { fill: #e0a72e; font-size: 11px; }
 .page-feedback p { margin: 0; }
 .page-feedback .chip { cursor: pointer; margin: 0; }
 .page-feedback .pf-q { color: var(--text); }
+
+/* Spectrum against flux on a device card (spectrum.js). In Learn mode the curve waits, blurred, for a prediction. */
+.spec-fig { margin: 4px 0 10px; padding: 10px 12px; max-width: 620px; }
+.spec-fig figcaption { margin-bottom: 4px; }
+.spec-pick { margin: 4px 0; }
+.spec-readout { margin: 4px 0; font-variant-numeric: tabular-nums; }
+.spec-warn { color: var(--rx-rose, #c0392b); }
+.spec-notes { margin: 4px 0; padding-left: 18px; }
+.spec-predict .chips { margin: 2px 0 4px; }
+html[data-cv-mode="learn"] .spec-fig.spec-await .spec-plot svg { filter: blur(5px); opacity: .45; }

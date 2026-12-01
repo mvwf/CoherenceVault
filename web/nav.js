@@ -67,7 +67,9 @@ function buildToc() {
   const main = document.getElementById("main");
   if (!main) return;
   main.querySelector(":scope > nav.toc")?.remove();
-  const heads = [...main.querySelectorAll("h2")].filter(hd => !hd.closest(".tooltip, .selbar, details:not([open]), [hidden], .sr-section"));
+  // Headings of the other site mode (mode.js) are hidden, so they are left out of the bar too.
+  const offMode = window.CV?.mode?.() === "learn" ? ".cv-research" : ".cv-learn";
+  const heads = [...main.querySelectorAll("h2")].filter(hd => !hd.closest(`.tooltip, .selbar, details:not([open]), [hidden], .sr-section, ${offMode}`));
   if (heads.length < TOC_MIN) return;
   const used = new Set();
   heads.forEach(hd => {
@@ -151,4 +153,6 @@ window.buildToc = buildToc;
   const setTop = () => document.documentElement.style.setProperty("--top-h", `${document.querySelector(".top")?.offsetHeight || 56}px`);
   setTop();
   window.addEventListener("resize", setTop);
+  // Switching between Learn and Research shows or hides headings, so the bar is rebuilt.
+  window.CV?.onMode?.(() => run());
 })();

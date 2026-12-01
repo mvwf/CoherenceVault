@@ -92,6 +92,7 @@ route("home", main => {
           statTile(n, "papers"), statTile(nm, "headline values"), statTile(np, "table and curve points"), statTile(QV.tasks.length, "open curation tasks"))),
       h("div.hero-chart.panel", {}, h("div.panel-head", {}, h("h2", {}, "Best qubit T1 in each paper"), h("a", { href: "#/explore?quantity=T1" }, "Explore all T1")), bestT1Chart(),
         h("p.small.muted", {}, "Coloured by base metal."))),
+    startHere(),
     ...((QV.citations || []).length && typeof citeMiniGraph === "function" ? [h("section.cite-home.panel", {},
       h("div", {},
         h("h2", {}, "How the papers connect"),
@@ -134,6 +135,19 @@ route("home", main => {
         h("div", {}, h("dt", {}, "Location"), h("dd", {}, "The table, figure or section in that version")),
         h("div", {}, h("dt", {}, "Verified"), h("dd", {}, `Whether a person has checked it. Today ${verified} of ${n} papers are.`)))));
 });
+
+// Learn mode (mode.js): three ways in for students, hidden in Research mode.
+function startHere() {
+  const tour = typeof TOURS !== "undefined" ? TOURS.find(t => t.id === "junction") : null;
+  return h("section.start-here.cv-learn", { "aria-labelledby": "start-here-title" },
+    h("h2.start-title", { id: "start-here-title" }, "Start here"),
+    h("p", {}, "New to superconducting qubits? Pick one of these. Each uses the real devices and papers in Coherence Vault."),
+    h("div.start-grid", {},
+      card("chip", "Make a chip in the Fab Lab", "Follow a real paper's process step by step, build a Josephson junction, and see how its resistance sets the qubit frequency.", "#/fablab"),
+      card("wave", "Watch coherence improve", "Guess when each record fell, then see the papers that moved it and what they changed.", "#/timeline"),
+      card("bulb", tour ? `Guided tour. ${tour.title}` : "Take a guided tour", tour ? `${tour.blurb} ${tour.steps.length} short steps through real pages.` : "Short walks through real pages, each pointing at what to look at.",
+        tour ? `#/tour/${tour.id}` : "#/tour/junction")));
+}
 
 function statTile(v, label) { return h("div", {}, h("b", {}, v), h("span", {}, label)); }
 
@@ -315,13 +329,17 @@ route("paper", (main, [key]) => {
       h("button.secondary", { onclick: async () => toast((await copyText(bib?.text || "")) ? "BibTeX copied" : "Copy failed, the entry is at the bottom of the page") }, "Copy BibTeX")),
     ...(typeof citeSection === "function" ? citeSection(key) : []),
     h("h2", {}, "Devices"),
+    learnLead("Each row is one device the paper measured, with the kind of circuit, the metal film, the substrate it sits on, its junction and how many were made."),
     table((rec.devices || []).map(d => ({ ...d, freq: d.freq_GHz_min != null ? `${d.freq_GHz_min}${d.freq_GHz_max !== d.freq_GHz_min ? "–" + d.freq_GHz_max : ""}` : "" })), [
       ["id", "ID"], ["type", "Type"], ["base_metal", "Base metal"], ["substrate", "Substrate"], ["junction_stack", "Junction"],
       ["freq", "Frequency (GHz)"], ["n_devices", "Devices"], ["notes", "Notes", d => h("small", {}, d.notes || "")], ["", "", d => pinButton(key, d.id)]]),
-    ...designSection(key, rec, s),
-    ...setupSection(key, rec, s),
-    ...paramSections(key),
+    ...withLead(designSection(key, rec, s), "The schematic draws each device as a circuit. A cross is a Josephson junction, the part that makes a qubit, and two plates are a capacitor. Dashed parts are ones the paper does not state."),
+    ...withLead(setupSection(key, rec, s), "The wiring diagram follows each line from room temperature down to the chip at the coldest plate of the fridge. Attenuators quiet the signal going in, and amplifiers boost the faint signal coming back."),
+    ...withLead(paramSections(key), "Each qubit or resonator in one row, with its frequencies, couplings and lifetimes as the paper states them.", "Circuit parameters"),
     h("h2", {}, "Headline values"),
+    // Q = ω · (energy stored) / (power lost) (Pozar, Microwave Engineering, 4th ed., Sec. 6.1), so the stored energy
+    // decays as exp(-ω t / Q), its 1/e time is τ = Q/ω, and the number of cycles in it is f τ = Q/2π.
+    learnLead("The coherence table. T1 is how long a qubit keeps its energy, T2 how long it keeps its phase, and Q is how many oscillations a resonator rings before its energy fades (about Q/2π of them). Larger is better."),
     meas.length ? table(meas, [
       ["device_id", "Device"], ["quantity", "Quantity"],
       ["value_si", "Value", r => valueText(r)],
@@ -334,7 +352,8 @@ route("paper", (main, [key]) => {
   const series = rec.series || [];
   if (series.length) {
     main.append(h("div.section-head", {}, h("h2", {}, "Figures and tables"),
-      h("p.muted", {}, "Replotted from the numbers Coherence Vault holds, not copied from the paper. Each card says where the numbers are, so you can compare with the original.")));
+      h("p.muted", {}, "Replotted from the numbers Coherence Vault holds, not copied from the paper. Each card says where the numbers are, so you can compare with the original.")),
+      learnLead("Each card redraws one table or curve, so you see the spread across devices and conditions, not only the best value."));
     main.append(h("div.fig-grid", {}, series.map(sr => figureCard(key, sr))));
   }
   if ((rec.pending_figures || []).length)
@@ -344,6 +363,18 @@ route("paper", (main, [key]) => {
     h("details", {}, h("summary", {}, "The record as stored (YAML)"), h("pre.code", {}, QV.recordText(key))),
     h("details", {}, h("summary", {}, "BibTeX"), h("pre.code", {}, bib?.text || "")));
 });
+
+// Learn mode (mode.js): a one-line plain-language lead under a section heading, hidden in Research mode.
+function learnLead(text) { return h("p.learn-lead.cv-learn", {}, text); }
+// Put a lead right after a section's heading block (the first element, or the h2 with the given text), so it folds
+// with its section.
+function withLead(parts, text, heading) {
+  // Only above a section that has something to read: an empty card list or "not recorded yet" gets no lead.
+  if (!text || !parts.length || (!heading && !parts[1]?.childElementCount)) return parts;
+  const i = heading ? parts.findIndex(el => el?.tagName === "H2" && el.textContent === heading) : 0;
+  if (i < 0) return parts;
+  return [...parts.slice(0, i + 1), learnLead(text), ...parts.slice(i + 1)];
+}
 
 // The exact version a number was read from: an arXiv version, or the published version through its DOI.
 function paperURL(s, version) {

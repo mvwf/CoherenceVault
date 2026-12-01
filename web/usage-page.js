@@ -37,6 +37,7 @@ route("privacy", main => {
       { k: "Predict-first questions", e: "“physics, loss: picked choice 2, right”", c: "Which choice, and whether it was right or skipped." },
       { k: "Was this page useful?", e: "“paper: useful yes”, “analyze: a script error”", c: "Yes or No for the page, and that a page hit an error (never the message). A comment goes to GitHub or email only if you choose to write one." },
       { k: "End of a visit", e: "“left after 6 minutes, 4 pages”", c: "Active minutes and the number of pages seen, nothing else." },
+      { k: "Site mode", e: "“paper opened, in Learn mode”", c: "With every count above, one word, Learn or Research, for the mode the page was in. It tells us how students and researchers use the site, nothing about who you are." },
     ], [["k", "Kind"], ["e", "Example"], ["c", "What it contains"]]),
     h("p", {}, "Records from one visit are not linked to each other or to you: there is no identifier to link them with, and every date is kept to the day."),
     h("h2", {}, "Why"),

@@ -126,6 +126,7 @@ resources:
 measurements:
 - device: D2
   quantity: tan_delta
+  basis: mode
   value: 1.25e-6
   unit: '1'
   statistic: reported
@@ -136,6 +137,7 @@ measurements:
     tanh thermal factor and subtracting the power-independent loss. Not a bare material loss tangent.
 - device: D2
   quantity: tan_delta
+  basis: mode
   value: 4.66e-7
   unit: '1'
   uncertainty: 0.49e-7
@@ -147,6 +149,7 @@ measurements:
     10 mK the loss has not plateaued, so this is not xi0; the authors note the one-photon loss is about half of xi0.
 - device: D1
   quantity: tan_delta
+  basis: mode
   value: 3.96e-7
   unit: '1'
   uncertainty: 0.57e-7
@@ -237,6 +240,7 @@ series:
   device: D1
   kind: per_device
   quantity: tan_delta
+  basis: mode
   unit: '1'
   statistic: time_avg
   columns: [label, value, err]
@@ -254,6 +258,7 @@ series:
   device: D2
   kind: per_device
   quantity: tan_delta
+  basis: mode
   unit: '1'
   statistic: time_avg
   columns: [label, value, err]

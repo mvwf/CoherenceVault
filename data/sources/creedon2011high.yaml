@@ -25,7 +25,7 @@ devices:
       resonator in a silver-plated copper cavity, probe coupled.", data_location: p. 1-2}
 measurements:
 - {device: D1, quantity: Q, value: 1.0e+8, unit: '1', statistic: bound, qualifier: '>', data_location: Abstract and p. 3, conditions: {photon_number: 1}, notes: "Q-factors above 1e8 at single-photon energies and mK temperatures, from the power sweeps of Fig. 3."}
-- {device: D1, quantity: tan_delta, value: 2.0e-8, unit: '1', statistic: typical, qualifier: '~', data_location: Abstract, notes: Material loss tangent at 13.868 and 13.259 GHz limited by saturation of a detuned electron spin resonance (shown as magnetic loss tangent in Fig. 2).}
+- {device: D1, quantity: tan_delta, basis: intrinsic, value: 2.0e-8, unit: '1', statistic: typical, qualifier: '~', data_location: Abstract, notes: Material loss tangent at 13.868 and 13.259 GHz limited by saturation of a detuned electron spin resonance (shown as magnetic loss tangent in Fig. 2).}
 setups:
 - id: W1
   devices: [D1]

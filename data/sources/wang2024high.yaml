@@ -218,6 +218,7 @@ measurements:
   notes: Qubit G, from the thermal population b of the joint T1 fit.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 1.2e-6
   unit: '1'
   statistic: min
@@ -228,6 +229,7 @@ measurements:
     T1, so the paper calls it a lower-bound estimate.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 5.0e-6
   unit: '1'
   statistic: max
@@ -355,6 +357,7 @@ series:
   device: D1
   kind: per_device
   quantity: EJ
+  basis: element
   unit: GHz
   statistic: fit_parameter
   columns: [label, value]
@@ -414,6 +417,7 @@ series:
   device: D1
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: fit_parameter
   columns: [label, value]
@@ -427,6 +431,7 @@ series:
   device: D1
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: fit_parameter
   columns: [label, value]
@@ -460,6 +465,7 @@ series:
   device: D2
   kind: per_device
   quantity: EJ
+  basis: element
   unit: GHz
   statistic: fit_parameter
   columns: [label, value]
@@ -514,6 +520,7 @@ series:
   device: D2
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: fit_parameter
   columns: [label, value]
@@ -525,6 +532,7 @@ series:
   device: D2
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: fit_parameter
   columns: [label, value]

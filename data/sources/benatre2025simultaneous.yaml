@@ -74,7 +74,7 @@ devices:
       magnetic_shield: true
       details: Chips 15 mm x 3 mm with one or two working samples each.
 measurements:
-- {device: D1, quantity: EJ, value: 8.8, unit: GHz, statistic: mean, data_location: Sec. II p. 2}
+- {device: D1, quantity: EJ, basis: element, value: 8.8, unit: GHz, statistic: mean, data_location: Sec. II p. 2}
 - {device: D1, quantity: C_sigma, value: 4.7, unit: fF, statistic: mean, data_location: Sec. II p. 2}
 - {device: D1, quantity: T2E, value: 20, unit: us, statistic: single, labels: [a], data_location: Sec. III p. 4 and
     Fig. 3, notes: At the lock point 3e-4 flux quanta from the sweet spot}
@@ -85,6 +85,7 @@ series:
   device: D1
   kind: per_device
   quantity: EJ
+  basis: element
   unit: GHz
   statistic: fit_parameter
   columns: [label, value, err]

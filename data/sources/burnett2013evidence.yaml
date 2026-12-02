@@ -36,8 +36,8 @@ measurements:
 - {device: D1, quantity: Ql, value: 78000, unit: '1', statistic: single, labels: [Res2], data_location: Table I}
 - {device: D1, quantity: f_res, value: 5.55, unit: GHz, statistic: single, labels: [Res1], data_location: Table I}
 - {device: D1, quantity: f_res, value: 6.68, unit: GHz, statistic: single, labels: [Res2], data_location: Table I}
-- {device: D1, quantity: tan_delta, value: 1.4e-6, unit: '1', statistic: fit_parameter, labels: [Res1], data_location: Table I, notes: Printed as F tan delta (filling factor F of order 1) from a fit of resonance frequency against temperature.}
-- {device: D1, quantity: tan_delta, value: 1.1e-6, unit: '1', statistic: fit_parameter, labels: [Res2], data_location: Table I, notes: Printed as F tan delta (filling factor F of order 1) from a fit of resonance frequency against temperature.}
+- {device: D1, quantity: tan_delta, basis: mode, value: 1.4e-6, unit: '1', statistic: fit_parameter, labels: [Res1], data_location: Table I, notes: Printed as F tan delta (filling factor F of order 1) from a fit of resonance frequency against temperature.}
+- {device: D1, quantity: tan_delta, basis: mode, value: 1.1e-6, unit: '1', statistic: fit_parameter, labels: [Res2], data_location: Table I, notes: Printed as F tan delta (filling factor F of order 1) from a fit of resonance frequency against temperature.}
 pending_figures:
 - {figure: Fig. 2, what: 1/f noise level at 0.1 Hz against temperature for three photon numbers}
 - {figure: Fig. 3, what: Noise spectra at three temperatures and 1/f noise level against photon number}

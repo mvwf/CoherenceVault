@@ -100,6 +100,7 @@ measurements:
 - device: D1
   labels: [Wet etch, Cryo]
   quantity: tan_delta
+  basis: intrinsic
   value: 3.19e-3
   unit: '1'
   statistic: fit_parameter
@@ -110,6 +111,7 @@ measurements:
 - device: D1
   labels: [Dry etch]
   quantity: tan_delta
+  basis: intrinsic
   value: 5.43e-3
   unit: '1'
   statistic: fit_parameter
@@ -119,6 +121,7 @@ measurements:
 - device: D1
   labels: ['H2O2, 49% HF 5s', 49% HF 15s, 'RT, Si, 49% HF 10s (a)', 'RT, Si, 49% HF 10s (b)']
   quantity: tan_delta
+  basis: intrinsic
   value: 1.77e-3
   unit: '1'
   statistic: fit_parameter
@@ -128,6 +131,7 @@ measurements:
     treatment (oxide regrowth 1.7 to 2.1 nm).
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 1.74e-2
   unit: '1'
   statistic: reported
@@ -137,6 +141,7 @@ measurements:
     after treatment and after 90 days of oxide regrowth, with the paper's assumed participation scaling.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 1.82e-3
   unit: '1'
   statistic: reported
@@ -145,6 +150,7 @@ measurements:
   notes: Surface-scaled AlOx loss, (pMA/pMS) tan delta AlOx, in the units of the fit against pMS.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 6.19e-4
   unit: '1'
   statistic: reported
@@ -153,6 +159,7 @@ measurements:
   notes: Combined surface-scaled loss of the substrate-air and metal-substrate interfaces, for aluminum devices.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 3.9e-3
   unit: '1'
   statistic: reported
@@ -161,6 +168,7 @@ measurements:
   notes: Estimated loss tangent of photoresist residue (hydrocarbons). The supplement gives (3.89 +- 1.12)e-3.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 4.9e-3
   unit: '1'
   statistic: reported
@@ -169,6 +177,7 @@ measurements:
   notes: Surface-scaled photoresist residue loss, ((pMA + pSA)/pMS) tan delta HC.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 12.39e-4
   unit: '1'
   statistic: reported
@@ -178,6 +187,7 @@ measurements:
   notes: Surface loss tangent at one photon for devices measured after HF treatment.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 13.66e-4
   unit: '1'
   statistic: reported
@@ -187,6 +197,7 @@ measurements:
   notes: Surface loss tangent at one photon for HF-treated devices after 90 days.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 21.8e-4
   unit: '1'
   statistic: reported
@@ -196,6 +207,7 @@ measurements:
   notes: Surface loss tangent at one photon for untreated devices.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 2.99e-3
   unit: '1'
   statistic: reported
@@ -205,6 +217,7 @@ measurements:
   notes: AlOx loss tangent rescaled to one photon.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 1.04e-3
   unit: '1'
   statistic: reported
@@ -217,6 +230,7 @@ series:
   device: D1
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: fit_parameter
   columns: [label, value, err]

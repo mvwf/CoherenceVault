@@ -65,13 +65,13 @@ measurements:
 - {device: D1, quantity: T2R, value: 2.5, unit: us, statistic: single, qualifier: '~', data_location: p7, conditions: {flux_Phi0: 0},
    notes: Ramsey T2* of the g-f transition}
 - {device: D1, quantity: Q, value: 1.0e+5, unit: '1', statistic: reported, qualifier: '>', data_location: p8, notes: Stated as nu_eg T1 of order or above 1e5}
-- {device: D1, quantity: EJ, value: 8.9, unit: GHz, statistic: fit_parameter, data_location: Table I}
+- {device: D1, quantity: EJ, basis: element, value: 8.9, unit: GHz, statistic: fit_parameter, data_location: Table I}
 - {device: D1, quantity: EC, value: 2.5, unit: GHz, statistic: fit_parameter, data_location: Table I}
 - {device: D1, quantity: EL, value: 0.525, unit: GHz, statistic: fit_parameter, data_location: Table I}
 - {device: D1, quantity: g_qr, value: 181, unit: MHz, statistic: fit_parameter, data_location: Table I}
 - {device: D2, quantity: T2R, value: 4, unit: us, statistic: single, data_location: p8, conditions: {flux_Phi0: 0.5},
    notes: Ramsey T2* of the g-e transition}
-- {device: D2, quantity: EJ, value: 12.0, unit: GHz, statistic: fit_parameter, data_location: p8}
+- {device: D2, quantity: EJ, basis: element, value: 12.0, unit: GHz, statistic: fit_parameter, data_location: p8}
 - {device: D2, quantity: EC, value: 2.46, unit: GHz, statistic: fit_parameter, data_location: p8}
 - {device: D2, quantity: EL, value: 0.89, unit: GHz, statistic: fit_parameter, data_location: p8}
 - {device: D3, quantity: f_res, value: 8.175, unit: GHz, statistic: fit_parameter, data_location: Table I}

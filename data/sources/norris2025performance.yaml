@@ -95,7 +95,7 @@ series:
 - {id: S8, device: D1, kind: per_device, quantity: f01, unit: GHz, statistic: min, columns: [label, value],
    method: table, data_location: Table C1, conditions: {flux_Phi0: 0.5}, points: [[A1, 4.421], [A2, 4.736],
    [A3, 4.411], [A4, 3.585]]}
-- {id: S9, device: D1, kind: per_device, quantity: EJ, unit: GHz, statistic: fit_parameter, columns: [label, value],
+- {id: S9, device: D1, kind: per_device, quantity: EJ, basis: element, unit: GHz, statistic: fit_parameter, columns: [label, value],
    method: table, data_location: Table C1, notes: EJ at zero flux, points: [[A1, 25.44], [A2, 27.79], [A3, 25.94]]}
 - {id: S10, device: D1, kind: per_device, quantity: EC, unit: GHz, statistic: fit_parameter, columns: [label, value],
    method: table, data_location: Table C1, points: [[A1, 0.154], [A2, 0.154], [A3, 0.161]]}

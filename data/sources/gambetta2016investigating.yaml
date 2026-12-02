@@ -38,7 +38,7 @@ measurements:
    notes: "Saturation value for the large-footprint designs, quoted with Q about 1.5 million at 4 to 5 GHz."}
 - {device: D1, quantity: Q, value: 1.5e+6, unit: '1', statistic: typical, qualifier: '~', data_location: Abstract and Sec. III,
    notes: Saturation of the high MOD designs; Sec. III gives 1.5 to 2 million.}
-- {device: D1, quantity: tan_delta, value: 5.0e-7, unit: '1', statistic: bound, qualifier: '<', data_location: Sec. III,
+- {device: D1, quantity: tan_delta, basis: mode, value: 5.0e-7, unit: '1', statistic: bound, qualifier: '<', data_location: Sec. III,
    notes: Upper bound on the bulk silicon loss tangent implied by the saturated Q (stated as approximately 5e-7).}
 pending_figures:
 - {figure: Fig. 3, what: Mean measured qubit Q per design (MOD A to E) against inverse simulated SA participation}

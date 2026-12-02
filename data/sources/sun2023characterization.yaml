@@ -63,6 +63,7 @@ measurements:
   notes: Same fit as EC.
 - device: D1
   quantity: EJ
+  basis: per_junction
   value: 7.12
   unit: GHz
   statistic: fit_parameter
@@ -70,6 +71,7 @@ measurements:
   notes: EJ1/h of the first SQUID junction, same fit as EC.
 - device: D1
   quantity: EJ
+  basis: per_junction
   value: 7.07
   unit: GHz
   statistic: fit_parameter
@@ -77,6 +79,7 @@ measurements:
   notes: EJ2/h of the second SQUID junction, same fit as EC.
 - device: D1
   quantity: EJ
+  basis: element
   value: 0.05
   unit: GHz
   statistic: min
@@ -84,6 +87,7 @@ measurements:
   notes: Lower end of the in situ tuning range of the effective EJ/h.
 - device: D1
   quantity: EJ
+  basis: element
   value: 14.19
   unit: GHz
   statistic: max
@@ -99,6 +103,7 @@ measurements:
   notes: At the readout and calibration point PhiJ = 0.376 Phi0, Phi_ext = Phi0/2.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 2.0e-6
   unit: '1'
   statistic: fit_parameter

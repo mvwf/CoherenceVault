@@ -48,7 +48,7 @@ setups:
     - {stage: still, part: attenuator, dB: 3, details: "Stated as the 0.7 K plate, to thermalize the coax center conductor"}
     - {stage: mxc, part: lowpass_filter, details: Cu-powder filter}
 measurements:
-- {device: D1, quantity: tan_delta, value: 7.8e-4, unit: '1', statistic: fit_parameter, data_location: p2 text,
+- {device: D1, quantity: tan_delta, basis: intrinsic, value: 7.8e-4, unit: '1', statistic: fit_parameter, data_location: p2 text,
    notes: Intrinsic TLS loss tangent of the SiNx film obtained from the fitted projected dipole moment distribution
      (details in the supplement).}
 - {device: D1, quantity: f_res, value: 6.0, unit: GHz, statistic: single, data_location: p2 text}

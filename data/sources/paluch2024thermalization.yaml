@@ -70,6 +70,7 @@ measurements:
   notes: Dispersive shift from separate fits of the g and e phase responses at about 0.16 photons.
 - device: D1
   quantity: EJ
+  basis: element
   value: 16.6
   unit: GHz
   statistic: fit_parameter
@@ -84,6 +85,7 @@ measurements:
   notes: The paper's qubit capacitance Cq from the spectrum fit (not a design or simulation value).
 - device: D1
   quantity: Gamma1
+  basis: unstated
   value: 477
   unit: 1/ms
   statistic: mean
@@ -95,6 +97,7 @@ measurements:
     echo decoherence rates of 335 +/- 4 kHz and 256 +/- 6 kHz, which have no vocabulary entry.
 - device: D1
   quantity: Gamma_phi
+  basis: unstated
   value: 7
   unit: 1/ms
   statistic: min
@@ -104,6 +107,7 @@ measurements:
     run with the flexline input.
 - device: D1
   quantity: Gamma_phi
+  basis: unstated
   value: 27
   unit: 1/ms
   statistic: max

@@ -28,16 +28,16 @@ devices:
     base_film: {material: Al, deposition: ebeam_evaporation, thickness_nm: 100, details: Bottom plate by optical lithography and lift-off; top electrode 125 nm by e-beam lithography and lift-off}
     post_treatment: {details: Plasma oxidation of the bottom Al to form a 5 nm AlOx dielectric}
 measurements:
-- {device: D1, labels: [C1-LC1], quantity: tan_delta, value: 1.5e-3, unit: '1', statistic: fit_parameter, data_location: Sec. III p3 and Fig. 3a, notes: Intrinsic TLS loss tangent from the temperature dependence of low-power loss}
-- {device: D1, labels: [C1-LC1], quantity: tan_delta, value: 2.0e-3, unit: '1', statistic: fit_parameter, qualifier: '~', data_location: Sec. III p3 and Fig. 3b, notes: From the frequency shift fit (tan delta0 = pi p)}
-- {device: D1, quantity: tan_delta, value: 1.4e-3, unit: '1', statistic: min, data_location: Sec. III p2, notes: Low-voltage saturated loss tangent range lower end, conditions: {temperature_mK: 54}}
-- {device: D1, quantity: tan_delta, value: 1.8e-3, unit: '1', statistic: max, data_location: Sec. III p2, notes: Low-voltage saturated loss tangent range upper end, conditions: {temperature_mK: 54}}
+- {device: D1, labels: [C1-LC1], quantity: tan_delta, basis: mode, value: 1.5e-3, unit: '1', statistic: fit_parameter, data_location: Sec. III p3 and Fig. 3a, notes: Intrinsic TLS loss tangent from the temperature dependence of low-power loss}
+- {device: D1, labels: [C1-LC1], quantity: tan_delta, basis: mode, value: 2.0e-3, unit: '1', statistic: fit_parameter, qualifier: '~', data_location: Sec. III p3 and Fig. 3b, notes: From the frequency shift fit (tan delta0 = pi p)}
+- {device: D1, quantity: tan_delta, basis: mode, value: 1.4e-3, unit: '1', statistic: min, data_location: Sec. III p2, notes: Low-voltage saturated loss tangent range lower end, conditions: {temperature_mK: 54}}
+- {device: D1, quantity: tan_delta, basis: mode, value: 1.8e-3, unit: '1', statistic: max, data_location: Sec. III p2, notes: Low-voltage saturated loss tangent range upper end, conditions: {temperature_mK: 54}}
 series:
 - {id: S1, device: D1, kind: per_device, quantity: f_res, unit: GHz, columns: [label, value], method: table, data_location: Table I, conditions: {temperature_mK: 54},
    points: [[C1-LC1, 4.91], [C1-LC2, 5.79], [C1-LC3, 6.16], [C2-LC1, 5.03], [C2-LC2, 5.75], [C2-LC3, 6.08]]}
 - {id: S2, device: D1, kind: per_device, quantity: Qc, unit: '1', columns: [label, value], method: table, data_location: Table I, notes: Printed as Qe, conditions: {temperature_mK: 54},
    points: [[C1-LC1, 336], [C1-LC2, 380], [C1-LC3, 3886], [C2-LC1, 310], [C2-LC2, 369], [C2-LC3, 3939]]}
-- {id: S3, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table, data_location: Table I, notes: Sub-single-photon loss tangent from TLS fit, conditions: {temperature_mK: 54},
+- {id: S3, device: D1, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value], method: table, data_location: Table I, notes: Sub-single-photon loss tangent from TLS fit, conditions: {temperature_mK: 54},
    points: [[C1-LC1, 1.54e-3], [C1-LC2, 1.72e-3], [C1-LC3, 1.57e-3], [C2-LC1, 1.75e-3], [C2-LC2, 1.52e-3], [C2-LC3, 1.40e-3]]}
 - {id: S4, device: D1, kind: per_device, quantity: Q_other, unit: '1', columns: [label, value], method: table, data_location: Table I, notes: Qoffset - voltage-independent loss term of the TLS fit, conditions: {temperature_mK: 54},
    points: [[C1-LC1, 19366], [C1-LC2, 16245], [C1-LC3, 79194], [C2-LC1, 38462], [C2-LC2, 35397], [C2-LC3, 16805]]}

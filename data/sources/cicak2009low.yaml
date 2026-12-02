@@ -59,7 +59,7 @@ measurements:
    notes: Lower end of the stated internal Q range of the vacuum-gap resonators.}
 - {device: D1, quantity: Qi, value: 1.65e+5, unit: '1', statistic: max, data_location: Abstract, conditions: {temperature_mK: 50},
    notes: Upper end of the stated internal Q range.}
-- {device: D1, quantity: tan_delta, value: 3.0e-5, unit: '1', statistic: typical, qualifier: '~', data_location: p7, conditions: {photon_number: 1},
+- {device: D1, quantity: tan_delta, basis: mode, value: 3.0e-5, unit: '1', statistic: typical, qualifier: '~', data_location: p7, conditions: {photon_number: 1},
    notes: "Loss tangent of the VGC resonators at the lowest powers (single-photon limit), from 1/Q."}
 - {device: D2, quantity: T1, value: 170, unit: ns, statistic: single, qualifier: '~', data_location: Fig. 4d caption and p7}
 pending_figures:

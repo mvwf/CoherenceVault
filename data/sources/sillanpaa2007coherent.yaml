@@ -35,8 +35,8 @@ devices:
 measurements:
 - {device: D2, quantity: f_res, value: 8.74, unit: GHz, statistic: single, qualifier: '~', data_location: p3 text and Fig. 1}
 - {device: D2, quantity: kappa, value: 1, unit: MHz, statistic: bound, qualifier: '<', data_location: p4 text, notes: Cavity decay rate printed as an upper bound on kappa/2pi.}
-- {device: D1, quantity: Gamma1, value: 5, unit: 1/us, statistic: min, qualifier: '~', labels: [A, B], data_location: p4 text, notes: Lower end of the qubit decay rates printed as gamma of roughly 5 to 20 MHz (no 2pi convention stated).}
-- {device: D1, quantity: Gamma1, value: 20, unit: 1/us, statistic: max, qualifier: '~', labels: [A, B], data_location: p4 text, notes: Upper end of the qubit decay rates printed as gamma of roughly 5 to 20 MHz (no 2pi convention stated).}
+- {device: D1, quantity: Gamma1, basis: unstated, value: 5, unit: 1/us, statistic: min, qualifier: '~', labels: [A, B], data_location: p4 text, notes: Lower end of the qubit decay rates printed as gamma of roughly 5 to 20 MHz (no 2pi convention stated).}
+- {device: D1, quantity: Gamma1, basis: unstated, value: 20, unit: 1/us, statistic: max, qualifier: '~', labels: [A, B], data_location: p4 text, notes: Upper end of the qubit decay rates printed as gamma of roughly 5 to 20 MHz (no 2pi convention stated).}
 setups:
 - id: W1
   devices: [D1, D2]

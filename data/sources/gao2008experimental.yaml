@@ -30,10 +30,10 @@ devices:
     substrate: {material: sapphire, details: crystalline}
     base_film: {material: Nb, thickness_nm: 120}
 measurements:
-- {device: D1, sub_device: 3um, quantity: tan_delta, value: 2.98e-5, unit: '1', statistic: fit_parameter, data_location: Table 1,
+- {device: D1, sub_device: 3um, quantity: tan_delta, basis: mode, value: 2.98e-5, unit: '1', statistic: fit_parameter, data_location: Table 1,
    notes: F delta (TLS filling factor times TLS loss tangent) from the frequency-shift fit for the 3 um resonator (no coupler correction needed); error 0.12e-5.}
 series:
-- {id: S1, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value, err], method: table,
+- {id: S1, device: D1, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value, err], method: table,
    data_location: Table 1, notes: Coupler-corrected F* delta against center-strip width.,
    points: [[3um, 2.98e-5, 0.12e-5], [5um, 2.00e-5, 0.07e-5], [10um, 1.10e-5, 0.03e-5], [20um, 0.54e-5, 0.03e-5], [50um, 0.24e-5, 0.02e-5]]}
 pending_figures:

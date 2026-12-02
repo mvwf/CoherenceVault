@@ -52,7 +52,7 @@ setups:
     - {stage: not_stated, part: hemt, details: Noise temperature about 4 K}
 measurements: []
 series:
-- {id: S1, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value, err], method: table,
+- {id: S1, device: D1, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value, err], method: table,
    data_location: Table I, points: [[4.6 GHz before, 10.6e-6, 0.15e-6], [4.6 GHz after, 7.44e-6, 0.13e-6],
    [5.0 GHz before, 10.4e-6, 0.27e-6], [5.0 GHz after, 7.69e-6, 0.12e-6]],
    notes: Printed as F tan delta_i in units of 1e-6 from the temperature-dependent frequency shift. Errors are 95 percent confidence bounds.}

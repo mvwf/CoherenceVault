@@ -248,6 +248,7 @@ measurements:
   notes: Coupling Q of the D2 mode of the same device. The D1 and C modes of that device have Qc 6.3e6 and 2.0e6.
 - device: D2
   quantity: tan_delta
+  basis: intrinsic
   value: 2.6e-8
   unit: '1'
   statistic: fit_parameter
@@ -257,6 +258,7 @@ measurements:
   notes: Single-photon bulk loss factor of the annealed HEMEX substrate from the three modes of this device.
 - device: D2
   quantity: tan_delta
+  basis: intrinsic
   value: 3.4e-4
   unit: '1'
   statistic: fit_parameter
@@ -267,6 +269,7 @@ measurements:
     losses with 3 nm, eps_r 10 interface layers.
 - device: D3
   quantity: tan_delta
+  basis: intrinsic
   value: 1.83e-3
   unit: '1'
   statistic: mean
@@ -277,6 +280,7 @@ measurements:
   notes: Average single-photon surface loss factor (Gamma_surf) for the Al (Unannealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Coherence Vault reads the table, the paper does not list them.
 - device: D3
   quantity: tan_delta
+  basis: intrinsic
   value: 1.05e-3
   unit: '1'
   statistic: mean
@@ -287,6 +291,7 @@ measurements:
   notes: Average single-photon surface loss factor (Gamma_surf) for the Al (Annealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Coherence Vault reads the table, the paper does not list them.
 - device: D3
   quantity: tan_delta
+  basis: intrinsic
   value: 2.53e-4
   unit: '1'
   statistic: mean
@@ -297,6 +302,7 @@ measurements:
   notes: Average single-photon surface loss factor (Gamma_surf) for the Ta (Unannealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Coherence Vault reads the table, the paper does not list them.
 - device: D3
   quantity: tan_delta
+  basis: intrinsic
   value: 4.15e-4
   unit: '1'
   statistic: mean
@@ -307,6 +313,7 @@ measurements:
   notes: Average single-photon surface loss factor (Gamma_surf) for the Ta (Annealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Coherence Vault reads the table, the paper does not list them.
 - device: D3
   quantity: tan_delta
+  basis: intrinsic
   value: 2.66e-7
   unit: '1'
   statistic: mean
@@ -317,6 +324,7 @@ measurements:
   notes: Average single-photon bulk loss factor (Gamma_bulk) for the EFG (Unannealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Coherence Vault reads the table, the paper does not list them.
 - device: D3
   quantity: tan_delta
+  basis: intrinsic
   value: 3.64e-8
   unit: '1'
   statistic: mean
@@ -327,6 +335,7 @@ measurements:
   notes: Average single-photon bulk loss factor (Gamma_bulk) for the EFG (Annealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Coherence Vault reads the table, the paper does not list them.
 - device: D3
   quantity: tan_delta
+  basis: intrinsic
   value: 7.46e-8
   unit: '1'
   statistic: mean
@@ -337,6 +346,7 @@ measurements:
   notes: Average single-photon bulk loss factor (Gamma_bulk) for the HEM (Unannealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Coherence Vault reads the table, the paper does not list them.
 - device: D3
   quantity: tan_delta
+  basis: intrinsic
   value: 4.31e-8
   unit: '1'
   statistic: mean
@@ -347,6 +357,7 @@ measurements:
   notes: Average single-photon bulk loss factor (Gamma_bulk) for the HEM (Annealed) system, outliers with median relative deviation above 3 excluded. Labels are the Table S1 rows of that system as Coherence Vault reads the table, the paper does not list them.
 - device: D3
   quantity: tan_delta
+  basis: intrinsic
   value: 2.8e-8
   unit: '1'
   statistic: mean
@@ -490,6 +501,7 @@ series:
   device: D3
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: fit_parameter
   columns: [label, value, err]
@@ -524,6 +536,7 @@ series:
   device: D3
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: fit_parameter
   columns: [label, value, err]

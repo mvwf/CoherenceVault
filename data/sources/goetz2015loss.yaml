@@ -66,13 +66,14 @@ setups:
     - {stage: 4K, part: hemt}
     - {stage: room_temperature, part: amplifier}
 measurements:
-- {device: D2, quantity: tan_delta, value: 25.12e-5, uncertainty: 1.11e-5, unit: '1', statistic: fit_parameter, labels: [IX],
+- {device: D2, quantity: tan_delta, basis: mode, value: 25.12e-5, uncertainty: 1.11e-5, unit: '1', statistic: fit_parameter, labels: [IX],
    data_location: Table I, conditions: {temperature_mK: 50}, notes: Low-power TLS loss delta_TLS^0 from the power-sweep fit.}
 series:
 - id: S1
   device: D1
   kind: per_device
   quantity: tan_delta
+  basis: mode
   unit: '1'
   statistic: fit_parameter
   columns: [label, value, err]

@@ -81,7 +81,7 @@ measurements:
 - {device: D1, quantity: T2R, value: 30, unit: us, statistic: max, data_location: Main text (Qubit coherence), labels: [Q1], conditions: {flux_Phi0: sweet_spot}}
 - {device: D1, quantity: T2R, value: 25, unit: us, statistic: min, data_location: Main text (Qubit coherence), labels: [Q2], conditions: {flux_Phi0: sweet_spot}}
 - {device: D1, quantity: T2R, value: 40, unit: us, statistic: max, data_location: Main text (Qubit coherence), labels: [Q2], conditions: {flux_Phi0: sweet_spot}}
-- {device: D1, quantity: EJ, value: 22.99, unit: GHz, statistic: fit_parameter, data_location: Methods Table I (first column),
+- {device: D1, quantity: EJ, basis: element, value: 22.99, unit: GHz, statistic: fit_parameter, data_location: Methods Table I (first column),
    notes: Transmon Josephson energy from the fit of the single-excitation spectrum; the full nonlinear model uses 23.01 GHz.}
 - {device: D1, quantity: g_qq, value: 8, unit: MHz, statistic: min, qualifier: '~', data_location: Discussion, labels: [Q1, Q2],
    notes: Range of the tuneable hopping J between the two qubits available in this device.}

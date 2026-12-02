@@ -39,11 +39,11 @@ measurements:
     p. 1 and Fig. 1c, conditions: {photon_number: 1, temperature_mK: 10, freq_GHz: 4.835}, notes: Single-photon Qi
     of a typical resonator from the S21 fit (stated fr 4.835 GHz).}
 series:
-- {id: S1, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+- {id: S1, device: D1, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value], method: table,
    data_location: Table I, points: [['4420', 8.81e-5], ['4562', 7.51e-5], ['4685', 10.7e-5], ['4837', 8.24e-5],
      ['5285', 10.8e-5]], notes: F delta_TLS^0 (filling factor times intrinsic TLS loss) from the power-dependence fit
      (Eq. 4). Printed in units of 1e-5.}
-- {id: S2, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+- {id: S2, device: D1, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value], method: table,
    data_location: Table I, points: [['4420', 4.37e-5], ['4562', 3.84e-5], ['4685', 3.53e-5], ['4837', 4.40e-5],
      ['5285', 4.12e-5]], notes: F delta_TLS^i from the temperature-dependent frequency shift fit (Eq. 5). Printed in
      units of 1e-5.}

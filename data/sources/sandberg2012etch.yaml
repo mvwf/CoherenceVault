@@ -72,25 +72,25 @@ setups:
     - {stage: not_stated, part: isolator, details: 'Two-stage, about 40 dB isolation'}
     - {stage: 4K, part: hemt, details: At the 3 K stage}
 measurements:
-- {device: D1, quantity: tan_delta, value: 4.0e-8, unit: '1', statistic: fit_parameter, labels: [Fl2], data_location: p4,
+- {device: D1, quantity: tan_delta, basis: mode, value: 4.0e-8, unit: '1', statistic: fit_parameter, labels: [Fl2], data_location: p4,
    notes: Power-independent background loss added to the TLS fit; lowest of the set}
-- {device: D1, quantity: tan_delta, value: 1.8e-6, unit: '1', statistic: fit_parameter, labels: [Cl1], data_location: p4,
+- {device: D1, quantity: tan_delta, basis: mode, value: 1.8e-6, unit: '1', statistic: fit_parameter, labels: [Cl1], data_location: p4,
    notes: Power-independent background loss added to the TLS fit; highest of the set}
-- {device: D1, quantity: tan_delta, value: 0.4e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Cl1, Fl1],
+- {device: D1, quantity: tan_delta, basis: intrinsic, value: 0.4e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Cl1, Fl1],
    data_location: p5, notes: Conductor-substrate interface loss tangent from filling factors (first wafer)}
-- {device: D1, quantity: tan_delta, value: 0.9e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Fl1],
+- {device: D1, quantity: tan_delta, basis: intrinsic, value: 0.9e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Fl1],
    data_location: p5, notes: Substrate-vacuum interface loss tangent of the fluorine-etched trench (first wafer)}
-- {device: D1, quantity: tan_delta, value: 1.8e-3, unit: '1', statistic: bound, qualifier: '>', labels: [Cl1],
+- {device: D1, quantity: tan_delta, basis: intrinsic, value: 1.8e-3, unit: '1', statistic: bound, qualifier: '>', labels: [Cl1],
    data_location: p5, notes: Lower bound on the substrate-vacuum loss tangent of the chlorine-etched trench (first wafer)}
-- {device: D1, quantity: tan_delta, value: 3.16e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Cl1],
+- {device: D1, quantity: tan_delta, basis: intrinsic, value: 3.16e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Cl1],
    data_location: p5, notes: Upper bound on the substrate-vacuum loss tangent of the chlorine-etched trench (first wafer)}
-- {device: D1, quantity: tan_delta, value: 1.8e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Fl2],
+- {device: D1, quantity: tan_delta, basis: intrinsic, value: 1.8e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Fl2],
    data_location: p5, notes: Substrate-vacuum interface loss tangent of the fluorine-etched trench (second wafer)}
-- {device: D1, quantity: tan_delta, value: 0.7e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Cl2, Fl2],
+- {device: D1, quantity: tan_delta, basis: intrinsic, value: 0.7e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Cl2, Fl2],
    data_location: p5, notes: Conductor-substrate interface loss tangent (second wafer)}
-- {device: D1, quantity: tan_delta, value: 3.45e-3, unit: '1', statistic: bound, qualifier: '>', labels: [Cl2],
+- {device: D1, quantity: tan_delta, basis: intrinsic, value: 3.45e-3, unit: '1', statistic: bound, qualifier: '>', labels: [Cl2],
    data_location: p5, notes: Lower bound on the substrate-vacuum loss tangent of the chlorine-etched trench (second wafer)}
-- {device: D1, quantity: tan_delta, value: 5.3e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Cl2],
+- {device: D1, quantity: tan_delta, basis: intrinsic, value: 5.3e-3, unit: '1', statistic: bound, qualifier: '<', labels: [Cl2],
    data_location: p5, notes: Upper bound on the substrate-vacuum loss tangent of the chlorine-etched trench (second wafer)}
 series:
 - id: S1

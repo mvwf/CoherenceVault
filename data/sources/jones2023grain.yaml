@@ -35,9 +35,9 @@ devices:
     patterning: {details: "Optical lithography (AZ P4330-RS), single 4 min CF4/N2 ICP-RIE, resist stripped in AZ 300T at 80 C"}
     packaging: {enclosure: Gold-plated OFHC copper sample box, enclosure_material: cu, wirebonded: true, details: Mu-metal shielding around all samples}
 measurements:
-- {device: D1, quantity: tan_delta, value: 2.19e-6, uncertainty: 0.07e-6, unit: '1', statistic: mean, labels: [SGS], data_location: Table II,
+- {device: D1, quantity: tan_delta, basis: mode, value: 2.19e-6, uncertainty: 0.07e-6, unit: '1', statistic: mean, labels: [SGS], data_location: Table II,
    conditions: {temperature_mK: 10}, notes: Mean F delta_TLS^0 (filling factor times intrinsic TLS loss) of the small-grain resonators.}
-- {device: D1, quantity: tan_delta, value: 2.17e-6, uncertainty: 0.03e-6, unit: '1', statistic: mean, labels: [LGS], data_location: Table II,
+- {device: D1, quantity: tan_delta, basis: mode, value: 2.17e-6, uncertainty: 0.03e-6, unit: '1', statistic: mean, labels: [LGS], data_location: Table II,
    conditions: {temperature_mK: 10}, notes: Mean F delta_TLS^0 of the larger-grain resonators.}
 pending_figures:
 - {figure: Fig. 2, what: TLS loss versus photon number for all resonators}

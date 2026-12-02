@@ -47,11 +47,11 @@ devices:
     data_location: Sec. II
     base_film: {material: Al, deposition: ebeam_evaporation, details: Lift-off}
 measurements:
-- {device: D1, quantity: tan_delta, value: 9.20e-4, unit: '1', statistic: fit_parameter, data_location: Table I, notes: "Participation-weighted TLS loss F tan delta at zero power and temperature, fit 920 +- 7 ppm", conditions: {temperature_mK: 100}}
-- {device: D2, quantity: tan_delta, value: 8.9e-6, unit: '1', statistic: fit_parameter, data_location: Table I, notes: Participation-weighted TLS loss F tan delta at zero power and temperature, conditions: {temperature_mK: 100}}
-- {device: D3, quantity: tan_delta, value: 8.42e-6, unit: '1', statistic: fit_parameter, data_location: Table I, notes: Participation-weighted TLS loss F tan delta at zero power and temperature, conditions: {temperature_mK: 100}}
-- {device: D1, quantity: tan_delta, value: 1.00e-3, unit: '1', statistic: reported, data_location: Abstract and Sec. III p4, notes: Intrinsic loss of sputtered Al2O3 extracted with the inductor loss from D2}
-- {device: D2, quantity: tan_delta, value: 1.12e-5, unit: '1', statistic: reported, data_location: Sec. III p4, notes: Inductor loss FL tan delta L of the evaporated Al meander extracted by the method}
+- {device: D1, quantity: tan_delta, basis: mode, value: 9.20e-4, unit: '1', statistic: fit_parameter, data_location: Table I, notes: "Participation-weighted TLS loss F tan delta at zero power and temperature, fit 920 +- 7 ppm", conditions: {temperature_mK: 100}}
+- {device: D2, quantity: tan_delta, basis: mode, value: 8.9e-6, unit: '1', statistic: fit_parameter, data_location: Table I, notes: Participation-weighted TLS loss F tan delta at zero power and temperature, conditions: {temperature_mK: 100}}
+- {device: D3, quantity: tan_delta, basis: mode, value: 8.42e-6, unit: '1', statistic: fit_parameter, data_location: Table I, notes: Participation-weighted TLS loss F tan delta at zero power and temperature, conditions: {temperature_mK: 100}}
+- {device: D1, quantity: tan_delta, basis: intrinsic, value: 1.00e-3, unit: '1', statistic: reported, data_location: Abstract and Sec. III p4, notes: Intrinsic loss of sputtered Al2O3 extracted with the inductor loss from D2}
+- {device: D2, quantity: tan_delta, basis: mode, value: 1.12e-5, unit: '1', statistic: reported, data_location: Sec. III p4, notes: Inductor loss FL tan delta L of the evaporated Al meander extracted by the method}
 - {device: D1, quantity: f_res, value: 3.7464, unit: GHz, statistic: single, data_location: Table I}
 - {device: D2, quantity: f_res, value: 6.3798, unit: GHz, statistic: single, data_location: Table I}
 - {device: D3, quantity: f_res, value: 4.5548, unit: GHz, statistic: single, data_location: Table I}

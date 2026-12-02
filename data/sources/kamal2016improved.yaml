@@ -444,11 +444,11 @@ series:
   method: table
   data_location: Table I
   notes: Calculated Purcell limit.
-- {id: S18, device: D1, kind: per_device, quantity: EJ, unit: GHz, columns: [label, value], points: [['1', 16.0], ['2', 26.7]],
+- {id: S18, device: D1, kind: per_device, quantity: EJ, basis: element, unit: GHz, columns: [label, value], points: [['1', 16.0], ['2', 26.7]],
    method: table, data_location: Table S1, notes: "Maximum EJ inferred from qubit spectroscopy, as printed. With EC from the same table, sqrt(8 EJ EC) - EC falls about 4 to 12 percent below the printed f01 (audit transmon_f01), a property of the source values."}
-- {id: S19, device: D2, kind: per_device, quantity: EJ, unit: GHz, columns: [label, value], points: [['3', 14.5], ['5', 14.8], ['7', 14.3]],
+- {id: S19, device: D2, kind: per_device, quantity: EJ, basis: element, unit: GHz, columns: [label, value], points: [['3', 14.5], ['5', 14.8], ['7', 14.3]],
    method: table, data_location: Table S1, notes: "Maximum EJ inferred from qubit spectroscopy, as printed. With EC from the same table, sqrt(8 EJ EC) - EC falls about 4 to 12 percent below the printed f01 (audit transmon_f01), a property of the source values."}
-- {id: S20, device: D3, kind: per_device, quantity: EJ, unit: GHz, columns: [label, value], points: [['4', 12.6], ['6', 10.8]],
+- {id: S20, device: D3, kind: per_device, quantity: EJ, basis: element, unit: GHz, columns: [label, value], points: [['4', 12.6], ['6', 10.8]],
    method: table, data_location: Table S1, notes: "Maximum EJ inferred from qubit spectroscopy, as printed. With EC from the same table, sqrt(8 EJ EC) - EC falls about 4 to 12 percent below the printed f01 (audit transmon_f01), a property of the source values."}
 - {id: S21, device: D1, kind: per_device, quantity: EC, unit: GHz, columns: [label, value], points: [['1', 0.33], ['2', 0.30]],
    method: table, data_location: Table S1, notes: Inferred from qubit spectroscopy.}

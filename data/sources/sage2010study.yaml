@@ -160,34 +160,34 @@ measurements:
    conditions: {temperature_mK: 10}, notes: Highest internal Q of the study at high power; the abstract states above 2e6. Temperature is the stated upper bound.}
 - {device: D9, sub_device: W10, quantity: Qi_SP, value: 6.5e+5, unit: '1', statistic: best, data_location: p9 and Abstract,
    conditions: {temperature_mK: 10}, notes: "Highest unsaturated (low power) internal Q, at a power comparable to one photon (abstract gives 6e5)."}
-- {device: D9, sub_device: W10, quantity: tan_delta, value: 9.6e-7, unit: '1', statistic: best, data_location: Table I and p10,
+- {device: D9, sub_device: W10, quantity: tan_delta, basis: mode, value: 9.6e-7, unit: '1', statistic: best, data_location: Table I and p10,
    notes: Lowest effective TLS loss tangent of all devices.}
 series:
-- {id: S1, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+- {id: S1, device: D1, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value], method: table,
    data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits).,
    points: [[W10, 2.4e-5], [W3, 5.7e-5]]}
-- {id: S2, device: D2, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+- {id: S2, device: D2, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value], method: table,
    data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits).,
    points: [[W10, 1.5e-5], [W3, 3.7e-5]]}
-- {id: S3, device: D3, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+- {id: S3, device: D3, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value], method: table,
    data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits).,
    points: [[W10, 1.8e-5], [W3, 2.3e-5]]}
-- {id: S4, device: D4, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+- {id: S4, device: D4, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value], method: table,
    data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits). W3 is NA in the table (fit error comparable to value).,
    points: [[W10, 2.0e-5]]}
-- {id: S5, device: D5, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+- {id: S5, device: D5, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value], method: table,
    data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits). W3 is NA in the table (fit error comparable to value).,
    points: [[W10, 1.5e-6]]}
-- {id: S6, device: D6, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+- {id: S6, device: D6, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value], method: table,
    data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits). W3 is NA in the table (fit error comparable to value).,
    points: [[W10, 1.6e-6]]}
-- {id: S7, device: D7, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+- {id: S7, device: D7, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value], method: table,
    data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits).,
    points: [[W10, 1.8e-6], [W3, 6.5e-6]]}
-- {id: S8, device: D8, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+- {id: S8, device: D8, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value], method: table,
    data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits).,
    points: [[W10, 1.8e-6], [W3, 3.3e-6]]}
-- {id: S9, device: D9, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+- {id: S9, device: D9, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value], method: table,
    data_location: Table I, notes: Effective TLS loss tangent (inverse low-power TLS-limited Q from the Fig. 2 power fits).,
    points: [[W10, 9.6e-7], [W3, 3.0e-6]]}
 setups:

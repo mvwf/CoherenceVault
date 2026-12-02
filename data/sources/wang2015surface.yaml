@@ -113,6 +113,7 @@ devices:
 measurements:
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 0.0026
   unit: '1'
   statistic: fit_parameter
@@ -121,6 +122,7 @@ measurements:
   notes: Combination tan_MS + 1.2 tan_SA + 0.1 tan_MA, 3 nm layers, eps 10
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 2.6e-3
   unit: '1'
   statistic: bound
@@ -130,6 +132,7 @@ measurements:
     authors treat it as an upper bound for that interface. 3 nm layers with permittivity 10.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 2.2e-3
   unit: '1'
   statistic: bound
@@ -138,6 +141,7 @@ measurements:
   notes: Substrate-air loss tangent if that interface alone caused the loss, an upper bound. 3 nm layers with permittivity 10.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 2.1e-2
   unit: '1'
   statistic: bound
@@ -146,6 +150,7 @@ measurements:
   notes: Metal-air loss tangent if that interface alone caused the loss, an upper bound. 3 nm layers with permittivity 10.
 - device: D1
   quantity: Gamma1
+  basis: decay_rate
   value: 3
   unit: 1/ms
   statistic: fit_parameter

@@ -112,7 +112,7 @@ measurements:
    conditions: {flux_Phi0: 0}, notes: "Zero flux, about half the half-flux echo time."}
 - {device: D1, quantity: T2R, value: 1.4, unit: us, statistic: single, data_location: "Appendix F, Fig. 9c",
    conditions: {flux_Phi0: 0}, notes: "Zero flux Ramsey with 2 MHz detuning, no beating."}
-- {device: D1, quantity: EJ, value: 23.4, unit: GHz, statistic: fit_parameter, labels: [cd4], data_location: "Main text p. 2, Fig. 2 caption",
+- {device: D1, quantity: EJ, basis: element, value: 23.4, unit: GHz, statistic: fit_parameter, labels: [cd4], data_location: "Main text p. 2, Fig. 2 caption",
    notes: Effective EJ/h of the nano-junction from a joint fit of the g-e and g-f transitions.}
 - {device: D1, quantity: C_sigma, value: 1.26, unit: fF, statistic: fit_parameter, labels: [cd4], data_location: "Main text p. 2, Fig. 2 caption",
    notes: Fitted total capacitance across the junction (Cq plus CJ).}
@@ -133,6 +133,7 @@ series:
   device: D1
   kind: per_device
   quantity: EJ
+  basis: element
   unit: GHz
   statistic: fit_parameter
   columns: [label, value]

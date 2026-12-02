@@ -317,7 +317,13 @@ measurements:
   statistic: min
   labels: [QB2]
   data_location: Table I
-  notes: Lower end of the flux-dependent EJ of the tunable transmon.
+  notes: Stored as printed. The Table I caption calls the bracketed pair the minimum and maximum. Curator's check
+    (charge-basis transmon model with EC 0.227 GHz from Table I) shows the pair cannot be the EJ range of QB2 as
+    labelled. Taken literally, 3.897 and 13.51 GHz give f01 of 2.40 and 4.71 GHz, not the 3.952 to 5.369 GHz range of the
+    same table. The stated range is reproduced to within 0.4% only if the two numbers are the junction energies of the
+    QB2 SQUID, with their sum (17.41 GHz, f01 5.385 GHz) at the sweet spot and their difference (9.61 GHz, f01 3.937 GHz)
+    at half flux. The paper models QB2 with a single effective EJ and does not say which reading is meant, so the
+    labels were not changed. Raised for review.
 - device: D1
   quantity: EJ
   value: 13.51
@@ -325,6 +331,8 @@ measurements:
   statistic: max
   labels: [QB2]
   data_location: Table I
+  notes: Stored as printed. As the minimum EJ row of QB2 explains, the f01 range of Table I fits this pair only as the two
+    SQUID junction energies (sum and difference), not as the maximum and minimum EJ. Curator's check, raised for review.
 - device: D3
   quantity: f01
   value: 2.97
@@ -347,6 +355,13 @@ measurements:
   statistic: min
   labels: [QB2]
   data_location: Table I
+  notes: Stored as printed. The Table I caption calls the bracketed pair the minimum and maximum. Curator's check
+    (charge-basis transmon model with EC 0.187 GHz from Table I) shows the pair cannot be the EJ range of QB2 as
+    labelled. Taken literally, 2.7 and 9.35 GHz give f01 of 1.80 and 3.54 GHz, not the 2.97 to 4.06 GHz range of the same
+    table. The stated range is reproduced to within 0.5% only if the two numbers are the junction energies of the QB2
+    SQUID, with their sum (12.05 GHz, f01 4.049 GHz) at the sweet spot and their difference (6.65 GHz, f01 2.954 GHz) at
+    half flux. The paper models QB2 with a single effective EJ and does not say which reading is meant, so the labels
+    were not changed. Raised for review.
 - device: D3
   quantity: EJ
   value: 9.35
@@ -354,6 +369,8 @@ measurements:
   statistic: max
   labels: [QB2]
   data_location: Table I
+  notes: Stored as printed. As the minimum EJ row of QB2 explains, the f01 range of Table I fits this pair only as the two
+    SQUID junction energies (sum and difference), not as the maximum and minimum EJ. Curator's check, raised for review.
 - device: D1
   quantity: g_qq
   value: 122

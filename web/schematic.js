@@ -576,9 +576,10 @@ function lossPanel(d, key, onBudget) {
       const fb = h("p.small.sch-feedback", { "aria-live": "polite" });
       const verdict = () => {
         const lim = b.limiting;
+        const together = Math.round(100 * (1 - b.rest)), others = b.computed.filter(c => c.consistent).length > 1;
         return b.answer === "other"
-          ? `None of the modelled channels comes close. Measured T1 is ${v(b.T1_us, "µs")}, the shortest modelled limit is ${v(lim ? lim.T1_us : b.computed[0].T1_us, "µs")}, so most of the decay (${Math.round(100 * b.rest)} %) comes from loss not modelled here, such as surface defects or quasiparticles.`
-          : `${LOSS_SHORT[b.answer]}. Its modelled limit, ${v(lim.T1_us, "µs")}, alone explains ${Math.round(100 * lim.share)} % of the measured decay rate (T1 ${v(b.T1_us, "µs")}).`;
+          ? `Measured T1 is ${v(b.T1_us, "µs")} and the shortest modelled limit is ${v(lim.T1_us, "µs")}. The modelled channels ${others ? "together " : ""}explain ${together} % of the decay rate, so the largest part (${Math.round(100 * b.rest)} %) comes from loss not modelled here, such as surface defects or quasiparticles.`
+          : `${LOSS_SHORT[b.answer]}. Its modelled limit, ${v(lim.T1_us, "µs")}, alone explains ${Math.round(100 * lim.share)} % of the measured decay rate (T1 ${v(b.T1_us, "µs")}), more than any other channel${others && together > Math.round(100 * lim.share) ? ` (the modelled channels together explain ${together} %)` : ""}.${Math.round(100 * b.rest) > 0 ? ` Loss not modelled here explains the remaining ${Math.round(100 * b.rest)} %.` : ""}`;
       };
       if (answered.has(pick)) fb.textContent = verdict();
       predict = h("div.sch-predict.cv-learn", {}, h("p.small", {}, h("b", {}, "Predict first. "), `Which channel do you think limits the T1 of ${label(rows[pick])}?`),

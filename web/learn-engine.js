@@ -114,11 +114,13 @@
     return c && { kind: "q_t1", value: q, choices: c.values, answer: c.answer };
   }
 
-  // Pure dephasing from T1 and T2: 1/Tφ = 1/T2 − 1/(2 T1). item: {T1_us, T2_us}, with T2 < 2 T1. Distractors: the
-  // formula without the 2, T2 itself, and 2 T1.
+  // Pure dephasing from T1 and T2: 1/Tφ = 1/T2 − 1/(2 T1). item: {T1_us, T2_us}, the values as shown to the reader
+  // (rounded), so the answer follows from the numbers in the prompt. Distractors: the formula without the 2, T2 itself,
+  // and 2 T1. Skipped when T2 is above 95 % of 2 T1, where Tφ swings with the last digit of T1 or T2.
+  const TPHI_MAX_RATIO = 0.95;
   function tphiQuestion(item, R) {
     const { T1_us: t1, T2_us: t2 } = item;
-    if (!(t1 > 0 && t2 > 0) || t2 >= 2 * t1) return null;
+    if (!(t1 > 0 && t2 > 0) || t2 > TPHI_MAX_RATIO * 2 * t1) return null;
     const tphi = 1 / (1 / t2 - 1 / (2 * t1));
     const slip = 1 / t2 - 1 / t1 > 0 ? 1 / (1 / t2 - 1 / t1) : null;
     const c = numericChoices(tphi, [slip, t2, 2 * t1, t2 / 2], R);

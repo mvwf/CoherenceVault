@@ -193,22 +193,31 @@
     };
   }
 
-  // Exponential growth with a 95 % bootstrap interval, resampling papers. `points` is [{x: year, y}]. With record = true
-  // the fit uses the record path, taken over all years and then cut to the period, so that a period starts from real
-  // records and not from whatever came first inside it.
+  // Exponential growth, a Theil-Sen fit of log2(y) on the year. `points` is [{x: year, y}].
+  // Every paper (record = false): with a 95 % interval from B bootstrap resamples of the papers. On synthetic fields that
+  // follow an exact exponential trend with lognormal scatter it covers the true slope 95 to 97 % of the time.
+  // Record path (record = true): the fit uses the record path, taken over all years and then cut to the period, so that
+  // a period starts from real records and not from whatever came first inside it. It gets no interval. Resampling
+  // papers does not give one, because almost every resample has the same few record papers on its path, so the slopes
+  // barely vary: that interval covered the true slope only 33 to 42 % of the time on synthetic fields (Physics audit
+  // 2026-12-01). A residual bootstrap that rebuilds the record path from the every-paper trend covers the trend's slope
+  // well on such fields, but on the real data, whose best values spread out over time, it centres on the bulk trend and
+  // excludes the record path's own slope. Therefore the law verdict uses the every-paper fit.
   function fitGrowth(points, { record = false, from = -Infinity, to = Infinity, B = 200, seed = 20130308 } = {}) {
     const select = pts => (record ? P.frontier(pts) : pts).filter(p => p.x >= from && p.x <= to);
     const base = select(points);
     if (base.length < MIN_FIT || new Set(base.map(p => p.x)).size < 3) return null;
     const fit = P.doubling(base);
     if (!fit) return null;
-    const rand = rng(seed), slopes = [];
-    for (let b = 0; b < B; b++) {
-      const sample = points.map(() => points[Math.floor(rand() * points.length)]);
-      const s = select(sample);
-      if (s.length >= 3) { const d = P.doubling(s); if (d) slopes.push(d.slope); }
+    let ci = null;
+    if (!record) {
+      const rand = rng(seed), slopes = [];
+      for (let b = 0; b < B; b++) {
+        const s = select(points.map(() => points[Math.floor(rand() * points.length)]));
+        if (s.length >= 3) { const d = P.doubling(s); if (d) slopes.push(d.slope); }
+      }
+      if (slopes.length >= B / 2) ci = [P.quantile(slopes, 0.025), P.quantile(slopes, 0.975)];
     }
-    const ci = slopes.length >= B / 2 ? [P.quantile(slopes, 0.025), P.quantile(slopes, 0.975)] : null;
     return { ...fit, n: base.length, from: Math.min(...base.map(p => p.x)), to: Math.max(...base.map(p => p.x)), tenfold: fit.slope > 0 ? Math.log2(10) / fit.slope : Infinity, slopeCI: ci,
       tenfoldCI: ci ? [ci[1] > 0 ? Math.log2(10) / ci[1] : Infinity, ci[0] > 0 ? Math.log2(10) / ci[0] : Infinity] : null };
   }
@@ -216,7 +225,8 @@
   // The law, carried forward from an anchor point.
   const lawAt = (anchor, year) => anchor.y * 10 ** ((year - anchor.x) / LAW_TENFOLD_YEARS);
 
-  // "slower", "faster", or "consistent" when the 95 % interval contains the law's rate. Null without an interval.
+  // "slower", "faster", or "consistent" when the 95 % interval contains the law's rate. Null without an interval, so
+  // null for a record-path fit.
   function lawVerdict(fit) {
     if (!fit || !fit.slopeCI) return null;
     return fit.slopeCI[1] < LAW_SLOPE ? "slower" : fit.slopeCI[0] > LAW_SLOPE ? "faster" : "consistent";

@@ -270,7 +270,7 @@ function junctionGeometry(st) {
       }));
       T(40, 58, "evaporation 1", "fl-lbl small", "start"); T(W - 40, 58, "evaporation 2", "fl-lbl small", "end");
     }
-    T(cx, 22, `θ = ±${f3(st.theta)}°   shift h·tanθ = ${f3(QVFab.shadowShift(st.h, st.theta), 3)} µm   junction overlap ${f3(ov, 3)} µm (traced)`, "fl-lbl");
+    T(cx, 22, `θ = ±${f3(st.theta)}°   shift h·tanθ = ${f3(QVFab.shadowShift(st.h, st.theta))} µm   junction overlap ${f3(ov)} µm (traced)`, "fl-lbl");
     if (ov > 0 && Math.abs(ovF - ov) > 0.1 * ov) T(cx, 42, `formula 2h·tanθ − b = ${f3(ovF)} µm ignores the finite openings`, "fl-lbl small warn");
     if (ovs.length > 1) T(cx, H - 6, "Dashed boxes: the leads' own large overlaps, in series with the junction under the bridge", "fl-lbl small");
     if (st.liftoff) T(cx, 60, "After lift-off: only the metal that reached the floor is left", "fl-lbl small");
@@ -284,7 +284,7 @@ function junctionGeometry(st) {
     if (!m.shadowsOther1) R(cx - w2 / 2, 20, w2, H - 40, AL1, { opacity: 0.35 });
     R(cx - w2 / 2, 20, w2, H - 40, AL2, { opacity: 0.85 });
     svg.append(svgEl("rect", { x: cx - w2 / 2, y: cy - w1 / 2, width: w2, height: w1, class: "fl-jj" }));
-    T(W / 2, H - 6, `junction ${f3(st.w1)} × ${f3(st.w2)} = ${f3(m.area, 3)} µm²   shadow h·tanθ = ${f3(m.shift, 3)} µm`, "fl-lbl");
+    T(W / 2, H - 6, `junction ${f3(st.w1)} × ${f3(st.w2)} = ${f3(m.area)} µm²   shadow h·tanθ = ${f3(m.shift)} µm`, "fl-lbl");
     svg.querySelectorAll("text").forEach(t => svg.append(t));
     if (!m.shadowsOther1 || !m.shadowsOther2) {
       T(W / 2, 16, "Angle too shallow: a layer also reaches the floor of the other trench,", "fl-lbl warn");
@@ -296,7 +296,7 @@ function junctionGeometry(st) {
     R(cx - w2 / 2, 20, w2, cy - 20 + w1 / 2 + 30, AL2, { opacity: 0.9 });
     svg.append(svgEl("rect", { x: cx - w2 / 2, y: cy - w1 / 2, width: w2, height: w1, class: "fl-jj" }));
     R(cx - w2 / 2 - 8, 14, w2 + 16, 24, "#f0d9a0", { opacity: 0.85 }); T(cx, 30, "bandage", "fl-lbl small dark");
-    T(cx, H - 18, `junction ${f3(st.w1)} × ${f3(st.w2)} = ${f3(st.w1 * st.w2, 3)} µm²: two lithography steps, ion mill, in-situ oxidation`, "fl-lbl");
+    T(cx, H - 18, `junction ${f3(st.w1)} × ${f3(st.w2)} = ${f3(st.w1 * st.w2)} µm²: two lithography steps, ion mill, in-situ oxidation`, "fl-lbl");
   }
   svg.querySelectorAll("text").forEach(t => svg.append(t));
   return svg;
@@ -390,7 +390,7 @@ route("fablab", (main, _args, params) => {
   const parsedRows = recipeRows.filter(r => r.parsed);
   // One point per stored RA (or Jc, converted through Ambegaokar-Baratoff at Tc = 1.2 K, a model step) with a parsed dose.
   const dataPoints = parsedRows.flatMap(r => r.meas.map(m => {
-    const RA = m.quantity === "RA" ? Number(m.value) : QVFab.raFromJc(Number(m.value), 1.2);
+    const RA = QVFab.raFromMeasurement(m, 1.2);   // from value_si, so a Jc stored in uA/um² is not read as A/cm²
     return { x: r.parsed.dose_mbar_min, y: RA, citekey: r.citekey, device_id: r.device_id, quantity: m.quantity, value: m.value, unit: m.unit, statistic: m.statistic,
       tip: `<b>${sourceLabel(r.citekey)}</b> · ${r.device_id}<br>${m.quantity} ${m.qualifier || ""}${f3(m.value)} ${m.unit}${m.statistic ? ` (${m.statistic})` : ""}${m.quantity === "Jc" ? "<br>RA from Jc through Ambegaokar-Baratoff at Tc = 1.2 K (model)" : ""}<br>recipe: ${r.text}` };
   }));
@@ -570,26 +570,27 @@ route("fablab", (main, _args, params) => {
     const RnRT = cst.Rn > 0 ? cst.Rn : QVFab.rnFromRA(cst.RA, A), RnCold = RnRT * cst.cool;
     const Ic = QVFab.icFromRn(RnCold, cst.Tc), EJ = QVFab.ejGHzFromIc(Ic), EC = QVFab.ecGHzFromC(cst.C);
     const s = QVLevels.transmonSummary(EJ, EC);
+    const dF = s.f01 - QVLevels.transmonSummary(EJ / 1.01, EC).f01;   // GHz, f01 shift for Rn 1 % higher
     const box = (label, v, note) => h("div.fl-link", {}, h("span", {}, label), h("b", {}, v), note ? h("small", {}, note) : null);
     const rns = Array.from({ length: 60 }, (_, i) => 1 + i * 0.5);
     const curve = rns.map(r => { const ej = QVFab.ejGHzFromRn(r * 1e3 * cst.cool, cst.Tc); return { x: r, y: QVLevels.transmonSummary(ej, EC).f01 }; });
     chainOut.replaceChildren(
       h("div.fl-flow", {},
-        box("Area", `${f3(A, 3)} µm²`, "from the junction above"),
-        box("Rn at room temp.", `${f3(RnRT / 1e3, 4)} kΩ`, cst.Rn > 0 ? "your measured value" : "RA / area, what a probe station measures"),
-        box("Rn cold", `${f3(RnCold / 1e3, 4)} kΩ`, `× ${f3(cst.cool)}`),
-        box("Ic", `${f3(Ic * 1e9, 4)} nA`, `π Δ / 2eRn, Δ = ${f3(QVFab.gap_ueV(cst.Tc), 4)} µeV`),
-        box("EJ / h", `${f3(EJ, 4)} GHz`, "Φ0 Ic / 2πh"),
-        box("EC / h", `${f3(EC * 1e3, 4)} MHz`, `e² / 2CΣh, CΣ = ${f3(cst.C)} fF`),
-        box("EJ / EC", f3(EJ / EC, 4), EJ / EC < 20 ? "below 20: charge noise matters" : EJ / EC < 50 ? "20 to 50: charge dispersion still kHz to MHz" : "transmon regime (EJ/EC ≳ 50)"),
-        box("f01", `${f3(s.f01, 4)} GHz`, `α = ${f3(s.anharmonicity * 1e3, 4)} MHz (scqubits model)`)),
+        box("Area", `${f3(A)} µm²`, "from the junction above"),
+        box("Rn at room temp.", `${f3(RnRT / 1e3)} kΩ`, cst.Rn > 0 ? "your measured value" : "RA / area, what a probe station measures"),
+        box("Rn cold", `${f3(RnCold / 1e3)} kΩ`, `× ${f3(cst.cool)}`),
+        box("Ic", `${f3(Ic * 1e9)} nA`, `π Δ / 2eRn, Δ = ${f3(QVFab.gap_ueV(cst.Tc))} µeV`),
+        box("EJ / h", `${f3(EJ)} GHz`, "Φ0 Ic / 2πh"),
+        box("EC / h", `${f3(EC * 1e3)} MHz`, `e² / 2CΣh, CΣ = ${f3(cst.C)} fF`),
+        box("EJ / EC", f3(EJ / EC), EJ / EC < 20 ? "below 20: charge noise matters" : EJ / EC < 50 ? "20 to 50: charge dispersion still kHz to MHz" : "transmon regime (EJ/EC ≳ 50)"),
+        box("f01", `${f3(s.f01)} GHz`, `α = ${f3(s.anharmonicity * 1e3)} MHz (scqubits model)`)),
       h("p.small", {}, h("a", { href: `#/levels?${new URLSearchParams({ kind: "transmon", EJ: +EJ.toFixed(4), EC: +EC.toFixed(4), ng: 0.5 })}` }, "Open these EJ and EC in the levels explorer"),
-        ". A 1 % error in Rn moves f01 by about 0.5 %, here ", h("b", {}, `${f3(s.f01 * 5, 3)} MHz`), "."),
+        ". As a rule of thumb a 1 % error in Rn moves f01 by about 0.5 %. Solved exactly, Rn 1 % higher (EJ / 1.01) lowers f01 by ", h("b", {}, `${f3(dF * 1e3)} MHz`), ` (${f3(100 * dF / s.f01)} %), a little more than half because f01 ≈ √(8EJEC) − EC.`),
       h("div.lv-charts", {}, h("figure.panel.lv-chart", {}, h("figcaption", {}, h("b", {}, "Qubit frequency against room-temperature resistance"), h("br"),
         h("small.muted", {}, `For CΣ = ${f3(cst.C)} fF and the settings above. This is how junction resistance is targeted before a cooldown.`)),
         plot({ xlabel: "Rn at room temperature (kΩ)", ylabel: "f01 (GHz)", height: 280, aspect: 600, legend: false,
           layers: [{ type: "line", color: "var(--series-1)", points: curve },
-            { type: "dots", color: "var(--rx-gold, #f5b73c)", r: 6, points: [{ x: RnRT / 1e3, y: s.f01, tip: `Rn ${f3(RnRT / 1e3, 4)} kΩ, f01 ${f3(s.f01, 4)} GHz` }] }] }))));
+            { type: "dots", color: "var(--rx-gold, #f5b73c)", r: 6, points: [{ x: RnRT / 1e3, y: s.f01, tip: `Rn ${f3(RnRT / 1e3)} kΩ, f01 ${f3(s.f01)} GHz` }] }] }))));
   }
 
   // Coherence Vault junction values: resistance, spreads (with the predicted frequency spread) and aging.

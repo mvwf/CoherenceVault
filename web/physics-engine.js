@@ -160,6 +160,9 @@
   // its stored g, kappa, f_readout and f01, in us, or null when one of them is missing. This is a computed model
   // value, not the limit the paper states (T1_purcell_us), which may come from a fuller circuit model or include a
   // Purcell filter.
+  // The leading-order formula is for a transmon-like qubit. For a fluxonium or flux qubit the stored g is a bare
+  // coupling and the rate needs the 0-1 matrix element, so callers leave those types out.
+  const TRANSMON_LIKE = ["transmon", "gatemon"];
   function purcellModelT1(r) {
     const g = num(r.g_qr_MHz), k = num(r.kappa_MHz), fr = num(r.f_readout_GHz), f = num(r.f01_GHz);
     if (!(g > 0) || !(k > 0) || fr == null || f == null || fr === f) return null;
@@ -181,15 +184,15 @@
       f: r => { if (!num(r.T1_us) || !num(r.T2E_us)) return null; const v = tphi(num(r.T1_us), num(r.T2E_us)); return Number.isFinite(v) ? v : null; } },
     T1_over_purcell: { label: "T1 / Purcell limit", unit: "", how: "near 1 means readout coupling limits T1",
       f: r => (num(r.T1_us) && num(r.T1_purcell_us) ? num(r.T1_us) / num(r.T1_purcell_us) : null) },
-    T1_over_purcell_model: { label: "T1 / Purcell limit from g, κ, Δ", unit: "", how: "limit (Δ/g)²/κ computed from the stored g, κ, f_readout and f01",
-      f: r => { const m = purcellModelT1(r); return num(r.T1_us) && m ? num(r.T1_us) / m : null; } },
+    T1_over_purcell_model: { label: "T1 / Purcell limit from g, κ, Δ", unit: "", how: "limit (Δ/g)²/κ computed from the stored g, κ, f_readout and f01, transmons only (other qubits need the transition's matrix element)",
+      f: r => { if (r.type && !TRANSMON_LIKE.includes(r.type)) return null; const m = purcellModelT1(r); return num(r.T1_us) && m ? num(r.T1_us) / m : null; } },
     detuning: { label: "Readout detuning f_r − f01", unit: "GHz", how: "computed from the stored f_readout and f01",
       f: r => (num(r.f_readout_GHz) && num(r.f01_GHz) ? num(r.f_readout_GHz) - num(r.f01_GHz) : null) },
     EJ_over_EC: { label: "EJ / EC", unit: "", how: "stored ratio, or EJ divided by EC",
       f: r => num(r.EJ_EC_x) ?? (num(r.EJ_GHz) && num(r.EC_MHz) ? num(r.EJ_GHz) / (num(r.EC_MHz) / 1e3) : null) },
   };
 
-  const api = { H, KB, qFromT1, t1FromQ, participationQ, tphi, t2From, purcellT1, purcellModelT1, tlsThermal, tlsTemperatureOf,
+  const api = { H, KB, qFromT1, t1FromQ, participationQ, tphi, t2From, purcellT1, purcellModelT1, TRANSMON_LIKE, tlsThermal, tlsTemperatureOf,
     tlsQi, fitTLS, median, quantile, ecdf, rollingMedian, spread, doubling, frontier, bucketOf, num, DERIVED };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QVPhysics = api;

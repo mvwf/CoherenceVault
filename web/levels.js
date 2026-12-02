@@ -114,7 +114,7 @@ route("levels", (main, _args, params) => {
         tile(`${fmt((E[1] - E[0]) * 1e3, 4)} MHz`, `f01 at Φext = ${fmt(st.flux)} Φ0`),
         tile(`${fmt(E[2] - E[1], 4)} GHz`, "f12"),
         tile(`${fmt((E[2] - E[1]) / (E[1] - E[0]), 3)}`, "f12 / f01", "A fluxonium at half flux is far more anharmonic than a transmon"),
-        tile(fmt(st.EJ / st.EC, 3), "EJ / EC"), tile(fmt(st.EJ / st.EL, 3), "EJ / EL", "About (2/π)·EJ/EL wells of the cosine sit under the parabola, where |EL φ| < EJ")));
+        tile(fmt(st.EJ / st.EC, 3), "EJ / EC"), tile(fmt(st.EJ / st.EL, 3), "EJ / EL", "About EJ/(π EL) wells of the cosine sit under the parabola: minima need |EL φ| < EJ, a range 2 EJ/EL wide, with one well every 2π")));
       const fl = Array.from({ length: 61 }, (_, i) => i / 60);
       const sweep = fl.map(f => QVLevels.fluxoniumLevels(st.EJ, st.EC, st.EL, f, 5));
       // The lowest three states on the phase grid of the solver, with the potential on the same grid.

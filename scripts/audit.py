@@ -34,7 +34,8 @@ Checks
 * version_form. A source_version that is neither VoR nor arXiv:NNNN.NNNNNvN.
 * transmon_f01, anharmonicity_ec, ej_ec_ratio. A transmon's f01 against sqrt(8 EJ EC) - EC, its anharmonicity
   against -EC, and a stated EJ/EC against EJ and EC, per sub-device on the parameter sheet.
-* chi_model. A stored chi (or two_chi) against the transmon dispersive shift 2 g^2 alpha / (Delta (Delta + alpha)).
+* chi_model. A stored chi (or two_chi) against the transmon dispersive shift 2 g^2 alpha / (Delta (Delta + alpha)),
+  with alpha taken as -|alpha| because a stored magnitude is allowed.
   A factor of two usually means the source's convention was filed under the wrong one of chi and two_chi.
 * purcell. A measured T1 may not exceed the Purcell limit the source states.
 * tier_method. A record whose tier is D (abstract only) while it stores tables read from the full text.
@@ -468,6 +469,7 @@ def check_circuit(key, rec, F) -> None:
         chi_full = g.get("two_chi_MHz") if g.get("two_chi_MHz") is not None else (2 * g["chi_MHz"] if g.get("chi_MHz") is not None else None)
         if transmon and f01 and fr and gq and al and chi_full is not None:
             d = (f01 - fr) * 1e3                                   # MHz
+            al = -abs(al)    # a transmon's alpha is negative, and the vocabulary allows a stored magnitude
             if abs(d) > 5 * gq and abs(d + al) > 5 * gq:          # dispersive regime only
                 pred = 2 * gq ** 2 * al / (d * (d + al))           # full g-e shift 2 chi in MHz
                 ratio = abs(chi_full) / abs(pred)

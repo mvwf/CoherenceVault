@@ -99,6 +99,21 @@ yes("no transmon formula for a fluxonium", S.lossBudget({ type: "fluxonium", f01
 const bad = S.lossBudget({ type: "transmon", f01_GHz: 6.85, f_readout_GHz: 20.93, kappa_MHz: 11.46, g_qr_MHz: 556, T1_us: 150 });
 yes("a limit far below the measured T1 is marked and left out of the answer", !bad.channels[0].consistent && bad.limiting === null && bad.answer === null && bad.rest === 1);
 yes("a far limit leaves the decay to something not modelled", S.lossBudget({ type: "transmon", f01_GHz: 4.9692, f_readout_GHz: 10.9754, kappa_MHz: 0.1, g_qr_MHz: 164.5, T1_us: 84 }).answer === "other");
+// Physics audit 2026-12-01: two channels each explaining 45 % leave 10 % unmodelled, so the answer is a channel, not
+// "other". f01 5 GHz, f_r 7 GHz, kappa 1 MHz, g 100 MHz: Purcell T1 = 2000^2 / (2 pi 1 100^2) = 63.66 us. The
+// dielectric limit is set to the same 63.66 us, and the measured T1 to 0.45 x 63.66 = 28.65 us.
+const pt45 = 1 / (2 * Math.PI * 5e9 * 63.662e-6);
+const two45 = S.lossBudget({ type: "transmon", f01_GHz: 5, f_readout_GHz: 7, kappa_MHz: 1, g_qr_MHz: 100, T1_us: 28.648,
+  participation: { value: pt45 / 1e-3, kind: "p_MS" }, tanSurface: { value: 1e-3, statistic: "fit_parameter" } });
+yes("45/45/10: shares 45 % and 45 %, unmodelled share 1 - 0.90 = 10 %", near(two45.computed[0].share, 0.45, 1e-3) && near(two45.computed[1].share, 0.45, 1e-3) && near(two45.rest, 0.10, 1e-2));
+yes("45/45/10: the answer is a modelled channel, not \"other\"", two45.answer === "purcell" || two45.answer === "dielectric");
+// 30/30/40: the leftover 40 % is larger than either channel, so "other", although it is less than half.
+const three = S.lossBudget({ type: "transmon", f01_GHz: 5, f_readout_GHz: 7, kappa_MHz: 1, g_qr_MHz: 100, T1_us: 0.3 * 63.662,
+  participation: { value: pt45 / 1e-3, kind: "p_MS" }, tanSurface: { value: 1e-3, statistic: "fit_parameter" } });
+yes("30/30/40: leftover 40 % exceeds every channel, so \"other\"", near(three.rest, 0.4, 1e-3) && three.answer === "other");
+// One channel: "other" exactly when the channel explains less than half (rest = 1 - share > share).
+const one = t1 => S.lossBudget({ type: "transmon", f01_GHz: 5, f_readout_GHz: 7, kappa_MHz: 1, g_qr_MHz: 100, T1_us: t1 }).answer;
+yes("one channel at 55 % is the answer, at 45 % the leftover wins", one(0.55 * 63.662) === "purcell" && one(0.45 * 63.662) === "other");
 yes("flux-line channel only with an on-chip flux line, with its missing inputs", S.lossBudget({ fluxLine: true }).channels.some(c => c.key === "flux" && c.missing.length) && !S.lossBudget({}).channels.some(c => c.key === "flux"));
 yes("surface loss tangent: fitted MS value before a bound, never the junction or bulk", S.pickSurfaceTan([
   { value: "0.00089", statistic: "bound", notes: "Substrate-metal interface" }, { value: "0.0035", statistic: "fit_parameter", notes: "interface loss tangent of the Josephson junction region" },

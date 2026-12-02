@@ -43,6 +43,10 @@ near("RA at the reference dose is RA0", F.raFromDose(100, pw), 800, 1e-12);
 near("ten times the dose: RA0 x 10^gamma", F.raFromDose(1000, pw), 800 * 10 ** 0.4, 1e-12);
 near("dose round trip through RA", F.doseFromRA(F.raFromDose(37, pw), pw), 37, 1e-9);
 near("RA from Jc = 1 A/cm2 at Tc 1.2 K (Ohm um2) = IcRn / Jc", F.raFromJc(1, 1.2), 286.532e-6 / 1e-8, 1e-5);
+// Physics audit 2026-12-01: a Jc stored in uA/um2 is 100 A/cm2 per uA/um2, read through value_si (A/m2).
+near("RA of a Jc stored as 1 uA/um2 (value_si 1e6 A/m2) = RA at 100 A/cm2", F.raFromMeasurement({ quantity: "Jc", value: "1", unit: "uA/um2", value_si: "1000000" }), F.raFromJc(100, 1.2), 1e-12);
+near("RA of a Jc stored as 48 A/cm2 (value_si 4.8e5 A/m2)", F.raFromMeasurement({ quantity: "Jc", value: "48", unit: "A/cm2", value_si: "480000" }), F.raFromJc(48, 1.2), 1e-12);
+near("a stored RA of 513 Ohm um2 (value_si 5.13e-10 Ohm m2) is kept", F.raFromMeasurement({ quantity: "RA", value: "513", unit: "Ohm um2", value_si: "5.13e-10" }), 513, 1e-12);
 near("1 Torr in mbar", F.MBAR_PER_TORR, 1.33322, 1e-5);
 const ox = (txt, want) => {
   const got = F.parseOxidation(txt);

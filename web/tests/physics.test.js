@@ -30,6 +30,8 @@ near("Purcell model T1 of a sheet row", P.purcellModelT1({ g_qr_MHz: "100", kapp
 near("Purcell model T1, qubit above its resonator", P.purcellModelT1({ g_qr_MHz: "100", kappa_MHz: "1", f_readout_GHz: "5", f01_GHz: "6" }), 1 / (2 * Math.PI * 0.01), 1e-12);
 yes("Purcell model T1 is null without kappa", P.purcellModelT1({ g_qr_MHz: "100", kappa_MHz: "", f_readout_GHz: "7", f01_GHz: "6" }) === null);
 yes("Purcell model T1 is null at zero detuning", P.purcellModelT1({ g_qr_MHz: "100", kappa_MHz: "1", f_readout_GHz: "6", f01_GHz: "6" }) === null);
+yes("T1 / model Purcell limit is left out for a fluxonium (Physics audit 2026-12-01)", P.DERIVED.T1_over_purcell_model.f({ type: "fluxonium", T1_us: "1200", g_qr_MHz: "40", kappa_MHz: "20.2", f_readout_GHz: "7.54", f01_GHz: "0.163" }) === null);
+near("T1 / model Purcell limit of a transmon", P.DERIVED.T1_over_purcell_model.f({ type: "transmon", T1_us: "140", g_qr_MHz: "66", kappa_MHz: "0.72", f_readout_GHz: "6.551", f01_GHz: "4.387" }), 140 / 237.637, 1e-4);
 near("derived T1 / model Purcell limit", P.DERIVED.T1_over_purcell_model.f({ T1_us: "7.9577", g_qr_MHz: "100", kappa_MHz: "1", f_readout_GHz: "7", f01_GHz: "6" }), 0.5, 1e-4);
 // TLS model limits: far above n_c Qi -> Q_other, at n -> 0 and T -> 0 it is the parallel sum
 const m = { qtls0: 1e6, qother: 1e7, nc: 10, beta: 0.5, f_GHz: 6, T_mK: 1 };

@@ -248,7 +248,11 @@ function phPurcell() {
   const P = QVPhysics;
   const rows = QV.params.filter(r => P.num(r.T1_us) > 0 && P.num(r.T1_purcell_us) > 0);
   // Qubits whose sheet stores g, kappa, f_readout and f01 as well as T1: the calculator can be run on them.
-  const modelRows = QV.params.filter(r => P.num(r.T1_us) > 0 && P.purcellModelT1(r) > 0);
+  // Only transmon-like qubits: for a fluxonium or flux qubit the stored g is a bare coupling and the rate needs the 0-1
+  // matrix element, which the sheet does not store, so the leading-order formula does not apply to them.
+  const withInputs = QV.params.filter(r => P.num(r.T1_us) > 0 && P.purcellModelT1(r) > 0);
+  const modelRows = withInputs.filter(r => P.TRANSMON_LIKE.includes(r.type));
+  const skipped = withInputs.filter(r => !modelRows.includes(r));
   // loaded: the sheet row whose g, kappa and detuning the sliders currently hold, or null when the reader has moved one.
   const st = { g: 80, delta: 1500, kappa: 2, alpha: -220, loaded: null };
   const box = h("div"), chartBox = h("div"), calcOut = h("div"), modelBox = h("div");
@@ -273,9 +277,10 @@ function phPurcell() {
       { type: "line", label: "T1 = model limit", color: "var(--text)", width: 1.5, points: [{ x: lo, y: lo }, { x: hi, y: hi }] },
       { type: "line", label: "your design's limit", color: "var(--accent)", width: 2.5, points: [{ x: t1p, y: Math.min(...ys) * 0.8 }, { x: t1p, y: Math.max(...ys) * 1.2 }] }],
     xlabel: "Purcell limit (Δ/g)²/κ computed from the stored g, κ, f_readout and f01 (µs)", ylabel: "stored T1 (µs)", logx: true, logy: true, height: 320, readout: (x, y) => `T1 / model limit ${phPct(y / x)}` }),
-    phNote(`${modelRows.length} qubits from ${new Set(modelRows.map(r => r.citekey)).size} papers store g, κ, f_readout and f01, so the calculator's formula can be run on each: the horizontal position is computed here, never stated. ` +
+    phNote(`${modelRows.length} transmons from ${new Set(modelRows.map(r => r.citekey)).size} papers store g, κ, f_readout and f01, so the calculator's formula can be run on each: the horizontal position is computed here, never stated. ` +
       `A point near the diagonal is limited by its readout according to this simplest model. ${nOver ? `${nOver} hollow point${nOver > 1 ? "s sit" : " sits"} above the diagonal: a measured T1 longer than κ(g/Δ)² allows, so the leading-order formula is wrong for that circuit (a Purcell filter, or a limit the paper computed with a fuller model; hover for its stated limit). ` : ""}` +
-      `The chart above uses the limit the paper states; this one uses the limit the formula gives from the same sheet, and the two can differ.`));
+      `The chart above uses the limit the paper states, and this one the limit the formula gives from the same sheet. The two can differ.` +
+      (skipped.length ? ` ${skipped.length} more qubit${skipped.length > 1 ? "s" : ""} (${[...new Set(skipped.map(r => words(r.type)))].join(", ")}: ${skipped.map(r => sourceLabel(r.citekey)).join(", ")}) store${skipped.length > 1 ? "" : "s"} the same inputs but ${skipped.length > 1 ? "are" : "is"} left out. The formula is for a transmon, and for other qubits the stored g is a bare coupling whose Purcell rate also needs the 0-1 transition's matrix element, which is not stored.` : "")));
   };
   const draw = () => {
     const t1p = P.purcellT1(st.g, st.delta, st.kappa);
@@ -291,7 +296,7 @@ function phPurcell() {
         return phNote(h("b", {}, `${sourceLabel(r.citekey)} ${r.device_id}${r.label ? " " + r.label : ""} loaded. `),
           `g, κ and Δ = f_readout − f01 = ${phN(d, 4)} MHz come from its parameter sheet${d < 0 ? " (the qubit sits above its resonator; the model uses |Δ|, and the χ shown assumes the usual layout, so read χ with care)" : ""}; α ${P.num(r.anharmonicity_MHz) ? "too" : "is unchanged, the sheet does not store it"}. ` +
           `Its stored T1 is ${phN(+r.T1_us, 3)} µs, ${phPct(+r.T1_us / t1p)} of the model limit computed here${stated ? `; the paper states a limit of ${phN(stated, 3)} µs` : ""}. ` +
-          (r.type !== "transmon" ? `This is a ${words(r.type)}, so the transmon formula for χ does not apply to it. ` : "") + "Move any slider to leave the stored values.");
+          "Move any slider to leave the stored values.");
       })() : "");
     drawModelChart(t1p);
     if (!rows.length) { chartBox.replaceChildren(h("p.muted", {}, "No qubit has both a T1 and a stated Purcell limit yet.")); return; }
@@ -321,7 +326,7 @@ function phPurcell() {
   const calc = h("div.ph-controls.filters", {},
     s("g", "Coupling g/2π", 5, 300, 1, "MHz", "Qubit-resonator coupling"), s("delta", "Detuning f_r − f_q (qubit below the resonator)", 100, 8000, 10, "MHz", "The χ shown assumes the qubit sits below its readout resonator, the usual layout"),
     s("kappa", "Resonator linewidth κ/2π", 0.1, 20, 0.1, "MHz", "How fast the readout resonator leaks to the line"), s("alpha", "Anharmonicity α/2π", -400, -50, 5, "MHz", "Transmon anharmonicity"),
-    modelRows.length ? h("label.ph-pick", {}, h("span", {}, `Load a stored qubit (${modelRows.length} store g, κ, f_readout and f01)`), loadPick) : null);
+    modelRows.length ? h("label.ph-pick", {}, h("span", {}, `Load a stored transmon (${modelRows.length} store g, κ, f_readout and f01)`), loadPick) : null);
   draw();
   box.append(
     h("p", {}, "To read a qubit out it is coupled to a resonator that leaks into the measurement line. The qubit then leaks through the resonator too: ",

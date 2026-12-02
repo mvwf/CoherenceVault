@@ -53,7 +53,7 @@ from pathlib import Path
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from qvlib import BUILD_DIR, LOG_DIR, load_sources, parameter_rows, series_points, sub_device_map, to_si, T2_QUANTITIES  # noqa: E402
+from qvlib import BUILD_DIR, LOG_DIR, load_sources, parameter_rows, series_points, sub_device_map, to_si, to_si_basis, T2_QUANTITIES  # noqa: E402
 
 OUT = BUILD_DIR / "cvault_audit.csv"
 REVIEWED = LOG_DIR / "audit_reviewed.csv"   # findings a curator looked at: citekey,check,device,match,resolution,reviewed_by,date
@@ -333,11 +333,16 @@ def check_rate_vs_time(key, rec, dev, F) -> None:
     by = defaultdict(dict)
     for m in rec.get("measurements") or []:
         if cur(m) and m.get("device") == did and m["quantity"] in ("T1", "Gamma1") and not m.get("qualifier"):
-            by[(m["statistic"], tuple(m.get("labels") or ()), str(m.get("conditions") or {}))][m["quantity"]] = to_si(m["value"], m["unit"])
+            k = (m["statistic"], tuple(m.get("labels") or ()), str(m.get("conditions") or {}))
+            by[k][m["quantity"]] = to_si_basis(m["value"], m["unit"], m.get("basis"))   # Gamma1 as the decay rate 1/T1
+            if m["quantity"] == "Gamma1":
+                by[k]["basis"] = m.get("basis")
     for k, d in by.items():
         if "T1" in d and "Gamma1" in d:
             prod = d["T1"] * d["Gamma1"]
-            if not (0.8 <= prod <= 1.25 or 0.8 <= prod / (2 * math.pi) <= 1.25):
+            # A rate of unstated basis may be Gamma1 or Gamma1/2pi, so either product passes.
+            ok = 0.8 <= prod <= 1.25 or (d.get("basis") == "unstated" and 0.8 <= prod * 2 * math.pi <= 1.25)
+            if not ok:
                 F.add(key, did, "rate_vs_time", "warn", f"{k[0]} T1 {fmt(d['T1'])} s and Gamma1 {fmt(d['Gamma1'])} 1/s are not reciprocal (product {prod:.2f})")
 
 

@@ -39,9 +39,29 @@ quantities:
   Ql:            {units: ['1'], meaning: Resonator loaded (total) Q, 1/Ql = 1/Qi + 1/Qc}
   Q_TLS0:        {units: ['1'], meaning: TLS-limited Q at zero power and temperature (inverse linear TLS absorption) from a TLS model fit}
   Q_other:       {units: ['1'], meaning: Power- and temperature-independent Q from a loss-model fit (the high-power asymptote of Qi)}
-  Gamma1:        {units: [1/ns, 1/us, 1/ms, 1/s], meaning: Energy relaxation rate 1/T1 as reported (say angular or ordinary in notes if stated)}
-  Gamma_phi:     {units: [1/ns, 1/us, 1/ms, 1/s], meaning: Pure dephasing rate as reported}
-  tan_delta:     {units: ['1'], meaning: "Loss tangent, state interface or bulk and model in notes"}
+  # A quantity with `bases` needs a `basis` on every measurement and series (schema/schema.md, "Bases"). The basis says
+  # what kind of number is stored, so that numbers of different kinds are never compared by accident.
+  Gamma1:
+    units: [1/ns, 1/us, 1/ms, 1/s]
+    meaning: Energy relaxation rate as reported (the basis says whether it is 1/T1 or 1/T1 divided by 2 pi)
+    bases:
+      decay_rate: "The stored number is the decay rate itself, Gamma = 1/T for an exponential decay. A rate printed in 1/s or rad/s, or defined by the source as 1/T1 or 1/T2 - 1/(2 T1), is this. build.py value_si = value in 1/s"
+      decay_rate_over_2pi: "The stored number is Gamma/2pi, an ordinary frequency, as when the source prints Gamma/2pi = 1.2 MHz or Gamma = 2pi x 1.2 MHz. Then 1/T = 2 pi x value. build.py value_si = 2 pi x value in 1/s"
+      unstated: "The source gives the rate in Hz, kHz or MHz without saying whether it is Gamma or Gamma/2pi. build.py value_si = value in 1/s as printed, which is the decay rate or 1/(2 pi) of it"
+  Gamma_phi:
+    units: [1/ns, 1/us, 1/ms, 1/s]
+    meaning: Pure dephasing rate as reported (the basis says whether it is the rate or the rate divided by 2 pi)
+    bases:
+      decay_rate: "The stored number is the decay rate itself, Gamma = 1/T for an exponential decay. A rate printed in 1/s or rad/s, or defined by the source as 1/T1 or 1/T2 - 1/(2 T1), is this. build.py value_si = value in 1/s"
+      decay_rate_over_2pi: "The stored number is Gamma/2pi, an ordinary frequency, as when the source prints Gamma/2pi = 1.2 MHz or Gamma = 2pi x 1.2 MHz. Then 1/T = 2 pi x value. build.py value_si = 2 pi x value in 1/s"
+      unstated: "The source gives the rate in Hz, kHz or MHz without saying whether it is Gamma or Gamma/2pi. build.py value_si = value in 1/s as printed, which is the decay rate or 1/(2 pi) of it"
+  tan_delta:
+    units: ['1']
+    meaning: "Loss tangent. The basis says whether it is the loss of a whole mode or of one material, interface or element. State the model in notes"
+    bases:
+      mode: "Loss of the whole resonator or qubit mode, or the share of it from one channel, with no participation divided out: F delta_TLS, 1/Q_TLS0, low-power 1/Qi, 1/(omega T1). Comparable with 1/Q"
+      intrinsic: "Loss tangent of one material, layer, interface, junction barrier or circuit element, with that region's participation (filling factor) divided out: an interface or bulk substrate tan delta, an oxide delta0 = F delta0 / F, a fluxonium 1/Q_cap. A participation ratio times it gives its share of 1/Q"
+      unstated: Neither the record nor the source says which
   F1Q:           {units: [percent], meaning: "Single-qubit gate fidelity, state method in notes"}
   F2Q:           {units: [percent], meaning: "Two-qubit gate fidelity, state gate and method in notes"}
   readout_error: {units: [percent], meaning: Readout assignment error}
@@ -67,7 +87,13 @@ quantities:
   # A rate the source gives in 1/us (angular) is not converted: say so in notes and leave it out if no unit fits.
   f01:           {units: [MHz, GHz], meaning: "Qubit 0-1 transition frequency at the operating point (put the flux point in conditions.flux_Phi0)"}
   anharmonicity: {units: [MHz, GHz], signed: true, meaning: "Anharmonicity alpha/2pi = f12 - f01, negative for a transmon, whatever the paper's own definition. When the paper's definition (alpha = f01 - f12) or Hamiltonian (a term -(K/2) q^dag2 q^2 with K printed positive, which gives f12 - f01 = -K) fixes the sign, store -|alpha| and say so in notes. A transmon self-Kerr equal to f12 - f01 under the paper's Hamiltonian goes here. A bare magnitude with no definition, Hamiltonian or stated sign stays positive with a note"}
-  EJ:            {units: [MHz, GHz], meaning: "Josephson energy EJ/h"}
+  EJ:
+    units: [MHz, GHz]
+    meaning: "Josephson energy EJ/h. The basis says whether it is the whole Josephson element or one of several junctions"
+    bases:
+      element: "EJ of the device's whole Josephson element as it enters its Hamiltonian: the single junction, or a SQUID's combined EJ (EJ1 + EJ2, EJmax, a stated min or max of the tuning range, or the effective EJ at a stated flux)"
+      per_junction: "EJ of one junction of a SQUID or of a loop or array with several junctions (EJ1 or EJ2, the larger or smaller junction, each junction of a flux qubit or SNAIL). Never shown as the device EJ in the parameter sheet"
+      unstated: Neither the record nor the source says which
   EC:            {units: [MHz, GHz], meaning: "Charging energy EC/h = e^2/(2 C h) unless notes give another convention"}
   EL:            {units: [MHz, GHz], meaning: "Inductive energy EL/h of a fluxonium or similar superinductance"}
   EJ_EC:         {units: ['1'], meaning: "Ratio EJ/EC as the source states it"}

@@ -28,8 +28,13 @@ devices:
     coupler is not a qubit and is kept in these notes. All Table I values were taken with both qubits at their half-flux
     sweet spots and the coupler phi minus mode at 0.3 Phi0 (the off position), and the T2 values with the other qubit in
     its ground state. Table I gives f10 of 0.0618 GHz for qubit a and 0.0484 GHz for qubit b, while the main text (Sec.
-    II) and Fig. 1c give 48 MHz for qubit A and 61 MHz for qubit B, and anharmonicities 4.6 and 5.2 GHz against 4.41 and
-    5.06 GHz in the table. Only the table is stored. The XX coupling J was tuned from -20 to 15 MHz in the measured
+    II) and Fig. 1c give 48 MHz for qubit A and 61 MHz for qubit B. The circuit parameters in the same table support the
+    main-text assignment (curator's fluxonium diagonalization at half flux gives about 51 MHz for A and 65 MHz for B), so
+    the main-text f01 (series S9) is current and the Table I f10 row (S1) is marked superseded as a within-source
+    conflict, not a version change. The main text gives anharmonicities 4.6 and 5.2 GHz for A and B, the same assignment
+    as the table's 4.41 and 5.06 GHz, but the same diagonalization gives about 5.05 GHz for A and 4.42 GHz for B, so the
+    stored anharmonicities (S2) are probably also swapped. No text in the source states that opposite assignment, so S2
+    is kept as printed with a note. The XX coupling J was tuned from -20 to 15 MHz in the measured
     coupler range (-35 to 70 MHz in simulation over the full range), not stored because it changes sign. Readout
     dispersive shifts of about 0.7 MHz from the computational levels are not stored because the paper does not say
     whether this is chi or the full shift. Active reset fidelities are 93 and 95 percent.
@@ -228,8 +233,11 @@ series:
   method: table
   data_location: Table I (f10)
   conditions: {flux_Phi0: sweet_spot}
-  notes: Bare f10 at the half-flux sweet spot as printed. The main text and Fig. 1c give the opposite assignment (A 48
-    MHz, B 61 MHz), see the device notes.
+  source_version: arXiv:2309.05720v2
+  status: superseded
+  notes: Bare f10 at the half-flux sweet spot as printed. Superseded within the same version, not by a newer one. Sec. II
+    and Fig. 1c of the same paper give the opposite assignment (A 48 MHz, B 61 MHz), which the table's own EJ, EC and EL
+    support (curator's check, about 51 and 65 MHz). See series S9 and the device notes.
 - id: S2
   device: D1
   kind: per_device
@@ -242,7 +250,10 @@ series:
   method: table
   data_location: Table I (alpha)
   conditions: {flux_Phi0: sweet_spot}
-  notes: alpha = f21 - f10, positive for a fluxonium. The main text gives 4.6 and 5.2 GHz.
+  notes: alpha = f21 - f10, positive for a fluxonium. The main text (Sec. II, Fig. 1c) gives 4.6 and 5.2 GHz with the
+    same assignment. However, the table's own EJ, EC and EL give about 5.05 GHz for A and 4.42 GHz for B (curator's
+    fluxonium diagonalization at half flux), so this row is probably swapped between A and B like the f10 row. Kept as
+    printed because no text in the source states the opposite assignment.
 - id: S3
   device: D1
   kind: per_device
@@ -281,6 +292,22 @@ series:
   data_location: Table I (T2e)
   conditions: {flux_Phi0: sweet_spot}
   notes: Other qubit in its ground state.
+- id: S9
+  device: D1
+  kind: per_device
+  quantity: f01
+  unit: MHz
+  columns: [label, value]
+  points:
+  - [A, 48]
+  - [B, 61]
+  method: text
+  data_location: Sec. II (omega_a, omega_b) and Fig. 1c
+  conditions: {flux_Phi0: sweet_spot}
+  notes: Qubit splittings at half flux as the main text and Fig. 1c assign them. They replace the Table I f10 row (S1),
+    which gives the opposite assignment, because the table's own EJ, EC and EL support this one (curator's check, about
+    51 MHz for A and 65 MHz for B). Sec. III lists bare qubit frequencies of 48.4 and 61.8 MHz with pi/2 pulse lengths
+    of 83.3 and 65.1 ns, in the same order, but does not name the qubits there, so those values are not stored.
 - id: S6
   device: D1
   kind: per_device

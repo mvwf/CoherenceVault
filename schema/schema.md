@@ -292,7 +292,12 @@ or per_device series (a table with one row per qubit), exactly like T1. The quan
 * `chi` is half the resonator shift between the qubit in g and in e (H = chi a^dag a sigma_z). When the paper
   states the full shift, or defines its chi as the full shift (H = chi a^dag a |e><e|), store `two_chi`. The
   audit compares both with the transmon dispersive formula, which catches a factor-of-two slip.
-* `anharmonicity`, `chi`, `two_chi` and `zz` are signed and keep the paper's sign.
+* `anharmonicity`, `chi`, `two_chi` and `zz` are signed. `chi`, `two_chi` and `zz` keep the paper's sign.
+  `anharmonicity` is always f12 - f01, whatever the paper's own definition. When the paper defines alpha as
+  f01 - f12, or its Hamiltonian fixes the sign (a term -(K/2) q^dag2 q^2 with K printed positive gives f12 - f01 = -K,
+  and -K q^dag2 q^2 gives -2K), store -|alpha| and say so in notes. A transmon self-Kerr (chi_qq, K_q) that equals
+  f12 - f01 under the paper's Hamiltonian is stored as `anharmonicity`. Only a bare magnitude, with no definition,
+  Hamiltonian or stated sign, stays positive, with a note.
 * A parameter table such as "Table I, device parameters" becomes one per_device series per column, sharing
   the device's labels, so that each qubit's f01, alpha, f_readout, kappa, chi and T1 line up.
 * A value the paper computes (a Purcell limit, a simulated EC) is stored as the paper states it, with

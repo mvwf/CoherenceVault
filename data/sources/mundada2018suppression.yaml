@@ -48,8 +48,12 @@ measurements:
 - {device: D1, quantity: f01, value: 5.163, unit: GHz, statistic: single, labels: [Q2], data_location: Table S1}
 - {device: D2, quantity: f01, value: 6.143, unit: GHz, statistic: single, labels: [Q1], data_location: Table S1}
 - {device: D2, quantity: f01, value: 6.421, unit: GHz, statistic: single, labels: [Q2], data_location: Table S1}
-- {device: D1, quantity: anharmonicity, value: 400, unit: MHz, statistic: single, data_location: Table S1, notes: Printed positive for both qubits.}
-- {device: D2, quantity: anharmonicity, value: 330, unit: MHz, statistic: single, data_location: Table S1, notes: Printed positive for both qubits.}
+- {device: D1, quantity: anharmonicity, value: 400, unit: MHz, statistic: single, data_location: Table S1, status: superseded, notes: Printed positive for both qubits.}
+- {device: D1, quantity: anharmonicity, value: -400, unit: MHz, statistic: single, data_location: Table S1, source_version: "arXiv:1810.04182v2",
+   notes: "Table S1 prints alpha/2pi = 400 MHz for both qubits, and Eq. 1 enters it as -(alpha/2) a^dag a^dag a a, so f12 - f01 = -alpha. Stored in the vocabulary convention by a sign change only. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3)."}
+- {device: D2, quantity: anharmonicity, value: 330, unit: MHz, statistic: single, data_location: Table S1, status: superseded, notes: Printed positive for both qubits.}
+- {device: D2, quantity: anharmonicity, value: -330, unit: MHz, statistic: single, data_location: Table S1, source_version: "arXiv:1810.04182v2",
+   notes: "Table S1 prints alpha/2pi = 330 MHz for both qubits, and Eq. 1 enters it as -(alpha/2) a^dag a^dag a a, so f12 - f01 = -alpha. Stored in the vocabulary convention by a sign change only. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3)."}
 - {device: D1, quantity: EJ_EC, value: 20, unit: '1', statistic: typical, data_location: p. 2}
 - {device: D2, quantity: EJ_EC, value: 53, unit: '1', statistic: typical, data_location: p. 2}
 - {device: D1, quantity: F1Q, value: 99.8, unit: percent, statistic: single, qualifier: '>', data_location: "p. 2, Fig. 3", notes: Individual RB average gate fidelity for both qubits.}

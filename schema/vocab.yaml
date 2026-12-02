@@ -66,7 +66,7 @@ quantities:
   # so "kappa/2pi = 1.2 MHz" and "kappa = 2pi x 1.2 MHz" are both stored as kappa 1.2 MHz. Energies are E/h.
   # A rate the source gives in 1/us (angular) is not converted: say so in notes and leave it out if no unit fits.
   f01:           {units: [MHz, GHz], meaning: "Qubit 0-1 transition frequency at the operating point (put the flux point in conditions.flux_Phi0)"}
-  anharmonicity: {units: [MHz, GHz], signed: true, meaning: "Anharmonicity alpha/2pi = f12 - f01, negative for a transmon. Keep the sign the text or Hamiltonian fixes, a bare magnitude stays positive with a note"}
+  anharmonicity: {units: [MHz, GHz], signed: true, meaning: "Anharmonicity alpha/2pi = f12 - f01, negative for a transmon, whatever the paper's own definition. When the paper's definition (alpha = f01 - f12) or Hamiltonian (a term -(K/2) q^dag2 q^2 with K printed positive, which gives f12 - f01 = -K) fixes the sign, store -|alpha| and say so in notes. A transmon self-Kerr equal to f12 - f01 under the paper's Hamiltonian goes here. A bare magnitude with no definition, Hamiltonian or stated sign stays positive with a note"}
   EJ:            {units: [MHz, GHz], meaning: "Josephson energy EJ/h"}
   EC:            {units: [MHz, GHz], meaning: "Charging energy EC/h = e^2/(2 C h) unless notes give another convention"}
   EL:            {units: [MHz, GHz], meaning: "Inductive energy EL/h of a fluxonium or similar superinductance"}

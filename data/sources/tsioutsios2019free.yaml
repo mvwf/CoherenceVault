@@ -376,10 +376,24 @@ series:
   - - F
     - 0.24
   method: table
+  status: superseded
   data_location: Supplementary Table I
   statistic: reported
   notes: Paper defines alpha as f_ge minus f_ef, so the positive values here are the paper sign and magnitude, opposite
     to the f12 minus f01 convention of the vocabulary.
+- id: S7
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: GHz
+  columns: [label, value]
+  points: [[A, -0.23], [B, -0.25], [C, -0.26], [D, -0.25], [E, -0.26], [F, -0.24]]
+  method: table
+  data_location: Supplementary Table I
+  statistic: reported
+  source_version: arXiv:1911.05924v2
+  notes: The table caption and main text define alpha = omega_ge - omega_ef and print positive values. Stored as f12 - f01,
+    the vocabulary convention, by a sign change only. Supersedes series S5 (audit 2026-12-01, finding M3).
 - id: S6
   device: D1
   kind: per_device

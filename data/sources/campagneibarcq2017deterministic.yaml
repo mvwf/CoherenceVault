@@ -139,8 +139,23 @@ series:
   unit: MHz
   columns: [label, value]
   method: table
+  status: superseded
   data_location: Supplement Table I
   notes: Printed as chi_qq/2pi, positive.
   points: [[Alice, 200], [Bob, 240]]
+- id: S8
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  columns: [label, value]
+  method: table
+  data_location: Supplement Table I
+  source_version: arXiv:1712.05854v1
+  notes: Table I prints the transmon self-Kerr chi_qq/2pi as 200 (Alice) and 240 MHz (Bob). Eq. S7 writes the transmon term
+    as -(chi_qq/2)(q^dag q)^2, the same form as Eq. 1 with the anharmonicity alpha, so chi_qq is alpha and f12 - f01 =
+    -chi_qq. The main text also gives alpha of about 2 pi x 200 MHz. Stored in the vocabulary convention by a sign change
+    only. Supersedes series S7 (audit 2026-12-01, finding M3).
+  points: [[Alice, -200], [Bob, -240]]
 pending_figures:
 - {figure: Fig. 4, what: Remote entanglement populations and correlator versus time}

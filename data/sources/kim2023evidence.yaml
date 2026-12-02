@@ -52,11 +52,19 @@ measurements:
 - {device: D1, quantity: f01, value: 4.34, unit: GHz, statistic: min, n: 127, data_location: SI Table S1}
 - {device: D1, quantity: f01, value: 4.96, unit: GHz, statistic: max, n: 127, data_location: SI Table S1}
 - {device: D1, quantity: anharmonicity, value: 311.07, unit: MHz, statistic: median, n: 127, data_location: SI Table S1,
-   notes: Printed as f01 minus f12 (positive).}
+   status: superseded, notes: Printed as f01 minus f12 (positive).}
 - {device: D1, quantity: anharmonicity, value: 310.77, unit: MHz, statistic: mean, uncertainty: 11.48, n: 127, data_location: SI Table S1,
-   notes: Printed as f01 minus f12 (positive).}
-- {device: D1, quantity: anharmonicity, value: 280.56, unit: MHz, statistic: min, n: 127, data_location: SI Table S1}
-- {device: D1, quantity: anharmonicity, value: 356.92, unit: MHz, statistic: max, n: 127, data_location: SI Table S1}
+   status: superseded, notes: Printed as f01 minus f12 (positive).}
+- {device: D1, quantity: anharmonicity, value: 280.56, unit: MHz, statistic: min, n: 127, data_location: SI Table S1, status: superseded}
+- {device: D1, quantity: anharmonicity, value: 356.92, unit: MHz, statistic: max, n: 127, data_location: SI Table S1, status: superseded}
+- {device: D1, quantity: anharmonicity, value: -311.07, unit: MHz, statistic: median, n: 127, data_location: SI Table S1, source_version: VoR,
+   notes: "SI Table S1 labels this row f01 minus f12 and prints it positive. Stored as f12 minus f01, the vocabulary convention, by a sign change only. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3)."}
+- {device: D1, quantity: anharmonicity, value: -310.77, unit: MHz, statistic: mean, uncertainty: 11.48, n: 127, data_location: SI Table S1,
+   source_version: VoR, notes: "SI Table S1 labels this row f01 minus f12 and prints it positive. Stored as f12 minus f01, the vocabulary convention, by a sign change only. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3)."}
+- {device: D1, quantity: anharmonicity, value: -356.92, unit: MHz, statistic: min, n: 127, data_location: SI Table S1, source_version: VoR,
+   notes: "SI Table S1 labels this row f01 minus f12 and prints it positive. Stored as f12 minus f01, the vocabulary convention, by a sign change only. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3). The table's max of f01 minus f12 becomes the min after the sign change."}
+- {device: D1, quantity: anharmonicity, value: -280.56, unit: MHz, statistic: max, n: 127, data_location: SI Table S1, source_version: VoR,
+   notes: "SI Table S1 labels this row f01 minus f12 and prints it positive. Stored as f12 minus f01, the vocabulary convention, by a sign change only. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3). The table's min of f01 minus f12 becomes the max after the sign change."}
 - {device: D1, quantity: chi, value: 1.11, unit: MHz, statistic: mean, uncertainty: 0.20, data_location: SI Sec. I, notes: Stated as chi/2pi average.}
 - {device: D1, quantity: kappa, value: 3.80, unit: MHz, statistic: mean, uncertainty: 1.09, data_location: SI Sec. I, notes: Stated as kappa/2pi average.}
 - {device: D2, quantity: T1, value: 183.54, unit: us, statistic: median, n: 65, per_device_statistic: time_avg, data_location: SI Table S1}
@@ -72,11 +80,19 @@ measurements:
 - {device: D2, quantity: f01, value: 4.54, unit: GHz, statistic: min, n: 65, data_location: SI Table S1}
 - {device: D2, quantity: f01, value: 4.93, unit: GHz, statistic: max, n: 65, data_location: SI Table S1}
 - {device: D2, quantity: anharmonicity, value: 333.36, unit: MHz, statistic: median, n: 65, data_location: SI Table S1,
-   notes: Printed as f01 minus f12 (positive).}
+   status: superseded, notes: Printed as f01 minus f12 (positive).}
 - {device: D2, quantity: anharmonicity, value: 333.99, unit: MHz, statistic: mean, uncertainty: 5.61, n: 65, data_location: SI Table S1,
-   notes: Printed as f01 minus f12 (positive).}
-- {device: D2, quantity: anharmonicity, value: 316.04, unit: MHz, statistic: min, n: 65, data_location: SI Table S1}
-- {device: D2, quantity: anharmonicity, value: 355.56, unit: MHz, statistic: max, n: 65, data_location: SI Table S1}
+   status: superseded, notes: Printed as f01 minus f12 (positive).}
+- {device: D2, quantity: anharmonicity, value: 316.04, unit: MHz, statistic: min, n: 65, data_location: SI Table S1, status: superseded}
+- {device: D2, quantity: anharmonicity, value: 355.56, unit: MHz, statistic: max, n: 65, data_location: SI Table S1, status: superseded}
+- {device: D2, quantity: anharmonicity, value: -333.36, unit: MHz, statistic: median, n: 65, data_location: SI Table S1, source_version: VoR,
+   notes: "SI Table S1 labels this row f01 minus f12 and prints it positive. Stored as f12 minus f01, the vocabulary convention, by a sign change only. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3)."}
+- {device: D2, quantity: anharmonicity, value: -333.99, unit: MHz, statistic: mean, uncertainty: 5.61, n: 65, data_location: SI Table S1,
+   source_version: VoR, notes: "SI Table S1 labels this row f01 minus f12 and prints it positive. Stored as f12 minus f01, the vocabulary convention, by a sign change only. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3)."}
+- {device: D2, quantity: anharmonicity, value: -355.56, unit: MHz, statistic: min, n: 65, data_location: SI Table S1, source_version: VoR,
+   notes: "SI Table S1 labels this row f01 minus f12 and prints it positive. Stored as f12 minus f01, the vocabulary convention, by a sign change only. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3). The table's max of f01 minus f12 becomes the min after the sign change."}
+- {device: D2, quantity: anharmonicity, value: -316.04, unit: MHz, statistic: max, n: 65, data_location: SI Table S1, source_version: VoR,
+   notes: "SI Table S1 labels this row f01 minus f12 and prints it positive. Stored as f12 minus f01, the vocabulary convention, by a sign change only. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3). The table's min of f01 minus f12 becomes the max after the sign change."}
 - {device: D2, quantity: chi, value: 1.46, unit: MHz, statistic: mean, uncertainty: 0.51, data_location: SI Sec. I, notes: Stated as chi/2pi average.}
 - {device: D2, quantity: kappa, value: 0.28, unit: MHz, statistic: mean, uncertainty: 0.04, data_location: SI Sec. I, notes: Stated as kappa/2pi average.}
 pending_figures:

@@ -352,6 +352,7 @@ measurements:
   unit: MHz
   statistic: min
   data_location: Sec. IV (Qubit characterization)
+  status: superseded
   notes: Anharmonicities typically ranged from 300 to 450 MHz, across annealed and unannealed devices. Sec. IV defines
     alpha/2pi = f01 - f12 = 2 f01 - f02, so the values are positive.
 - device: D1
@@ -360,7 +361,26 @@ measurements:
   unit: MHz
   statistic: max
   data_location: Sec. IV (Qubit characterization)
+  status: superseded
   notes: Upper end of the typical 300 to 450 MHz range.
+- device: D1
+  quantity: anharmonicity
+  value: -450
+  unit: MHz
+  statistic: min
+  data_location: Sec. IV (Qubit characterization)
+  source_version: arXiv:2103.09163v2
+  notes: Sec. IV gives a typical range of 300 to 450 MHz across annealed and unannealed devices and defines alpha/2pi =
+    f01 - f12. Stored as f12 - f01, the vocabulary convention, by a sign change only, so the 450 MHz end becomes the
+    min. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3).
+- device: D1
+  quantity: anharmonicity
+  value: -300
+  unit: MHz
+  statistic: max
+  data_location: Sec. IV (Qubit characterization)
+  source_version: arXiv:2103.09163v2
+  notes: The 300 MHz end of the typical range, sign changed to the f12 - f01 convention as for the min. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3).
 - device: D1
   quantity: C_sigma
   value: 67
@@ -538,8 +558,27 @@ series:
   - [A5, 417]
   - [B7, 376]
   method: table
+  status: superseded
   data_location: Table II (unannealed)
   notes: Sec. IV defines alpha/2pi = f01 - f12 = 2 f01 - f02, so the values are positive.
+- id: S13
+  device: D1
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [A6, -404]
+  - [B9, -439]
+  - [A9, -426]
+  - [A5, -417]
+  - [B7, -376]
+  method: table
+  data_location: Table II (unannealed)
+  source_version: arXiv:2103.09163v2
+  notes: Table II prints alpha/2pi positive, and Sec. IV defines it as f01 - f12 = 2 f01 - f02. Stored as f12 - f01,
+    the vocabulary convention, by a sign change only. Supersedes series S11 (audit 2026-12-01, finding M3).
 - id: S12
   device: D2
   kind: per_device
@@ -554,8 +593,27 @@ series:
   - [K5, 339]
   - [J6, 368]
   method: table
+  status: superseded
   data_location: Table II (annealed)
   notes: Sec. IV defines alpha/2pi = f01 - f12 = 2 f01 - f02, so the values are positive.
+- id: S14
+  device: D2
+  kind: per_device
+  quantity: anharmonicity
+  unit: MHz
+  statistic: single
+  columns: [label, value]
+  points:
+  - [J4, -414]
+  - [K7, -343]
+  - [J7, -362]
+  - [K5, -339]
+  - [J6, -368]
+  method: table
+  data_location: Table II (annealed)
+  source_version: arXiv:2103.09163v2
+  notes: Table II prints alpha/2pi positive, and Sec. IV defines it as f01 - f12 = 2 f01 - f02. Stored as f12 - f01,
+    the vocabulary convention, by a sign change only. Supersedes series S12 (audit 2026-12-01, finding M3).
 pending_figures:
 - {figure: Fig. 2, what: "DC I-V and dI/dV of 1 um2 test junctions at 20 mK, annealed and unannealed"}
 - {figure: Fig. 4, what: Two-tone spectroscopy of a flux-tunable two-junction MET showing avoided crossings with TLS}

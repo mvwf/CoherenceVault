@@ -106,7 +106,14 @@ measurements:
     conditions: {photon_number: 1}, notes: 20 um centre width (12 um gap) resonator after PVD SiO2 deposition and vapor-HF removal.}
 - {device: D3, quantity: Ic, value: 17.1, unit: nA, statistic: single, data_location: Section II.B and Fig. 2e, conditions: {temperature_mK: 100}}
 - {device: D3, quantity: Rn, value: 6.1, unit: Ohm, statistic: single, data_location: Section II.B and Fig. 2e, conditions: {temperature_mK: 100},
-    notes: "From a linear fit above 0.5 mV of the low-temperature I-V, as stated."}
+    source_version: arXiv:2503.11010v1, status: superseded, notes: "From a linear fit above 0.5 mV of the low-temperature I-V,
+      as stated. arXiv v1 prints the unit as Ohm in both the text and the Fig. 2e caption. That unit conflicts with the paper's
+      own Ic 17.1 nA and IcRn 104 uV (which imply about 6.1 kOhm, curator's check) and with the room-temperature series S5.
+      The published version prints kOhm, so this row is superseded by the VoR row below."}
+- {device: D3, quantity: Rn, value: 6.1, unit: kOhm, statistic: single, data_location: Results (Window junction characterization) and Fig. 2e caption,
+    source_version: VoR, conditions: {temperature_mK: 100}, notes: "From a linear fit above 0.5 mV of the low-temperature I-V, as stated.
+      The published version (npj Quantum Inf. 12, 98, CC BY-NC-ND 4.0) prints kOhm where arXiv v1 printed Ohm. Ic, 2 Delta and
+      IcRn are unchanged between the two versions."}
 - {device: D3, quantity: gap_voltage, value: 0.38, unit: mV, statistic: single, data_location: Section II.B and Fig. 2e, notes: Stated as 2 Delta.}
 series:
 - id: S1

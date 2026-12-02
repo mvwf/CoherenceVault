@@ -22,7 +22,8 @@ devices:
     finds TLSs whose lifetimes exceed one second (Fig. 4c, three TLSs). T1 is about 100 us and drifts between cooldowns
     and with flux; Table I lists T1 and Ramsey T2 as ranges for eleven cooldowns between May 2025 and Jul 2026 without
     saying which sample each row is (the TLS frequencies suggest both appear). EJ dropped with aging over the cooldowns
-    (Fig. 5c), so the EJ values are those stated in the main text.
+    (Fig. 5c), so the EJ values are those stated in the main text. The main text gives EJ and EC per sample in the reverse
+    of Fig. 5c, see series S3 and S5.
   sub_devices:
   - {label: Sample 1}
   - {label: Sample 2, notes: Same design without the two readout lines extending into the transmon; aged about a year
@@ -77,11 +78,25 @@ series:
 - {id: S1, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: text,
    data_location: Main text p. 2, notes: At the zero-flux sweet spot, points: [[Sample 1, 3.9], [Sample 2, 3.1]]}
 - {id: S2, device: D1, kind: per_device, quantity: EJ, unit: GHz, columns: [label, value], method: text,
-   data_location: Main text p. 2, points: [[Sample 1, 8.3], [Sample 2, 14.42]]}
+   data_location: Main text p. 2, points: [[Sample 1, 8.3], [Sample 2, 14.42]], status: superseded,
+   notes: "Superseded by S5. The main text pairs the two EJ values with the samples in this order, but Supplement Fig. 5c
+     plots the opposite assignment."}
 - {id: S3, device: D1, kind: per_device, quantity: EC, unit: GHz, columns: [label, value], method: text,
-   data_location: Main text p. 2, points: [[Sample 1, 0.164], [Sample 2, 0.147]]}
+   data_location: Main text p. 2, points: [[Sample 1, 0.164], [Sample 2, 0.147]],
+   notes: "Stored as the main text assigns it, because no other part of the paper gives EC per sample. The same sentence
+     assigns EJ in the reverse of Supplement Fig. 5c (see S5), so this pairing is doubtful. Curator's check with a
+     charge-basis transmon model. With EJ from S5, these EC values give f01 4.18 GHz for Sample 1 and 2.97 GHz for Sample
+     2. With the two EC values exchanged, they give 3.965 and 3.126 GHz, which match the sweet-spot frequencies of S1
+     (3.9 and 3.1 GHz) and the first points of Fig. 5c. Raised for review."}
 - {id: S4, device: D1, kind: per_device, quantity: f_readout, unit: GHz, columns: [label, value], method: text,
    data_location: Main text p. 2, points: [[Sample 1, 6.906], [Sample 2, 7.493]]}
+- {id: S5, device: D1, kind: per_device, quantity: EJ, unit: GHz, columns: [label, value], method: text,
+   data_location: "Main text p. 2 (values), Supplement Fig. 5c (sample assignment)",
+   points: [[Sample 1, 14.42], [Sample 2, 8.3]],
+   notes: "Replaces S2. The values are printed in the main text, which pairs 8.3 GHz with Sample 1. Supplement Fig. 5c
+     instead plots Sample 1 (red, the qubit near 3.9 GHz) starting near 14.4 GHz and falling to about 12 GHz with aging,
+     and Sample 2 (green, near 3.1 GHz) near 8.3 GHz throughout. The 14.42 GHz value matches the first cooldown of Sample 1 in that figure.
+     A charge-basis transmon model agrees. 8.3 GHz cannot give 3.9 GHz with either EC (3.13 or 2.97 GHz)."}
 setups:
 - id: W1
   devices: [D1]

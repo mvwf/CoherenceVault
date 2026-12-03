@@ -44,4 +44,4 @@ The full format is in [`schema/schema.md`](../schema/schema.md), and the allowed
 
 The published website also serves these tables as plain files at `https://mvwf.github.io/CoherenceVault/data/csv/<name>.csv`, so a script can read them without a copy of the repository. Its Python page has ready-made notebooks.
 
-Values are stored in the unit the paper used. The column `value_si` converts them to SI units, so that numbers from different papers can be sorted together.
+Values are stored in the unit the paper used. The column `value_si` converts them to SI units, so that numbers from different papers can be sorted together. Rates are the one exception to a plain unit change. For `Gamma1` and `Gamma_phi`, `value_si` is the decay rate 1/T in 1/s, so a rate the paper printed as Gamma/2pi is multiplied by 2 pi. The column `basis` says which kind of number a `Gamma1`, `Gamma_phi`, `tan_delta` or `EJ` row is (a decay rate or Gamma/2pi, a whole-mode or intrinsic loss tangent, a whole SQUID's EJ or one junction's), see "Bases" in [`schema/schema.md`](../schema/schema.md).

@@ -47,7 +47,7 @@ measurements:
 series:
 - {id: S1, device: D1, kind: per_device, quantity: EC, unit: GHz, columns: [label, value, err], method: text,
    data_location: Fig. 2 caption, points: [[sample_Fig2b, 9.25, 0.10], [sample_Fig2iii, 17.45, 0.13]]}
-- {id: S2, device: D1, kind: per_device, quantity: EJ, unit: GHz, columns: [label, value, err], method: text,
+- {id: S2, device: D1, kind: per_device, quantity: EJ, basis: element, unit: GHz, columns: [label, value, err], method: text,
    data_location: Fig. 2 caption, notes: Maximum EJ of the SQUID., points: [[sample_Fig2b, 20.24, 0.10], [sample_Fig2iii, 15.5, 0.2]]}
 pending_figures:
 - {figure: Fig. 4c, what: T2 against gate charge}

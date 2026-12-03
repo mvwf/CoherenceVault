@@ -52,9 +52,9 @@ devices:
     substrate: {material: sapphire, orientation: c-plane}
     base_film: {material: alpha-Ta, thickness_nm: 200, details: Room-temperature growth on a 2 nm Nb seed layer}
 measurements:
-- {device: D1, quantity: tan_delta, value: 5.0e-6, unit: '1', statistic: mean, data_location: p. 7 text and Abstract,
+- {device: D1, quantity: tan_delta, basis: mode, value: 5.0e-6, unit: '1', statistic: mean, data_location: p. 7 text and Abstract,
    notes: "Low-power loss tangent (defined as 1/Qi) from TLS fits, averaged over the three designs, plus or minus 1e-6"}
-- {device: D2, quantity: tan_delta, value: 1.5e-5, unit: '1', statistic: mean, data_location: p. 7 text and Abstract,
+- {device: D2, quantity: tan_delta, basis: mode, value: 1.5e-5, unit: '1', statistic: mean, data_location: p. 7 text and Abstract,
    notes: "Low-power loss tangent (defined as 1/Qi) from TLS fits, averaged over the three designs, plus or minus 0.1e-5"}
 pending_figures:
 - {figure: Fig. 3b, what: Loss tangent against photon number for the three non-nucleated designs}

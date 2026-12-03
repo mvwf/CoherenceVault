@@ -278,6 +278,7 @@ measurements:
   notes: Low-power internal quality factor near one million for the 3 um gap CPW resonators, as the abstract states it.
 - device: D1
   quantity: tan_delta
+  basis: mode
   value: 8.3e-7
   unit: '1'
   statistic: median
@@ -288,6 +289,7 @@ measurements:
     equal the median of the two Table S1 row medians.
 - device: D1
   quantity: tan_delta
+  basis: mode
   value: 4.8e-7
   unit: '1'
   statistic: median
@@ -297,6 +299,7 @@ measurements:
     the paper. Pooled over resonators.
 - device: D1
   quantity: tan_delta
+  basis: mode
   value: 1.27e-6
   unit: '1'
   statistic: median
@@ -305,6 +308,7 @@ measurements:
   notes: The two post-BOE chips re-measured after 4 and 6 weeks in air in their packages. Pooled over resonators.
 - device: D1
   quantity: tan_delta
+  basis: mode
   value: 1.52e-6
   unit: '1'
   statistic: median
@@ -314,6 +318,7 @@ measurements:
     resonators.
 - device: D1
   quantity: tan_delta
+  basis: mode
   value: 1.37e-6
   unit: '1'
   statistic: median
@@ -326,6 +331,7 @@ series:
   device: D1
   kind: per_device
   quantity: tan_delta
+  basis: mode
   unit: '1'
   statistic: median
   columns: [label, value]

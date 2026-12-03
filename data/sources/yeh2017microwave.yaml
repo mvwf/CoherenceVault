@@ -49,7 +49,7 @@ measurements:
 - {device: D1, quantity: kappa, value: 1.4, unit: MHz, statistic: fit_parameter, data_location: Sec. III C,
    notes: Plus or minus 0.1 MHz from a fit of the dressed cavity transmission at low temperature}
 - {device: D1, quantity: Ql, value: 5700, unit: '1', statistic: single, data_location: Sec. III C}
-- {device: D1, quantity: Gamma_phi, value: 5.0e+3, unit: 1/s, statistic: mean, data_location: Sec. III C and Fig. 7
+- {device: D1, quantity: Gamma_phi, basis: decay_rate, value: 5.0e+3, unit: 1/s, statistic: mean, data_location: Sec. III C and Fig. 7
     caption, notes: "Average measured offset dephasing rate below 40 mK, plus or minus 2e+3; the expected floor from
     higher-stage noise is 1.8e+3 per second"}
 - {device: D1, quantity: T_eff, value: 50, unit: mK, statistic: bound, qualifier: '<', data_location: Sec. III C,

@@ -7,6 +7,7 @@ one `field = {value},` per line with balanced braces.
 from __future__ import annotations
 
 import csv
+import math
 import re
 from pathlib import Path
 
@@ -46,6 +47,12 @@ def load_sources() -> dict[str, dict]:
 
 def to_si(value: float, unit: str) -> float:
     return value * SI_FACTORS.get(unit, 1.0)
+
+
+def to_si_basis(value: float, unit: str, basis: str | None = None) -> float:
+    """to_si for the build's value_si columns. A rate stored as Gamma/2pi (basis decay_rate_over_2pi) is multiplied by
+    2 pi, so that value_si of Gamma1 and Gamma_phi is the decay rate 1/T in 1/s. An `unstated` rate stays as printed."""
+    return to_si(value, unit) * (2 * math.pi if basis == "decay_rate_over_2pi" else 1.0)
 
 
 def sub_device_map(device: dict) -> dict[str, dict]:
@@ -195,6 +202,9 @@ PARAM_QUANTITIES = [("f01", "GHz"), ("anharmonicity", "MHz"), ("EJ", "GHz"), ("E
                     ("EJ_EC", "1"), ("C_sigma", "fF"), ("f_readout", "GHz"), ("kappa", "MHz"), ("kappa_ext", "MHz"), ("chi", "MHz"),
                     ("two_chi", "MHz"), ("g_qr", "MHz"), ("T1_purcell", "us"), ("f_res", "GHz"), ("T1", "us"),
                     ("T2R", "us"), ("T2E", "us"), ("Q", "1"), ("Qi_SP", "1"), ("Qc", "1"), ("P_excited", "percent"), ("T_eff", "mK")]
+# A quantity listed here enters the sheet only with this basis. One junction's EJ of a SQUID or of a multi-junction loop
+# (basis per_junction) is not the device's EJ, and neither is a value whose basis is unstated, so those cells stay empty.
+PARAM_BASIS = {"EJ": "element"}
 PARAM_STATS = ["time_avg", "single", "reported", "fit_parameter", "typical", "median", "mean", "best", "max_single"]
 PARAM_COLS = ["citekey", "device_id", "label", "type", "base_metal", "substrate"] + \
              [f"{q}_{'x' if u == '1' else u}" for q, u in PARAM_QUANTITIES] + ["n_values", "sources"]
@@ -206,8 +216,10 @@ def parameter_rows(key: str, s: dict) -> list[dict]:
     rank = {st: i for i, st in enumerate(PARAM_STATS)}
     cells = {}    # (device, label) -> {quantity: (rank, value_si, where)}
 
-    def put(dev, lab, q, v, unit, st, where):
+    def put(dev, lab, q, v, unit, st, where, basis=None):
         if q not in want or st not in rank or not isinstance(v, (int, float)):
+            return
+        if q in PARAM_BASIS and basis != PARAM_BASIS[q]:
             return
         c = cells.setdefault((dev, lab), {})
         if q not in c or rank[st] < c[q][0]:
@@ -221,7 +233,7 @@ def parameter_rows(key: str, s: dict) -> list[dict]:
                 lb = p.get("label")
                 lb = str(int(lb)) if isinstance(lb, float) and lb.is_integer() else str(lb)
                 put(x["device"], lb, x["quantity"], p.get("value"), x["unit"], x.get("statistic", "single"),
-                    f"{x['id']} {x.get('data_location', '')}")
+                    f"{x['id']} {x.get('data_location', '')}", x.get("basis"))
     devs = {d["id"]: d for d in s.get("devices") or []}
     for m in s.get("measurements") or []:
         if m.get("status", "current") != "current" or m.get("qualifier") in ("<", ">"):
@@ -236,7 +248,7 @@ def parameter_rows(key: str, s: dict) -> list[dict]:
             lab = ""
         else:
             continue
-        put(m["device"], lab, m["quantity"], m["value"], m["unit"], m["statistic"], m.get("data_location", ""))
+        put(m["device"], lab, m["quantity"], m["value"], m["unit"], m["statistic"], m.get("data_location", ""), m.get("basis"))
     qubit_types = set(load_vocab()["qubit_device_types"])
     for d in devs.values():                     # stated sub-device attributes, ranked after every measurement
         for lab, a in sub_device_map(d).items():

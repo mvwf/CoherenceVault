@@ -79,10 +79,10 @@ measurements:
 - {device: D1, quantity: T1, value: 30, unit: us, statistic: typical, qualifier: '~', data_location: p4 text and Fig. 2 caption,
    notes: Typical value for transition frequencies above the resonator.}
 - {device: D1, quantity: T2R, value: 70, unit: ns, statistic: single, data_location: p6 text, notes: Ramsey T2 star at EJ/h 6.4 GHz.}
-- {device: D1, quantity: tan_delta, value: 4.0e-8, unit: '1', statistic: bound, qualifier: '<', data_location: Abstract and p6,
+- {device: D1, quantity: tan_delta, basis: mode, value: 4.0e-8, unit: '1', statistic: bound, qualifier: '<', data_location: Abstract and p6,
    conditions: {freq_GHz: 4.5}, notes: Authors' upper bound for the AlOx barrier if the 200 us T1 were all junction dielectric loss.}
 - {device: D1, quantity: EC, value: 6.24, unit: GHz, statistic: fit_parameter, data_location: p4 text}
-- {device: D1, quantity: EJ, value: 6.35, unit: GHz, statistic: fit_parameter, data_location: p4 text,
+- {device: D1, quantity: EJ, basis: element, value: 6.35, unit: GHz, statistic: fit_parameter, data_location: p4 text,
    notes: Flux tunable with a stated maximum EJ/h of 19 GHz.}
 - {device: D1, quantity: g_qr, value: 5, unit: MHz, statistic: single, data_location: p4 text}
 - {device: D2, quantity: EC, value: 12.48, unit: GHz, statistic: single, data_location: p6 text}

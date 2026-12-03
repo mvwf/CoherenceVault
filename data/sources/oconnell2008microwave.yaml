@@ -84,6 +84,7 @@ devices:
 measurements:
 - device: D2
   quantity: tan_delta
+  basis: intrinsic
   value: 1.8e-4
   unit: '1'
   statistic: single
@@ -92,6 +93,7 @@ measurements:
   notes: Independent LC-resonator measurement of SiNx used in the participation analysis.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 4.8e-6
   unit: '1'
   statistic: single
@@ -100,6 +102,7 @@ measurements:
   notes: Intrinsic loss of 100 Ohm-cm single-crystal Si extracted from an Al CPW on it.
 - device: D1
   quantity: tan_delta
+  basis: mode
   value: 2.2e-5
   unit: '1'
   statistic: single
@@ -109,6 +112,7 @@ measurements:
     calculated value is 2.3e-5.
 - device: D1
   quantity: tan_delta
+  basis: mode
   value: 8.9e-5
   unit: '1'
   statistic: single
@@ -121,6 +125,7 @@ series:
   device: D1
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: min
   columns: [label, value, qualifier]
@@ -133,6 +138,7 @@ series:
   device: D1
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: max
   columns: [label, value, qualifier]
@@ -145,6 +151,7 @@ series:
   device: D2
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: min
   columns: [label, value]
@@ -157,6 +164,7 @@ series:
   device: D2
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: max
   columns: [label, value]

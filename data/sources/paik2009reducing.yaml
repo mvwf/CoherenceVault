@@ -37,16 +37,16 @@ devices:
     notes: a-SiNx:H by ICP-CVD (Oxford Plasmalab 100) from N2 and SiH4 at 300 C, 5 mTorr, 500 W ICP, about 4 W rf;
       gas ratio 1 to 1.21 sets the stoichiometry. Capacitor dielectric 250 nm thick.
 measurements:
-- {device: D1, quantity: tan_delta, value: 2.5e-5, unit: '1', statistic: single, labels: [A], data_location: Table I, conditions: {temperature_mK: 30}, notes: TLS-fit tan delta_0 of film A (Si rich).}
-- {device: D1, quantity: tan_delta, value: 2.5e-5, unit: '1', statistic: single, labels: [B], data_location: Table I, conditions: {temperature_mK: 30}}
-- {device: D1, quantity: tan_delta, value: 2.5e-5, unit: '1', statistic: single, labels: [C], data_location: Table I, conditions: {temperature_mK: 30}}
-- {device: D1, quantity: tan_delta, value: 5.0e-4, unit: '1', statistic: single, labels: [D], data_location: Table I, conditions: {temperature_mK: 30}, notes: N rich film.}
-- {device: D1, quantity: tan_delta, value: 1.2e-3, unit: '1', statistic: single, labels: [E], data_location: Table I, conditions: {temperature_mK: 30}, notes: N rich film.}
+- {device: D1, quantity: tan_delta, basis: mode, value: 2.5e-5, unit: '1', statistic: single, labels: [A], data_location: Table I, conditions: {temperature_mK: 30}, notes: TLS-fit tan delta_0 of film A (Si rich).}
+- {device: D1, quantity: tan_delta, basis: mode, value: 2.5e-5, unit: '1', statistic: single, labels: [B], data_location: Table I, conditions: {temperature_mK: 30}}
+- {device: D1, quantity: tan_delta, basis: mode, value: 2.5e-5, unit: '1', statistic: single, labels: [C], data_location: Table I, conditions: {temperature_mK: 30}}
+- {device: D1, quantity: tan_delta, basis: mode, value: 5.0e-4, unit: '1', statistic: single, labels: [D], data_location: Table I, conditions: {temperature_mK: 30}, notes: N rich film.}
+- {device: D1, quantity: tan_delta, basis: mode, value: 1.2e-3, unit: '1', statistic: single, labels: [E], data_location: Table I, conditions: {temperature_mK: 30}, notes: N rich film.}
 - {device: D1, quantity: Qc, value: 2.0e+4, unit: '1', statistic: typical, qualifier: '~', data_location: p. 4, notes: Coupling Q stated for all resonators.}
 - {device: D1, quantity: f_res, value: 4.970, unit: GHz, statistic: single, labels: [A], data_location: Table I}
 - {device: D1, quantity: f_res, value: 5.350, unit: GHz, statistic: single, labels: [E], data_location: Table I}
 series:
-- {id: S1, device: D1, kind: per_device, quantity: tan_delta, unit: '1', columns: [label, value], method: table,
+- {id: S1, device: D1, kind: per_device, quantity: tan_delta, basis: mode, unit: '1', columns: [label, value], method: table,
    data_location: Table I, points: [[A, 2.5e-5], [B, 2.5e-5], [C, 2.5e-5], [D, 5.0e-4], [E, 1.2e-3]]}
 setups:
 - id: W1

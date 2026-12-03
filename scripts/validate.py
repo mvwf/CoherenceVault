@@ -36,6 +36,23 @@ INLINE_LIMIT = 200          # larger series belong in data/series/<citekey>/<id>
 SUMMARY_TOL = 0.05          # stated median or mean vs the per_device series it came from
 
 
+def check_basis(entry: dict, tag: str, vocab: dict, E) -> None:
+    """A quantity whose vocabulary entry lists `bases` needs a `basis` from that list, and no other quantity takes one.
+
+    The basis says what kind of number is stored (a decay rate or the rate over 2 pi, a whole-mode or an intrinsic loss
+    tangent, the EJ of a whole SQUID or of one junction), so that a query never mixes them. A row whose source does
+    not say takes `unstated`, which is never left implicit."""
+    q, b = entry.get("quantity"), entry.get("basis")
+    bases = (vocab["quantities"].get(q) or {}).get("bases")
+    if bases is None:
+        if b is not None:
+            E(f"{tag}: basis is only for {sorted(k for k, v in vocab['quantities'].items() if v.get('bases'))}, not {q}")
+    elif b is None:
+        E(f"{tag}: {q} needs a basis, one of {list(bases)} (use unstated when the source does not say)")
+    elif b not in bases:
+        E(f"{tag}: basis '{b}' not allowed for {q}, use one of {list(bases)}")
+
+
 def check_conditions(cond, tag: str, vocab: dict, E) -> None:
     if cond is None:
         return
@@ -292,6 +309,7 @@ def check_series(stem: str, s: dict, devs: dict, vocab: dict, E, W) -> None:
         if x.get("status", "current") not in vocab["measurement_statuses"]:
             E(stem, f"{tag}: status '{x.get('status')}' not in vocab")
         check_conditions(x.get("conditions"), f"{tag}", vocab, lambda m: E(stem, m))
+        check_basis(x, tag, vocab, lambda m: E(stem, m))
 
         bad = [c for c in cols if c not in vocab["series_columns"]]
         if bad or len(set(cols)) != len(cols) or "value" not in cols:
@@ -419,10 +437,10 @@ def check_summaries(stem: str, s: dict, W) -> None:
 # rebuilds such values from the original text.
 ENTRY_KEYS = {
     "measurements": {"value", "unit", "statistic", "quantity", "device", "data_location", "notes", "conditions", "labels",
-                     "uncertainty", "qualifier", "source_version", "n", "status", "per_device_statistic", "sub_device"},
+                     "uncertainty", "qualifier", "source_version", "n", "status", "per_device_statistic", "sub_device", "basis"},
     "pending_figures": {"figure", "what"},
     "series": {"id", "device", "kind", "quantity", "unit", "method", "columns", "points", "points_file", "data_location",
-               "notes", "statistic", "conditions", "source_version", "x", "label", "digitization", "status"},
+               "notes", "statistic", "conditions", "source_version", "x", "label", "digitization", "status", "basis"},
 }
 
 
@@ -537,6 +555,7 @@ def main() -> int:
             if m.get("status", "current") not in vocab["measurement_statuses"]:
                 E(stem, f"{tag}: status '{m.get('status')}' not in vocab")
             check_conditions(m.get("conditions"), tag, vocab, lambda msg: E(stem, msg))
+            check_basis(m, tag, vocab, lambda msg: E(stem, msg))
             if "n" in m and (not isinstance(m["n"], int) or isinstance(m["n"], bool) or m["n"] < 1):
                 E(stem, f"{tag}: n must be a positive integer (the number of devices the statistic covers)")
             pds = m.get("per_device_statistic")

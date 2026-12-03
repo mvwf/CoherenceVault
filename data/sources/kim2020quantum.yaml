@@ -135,6 +135,7 @@ series:
   device: D2
   kind: per_device
   quantity: EJ
+  basis: element
   unit: GHz
   columns: [label, value]
   points:
@@ -316,6 +317,7 @@ measurements:
   notes: Effective qubit capacitance from the measured anharmonicity.
 - device: D1
   quantity: EJ
+  basis: per_junction
   value: 21.85
   unit: GHz
   statistic: reported
@@ -324,6 +326,7 @@ measurements:
   notes: Larger of the two junctions, EJ1/h, extracted by the authors.
 - device: D1
   quantity: EJ
+  basis: per_junction
   value: 9.26
   unit: GHz
   statistic: reported

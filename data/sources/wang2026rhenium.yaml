@@ -232,6 +232,7 @@ measurements:
   notes: Approximate junction inductance, also the value used in the lumped-element simulation model.
 - device: D2
   quantity: tan_delta
+  basis: intrinsic
   value: 3.6e-4
   unit: '1'
   statistic: mean
@@ -246,6 +247,7 @@ measurements:
     a different loss channel, so that warning is expected.
 - device: D2
   quantity: tan_delta
+  basis: intrinsic
   value: 2.9e-8
   unit: '1'
   statistic: mean
@@ -369,6 +371,7 @@ series:
   device: D2
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: single
   columns: [label, value, err]
@@ -386,6 +389,7 @@ series:
   device: D2
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: single
   columns: [label, value, err]

@@ -72,6 +72,49 @@ conditions:
   flux_Phi0: sweet_spot      # a number in units of Phi_0, or sweet_spot
 ```
 
+## Bases
+
+Some quantities hold numbers of different kinds under one name, so a measurement or series of these quantities must
+carry a `basis` that says which kind it is. The allowed values are listed under `bases` in the quantity's
+`schema/vocab.yaml` entry, and the validator rejects a missing or unknown basis and a basis on any other quantity.
+When neither the record notes nor the source say, write `basis: unstated`. Never guess.
+
+| Quantity | Basis | The stored number is |
+| --- | --- | --- |
+| `Gamma1`, `Gamma_phi` | `decay_rate` | the decay rate Gamma = 1/T itself (printed in 1/s or rad/s, or defined as 1/T1, or 1/T2 - 1/(2 T1)) |
+| | `decay_rate_over_2pi` | Gamma/2pi, an ordinary frequency (printed as Gamma/2pi = 1.2 MHz, or Gamma = 2pi x 1.2 MHz), so 1/T = 2 pi x value |
+| | `unstated` | a rate in Hz, kHz or MHz whose 2 pi convention the source does not give |
+| `tan_delta` | `mode` | the loss of a whole mode, or one channel's share of it, with no participation divided out (F delta_TLS, 1/Q_TLS0, low-power 1/Qi, 1/(omega T1)). Comparable with 1/Q |
+| | `intrinsic` | the loss tangent of one material, layer, interface, junction barrier or circuit element, with its participation divided out (interface and bulk substrate loss tangents, an oxide delta0, a fluxonium 1/Q_cap) |
+| | `unstated` | the source does not say |
+| `EJ` | `element` | the EJ of the device's whole Josephson element: a single junction, or a SQUID's EJ1 + EJ2, EJmax, tuning range or effective EJ at a stated flux |
+| | `per_junction` | the EJ of one junction of a SQUID or of a loop or array of several junctions (EJ1, EJ2, the large junctions of a flux qubit, a SNAIL junction) |
+| | `unstated` | the source does not say |
+
+```yaml
+- {device: D1, quantity: Gamma1, basis: decay_rate_over_2pi, value: 1.1946, unit: 1/us, statistic: single, data_location: Appendix C 3}
+- {device: D1, quantity: EJ, basis: per_junction, value: 2.465, unit: GHz, statistic: reported, data_location: Sec. II A, notes: Smaller SQUID junction (JJ1).}
+```
+
+The basis classifies a number and never changes it. Therefore adding or correcting a basis is a notes-type change,
+logged in `logs/curation_log.csv` and not in `logs/version_log.csv`. Two per-junction EJ of one SQUID stay two rows. Their sum is
+not stored, because it is a computed value, but a note may give it as the curator's check.
+
+**What the build does with it.** `build.py` writes a `basis` column in `cvault_measurements.csv`,
+`cvault_series_points.csv` and `cvault_series_summary.csv`. For `Gamma1` and `Gamma_phi`, `value_si` (and
+`uncertainty_si`, `err_si` and the summary statistics) is the decay rate 1/T in 1/s: a `decay_rate_over_2pi` value is
+multiplied by 2 pi, a `decay_rate` value is converted as it is, and an `unstated` value stays as printed, which is the
+decay rate or 1/(2 pi) of it. Filter on `basis` before comparing an unstated rate with 1/T1. A `tan_delta` comparison
+should keep `mode` and `intrinsic` apart, because they differ by the participation ratio (up to 10^9 across the
+database). The parameter sheet (`cvault_parameters.csv`) puts only `element` values in its EJ cell, so a SQUID whose
+paper gives only EJ1 and EJ2 has an empty EJ cell rather than one junction's value.
+
+**Why a field and not new quantities.** A single `basis` field changes no quantity name, so every existing query on
+`tan_delta`, `Gamma1` or `EJ` still finds all its rows and can then split them, and the website needs no change. New
+quantities such as `tan_delta_intrinsic` or `EJ1`/`EJ2` would have split each family across names and left the old
+name with mixed meaning for rows nobody reclassified. A junction label or condition would have covered EJ only. The
+same field also covers the next quantity whose meaning depends on a convention, by adding `bases` to its vocabulary entry.
+
 ## Series
 
 A series holds many values of one quantity on one device entry, either one per sub-device
@@ -254,6 +297,7 @@ go in their attributes instead.
 * Required measurement keys are `device`, `quantity`, `value`, `unit`, `statistic` and `data_location`. `data_location` must not be empty, in measurements and in series.
 * Every quantity, unit, statistic, qualifier and tier must come from `schema/vocab.yaml`.
 * A `bound` statistic must carry a qualifier.
+* A measurement or series of a quantity with `bases` in the vocabulary (`Gamma1`, `Gamma_phi`, `tan_delta`, `EJ`) needs a `basis` from that list, and no other quantity takes one (see "Bases").
 * Physics check. For each device, the largest T2-type value (`T2R`, `T2E`, `T2CPMG`, `T2DD`, `T2`) with statistic `best`, `max_single` or `single` must not exceed twice the largest T1 with the same statistics, when both exist. A violation is an error.
 * Consistency check. When a device has a single frequency and both T1 and Q with the same statistic, Q must match 2 pi f T1 within 25%. A mismatch is a warning.
 * The tier in the YAML must match `qv_tier` in the `.bib` entry.
@@ -305,7 +349,7 @@ or per_device series (a table with one row per qubit), exactly like T1. The quan
 
 `build.py` pivots every stored parameter and coherence value into `data/build/cvault_parameters.csv` (SQL table
 `parameters`), one row per qubit or resonator. Only stored values appear there, together with the sub-device
-`mode_freq_GHz` and `ej_ec` attributes, and its `sources` column says where each row's numbers are.
+`mode_freq_GHz` and `ej_ec` attributes, and its `sources` column says where each row's numbers are. Its EJ cell takes only values with `basis: element`, never one junction of a SQUID.
 
 ## Design files, code and data
 

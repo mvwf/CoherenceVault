@@ -62,7 +62,7 @@ series:
    data_location: Fig. 2a caption, points: [[q1, 11.7, 0.2], [q2, 2.1, 0.1]]}
 - {id: S3, device: D1, kind: per_device, quantity: f01, unit: GHz, columns: [label, value], method: text,
    data_location: p2 text, points: [[q1, 5.24], [q2, 6.18]]}
-- {id: S4, device: D1, kind: per_device, quantity: EJ, unit: GHz, columns: [label, value, qualifier], method: text,
+- {id: S4, device: D1, kind: per_device, quantity: EJ, basis: element, unit: GHz, columns: [label, value, qualifier], method: text,
    data_location: p2 text, points: [[q1, 15, '~'], [q2, 21, '~']]}
 - {id: S5, device: D1, kind: per_device, quantity: T1_purcell, unit: us, columns: [label, value], method: text,
    data_location: p2 text, notes: Expected Purcell limit for q1 as stated, points: [[q1, 20]]}

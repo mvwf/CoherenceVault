@@ -25,7 +25,7 @@ measurements:
 - {device: D1, quantity: T2, value: 200, unit: ns, statistic: bound, qualifier: '>', data_location: p3 and Abstract,
    notes: Inferred from the unbroadened spectroscopic HWHM of about 750 kHz in the low-power limit at charge degeneracy (ng = 1).}
 - {device: D1, quantity: f01, value: 6.15, unit: GHz, statistic: single, data_location: p3, notes: Bare qubit level separation at ng = 1 in the zero photon limit (includes the small Lamb shift).}
-- {device: D1, quantity: EJ, value: 6.2, unit: GHz, statistic: fit_parameter, data_location: p2, notes: EJ at the chosen flux bias from a fit of spectroscopic line positions against gate charge.}
+- {device: D1, quantity: EJ, basis: element, value: 6.2, unit: GHz, statistic: fit_parameter, data_location: p2, notes: EJ at the chosen flux bias from a fit of spectroscopic line positions against gate charge.}
 - {device: D1, quantity: EC, value: 4.8, unit: GHz, statistic: fit_parameter, data_location: p2}
 pending_figures:
 - {figure: Fig. 3, what: Spectroscopic lines at about 1 and 40 photons with Lorentzian and Gaussian fits}

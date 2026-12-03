@@ -251,6 +251,7 @@ measurements:
     the waveguide.
 - device: D1
   quantity: Gamma1
+  basis: decay_rate_over_2pi
   value: 1.1946
   unit: 1/us
   statistic: single
@@ -261,6 +262,7 @@ measurements:
     (1 MHz = 1 per us). 95 percent confidence interval 1.1644 to 1.2263 MHz. The same measurement as the 134 ns T1.
 - device: D1
   quantity: Gamma_phi
+  basis: decay_rate_over_2pi
   value: 191
   unit: 1/ms
   statistic: reported
@@ -306,6 +308,7 @@ measurements:
   notes: At the maximum frequency.
 - device: D1
   quantity: EJ
+  basis: per_junction
   value: 18.4
   unit: GHz
   statistic: reported
@@ -315,6 +318,7 @@ measurements:
     not stated.
 - device: D1
   quantity: EJ
+  basis: per_junction
   value: 3.5
   unit: GHz
   statistic: reported
@@ -459,6 +463,7 @@ series:
   device: D4
   kind: per_device
   quantity: Gamma1
+  basis: decay_rate_over_2pi
   unit: 1/ms
   statistic: single
   columns: [label, value]

@@ -40,7 +40,7 @@ devices:
     resonance width.
 measurements:
 - {device: D1, quantity: f01, value: 5.9, unit: GHz, statistic: single, data_location: Fig. 2 caption, conditions: {flux_Phi0: sweet_spot}, notes: Qubit gap at the symmetry point.}
-- {device: D1, quantity: EJ, value: 225, unit: GHz, statistic: fit_parameter, data_location: Fig. 1 caption}
+- {device: D1, quantity: EJ, basis: per_junction, value: 225, unit: GHz, statistic: fit_parameter, data_location: Fig. 1 caption}
 - {device: D1, quantity: EC, value: 7.3, unit: GHz, statistic: fit_parameter, data_location: Fig. 1 caption}
 - {device: D2, quantity: f_res, value: 2.91, unit: GHz, statistic: single, data_location: p1-2, qualifier: '~'}
 - {device: D2, quantity: T1, value: 6, unit: ns, statistic: single, qualifier: '~', data_location: Fig. 4b and p4,

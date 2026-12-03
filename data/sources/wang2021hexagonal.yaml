@@ -275,6 +275,7 @@ measurements:
   conditions: {freq_GHz: 6.82}
 - device: D3
   quantity: tan_delta
+  basis: intrinsic
   value: 5.0e-6
   unit: '1'
   statistic: bound
@@ -436,6 +437,7 @@ series:
   device: D3
   kind: per_device
   quantity: tan_delta
+  basis: intrinsic
   unit: '1'
   statistic: bound
   columns: [label, value, qualifier]

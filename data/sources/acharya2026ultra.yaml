@@ -254,20 +254,20 @@ measurements:
    data_location: Results and Fig. 2b caption, conditions: {photon_number: 1}, notes: Best per-resonator median over time on
      REF_3k (Fig. 2b).}
 # Loss tangents, Extended Table 2 and Results (Fig. 3)
-- {device: D4, quantity: tan_delta, value: 2.02e-4, unit: '1', statistic: fit_parameter, uncertainty: 2.5e-5,
+- {device: D4, quantity: tan_delta, basis: intrinsic, value: 2.02e-4, unit: '1', statistic: fit_parameter, uncertainty: 2.5e-5,
    data_location: Extended Table 2 and Results, notes: "Effective surface loss tangent projected onto the metal-substrate participation, REF_3k, from the per-geometry median TLS loss (Fig. 3a, LE70 and CPW W1 to W60), 3 nm interfaces."}
-- {device: D5, quantity: tan_delta, value: 2.02e-4, unit: '1', statistic: fit_parameter, uncertainty: 1.4e-5,
+- {device: D5, quantity: tan_delta, basis: intrinsic, value: 2.02e-4, unit: '1', statistic: fit_parameter, uncertainty: 1.4e-5,
    data_location: Extended Table 2 and Results, notes: "Effective surface loss tangent, UHR_10k, per-geometry median analysis (Fig. 3a)."}
-- {device: D4, quantity: tan_delta, value: 2.31e-8, unit: '1', statistic: fit_parameter, uncertainty: 7.6e-9,
+- {device: D4, quantity: tan_delta, basis: intrinsic, value: 2.31e-8, unit: '1', statistic: fit_parameter, uncertainty: 7.6e-9,
    data_location: Extended Table 2 and Results, notes: "Effective bulk substrate (Si) loss tangent, REF_3k, median analysis with p_Si about 0.92. Stated substrate loss fraction 0.54 +- 0.18 (no vocabulary entry)."}
-- {device: D5, quantity: tan_delta, value: 6.4e-9, unit: '1', statistic: fit_parameter, uncertainty: 3.3e-9,
+- {device: D5, quantity: tan_delta, basis: intrinsic, value: 6.4e-9, unit: '1', statistic: fit_parameter, uncertainty: 3.3e-9,
    data_location: Extended Table 2 and Results, notes: "Effective bulk substrate (Si) loss tangent, UHR_10k, median analysis. Stated substrate loss fraction 0.25 +- 0.13."}
-- {device: D4, quantity: tan_delta, value: 3.1e-8, unit: '1', statistic: bound, qualifier: '<', data_location: Results
+- {device: D4, quantity: tan_delta, basis: intrinsic, value: 3.1e-8, unit: '1', statistic: bound, qualifier: '<', data_location: Results
      and Discussion, notes: Conservative upper bound on the bulk substrate loss tangent of REF_3k.}
-- {device: D5, quantity: tan_delta, value: 1.0e-8, unit: '1', statistic: bound, qualifier: '<', data_location: "Abstract, Results and Discussion", notes: Conservative upper bound on the bulk substrate loss tangent of UHR_10k.}
-- {device: D5, quantity: tan_delta, value: 1.81e-4, unit: '1', statistic: fit_parameter, uncertainty: 7.0e-6,
+- {device: D5, quantity: tan_delta, basis: intrinsic, value: 1.0e-8, unit: '1', statistic: bound, qualifier: '<', data_location: "Abstract, Results and Discussion", notes: Conservative upper bound on the bulk substrate loss tangent of UHR_10k.}
+- {device: D5, quantity: tan_delta, basis: intrinsic, value: 1.81e-4, unit: '1', statistic: fit_parameter, uncertainty: 7.0e-6,
    data_location: Results (Fig. 3b), notes: "Effective surface loss tangent from the lower-envelope (minimum loss per geometry) fit to the combined REF_3k and UHR_10k data, surface term only. Stored on D5, covers D4 too."}
-- {device: D5, quantity: tan_delta, value: 2.3e-4, unit: '1', statistic: bound, qualifier: '<', data_location: Results,
+- {device: D5, quantity: tan_delta, basis: intrinsic, value: 2.3e-4, unit: '1', statistic: bound, qualifier: '<', data_location: Results,
    notes: "Approximate upper bound (the paper writes about 2.3e-4) on the metal-substrate interface loss tangent if all surface loss sits at that interface, both substrates."}
 # Fig. S7, W24S12 CPW on REF_3k (approximate medians)
 - {device: D6, quantity: Q_TLS0, value: 2.0e+6, unit: '1', statistic: median, qualifier: '~', data_location: Supplementary

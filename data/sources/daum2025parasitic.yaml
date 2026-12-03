@@ -300,6 +300,7 @@ measurements:
   notes: Critical current density at the chosen 0.1 nm second Al layer, the working point used for all qubits.
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 7.8e-3
   unit: '1'
   statistic: fit_parameter
@@ -308,6 +309,7 @@ measurements:
     limited Q of the approach A qubits against simulated p_MS (MS, SA and MA interfaces, 3 nm thick, eps_r 10).
 - device: D2
   quantity: tan_delta
+  basis: intrinsic
   value: 1.3e-3
   unit: '1'
   statistic: fit_parameter
@@ -318,6 +320,7 @@ measurements:
     of qubit BGA alone (with Purcell loss and a sapphire bulk loss tangent of 6.3e-8 from Read et al.).
 - device: D2
   quantity: tan_delta
+  basis: intrinsic
   value: 6.0e-6
   unit: '1'
   statistic: fit_parameter
@@ -327,6 +330,7 @@ measurements:
     p_JJ, which needed a negative offset of about -4.8e-6. The authors call the model unreliable for so few TLS.
 - device: D2
   quantity: tan_delta
+  basis: intrinsic
   value: 1.2e-3
   unit: '1'
   statistic: reported

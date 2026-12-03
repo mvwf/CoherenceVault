@@ -43,7 +43,7 @@ measurements:
    conditions: {temperature_mK: 100}, notes: kappa/2pi from a Lorentzian at large detuning with about one photon; temperature
      is the stated upper bound (below 100 mK).}
 - {device: D2, quantity: f_res, value: 6.044, unit: GHz, statistic: single, data_location: p6}
-- {device: D1, quantity: EJ, value: 8.0, unit: GHz, statistic: fit_parameter, data_location: p6, notes: "EJ max at zero flux, error 0.1 GHz."}
+- {device: D1, quantity: EJ, basis: element, value: 8.0, unit: GHz, statistic: fit_parameter, data_location: p6, notes: "EJ max at zero flux, error 0.1 GHz."}
 - {device: D1, quantity: EC, value: 5.2, unit: GHz, statistic: fit_parameter, data_location: p6, notes: error 0.1 GHz.}
 pending_figures:
 - {figure: Fig. 2, what: Resonator transmission power and phase spectra with Lorentzian fit; measurement wiring with stage temperatures}

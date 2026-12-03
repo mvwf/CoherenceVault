@@ -54,7 +54,7 @@ setups:
     - {stage: not_stated, part: lowpass_filter, details: Unattenuated low-pass filtered coax}
     - {stage: 4K, part: attenuator, details: Current returns to 4 K and is dissipated in an attenuator with a 50 Ohm load}
 measurements:
-- {device: D1, quantity: tan_delta, value: 0.7e-5, unit: '1', statistic: typical, uncertainty: 0.1e-5, data_location: p4 and Supplement Fig. S3,
+- {device: D1, quantity: tan_delta, basis: mode, value: 0.7e-5, unit: '1', statistic: typical, uncertainty: 0.1e-5, data_location: p4 and Supplement Fig. S3,
    notes: "Printed as F tan delta from the temperature-dependent frequency shift, the same for all resonators over three cooldowns."}
 - {device: D1, quantity: Q_TLS0, value: 1.0e+5, unit: '1', statistic: single, data_location: Supplement p24,
    notes: Stated measured single-photon total TLS quality factor used to estimate the TLS density.}

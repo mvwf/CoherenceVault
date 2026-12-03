@@ -68,6 +68,7 @@ measurements:
     f(00-01) - f(10-11).
 - device: D1
   quantity: tan_delta
+  basis: intrinsic
   value: 5.0e-6
   unit: '1'
   statistic: fit_parameter
@@ -144,6 +145,7 @@ series:
   device: D1
   kind: per_device
   quantity: EJ
+  basis: element
   unit: GHz
   statistic: fit_parameter
   columns: [label, value]

@@ -29,14 +29,14 @@ devices:
       capacitor large (kappa_out 44 MHz). Tuned by an applied magnetic field.
     data_location: p2, Fig. 1
 measurements:
-- {device: D1, quantity: Gamma1, value: 1.8, unit: 1/us, statistic: single, data_location: p3, conditions: {freq_GHz: 4.68},
+- {device: D1, quantity: Gamma1, basis: decay_rate_over_2pi, value: 1.8, unit: 1/us, statistic: single, data_location: p3, conditions: {freq_GHz: 4.68},
    notes: Printed as gamma over 2 pi of 1.8 plus or minus 0.1 MHz (ordinary frequency). Mostly spontaneous emission into the cavity; predicted Purcell rate 1.9 MHz.}
-- {device: D1, quantity: Gamma1, value: 2, unit: 1/us, statistic: bound, qualifier: '<', data_location: p2,
+- {device: D1, quantity: Gamma1, basis: decay_rate_over_2pi, value: 2, unit: 1/us, statistic: bound, qualifier: '<', data_location: p2,
    notes: Non-radiative decay rate gamma_NR over 2 pi below 2 MHz for transition frequencies 4.3 to 7.3 GHz (ordinary frequency).}
-- {device: D1, quantity: Gamma_phi, value: 1, unit: 1/us, statistic: reported, data_location: p4, conditions: {freq_GHz: 4.68},
+- {device: D1, quantity: Gamma_phi, basis: unstated, value: 1, unit: 1/us, statistic: reported, data_location: p4, conditions: {freq_GHz: 4.68},
    notes: Printed as a dephasing rate gamma_phi of 1 MHz; whether angular is not stated. Attributed partly to flux instability.}
 - {device: D1, quantity: f01, value: 4.68, unit: GHz, statistic: single, data_location: p2 and p3}
-- {device: D1, quantity: EJ, value: 20.2, unit: GHz, statistic: max, data_location: p2}
+- {device: D1, quantity: EJ, basis: element, value: 20.2, unit: GHz, statistic: max, data_location: p2}
 - {device: D1, quantity: EC, value: 0.37, unit: GHz, statistic: reported, data_location: p2}
 - {device: D1, quantity: g_qr, value: 107, unit: MHz, statistic: reported, data_location: p2, conditions: {freq_GHz: 4.68}}
 - {device: D1, quantity: f_res, value: 5.19, unit: GHz, statistic: reported, data_location: p2}

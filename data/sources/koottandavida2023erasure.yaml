@@ -141,6 +141,7 @@ measurements:
   notes: Nominally above 2 T1 of 598.8 us, within the printed uncertainties.
 - device: D1
   quantity: Gamma1
+  basis: decay_rate
   value: 4.454
   unit: 1/ms
   statistic: reported
@@ -150,6 +151,7 @@ measurements:
   notes: Photon loss rate kappa_a = 1/T1a as printed.
 - device: D1
   quantity: Gamma1
+  basis: decay_rate
   value: 3.339
   unit: 1/ms
   statistic: reported
@@ -235,6 +237,7 @@ measurements:
     shift) is assumed to carry over. A reviewer should check whether chi or two_chi fits.
 - device: D3
   quantity: Gamma1
+  basis: decay_rate
   value: 3.981
   unit: 1/ms
   statistic: mean
@@ -244,6 +247,7 @@ measurements:
     because an erasure is a single-photon loss from the encoding.
 - device: D3
   quantity: Gamma_phi
+  basis: decay_rate
   value: 0.170
   unit: 1/ms
   statistic: max
@@ -275,6 +279,7 @@ series:
   device: D1
   kind: per_device
   quantity: Gamma1
+  basis: decay_rate
   unit: 1/ms
   statistic: reported
   columns: [label, value, err]
@@ -319,6 +324,7 @@ series:
   device: D3
   kind: per_device
   quantity: Gamma1
+  basis: decay_rate
   unit: 1/ms
   statistic: reported
   columns: [label, value]

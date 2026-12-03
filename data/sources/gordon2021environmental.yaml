@@ -66,21 +66,21 @@ measurements:
 - {device: D1, quantity: T2, value: 320, unit: us, statistic: median, qualifier: '~', labels: ['#1'], data_location: p. 3 text,
    notes: Best design for T2; echo or Ramsey not stated.}
 - {device: D1, quantity: T2, value: 550, unit: us, statistic: max, qualifier: '~', labels: ['#1'], data_location: p. 3 text}
-- {device: D1, quantity: Gamma1, value: 4118.2, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+- {device: D1, quantity: Gamma1, basis: decay_rate, value: 4118.2, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
    notes: "All shields, capped SMA. QP tunneling rate 181.2 1/s and Gamma2 3538.3 1/s in the same row."}
-- {device: D1, quantity: Gamma_phi, value: 845.4, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+- {device: D1, quantity: Gamma_phi, basis: decay_rate, value: 845.4, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
    notes: "All shields, capped SMA."}
-- {device: D1, quantity: Gamma1, value: 3972.2, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+- {device: D1, quantity: Gamma1, basis: decay_rate, value: 3972.2, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
    notes: "Shielding configuration: No In lid gasket."}
-- {device: D1, quantity: Gamma_phi, value: 865.3, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+- {device: D1, quantity: Gamma_phi, basis: decay_rate, value: 865.3, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
    notes: "Shielding configuration: No In lid gasket."}
-- {device: D1, quantity: Gamma1, value: 4253.6, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+- {device: D1, quantity: Gamma1, basis: decay_rate, value: 4253.6, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
    notes: "Shielding configuration: No Cryoperm shield."}
-- {device: D1, quantity: Gamma_phi, value: 1177.7, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+- {device: D1, quantity: Gamma_phi, basis: decay_rate, value: 1177.7, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
    notes: "Shielding configuration: No Cryoperm shield."}
-- {device: D1, quantity: Gamma1, value: 11001.8, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+- {device: D1, quantity: Gamma1, basis: decay_rate, value: 11001.8, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
    notes: "Shielding configuration: No MXC shield and no Cryoperm shield."}
-- {device: D1, quantity: Gamma_phi, value: 13668.7, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
+- {device: D1, quantity: Gamma_phi, basis: decay_rate, value: 13668.7, unit: 1/s, statistic: median, labels: ['#1'], data_location: Table II,
    notes: "Shielding configuration: No MXC shield and no Cryoperm shield."}
 pending_figures:
 - {figure: Fig. 2, what: "Q, T1 and T2 distributions for the five designs"}

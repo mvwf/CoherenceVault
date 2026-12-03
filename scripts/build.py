@@ -13,6 +13,10 @@ Outputs (never edit these by hand):
   data/build/cvault_parameters.csv     one row per qubit or resonator: its stored circuit parameters and coherence side by side
   data/build/cvault.sqlite             tables: sources, devices, measurements, series_points,
                                        series_summary, sub_devices, setup_parts (gitignored)
+
+value_si is the stored value in SI units, with one exception that RATE_NOTE states: a rate stored as Gamma/2pi is
+multiplied by 2 pi, so value_si of Gamma1 and Gamma_phi is always the decay rate 1/T in 1/s, except for rates whose
+basis is unstated. The `basis` column says which kind of number each Gamma1, Gamma_phi, tan_delta and EJ row is.
 """
 from __future__ import annotations
 
@@ -24,7 +28,11 @@ import statistics
 import audit
 import export_web
 from qvlib import (BUILD_DIR, PARAM_COLS, parameter_rows, design_columns, design_map, load_sources, load_vocab, read_bib, series_points,
-                   sub_device_map, to_si)
+                   sub_device_map, to_si, to_si_basis)
+
+RATE_NOTE = ("rates: value_si of Gamma1 and Gamma_phi is the decay rate 1/T in 1/s. Rows with basis decay_rate_over_2pi "
+             "(stored as Gamma/2pi) are multiplied by 2 pi, decay_rate rows are converted as they are, and unstated rows "
+             "stay as printed (the decay rate or 1/(2 pi) of it)")
 
 CITE_COLS = ["citing", "cited", "source"]   # source: which open index reported the link
 OA_COLS = ["citekey", "published_open", "license", "url", "oa_status", "date"]   # scripts/open_access.py
@@ -46,10 +54,10 @@ SI_UNIT = {**{u: "s" for u in ("ns", "us", "ms", "s")}, **{u: "1/s" for u in ("1
 # Booleans are written as 1 and 0. Empty means the source does not state the attribute.
 SUB_COLS = ["physical", "cooldown"] + list(load_vocab()["sub_device_attributes"])
 SUBDEV_COLS = ["citekey", "device_id", "label"] + SUB_COLS + ["notes"]
-MEAS_COLS = ["citekey", "device_id", "quantity", "value", "unit", "value_si", "statistic", "qualifier",
+MEAS_COLS = ["citekey", "device_id", "quantity", "basis", "value", "unit", "value_si", "statistic", "qualifier",
              "uncertainty", "uncertainty_si", "data_location", "source_version", "status", "tier", "notes", "labels",
              "n", "per_device_statistic"] + COND_COLS
-POINT_COLS = ["citekey", "series_id", "device_id", "kind", "quantity", "label", "x_variable", "x", "x_unit", "x_si",
+POINT_COLS = ["citekey", "series_id", "device_id", "kind", "quantity", "basis", "label", "x_variable", "x", "x_unit", "x_si",
               "value", "unit", "value_si", "err", "err_si", "qualifier", "statistic", "method", "tier",
               "data_location", "source_version", "status"] + COND_COLS + SUB_COLS
 RESOURCE_COLS = ["citekey", "resource_id", "kind", "availability", "url", "license", "devices", "description", "data_location"]
@@ -58,7 +66,7 @@ SETUP_COLS = ["citekey", "setup_id", "devices", "fridge", "base_temperature_mK",
               "line_count", "stated_attenuation_dB", "position", "stage", "part", "dB", "cutoff_GHz", "gain_dB", "count", "model", "optional",
               "details", "data_location", "source_version"]
 # n_qualified counts bound or approximate points (> < ~), which enter the statistics at their stated value.
-SUMMARY_COLS = ["citekey", "series_id", "device_id", "quantity", "statistic", "unit_si", "n", "n_qualified", "min_si", "median_si",
+SUMMARY_COLS = ["citekey", "series_id", "device_id", "quantity", "basis", "statistic", "unit_si", "n", "n_qualified", "min_si", "median_si",
                 "mean_si", "max_si", "method", "tier", "status", "derived"]
 
 
@@ -147,12 +155,12 @@ def main() -> None:
                         "source_version": w.get("source_version", cur.get("source_version"))})
         subs = {d.get("id"): sub_device_map(d) for d in s.get("devices") or []}
         for m in s.get("measurements") or []:
-            unc = m.get("uncertainty")
+            unc, basis = m.get("uncertainty"), m.get("basis")
             meas_rows.append({
-                "citekey": key, "device_id": m.get("device"), "quantity": m.get("quantity"), "value": m.get("value"),
-                "unit": m.get("unit"), "value_si": to_si(m["value"], m["unit"]), "statistic": m.get("statistic"),
+                "citekey": key, "device_id": m.get("device"), "quantity": m.get("quantity"), "basis": basis, "value": m.get("value"),
+                "unit": m.get("unit"), "value_si": to_si_basis(m["value"], m["unit"], basis), "statistic": m.get("statistic"),
                 "qualifier": m.get("qualifier"), "uncertainty": unc,
-                "uncertainty_si": to_si(unc, m["unit"]) if unc is not None else None,
+                "uncertainty_si": to_si_basis(unc, m["unit"], basis) if unc is not None else None,
                 "data_location": m.get("data_location"),
                 "source_version": m.get("source_version", cur.get("source_version")),
                 "status": m.get("status", "current"), "tier": cur.get("tier"), "notes": m.get("notes"),
@@ -166,7 +174,7 @@ def main() -> None:
             # Digitized points are Tier C whatever the record tier, because they were read off a figure.
             tier = "C" if x.get("method") == "digitized" else cur.get("tier")
             base = {"citekey": key, "series_id": x.get("id"), "device_id": x.get("device"), "kind": x.get("kind"),
-                    "quantity": x.get("quantity"), "x_variable": xv.get("variable"), "x_unit": xv.get("unit"),
+                    "quantity": x.get("quantity"), "basis": x.get("basis"), "x_variable": xv.get("variable"), "x_unit": xv.get("unit"),
                     "unit": x.get("unit"), "statistic": x.get("statistic", "single"), "method": x.get("method"),
                     "tier": tier, "data_location": x.get("data_location"),
                     "source_version": x.get("source_version", cur.get("source_version")),
@@ -179,14 +187,14 @@ def main() -> None:
                 err = p.get("err")
                 point_rows.append({**base, **subs.get(x.get("device"), {}).get(str(lb), {}), "label": lb, "x": p.get("x"),
                                    "x_si": to_si(p["x"], xv.get("unit")) if p.get("x") is not None else None,
-                                   "value": p["value"], "value_si": to_si(p["value"], x["unit"]),
-                                   "err": err, "err_si": to_si(err, x["unit"]) if err is not None else None,
+                                   "value": p["value"], "value_si": to_si_basis(p["value"], x["unit"], x.get("basis")),
+                                   "err": err, "err_si": to_si_basis(err, x["unit"], x.get("basis")) if err is not None else None,
                                    "qualifier": p.get("qualifier") or None})
             if x.get("kind") == "per_device":
-                vals = [to_si(p["value"], x["unit"]) for p in pts]
+                vals = [to_si_basis(p["value"], x["unit"], x.get("basis")) for p in pts]
                 summary_rows.append({
                     "citekey": key, "series_id": x.get("id"), "device_id": x.get("device"),
-                    "quantity": x.get("quantity"), "statistic": x.get("statistic", "single"),
+                    "quantity": x.get("quantity"), "basis": x.get("basis"), "statistic": x.get("statistic", "single"),
                     "unit_si": SI_UNIT.get(x["unit"], x["unit"]),
                     "n": len(vals), "n_qualified": sum(1 for p in pts if p.get("qualifier")), "min_si": min(vals), "median_si": statistics.median(vals),
                     "mean_si": statistics.fmean(vals), "max_si": max(vals), "method": x.get("method"),
@@ -306,6 +314,7 @@ def main() -> None:
     con.close()
     print(f"built {len(src_rows)} sources, {len(dev_rows)} devices, {len(meas_rows)} measurements, "
           f"{len(point_rows)} series points -> {BUILD_DIR}")
+    print(RATE_NOTE)
     findings = audit.write(audit.audit())             # data/build/cvault_audit.csv, consistency leads for curators
     print(f"audit: {findings} findings -> {audit.OUT.relative_to(audit.OUT.parents[2])}")
     export_web.export()                               # web/data/bundle.js for the website

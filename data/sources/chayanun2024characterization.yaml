@@ -141,6 +141,7 @@ measurements:
     fridge temperature.
 - device: D1
   quantity: tan_delta
+  basis: mode
   value: 8.7e-7
   unit: '1'
   statistic: mean
@@ -159,6 +160,7 @@ measurements:
     gives beta 0.18 and delta_other 2.2e-7 (not stored).
 - device: D2
   quantity: tan_delta
+  basis: mode
   value: 9.5e-7
   unit: '1'
   statistic: mean
@@ -189,6 +191,7 @@ series:
   device: D1
   kind: per_device
   quantity: tan_delta
+  basis: mode
   unit: '1'
   statistic: mean
   columns: [label, value]
@@ -221,6 +224,7 @@ series:
   device: D2
   kind: per_device
   quantity: tan_delta
+  basis: mode
   unit: '1'
   statistic: mean
   columns: [label, value]
@@ -253,6 +257,7 @@ series:
   device: D2
   kind: per_device
   quantity: tan_delta
+  basis: mode
   unit: '1'
   statistic: mean
   columns: [label, value]

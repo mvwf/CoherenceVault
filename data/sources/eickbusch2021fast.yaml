@@ -145,8 +145,19 @@ measurements:
   unit: MHz
   statistic: reported
   data_location: Table S1
+  status: superseded
   notes: Printed as K = 2Kq = 2 pi x 193 MHz, a magnitude with the sign carried by the Hamiltonian term -Kq q^dag^2 q^2. The main
     text quotes 181 MHz.
+- device: D2
+  quantity: anharmonicity
+  value: -193
+  unit: MHz
+  statistic: reported
+  data_location: Table S1
+  source_version: arXiv:2111.06414v2
+  notes: Table S1 prints the transmon anharmonicity as K = 2Kq = 2 pi x 193 MHz, and Eq. S1 enters the transmon term as
+    -Kq q^dag^2 q^2, which makes f12 - f01 = -2Kq = -K. Stored in the vocabulary convention by a sign change only. The
+    main text quotes 181 MHz. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3).
 - device: D2
   quantity: P_excited
   value: 0.92

@@ -46,6 +46,8 @@ setups:
 measurements:
 - {device: D1, quantity: T1, value: 55, unit: ns, statistic: fit_parameter, data_location: p5 (master-equation fit to Fig. 3 spectra)}
 - {device: D1, quantity: f01, value: 4.475, unit: GHz, statistic: single, qualifier: '~', data_location: p3 to p4}
-- {device: D1, quantity: anharmonicity, value: 170, unit: MHz, statistic: single, data_location: p4}
+- {device: D1, quantity: anharmonicity, value: 170, unit: MHz, statistic: single, data_location: p4, status: superseded}
+- {device: D1, quantity: anharmonicity, value: -170, unit: MHz, statistic: single, data_location: p4, source_version: "arXiv:2008.07652v5",
+   notes: "Eq. 2 defines alpha/2pi = f01 - f12 = 2 f01 - f02 and the text gives 170 MHz. Stored as f12 - f01, the vocabulary convention, by a sign change only. Supersedes the positive row of the same statistic (audit 2026-12-01, finding M3)."}
 - {device: D1, quantity: f_readout, value: 6.876331, unit: GHz, statistic: single, data_location: Fig. 2 caption, notes: Bare resonator frequency}
 pending_figures: []

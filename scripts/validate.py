@@ -422,7 +422,7 @@ ENTRY_KEYS = {
                      "uncertainty", "qualifier", "source_version", "n", "status", "per_device_statistic", "sub_device"},
     "pending_figures": {"figure", "what"},
     "series": {"id", "device", "kind", "quantity", "unit", "method", "columns", "points", "points_file", "data_location",
-               "notes", "statistic", "conditions", "source_version", "x", "label", "digitization"},
+               "notes", "statistic", "conditions", "source_version", "x", "label", "digitization", "status"},
 }
 
 
